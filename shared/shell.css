@@ -593,7 +593,12 @@ body{ background:var(--вне-рамы); }
     border:none; cursor:pointer; margin:0 2px;
     display:flex; align-items:center; justify-content:center;
     color:#fff; background:linear-gradient(140deg, #c050d8, #7a5cf0);
-    box-shadow:0 8px 22px rgba(150,80,220,.45);
+    /* v=602. Анна: «свечение направлено вниз, а нужно вверх и
+       сделать меньше, очень лёгкое». Тень была под кнопкой (сдвиг
+       +8) и густая: на тёмной полосе она читалась как лужа под
+       кругом. Теперь отсвет уходит ВВЕРХ, в сторону ленты, и он
+       едва заметен. */
+    box-shadow:0 -5px 14px rgba(150,80,220,.22);
   }
   .об-низ-плюс:active{ transform:scale(.94); }
 
