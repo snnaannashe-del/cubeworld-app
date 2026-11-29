@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261130-614">
-<link rel="stylesheet" href="shared/style.css?v=20261130-614">
-<link rel="stylesheet" href="shared/window.css?v=20261130-614">
-<link rel="stylesheet" href="shared/account.css?v=20261130-614">
-<script src="shared/theme.js?v=20261130-614"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261130-614">
+<link rel="icon" href="icons/favicon.svg?v=20261130-615">
+<link rel="stylesheet" href="shared/style.css?v=20261130-615">
+<link rel="stylesheet" href="shared/window.css?v=20261130-615">
+<link rel="stylesheet" href="shared/account.css?v=20261130-615">
+<script src="shared/theme.js?v=20261130-615"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261130-615">
 <!--
   ЛЕНТА.
 
@@ -231,6 +231,22 @@
 }
 .кадр.спрятан{ display:none; }
 .кадр video{ width:100%; height:100%; object-fit:cover; display:block; }
+/* v=614: пока первого кадра нет (у записи нет обложки), на его месте
+   мягко мерцает тот же серый, что и везде в программе, — не чёрная
+   дыра, по которой непонятно, сломано оно или грузится. */
+.кадр.ждёт-кадра::after{
+  content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:linear-gradient(100deg,
+    #0d1018 28%, rgba(148,163,184,.14) 46%, #0d1018 64%);
+  background-size:300% 100%;
+  animation:кадр-мерцание 1.4s ease-in-out infinite;
+}
+@keyframes кадр-мерцание{
+  0%{ background-position:100% 50%; }
+  100%{ background-position:0 50%; }
+}
+html[data-движение="нет"] .кадр.ждёт-кадра::after{ animation:none; }
+@media (prefers-reduced-motion: reduce){ .кадр.ждёт-кадра::after{ animation:none; } }
 
 /* снимок: размытая подложка, сам снимок целиком — ничего не режем */
 .снимок-фон{
@@ -444,20 +460,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261130-614"></script>
-<script src="shared/ui.js?v=20261130-614"></script>
-<script src="shared/смайлы.js?v=20261130-614"></script>
-<script src="shared/лица.js?v=20261130-614"></script>
-<script src="shared/эфир.js?v=20261130-614"></script>
-<script src="shared/icons.js?v=20261130-614"></script>
-<script src="shared/window.js?v=20261130-614"></script>
-<script src="shared/без-копий.js?v=20261130-614"></script>
-<script src="shared/time.js?v=20261130-614"></script>
-<script src="shared/auth.js?v=20261130-614"></script>
-<script src="shared/lang.js?v=20261130-614"></script>
-<script src="shared/account.js?v=20261130-614"></script>
-<script src="shared/shell.js?v=20261130-614"></script>
-<script src="shared/shelf.js?v=20261130-614"></script>
+<script src="shared/api.js?v=20261130-615"></script>
+<script src="shared/ui.js?v=20261130-615"></script>
+<script src="shared/смайлы.js?v=20261130-615"></script>
+<script src="shared/лица.js?v=20261130-615"></script>
+<script src="shared/эфир.js?v=20261130-615"></script>
+<script src="shared/icons.js?v=20261130-615"></script>
+<script src="shared/window.js?v=20261130-615"></script>
+<script src="shared/без-копий.js?v=20261130-615"></script>
+<script src="shared/time.js?v=20261130-615"></script>
+<script src="shared/auth.js?v=20261130-615"></script>
+<script src="shared/lang.js?v=20261130-615"></script>
+<script src="shared/account.js?v=20261130-615"></script>
+<script src="shared/shell.js?v=20261130-615"></script>
+<script src="shared/shelf.js?v=20261130-615"></script>
 <script>
 'use strict';
 
@@ -1062,6 +1078,25 @@ function отобрать() {
   });
 
   if (!полоса.querySelector('.кадр')) полоса.appendChild(пустоеМесто());
+
+  /* ── ПЕРВЫЕ ДВА КАДРА ГОТОВИМ НЕ ДОЖИДАЯСЬ НАБЛЮДАТЕЛЯ ──
+     v=614. Анна: «первый кадр в ленте очень долго доходит, очень
+     долго чёрный».
+
+     Наблюдатель — вещь правильная, но он срабатывает не в тот же
+     миг: браузер зовёт его после первой раскладки, а до неё проходят
+     десятки миллисекунд, в которые можно было бы уже качать. Для
+     первого кадра, на который человек смотрит прямо сейчас, это
+     лишнее ожидание. Готовим его (и следующий) сразу, своими
+     руками, а остальные пусть по-прежнему ждут своей очереди. */
+  var первые = [].slice.call(полоса.querySelectorAll('.кадр:not(.спрятан)')).slice(0, 2);
+  первые.forEach(function (к, и) {
+    готовить(к);
+    var в = к.querySelector('video');
+    /* Самому первому разрешаем качать вперёд: он играет через
+       мгновение. Второму хватит сведений о себе. */
+    if (в) в.preload = и === 0 ? 'auto' : 'metadata';
+  });
 }
 
 function подходит(п) {
@@ -1302,6 +1337,24 @@ function готовить(кадр) {
     if (ролик.dataset.заставка) ролик.poster = CW.файл(ролик.dataset.заставка);
     if (ролик.dataset.ссылка) ролик.src = CW.файл(ролик.dataset.ссылка) + '#t=0.001';
     ролик.preload = 'metadata';
+    /* ── ПОКА КАДРА НЕТ, НА ЕГО МЕСТЕ НЕ ЧЁРНОТА ──
+       v=614. У записи без обложки показывать нечего, пока браузер не
+       разберёт начало ролика. Раньше там стоял чёрный прямоугольник —
+       и он ничем не отличался от сломанного ролика. Теперь мерцают
+       те же очертания, что и везде в программе, и гаснут в тот миг,
+       когда появился первый кадр.
+
+       Запись с обложкой этого не видит вовсе: у неё картинка стоит
+       сразу. */
+    if (!ролик.poster) {
+      кадр.classList.add('ждёт-кадра');
+      var хватит = function () { кадр.classList.remove('ждёт-кадра'); };
+      ролик.addEventListener('loadeddata', хватит, { once: true });
+      ролик.addEventListener('error', хватит, { once: true });
+      /* Десять секунд и снимаем: мерцать вечно хуже, чем показать
+         то, что есть. */
+      setTimeout(хватит, 10000);
+    }
   }
 }
 
