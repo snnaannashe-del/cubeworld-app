@@ -11,12 +11,12 @@
      обязана стоять в странице: iOS читает её при добавлении значка. -->
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Лента · CubeWorld</title>
-<link rel="icon" href="icons/favicon.svg?v=20261128-564">
-<link rel="stylesheet" href="shared/style.css?v=20261128-564">
-<link rel="stylesheet" href="shared/window.css?v=20261128-564">
-<link rel="stylesheet" href="shared/account.css?v=20261128-564">
-<script src="shared/theme.js?v=20261128-564"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261128-564">
+<link rel="icon" href="icons/favicon.svg?v=20261128-565">
+<link rel="stylesheet" href="shared/style.css?v=20261128-565">
+<link rel="stylesheet" href="shared/window.css?v=20261128-565">
+<link rel="stylesheet" href="shared/account.css?v=20261128-565">
+<script src="shared/theme.js?v=20261128-565"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261128-565">
 <!--
   ЛЕНТА.
 
@@ -288,7 +288,17 @@
      занимает. */
   padding:54px 14px 8px;
   pointer-events:none;
-  background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.45) 45%,rgba(0,0,0,0));
+  /* ── И ВНИЗУ НИЧЕГО НЕ ЛЕЖИТ ──
+     v=565. Анна, увидев снятую дымку наверху: «а внизу такое тоже
+     есть? если да, то тоже надо убрать, я как будто вижу». Есть:
+     тот же приём, только снизу вверх — rgba(0,0,0,.78) у самого
+     края, .45 на середине, дальше прозрачное.
+
+     Сняли и его. Имя автора и подпись остаются читаемыми сами по
+     себе: у них своя тень под буквами (.про .имя, .про .текст), а у
+     значков справа — drop-shadow (.дело .зн). Запас сверху в 54
+     точки оставлен: он теперь просто отступ, и ряд с автором стоит
+     там же, где стоял. */
 }
 .про{ flex:1; min-width:0; pointer-events:auto; cursor:pointer; }
 .про .кто{ display:flex; align-items:center; gap:9px; }
@@ -403,20 +413,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261128-564"></script>
-<script src="shared/ui.js?v=20261128-564"></script>
-<script src="shared/смайлы.js?v=20261128-564"></script>
-<script src="shared/лица.js?v=20261128-564"></script>
-<script src="shared/эфир.js?v=20261128-564"></script>
-<script src="shared/icons.js?v=20261128-564"></script>
-<script src="shared/window.js?v=20261128-564"></script>
-<script src="shared/без-копий.js?v=20261128-564"></script>
-<script src="shared/time.js?v=20261128-564"></script>
-<script src="shared/auth.js?v=20261128-564"></script>
-<script src="shared/lang.js?v=20261128-564"></script>
-<script src="shared/account.js?v=20261128-564"></script>
-<script src="shared/shell.js?v=20261128-564"></script>
-<script src="shared/shelf.js?v=20261128-564"></script>
+<script src="shared/api.js?v=20261128-565"></script>
+<script src="shared/ui.js?v=20261128-565"></script>
+<script src="shared/смайлы.js?v=20261128-565"></script>
+<script src="shared/лица.js?v=20261128-565"></script>
+<script src="shared/эфир.js?v=20261128-565"></script>
+<script src="shared/icons.js?v=20261128-565"></script>
+<script src="shared/window.js?v=20261128-565"></script>
+<script src="shared/без-копий.js?v=20261128-565"></script>
+<script src="shared/time.js?v=20261128-565"></script>
+<script src="shared/auth.js?v=20261128-565"></script>
+<script src="shared/lang.js?v=20261128-565"></script>
+<script src="shared/account.js?v=20261128-565"></script>
+<script src="shared/shell.js?v=20261128-565"></script>
+<script src="shared/shelf.js?v=20261128-565"></script>
 <script>
 'use strict';
 
