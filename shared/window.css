@@ -712,6 +712,14 @@
   display:grid; grid-template-columns:1fr; gap:4px; padding:4px;
 }
 .зв-экран.есть-чужой.многие .зв-чужие{ grid-template-columns:1fr 1fr; }
+/* v=611: в групповом звонке теперь до десяти человек. На пятерых и
+   дальше два столбца дают колодец из узких полосок — с пятого лица
+   переходим на три столбца, и даже девять чужих остаются квадратными. */
+.зв-экран.есть-чужой.толпа .зв-чужие{ grid-template-columns:repeat(3,1fr); gap:3px; }
+.зв-экран.есть-чужой.толпа .зв-чужой{ border-radius:10px; }
+.зв-экран.есть-чужой.толпа .зв-чужой .подпись{
+  left:5px; bottom:5px; font-size:0.7333rem; padding:2px 7px;
+}
 .зв-чужой{
   position:relative; overflow:hidden; border-radius:14px; background:#05070c;
   min-height:0;

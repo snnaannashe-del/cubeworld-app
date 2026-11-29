@@ -85,7 +85,7 @@ CW.словарь('es-MX', {
 'не понял длину ролика': 'no entendí la duración del video',
 'ролик ': 'video ',
 'шаг 1 из 3: выбрать ролик': 'paso 1 de 3: elegir el video',
-'это не картинка и не ролик': 'esto no es una imagen ni un video'
+'это не картинка и не ролик': 'esto no es una imagen ni un video',
   'В разговоре шестеро: зову первых пятерых': 'Seis en la llamada: llamo a los cinco primeros',
   'аудиозвонок': 'llamada de voz',
   'звонок группе «{имя}»': 'llamada al grupo «{имя}»',

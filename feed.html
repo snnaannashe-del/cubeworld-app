@@ -11,12 +11,12 @@
      обязана стоять в странице: iOS читает её при добавлении значка. -->
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Лента · CubeWorld</title>
-<link rel="icon" href="icons/favicon.svg?v=20261128-610">
-<link rel="stylesheet" href="shared/style.css?v=20261128-610">
-<link rel="stylesheet" href="shared/window.css?v=20261128-610">
-<link rel="stylesheet" href="shared/account.css?v=20261128-610">
-<script src="shared/theme.js?v=20261128-610"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261128-610">
+<link rel="icon" href="icons/favicon.svg?v=20261129-611">
+<link rel="stylesheet" href="shared/style.css?v=20261129-611">
+<link rel="stylesheet" href="shared/window.css?v=20261129-611">
+<link rel="stylesheet" href="shared/account.css?v=20261129-611">
+<script src="shared/theme.js?v=20261129-611"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261129-611">
 <!--
   ЛЕНТА.
 
@@ -439,20 +439,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261128-610"></script>
-<script src="shared/ui.js?v=20261128-610"></script>
-<script src="shared/смайлы.js?v=20261128-610"></script>
-<script src="shared/лица.js?v=20261128-610"></script>
-<script src="shared/эфир.js?v=20261128-610"></script>
-<script src="shared/icons.js?v=20261128-610"></script>
-<script src="shared/window.js?v=20261128-610"></script>
-<script src="shared/без-копий.js?v=20261128-610"></script>
-<script src="shared/time.js?v=20261128-610"></script>
-<script src="shared/auth.js?v=20261128-610"></script>
-<script src="shared/lang.js?v=20261128-610"></script>
-<script src="shared/account.js?v=20261128-610"></script>
-<script src="shared/shell.js?v=20261128-610"></script>
-<script src="shared/shelf.js?v=20261128-610"></script>
+<script src="shared/api.js?v=20261129-611"></script>
+<script src="shared/ui.js?v=20261129-611"></script>
+<script src="shared/смайлы.js?v=20261129-611"></script>
+<script src="shared/лица.js?v=20261129-611"></script>
+<script src="shared/эфир.js?v=20261129-611"></script>
+<script src="shared/icons.js?v=20261129-611"></script>
+<script src="shared/window.js?v=20261129-611"></script>
+<script src="shared/без-копий.js?v=20261129-611"></script>
+<script src="shared/time.js?v=20261129-611"></script>
+<script src="shared/auth.js?v=20261129-611"></script>
+<script src="shared/lang.js?v=20261129-611"></script>
+<script src="shared/account.js?v=20261129-611"></script>
+<script src="shared/shell.js?v=20261129-611"></script>
+<script src="shared/shelf.js?v=20261129-611"></script>
 <script>
 'use strict';
 
@@ -1225,10 +1225,40 @@ function сделатьКадр(п) {
     };
     /* Ссылка на ролик может быть мёртвой — такого добра в ленте хватает.
        Молча показывать чёрный квадрат нельзя: человек решит, что сломана
-       программа, и будет ждать. Говорим прямо. */
-    ролик.onerror = function () { роликНеОткрылся(к); };
+       программа, и будет ждать. Говорим прямо — но сперва пробуем
+       запасной путь. */
+    ролик.onerror = function () { запасныйПуть(к, ролик); };
   }
   return к;
+}
+
+/* ── РОЛИК С ТЕЛЕФОНА: ВТОРАЯ ПОПЫТКА СВОИМИ СИЛАМИ ──
+   v=611. Анна: «видео не работает, надо поправить» — в ленте вместо
+   ролика стояло «Ролик не открылся».
+
+   Измерено в боевом браузере ещё на окне записи (v=590): один и тот
+   же файл .mov зона доставки отдаёт так, что браузер его не берёт
+   (ошибка 4), а наш сервер отдаёт — и он играет (video/quicktime,
+   4,9 с). В окне записи запасной путь с тех пор есть, а в ленте его
+   не было: там ролик с первой же ошибки объявлялся мёртвым. Ролики
+   с айфона — это как раз .mov, и в ленте они все были «не
+   открылись».
+
+   Поэтому на ошибке пробуем тот же файл через свой сервер, ровно
+   один раз (/media/… — он берёт байты из хранилища сам). Не вышло и
+   это — значит ссылка правда мёртвая, и тогда говорим прямо. Для
+   mp4 ничего не меняется: ошибки нет — нет и запасного пути. */
+function запасныйПуть(кадр, ролик) {
+  var а = ролик.currentSrc || ролик.src || '';
+  if (ролик.dataset.запас === 'да' || !а) { роликНеОткрылся(кадр); return; }
+  if (!/^https?:/i.test(а) || (CW.адрес && а.indexOf(CW.адрес) === 0)) {
+    роликНеОткрылся(кадр); return;
+  }
+  var м = а.replace(/#.*$/, '').match(/^https?:\/\/[^/]+\/(.+)$/);
+  if (!м) { роликНеОткрылся(кадр); return; }
+  ролик.dataset.запас = 'да';
+  ролик.src = (CW.адрес || '') + '/media/' + м[1] + '#t=0.001';
+  ролик.load();
 }
 
 function роликНеОткрылся(кадр) {
@@ -1643,7 +1673,10 @@ function приложитьПлейлист(ролик) {
     }
     try {
       var х = new window.Hls({ maxBufferLength: 20, startLevel: -1 });
-      х.loadSource(плейлист);
+      /* Плейлист тоже через CW.файл: приходит он относительным
+         (/uploads/…), а hls.js пошёл бы за ним на сам сайт, где
+         никакого видео нет. */
+      х.loadSource(CW.файл(плейлист));
       х.attachMedia(ролик);
       ролик._hls = х;
       return true;

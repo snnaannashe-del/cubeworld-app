@@ -11,12 +11,12 @@
      обязана стоять в странице: iOS читает её при добавлении значка. -->
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Оформление · CubeWorld</title>
-<link rel="icon" href="../icons/favicon.svg?v=20261128-610">
-<link rel="stylesheet" href="../shared/style.css?v=20261128-610">
-<link rel="stylesheet" href="../shared/window.css?v=20261128-610">
-<link rel="stylesheet" href="../shared/account.css?v=20261128-610">
-<script src="../shared/theme.js?v=20261128-610"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261128-610">
+<link rel="icon" href="../icons/favicon.svg?v=20261129-611">
+<link rel="stylesheet" href="../shared/style.css?v=20261129-611">
+<link rel="stylesheet" href="../shared/window.css?v=20261129-611">
+<link rel="stylesheet" href="../shared/account.css?v=20261129-611">
+<script src="../shared/theme.js?v=20261129-611"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261129-611">
 <!--
   ОФОРМЛЕНИЕ — окно поверх программы.
   /home/claude/новое/cubeworld-app/windows/theme.html
@@ -441,21 +441,21 @@ html[data-цена-цвет="свой"] .оф-курс .цена{ color:var(--ц
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261128-610"></script>
-<script src="../shared/ui.js?v=20261128-610"></script>
-<script src="../shared/смайлы.js?v=20261128-610"></script>
-<script src="../shared/лица.js?v=20261128-610"></script>
-<script src="../shared/эфир.js?v=20261128-610"></script>
-<script src="../shared/icons.js?v=20261128-610"></script>
-<script src="../shared/window.js?v=20261128-610"></script>
-<script src="../shared/без-копий.js?v=20261128-610"></script>
-<script src="../shared/time.js?v=20261128-610"></script>
-<script src="../shared/auth.js?v=20261128-610"></script>
-<script src="../shared/lang.js?v=20261128-610"></script>
-<script src="../shared/account.js?v=20261128-610"></script>
-<script src="../shared/shell.js?v=20261128-610"></script>
-<script src="../shared/words.js?v=20261128-610"></script>
-<script src="../shared/голос.js?v=20261128-610"></script>
+<script src="../shared/api.js?v=20261129-611"></script>
+<script src="../shared/ui.js?v=20261129-611"></script>
+<script src="../shared/смайлы.js?v=20261129-611"></script>
+<script src="../shared/лица.js?v=20261129-611"></script>
+<script src="../shared/эфир.js?v=20261129-611"></script>
+<script src="../shared/icons.js?v=20261129-611"></script>
+<script src="../shared/window.js?v=20261129-611"></script>
+<script src="../shared/без-копий.js?v=20261129-611"></script>
+<script src="../shared/time.js?v=20261129-611"></script>
+<script src="../shared/auth.js?v=20261129-611"></script>
+<script src="../shared/lang.js?v=20261129-611"></script>
+<script src="../shared/account.js?v=20261129-611"></script>
+<script src="../shared/shell.js?v=20261129-611"></script>
+<script src="../shared/words.js?v=20261129-611"></script>
+<script src="../shared/голос.js?v=20261129-611"></script>
 <script>
 'use strict';
 
@@ -533,6 +533,7 @@ function нарисовать() {
      выбирают один раз и больше не трогают. */
   раздел(т, Т('Размер текста'),   размерТекста(с));
   раздел(т, Т('Вид удаления в чатах'), видУдаления(с));
+  раздел(т, Т('Мелодия звонка'),  мелодияЗвонка(с));
   раздел(т, Т('Движение'),        движение(с));
   раздел(т, Т('Рекламы в блоках меню'), полкаСправа(с));
 
@@ -1363,6 +1364,51 @@ function видУдаления(с) {
     });
   }).catch(function () {
     гнездо.appendChild(мелко(Т('Виды не загрузились')));
+  });
+
+  return гнездо;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   МЕЛОДИЯ ЗВОНКА
+
+   v=611, просьба Анны: «добавь мелодия звонка сюда в Оформление и
+   добавь 10 разных вариантов».
+
+   Десять мелодий входящего вызова. Они собраны из колебаний и живут
+   в shared/ui.js — здесь только выбор.
+
+   Плитка не просто выбирает, а ПРОИГРЫВАЕТ: по именам «гонг» и
+   «капли» никто не угадает, что услышит, а проверять мелодию
+   настоящим звонком с другого телефона — издевательство. Поэтому
+   нажатие и ставит выбор, и тут же играет образец.
+
+   Как и у видов удаления, `сменить` здесь нарочно не зовётся: она
+   перерисовывает всё окно, а перерисовывать тут нечего — довольно
+   переставить подсветку.
+   ═══════════════════════════════════════════════════════════════════════ */
+function мелодияЗвонка(с) {
+  var гнездо = ок('div', 'оф-уд-поле');
+  гнездо.appendChild(мелко(Т('Нажмите мелодию — проиграю')));
+
+  var сетка = ок('div', 'оф-удаления');
+  гнездо.appendChild(сетка);
+
+  var выбран = с.мелодия || 'трель';
+  (CW.мелодииЗвонка ? CW.мелодииЗвонка() : []).forEach(function (м) {
+    var б = ок('button', 'оф-уд' + (выбран === м.ключ ? ' выбран' : ''));
+    б.innerHTML = '<span>' + CW.безопасно(Т(м.имя)) + '</span><em>&#9654;</em>';
+    б.onclick = function () {
+      выбран = м.ключ;
+      О.поставить({ мелодия: м.ключ });
+      var все = сетка.querySelectorAll('.оф-уд');
+      for (var и = 0; и < все.length; и++) все[и].classList.remove('выбран');
+      б.classList.add('выбран');
+      /* Образец играем прямо названной мелодией, не дожидаясь, пока
+         метка на <html> доедет до звонилки. */
+      if (CW.звякнуть) CW.звякнуть('звонок', м.ключ);
+    };
+    сетка.appendChild(б);
   });
 
   return гнездо;
