@@ -680,6 +680,44 @@
         CW.закрытьЛист();
         if (э.делать) э.делать();
       };
+      /* ── КРЕСТИК У ПУНКТА ──
+         v=600. Анна: «добавь тут крестик — удалить из черновиков».
+         Пункт с полем «убрать» получает справа маленький крест: он
+         убирает саму строку, а не открывает её. Нажатие на крест не
+         доходит до пункта — иначе черновик открылся бы в тот же миг,
+         когда его удаляют. */
+      if (э.убрать) {
+        var ряд = документ.createElement('div');
+        ряд.style.cssText = 'display:flex;align-items:center;gap:2px';
+        б.style.flex = '1 1 auto';
+        б.style.minWidth = '0';
+        ряд.appendChild(б);
+        var кр = документ.createElement('button');
+        кр.type = 'button';
+        кр.title = Т('Удалить');
+        кр.style.cssText =
+          'flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;' +
+          'border:none;background:none;border-radius:50%;cursor:pointer;' +
+          'color:var(--текст3);margin-right:4px';
+        кр.innerHTML = CW.значок('крест', 14);
+        кр.onmouseenter = function () {
+          кр.style.background = 'rgba(255,59,48,.16)';
+          кр.style.color = 'var(--красный)';
+        };
+        кр.onmouseleave = function () {
+          кр.style.background = 'none';
+          кр.style.color = 'var(--текст3)';
+        };
+        кр.onclick = function (ев) {
+          ев.stopPropagation();
+          ев.preventDefault();
+          CW.закрытьЛист();
+          э.убрать();
+        };
+        ряд.appendChild(кр);
+        лист.appendChild(ряд);
+        return;
+      }
       лист.appendChild(б);
     });
 
