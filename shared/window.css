@@ -4857,9 +4857,12 @@ canvas.фл-клетка{
   padding:6px 10px; font-size:0.82rem; border-radius:9px;
 }
 [data-окно="редактор"] .рд-панель .рд-строчки{
-  min-height:46px; padding:6px 10px; font-size:0.8rem; line-height:1.45;
-  border-radius:9px;
+  /* v=598: поле субтитров ниже — рядом с ним теперь стоит вся правка
+     подписи, и высокая коробка закрывала кадр. */
+  min-height:34px; height:34px; padding:5px 10px; font-size:0.78rem;
+  line-height:1.4; border-radius:9px;
 }
+[data-окно="редактор"] .рд-панель .рд-строчки:focus{ height:64px; }
 /* ── ОДНА ЛИНИЯ И СЛАЙДЕР ──
    v=593. Анна про эффекты и фильтры: «тут же можно сделать одну
    линию и слайдер, примени ко всем таким кнопкам». Кнопки больше не
