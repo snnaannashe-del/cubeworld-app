@@ -11,12 +11,12 @@
      обязана стоять в странице: iOS читает её при добавлении значка. -->
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Лента · CubeWorld</title>
-<link rel="icon" href="icons/favicon.svg?v=20261128-577">
-<link rel="stylesheet" href="shared/style.css?v=20261128-577">
-<link rel="stylesheet" href="shared/window.css?v=20261128-577">
-<link rel="stylesheet" href="shared/account.css?v=20261128-577">
-<script src="shared/theme.js?v=20261128-577"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261128-577">
+<link rel="icon" href="icons/favicon.svg?v=20261128-578">
+<link rel="stylesheet" href="shared/style.css?v=20261128-578">
+<link rel="stylesheet" href="shared/window.css?v=20261128-578">
+<link rel="stylesheet" href="shared/account.css?v=20261128-578">
+<script src="shared/theme.js?v=20261128-578"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261128-578">
 <!--
   ЛЕНТА.
 
@@ -235,6 +235,23 @@
 .снимок{ position:relative; max-width:100%; max-height:100%;
   object-fit:contain; display:block; }
 
+/* ── АЛЬБОМ ПОСТА ──
+   v=578. У поста снимков может быть несколько. Лежат они в ряд и
+   листаются пальцем вбок; каждый встаёт ровно по экрану (scroll-snap),
+   поэтому половинок не бывает. Полосу прокрутки прячем: она здесь
+   только мешала бы кадру. */
+.альбом{
+  position:relative; display:flex; width:100%; height:100%;
+  overflow-x:auto; overflow-y:hidden;
+  scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.альбом::-webkit-scrollbar{ display:none; }
+.альбом .снимок{
+  flex:0 0 100%; width:100%; height:100%; max-width:none; max-height:none;
+  object-fit:contain; scroll-snap-align:center;
+}
+
 .текст-кадр{
   width:100%; height:100%; display:flex; flex-direction:column;
   align-items:center; justify-content:center; text-align:center;
@@ -422,20 +439,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261128-577"></script>
-<script src="shared/ui.js?v=20261128-577"></script>
-<script src="shared/смайлы.js?v=20261128-577"></script>
-<script src="shared/лица.js?v=20261128-577"></script>
-<script src="shared/эфир.js?v=20261128-577"></script>
-<script src="shared/icons.js?v=20261128-577"></script>
-<script src="shared/window.js?v=20261128-577"></script>
-<script src="shared/без-копий.js?v=20261128-577"></script>
-<script src="shared/time.js?v=20261128-577"></script>
-<script src="shared/auth.js?v=20261128-577"></script>
-<script src="shared/lang.js?v=20261128-577"></script>
-<script src="shared/account.js?v=20261128-577"></script>
-<script src="shared/shell.js?v=20261128-577"></script>
-<script src="shared/shelf.js?v=20261128-577"></script>
+<script src="shared/api.js?v=20261128-578"></script>
+<script src="shared/ui.js?v=20261128-578"></script>
+<script src="shared/смайлы.js?v=20261128-578"></script>
+<script src="shared/лица.js?v=20261128-578"></script>
+<script src="shared/эфир.js?v=20261128-578"></script>
+<script src="shared/icons.js?v=20261128-578"></script>
+<script src="shared/window.js?v=20261128-578"></script>
+<script src="shared/без-копий.js?v=20261128-578"></script>
+<script src="shared/time.js?v=20261128-578"></script>
+<script src="shared/auth.js?v=20261128-578"></script>
+<script src="shared/lang.js?v=20261128-578"></script>
+<script src="shared/account.js?v=20261128-578"></script>
+<script src="shared/shell.js?v=20261128-578"></script>
+<script src="shared/shelf.js?v=20261128-578"></script>
 <script>
 'use strict';
 
@@ -1244,8 +1261,11 @@ function готовить(кадр) {
   var фон = кадр.querySelector('[data-фон]');
   if (фон) фон.style.backgroundImage = 'url("' + CW.файл(фон.dataset.фон) + '")';
 
-  var снимок = кадр.querySelector('img[data-ссылка]');
-  if (снимок) снимок.src = CW.файл(снимок.dataset.ссылка);
+  /* Снимков в кадре может быть несколько — у поста с альбомом.
+     Берём все: иначе листнул вбок, а там пусто. */
+  [].slice.call(кадр.querySelectorAll('img[data-ссылка]')).forEach(function (с) {
+    с.src = CW.файл(с.dataset.ссылка);
+  });
 
   var ролик = кадр.querySelector('video');
   if (ролик) {
@@ -1327,6 +1347,23 @@ function медиа(п) {
 
 function постМедиа(п) {
   var файл = п.image_url || п.file_url || '';
+  /* ── НЕСКОЛЬКО СНИМКОВ ──
+     v=578. Пост может нести альбом. Адреса приходят списком в images;
+     первый из них лежит ещё и в image_url, поэтому старые записи, у
+     которых альбома нет, идут прежней дорогой ниже. */
+  var альбом = [];
+  if (п.images && п.images.length) {
+    альбом = [].slice.call(п.images).filter(function (а) { return !!а; });
+  }
+  if (альбом.length > 1) {
+    var куски = альбом.map(function (а) {
+      return '<img class="снимок" alt="" loading="lazy" data-ссылка="'
+           + CW.безопасно(а) + '">';
+    }).join('');
+    return '<div class="снимок-фон" data-фон="' + CW.безопасно(альбом[0]) + '"></div>'
+         + '<div class="альбом">' + куски + '</div>';
+  }
+  if (альбом.length === 1) файл = файл || альбом[0];
   if (файл && /\.(jpe?g|png|gif|webp|avif|bmp|svg)(\?|$)/i.test(файл)) {
     return '<div class="снимок-фон" data-фон="' + CW.безопасно(файл) + '"></div>'
          + '<img class="снимок" alt="" loading="lazy" data-ссылка="'
