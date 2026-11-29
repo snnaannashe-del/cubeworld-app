@@ -11,12 +11,12 @@
      обязана стоять в странице: iOS читает её при добавлении значка. -->
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Лента · CubeWorld</title>
-<link rel="icon" href="icons/favicon.svg?v=20261128-563">
-<link rel="stylesheet" href="shared/style.css?v=20261128-563">
-<link rel="stylesheet" href="shared/window.css?v=20261128-563">
-<link rel="stylesheet" href="shared/account.css?v=20261128-563">
-<script src="shared/theme.js?v=20261128-563"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261128-563">
+<link rel="icon" href="icons/favicon.svg?v=20261128-564">
+<link rel="stylesheet" href="shared/style.css?v=20261128-564">
+<link rel="stylesheet" href="shared/window.css?v=20261128-564">
+<link rel="stylesheet" href="shared/account.css?v=20261128-564">
+<script src="shared/theme.js?v=20261128-564"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261128-564">
 <!--
   ЛЕНТА.
 
@@ -89,9 +89,21 @@
 .об-верх{ display:none; }
 
 /* ── вкладки поверх колонки ──────────────────────────────────────── */
+/* ── НАД ВКЛАДКАМИ НИЧЕГО НЕ ЛЕЖИТ ──
+   v=564. Анна показала стрелкой на тёмную дымку поверх верха кадра:
+   «мне не нравится здесь свечение, это Glow эффект? его нужно убрать
+   и комп и моб версия».
+
+   Это была заливка самой полосы вкладок — linear-gradient от
+   rgba(0,0,0,.78) к прозрачному. Её ставили, чтобы белые «Шортс ·
+   Посты · Рек · Топ» читались на светлом кадре. Теперь заливки нет
+   вовсе: кадр виден сверху донизу.
+
+   Правило одно на обе версии — ширин здесь не два набора, разметка
+   ленты общая. */
 .вкладки{
   position:absolute; top:0; left:0; right:0; z-index:30;
-  background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,0));
+  background:none;
   padding-bottom:14px; transition:transform .28s cubic-bezier(.4,0,.2,1);
 }
 .вкладки.спрятаны{ transform:translateY(-100%); }
@@ -391,20 +403,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261128-563"></script>
-<script src="shared/ui.js?v=20261128-563"></script>
-<script src="shared/смайлы.js?v=20261128-563"></script>
-<script src="shared/лица.js?v=20261128-563"></script>
-<script src="shared/эфир.js?v=20261128-563"></script>
-<script src="shared/icons.js?v=20261128-563"></script>
-<script src="shared/window.js?v=20261128-563"></script>
-<script src="shared/без-копий.js?v=20261128-563"></script>
-<script src="shared/time.js?v=20261128-563"></script>
-<script src="shared/auth.js?v=20261128-563"></script>
-<script src="shared/lang.js?v=20261128-563"></script>
-<script src="shared/account.js?v=20261128-563"></script>
-<script src="shared/shell.js?v=20261128-563"></script>
-<script src="shared/shelf.js?v=20261128-563"></script>
+<script src="shared/api.js?v=20261128-564"></script>
+<script src="shared/ui.js?v=20261128-564"></script>
+<script src="shared/смайлы.js?v=20261128-564"></script>
+<script src="shared/лица.js?v=20261128-564"></script>
+<script src="shared/эфир.js?v=20261128-564"></script>
+<script src="shared/icons.js?v=20261128-564"></script>
+<script src="shared/window.js?v=20261128-564"></script>
+<script src="shared/без-копий.js?v=20261128-564"></script>
+<script src="shared/time.js?v=20261128-564"></script>
+<script src="shared/auth.js?v=20261128-564"></script>
+<script src="shared/lang.js?v=20261128-564"></script>
+<script src="shared/account.js?v=20261128-564"></script>
+<script src="shared/shell.js?v=20261128-564"></script>
+<script src="shared/shelf.js?v=20261128-564"></script>
 <script>
 'use strict';
 
