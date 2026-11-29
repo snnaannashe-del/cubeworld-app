@@ -507,6 +507,7 @@ CW.модаль('редактор', function (данные) {
           запомнить();
           СЛОЙ = СТОЛ.добавитьСлой({
             род: 'наклейка', зн: зн, кегль: 0.16,
+            тон: (CW.смайлы && CW.смайлы.краска && CW.смайлы.краска()) || '',
             x: 0.5, y: 0.5, ш: 0.22, в: 0.18, от: 0, до: СТОЛ.длина() || 10
           });
           ИНСТРУМЕНТ = 'наклейка';
@@ -1274,11 +1275,7 @@ CW.модаль('редактор', function (данные) {
        кнопка написана своим же шрифтом: выбирают глазами, а не по
        названию. */
     var рш = ряд();
-    [['Обычный',     'system-ui, -apple-system, Segoe UI, Roboto, sans-serif'],
-     ['С засечками', 'Georgia, "Times New Roman", serif'],
-     ['Печатный',    '"Courier New", ui-monospace, monospace'],
-     ['Узкий',       '"Arial Narrow", "Haettenschweiler", Impact, sans-serif'],
-     ['Округлый',    '"Comic Sans MS", "Segoe Print", "Bradley Hand", cursive']]
+    ШРИФТЫ
       .forEach(function (ш) {
         var б = кнопка(ш[0], function () {
           СЛОЙ.шрифт = ш[1]; ПОКАЗ.рисовать(); перерисовать();
@@ -1289,8 +1286,7 @@ CW.модаль('редактор', function (данные) {
       });
 
     цветомСлоя('цвет', null, 'Цвет текста');
-    цветомСлоя('фонЦвет', ['none', '#000000', '#ffffff', '#4a9eff', '#4ade80',
-                           '#facc15', '#f87171', '#f472b6'], 'Цвет фона');
+    цветомСлоя('фонЦвет', ['none'].concat(КРАСКИ), 'Цвет фона');
     временемСлоя();
   }
 
@@ -1324,23 +1320,15 @@ CW.модаль('редактор', function (данные) {
   function панельФона() {
     var р = ряд();
     р.className = 'рд-ряд рд-краски';
-    var свой = документ.createElement('label');
-    свой.className = 'рд-цвет рд-цвет-свой';
-    свой.title = Т('Свой цвет');
-    var пип = документ.createElement('input');
-    пип.type = 'color';
-    пип.value = СТОЛ.фон || '#000000';
-    пип.oninput = function () { СТОЛ.фон = пип.value; ПОКАЗ.рисовать(); };
-    свой.appendChild(пип);
-    р.appendChild(свой);
+    р.appendChild(радугой(
+      function () { return СТОЛ.фон; },
+      function (ц) { СТОЛ.фон = ц; ПОКАЗ.рисовать(); }));
     [
-      { ц: '#000000', имя: 'Чёрный' },
-      { ц: '#ffffff', имя: 'Белый' },
-      { ц: '#12151c', имя: 'Ночь' },
-      { ц: '#2a6cf0', имя: 'Синий' },
-      { ц: '#f2c94c', имя: 'Жёлтый' },
-      { ц: '#e85d75', имя: 'Розовый' },
-      { ц: '#3ecf8e', имя: 'Зелёный' }
+      { ц: '#4a9eff', имя: 'Синий' },
+      { ц: '#4ade80', имя: 'Зелёный' },
+      { ц: '#facc15', имя: 'Жёлтый' },
+      { ц: '#f87171', имя: 'Красный' },
+      { ц: '#f472b6', имя: 'Розовый' }
     ].forEach(function (ф) {
       var б = документ.createElement('button');
       б.type = 'button';
@@ -1621,6 +1609,80 @@ CW.модаль('редактор', function (данные) {
      v=594: тем же рядом выбирается цвет подложки под подписью —
      Анна: «у текста есть цвет текста, такое же меню должно быть на
      цвет фона». Поле говорит, что красим: 'цвет' или 'фонЦвет'. */
+  /* ── РАДУЖНЫЙ КРУЖОК ОТКРЫВАЕТ НАШУ ПАЛИТРУ ──
+     v=596. Анна: «при нажатии на первую — наша форма». Браузерное
+     окошко выбора цвета у каждой системы своё и к нашему окну не
+     относится; наша палитра (CW.цветОкном из shared/выбор-знака.js)
+     одна на всю программу: квадрат, полоса тона, пипетка, R G B и
+     поле «#». Цвет ложится сразу, по каждому движению. */
+  function радугой(взять, положить) {
+    var б = документ.createElement('button');
+    б.type = 'button';
+    б.className = 'рд-цвет рд-цвет-свой';
+    б.title = Т('Свой цвет');
+    б.onclick = function () {
+      CW.нужен('shared/выбор-знака.js').then(function () {
+        CW.цветОкном({
+          имя: 'палитра-редактора',
+          цвет: взять() || '#4a9eff',
+          меняется: function (ц) { положить(ц); }
+        });
+      }).catch(function () { /* не приехала — кружки на месте */ });
+    };
+    return б;
+  }
+
+  /* Пять ярких красок и радуга: Анна — «тут цветов 5 оставь ярких».
+     Остальное берётся радугой. */
+  var КРАСКИ = ['#4a9eff', '#4ade80', '#facc15', '#f87171', '#f472b6'];
+
+  /* ── ПОЛКА ШРИФТОВ ──
+     v=596. Анна: «шрифтов поставь 20–30, слайдер».
+
+     Своих шрифтов мы не возим: чужой файл в полмегабайта ради одной
+     подписи — плохая плата, да и в готовый ролик он всё равно не
+     попадёт, кадр рисует холст тем, что есть в системе. Поэтому
+     берём то, что стоит на устройствах: у каждой записи несколько
+     запасных имён — первое для Мака, второе для Windows, дальше
+     общий род. Чего в системе нет, то само свалится на следующее
+     имя, и строка всё равно нарисуется.
+
+     Подпись кнопки — имя самого шрифта, написанное этим же шрифтом:
+     так выбирают глазами, а не по названию. */
+  var ШРИФТЫ = [
+    ['Обычный',    'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'],
+    ['Helvetica',  'Helvetica, Arial, sans-serif'],
+    ['Arial',      'Arial, Helvetica, sans-serif'],
+    ['Verdana',    'Verdana, Geneva, sans-serif'],
+    ['Tahoma',     'Tahoma, Geneva, sans-serif'],
+    ['Trebuchet',  '"Trebuchet MS", "Lucida Grande", sans-serif'],
+    ['Calibri',    'Calibri, Candara, sans-serif'],
+    ['Candara',    'Candara, Calibri, sans-serif'],
+    ['Optima',     'Optima, Candara, sans-serif'],
+    ['Futura',     'Futura, "Century Gothic", sans-serif'],
+    ['Gothic',     '"Century Gothic", Futura, sans-serif'],
+    ['Avenir',     'Avenir, "Avenir Next", "Segoe UI", sans-serif'],
+    ['Узкий',      '"Arial Narrow", "Haettenschweiler", Impact, sans-serif'],
+    ['Impact',     'Impact, Haettenschweiler, sans-serif'],
+    ['Georgia',    'Georgia, "Times New Roman", serif'],
+    ['Times',      '"Times New Roman", Times, serif'],
+    ['Palatino',   'Palatino, "Palatino Linotype", "Book Antiqua", serif'],
+    ['Garamond',   'Garamond, "EB Garamond", Georgia, serif'],
+    ['Baskerville', 'Baskerville, "Libre Baskerville", Georgia, serif'],
+    ['Cambria',    'Cambria, Georgia, serif'],
+    ['Bookman',    '"Bookman Old Style", "Bookman", serif'],
+    ['Rockwell',   'Rockwell, "Rockwell Nova", Georgia, serif'],
+    ['Didot',      'Didot, "Bodoni MT", Georgia, serif'],
+    ['Печатный',   '"Courier New", Courier, ui-monospace, monospace'],
+    ['Consolas',   'Consolas, "Lucida Console", monospace'],
+    ['Menlo',      'Menlo, Monaco, Consolas, monospace'],
+    ['Округлый',   '"Comic Sans MS", "Segoe Print", "Bradley Hand", cursive'],
+    ['Script',     '"Brush Script MT", "Segoe Script", "Snell Roundhand", cursive'],
+    ['Chalk',      '"Chalkboard SE", "Comic Sans MS", cursive'],
+    ['Copperplate', 'Copperplate, "Copperplate Gothic Light", fantasy'],
+    ['Papyrus',    'Papyrus, fantasy']
+  ];
+
   function цветомСлоя(поле, цвета, подпись) {
     if (!СЛОЙ) return;
     поле = поле || 'цвет';
@@ -1633,17 +1695,14 @@ CW.модаль('редактор', function (данные) {
     }
     var р = документ.createElement('div');
     р.className = 'рд-ряд рд-краски';
-    var свой = документ.createElement('label');
-    свой.className = 'рд-цвет рд-цвет-свой';
-    свой.title = Т('Свой цвет');
-    var пип = документ.createElement('input');
-    пип.type = 'color';
-    пип.value = СЛОЙ[поле] || '#ffffff';
-    пип.oninput = function () { СЛОЙ[поле] = пип.value; ПОКАЗ.рисовать(); };
-    свой.appendChild(пип);
-    р.appendChild(свой);
-    (цвета || ['#ffffff', '#111111', '#4a9eff', '#4ade80',
-               '#facc15', '#f87171', '#f472b6'])
+    р.appendChild(радугой(
+      function () { return СЛОЙ && СЛОЙ[поле]; },
+      function (ц) {
+        if (!СЛОЙ) return;
+        СЛОЙ[поле] = ц;
+        ПОКАЗ.рисовать();
+      }));
+    (цвета || КРАСКИ)
       .forEach(function (ц) {
         var б = документ.createElement('button');
         б.type = 'button';
