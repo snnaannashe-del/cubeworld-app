@@ -740,8 +740,24 @@
 }
 .вх-имя{ font-size:1.3rem; font-weight:650; margin-top:16px; }
 .вх-что{ font-size:0.9rem; color:var(--текст3); margin-top:6px; }
+/* v=609: большой пары кнопок в окне входящего больше нет — ответ и
+   отказ стоят значками в шапке. Правило оставлено на случай, если
+   ряд вернут: пустого места от него не остаётся. */
 .вх-ряд{ display:flex; gap:12px; justify-content:center; padding:18px 20px 24px; }
 .вх-ряд .кнопка{ min-width:130px; }
+/* Галка «ответить» зелёная, а не синяя: отвечают не «главным
+   действием окна», а трубкой, и цвет у неё телефонный. */
+.ок-подложка[data-окно="входящий"] .ок-кн.горит{
+  background:#2fb457; border-color:#2fb457; color:#fff;
+}
+.ок-подложка[data-окно="входящий"] .ок-кн.горит:hover{ background:#27a04c; }
+/* Отказ — залитый красный кругляш, парой к зелёному: два значка
+   одного веса читаются как «да» и «нет», а не как действие и
+   мелочь рядом. */
+.ок-подложка[data-окно="входящий"] .ок-кн.опасная{
+  background:var(--красный); border-color:var(--красный); color:#fff;
+}
+.ок-подложка[data-окно="входящий"] .ок-кн.опасная:hover{ filter:brightness(.92); }
 
 /* ── ряд кнопок ──────────────────────────────────────────────────
    Трубка крупнее и красная: её ищут в спешке, и она не должна быть
@@ -770,6 +786,13 @@
 }
 .зв-пвремя{ font-variant-numeric:tabular-nums; color:var(--синий); }
 .зв-пимя{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:36vw; }
+/* Имя в полоске — кнопка, но выглядит текстом: это дверь обратно в
+   окно, а не ещё одно действие рядом с двумя настоящими. */
+.зв-пдверь{
+  border:none; background:none; color:#fff; font:inherit; cursor:pointer;
+  padding:0; text-align:left;
+}
+.зв-пдверь:hover{ text-decoration:underline; }
 .зв-пкн{
   flex:0 0 auto; padding:5px 11px; border-radius:999px; cursor:pointer;
   border:1px solid rgba(255,255,255,.30); background:rgba(255,255,255,.08);
