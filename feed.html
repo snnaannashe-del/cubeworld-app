@@ -11,12 +11,12 @@
      обязана стоять в странице: iOS читает её при добавлении значка. -->
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Лента · CubeWorld</title>
-<link rel="icon" href="icons/favicon.svg?v=20261129-611">
-<link rel="stylesheet" href="shared/style.css?v=20261129-611">
-<link rel="stylesheet" href="shared/window.css?v=20261129-611">
-<link rel="stylesheet" href="shared/account.css?v=20261129-611">
-<script src="shared/theme.js?v=20261129-611"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261129-611">
+<link rel="icon" href="icons/favicon.svg?v=20261129-612">
+<link rel="stylesheet" href="shared/style.css?v=20261129-612">
+<link rel="stylesheet" href="shared/window.css?v=20261129-612">
+<link rel="stylesheet" href="shared/account.css?v=20261129-612">
+<script src="shared/theme.js?v=20261129-612"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261129-612">
 <!--
   ЛЕНТА.
 
@@ -439,20 +439,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261129-611"></script>
-<script src="shared/ui.js?v=20261129-611"></script>
-<script src="shared/смайлы.js?v=20261129-611"></script>
-<script src="shared/лица.js?v=20261129-611"></script>
-<script src="shared/эфир.js?v=20261129-611"></script>
-<script src="shared/icons.js?v=20261129-611"></script>
-<script src="shared/window.js?v=20261129-611"></script>
-<script src="shared/без-копий.js?v=20261129-611"></script>
-<script src="shared/time.js?v=20261129-611"></script>
-<script src="shared/auth.js?v=20261129-611"></script>
-<script src="shared/lang.js?v=20261129-611"></script>
-<script src="shared/account.js?v=20261129-611"></script>
-<script src="shared/shell.js?v=20261129-611"></script>
-<script src="shared/shelf.js?v=20261129-611"></script>
+<script src="shared/api.js?v=20261129-612"></script>
+<script src="shared/ui.js?v=20261129-612"></script>
+<script src="shared/смайлы.js?v=20261129-612"></script>
+<script src="shared/лица.js?v=20261129-612"></script>
+<script src="shared/эфир.js?v=20261129-612"></script>
+<script src="shared/icons.js?v=20261129-612"></script>
+<script src="shared/window.js?v=20261129-612"></script>
+<script src="shared/без-копий.js?v=20261129-612"></script>
+<script src="shared/time.js?v=20261129-612"></script>
+<script src="shared/auth.js?v=20261129-612"></script>
+<script src="shared/lang.js?v=20261129-612"></script>
+<script src="shared/account.js?v=20261129-612"></script>
+<script src="shared/shell.js?v=20261129-612"></script>
+<script src="shared/shelf.js?v=20261129-612"></script>
 <script>
 'use strict';
 
@@ -1249,15 +1249,10 @@ function сделатьКадр(п) {
    это — значит ссылка правда мёртвая, и тогда говорим прямо. Для
    mp4 ничего не меняется: ошибки нет — нет и запасного пути. */
 function запасныйПуть(кадр, ролик) {
-  var а = ролик.currentSrc || ролик.src || '';
-  if (ролик.dataset.запас === 'да' || !а) { роликНеОткрылся(кадр); return; }
-  if (!/^https?:/i.test(а) || (CW.адрес && а.indexOf(CW.адрес) === 0)) {
-    роликНеОткрылся(кадр); return;
-  }
-  var м = а.replace(/#.*$/, '').match(/^https?:\/\/[^/]+\/(.+)$/);
-  if (!м) { роликНеОткрылся(кадр); return; }
+  var свой = CW.свойПуть ? CW.свойПуть(ролик.currentSrc || ролик.src) : '';
+  if (!свой || ролик.dataset.запас === 'да') { роликНеОткрылся(кадр); return; }
   ролик.dataset.запас = 'да';
-  ролик.src = (CW.адрес || '') + '/media/' + м[1] + '#t=0.001';
+  ролик.src = свой + '#t=0.001';
   ролик.load();
 }
 
