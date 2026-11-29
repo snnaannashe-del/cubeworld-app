@@ -11,12 +11,12 @@
      обязана стоять в странице: iOS читает её при добавлении значка. -->
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Мир · CubeWorld</title>
-<link rel="icon" href="icons/favicon.svg?v=20261128-568">
+<link rel="icon" href="icons/favicon.svg?v=20261128-569">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261128-568">
-<link rel="stylesheet" href="shared/window.css?v=20261128-568">
-<link rel="stylesheet" href="shared/account.css?v=20261128-568">
-<script src="shared/theme.js?v=20261128-568"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261128-569">
+<link rel="stylesheet" href="shared/window.css?v=20261128-569">
+<link rel="stylesheet" href="shared/account.css?v=20261128-569">
+<script src="shared/theme.js?v=20261128-569"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -71,6 +71,31 @@ html[data-камера="да"] .верх{
 }
 html[data-камера="да"] .состояние{ background:rgba(8,8,30,.34); }
 
+/* ── НА ТЕЛЕФОНЕ ПОЛОСА МИРА ПОД КАМЕРОЙ ГЛУХАЯ ──
+   v=569. Анна: «та странице world тоже самое». Снимок мира в режиме
+   камеры: от верха экрана до низа полосы идёт та же растяжка, что
+   была в чатах, — 6 · 15 · 18 · 22 · 24 · 35 и дальше ровно 50,
+   картинка комнаты.
+
+   Это подушка iOS 26 (см. shared/shell.css, то же правило для
+   .об-верх): система размывает то, что лежит у верхнего края, и
+   кладёт сверху матовое стекло. Полоса мира прозрачна на 62 сотых —
+   размывать есть что, подушку видно.
+
+   На телефоне красим её глухим --т-фон. Деление на три плотности из
+   541-й остаётся там, где подушки нет: на настольном экране полоса
+   по-прежнему rgba(5,5,24,.62), и сквозь неё видна камера.
+
+   sticky — для правил WebKit: он засчитывает только закреплённый
+   слой во всю ширину. Полоса и так стоит первой в столбце, видом это
+   не меняет ничего. */
+@media (max-width:980px){
+  html[data-камера="да"] .верх{
+    position:sticky; top:0;
+    background:var(--т-фон);
+  }
+}
+
 /* ── верхняя полоса ──────────────────────────────────────────────── */
 /* Отступы и промежуток — те же, что в полосе разделов (shell.css):
    человек переходит из мира в ленту и обратно, и надпись с кружком не
@@ -81,7 +106,17 @@ html[data-камера="да"] .состояние{ background:rgba(8,8,30,.34);
   padding-top:env(safe-area-inset-top); box-sizing:content-box;
   /* Размытия подложки нет нарочно: оно давало тень под полоской с
      часами. Подробности — shared/shell.css, .об-верх. */
-  background:rgba(5,5,24,.92);
+  /* ── КРАСКА ТА ЖЕ, ЧТО У ПОЛОСЫ РАЗДЕЛОВ ──
+     v=569. Анна: «там и цвет щас не тот стоит, я заметил». И правда:
+     мир держал свою краску rgba(5,5,24,.92) — она синее и светлее
+     общей. На одном экране это видно сразу: полоса под часами
+     #01010c, а под ней полоса мира с синевой.
+
+     Берём ту же переменную, какой закрашена полоса разделов в
+     оболочке, --т-полоса-цвет (rgba(1,1,12,.95)). Имя тёмное
+     нарочно: мир — тёмное пятно, небо светлым не бывает, и полоса
+     над ним остаётся тёмной в любой теме, как было. */
+  background:var(--т-полоса-цвет);
   border-bottom:1px solid rgba(255,255,255,.07);
 }
 .знак-мира{ font-weight:800; font-size:1.0667rem; letter-spacing:-.4px; white-space:nowrap; }
@@ -427,21 +462,21 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261128-568"></script>
-<script src="shared/ui.js?v=20261128-568"></script>
-<script src="shared/смайлы.js?v=20261128-568"></script>
-<script src="shared/лица.js?v=20261128-568"></script>
-<script src="shared/эфир.js?v=20261128-568"></script>
-<script src="shared/icons.js?v=20261128-568"></script>
-<script src="shared/window.js?v=20261128-568"></script>
-<script src="shared/без-копий.js?v=20261128-568"></script>
-<script src="shared/time.js?v=20261128-568"></script>
-<script src="shared/auth.js?v=20261128-568"></script>
-<script src="shared/lang.js?v=20261128-568"></script>
-<script src="shared/account.js?v=20261128-568"></script>
-<script src="shared/формы.js?v=20261128-568"></script>
-<script src="shared/игра.js?v=20261128-568"></script>
-<script src="shared/персонаж.js?v=20261128-568"></script>
+<script src="shared/api.js?v=20261128-569"></script>
+<script src="shared/ui.js?v=20261128-569"></script>
+<script src="shared/смайлы.js?v=20261128-569"></script>
+<script src="shared/лица.js?v=20261128-569"></script>
+<script src="shared/эфир.js?v=20261128-569"></script>
+<script src="shared/icons.js?v=20261128-569"></script>
+<script src="shared/window.js?v=20261128-569"></script>
+<script src="shared/без-копий.js?v=20261128-569"></script>
+<script src="shared/time.js?v=20261128-569"></script>
+<script src="shared/auth.js?v=20261128-569"></script>
+<script src="shared/lang.js?v=20261128-569"></script>
+<script src="shared/account.js?v=20261128-569"></script>
+<script src="shared/формы.js?v=20261128-569"></script>
+<script src="shared/игра.js?v=20261128-569"></script>
+<script src="shared/персонаж.js?v=20261128-569"></script>
 <script>
 'use strict';
 
