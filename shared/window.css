@@ -4675,8 +4675,15 @@ canvas.фл-клетка{
 [data-окно="редактор"] .рд-низ-слой{
   position:absolute; left:0; right:0; bottom:0; z-index:2;
   display:flex; flex-direction:column; min-height:0;
-  padding:0 14px 12px;
-  background:linear-gradient(0deg, rgba(3,4,10,.92) 55%, rgba(3,4,10,0));
+  /* v=591: Анна — «самый нижний блок опусти ещё ниже, там места
+     много». Снизу остаётся ровно столько, чтобы ряд не лип к
+     скруглению окна. */
+  padding:0 14px 3px;
+  /* v=591: панель инструмента теперь лежит прямо на картинке, без
+     своей коробки — значит читаемость её подписей держит эта тень.
+     Поэтому тёмное поднято выше и гаснет не сразу. */
+  background:linear-gradient(0deg, rgba(3,4,10,.94) 58%,
+                                   rgba(3,4,10,.62) 82%, rgba(3,4,10,0));
   pointer-events:none;
 }
 [data-окно="редактор"] .рд-низ-слой > *{ pointer-events:auto; }
@@ -4718,7 +4725,12 @@ canvas.фл-клетка{
 /* ── НИЖНИЕ ПОЛКИ ──
    Отделены чертой: выше - ролик и дорожка, ниже - чем их править. */
 .рд-низполки{
-  flex:0 0 auto; margin-top:6px; padding-top:6px; border-top:1px solid var(--край);
+  /* v=591: «разделитель протянуть до конца полосы». Слой держит по
+     14 точек отступа с боков ради управления, а черта должна идти
+     от края до края окна — поэтому ряд выходит за отступы слоя на
+     те же 14 точек и возвращает их себе внутрь. */
+  flex:0 0 auto; margin:5px -14px 0; padding:5px 14px 0;
+  border-top:1px solid var(--край);
   display:flex; align-items:center; gap:10px;
 }
 .рд-назад-ряд{ display:flex; align-items:center; gap:8px; flex:0 0 auto; }
@@ -4732,7 +4744,9 @@ canvas.фл-клетка{
 .рд-ряд-имя{ font-size:0.7333rem; color:var(--текст3); white-space:nowrap; }
 
 /* ── часы и ползунок ── */
-.рд-часы{ flex:0 0 auto; display:flex; align-items:center; gap:8px; margin-top:2px; }
+/* v=591: часы с бегунком стоят последней строкой перед чертой, а
+   линейка с подписями 0:02 - 0:04 убрана совсем. */
+.рд-часы{ flex:0 0 auto; display:flex; align-items:center; gap:8px; margin:4px 0 0; }
 .рд-пуск{
   width:28px; height:28px; flex:0 0 28px; display:grid; place-items:center;
   border:none; border-radius:50%; cursor:pointer;
@@ -4747,19 +4761,30 @@ canvas.фл-клетка{
    Один ряд с прокруткой вбок: десять инструментов в столбик съели бы
    всё окно, а в ряд они листаются пальцем, как в монтажных на
    телефоне. */
+/* v=591: «сделай этот блок 5 ровно, чтобы стояли по умолчанию и
+   можно было листать слайдер, а не так, что кусок шестого видно».
+   Каждая полка — ровно пятая часть ряда, без промежутков, и ряд
+   прилипает к границам полок: сколько ни листай, с краю всегда
+   стоит целая полка, а не обрезанная. */
 .рд-полки{
-  display:flex; gap:6px; overflow-x:auto; overflow-y:hidden;
-  scrollbar-width:none; padding-bottom:2px;
+  display:flex; gap:0; overflow-x:auto; overflow-y:hidden;
+  scrollbar-width:none; padding-bottom:1px;
+  scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
 }
 .рд-полки::-webkit-scrollbar{ display:none; }
 .рд-полка{
-  flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:4px;
-  padding:7px 9px; cursor:pointer; min-width:64px;
+  flex:0 0 20%; scroll-snap-align:start;
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  padding:7px 4px; cursor:pointer; min-width:0;
   border:1px solid transparent; border-radius:11px;
   background:none; color:var(--текст2); font-size:0.7rem;
   transition:background .13s ease, color .13s ease, transform .1s ease;
 }
-.рд-полка svg{ width:17px; height:17px; }
+.рд-полка svg{ width:17px; height:17px; flex:0 0 auto; }
+/* Подпись длиннее полки не раздвигает её, а укорачивается: иначе
+   «Кадр в кадре» сломало бы счёт пяти. */
+.рд-полка span{ max-width:100%; overflow:hidden; text-overflow:ellipsis;
+  white-space:nowrap; }
 .рд-полка:hover{ background:var(--поле); color:var(--текст); }
 .рд-полка:active{ background:var(--край); transform:scale(.95); }
 .рд-полка.опасная{ color:var(--красный); }
@@ -4770,12 +4795,48 @@ canvas.фл-клетка{
 .рд-панель{
   /* Высота панели - по содержимому: держать под неё сто с лишним
      точек впустую значит отнимать их у кадра, ради которого окно и
-     открыли. Больше трети окна панель не займёт, дальше прокрутка. */
-  flex:0 1 auto; max-height:34%; overflow-y:auto;
-  padding:10px; border:1px solid var(--край);
-  border-radius:12px; background:var(--поле);
-  display:flex; flex-direction:column; gap:9px;
+     открыли. Больше трети окна панель не займёт, дальше прокрутка.
+
+     v=591. Анна про заливку этой панели: «ужасно выглядит, я бы
+     там сделала прозрачно и аккуратные тонкие по высоте окна».
+     Коробки с заливкой и рамкой больше нет: панель лежит прямо на
+     картинке, её держит общая тень нижнего слоя, а сами поля стали
+     ниже и светлее — тонкой плёнкой поверх кадра, а не вырезанным
+     из окна прямоугольником. */
+  flex:0 1 auto; max-height:32%; overflow-y:auto;
+  padding:2px 0 6px; border:none; background:none;
+  display:flex; flex-direction:column; gap:7px;
 }
+/* Поля внутри панели: светлая плёнка поверх картинки. Слой под ними
+   всегда тёмный - и в светлом оформлении тоже, - поэтому тут белая
+   прозрачность, а не цвет темы. */
+[data-окно="редактор"] .рд-панель .рд-строка input[type=text],
+[data-окно="редактор"] .рд-панель .рд-строчки,
+[data-окно="редактор"] .рд-панель .рд-пипетка{
+  /* Стекло, а не вырезанный прямоугольник: сквозь поле видно кадр,
+     но белые буквы читаются и на светлом кадре. Светлая плёнка тут
+     не годится — на жёлтом или белом кадре подпись в ней тонет. */
+  background:rgba(3,4,10,.46); border-color:rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px);
+  color:#fff;
+}
+[data-окно="редактор"] .рд-панель .рд-строка input[type=text]{
+  padding:6px 10px; font-size:0.82rem; border-radius:9px;
+}
+[data-окно="редактор"] .рд-панель .рд-строчки{
+  min-height:46px; padding:6px 10px; font-size:0.8rem; line-height:1.45;
+  border-radius:9px;
+}
+[data-окно="редактор"] .рд-панель .рд-строка{ gap:3px; }
+[data-окно="редактор"] .рд-панель .рд-строка > label,
+[data-окно="редактор"] .рд-панель .рд-подсказ{
+  /* Подписи лежат прямо на кадре — тень держит их читаемыми и на
+     белом кадре, где одной тени слоя мало. */
+  text-shadow:0 1px 3px rgba(0,0,0,.85);
+}
+[data-окно="редактор"] .рд-панель .рд-строка > label{ font-size:0.65rem; }
+[data-окно="редактор"] .рд-панель .рд-кн{ padding:5px 10px; font-size:0.76rem; }
+[data-окно="редактор"] .рд-панель .рд-подсказ{ font-size:0.7rem; }
 .рд-панель::-webkit-scrollbar{ width:6px; }
 .рд-панель::-webkit-scrollbar-thumb{ background:var(--край); border-radius:3px; }
 .рд-панель.свёрнута{
