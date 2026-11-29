@@ -440,9 +440,50 @@ CW.модаль('create-post', function (данные) {
          не пускает, поэтому muted обязателен, а не для красоты. */
       в.muted = true; в.playsInline = true; в.loop = true;
       в.autoplay = true; в.preload = 'auto';
+      /* ── РОЛИК С ТЕЛЕФОНА (.mov) В ОКОШКЕ ──
+         v=590. Измерено в боевом браузере: тот же файл .mov зона
+         доставки отдаёт так, что браузер его не берёт (ошибка 4),
+         а наш сервер — берёт и играет (video/quicktime, 4.9 с).
+         Поэтому на ошибке пробуем тот же файл своими силами, один
+         раз. Для mp4 и картинок ничего не меняется: ошибки нет —
+         нет и запасного пути. */
+      в.addEventListener('error', function () {
+        if (в.dataset.запас === 'да') return;
+        var а = CW.файл(адрес);
+        if (!/^https?:/i.test(а) || (CW.адрес && а.indexOf(CW.адрес) === 0)) return;
+        var м = а.match(/^https?:\/\/[^/]+\/(.+)$/);
+        if (!м) return;
+        в.dataset.запас = 'да';
+        в.src = (CW.адрес || '') + '/media/' + м[1];
+        в.load();
+      });
       слот.appendChild(в);
-      var пуск = в.play();
-      if (пуск && пуск.catch) пуск.catch(function () { /* не дали — не беда */ });
+      /* ── РОЛИК ИЗ РЕДАКТОРА КРУТИТСЯ ТОЖЕ ──
+         v=589. Собранный в браузере ролик приходит без длины
+         (duration = Infinity), и такой ролик не играет по кругу:
+         в окошке стоял неподвижный кадр. Заставляем браузер
+         досчитать длину — перемоткой далеко за конец — и только
+         потом запускаем. */
+      var пустить = function () {
+        var пуск = в.play();
+        if (пуск && пуск.catch) пуск.catch(function () { /* не дали — не беда */ });
+      };
+      в.addEventListener('loadedmetadata', function () {
+        if (isFinite(в.duration) && в.duration > 0) { пустить(); return; }
+        var готово = false;
+        var шаг = function () {
+          if (готово || !isFinite(в.duration) || !(в.duration > 0)) return;
+          готово = true;
+          в.removeEventListener('durationchange', шаг);
+          в.removeEventListener('timeupdate', шаг);
+          try { в.currentTime = 0; } catch (е) {}
+          пустить();
+        };
+        в.addEventListener('durationchange', шаг);
+        в.addEventListener('timeupdate', шаг);
+        try { в.currentTime = 1e7; } catch (е) { пустить(); }
+      }, { once: true });
+      пустить();
     } else if (ключ === 'обложка') {
       обложка = адрес;
       var к = document.createElement('img');
