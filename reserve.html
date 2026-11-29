@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<title>Резерв · CubeWorld</title>
+<link rel="icon" href="icons/favicon.svg?v=20261129-613">
+<link rel="stylesheet" href="shared/style.css?v=20261129-613">
+<script src="shared/theme.js?v=20261129-613"></script>
+<!--
+  РЕЗЕРВ ПЛОЩАДКИ — служебная страница.
+
+  Половина каждого подарка и каждых чаевых остаётся площадке
+  (сервер: transfer_cube_split, доля 50%). Эта половина не ложится
+  никому на счёт: у неё своя книга, строка за строкой, и сумма
+  резерва — это всегда сумма книги.
+
+  Страница не стоит ни в одном меню и не ищется: её открывают по
+  адресу. Дверь — ключ администратора (ADMIN_SECRET), тот же, что у
+  очереди выплат. Ключ живёт только в памяти вкладки: закрыл —
+  забылся. В программе он не хранится и в коде его нет.
+
+  ЧЕГО ЗДЕСЬ НЕТ НАРОЧНО. Отправки денег. Заявка на вывод здесь
+  только записывается; настоящий перевод делает человек руками в
+  NOWPayments, а потом отмечает заявку отправленной. Ключи платёжной
+  службы в программу не попадают — ни в эту страницу, ни на сервер
+  браузера.
+-->
+<style>
+body{ margin:0; font-family:var(--шрифт); background:var(--фон); color:var(--текст); }
+.об{ max-width:980px; margin:0 auto; padding:22px 16px 60px; }
+h1{ font-size:1.3333rem; margin:0 0 4px; }
+.под{ color:var(--текст3); font-size:0.8667rem; margin:0 0 20px; }
+.карта{
+  border:1px solid var(--край); border-radius:16px; padding:16px;
+  background:var(--поле); margin-bottom:14px;
+}
+.сумма{ font-size:2rem; font-weight:800; }
+.сумма span{ font-size:0.9333rem; font-weight:600; color:var(--текст3); margin-inline-start:6px; }
+label{ display:block; font-size:0.8rem; color:var(--текст3); margin:10px 0 4px; }
+input{
+  width:100%; box-sizing:border-box; padding:10px 12px; border-radius:11px;
+  border:1px solid var(--край); background:var(--фон); color:var(--текст);
+  font-family:var(--шрифт); font-size:0.9333rem;
+}
+button{
+  padding:10px 16px; border-radius:11px; border:1px solid var(--край);
+  background:none; color:var(--текст); font-family:var(--шрифт);
+  font-size:0.8667rem; cursor:pointer;
+}
+button.главная{ background:var(--синий); border-color:var(--синий); color:#fff; }
+button.опасная{ color:var(--красный); border-color:rgba(255,59,48,.4); }
+.ряд{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.сетка{ display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; }
+table{ width:100%; border-collapse:collapse; font-size:0.8rem; }
+th,td{ text-align:start; padding:7px 8px; border-bottom:1px solid var(--край); }
+th{ color:var(--текст3); font-weight:600; }
+.плюс{ color:#4ade80; }
+.минус{ color:var(--красный); }
+.беда{ color:var(--красный); font-size:0.8667rem; margin-top:8px; }
+.тихо{ color:var(--текст3); font-size:0.8rem; }
+</style>
+</head>
+<body>
+<div class="об" id="об"></div>
+
+<script src="shared/api.js?v=20261129-613"></script>
+<script src="shared/lang.js?v=20261129-613"></script>
+<script>
+'use strict';
+(function () {
+  var об = document.getElementById('об');
+  var КЛЮЧ = '';
+  try { КЛЮЧ = sessionStorage.getItem('cw_админ') || ''; } catch (е) { КЛЮЧ = ''; }
+
+  рисовать();
+
+  function рисовать() {
+    if (!КЛЮЧ) { дверь(); return; }
+    об.innerHTML = '<h1>Резерв площадки</h1>'
+                 + '<p class="под">Половина каждого подарка и каждых чаевых.</p>'
+                 + '<div class="карта" id="итог">смотрю…</div>'
+                 + '<div class="карта" id="вывод"></div>'
+                 + '<div class="карта" id="заявки"></div>'
+                 + '<div class="карта" id="книга"></div>';
+    спросить();
+  }
+
+  function дверь() {
+    об.innerHTML = '<h1>Резерв площадки</h1>'
+                 + '<p class="под">Служебная страница. Нужен ключ администратора.</p>'
+                 + '<div class="карта">'
+                 + '<label>Ключ администратора</label>'
+                 + '<input id="кл" type="password" autocomplete="off">'
+                 + '<div class="ряд" style="margin-top:12px">'
+                 + '<button class="главная" id="войти">Войти</button></div>'
+                 + '<div class="беда" id="беда" hidden></div></div>';
+    document.getElementById('войти').onclick = function () {
+      КЛЮЧ = document.getElementById('кл').value.trim();
+      if (!КЛЮЧ) return;
+      try { sessionStorage.setItem('cw_админ', КЛЮЧ); } catch (е) {}
+      рисовать();
+    };
+  }
+
+  function спросить() {
+    fetch(CW.адрес + '/admin/reserve', { headers: { 'X-Admin-Secret': КЛЮЧ } })
+      .then(function (о) {
+        if (о.status === 403) {
+          КЛЮЧ = '';
+          try { sessionStorage.removeItem('cw_админ'); } catch (е) {}
+          дверь();
+          var б = document.getElementById('беда');
+          if (б) { б.hidden = false; б.textContent = 'Ключ не подошёл.'; }
+          return null;
+        }
+        return о.json();
+      })
+      .then(function (д) { if (д) показать(д); })
+      .catch(function () {
+        var у = document.getElementById('итог');
+        if (у) у.innerHTML = '<div class="беда">Сервер не ответил.</div>';
+      });
+  }
+
+  function деньги(ч) { return (Math.round(Number(ч || 0) * 100) / 100).toFixed(2); }
+  function безопасно(с) {
+    return String(с == null ? '' : с).replace(/[&<>"']/g, function (з) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[з];
+    });
+  }
+
+  function показать(д) {
+    var итог = document.getElementById('итог');
+    итог.innerHTML = '<div class="сумма">' + деньги(д.total) + '<span>CUBE</span></div>'
+      + '<div class="тихо">доля площадки: ' + Math.round((d_доля(д)) * 100) + '% с каждого подарка</div>'
+      + '<div class="сетка" style="margin-top:14px">' + (д.sources || []).map(function (и) {
+          return '<div><div class="тихо">' + безопасно(и.source || '—') + ' · за 30 дней</div>'
+               + '<div style="font-weight:700">' + деньги(и.s) + ' CUBE</div>'
+               + '<div class="тихо">' + (и.n || 0) + ' шт.</div></div>';
+        }).join('') + '</div>';
+
+    var вывод = document.getElementById('вывод');
+    вывод.innerHTML = '<b>Вывести</b>'
+      + '<div class="сетка">'
+      + '<div><label>Сколько CUBE</label><input id="в-сумма" inputmode="decimal"></div>'
+      + '<div><label>Монета</label><input id="в-монета" placeholder="USDT"></div>'
+      + '<div><label>Сеть</label><input id="в-сеть" placeholder="TRX"></div>'
+      + '</div>'
+      + '<label>Адрес кошелька</label><input id="в-адрес" autocomplete="off">'
+      + '<div class="ряд" style="margin-top:12px">'
+      + '<button class="главная" id="в-дать">Записать заявку</button>'
+      + '<span class="тихо">Деньги отправляются руками в NOWPayments, потом отметь «Отправлено».</span>'
+      + '</div><div class="беда" id="в-беда" hidden></div>';
+    document.getElementById('в-дать').onclick = заявку;
+
+    var заявки = document.getElementById('заявки');
+    заявки.innerHTML = '<b>Заявки на вывод</b>' + (!(д.payouts || []).length
+      ? '<div class="тихо" style="margin-top:8px">Пока ни одной.</div>'
+      : '<table><tr><th>№</th><th>CUBE</th><th>Куда</th><th>Состояние</th><th></th></tr>'
+        + д.payouts.map(function (з) {
+            return '<tr><td>' + з.id + '</td><td>' + деньги(з.cube) + '</td>'
+              + '<td>' + безопасно((з.coin || '') + ' ' + (з.net || '')) + '<br>'
+              + '<span class="тихо">' + безопасно(з.address || '') + '</span></td>'
+              + '<td>' + безопасно(з.status || '') + '</td>'
+              + '<td>' + (з.status === 'queued'
+                  ? '<button data-ушло="' + з.id + '">Отправлено</button> '
+                    + '<button class="опасная" data-назад="' + з.id + '">Вернуть</button>'
+                  : '') + '</td></tr>';
+          }).join('') + '</table>');
+    [].slice.call(заявки.querySelectorAll('[data-ушло]')).forEach(function (б) {
+      б.onclick = function () { закрыть(б.getAttribute('data-ушло'), 'sent'); };
+    });
+    [].slice.call(заявки.querySelectorAll('[data-назад]')).forEach(function (б) {
+      б.onclick = function () { закрыть(б.getAttribute('data-назад'), 'refund'); };
+    });
+
+    var книга = document.getElementById('книга');
+    книга.innerHTML = '<b>Книга резерва</b>'
+      + '<table><tr><th>Когда</th><th>Откуда</th><th>Сумма</th><th>Повод</th></tr>'
+      + (д.rows || []).map(function (с) {
+          var сум = Number(с.amount || 0);
+          return '<tr><td class="тихо">' + безопасно(String(с.created_at || '')) + '</td>'
+            + '<td>' + безопасно(с.source || '') + '</td>'
+            + '<td class="' + (сум < 0 ? 'минус' : 'плюс') + '">'
+            + (сум < 0 ? '' : '+') + деньги(сум) + '</td>'
+            + '<td class="тихо">' + безопасно(с.note || '') + '</td></tr>';
+        }).join('') + '</table>';
+  }
+
+  function d_доля(д) { return Number(д.share != null ? д.share : 0.5); }
+
+  function заявку() {
+    var беда = document.getElementById('в-беда');
+    беда.hidden = true;
+    var тело = {
+      secret: КЛЮЧ,
+      cube: Number(document.getElementById('в-сумма').value.replace(',', '.')) || 0,
+      coin: document.getElementById('в-монета').value.trim(),
+      net: document.getElementById('в-сеть').value.trim(),
+      address: document.getElementById('в-адрес').value.trim()
+    };
+    fetch(CW.адрес + '/admin/reserve/withdraw', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(тело)
+    }).then(function (о) { return о.json().then(function (д) { return { о: о, д: д }; }); })
+      .then(function (р) {
+        if (!р.о.ok) {
+          беда.hidden = false;
+          var м = р.д && р.д.detail;
+          беда.textContent = (м && (м.msg || м.фраза)) || м || 'Заявка не прошла.';
+          return;
+        }
+        спросить();
+      })
+      .catch(function () { беда.hidden = false; беда.textContent = 'Сервер не ответил.'; });
+  }
+
+  function закрыть(ид, что) {
+    fetch(CW.адрес + '/admin/reserve/payouts/' + ид + '/'
+          + (что === 'sent' ? 'sent' : 'refund'), {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ secret: КЛЮЧ })
+    }).then(спросить).catch(спросить);
+  }
+})();
+</script>
+</body>
+</html>
