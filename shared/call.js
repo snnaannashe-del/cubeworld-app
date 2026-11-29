@@ -496,6 +496,7 @@
       экран.classList.add('есть-чужой');
       экран.classList.toggle('многие', Object.keys(ЧУЖИЕ).length > 1);
       экран.classList.toggle('толпа', Object.keys(ЧУЖИЕ).length > 3);
+      экран.classList.toggle('полно', Object.keys(ЧУЖИЕ).length > 8);
       сказатьСостояние('');
       return ч;
     }
@@ -509,6 +510,7 @@
       экран.classList.toggle('есть-чужой', сколько > 0);
       экран.classList.toggle('многие', сколько > 1);
       экран.classList.toggle('толпа', сколько > 3);
+      экран.classList.toggle('полно', сколько > 8);
       return сколько;
     }
 
