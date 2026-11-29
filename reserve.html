@@ -10,9 +10,9 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261130-615">
-<link rel="stylesheet" href="shared/style.css?v=20261130-615">
-<script src="shared/theme.js?v=20261130-615"></script>
+<link rel="icon" href="icons/favicon.svg?v=20261130-616">
+<link rel="stylesheet" href="shared/style.css?v=20261130-616">
+<script src="shared/theme.js?v=20261130-616"></script>
 <!--
   РЕЗЕРВ ПЛОЩАДКИ — служебная страница.
 
@@ -70,8 +70,8 @@ th{ color:var(--текст3); font-weight:600; }
 <body>
 <div class="об" id="об"></div>
 
-<script src="shared/api.js?v=20261130-615"></script>
-<script src="shared/lang.js?v=20261130-615"></script>
+<script src="shared/api.js?v=20261130-616"></script>
+<script src="shared/lang.js?v=20261130-616"></script>
 <script>
 'use strict';
 (function () {
@@ -88,6 +88,7 @@ th{ color:var(--текст3); font-weight:600; }
                  + '<div class="карта" id="итог">смотрю…</div>'
                  + '<div class="карта" id="вывод"></div>'
                  + '<div class="карта" id="заявки"></div>'
+                 + '<div class="карта" id="обложки"></div>'
                  + '<div class="карта" id="книга"></div>';
     спросить();
   }
@@ -181,6 +182,15 @@ th{ color:var(--текст3); font-weight:600; }
       б.onclick = function () { закрыть(б.getAttribute('data-назад'), 'refund'); };
     });
 
+    var обл = document.getElementById('обложки');
+    обл.innerHTML = '<b>Обложки старым роликам</b>'
+      + '<div class="тихо" style="margin:6px 0 10px">Записи без обложки лента'
+      + ' показывает чёрным прямоугольником, пока браузер не скачает начало'
+      + ' ролика. Кнопка снимает им первый кадр — по двадцать записей за раз.</div>'
+      + '<div class="ряд"><button id="об-дать">Сделать обложки</button>'
+      + '<span class="тихо" id="об-итог"></span></div>';
+    document.getElementById('об-дать').onclick = обложки;
+
     var книга = document.getElementById('книга');
     книга.innerHTML = '<b>Книга резерва</b>'
       + '<table><tr><th>Когда</th><th>Откуда</th><th>Сумма</th><th>Повод</th></tr>'
@@ -220,6 +230,26 @@ th{ color:var(--текст3); font-weight:600; }
         спросить();
       })
       .catch(function () { беда.hidden = false; беда.textContent = 'Сервер не ответил.'; });
+  }
+
+  function обложки() {
+    var б = document.getElementById('об-дать');
+    var и = document.getElementById('об-итог');
+    б.disabled = true; и.textContent = 'снимаю…';
+    fetch(CW.адрес + '/admin/posters?limit=20', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ secret: КЛЮЧ })
+    }).then(function (о) { return о.json(); })
+      .then(function (д) {
+        б.disabled = false;
+        if (!д || !д.ok) {
+          и.textContent = (д && д.detail && (д.detail.msg || д.detail)) || 'не вышло';
+          return;
+        }
+        и.textContent = 'сделано ' + д['сделано'] + ', мимо ' + д['мимо']
+                      + ', осталось ' + д['осталось'];
+      })
+      .catch(function () { б.disabled = false; и.textContent = 'сервер не ответил'; });
   }
 
   function закрыть(ид, что) {

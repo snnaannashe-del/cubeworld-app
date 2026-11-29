@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261130-615">
-<link rel="stylesheet" href="shared/style.css?v=20261130-615">
-<link rel="stylesheet" href="shared/window.css?v=20261130-615">
-<link rel="stylesheet" href="shared/account.css?v=20261130-615">
-<script src="shared/theme.js?v=20261130-615"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261130-615">
+<link rel="icon" href="icons/favicon.svg?v=20261130-616">
+<link rel="stylesheet" href="shared/style.css?v=20261130-616">
+<link rel="stylesheet" href="shared/window.css?v=20261130-616">
+<link rel="stylesheet" href="shared/account.css?v=20261130-616">
+<script src="shared/theme.js?v=20261130-616"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261130-616">
 <!--
   ЛЕНТА.
 
@@ -460,20 +460,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261130-615"></script>
-<script src="shared/ui.js?v=20261130-615"></script>
-<script src="shared/смайлы.js?v=20261130-615"></script>
-<script src="shared/лица.js?v=20261130-615"></script>
-<script src="shared/эфир.js?v=20261130-615"></script>
-<script src="shared/icons.js?v=20261130-615"></script>
-<script src="shared/window.js?v=20261130-615"></script>
-<script src="shared/без-копий.js?v=20261130-615"></script>
-<script src="shared/time.js?v=20261130-615"></script>
-<script src="shared/auth.js?v=20261130-615"></script>
-<script src="shared/lang.js?v=20261130-615"></script>
-<script src="shared/account.js?v=20261130-615"></script>
-<script src="shared/shell.js?v=20261130-615"></script>
-<script src="shared/shelf.js?v=20261130-615"></script>
+<script src="shared/api.js?v=20261130-616"></script>
+<script src="shared/ui.js?v=20261130-616"></script>
+<script src="shared/смайлы.js?v=20261130-616"></script>
+<script src="shared/лица.js?v=20261130-616"></script>
+<script src="shared/эфир.js?v=20261130-616"></script>
+<script src="shared/icons.js?v=20261130-616"></script>
+<script src="shared/window.js?v=20261130-616"></script>
+<script src="shared/без-копий.js?v=20261130-616"></script>
+<script src="shared/time.js?v=20261130-616"></script>
+<script src="shared/auth.js?v=20261130-616"></script>
+<script src="shared/lang.js?v=20261130-616"></script>
+<script src="shared/account.js?v=20261130-616"></script>
+<script src="shared/shell.js?v=20261130-616"></script>
+<script src="shared/shelf.js?v=20261130-616"></script>
 <script>
 'use strict';
 
@@ -839,11 +839,30 @@ function узнатьПодписки() {
 var ПАУЗЫ = [3000, 8000];      /* сколько ждать перед второй и третьей */
 var попытка = 0;
 
+/* Свежая лента приехала вслед за запасом: новые записи дописываем,
+   уже стоящие не трогаем — кадр, который человек смотрит, не должен
+   начаться заново. */
+function подгрузитьСвежее(д) {
+  if (!Array.isArray(д) || !д.length) return;
+  var было = {};
+  С.всё.forEach(function (п) { было[п.id] = 1; });
+  var новых = 0;
+  д.forEach(function (п) { if (!было[п.id]) { С.всё.push(п); новых++; } });
+  if (!новых) return;
+  отобрать();
+}
+
 function подгрузить(первый) {
   if (С.грузим || (!первый && !С.ещёЕсть)) return;
   С.грузим = true;
 
-  CW.спросить(адресЛенты(), { сроком: 25000 })
+  /* v=615: первая порция ленты идёт из запаса — кадры встают сразу,
+     свежая лента приезжает следом и дорисовывает новое. Дальнейшие
+     порции (пролистали вниз) запаса не просят: там человек ждёт
+     осознанно и видит, что лента продолжается. */
+  CW.спросить(адресЛенты(),
+              первый ? { сроком: 25000, запас: 120, свежее: подгрузитьСвежее }
+                     : { сроком: 25000 })
     .then(function (д) {
       /* Пришёл массив — ответ был, пусть и пустой. Не массив — сервер не
          ответил или ответил чем-то другим, и об этом надо сказать прямо,
