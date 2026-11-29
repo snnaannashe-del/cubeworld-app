@@ -4803,8 +4803,10 @@ canvas.фл-клетка{
      картинке, её держит общая тень нижнего слоя, а сами поля стали
      ниже и светлее — тонкой плёнкой поверх кадра, а не вырезанным
      из окна прямоугольником. */
+  /* v=592: «кнопки опусти ниже» — между панелью и бегунком больше
+     ничего не стоит. */
   flex:0 1 auto; max-height:32%; overflow-y:auto;
-  padding:2px 0 6px; border:none; background:none;
+  padding:2px 0 0; border:none; background:none;
   display:flex; flex-direction:column; gap:7px;
 }
 /* Поля внутри панели: светлая плёнка поверх картинки. Слой под ними
@@ -4835,7 +4837,25 @@ canvas.фл-клетка{
   text-shadow:0 1px 3px rgba(0,0,0,.85);
 }
 [data-окно="редактор"] .рд-панель .рд-строка > label{ font-size:0.65rem; }
-[data-окно="редактор"] .рд-панель .рд-кн{ padding:5px 10px; font-size:0.76rem; }
+/* ── КНОПКИ ПАНЕЛИ: СТЕКЛО В ОБВОДКЕ ──
+   v=592. Анна: «что у них за цвет? сделай их прозрачными, в обводке,
+   чтобы было видно, а наведённая синяя». Заливки у кнопки больше
+   нет — только тонкая светлая обводка и лёгкое размытие, сквозь
+   кнопку виден кадр. Под рукой кнопка наливается синим. */
+[data-окно="редактор"] .рд-панель .рд-кн{
+  padding:5px 10px; font-size:0.76rem;
+  background:rgba(3,4,10,.28); border:1px solid rgba(255,255,255,.30);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  color:#fff; box-shadow:none;
+}
+[data-окно="редактор"] .рд-панель .рд-кн.опасная{
+  color:#ffb0aa; border-color:rgba(255,120,110,.52); background:rgba(3,4,10,.28);
+}
+[data-окно="редактор"] .рд-панель .рд-кн:hover,
+[data-окно="редактор"] .рд-панель .рд-кн:focus-visible{
+  background:var(--синий); border-color:var(--синий); color:#fff;
+}
+[data-окно="редактор"] .рд-панель .рд-кн:active{ transform:scale(.97); }
 [data-окно="редактор"] .рд-панель .рд-подсказ{ font-size:0.7rem; }
 .рд-панель::-webkit-scrollbar{ width:6px; }
 .рд-панель::-webkit-scrollbar-thumb{ background:var(--край); border-radius:3px; }
