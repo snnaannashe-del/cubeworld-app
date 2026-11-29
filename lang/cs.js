@@ -2791,6 +2791,7 @@ CW.словарь('cs', {
   'Браузер не дал скопировать': 'Prohlížeč nedovolil zkopírovat',
   'Браузер не умеет определять место': 'Prohlížeč neumí určit místo',
   'В группе больше никого: звонить некому': 'V skupině už nikdo není: není komu volat',
+  'В разговоре шестеро: зову первых пятерых': 'V hovoru je šest lidí: volám prvních pět',
   'В карту вшито {1} стран и {2} городов с настоящими координатами.': 'V mapě je všito {1} zemí a {2} měst se skutečnými souřadnicemi.',
   'В корзине уже {н} товаров': 'V košíku je už {н} zboží',
   'В очереди на выплату': 'Ve frontě na výplatu',

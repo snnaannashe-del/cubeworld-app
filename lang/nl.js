@@ -2791,6 +2791,7 @@ CW.словарь('nl', {
   'Браузер не дал скопировать': 'De browser liet niet kopiëren',
   'Браузер не умеет определять место': 'De browser kan de plek niet bepalen',
   'В группе больше никого: звонить некому': 'Er is niemand meer in de groep: er valt niemand te bellen',
+  'В разговоре шестеро: зову первых пятерых': 'Zes in het gesprek: ik bel de eerste vijf',
   'В карту вшито {1} стран и {2} городов с настоящими координатами.': 'In de kaart zitten {1} landen en {2} steden met echte coördinaten.',
   'В корзине уже {н} товаров': 'Er liggen al {н} artikelen in het mandje',
   'В очереди на выплату': 'In de rij voor uitbetaling',

@@ -2791,6 +2791,7 @@ CW.словарь('id', {
   'Браузер не дал скопировать': 'Peramban tidak mengizinkan menyalin',
   'Браузер не умеет определять место': 'Peramban tidak bisa menentukan tempat',
   'В группе больше никого: звонить некому': 'Di grup tidak ada orang lagi: tidak ada yang bisa ditelepon',
+  'В разговоре шестеро: зову первых пятерых': 'Enam dalam panggilan: memanggil lima yang pertama',
   'В карту вшито {1} стран и {2} городов с настоящими координатами.': 'Di peta tertanam {1} negara dan {2} kota dengan koordinat sungguhan.',
   'В корзине уже {н} товаров': 'Di keranjang sudah ada {н} barang',
   'В очереди на выплату': 'Dalam antrean pembayaran',

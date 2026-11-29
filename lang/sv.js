@@ -2791,6 +2791,7 @@ CW.словарь('sv', {
   'Браузер не дал скопировать': 'Webbläsaren lät oss inte kopiera',
   'Браузер не умеет определять место': 'Webbläsaren kan inte ta reda på platsen',
   'В группе больше никого: звонить некому': 'Det finns ingen mer i gruppen: ingen att ringa',
+  'В разговоре шестеро: зову первых пятерых': 'Sex i samtalet: ringer de fem första',
   'В карту вшито {1} стран и {2} городов с настоящими координатами.': 'I kartan sitter {1} länder och {2} städer med riktiga koordinater.',
   'В корзине уже {н} товаров': 'Det ligger redan {н} varor i korgen',
   'В очереди на выплату': 'I kön för utbetalning',

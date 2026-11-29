@@ -2800,6 +2800,7 @@ CW.словарь('de', {
   'Браузер не дал скопировать': 'Der Browser hat das Kopieren nicht zugelassen',
   'Браузер не умеет определять место': 'Der Browser kann den Ort nicht bestimmen',
   'В группе больше никого: звонить некому': 'Sonst ist niemand in der Gruppe: es gibt niemanden anzurufen',
+  'В разговоре шестеро: зову первых пятерых': 'Sechs im Gespräch: Ich rufe die ersten fünf an',
   'В карту вшито {1} стран и {2} городов с настоящими координатами.': 'In der Karte stecken {1} Länder und {2} Städte mit echten Koordinaten.',
   'В корзине уже {н} товаров': 'Im Warenkorb liegen schon {н} Waren',
   'В очереди на выплату': 'In der Auszahlungsschlange',

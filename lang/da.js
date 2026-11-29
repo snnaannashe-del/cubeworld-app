@@ -2791,6 +2791,7 @@ CW.словарь('da', {
   'Браузер не дал скопировать': 'Browseren lod os ikke kopiere',
   'Браузер не умеет определять место': 'Browseren kan ikke finde stedet',
   'В группе больше никого: звонить некому': 'Der er ikke flere i gruppen: ingen at ringe til',
+  'В разговоре шестеро: зову первых пятерых': 'Seks i samtalen: jeg ringer til de første fem',
   'В карту вшито {1} стран и {2} городов с настоящими координатами.': 'I kortet ligger {1} lande og {2} byer med rigtige koordinater.',
   'В корзине уже {н} товаров': 'Der ligger allerede {н} varer i kurven',
   'В очереди на выплату': 'I køen til udbetaling',

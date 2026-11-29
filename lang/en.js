@@ -2913,6 +2913,7 @@ CW.словарь('en', {
   'Браузер не дал скопировать': 'The browser did not let us copy',
   'Браузер не умеет определять место': 'The browser cannot work out the place',
   'В группе больше никого: звонить некому': 'There is no one else in the group: no one to call',
+  'В разговоре шестеро: зову первых пятерых': 'Six in a call: calling the first five',
   'В карту вшито {1} стран и {2} городов с настоящими координатами.': 'The map holds {1} countries and {2} cities with real coordinates.',
   'В корзине уже {н} товаров': 'There are already {н} items in the cart',
   'В очереди на выплату': 'In the payout queue',

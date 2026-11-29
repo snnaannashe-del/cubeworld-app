@@ -2791,6 +2791,7 @@ CW.словарь('ro', {
   'Браузер не дал скопировать': 'Browserul nu a lăsat să copiem',
   'Браузер не умеет определять место': 'Browserul nu știe să afle locul',
   'В группе больше никого: звонить некому': 'În grup nu mai e nimeni: nu are cine să fie sunat',
+  'В разговоре шестеро: зову первых пятерых': 'Șase în apel: sun primii cinci',
   'В карту вшито {1} стран и {2} городов с настоящими координатами.': 'În hartă sunt cusute {1} țări și {2} orașe cu coordonate adevărate.',
   'В корзине уже {н} товаров': 'În coș sunt deja {н} produse',
   'В очереди на выплату': 'La rând pentru plată',

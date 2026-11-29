@@ -2791,6 +2791,7 @@ CW.словарь('tr', {
   'Браузер не дал скопировать': 'Tarayıcı kopyalamaya izin vermedi',
   'Браузер не умеет определять место': 'Tarayıcı yeri belirleyemiyor',
   'В группе больше никого: звонить некому': 'Grupta başka kimse yok: arayacak kimse yok',
+  'В разговоре шестеро: зову первых пятерых': 'Görüşmede altı kişi: ilk beşi arıyorum',
   'В карту вшито {1} стран и {2} городов с настоящими координатами.': 'Haritaya {1} ülke ve gerçek koordinatlarıyla {2} şehir işlenmiş.',
   'В корзине уже {н} товаров': 'Sepette zaten {н} ürün var',
   'В очереди на выплату': 'Ödeme sırasında',

@@ -185,10 +185,31 @@
       сказатьСостояние(видео ? 'прошу камеру и микрофон…' : 'прошу микрофон…');
 
       окно.navigator.mediaDevices.getUserMedia({
-        audio: true,
+        /* ── ПОЧЕМУ ЗДЕСЬ НЕ ПРОСТО «audio: true» ──
+           v=605. Анна: «во время звонка я слышу себя, очень слышу».
+
+           Эхо родится не у того, кто его слышит. Её голос выходит из
+           динамика собеседника, его микрофон ловит этот звук и шлёт
+           обратно — она слышит сама себя с задержкой. Лечится это
+           НА СТОРОНЕ МИКРОФОНА: браузер умеет вычитать из записи то,
+           что сам же играет в динамик.
+
+           Прежде мы просили «audio: true» и полагались на нрав
+           браузера. Chrome включает вычитание сам, а Safari — не
+           всегда: с «true» он даёт сырую дорожку, и тогда эхо идёт в
+           эфир. Теперь просим прямо и три вещи сразу: вычитание эха,
+           подавление шума и выравнивание громкости. Все три — это
+           обычная телефонная обработка, её ждёт любой, кто звонит. */
+        audio: {
+          echoCancellation: { ideal: true },
+          noiseSuppression: { ideal: true },
+          autoGainControl:  { ideal: true },
+          channelCount:     { ideal: 1 }
+        },
         video: видео ? { facingMode: 'user' } : false
       }).then(function (поток) {
         С.поток = поток;
+        обработкуВключить(поток);
         if (картинка) картинка.srcObject = поток;
         собратьКамеры();
         сказатьСостояние(н.ждать || '');
@@ -211,6 +232,25 @@
       });
     }
 
+    /* Просьба при захвате — половина дела: устройство могло отдать
+       дорожку без обработки (так бывает с внешними микрофонами и в
+       Safari). Поэтому спрашиваем дорожку, что у неё вышло, и если
+       вычитание эха выключено — просим включить уже у неё. Не вышло и
+       так — молчим: разговор важнее, чем честный доклад о том, чего
+       человек всё равно не починит. */
+    function обработкуВключить(поток) {
+      if (!поток || !поток.getAudioTracks) return;
+      поток.getAudioTracks().forEach(function (д) {
+        var было = {};
+        try { было = (д.getSettings && д.getSettings()) || {}; } catch (е) {}
+        if (было.echoCancellation === true) return;
+        if (!д.applyConstraints) return;
+        д.applyConstraints({
+          echoCancellation: true, noiseSuppression: true, autoGainControl: true
+        }).catch(function () {});
+      });
+    }
+
     function собратьКамеры() {
       if (!видео || !окно.navigator.mediaDevices.enumerateDevices) return;
       окно.navigator.mediaDevices.enumerateDevices().then(function (все) {
@@ -224,10 +264,17 @@
       С.какая = (С.какая + 1) % С.камеры.length;
       var ид = С.камеры[С.какая].deviceId;
       окно.navigator.mediaDevices.getUserMedia({
-        audio: true, video: { deviceId: { exact: ид } }
+        audio: {
+          echoCancellation: { ideal: true },
+          noiseSuppression: { ideal: true },
+          autoGainControl:  { ideal: true },
+          channelCount:     { ideal: 1 }
+        },
+        video: { deviceId: { exact: ид } }
       }).then(function (новый) {
         закрытьПоток();
         С.поток = новый;
+        обработкуВключить(новый);
         if (картинка) картинка.srcObject = новый;
         CW.сказать(Т('Камера переключена'));
       }).catch(function () { CW.сказать(Т('Эта камера не открылась')); });

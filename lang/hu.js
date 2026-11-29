@@ -2791,6 +2791,7 @@ CW.словарь('hu', {
   'Браузер не дал скопировать': 'A böngésző nem engedte a másolást',
   'Браузер не умеет определять место': 'A böngésző nem tudja megállapítani a helyet',
   'В группе больше никого: звонить некому': 'A csoportban már senki sincs: nincs kit hívni',
+  'В разговоре шестеро: зову первых пятерых': 'Hatan lehetnek: az első ötöt hívom',
   'В карту вшито {1} стран и {2} городов с настоящими координатами.': 'A térképbe {1} ország és {2} város van beleszőve valódi koordinátákkal.',
   'В корзине уже {н} товаров': 'A kosárban már {н} áru van',
   'В очереди на выплату': 'Kifizetési sorban',

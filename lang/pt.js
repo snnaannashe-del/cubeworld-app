@@ -2794,6 +2794,7 @@ CW.словарь('pt', {
   'Браузер не дал скопировать': 'O navegador não deixou copiar',
   'Браузер не умеет определять место': 'O navegador não sabe determinar o lugar',
   'В группе больше никого: звонить некому': 'Já não está mais ninguém no grupo: não há a quem ligar',
+  'В разговоре шестеро: зову первых пятерых': 'Seis na chamada: ligo aos cinco primeiros',
   'В карту вшито {1} стран и {2} городов с настоящими координатами.': 'No mapa estão {1} países e {2} cidades com coordenadas a sério.',
   'В корзине уже {н} товаров': 'No carrinho já estão {н} artigos',
   'В очереди на выплату': 'Na fila de pagamento',

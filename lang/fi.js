@@ -2791,6 +2791,7 @@ CW.словарь('fi', {
   'Браузер не дал скопировать': 'Selain ei antanut kopioida',
   'Браузер не умеет определять место': 'Selain ei osaa päätellä paikkaa',
   'В группе больше никого: звонить некому': 'Ryhmässä ei ole enää ketään: ei ole kenelle soittaa',
+  'В разговоре шестеро: зову первых пятерых': 'Puhelussa kuusi: soitan viidelle ensimmäiselle',
   'В карту вшито {1} стран и {2} городов с настоящими координатами.': 'Karttaan on ommeltu {1} maata ja {2} kaupunkia oikeine koordinaatteineen.',
   'В корзине уже {н} товаров': 'Korissa on jo {н} tuotetta',
   'В очереди на выплату': 'Maksujonossa',
