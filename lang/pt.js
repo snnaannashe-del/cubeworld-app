@@ -3208,4 +3208,9 @@ CW.словарь('pt', {
   'Так исчезнет удалённое': 'É assim que o excluído desaparece',
   'Улёт': 'Deslizar',
 
+  'аудиозвонок': 'chamada de voz',
+  'звонок группе «{имя}»': 'chamada do grupo «{имя}»',
+  'зовёт в разговор группы «{имя}»': 'convida-te para a chamada do grupo «{имя}»',
+  'зовёт в разговор группы': 'convida-te para a chamada do grupo',
+  'Трубка': 'Desligar',
 });

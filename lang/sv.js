@@ -3205,4 +3205,9 @@ CW.словарь('sv', {
   'Так исчезнет удалённое': 'Så försvinner det raderade',
   'Улёт': 'Svep bort',
 
+  'аудиозвонок': 'ljudsamtal',
+  'звонок группе «{имя}»': 'gruppsamtal ”{имя}”',
+  'зовёт в разговор группы «{имя}»': 'bjuder in dig till gruppsamtalet ”{имя}”',
+  'зовёт в разговор группы': 'bjuder in dig till gruppsamtalet',
+  'Трубка': 'Lägg på',
 });

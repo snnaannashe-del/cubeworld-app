@@ -3205,4 +3205,9 @@ CW.словарь('nb', {
   'Так исчезнет удалённое': 'Slik forsvinner det slettede',
   'Улёт': 'Sveip bort',
 
+  'аудиозвонок': 'lydsamtale',
+  'звонок группе «{имя}»': 'gruppesamtale «{имя}»',
+  'зовёт в разговор группы «{имя}»': 'inviterer deg til gruppesamtalen «{имя}»',
+  'зовёт в разговор группы': 'inviterer deg til gruppesamtalen',
+  'Трубка': 'Legg på',
 });

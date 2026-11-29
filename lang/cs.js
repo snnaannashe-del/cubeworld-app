@@ -3205,4 +3205,9 @@ CW.словарь('cs', {
   'Так исчезнет удалённое': 'Takto zmizí smazané',
   'Улёт': 'Odlet',
 
+  'аудиозвонок': 'audiohovor',
+  'звонок группе «{имя}»': 'hovor skupiny «{имя}»',
+  'зовёт в разговор группы «{имя}»': 'zve tě do hovoru skupiny «{имя}»',
+  'зовёт в разговор группы': 'zve tě do hovoru skupiny',
+  'Трубка': 'Zavěsit',
 });

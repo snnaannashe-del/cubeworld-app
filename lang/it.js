@@ -3205,4 +3205,9 @@ CW.словарь('it', {
   'Так исчезнет удалённое': 'Ecco come sparisce ciò che elimini',
   'Улёт': 'Scorrimento via',
 
+  'аудиозвонок': 'chiamata audio',
+  'звонок группе «{имя}»': 'chiamata del gruppo «{имя}»',
+  'зовёт в разговор группы «{имя}»': 'ti invita alla chiamata del gruppo «{имя}»',
+  'зовёт в разговор группы': 'ti invita alla chiamata del gruppo',
+  'Трубка': 'Riaggancia',
 });

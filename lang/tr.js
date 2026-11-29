@@ -3205,4 +3205,9 @@ CW.словарь('tr', {
   'Так исчезнет удалённое': 'Silinen böyle kaybolur',
   'Улёт': 'Kaydırma',
 
+  'аудиозвонок': 'sesli arama',
+  'звонок группе «{имя}»': '«{имя}» grup araması',
+  'зовёт в разговор группы «{имя}»': 'seni «{имя}» grup aramasına çağırıyor',
+  'зовёт в разговор группы': 'seni grup aramasına çağırıyor',
+  'Трубка': 'Kapat',
 });

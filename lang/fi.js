@@ -3205,4 +3205,9 @@ CW.словарь('fi', {
   'Так исчезнет удалённое': 'Näin poistettu katoaa',
   'Улёт': 'Pyyhkäisy',
 
+  'аудиозвонок': 'äänipuhelu',
+  'звонок группе «{имя}»': 'ryhmäpuhelu «{имя}»',
+  'зовёт в разговор группы «{имя}»': 'kutsuu sinut ryhmän «{имя}» puheluun',
+  'зовёт в разговор группы': 'kutsuu sinut ryhmän puheluun',
+  'Трубка': 'Lopeta',
 });

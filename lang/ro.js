@@ -3205,4 +3205,9 @@ CW.словарь('ro', {
   'Так исчезнет удалённое': 'Așa dispare ce ai șters',
   'Улёт': 'Alunecare',
 
+  'аудиозвонок': 'apel audio',
+  'звонок группе «{имя}»': 'apel de grup «{имя}»',
+  'зовёт в разговор группы «{имя}»': 'te invită la apelul grupului «{имя}»',
+  'зовёт в разговор группы': 'te invită la apelul grupului',
+  'Трубка': 'Închide',
 });

@@ -3205,4 +3205,9 @@ CW.словарь('nl', {
   'Так исчезнет удалённое': 'Zo verdwijnt wat je verwijdert',
   'Улёт': 'Wegvegen',
 
+  'аудиозвонок': 'audiogesprek',
+  'звонок группе «{имя}»': 'groepsgesprek «{имя}»',
+  'зовёт в разговор группы «{имя}»': 'nodigt je uit voor het groepsgesprek «{имя}»',
+  'зовёт в разговор группы': 'nodigt je uit voor het groepsgesprek',
+  'Трубка': 'Ophangen',
 });

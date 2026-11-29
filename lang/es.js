@@ -3208,4 +3208,9 @@ CW.словарь('es', {
   'Так исчезнет удалённое': 'Así desaparece lo borrado',
   'Улёт': 'Deslizar',
 
+  'аудиозвонок': 'llamada de voz',
+  'звонок группе «{имя}»': 'llamada al grupo «{имя}»',
+  'зовёт в разговор группы «{имя}»': 'te invita a la llamada del grupo «{имя}»',
+  'зовёт в разговор группы': 'te invita a la llamada del grupo',
+  'Трубка': 'Colgar',
 });

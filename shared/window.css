@@ -751,6 +751,34 @@
   gap:16px; padding:16px; border-top:1px solid var(--край);
   background:var(--окно);
 }
+/* ── СВЁРНУТЫЙ ЗВОНОК ──
+   v=606. Анна: «можно было свернуть — добавь иконку вверху справа».
+   Окно уходит с глаз, но не закрывается: разговор идёт, дорожки живы,
+   время тикает. Прячем прозрачностью, а не display:none — спрятанный
+   так элемент в иных браузерах останавливает звук. Нажатия сквозь него
+   проходят: под ним обычная страница программы. */
+.ок-подложка.зв-свёрнуто{ opacity:0; pointer-events:none; }
+.зв-полоска{
+  position:fixed; left:50%; transform:translateX(-50%);
+  bottom:calc(env(safe-area-inset-bottom) + 74px);
+  z-index:9200; display:flex; align-items:center; gap:10px;
+  padding:7px 10px 7px 14px; border-radius:999px;
+  background:rgba(3,4,10,.92); border:1px solid var(--край2);
+  box-shadow:0 -4px 16px rgba(0,0,0,.35);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  color:#fff; font-size:0.8rem; max-width:calc(100vw - 24px);
+}
+.зв-пвремя{ font-variant-numeric:tabular-nums; color:var(--синий); }
+.зв-пимя{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:36vw; }
+.зв-пкн{
+  flex:0 0 auto; padding:5px 11px; border-radius:999px; cursor:pointer;
+  border:1px solid rgba(255,255,255,.30); background:rgba(255,255,255,.08);
+  color:#fff; font-size:0.76rem; white-space:nowrap;
+}
+.зв-пкн:hover{ background:var(--синий); border-color:var(--синий); }
+.зв-пкн.опасная{ color:#ffb0aa; border-color:rgba(255,120,110,.5); }
+.зв-пкн.опасная:hover{ background:var(--красный); border-color:var(--красный); color:#fff; }
+
 .зв-кн{
   width:52px; height:52px; flex:0 0 52px; border-radius:50%;
   border:none; background:var(--поле); color:var(--текст);

@@ -3205,4 +3205,9 @@ CW.словарь('id', {
   'Так исчезнет удалённое': 'Begini pesan terhapus menghilang',
   'Улёт': 'Usap pergi',
 
+  'аудиозвонок': 'panggilan suara',
+  'звонок группе «{имя}»': 'panggilan grup «{имя}»',
+  'зовёт в разговор группы «{имя}»': 'mengajak kamu ke panggilan grup «{имя}»',
+  'зовёт в разговор группы': 'mengajak kamu ke panggilan grup',
+  'Трубка': 'Tutup',
 });

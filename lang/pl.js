@@ -3205,4 +3205,9 @@ CW.словарь('pl', {
   'Так исчезнет удалённое': 'Tak znika usunięte',
   'Улёт': 'Zmiecenie',
 
+  'аудиозвонок': 'połączenie głosowe',
+  'звонок группе «{имя}»': 'rozmowa grupy «{имя}»',
+  'зовёт в разговор группы «{имя}»': 'zaprasza cię do rozmowy grupy «{имя}»',
+  'зовёт в разговор группы': 'zaprasza cię do rozmowy grupy',
+  'Трубка': 'Rozłącz',
 });

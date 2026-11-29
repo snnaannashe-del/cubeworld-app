@@ -3208,4 +3208,9 @@ CW.словарь('fr', {
   'Так исчезнет удалённое': 'Voici comment disparaît le supprimé',
   'Улёт': 'Balayage',
 
+  'аудиозвонок': 'appel audio',
+  'звонок группе «{имя}»': 'appel du groupe « {имя} »',
+  'зовёт в разговор группы «{имя}»': 'vous invite à l’appel du groupe « {имя} »',
+  'зовёт в разговор группы': 'vous invite à l’appel du groupe',
+  'Трубка': 'Raccrocher',
 });

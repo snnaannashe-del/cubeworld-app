@@ -3327,4 +3327,9 @@ CW.словарь('en', {
   'Так исчезнет удалённое': 'This is how deleted messages vanish',
   'Улёт': 'Swipe away',
 
+  'аудиозвонок': 'audio call',
+  'звонок группе «{имя}»': 'group call “{имя}”',
+  'зовёт в разговор группы «{имя}»': 'invites you to the group call “{имя}”',
+  'зовёт в разговор группы': 'invites you to the group call',
+  'Трубка': 'Hang up',
 });
