@@ -1115,6 +1115,15 @@ textarea.вщ-строка{ resize:vertical; min-height:88px; line-height:1.5; }
    приходилось листать. */
 .нп-ряд{ display:flex; gap:10px; align-items:flex-start; justify-content:flex-start; }
 .нп-ряд > *{ flex:0 1 60px; min-width:0; max-width:60px; }
+/* ── КНОПКА РЕДАКТОРА СТОИТ РЯДОМ С ОКОШКАМИ ──
+   v=579. Анна перенесла её стрелкой сюда, в ряд загрузки. Общее
+   правило выше держит ширину 60 точек — это мера окошка, а не
+   кнопки, поэтому для неё ширину снимаем и даём ей столько, сколько
+   нужно словам. По высоте — на одной линии с серединой окошек. */
+.нп-ряд > .нп-редактор{
+  flex:0 0 auto; max-width:none; width:auto;
+  align-self:center; margin-inline-start:6px;
+}
 .нп-ряд.один{ justify-content:flex-start; }
 .нп-слот{
   /* Настоящие 9:16 — ровно та форма, в которой ролик пойдёт в ленту.
