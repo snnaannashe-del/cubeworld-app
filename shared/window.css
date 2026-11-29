@@ -4773,10 +4773,15 @@ canvas.фл-клетка{
 }
 .рд-полки::-webkit-scrollbar{ display:none; }
 .рд-полка{
-  flex:0 0 20%; scroll-snap-align:start;
+  /* v=593: «сделай обводку меньше, а то очень широкая — кнопки как
+     слиты». Подсветка выбранного больше не занимает всю пятую часть
+     ряда: прозрачная рамка по бокам отрезает её от соседей, а
+     заливка рисуется только внутри (background-clip). */
+  flex:0 0 20%; scroll-snap-align:start; box-sizing:border-box;
   display:flex; flex-direction:column; align-items:center; gap:4px;
-  padding:7px 4px; cursor:pointer; min-width:0;
-  border:1px solid transparent; border-radius:11px;
+  padding:5px 2px; cursor:pointer; min-width:0;
+  border:3px solid transparent; border-left-width:7px; border-right-width:7px;
+  background-clip:padding-box; border-radius:13px;
   background:none; color:var(--текст2); font-size:0.7rem;
   transition:background .13s ease, color .13s ease, transform .1s ease;
 }
@@ -4828,6 +4833,74 @@ canvas.фл-клетка{
 [data-окно="редактор"] .рд-панель .рд-строчки{
   min-height:46px; padding:6px 10px; font-size:0.8rem; line-height:1.45;
   border-radius:9px;
+}
+/* ── ОДНА ЛИНИЯ И СЛАЙДЕР ──
+   v=593. Анна про эффекты и фильтры: «тут же можно сделать одну
+   линию и слайдер, примени ко всем таким кнопкам». Кнопки больше не
+   переносятся на второй и третий ряд: они стоят одной строкой и
+   листаются вбок, как полка инструментов. Фильтры были сеткой в три
+   столбца и четыре ряда — теперь такая же строка. */
+[data-окно="редактор"] .рд-панель .рд-ряд,
+[data-окно="редактор"] .рд-панель .рд-фильтры,
+[data-окно="редактор"] .рд-панель .рд-кнопки{
+  display:flex; flex-wrap:nowrap; gap:6px;
+  overflow-x:auto; overflow-y:hidden; scrollbar-width:none;
+  padding-bottom:1px;
+}
+[data-окно="редактор"] .рд-панель .рд-ряд::-webkit-scrollbar,
+[data-окно="редактор"] .рд-панель .рд-фильтры::-webkit-scrollbar,
+[data-окно="редактор"] .рд-панель .рд-кнопки::-webkit-scrollbar{ display:none; }
+/* ── ОДИН ВИД У ВСЕХ КНОПОК ПАНЕЛИ ──
+   v=593. Анна про маски: «ужасно выглядят кнопки, надо в один ряд,
+   меньше размер, слайдер если надо, и цвет и дизайн у нас другой —
+   тоже заменить». Маски, анимации, переходы и фильтры рисовались
+   обычной большой кнопкой программы, залитой синим, когда выбрана.
+   Здесь, поверх кадра, вид другой: стекло в тонкой обводке, а
+   выбранная — та же кнопка с синей обводкой и синим отсветом, не
+   сплошное пятно. */
+[data-окно="редактор"] .рд-панель .рд-кн,
+[data-окно="редактор"] .рд-панель .рд-фильтр,
+[data-окно="редактор"] .рд-панель .кнопка{
+  flex:0 0 auto; white-space:nowrap;
+  padding:5px 10px; font-size:0.76rem; min-height:0; height:auto;
+  border-radius:9px;
+  background:rgba(3,4,10,.28); border:1px solid rgba(255,255,255,.30);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  color:#fff; box-shadow:none;
+}
+[data-окно="редактор"] .рд-панель .рд-фильтр.тут,
+[data-окно="редактор"] .рд-панель .кнопка.главная{
+  border-color:var(--синий); color:#fff;
+  background:rgba(var(--синий-ргб), .26);
+}
+[data-окно="редактор"] .рд-панель .рд-фильтр:hover,
+[data-окно="редактор"] .рд-панель .кнопка:hover{
+  background:var(--синий); border-color:var(--синий); color:#fff;
+}
+[data-окно="редактор"] .рд-панель .кнопка.опасная{
+  color:#ffb0aa; border-color:rgba(255,120,110,.52);
+  background:rgba(3,4,10,.28);
+}
+/* ── КРАСКИ ФОНА ОДНОЙ СТРОКОЙ ──
+   v=593: кружки меньше прежнего, выбранный обведён белым кольцом,
+   первый кружок — своя краска. */
+[data-окно="редактор"] .рд-панель .рд-краски{ gap:8px; align-items:center; padding:2px 0; }
+[data-окно="редактор"] .рд-панель .рд-цвет{
+  width:20px; height:20px; flex:0 0 20px; box-sizing:border-box;
+  border:2px solid transparent; background-clip:padding-box;
+}
+[data-окно="редактор"] .рд-панель .рд-цвет.тут{
+  border-color:transparent; box-shadow:0 0 0 2px #fff;
+}
+[data-окно="редактор"] .рд-панель .рд-цвет-свой{
+  position:relative; overflow:hidden; padding:0; cursor:pointer;
+  background:conic-gradient(#ff3b30, #ffcc00, #34c759, #00c7be,
+                            #0a84ff, #bf5af2, #ff3b30);
+  background-clip:border-box;
+}
+[data-окно="редактор"] .рд-панель .рд-цвет-свой input{
+  position:absolute; inset:0; width:100%; height:100%;
+  opacity:0; padding:0; border:none; cursor:pointer;
 }
 [data-окно="редактор"] .рд-панель .рд-строка{ gap:3px; }
 [data-окно="редактор"] .рд-панель .рд-строка > label,
