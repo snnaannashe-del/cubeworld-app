@@ -33,7 +33,7 @@ CW.словарь('es-MX', {
 'Готово: ролик в ленте': 'Listo: el video está en el feed',
 'Готово: собрать ролик': 'Listo: montar el video',
 'Добавить видео или фото': 'Añadir video o foto',
-'Добавь видео или фото значком «плюс» в шапке': 'Añade video o foto con el icono «más» de la cabecera',
+'Добавить видео или фото': 'Añadir video o foto',
 'Другой ролик': 'Otro video',
 'Загрузить с компьютера': 'Subir desde la computadora',
 'Загрузка видео': 'Subida de video',
