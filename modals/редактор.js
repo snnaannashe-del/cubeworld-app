@@ -1517,6 +1517,14 @@ CW.модаль('редактор', function (данные) {
       список.appendChild(б);
     });
     панель.appendChild(список);
+    /* v=599: список открывается на выбранной подписи, а не в начале —
+       иначе после переключения приходится листать её заново. */
+    окно.setTimeout(function () {
+      var тут = список.querySelector('.тут');
+      if (!тут) return;
+      var верх = тут.offsetTop - (список.clientHeight - тут.offsetHeight) / 2;
+      список.scrollTop = Math.max(0, верх);
+    }, 0);
   }
 
   function панельМузыки() {

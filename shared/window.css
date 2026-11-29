@@ -5017,7 +5017,21 @@ canvas.фл-клетка{
 .рд-строчки:focus{ outline:none; border-color:var(--синий); }
 
 /* ── список слоёв ── */
+/* ── СПИСОК ПОДПИСЕЙ ЛИСТАЕТСЯ ──
+   v=599. Анна: «текст и субтитры — если много, то нужен слайдер,
+   добавь его». Восемь разложенных подписей занимали панель целиком,
+   и до размера с цветом было не добраться. Теперь список стоит
+   ровно на три строки, а остальные листаются внутри него. */
 .рд-слои{ display:flex; flex-direction:column; gap:4px; }
+[data-окно="редактор"] .рд-панель .рд-слои{
+  max-height:108px; overflow-y:auto; scrollbar-width:thin;
+  padding-right:2px;
+}
+[data-окно="редактор"] .рд-панель .рд-слои::-webkit-scrollbar{ width:4px; }
+[data-окно="редактор"] .рд-панель .рд-слои::-webkit-scrollbar-thumb{
+  background:rgba(255,255,255,.28); border-radius:2px;
+}
+[data-окно="редактор"] .рд-панель .рд-слой{ flex:0 0 auto; }
 .рд-слой{
   display:flex; align-items:center; gap:8px; padding:6px 9px; cursor:pointer;
   border:1px solid var(--край); border-radius:9px; background:var(--окно);
