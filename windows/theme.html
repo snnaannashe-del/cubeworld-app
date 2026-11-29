@@ -11,12 +11,12 @@
      обязана стоять в странице: iOS читает её при добавлении значка. -->
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Оформление · CubeWorld</title>
-<link rel="icon" href="../icons/favicon.svg?v=20261128-560">
-<link rel="stylesheet" href="../shared/style.css?v=20261128-560">
-<link rel="stylesheet" href="../shared/window.css?v=20261128-560">
-<link rel="stylesheet" href="../shared/account.css?v=20261128-560">
-<script src="../shared/theme.js?v=20261128-560"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261128-560">
+<link rel="icon" href="../icons/favicon.svg?v=20261128-562">
+<link rel="stylesheet" href="../shared/style.css?v=20261128-562">
+<link rel="stylesheet" href="../shared/window.css?v=20261128-562">
+<link rel="stylesheet" href="../shared/account.css?v=20261128-562">
+<script src="../shared/theme.js?v=20261128-562"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261128-562">
 <!--
   ОФОРМЛЕНИЕ — окно поверх программы.
   /home/claude/новое/cubeworld-app/windows/theme.html
@@ -241,7 +241,11 @@
   content:''; position:absolute; inset:0; pointer-events:none;
   background:rgba(6,8,14, var(--вуаль, .45));
 }
-.оф-камокно video{ width:100%; height:100%; object-fit:cover; display:none; }
+/* Окошко показывает ровно то, что будет на экране, — вместе с
+   приближением. Пока его не было, ползунок двигался, а в окошке
+   ничего не менялось, и подогнать масштаб было не по чему. */
+.оф-камокно video{ width:100%; height:100%; object-fit:cover; display:none;
+  transform:scale(var(--камера-ближе, 1)); transform-origin:50% 50%; }
 .оф-камокно.есть video{ display:block; }
 .оф-камокно .ждём{ font-size:0.8rem; color:var(--текст3); padding:0 14px; text-align:center; }
 
@@ -437,21 +441,21 @@ html[data-цена-цвет="свой"] .оф-курс .цена{ color:var(--ц
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261128-560"></script>
-<script src="../shared/ui.js?v=20261128-560"></script>
-<script src="../shared/смайлы.js?v=20261128-560"></script>
-<script src="../shared/лица.js?v=20261128-560"></script>
-<script src="../shared/эфир.js?v=20261128-560"></script>
-<script src="../shared/icons.js?v=20261128-560"></script>
-<script src="../shared/window.js?v=20261128-560"></script>
-<script src="../shared/без-копий.js?v=20261128-560"></script>
-<script src="../shared/time.js?v=20261128-560"></script>
-<script src="../shared/auth.js?v=20261128-560"></script>
-<script src="../shared/lang.js?v=20261128-560"></script>
-<script src="../shared/account.js?v=20261128-560"></script>
-<script src="../shared/shell.js?v=20261128-560"></script>
-<script src="../shared/words.js?v=20261128-560"></script>
-<script src="../shared/голос.js?v=20261128-560"></script>
+<script src="../shared/api.js?v=20261128-562"></script>
+<script src="../shared/ui.js?v=20261128-562"></script>
+<script src="../shared/смайлы.js?v=20261128-562"></script>
+<script src="../shared/лица.js?v=20261128-562"></script>
+<script src="../shared/эфир.js?v=20261128-562"></script>
+<script src="../shared/icons.js?v=20261128-562"></script>
+<script src="../shared/window.js?v=20261128-562"></script>
+<script src="../shared/без-копий.js?v=20261128-562"></script>
+<script src="../shared/time.js?v=20261128-562"></script>
+<script src="../shared/auth.js?v=20261128-562"></script>
+<script src="../shared/lang.js?v=20261128-562"></script>
+<script src="../shared/account.js?v=20261128-562"></script>
+<script src="../shared/shell.js?v=20261128-562"></script>
+<script src="../shared/words.js?v=20261128-562"></script>
+<script src="../shared/голос.js?v=20261128-562"></script>
 <script>
 'use strict';
 
@@ -673,6 +677,10 @@ function тема(с) {
     бл.appendChild(ок('b', 'подпись', Т('Приближение картинки')));
     var пб = ок('div', 'оф-вуаль');
     пб.appendChild(ползунок('', Number(с.камера.увеличение) || 170, 100, 300, '%', function (в) {
+      /* Переменную ставим сразу, не дожидаясь, пока оформление
+         разойдётся по странице: иначе окошко догоняло бы ползунок с
+         запозданием, и подгонять масштаб было бы неудобно. */
+      document.documentElement.style.setProperty('--камера-ближе', (в / 100));
       О.поставить({ камера: { увеличение: в } });
     }));
     бл.appendChild(пб);
