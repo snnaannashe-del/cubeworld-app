@@ -1562,6 +1562,7 @@ CW.словарь('es', {
   '{н}к': '{н}k',
   'Выключить микрофон': 'Apagar el micrófono',
   'Задняя': 'Trasera',
+  'Полный': 'Completo',
   'Как назвать куб на карте?': '¿Cómo llamar al cubo en el mapa?',
   'куб #{н}': 'cubo #{н}',
   'Куб {имя} скоро закроется': 'El cubo {имя} cerrará pronto',

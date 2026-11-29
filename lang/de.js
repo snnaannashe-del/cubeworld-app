@@ -1566,6 +1566,7 @@ CW.словарь('de', {
   '{н}к': '{н}T',
   'Выключить микрофон': 'Mikrofon ausschalten',
   'Задняя': 'Hintere',
+  'Полный': 'Vollständig',
   'Как назвать куб на карте?': 'Wie soll der Würfel auf der Karte heißen?',
   'куб #{н}': 'Würfel #{н}',
   'Куб {имя} скоро закроется': 'Der Würfel {имя} schließt bald',

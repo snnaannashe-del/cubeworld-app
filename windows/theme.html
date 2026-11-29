@@ -11,12 +11,12 @@
      обязана стоять в странице: iOS читает её при добавлении значка. -->
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Оформление · CubeWorld</title>
-<link rel="icon" href="../icons/favicon.svg?v=20261128-558">
-<link rel="stylesheet" href="../shared/style.css?v=20261128-558">
-<link rel="stylesheet" href="../shared/window.css?v=20261128-558">
-<link rel="stylesheet" href="../shared/account.css?v=20261128-558">
-<script src="../shared/theme.js?v=20261128-558"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261128-558">
+<link rel="icon" href="../icons/favicon.svg?v=20261128-559">
+<link rel="stylesheet" href="../shared/style.css?v=20261128-559">
+<link rel="stylesheet" href="../shared/window.css?v=20261128-559">
+<link rel="stylesheet" href="../shared/account.css?v=20261128-559">
+<script src="../shared/theme.js?v=20261128-559"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261128-559">
 <!--
   ОФОРМЛЕНИЕ — окно поверх программы.
   /home/claude/новое/cubeworld-app/windows/theme.html
@@ -437,21 +437,21 @@ html[data-цена-цвет="свой"] .оф-курс .цена{ color:var(--ц
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261128-558"></script>
-<script src="../shared/ui.js?v=20261128-558"></script>
-<script src="../shared/смайлы.js?v=20261128-558"></script>
-<script src="../shared/лица.js?v=20261128-558"></script>
-<script src="../shared/эфир.js?v=20261128-558"></script>
-<script src="../shared/icons.js?v=20261128-558"></script>
-<script src="../shared/window.js?v=20261128-558"></script>
-<script src="../shared/без-копий.js?v=20261128-558"></script>
-<script src="../shared/time.js?v=20261128-558"></script>
-<script src="../shared/auth.js?v=20261128-558"></script>
-<script src="../shared/lang.js?v=20261128-558"></script>
-<script src="../shared/account.js?v=20261128-558"></script>
-<script src="../shared/shell.js?v=20261128-558"></script>
-<script src="../shared/words.js?v=20261128-558"></script>
-<script src="../shared/голос.js?v=20261128-558"></script>
+<script src="../shared/api.js?v=20261128-559"></script>
+<script src="../shared/ui.js?v=20261128-559"></script>
+<script src="../shared/смайлы.js?v=20261128-559"></script>
+<script src="../shared/лица.js?v=20261128-559"></script>
+<script src="../shared/эфир.js?v=20261128-559"></script>
+<script src="../shared/icons.js?v=20261128-559"></script>
+<script src="../shared/window.js?v=20261128-559"></script>
+<script src="../shared/без-копий.js?v=20261128-559"></script>
+<script src="../shared/time.js?v=20261128-559"></script>
+<script src="../shared/auth.js?v=20261128-559"></script>
+<script src="../shared/lang.js?v=20261128-559"></script>
+<script src="../shared/account.js?v=20261128-559"></script>
+<script src="../shared/shell.js?v=20261128-559"></script>
+<script src="../shared/words.js?v=20261128-559"></script>
+<script src="../shared/голос.js?v=20261128-559"></script>
 <script>
 'use strict';
 
@@ -638,13 +638,21 @@ function тема(с) {
      левый край гулял по всему разделу. */
   var столб = ок('div', 'оф-камера');
   var ряд = ок('div', 'оф-гкарта');
+  /* ── ТРИ ВИДА КАМЕРЫ ──
+     Задняя и передняя — какой стороной смотреть. Полный — тот же
+     задний вид, но без вуали и без заливок: экран становится стеклом.
+     Кнопка водит по кругу, как и раньше, только круг стал из трёх. */
+  var ВИДЫ_КАМЕРЫ = ['задняя', 'передняя', 'полный'];
+  var ИМЕНА_КАМЕРЫ = { задняя: 'Задняя', передняя: 'Передняя', полный: 'Полный' };
+  var сейчасВид = ИМЕНА_КАМЕРЫ[с.камера.какая] ? с.камера.какая : 'передняя';
   ряд.innerHTML = '<div class="текст"><b>' + CW.безопасно(Т('Какая камера')) + '</b><span>'
-                + CW.безопасно(Т((с.камера.какая === 'задняя') ? 'Задняя' : 'Передняя'))
+                + CW.безопасно(Т(ИМЕНА_КАМЕРЫ[сейчасВид]))
                 + '</span></div>';
   var пере = ок('button', 'кнопка');
   пере.textContent = Т('Переключить');
   пере.onclick = function () {
-    сменить({ камера: { какая: с.камера.какая === 'задняя' ? 'передняя' : 'задняя' } });
+    var и = ВИДЫ_КАМЕРЫ.indexOf(сейчасВид);
+    сменить({ камера: { какая: ВИДЫ_КАМЕРЫ[(и + 1) % ВИДЫ_КАМЕРЫ.length] } });
   };
   ряд.appendChild(пере);
   столб.appendChild(ряд);
@@ -652,14 +660,19 @@ function тема(с) {
   /* Затемнение своей карточкой: название сверху, ползунок во всю
      ширину под ним. Строчку «чем выше, тем лучше читается» убрала —
      это и так видно по картинке, которая теперь прямо здесь. */
-  var вуаль = ок('div', 'оф-гкарта столбиком');
-  вуаль.appendChild(ок('b', 'подпись', Т('Затемнение поверх картинки')));
-  var пв = ок('div', 'оф-вуаль');
-  пв.appendChild(ползунок('', с.камера.вуаль, 10, 85, '%', function (в) {
-    О.поставить({ камера: { вуаль: в } });
-  }));
-  вуаль.appendChild(пв);
-  столб.appendChild(вуаль);
+  /* В просвете затемнения нет по самому смыслу вида, и ползунок,
+     который ничего не делает, — обман. Поэтому карточки там просто
+     нет; вернулся на заднюю или переднюю — она на месте. */
+  if (сейчасВид !== 'полный') {
+    var вуаль = ок('div', 'оф-гкарта столбиком');
+    вуаль.appendChild(ок('b', 'подпись', Т('Затемнение поверх картинки')));
+    var пв = ок('div', 'оф-вуаль');
+    пв.appendChild(ползунок('', с.камера.вуаль, 10, 85, '%', function (в) {
+      О.поставить({ камера: { вуаль: в } });
+    }));
+    вуаль.appendChild(пв);
+    столб.appendChild(вуаль);
+  }
 
   /* Окошко с картинкой: тот же поток, что стоит за окнами. Второй раз
      камеру не открываем. Пока разрешения нет, вместо картинки честная

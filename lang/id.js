@@ -1559,6 +1559,7 @@ CW.словарь('id', {
   '{н}к': '{н}rb',
   'Выключить микрофон': 'Matikan mikrofon',
   'Задняя': 'Belakang',
+  'Полный': 'Penuh',
   'Как назвать куб на карте?': 'Kubusnya dinamai apa di peta?',
   'куб #{н}': 'kubus #{н}',
   'Куб {имя} скоро закроется': 'Kubus {имя} akan segera tutup',

@@ -1559,6 +1559,7 @@ CW.словарь('da', {
   '{н}к': '{н}k',
   'Выключить микрофон': 'Sluk mikrofonen',
   'Задняя': 'Bagerste',
+  'Полный': 'Fuld',
   'Как назвать куб на карте?': 'Hvad skal kuben hedde på kortet?',
   'куб #{н}': 'kube #{н}',
   'Куб {имя} скоро закроется': 'Kuben {имя} lukker snart',

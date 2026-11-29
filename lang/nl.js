@@ -1559,6 +1559,7 @@ CW.словарь('nl', {
   '{н}к': '{н}k',
   'Выключить микрофон': 'De microfoon uitzetten',
   'Задняя': 'Achter',
+  'Полный': 'Volledig',
   'Как назвать куб на карте?': 'Hoe heet de kubus op de kaart?',
   'куб #{н}': 'kubus #{н}',
   'Куб {имя} скоро закроется': 'De kubus {имя} gaat binnenkort dicht',

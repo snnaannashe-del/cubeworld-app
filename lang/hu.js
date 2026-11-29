@@ -1559,6 +1559,7 @@ CW.словарь('hu', {
   '{н}к': '{н}e',
   'Выключить микрофон': 'A mikrofon kikapcsolása',
   'Задняя': 'Hátsó',
+  'Полный': 'Teljes',
   'Как назвать куб на карте?': 'Hogy hívják a kockát a térképen?',
   'куб #{н}': 'kocka #{н}',
   'Куб {имя} скоро закроется': 'A {имя} kocka hamarosan bezár',

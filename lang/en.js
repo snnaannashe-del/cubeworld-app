@@ -1569,6 +1569,7 @@ CW.словарь('en', {
   'Жирные': 'Bold',
   'Загрузка': 'Upload',
   'Задняя': 'Rear',
+  'Полный': 'Full',
   'Залитые': 'Filled',
   'Звёзды': 'Stars',
   'Как назвать куб на карте?': 'What should the cube be called on the map?',

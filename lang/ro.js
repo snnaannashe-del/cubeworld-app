@@ -1559,6 +1559,7 @@ CW.словарь('ro', {
   '{н}к': '{н}k',
   'Выключить микрофон': 'Oprește microfonul',
   'Задняя': 'Spate',
+  'Полный': 'Complet',
   'Как назвать куб на карте?': 'Cum să numim cubul pe hartă?',
   'куб #{н}': 'cub #{н}',
   'Куб {имя} скоро закроется': 'Cubul {имя} se va închide curând',

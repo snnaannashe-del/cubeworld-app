@@ -1559,6 +1559,7 @@ CW.словарь('fi', {
   '{н}к': '{н} t',
   'Выключить микрофон': 'Sammuta mikrofoni',
   'Задняя': 'Takana',
+  'Полный': 'Täysi',
   'Как назвать куб на карте?': 'Miksi kuutiota kutsutaan kartalla?',
   'куб #{н}': 'kuutio #{н}',
   'Куб {имя} скоро закроется': 'Kuutio {имя} sulkeutuu pian',
