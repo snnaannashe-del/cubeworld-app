@@ -11,12 +11,12 @@
      обязана стоять в странице: iOS читает её при добавлении значка. -->
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Звонок · CubeWorld</title>
-<link rel="icon" href="../icons/favicon.svg?v=20261128-607">
-<link rel="stylesheet" href="../shared/style.css?v=20261128-607">
-<link rel="stylesheet" href="../shared/window.css?v=20261128-607">
-<link rel="stylesheet" href="../shared/account.css?v=20261128-607">
-<script src="../shared/theme.js?v=20261128-607"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261128-607">
+<link rel="icon" href="../icons/favicon.svg?v=20261128-608">
+<link rel="stylesheet" href="../shared/style.css?v=20261128-608">
+<link rel="stylesheet" href="../shared/window.css?v=20261128-608">
+<link rel="stylesheet" href="../shared/account.css?v=20261128-608">
+<script src="../shared/theme.js?v=20261128-608"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261128-608">
 <!--
   Аудиозвонок — окно поверх программы.
 
@@ -33,22 +33,22 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261128-607"></script>
-<script src="../shared/ui.js?v=20261128-607"></script>
-<script src="../shared/смайлы.js?v=20261128-607"></script>
-<script src="../shared/лица.js?v=20261128-607"></script>
-<script src="../shared/эфир.js?v=20261128-607"></script>
-<script src="../shared/icons.js?v=20261128-607"></script>
-<script src="../shared/window.js?v=20261128-607"></script>
-<script src="../shared/без-копий.js?v=20261128-607"></script>
-<script src="../shared/time.js?v=20261128-607"></script>
-<script src="../shared/auth.js?v=20261128-607"></script>
-<script src="../shared/lang.js?v=20261128-607"></script>
-<script src="../shared/account.js?v=20261128-607"></script>
-<script src="../shared/сокет.js?v=20261128-607"></script>
-<script src="../shared/shell.js?v=20261128-607"></script>
-<script src="../shared/call.js?v=20261128-607"></script>
-<script src="../shared/звонки.js?v=20261128-607"></script>
+<script src="../shared/api.js?v=20261128-608"></script>
+<script src="../shared/ui.js?v=20261128-608"></script>
+<script src="../shared/смайлы.js?v=20261128-608"></script>
+<script src="../shared/лица.js?v=20261128-608"></script>
+<script src="../shared/эфир.js?v=20261128-608"></script>
+<script src="../shared/icons.js?v=20261128-608"></script>
+<script src="../shared/window.js?v=20261128-608"></script>
+<script src="../shared/без-копий.js?v=20261128-608"></script>
+<script src="../shared/time.js?v=20261128-608"></script>
+<script src="../shared/auth.js?v=20261128-608"></script>
+<script src="../shared/lang.js?v=20261128-608"></script>
+<script src="../shared/account.js?v=20261128-608"></script>
+<script src="../shared/сокет.js?v=20261128-608"></script>
+<script src="../shared/shell.js?v=20261128-608"></script>
+<script src="../shared/call.js?v=20261128-608"></script>
+<script src="../shared/звонки.js?v=20261128-608"></script>
 <script>
 'use strict';
 
@@ -87,7 +87,19 @@ if (!А.кто && !А.группа) {
   return;
 }
 
-var НАЗАД = function () { CW.уйти(CW.раздел('chats', CW.какойКуб())); };
+/* ── ПОСЛЕ РАЗГОВОРА — В ПЕРЕПИСКУ С ТЕМ, С КЕМ ГОВОРИЛИ ──
+   v=608. Анна: «после звонка я должен попадать в окно чата, с которым
+   был звонок».
+
+   Прежде трубка уводила в общий список чатов, и человек искал в нём
+   того, с кем только что говорил. Теперь открывается сама переписка —
+   личная или групповая, — а в ней уже лежит карточка этого звонка. */
+var НАЗАД = function () {
+  var кто = А.принят ? (А.от || А.кто) : А.кто;
+  if (А.группа) { CW.уйти(CW.окно('group') + '?id=' + А.группа); return; }
+  if (кто) { CW.уйти(CW.окно('dm') + '?user=' + кто); return; }
+  CW.уйти(CW.раздел('chats', CW.какойКуб()));
+};
 
 if (А.группа) групповой(); else личный();
 
