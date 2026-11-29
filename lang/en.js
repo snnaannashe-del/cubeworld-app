@@ -582,6 +582,7 @@ CW.словарь('en', {
   'Запланировать публикацию': 'Schedule the post',
   'Заполни, куда ведёт кнопка': 'Fill in where the button leads',
   'Затемнение поверх картинки': 'Dimming over the picture',
+  'Приближение картинки': 'Image zoom',
   'Зачем это и что будет': 'Why this and what happens',
   'Заявка №': 'Request No.',
   'Здесь системные события:': 'System events go here:',

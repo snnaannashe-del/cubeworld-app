@@ -176,6 +176,7 @@ CW.словарь('da', {
 'Заполни то, что подсвечено': 'Udfyld det, der er markeret',
 'Заработать': 'Tjen',
 'Затемнение поверх картинки': 'Mørklægning over billedet',
+'Приближение картинки': 'Billedzoom',
 'Заходим в каждый куб по пути': 'Vi kigger ind i hver kube på vejen',
 'Зачёркнутый': 'Gennemstreget',
 'Звуки': 'Lyde',

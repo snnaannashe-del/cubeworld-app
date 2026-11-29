@@ -176,6 +176,7 @@ CW.словарь('ro', {
 'Заполни то, что подсвечено': 'Completează ce e evidențiat',
 'Заработать': 'Câștigă',
 'Затемнение поверх картинки': 'Întunecare peste imagine',
+'Приближение картинки': 'Apropierea imaginii',
 'Заходим в каждый куб по пути': 'Trecem prin fiecare cub pe drum',
 'Зачёркнутый': 'Tăiat',
 'Звуки': 'Sunete',

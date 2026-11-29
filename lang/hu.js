@@ -176,6 +176,7 @@ CW.словарь('hu', {
 'Заполни то, что подсвечено': 'Töltsd ki, ami ki van jelölve',
 'Заработать': 'Keresés',
 'Затемнение поверх картинки': 'Elhalványítás a kép felett',
+'Приближение картинки': 'Kép nagyítása',
 'Заходим в каждый куб по пути': 'Útközben minden kockába bemegyünk',
 'Зачёркнутый': 'Áthúzott',
 'Звуки': 'Hangok',

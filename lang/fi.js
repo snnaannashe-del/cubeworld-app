@@ -176,6 +176,7 @@ CW.словарь('fi', {
 'Заполни то, что подсвечено': 'Täytä se, mikä on korostettu',
 'Заработать': 'Ansaitse',
 'Затемнение поверх картинки': 'Tummennus kuvan päällä',
+'Приближение картинки': 'Kuvan zoomaus',
 'Заходим в каждый куб по пути': 'Poikkeamme matkalla joka kuutioon',
 'Зачёркнутый': 'Yliviivattu',
 'Звуки': 'Äänet',

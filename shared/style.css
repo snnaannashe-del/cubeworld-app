@@ -681,6 +681,11 @@ html[data-цена-цвет="свой"] .курс .цена{ color:var(--цен�
 #cw-камера{
   position:fixed; inset:0; width:100%; height:100%; object-fit:cover;
   z-index:0; pointer-events:none;
+  /* Приближение для вида «Полный»: в остальных видах переменная равна
+     единице и ничего не меняет. Масштабируем от середины — туда и
+     смотрит человек, когда держит телефон перед собой. */
+  transform:scale(var(--камера-ближе, 1));
+  transform-origin:50% 50%;
 }
 
 /* ── МОСТИК: ТОТ ЖЕ КАДР, ТА ЖЕ РАМКА ──
@@ -708,6 +713,10 @@ html[data-камера="да"]::before{
   background-size:cover; background-position:center; background-repeat:no-repeat;
   opacity:var(--мост-видно, 1);
   transition:opacity .28s ease;
+  /* Тот же масштаб, что у живого видео: иначе на переходе между
+     страницами картинка прыгала бы с приближённой на обычную. */
+  transform:scale(var(--камера-ближе, 1));
+  transform-origin:50% 50%;
 }
 
 /* ── ДО САМОГО НИЗА ──

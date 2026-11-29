@@ -176,6 +176,7 @@ CW.словарь('tr', {
 'Заполни то, что подсвечено': 'Vurgulanan yerleri doldur',
 'Заработать': 'Kazan',
 'Затемнение поверх картинки': 'Resmin üstünde karartma',
+'Приближение картинки': 'Görüntü yakınlaştırma',
 'Заходим в каждый куб по пути': 'Yol üstündeki her küpe uğruyoruz',
 'Зачёркнутый': 'Üstü çizili',
 'Звуки': 'Sesler',

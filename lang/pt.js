@@ -179,6 +179,7 @@ CW.словарь('pt', {
 'Заполни то, что подсвечено': 'Preenche o que está realçado',
 'Заработать': 'Ganhar',
 'Затемнение поверх картинки': 'Escurecimento sobre a imagem',
+'Приближение картинки': 'Zoom da imagem',
 'Заходим в каждый куб по пути': 'Passando por cada cubo pelo caminho',
 'Зачёркнутый': 'Rasurado',
 'Звуки': 'Sons',

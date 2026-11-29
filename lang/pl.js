@@ -176,6 +176,7 @@ CW.словарь('pl', {
 'Заполни то, что подсвечено': 'Uzupełnij to, co podświetlone',
 'Заработать': 'Zarabiaj',
 'Затемнение поверх картинки': 'Przyciemnienie na obrazie',
+'Приближение картинки': 'Przybliżenie obrazu',
 'Заходим в каждый куб по пути': 'Po drodze zaglądamy do każdej kostki',
 'Зачёркнутый': 'Przekreślenie',
 'Звуки': 'Dźwięki',

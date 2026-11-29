@@ -176,6 +176,7 @@ CW.словарь('id', {
 'Заполни то, что подсвечено': 'Isi bagian yang disorot',
 'Заработать': 'Dapatkan',
 'Затемнение поверх картинки': 'Gelapkan di atas gambar',
+'Приближение картинки': 'Perbesaran gambar',
 'Заходим в каждый куб по пути': 'Mampir ke setiap kubus di jalan',
 'Зачёркнутый': 'Dicoret',
 'Звуки': 'Suara',

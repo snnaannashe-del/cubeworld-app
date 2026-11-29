@@ -176,6 +176,7 @@ CW.словарь('nl', {
 'Заполни то, что подсвечено': 'Vul in wat gemarkeerd is',
 'Заработать': 'Verdienen',
 'Затемнение поверх картинки': 'Verduistering over de afbeelding',
+'Приближение картинки': 'Beeldzoom',
 'Заходим в каждый куб по пути': 'Langs elke kubus onderweg',
 'Зачёркнутый': 'Doorgestreept',
 'Звуки': 'Geluiden',

@@ -11,12 +11,12 @@
      обязана стоять в странице: iOS читает её при добавлении значка. -->
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Оформление · CubeWorld</title>
-<link rel="icon" href="../icons/favicon.svg?v=20261128-559">
-<link rel="stylesheet" href="../shared/style.css?v=20261128-559">
-<link rel="stylesheet" href="../shared/window.css?v=20261128-559">
-<link rel="stylesheet" href="../shared/account.css?v=20261128-559">
-<script src="../shared/theme.js?v=20261128-559"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261128-559">
+<link rel="icon" href="../icons/favicon.svg?v=20261128-560">
+<link rel="stylesheet" href="../shared/style.css?v=20261128-560">
+<link rel="stylesheet" href="../shared/window.css?v=20261128-560">
+<link rel="stylesheet" href="../shared/account.css?v=20261128-560">
+<script src="../shared/theme.js?v=20261128-560"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261128-560">
 <!--
   ОФОРМЛЕНИЕ — окно поверх программы.
   /home/claude/новое/cubeworld-app/windows/theme.html
@@ -437,21 +437,21 @@ html[data-цена-цвет="свой"] .оф-курс .цена{ color:var(--ц
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261128-559"></script>
-<script src="../shared/ui.js?v=20261128-559"></script>
-<script src="../shared/смайлы.js?v=20261128-559"></script>
-<script src="../shared/лица.js?v=20261128-559"></script>
-<script src="../shared/эфир.js?v=20261128-559"></script>
-<script src="../shared/icons.js?v=20261128-559"></script>
-<script src="../shared/window.js?v=20261128-559"></script>
-<script src="../shared/без-копий.js?v=20261128-559"></script>
-<script src="../shared/time.js?v=20261128-559"></script>
-<script src="../shared/auth.js?v=20261128-559"></script>
-<script src="../shared/lang.js?v=20261128-559"></script>
-<script src="../shared/account.js?v=20261128-559"></script>
-<script src="../shared/shell.js?v=20261128-559"></script>
-<script src="../shared/words.js?v=20261128-559"></script>
-<script src="../shared/голос.js?v=20261128-559"></script>
+<script src="../shared/api.js?v=20261128-560"></script>
+<script src="../shared/ui.js?v=20261128-560"></script>
+<script src="../shared/смайлы.js?v=20261128-560"></script>
+<script src="../shared/лица.js?v=20261128-560"></script>
+<script src="../shared/эфир.js?v=20261128-560"></script>
+<script src="../shared/icons.js?v=20261128-560"></script>
+<script src="../shared/window.js?v=20261128-560"></script>
+<script src="../shared/без-копий.js?v=20261128-560"></script>
+<script src="../shared/time.js?v=20261128-560"></script>
+<script src="../shared/auth.js?v=20261128-560"></script>
+<script src="../shared/lang.js?v=20261128-560"></script>
+<script src="../shared/account.js?v=20261128-560"></script>
+<script src="../shared/shell.js?v=20261128-560"></script>
+<script src="../shared/words.js?v=20261128-560"></script>
+<script src="../shared/голос.js?v=20261128-560"></script>
 <script>
 'use strict';
 
@@ -663,6 +663,22 @@ function тема(с) {
   /* В просвете затемнения нет по самому смыслу вида, и ползунок,
      который ничего не делает, — обман. Поэтому карточки там просто
      нет; вернулся на заднюю или переднюю — она на месте. */
+  /* В полном виде вместо затемнения — приближение картинки. Без него
+     камера показывает всю комнату разом, и экран читается как снимок,
+     а не как стекло: чтобы вышел просвет, масштаб картинки должен
+     совпасть с тем, что видно вокруг телефона. У каждого телефона и
+     у каждой руки это своё число, поэтому ползунок. */
+  if (сейчасВид === 'полный') {
+    var бл = ок('div', 'оф-гкарта столбиком');
+    бл.appendChild(ок('b', 'подпись', Т('Приближение картинки')));
+    var пб = ок('div', 'оф-вуаль');
+    пб.appendChild(ползунок('', Number(с.камера.увеличение) || 170, 100, 300, '%', function (в) {
+      О.поставить({ камера: { увеличение: в } });
+    }));
+    бл.appendChild(пб);
+    столб.appendChild(бл);
+  }
+
   if (сейчасВид !== 'полный') {
     var вуаль = ок('div', 'оф-гкарта столбиком');
     вуаль.appendChild(ок('b', 'подпись', Т('Затемнение поверх картинки')));

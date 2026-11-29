@@ -183,6 +183,7 @@ CW.словарь('de', {
 'Заполни то, что подсвечено': 'Fülle das Markierte aus',
 'Заработать': 'Verdienen',
 'Затемнение поверх картинки': 'Abdunkeln über dem Bild',
+'Приближение картинки': 'Bildzoom',
 'Заходим в каждый куб по пути': 'Bei jedem Würfel unterwegs vorbei',
 'Зачёркнутый': 'Durchgestrichen',
 'Звуки': 'Töne',
