@@ -11,12 +11,17 @@
      обязана стоять в странице: iOS читает её при добавлении значка. -->
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Кошелёк · CubeWorld</title>
-<link rel="icon" href="icons/favicon.svg?v=20261129-613">
-<link rel="stylesheet" href="shared/style.css?v=20261129-613">
-<link rel="stylesheet" href="shared/window.css?v=20261129-613">
-<link rel="stylesheet" href="shared/account.css?v=20261129-613">
-<script src="shared/theme.js?v=20261129-613"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261129-613">
+<!-- v=613: заранее здороваемся с сервером. Первый запрос страницы
+     идёт к нему же, и без этого браузер тратит на знакомство
+     (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
+<link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
+<link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
+<link rel="icon" href="icons/favicon.svg?v=20261130-614">
+<link rel="stylesheet" href="shared/style.css?v=20261130-614">
+<link rel="stylesheet" href="shared/window.css?v=20261130-614">
+<link rel="stylesheet" href="shared/account.css?v=20261130-614">
+<script src="shared/theme.js?v=20261130-614"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261130-614">
 <!--
   КОШЕЛЁК.
 
@@ -163,20 +168,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261129-613"></script>
-<script src="shared/ui.js?v=20261129-613"></script>
-<script src="shared/смайлы.js?v=20261129-613"></script>
-<script src="shared/лица.js?v=20261129-613"></script>
-<script src="shared/эфир.js?v=20261129-613"></script>
-<script src="shared/icons.js?v=20261129-613"></script>
-<script src="shared/window.js?v=20261129-613"></script>
-<script src="shared/без-копий.js?v=20261129-613"></script>
-<script src="shared/time.js?v=20261129-613"></script>
-<script src="shared/auth.js?v=20261129-613"></script>
-<script src="shared/lang.js?v=20261129-613"></script>
-<script src="shared/account.js?v=20261129-613"></script>
-<script src="shared/shell.js?v=20261129-613"></script>
-<script src="shared/wallets.js?v=20261129-613"></script>
+<script src="shared/api.js?v=20261130-614"></script>
+<script src="shared/ui.js?v=20261130-614"></script>
+<script src="shared/смайлы.js?v=20261130-614"></script>
+<script src="shared/лица.js?v=20261130-614"></script>
+<script src="shared/эфир.js?v=20261130-614"></script>
+<script src="shared/icons.js?v=20261130-614"></script>
+<script src="shared/window.js?v=20261130-614"></script>
+<script src="shared/без-копий.js?v=20261130-614"></script>
+<script src="shared/time.js?v=20261130-614"></script>
+<script src="shared/auth.js?v=20261130-614"></script>
+<script src="shared/lang.js?v=20261130-614"></script>
+<script src="shared/account.js?v=20261130-614"></script>
+<script src="shared/shell.js?v=20261130-614"></script>
+<script src="shared/wallets.js?v=20261130-614"></script>
 <script>
 'use strict';
 
@@ -194,14 +199,21 @@ CW.ждём(тело);
 var С = { счёт: null, кривая: null, движения: [] };
 
 Promise.all([
-  CW.спросить('/cube/balance',           { сроком: 20000 }),
-  CW.спросить('/cube/history?days=30',   { тихо: true }),
-  CW.спросить('/cube/transactions?limit=40', { тихо: true }),
+  /* v=613: из запаса сразу, свежее следом — см. shared/api.js.
+     Числа денег держим в запасе недолго: устаревший баланс хуже
+     пустого места, и свежий всегда едет вдогонку. */
+  CW.спросить('/cube/balance',           { сроком: 20000, запас: 60 }),
+  CW.спросить('/cube/history?days=30',   { тихо: true, запас: 300 }),
+  CW.спросить('/cube/transactions?limit=40', { тихо: true, запас: 300 }),
 ]).then(function (о) {
-  С.счёт = о[0] || {};
-  С.кривая = о[1] || null;
-  С.движения = (о[2] && о[2].transactions) || [];
-  показать();
+  положить(о);
+  /* Свежие числа вдогонку: из запаса мы нарисовали прошлые, и
+     кошелёк обязан показать правду, как только она приедет. */
+  Promise.all([
+    CW.спросить('/cube/balance', { тихо: true }),
+    CW.спросить('/cube/history?days=30', { тихо: true }),
+    CW.спросить('/cube/transactions?limit=40', { тихо: true })
+  ]).then(положить).catch(function () {});
 }).catch(function (е) {
   тело.innerHTML = '';
   var б = document.createElement('div');
@@ -209,6 +221,13 @@ Promise.all([
   б.textContent = е.сеть ? 'Нет связи с сервером' : (е.message || Т('Не вышло открыть кошелёк'));
   тело.appendChild(б);
 });
+
+function положить(о) {
+  С.счёт = о[0] || {};
+  С.кривая = о[1] || null;
+  С.движения = (о[2] && о[2].transactions) || [];
+  показать();
+}
 
 /* ═══════════════════════════════════════════════════════════════════════
    ОТРИСОВКА. Одно место, которое строит экран.

@@ -10,6 +10,11 @@
      шапка прозрачна — значит сквозь полоску видно картинку. Метка
      обязана стоять в странице: iOS читает её при добавлении значка. -->
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- v=613: заранее здороваемся с сервером. Первый запрос страницы
+     идёт к нему же, и без этого браузер тратит на знакомство
+     (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
+<link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
+<link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
 <title>Privacy Policy — CubeWorld</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}

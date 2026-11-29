@@ -11,12 +11,17 @@
      обязана стоять в странице: iOS читает её при добавлении значка. -->
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Заработать · CubeWorld</title>
-<link rel="icon" href="icons/favicon.svg?v=20261129-613">
-<link rel="stylesheet" href="shared/style.css?v=20261129-613">
-<link rel="stylesheet" href="shared/window.css?v=20261129-613">
-<link rel="stylesheet" href="shared/account.css?v=20261129-613">
-<script src="shared/theme.js?v=20261129-613"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261129-613">
+<!-- v=613: заранее здороваемся с сервером. Первый запрос страницы
+     идёт к нему же, и без этого браузер тратит на знакомство
+     (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
+<link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
+<link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
+<link rel="icon" href="icons/favicon.svg?v=20261130-614">
+<link rel="stylesheet" href="shared/style.css?v=20261130-614">
+<link rel="stylesheet" href="shared/window.css?v=20261130-614">
+<link rel="stylesheet" href="shared/account.css?v=20261130-614">
+<script src="shared/theme.js?v=20261130-614"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261130-614">
 <!--
   ЗАРАБОТАТЬ.
 
@@ -269,20 +274,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261129-613"></script>
-<script src="shared/ui.js?v=20261129-613"></script>
-<script src="shared/смайлы.js?v=20261129-613"></script>
-<script src="shared/лица.js?v=20261129-613"></script>
-<script src="shared/эфир.js?v=20261129-613"></script>
-<script src="shared/icons.js?v=20261129-613"></script>
-<script src="shared/window.js?v=20261129-613"></script>
-<script src="shared/без-копий.js?v=20261129-613"></script>
-<script src="shared/time.js?v=20261129-613"></script>
-<script src="shared/auth.js?v=20261129-613"></script>
-<script src="shared/lang.js?v=20261129-613"></script>
-<script src="shared/account.js?v=20261129-613"></script>
-<script src="shared/shell.js?v=20261129-613"></script>
-<script src="shared/wallets.js?v=20261129-613"></script>
+<script src="shared/api.js?v=20261130-614"></script>
+<script src="shared/ui.js?v=20261130-614"></script>
+<script src="shared/смайлы.js?v=20261130-614"></script>
+<script src="shared/лица.js?v=20261130-614"></script>
+<script src="shared/эфир.js?v=20261130-614"></script>
+<script src="shared/icons.js?v=20261130-614"></script>
+<script src="shared/window.js?v=20261130-614"></script>
+<script src="shared/без-копий.js?v=20261130-614"></script>
+<script src="shared/time.js?v=20261130-614"></script>
+<script src="shared/auth.js?v=20261130-614"></script>
+<script src="shared/lang.js?v=20261130-614"></script>
+<script src="shared/account.js?v=20261130-614"></script>
+<script src="shared/shell.js?v=20261130-614"></script>
+<script src="shared/wallets.js?v=20261130-614"></script>
 <script>
 'use strict';
 
@@ -296,19 +301,34 @@ CW.ждём(тело);
 
 var С = { стат: null, сегодня: null, оценка: null, история: [], планы: null };
 
-Promise.all([
-  CW.спросить('/activity/stats',    { сроком: 20000 }),
-  CW.спросить('/rewards/today',     { тихо: true }),
-  CW.спросить('/rewards/estimate',  { тихо: true }),
-  CW.спросить('/rewards/history',   { тихо: true }),
-  CW.спросить('/plans',             { тихо: true })
-]).then(function (о) {
+/* v=613: всё пятеро — из запаса, страница рисуется сразу. Свежие
+   числа приезжают следом и перерисовывают её, когда отличаются. */
+function положить(о) {
   С.стат    = о[0] || {};
   С.сегодня = о[1] || {};
   С.оценка  = о[2] || {};
   С.история = Array.isArray(о[3]) ? о[3] : ((о[3] && о[3].items) || []);
   С.планы   = (о[4] && о[4].plans) || null;
   показать();
+}
+function свежее() {
+  Promise.all([
+    CW.спросить('/activity/stats',    { тихо: true }),
+    CW.спросить('/rewards/today',     { тихо: true }),
+    CW.спросить('/rewards/estimate',  { тихо: true }),
+    CW.спросить('/rewards/history',   { тихо: true }),
+    CW.спросить('/plans',             { тихо: true })
+  ]).then(положить).catch(function () {});
+}
+Promise.all([
+  CW.спросить('/activity/stats',    { сроком: 20000, запас: 120 }),
+  CW.спросить('/rewards/today',     { тихо: true, запас: 120 }),
+  CW.спросить('/rewards/estimate',  { тихо: true, запас: 120 }),
+  CW.спросить('/rewards/history',   { тихо: true, запас: 600 }),
+  CW.спросить('/plans',             { тихо: true, запас: 86400 })
+]).then(function (о) {
+  положить(о);
+  свежее();
 }).catch(function (е) {
   тело.innerHTML = '';
   var б = document.createElement('div');
