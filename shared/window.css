@@ -1154,32 +1154,31 @@ textarea.вщ-строка{ resize:vertical; min-height:88px; line-height:1.5; }
   position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
 }
 
-/* ── НЕСКОЛЬКО СНИМКОВ В ОКОШКЕ ──
-   v=581. Анна: «я добавил сюда 3 фото — как мне понять, что их 3?
-   тут только одно… надо поставить слайдер, если фото несколько».
+/* ── СНИМКИ АЛЬБОМА СТОЯТ ОТДЕЛЬНЫМИ ОКОШКАМИ ──
+   v=583. Анна: «если добавили несколько фото, покажи их добавление,
+   а то я вижу только одно, остальные под ним… сделай слайдер, если
+   их больше, чем видно на экране».
 
-   Снимки лежат лентой внутри окошка и листаются пальцем вбок;
-   каждый встаёт ровно по окошку. Снизу — точки по числу снимков:
-   по ним сразу видно, сколько их и который сейчас. */
-.нп-плёнка{
-  position:absolute; inset:0; display:flex; overflow-x:auto; overflow-y:hidden;
-  scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
-  scrollbar-width:none; border-radius:inherit;
+   Каждый снимок — своё окошко той же меры, что «Обложка», в том же
+   ряду. Не помещаются — ряд листается вбок одной полосой: перенос
+   строкой здесь не годится, он растил бы окно вниз. */
+.нп-ряд.листается{
+  overflow-x:auto; overflow-y:hidden; flex-wrap:nowrap;
+  padding-bottom:4px; scrollbar-width:thin;
 }
-.нп-плёнка::-webkit-scrollbar{ display:none; }
-.нп-плёнка img{
-  position:relative; inset:auto; flex:0 0 100%; width:100%; height:100%;
-  object-fit:cover; scroll-snap-align:center;
+.нп-ряд.листается::-webkit-scrollbar{ height:4px; }
+.нп-ряд.листается::-webkit-scrollbar-thumb{
+  background:var(--край2); border-radius:3px;
 }
-.нп-точки{
-  position:absolute; left:0; right:0; bottom:4px; z-index:3;
-  display:flex; justify-content:center; gap:3px; pointer-events:none;
+.нп-мини{
+  position:relative; flex:0 0 60px; width:60px; max-width:60px;
+  aspect-ratio:9/16; border-radius:12px; overflow:hidden;
+  border:1px solid rgba(74,158,255,.45); background:#000;
 }
-.нп-точки i{
-  width:4px; height:4px; border-radius:50%; background:rgba(255,255,255,.45);
-  box-shadow:0 0 2px rgba(0,0,0,.6);
+.нп-мини img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
 }
-.нп-точки i.тут{ background:#fff; }
+.нп-мини .нп-снять{ display:flex; }
 .нп-титр{
   margin-top:6px; text-align:center;
   font-size:0.7333rem; font-weight:700; letter-spacing:.07em;
