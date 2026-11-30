@@ -3270,4 +3270,23 @@ CW.словарь('de', {
   'Уйти': 'Verlassen',
 
   'Батл: {н} мин': 'Battle: {н} Min.',
+
+  'Устройства': 'Geräte',
+  'где открыта программа': 'wo die App offen ist',
+  'Это устройство': 'Dieses Gerät',
+  'Активные сеансы': 'Aktive Sitzungen',
+  'Завершить другие сеансы': 'Andere Sitzungen beenden',
+  'Завершить сеанс': 'Sitzung beenden',
+  'Другие сеансы завершены': 'Andere Sitzungen beendet',
+  'Сеанс завершён': 'Sitzung beendet',
+  'Не вышло завершить сеанс': 'Sitzung ließ sich nicht beenden',
+  'Других устройств нет': 'Keine weiteren Geräte',
+  'Это устройство ещё не записано': 'Dieses Gerät ist noch nicht erfasst',
+  'В программе: {сколько}': 'In der App: {сколько}',
+  'давно': 'vor einer Weile',
+  'Главное устройство — то, где проведено больше времени. Только оно может завершать чужие сеансы.': 'Das Hauptgerät ist das, auf dem du am meisten Zeit verbracht hast. Nur es kann andere Sitzungen beenden.',
+  'Главное': 'Haupt',
+  '{н} мин': '{н} Min.',
+  '{н} ч': '{н} Std.',
+  '{н} дн': '{н} T',
 });

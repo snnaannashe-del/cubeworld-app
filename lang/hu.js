@@ -3261,4 +3261,23 @@ CW.словарь('hu', {
   'Уйти': 'Kilépek',
 
   'Батл: {н} мин': 'Battle: {н} perc',
+
+  'Устройства': 'Eszközök',
+  'где открыта программа': 'hol van nyitva az alkalmazás',
+  'Это устройство': 'Ez az eszköz',
+  'Активные сеансы': 'Aktív munkamenetek',
+  'Завершить другие сеансы': 'Többi munkamenet befejezése',
+  'Завершить сеанс': 'Munkamenet befejezése',
+  'Другие сеансы завершены': 'A többi munkamenet befejezve',
+  'Сеанс завершён': 'Munkamenet befejezve',
+  'Не вышло завершить сеанс': 'A munkamenetet nem sikerült befejezni',
+  'Других устройств нет': 'Nincs más eszköz',
+  'Это устройство ещё не записано': 'Ez az eszköz még nincs rögzítve',
+  'В программе: {сколько}': 'Az alkalmazásban: {сколько}',
+  'давно': 'régebben',
+  'Главное устройство — то, где проведено больше времени. Только оно может завершать чужие сеансы.': 'A fő eszköz az, amelyiken a legtöbb időt töltötted. Csak az fejezheti be mások munkameneteit.',
+  'Главное': 'Fő',
+  '{н} мин': '{н} perc',
+  '{н} ч': '{н} ó',
+  '{н} дн': '{н} nap',
 });

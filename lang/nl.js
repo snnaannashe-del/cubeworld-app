@@ -3261,4 +3261,23 @@ CW.словарь('nl', {
   'Уйти': 'Weggaan',
 
   'Батл: {н} мин': 'Battle: {н} min',
+
+  'Устройства': 'Apparaten',
+  'где открыта программа': 'waar de app open is',
+  'Это устройство': 'Dit apparaat',
+  'Активные сеансы': 'Actieve sessies',
+  'Завершить другие сеансы': 'Andere sessies beëindigen',
+  'Завершить сеанс': 'Sessie beëindigen',
+  'Другие сеансы завершены': 'Andere sessies beëindigd',
+  'Сеанс завершён': 'Sessie beëindigd',
+  'Не вышло завершить сеанс': 'Sessie beëindigen lukte niet',
+  'Других устройств нет': 'Geen andere apparaten',
+  'Это устройство ещё не записано': 'Dit apparaat is nog niet vastgelegd',
+  'В программе: {сколько}': 'In de app: {сколько}',
+  'давно': 'een tijd geleden',
+  'Главное устройство — то, где проведено больше времени. Только оно может завершать чужие сеансы.': 'Het hoofdapparaat is dat waarop je de meeste tijd hebt doorgebracht. Alleen dat kan andere sessies beëindigen.',
+  'Главное': 'Hoofd',
+  '{н} мин': '{н} min',
+  '{н} ч': '{н} u',
+  '{н} дн': '{н} d',
 });

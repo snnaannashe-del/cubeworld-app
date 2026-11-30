@@ -3261,4 +3261,23 @@ CW.словарь('ro', {
   'Уйти': 'Pleacă',
 
   'Батл: {н} мин': 'Battle: {н} min',
+
+  'Устройства': 'Dispozitive',
+  'где открыта программа': 'unde este deschisă aplicația',
+  'Это устройство': 'Acest dispozitiv',
+  'Активные сеансы': 'Sesiuni active',
+  'Завершить другие сеансы': 'Încheie celelalte sesiuni',
+  'Завершить сеанс': 'Încheie sesiunea',
+  'Другие сеансы завершены': 'Celelalte sesiuni au fost încheiate',
+  'Сеанс завершён': 'Sesiune încheiată',
+  'Не вышло завершить сеанс': 'Sesiunea nu a putut fi încheiată',
+  'Других устройств нет': 'Nu sunt alte dispozitive',
+  'Это устройство ещё не записано': 'Acest dispozitiv nu este încă înregistrat',
+  'В программе: {сколько}': 'În aplicație: {сколько}',
+  'давно': 'acum ceva timp',
+  'Главное устройство — то, где проведено больше времени. Только оно может завершать чужие сеансы.': 'Dispozitivul principal este cel pe care ai petrecut cel mai mult timp. Doar el poate încheia alte sesiuni.',
+  'Главное': 'Principal',
+  '{н} мин': '{н} min',
+  '{н} ч': '{н} h',
+  '{н} дн': '{н} z',
 });

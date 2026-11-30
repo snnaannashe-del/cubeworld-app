@@ -3261,4 +3261,23 @@ CW.словарь('fi', {
   'Уйти': 'Poistu',
 
   'Батл: {н} мин': 'Battle: {н} min',
+
+  'Устройства': 'Laitteet',
+  'где открыта программа': 'missä sovellus on auki',
+  'Это устройство': 'Tämä laite',
+  'Активные сеансы': 'Aktiiviset istunnot',
+  'Завершить другие сеансы': 'Päätä muut istunnot',
+  'Завершить сеанс': 'Päätä istunto',
+  'Другие сеансы завершены': 'Muut istunnot päätetty',
+  'Сеанс завершён': 'Istunto päätetty',
+  'Не вышло завершить сеанс': 'Istuntoa ei saatu päätettyä',
+  'Других устройств нет': 'Ei muita laitteita',
+  'Это устройство ещё не записано': 'Tätä laitetta ei ole vielä kirjattu',
+  'В программе: {сколько}': 'Sovelluksessa: {сколько}',
+  'давно': 'jokin aika sitten',
+  'Главное устройство — то, где проведено больше времени. Только оно может завершать чужие сеансы.': 'Pääasiallinen laite on se, jolla olet viettänyt eniten aikaa. Vain se voi päättää muita istuntoja.',
+  'Главное': 'Pää',
+  '{н} мин': '{н} min',
+  '{н} ч': '{н} t',
+  '{н} дн': '{н} pv',
 });

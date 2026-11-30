@@ -3261,4 +3261,23 @@ CW.словарь('id', {
   'Уйти': 'Keluar',
 
   'Батл: {н} мин': 'Battle: {н} mnt',
+
+  'Устройства': 'Perangkat',
+  'где открыта программа': 'di mana aplikasi terbuka',
+  'Это устройство': 'Perangkat ini',
+  'Активные сеансы': 'Sesi aktif',
+  'Завершить другие сеансы': 'Akhiri sesi lain',
+  'Завершить сеанс': 'Akhiri sesi',
+  'Другие сеансы завершены': 'Sesi lain diakhiri',
+  'Сеанс завершён': 'Sesi diakhiri',
+  'Не вышло завершить сеанс': 'Sesi tidak bisa diakhiri',
+  'Других устройств нет': 'Tidak ada perangkat lain',
+  'Это устройство ещё не записано': 'Perangkat ini belum tercatat',
+  'В программе: {сколько}': 'Di aplikasi: {сколько}',
+  'давно': 'beberapa waktu lalu',
+  'Главное устройство — то, где проведено больше времени. Только оно может завершать чужие сеансы.': 'Perangkat utama adalah yang paling lama kamu pakai. Hanya perangkat itu yang bisa mengakhiri sesi lain.',
+  'Главное': 'Utama',
+  '{н} мин': '{н} mnt',
+  '{н} ч': '{н} j',
+  '{н} дн': '{н} h',
 });

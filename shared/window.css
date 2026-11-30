@@ -5682,3 +5682,58 @@ canvas.фл-клетка{
 .кэ-конец{ background:var(--красный); color:#fff; }
 .кэ-мимо{ background:var(--поле); color:var(--текст2); }
 .кэ-мимо:hover{ color:var(--текст); }
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   УСТРОЙСТВА (modals/devices.js) — v=620
+   Список входов: где открыта программа, сколько времени на каждом
+   устройстве и кто здесь главный. Вид тот же, что у остальных списков
+   программы: строка со значком слева, двумя подписями посередине и
+   действием справа.
+   ══════════════════════════════════════════════════════════════════════ */
+.уст-поле{ padding:4px 16px 16px; }
+.уст-раздел{
+  font-size:0.7333rem; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--текст3); margin:16px 0 8px;
+}
+.уст-строка{
+  display:flex; align-items:center; gap:11px;
+  padding:11px 12px; border-radius:14px; border:1px solid var(--край);
+  margin-bottom:8px; background:var(--поле);
+}
+.уст-строка.главное{ border-color:rgba(var(--синий-ргб),.45); }
+.уст-строка .зн{
+  width:38px; height:38px; flex:0 0 38px; border-radius:11px;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(var(--синий-ргб),.14); color:var(--синий);
+}
+.уст-строка .про{ flex:1; min-width:0; }
+.уст-строка .имя{
+  font-size:0.8667rem; font-weight:600; color:var(--текст);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.уст-строка .под{ font-size:0.7333rem; color:var(--текст3); margin-top:2px; }
+.уст-строка .право{ display:flex; align-items:center; gap:8px; flex:0 0 auto; }
+.уст-строка .метка{
+  font-size:0.6667rem; letter-spacing:.04em; text-transform:uppercase;
+  color:var(--синий); background:rgba(var(--синий-ргб),.14);
+  padding:3px 8px; border-radius:999px;
+}
+.уст-крест{
+  width:30px; height:30px; flex:0 0 30px; border-radius:50%;
+  border:none; background:none; color:var(--текст3); cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+}
+.уст-крест:hover{ background:rgba(255,59,48,.12); color:var(--красный); }
+.уст-крест:disabled{ opacity:.4; cursor:default; }
+.уст-всё{
+  display:flex; align-items:center; gap:9px; width:100%;
+  padding:12px; border-radius:14px; cursor:pointer;
+  border:1px solid rgba(255,59,48,.35); background:rgba(255,59,48,.08);
+  color:var(--красный); font-family:var(--шрифт); font-size:0.8667rem;
+  margin-top:4px;
+}
+.уст-всё:disabled{ opacity:.5; cursor:default; }
+.уст-правило{
+  margin-top:14px; font-size:0.7333rem; line-height:1.6; color:var(--текст3);
+}

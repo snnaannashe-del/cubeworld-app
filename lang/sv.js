@@ -3261,4 +3261,23 @@ CW.словарь('sv', {
   'Уйти': 'Lämna',
 
   'Батл: {н} мин': 'Battle: {н} min',
+
+  'Устройства': 'Enheter',
+  'где открыта программа': 'där appen är öppen',
+  'Это устройство': 'Den här enheten',
+  'Активные сеансы': 'Aktiva sessioner',
+  'Завершить другие сеансы': 'Avsluta andra sessioner',
+  'Завершить сеанс': 'Avsluta session',
+  'Другие сеансы завершены': 'Andra sessioner avslutade',
+  'Сеанс завершён': 'Sessionen avslutad',
+  'Не вышло завершить сеанс': 'Sessionen gick inte att avsluta',
+  'Других устройств нет': 'Inga andra enheter',
+  'Это устройство ещё не записано': 'Den här enheten är inte registrerad än',
+  'В программе: {сколько}': 'I appen: {сколько}',
+  'давно': 'för ett tag sedan',
+  'Главное устройство — то, где проведено больше времени. Только оно может завершать чужие сеансы.': 'Huvudenheten är den du har tillbringat mest tid på. Bara den kan avsluta andra sessioner.',
+  'Главное': 'Huvud',
+  '{н} мин': '{н} min',
+  '{н} ч': '{н} h',
+  '{н} дн': '{н} d',
 });

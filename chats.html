@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261130-619">
-<link rel="stylesheet" href="shared/style.css?v=20261130-619">
-<link rel="stylesheet" href="shared/window.css?v=20261130-619">
-<link rel="stylesheet" href="shared/account.css?v=20261130-619">
-<script src="shared/theme.js?v=20261130-619"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261130-619">
+<link rel="icon" href="icons/favicon.svg?v=20261130-620">
+<link rel="stylesheet" href="shared/style.css?v=20261130-620">
+<link rel="stylesheet" href="shared/window.css?v=20261130-620">
+<link rel="stylesheet" href="shared/account.css?v=20261130-620">
+<script src="shared/theme.js?v=20261130-620"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261130-620">
 <!--
   ЧАТЫ.
 
@@ -198,25 +198,25 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261130-619"></script>
-<script src="shared/ui.js?v=20261130-619"></script>
-<script src="shared/смайлы.js?v=20261130-619"></script>
-<script src="shared/лица.js?v=20261130-619"></script>
-<script src="shared/эфир.js?v=20261130-619"></script>
-<script src="shared/icons.js?v=20261130-619"></script>
-<script src="shared/window.js?v=20261130-619"></script>
-<script src="shared/без-копий.js?v=20261130-619"></script>
-<script src="shared/time.js?v=20261130-619"></script>
-<script src="shared/auth.js?v=20261130-619"></script>
-<script src="shared/lang.js?v=20261130-619"></script>
-<script src="shared/account.js?v=20261130-619"></script>
-<script src="shared/shell.js?v=20261130-619"></script>
-<script src="shared/вложения.js?v=20261130-619"></script>
-<script src="shared/запись-голоса.js?v=20261130-619"></script>
-<script src="shared/кнопки-сообщения.js?v=20261130-619"></script>
-<script src="shared/chat.js?v=20261130-619"></script>
-<script src="shared/shelf.js?v=20261130-619"></script>
-<script src="shared/архив.js?v=20261130-619"></script>
+<script src="shared/api.js?v=20261130-620"></script>
+<script src="shared/ui.js?v=20261130-620"></script>
+<script src="shared/смайлы.js?v=20261130-620"></script>
+<script src="shared/лица.js?v=20261130-620"></script>
+<script src="shared/эфир.js?v=20261130-620"></script>
+<script src="shared/icons.js?v=20261130-620"></script>
+<script src="shared/window.js?v=20261130-620"></script>
+<script src="shared/без-копий.js?v=20261130-620"></script>
+<script src="shared/time.js?v=20261130-620"></script>
+<script src="shared/auth.js?v=20261130-620"></script>
+<script src="shared/lang.js?v=20261130-620"></script>
+<script src="shared/account.js?v=20261130-620"></script>
+<script src="shared/shell.js?v=20261130-620"></script>
+<script src="shared/вложения.js?v=20261130-620"></script>
+<script src="shared/запись-голоса.js?v=20261130-620"></script>
+<script src="shared/кнопки-сообщения.js?v=20261130-620"></script>
+<script src="shared/chat.js?v=20261130-620"></script>
+<script src="shared/shelf.js?v=20261130-620"></script>
+<script src="shared/архив.js?v=20261130-620"></script>
 <script>
 'use strict';
 
@@ -332,6 +332,11 @@ function показатьСписок() {
     +   CW.значок('архив') + '</button>'
     + '<button class="кругляш голый" data-что="звуки" title="' + CW.безопасно(Т('Звуки')) + '">'
     +   CW.значок('нота') + '</button>'
+    /* v=620: устройства — где открыта программа и кто здесь главный.
+       Стоит здесь же, в ряду с избранным и папками: это такая же
+       своя полка человека, только про входы. */
+    + '<button class="кругляш голый" data-что="устройства" title="' + CW.безопасно(Т('Устройства')) + '">'
+    +   CW.значок('устройства') + '</button>'
     + '<button class="сторис-кн" data-что="сторис">'
     +   (С.сторис ? ('✕ ' + CW.безопасно(Т('Закрыть')))
                   : (CW.значок('люди') + CW.безопасно(Т('Сторис')))) + '</button>'
@@ -375,6 +380,9 @@ function показатьСписок() {
       /* Звуки — полка музыки со своим проигрывателем. Музыка не
          обрывается на закрытии окна: звук живёт на странице. */
       if (что === 'звуки') { CW.открыть('sounds'); return; }
+      /* Устройства — список входов: где открыта программа, сколько
+         времени на каждом и кто может завершать чужие сеансы. */
+      if (что === 'устройства') { CW.открыть('devices'); return; }
       CW.сказать(Т.с('{имя}: отдельное окно, его ещё нет', { имя: имяРаздела(что) }));
     };
   });

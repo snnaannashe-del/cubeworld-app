@@ -3261,4 +3261,23 @@ CW.словарь('tr', {
   'Уйти': 'Ayrıl',
 
   'Батл: {н} мин': 'Battle: {н} dk',
+
+  'Устройства': 'Cihazlar',
+  'где открыта программа': 'uygulama nerede açık',
+  'Это устройство': 'Bu cihaz',
+  'Активные сеансы': 'Etkin oturumlar',
+  'Завершить другие сеансы': 'Diğer oturumları kapat',
+  'Завершить сеанс': 'Oturumu kapat',
+  'Другие сеансы завершены': 'Diğer oturumlar kapatıldı',
+  'Сеанс завершён': 'Oturum kapatıldı',
+  'Не вышло завершить сеанс': 'Oturum kapatılamadı',
+  'Других устройств нет': 'Başka cihaz yok',
+  'Это устройство ещё не записано': 'Bu cihaz henüz kaydedilmedi',
+  'В программе: {сколько}': 'Uygulamada: {сколько}',
+  'давно': 'bir süre önce',
+  'Главное устройство — то, где проведено больше времени. Только оно может завершать чужие сеансы.': 'Ana cihaz en çok vakit geçirdiğin cihazdır. Diğer oturumları yalnızca o kapatabilir.',
+  'Главное': 'Ana',
+  '{н} мин': '{н} dk',
+  '{н} ч': '{н} sa',
+  '{н} дн': '{н} g',
 });
