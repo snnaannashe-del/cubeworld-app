@@ -8,12 +8,12 @@
 <title>Реклама · CubeWorld</title>
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261130-631">
-<link rel="stylesheet" href="shared/style.css?v=20261130-631">
-<link rel="stylesheet" href="shared/window.css?v=20261130-631">
-<link rel="stylesheet" href="shared/account.css?v=20261130-631">
-<script src="shared/theme.js?v=20261130-631"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261130-631">
+<link rel="icon" href="icons/favicon.svg?v=20261130-632">
+<link rel="stylesheet" href="shared/style.css?v=20261130-632">
+<link rel="stylesheet" href="shared/window.css?v=20261130-632">
+<link rel="stylesheet" href="shared/account.css?v=20261130-632">
+<script src="shared/theme.js?v=20261130-632"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261130-632">
 <!--
   КАБИНЕТ РЕКЛАМОДАТЕЛЯ.
 
@@ -120,24 +120,35 @@
   display:flex; align-items:center; justify-content:center; color:var(--текст3);
 }
 .рек-кадр .показ img{ width:100%; height:100%; object-fit:cover; }
+.рек-разделитель{
+  font-size:0.7667rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--текст2); margin:22px 0 12px; padding-top:16px;
+  border-top:1px solid var(--край);
+}
+.рек-пара{ display:flex; gap:8px; }
+.рек-пара input{
+  flex:1; padding:12px 14px; border-radius:12px; font-family:inherit;
+  border:1px solid var(--край); background:var(--поле); color:var(--текст);
+  font-size:0.9667rem;
+}
 .мелким{ font-size:0.9rem; line-height:1.7; color:var(--текст3); }
 </style>
 </head>
 <body>
 
-<script src="shared/api.js?v=20261130-631"></script>
-<script src="shared/ui.js?v=20261130-631"></script>
-<script src="shared/смайлы.js?v=20261130-631"></script>
-<script src="shared/лица.js?v=20261130-631"></script>
-<script src="shared/эфир.js?v=20261130-631"></script>
-<script src="shared/icons.js?v=20261130-631"></script>
-<script src="shared/window.js?v=20261130-631"></script>
-<script src="shared/без-копий.js?v=20261130-631"></script>
-<script src="shared/time.js?v=20261130-631"></script>
-<script src="shared/auth.js?v=20261130-631"></script>
-<script src="shared/lang.js?v=20261130-631"></script>
-<script src="shared/account.js?v=20261130-631"></script>
-<script src="shared/shell.js?v=20261130-631"></script>
+<script src="shared/api.js?v=20261130-632"></script>
+<script src="shared/ui.js?v=20261130-632"></script>
+<script src="shared/смайлы.js?v=20261130-632"></script>
+<script src="shared/лица.js?v=20261130-632"></script>
+<script src="shared/эфир.js?v=20261130-632"></script>
+<script src="shared/icons.js?v=20261130-632"></script>
+<script src="shared/window.js?v=20261130-632"></script>
+<script src="shared/без-копий.js?v=20261130-632"></script>
+<script src="shared/time.js?v=20261130-632"></script>
+<script src="shared/auth.js?v=20261130-632"></script>
+<script src="shared/lang.js?v=20261130-632"></script>
+<script src="shared/account.js?v=20261130-632"></script>
+<script src="shared/shell.js?v=20261130-632"></script>
 <script>
 'use strict';
 
@@ -238,6 +249,10 @@ function карта(о) {
     + '<div>' + CW.безопасно(Т('Бюджет')) + ': <b>' + CW.число(бюджет) + ' CUBE</b></div>'));
   к.appendChild(CW.кусок('полоса', '<i style="width:' + доля + '%"></i>'));
 
+  var кому = комуСловами(о);
+  if (кому) к.appendChild(CW.кусок('числа',
+    '<div>' + CW.безопасно(Т('Кому')) + ': <b>' + CW.безопасно(кому) + '</b></div>'));
+
   if (о.state === 'отклонено' && о.reason) {
     к.appendChild(CW.кусок('причина',
       CW.безопасно(Т('Причина') + ': ' + о.reason)));
@@ -253,6 +268,22 @@ function карта(о) {
   дела.appendChild(кнопка(Т('Удалить'), 'опасная', function () { убрать(о); }));
   к.appendChild(дела);
   return к;
+}
+
+/* Короткая строка про отбор: «Испания · 18–35 · женский · музыка».
+   Ничего не выдумываем: чего в объявлении нет, того и в строке нет. */
+function комуСловами(о) {
+  var части = [];
+  if (о.geo_country) части.push(о.geo_country);
+  if (о.geo_city) части.push(о.geo_city);
+  var от = Number(о.age_from || 0), до = Number(о.age_to || 0);
+  if (от && до) части.push(от + '–' + до);
+  else if (от) части.push(Т('от') + ' ' + от);
+  else if (до) части.push(Т('до') + ' ' + до);
+  if (о.gender === 'м') части.push(Т('Мужской'));
+  if (о.gender === 'ж') части.push(Т('Женский'));
+  if (о.interests) части.push(о.interests);
+  return части.join(' · ');
 }
 
 function кнопка(подпись, класс, делать) {
@@ -360,6 +391,65 @@ function новое() {
   ссылка.ввод.placeholder = 'https://';
   окно.тело.appendChild(ссылка.узел);
 
+  /* ── КОМУ ПОКАЗЫВАТЬ ──
+     v=632. Пустое поле значит «всем»: так человек платит за широкий
+     показ, пока сам не сузил. Сужает — платит меньше, но и попадает
+     реже.
+
+     Честно о главном: отбор работает по тому, что человек сам написал
+     о себе в профиле. Не написал — объявление с ограничением ему не
+     покажется, и денег за него никто не возьмёт. */
+  окно.тело.appendChild(CW.кусок('рек-разделитель',
+    CW.безопасно(Т('Кому показывать'))));
+
+  var страна = поле('Страна', 'text');
+  страна.ввод.placeholder = Т('любая, или через запятую');
+  окно.тело.appendChild(страна.узел);
+
+  var город = поле('Город', 'text');
+  город.ввод.placeholder = Т('любой, или через запятую');
+  окно.тело.appendChild(город.узел);
+
+  var годы = CW.кусок('рек-поле',
+      '<div class="над">' + CW.безопасно(Т('Возраст')) + '</div>');
+  var параЛет = CW.кусок('рек-пара');
+  var летОт = document.createElement('input');
+  летОт.type = 'number'; летОт.min = '0'; летОт.max = '120';
+  летОт.placeholder = Т('от');
+  var летДо = document.createElement('input');
+  летДо.type = 'number'; летДо.min = '0'; летДо.max = '120';
+  летДо.placeholder = Т('до');
+  параЛет.appendChild(летОт);
+  параЛет.appendChild(летДо);
+  годы.appendChild(параЛет);
+  окно.тело.appendChild(годы);
+
+  var пол = '';
+  var полПоле = CW.кусок('рек-поле',
+      '<div class="над">' + CW.безопасно(Т('Пол')) + '</div>');
+  var полРяд = CW.кусок('рек-где');
+  [['', Т('Любой')], ['м', Т('Мужской')], ['ж', Т('Женский')]].forEach(function (п) {
+    var б = document.createElement('button');
+    б.type = 'button';
+    б.className = п[0] === пол ? 'тут' : '';
+    б.textContent = п[1];
+    б.onclick = function () {
+      пол = п[0];
+      [].slice.call(полРяд.children).forEach(function (д) { д.className = ''; });
+      б.className = 'тут';
+    };
+    полРяд.appendChild(б);
+  });
+  полПоле.appendChild(полРяд);
+  окно.тело.appendChild(полПоле);
+
+  var интересы = поле('Интересы', 'text');
+  интересы.ввод.placeholder = Т('через запятую: музыка, спорт, крипта');
+  окно.тело.appendChild(интересы.узел);
+
+  окно.тело.appendChild(CW.кусок('мелким',
+    CW.безопасно(Т('Отбор идёт по тому, что человек сам указал о себе в профиле. Не указал — объявление с ограничением ему не покажут, и денег за это не возьмут.'))));
+
   окно.тело.appendChild(CW.кусок('мелким',
     CW.безопасно(Т('На карточке будет стоять пометка «Реклама» — этого требует закон.'))));
 
@@ -367,9 +457,18 @@ function новое() {
     var имя = (заголовок.ввод.value || '').trim();
     if (!имя) { CW.сказать(Т('Без заголовка объявление не показать')); return; }
     окно.занят(true);
+    var от = Number(летОт.value || 0), до = Number(летДо.value || 0);
+    if (от && до && от > до) {
+      CW.сказать(Т('Возраст «от» больше, чем «до»'));
+      return;
+    }
     CW.спросить('/ads', { способ: 'POST', тело: {
       place: место, title: имя, body: текст.ввод.value || '',
-      image: картинка, link: (ссылка.ввод.value || '').trim()
+      image: картинка, link: (ссылка.ввод.value || '').trim(),
+      country: (страна.ввод.value || '').trim(),
+      city: (город.ввод.value || '').trim(),
+      age_from: от, age_to: до, gender: пол,
+      interests: (интересы.ввод.value || '').trim()
     } }).then(function () {
       окно.закрыть();
       CW.сказать(Т('Объявление на проверке'));

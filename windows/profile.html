@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261130-631">
-<link rel="stylesheet" href="../shared/style.css?v=20261130-631">
-<link rel="stylesheet" href="../shared/window.css?v=20261130-631">
-<link rel="stylesheet" href="../shared/account.css?v=20261130-631">
-<script src="../shared/theme.js?v=20261130-631"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261130-631">
+<link rel="icon" href="../icons/favicon.svg?v=20261130-632">
+<link rel="stylesheet" href="../shared/style.css?v=20261130-632">
+<link rel="stylesheet" href="../shared/window.css?v=20261130-632">
+<link rel="stylesheet" href="../shared/account.css?v=20261130-632">
+<script src="../shared/theme.js?v=20261130-632"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261130-632">
 <!--
   ПРОФИЛЬ: два окна.
 
@@ -252,6 +252,11 @@
 .пр-подпись svg{ width:14px; height:14px; vertical-align:-2px; margin-inline-end:4px;
   color:var(--текст3); }
 
+/* v=632 · строчка-пояснение под подписью: зачем нужно «О себе». */
+.пр-мелким{
+  font-size:0.8333rem; line-height:1.6; color:var(--текст3); margin:-4px 0 10px;
+}
+
 .пр-типы{ display:flex; gap:8px; }
 .пр-тип{
   flex:1; display:flex; align-items:center; justify-content:center; gap:7px;
@@ -336,20 +341,20 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261130-631"></script>
-<script src="../shared/ui.js?v=20261130-631"></script>
-<script src="../shared/смайлы.js?v=20261130-631"></script>
-<script src="../shared/лица.js?v=20261130-631"></script>
-<script src="../shared/эфир.js?v=20261130-631"></script>
-<script src="../shared/icons.js?v=20261130-631"></script>
-<script src="../shared/window.js?v=20261130-631"></script>
-<script src="../shared/продавец.js?v=20261130-631"></script>
-<script src="../shared/без-копий.js?v=20261130-631"></script>
-<script src="../shared/time.js?v=20261130-631"></script>
-<script src="../shared/auth.js?v=20261130-631"></script>
-<script src="../shared/lang.js?v=20261130-631"></script>
-<script src="../shared/account.js?v=20261130-631"></script>
-<script src="../shared/shell.js?v=20261130-631"></script>
+<script src="../shared/api.js?v=20261130-632"></script>
+<script src="../shared/ui.js?v=20261130-632"></script>
+<script src="../shared/смайлы.js?v=20261130-632"></script>
+<script src="../shared/лица.js?v=20261130-632"></script>
+<script src="../shared/эфир.js?v=20261130-632"></script>
+<script src="../shared/icons.js?v=20261130-632"></script>
+<script src="../shared/window.js?v=20261130-632"></script>
+<script src="../shared/продавец.js?v=20261130-632"></script>
+<script src="../shared/без-копий.js?v=20261130-632"></script>
+<script src="../shared/time.js?v=20261130-632"></script>
+<script src="../shared/auth.js?v=20261130-632"></script>
+<script src="../shared/lang.js?v=20261130-632"></script>
+<script src="../shared/account.js?v=20261130-632"></script>
+<script src="../shared/shell.js?v=20261130-632"></script>
 <script>
 'use strict';
 
@@ -384,7 +389,11 @@ var КЛЮЧИ = {
   ссылки:  'профиль.ссылки',
   адрес:   'профиль.адрес',
   бизнес:  'профиль.бизнес',
-  uidвидно:'профиль.uid-видно'
+  uidвидно:'профиль.uid-видно',
+  /* v=632 · что человек рассказал о себе: страна, город, год рождения,
+     пол, интересы. Лежит у него же, видно только ему, и по этому
+     подбирается реклама. Ничего из этого мы не угадываем сами. */
+  проМеня: 'профиль.про-меня'
 };
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -571,6 +580,9 @@ function разобратьХранилище(п) {
   Я.адрес = взять(КЛЮЧИ.адрес);
   Я.бизнес = взять(КЛЮЧИ.бизнес) === 'да';
   Я.uidВидно = взять(КЛЮЧИ.uidвидно) !== 'нет';
+  try { Я.проМеня = JSON.parse(взять(КЛЮЧИ.проМеня) || '{}') || {}; }
+  catch (е) { Я.проМеня = {}; }
+  if (!Я.проМеня || typeof Я.проМеня !== 'object') Я.проМеня = {};
   try { Я.ссылки = JSON.parse(взять(КЛЮЧИ.ссылки) || '[]') || []; }
   catch (е) { Я.ссылки = []; }
   if (!Array.isArray(Я.ссылки)) Я.ссылки = [];
@@ -1093,7 +1105,14 @@ function правкаОкно() {
     опис: Я.опис,
     ссылки: Я.ссылки.slice(),
     адрес: Я.адрес,
-    uidВидно: Я.uidВидно
+    uidВидно: Я.uidВидно,
+    проМеня: {
+      страна:   (Я.проМеня || {}).страна || '',
+      город:    (Я.проМеня || {}).город || '',
+      год:      (Я.проМеня || {}).год || '',
+      пол:      (Я.проМеня || {}).пол || '',
+      интересы: (Я.проМеня || {}).интересы || ''
+    }
   };
   новоеЛицо = null;
 
@@ -1178,6 +1197,7 @@ function правкаОкно() {
   var гнездоИмени = ок('div');     внутри.appendChild(гнездоИмени);
   var гнездоНика = ок('div');      внутри.appendChild(гнездоНика);
   var гнездоОписания = ок('div');  внутри.appendChild(гнездоОписания);
+  var гнездоПроМеня = ок('div');   внутри.appendChild(гнездоПроМеня);
   var гнездоБизнеса = ок('div');   внутри.appendChild(гнездоБизнеса);
 
   /* Кнопок внизу нет: «Сохранить» стоит в шапке, где её видно всегда,
@@ -1257,8 +1277,61 @@ function правкаОкно() {
       показать();
     }
 
+    гнездоПроМеня.innerHTML = '';
+    if (вид !== 'hidden') собратьПроМеня();
+
     гнездоБизнеса.innerHTML = '';
     if (вид === 'business') собратьБизнес();
+  }
+
+  /* ── О СЕБЕ ──
+     v=632. Анна добавила в рекламу отбор: страна, город, возраст, пол,
+     интересы. Брать это неоткуда — в программе таких полей не было
+     вовсе, а угадывать по часовому поясу и языку значит ошибаться и
+     брать за ошибку деньги.
+
+     Поэтому человек говорит о себе сам, здесь, и видит это только он:
+     соседям по переписке ни год рождения, ни пол не показываются.
+     Пусто — значит реклама с таким ограничением ему не покажется. */
+  function собратьПроМеня() {
+    гнездоПроМеня.appendChild(ок('div', 'пр-подпись',
+      CW.безопасно(Т('О себе')) + ' <span class="тихо">'
+      + CW.безопасно(Т('видно только тебе')) + '</span>'));
+
+    гнездоПроМеня.appendChild(ок('div', 'пр-мелким',
+      CW.безопасно(Т('По этому подбирается реклама. Пусто — значит объявления с таким отбором к тебе не попадут.'))));
+
+    строкаПроМеня(Т('Страна'), 'страна', 'text', 40);
+    строкаПроМеня(Т('Город'), 'город', 'text', 40);
+    строкаПроМеня(Т('Год рождения'), 'год', 'number', 4);
+
+    гнездоПроМеня.appendChild(ок('div', 'пр-подпись', Т('Пол')));
+    var полРяд = ок('div', 'пр-типы');
+    гнездоПроМеня.appendChild(полРяд);
+    [['', Т('Не указан')], ['м', Т('Мужской')], ['ж', Т('Женский')]].forEach(function (п) {
+      var б = ок('button', 'пр-тип' + (черновик.проМеня.пол === п[0] ? ' тут' : ''));
+      б.innerHTML = '<span>' + CW.безопасно(п[1]) + '</span>';
+      б.onclick = function () {
+        черновик.проМеня.пол = п[0];
+        [].slice.call(полРяд.children).forEach(function (д) { д.classList.remove('тут'); });
+        б.classList.add('тут');
+      };
+      полРяд.appendChild(б);
+    });
+
+    строкаПроМеня(Т('Интересы'), 'интересы', 'text', 200,
+                  Т('через запятую: музыка, спорт, крипта'));
+  }
+
+  function строкаПроМеня(подпись, ключ, вид, предел, подсказка) {
+    гнездоПроМеня.appendChild(ок('div', 'пр-подпись', подпись));
+    var п = ок('div', 'пр-поле',
+      '<input type="' + вид + '" maxlength="' + предел + '"'
+      + (подсказка ? ' placeholder="' + CW.безопасно(подсказка) + '"' : '') + '>');
+    гнездоПроМеня.appendChild(п);
+    var ввод = п.querySelector('input');
+    ввод.value = черновик.проМеня[ключ] || '';
+    ввод.oninput = function () { черновик.проМеня[ключ] = this.value; };
   }
 
   function собратьБизнес() {
@@ -1627,6 +1700,7 @@ function сохранитьВсё(черновик, весть, кнопка, т
   вХранилище[КЛЮЧИ.адрес]    = { v: черновик.адрес || '', t: метка };
   вХранилище[КЛЮЧИ.бизнес]   = { v: черновик.тип === 'business' ? 'да' : 'нет', t: метка };
   вХранилище[КЛЮЧИ.uidвидно] = { v: черновик.uidВидно ? 'да' : 'нет', t: метка };
+  вХранилище[КЛЮЧИ.проМеня]  = { v: JSON.stringify(черновик.проМеня || {}), t: метка };
   вХранилище[КЛЮЧИ.ссылки]   = {
     v: JSON.stringify(черновик.ссылки.filter(function (а) { return String(а).trim(); })),
     t: метка
