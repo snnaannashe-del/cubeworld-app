@@ -2744,6 +2744,7 @@ CW.словарь('pt', {
   'звоню…': 'a chamar…',
   'соединяю…': 'a ligar…',
   'Участник': 'Pessoa',
+  'Пользователь': 'Utilizador',
 
   'Заменить файл': 'Trocar o ficheiro',
   'Показать файлом': 'Mostrar como ficheiro',

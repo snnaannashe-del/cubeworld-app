@@ -2741,6 +2741,7 @@ CW.словарь('nl', {
   'звоню…': 'ik bel…',
   'соединяю…': 'ik verbind…',
   'Участник': 'Persoon',
+  'Пользователь': 'Gebruiker',
 
   'Заменить файл': 'Het bestand vervangen',
   'Показать файлом': 'Als bestand tonen',

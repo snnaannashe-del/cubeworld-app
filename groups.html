@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261130-625">
-<link rel="stylesheet" href="shared/style.css?v=20261130-625">
-<link rel="stylesheet" href="shared/window.css?v=20261130-625">
-<link rel="stylesheet" href="shared/account.css?v=20261130-625">
-<script src="shared/theme.js?v=20261130-625"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261130-625">
+<link rel="icon" href="icons/favicon.svg?v=20261130-626">
+<link rel="stylesheet" href="shared/style.css?v=20261130-626">
+<link rel="stylesheet" href="shared/window.css?v=20261130-626">
+<link rel="stylesheet" href="shared/account.css?v=20261130-626">
+<script src="shared/theme.js?v=20261130-626"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261130-626">
 <!--
   ГРУППЫ.
 
@@ -136,9 +136,15 @@
   font-size:1.0667rem; overflow:hidden;
 }
 .группа .картинка img{ width:100%; height:100%; object-fit:cover; display:block; }
-/* Наш знак вместо смайла: размер задаём здесь, чтобы он не зависел от
-   font-size кружка, который стоит ради смайлов без нашей пары. */
-.группа .картинка svg{ width:17px; height:17px; }
+/* v=626. Анна: «иконки группы и чаты по ширине обводки и размеру
+   разные, надо сделать один стиль — такой, как у себя».
+
+   Своего размера здесь больше нет. Семнадцать точек в кружке на сорок
+   две — это сорок сотых, а знак человека во всей программе занимает
+   шестьдесят (shared/style.css, «ОДИН РАЗМЕР ЗНАЧКА НА ВСЮ
+   ПРОГРАММУ»). Оттого двое в кружке группы и выглядели мельче и тоньше
+   человечка рядом. Теперь знак группы лежит в такой же обёртке
+   «лицо-знак», и размер ему считает то же общее правило. */
 .группа .про{ flex:1; min-width:0; }
 .группа .имя{ font-size:0.9667rem; font-weight:600; }
 .группа .под{
@@ -185,23 +191,23 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261130-625"></script>
-<script src="shared/ui.js?v=20261130-625"></script>
-<script src="shared/смайлы.js?v=20261130-625"></script>
-<script src="shared/лица.js?v=20261130-625"></script>
-<script src="shared/эфир.js?v=20261130-625"></script>
-<script src="shared/icons.js?v=20261130-625"></script>
-<script src="shared/window.js?v=20261130-625"></script>
-<script src="shared/без-копий.js?v=20261130-625"></script>
-<script src="shared/time.js?v=20261130-625"></script>
-<script src="shared/auth.js?v=20261130-625"></script>
-<script src="shared/lang.js?v=20261130-625"></script>
-<script src="shared/account.js?v=20261130-625"></script>
-<script src="shared/shell.js?v=20261130-625"></script>
-<script src="shared/вложения.js?v=20261130-625"></script>
-<script src="shared/запись-голоса.js?v=20261130-625"></script>
-<script src="shared/chat.js?v=20261130-625"></script>
-<script src="shared/shelf.js?v=20261130-625"></script>
+<script src="shared/api.js?v=20261130-626"></script>
+<script src="shared/ui.js?v=20261130-626"></script>
+<script src="shared/смайлы.js?v=20261130-626"></script>
+<script src="shared/лица.js?v=20261130-626"></script>
+<script src="shared/эфир.js?v=20261130-626"></script>
+<script src="shared/icons.js?v=20261130-626"></script>
+<script src="shared/window.js?v=20261130-626"></script>
+<script src="shared/без-копий.js?v=20261130-626"></script>
+<script src="shared/time.js?v=20261130-626"></script>
+<script src="shared/auth.js?v=20261130-626"></script>
+<script src="shared/lang.js?v=20261130-626"></script>
+<script src="shared/account.js?v=20261130-626"></script>
+<script src="shared/shell.js?v=20261130-626"></script>
+<script src="shared/вложения.js?v=20261130-626"></script>
+<script src="shared/запись-голоса.js?v=20261130-626"></script>
+<script src="shared/chat.js?v=20261130-626"></script>
+<script src="shared/shelf.js?v=20261130-626"></script>
 <script>
 'use strict';
 

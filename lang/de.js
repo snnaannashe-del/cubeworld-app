@@ -2750,6 +2750,7 @@ CW.словарь('de', {
   'звоню…': 'rufe an…',
   'соединяю…': 'verbinde…',
   'Участник': 'Mensch',
+  'Пользователь': 'Benutzer',
 
   'Заменить файл': 'Datei ersetzen',
   'Показать файлом': 'Als Datei zeigen',

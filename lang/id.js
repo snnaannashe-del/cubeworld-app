@@ -2741,6 +2741,7 @@ CW.словарь('id', {
   'звоню…': 'memanggil…',
   'соединяю…': 'menyambungkan…',
   'Участник': 'Orang',
+  'Пользователь': 'Pengguna',
 
   'Заменить файл': 'Ganti berkas',
   'Показать файлом': 'Tampilkan sebagai berkas',
