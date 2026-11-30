@@ -5823,6 +5823,17 @@ canvas.фл-клетка{
 .фп-плитка img{ width:100%; height:100%; object-fit:cover; display:block; }
 .фп-плитка.ролик svg{ width:22px; height:22px; }
 
+/* Полка внутри переписки (v=630): та же, только мельче — над лентой
+   она не должна занимать пол-экрана. Плитки меньше, строки плотнее,
+   и всё вместе прокручивается, если файлов много. */
+.фп.мелкая{ max-height:40vh; overflow-y:auto; }
+.фп.мелкая .фп-сетка{ grid-template-columns:repeat(auto-fill, minmax(60px, 1fr)); gap:5px; }
+.фп.мелкая .фп-плитка{ border-radius:9px; }
+.фп.мелкая .фп-дела{ margin:0 0 7px; }
+.фп.мелкая .фп-строка{ padding:6px 8px; }
+.пер-файлы{ padding:0 16px 10px; flex:0 0 auto; }
+.пер-файлы.спрятан{ display:none; }
+
 .фп-строка{
   display:flex; align-items:center; gap:10px;
   padding:9px 10px; border-radius:12px; cursor:pointer;

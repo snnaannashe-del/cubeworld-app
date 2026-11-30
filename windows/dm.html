@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261130-629">
-<link rel="stylesheet" href="../shared/style.css?v=20261130-629">
-<link rel="stylesheet" href="../shared/window.css?v=20261130-629">
-<link rel="stylesheet" href="../shared/account.css?v=20261130-629">
-<script src="../shared/theme.js?v=20261130-629"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261130-629">
+<link rel="icon" href="../icons/favicon.svg?v=20261130-630">
+<link rel="stylesheet" href="../shared/style.css?v=20261130-630">
+<link rel="stylesheet" href="../shared/window.css?v=20261130-630">
+<link rel="stylesheet" href="../shared/account.css?v=20261130-630">
+<script src="../shared/theme.js?v=20261130-630"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261130-630">
 <!--
   ЛИЧНАЯ ПЕРЕПИСКА — окно поверх программы, со своим адресом.
 
@@ -42,24 +42,24 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261130-629"></script>
-<script src="../shared/ui.js?v=20261130-629"></script>
-<script src="../shared/смайлы.js?v=20261130-629"></script>
-<script src="../shared/лица.js?v=20261130-629"></script>
-<script src="../shared/эфир.js?v=20261130-629"></script>
-<script src="../shared/icons.js?v=20261130-629"></script>
-<script src="../shared/window.js?v=20261130-629"></script>
-<script src="../shared/без-копий.js?v=20261130-629"></script>
-<script src="../shared/time.js?v=20261130-629"></script>
-<script src="../shared/auth.js?v=20261130-629"></script>
-<script src="../shared/lang.js?v=20261130-629"></script>
-<script src="../shared/account.js?v=20261130-629"></script>
-<script src="../shared/shell.js?v=20261130-629"></script>
-<script src="../shared/вложения.js?v=20261130-629"></script>
-<script src="../shared/запись-голоса.js?v=20261130-629"></script>
-<script src="../shared/кнопки-сообщения.js?v=20261130-629"></script>
-<script src="../shared/кадр-ролика.js?v=20261130-629"></script>
-<script src="../shared/chat.js?v=20261130-629"></script>
+<script src="../shared/api.js?v=20261130-630"></script>
+<script src="../shared/ui.js?v=20261130-630"></script>
+<script src="../shared/смайлы.js?v=20261130-630"></script>
+<script src="../shared/лица.js?v=20261130-630"></script>
+<script src="../shared/эфир.js?v=20261130-630"></script>
+<script src="../shared/icons.js?v=20261130-630"></script>
+<script src="../shared/window.js?v=20261130-630"></script>
+<script src="../shared/без-копий.js?v=20261130-630"></script>
+<script src="../shared/time.js?v=20261130-630"></script>
+<script src="../shared/auth.js?v=20261130-630"></script>
+<script src="../shared/lang.js?v=20261130-630"></script>
+<script src="../shared/account.js?v=20261130-630"></script>
+<script src="../shared/shell.js?v=20261130-630"></script>
+<script src="../shared/вложения.js?v=20261130-630"></script>
+<script src="../shared/запись-голоса.js?v=20261130-630"></script>
+<script src="../shared/кнопки-сообщения.js?v=20261130-630"></script>
+<script src="../shared/кадр-ролика.js?v=20261130-630"></script>
+<script src="../shared/chat.js?v=20261130-630"></script>
 <script>
 'use strict';
 
@@ -109,6 +109,31 @@ var П = CW.перепискаОкно({
      куда уводила бы стрелка, — в список чатов. */
   крест: true,
   меню: меню,
+  /* v=630. Полка файлов живёт в строке поиска над лентой: выбрал
+     «Фото» — под вкладкой сами фотографии. Отдельного окна больше нет.
+     Страница говорит полке только своё: чьи это сообщения и как их
+     удалять («у себя» — both=0, «у обоих» — both=1). */
+  полкаФайлов: function () {
+    return {
+      род: 'чат',
+      сообщения: ПОСЛЕДНИЕ_ДМ,
+      я: (CW.ясныйЯ() || {}).id,
+      удалить: function (ряды, где) {
+        var оба = где === 'всем' ? 1 : 0;
+        return Promise.all(ряды.map(function (р) {
+          return CW.спросить('/dm/message/' + (р.м && р.м.id) + '?both=' + оба,
+                             { способ: 'DELETE' });
+        })).then(function () {
+          var ушли = {};
+          ряды.forEach(function (р) { ушли[String(р.м.id)] = 1; });
+          ПОСЛЕДНИЕ_ДМ = ПОСЛЕДНИЕ_ДМ.filter(function (м) {
+            return !ушли[String(м.id)];
+          });
+        });
+      },
+      обновить: function () { П.обновить(); }
+    };
+  },
   подпись: Т('Сообщение…'),
 
   читать: function () {
@@ -281,15 +306,8 @@ function меню(е, кнопка) {
     /* v=627: полка общих файлов — та же, что у групп и у избранного.
        Считается по уже скачанным сообщениям, второй раз за ними
        никто не ходит. */
-    { зн: CW.значок('звено', 16), подпись: Т('Файлы переписки'),
-      делать: function () {
-        CW.открыть('chat-files', {
-          род: 'чат', кто: КТО,
-          имя: CW.имяЧеловека(СОБЕСЕДНИК) || '',
-          сообщения: ПОСЛЕДНИЕ_ДМ,
-          обновить: function () { П.обновить(); }
-        });
-      } },
+    /* v=630: пункта «Файлы переписки» здесь больше нет. Файлы живут в
+       строке поиска над лентой: нажал «Фото» — они под вкладкой. */
     { зн: CW.значок('кнопка', 16), подпись: Т('Добавить кнопку'),
       делать: function () { CW.кнопкиСообщения.добавить({ одна: true, ввод: П.ввод }); } },
     { зн: CW.значок('клетки', 16), подпись: Т('Добавить ряд кнопок'),
