@@ -3401,5 +3401,8 @@ CW.словарь('en', {
   'Аккаунт удалён': 'Account deleted',
   'Не вышло удалить аккаунт': 'Could not delete the account',
   'Устройство': 'Device',
+  'Вернуть первоначальную': 'Restore the default',
+  'Иконка возвращена': 'Icon restored',
+  'Не вышло вернуть иконку': 'Could not restore the icon',
   '{н} дн': '{н} d',
 });

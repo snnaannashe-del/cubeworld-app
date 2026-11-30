@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261130-623">
-<link rel="stylesheet" href="../shared/style.css?v=20261130-623">
-<link rel="stylesheet" href="../shared/window.css?v=20261130-623">
-<link rel="stylesheet" href="../shared/account.css?v=20261130-623">
-<script src="../shared/theme.js?v=20261130-623"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261130-623">
+<link rel="icon" href="../icons/favicon.svg?v=20261130-624">
+<link rel="stylesheet" href="../shared/style.css?v=20261130-624">
+<link rel="stylesheet" href="../shared/window.css?v=20261130-624">
+<link rel="stylesheet" href="../shared/account.css?v=20261130-624">
+<script src="../shared/theme.js?v=20261130-624"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261130-624">
 <!--
   ПРОФИЛЬ: два окна.
 
@@ -336,20 +336,20 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261130-623"></script>
-<script src="../shared/ui.js?v=20261130-623"></script>
-<script src="../shared/смайлы.js?v=20261130-623"></script>
-<script src="../shared/лица.js?v=20261130-623"></script>
-<script src="../shared/эфир.js?v=20261130-623"></script>
-<script src="../shared/icons.js?v=20261130-623"></script>
-<script src="../shared/window.js?v=20261130-623"></script>
-<script src="../shared/продавец.js?v=20261130-623"></script>
-<script src="../shared/без-копий.js?v=20261130-623"></script>
-<script src="../shared/time.js?v=20261130-623"></script>
-<script src="../shared/auth.js?v=20261130-623"></script>
-<script src="../shared/lang.js?v=20261130-623"></script>
-<script src="../shared/account.js?v=20261130-623"></script>
-<script src="../shared/shell.js?v=20261130-623"></script>
+<script src="../shared/api.js?v=20261130-624"></script>
+<script src="../shared/ui.js?v=20261130-624"></script>
+<script src="../shared/смайлы.js?v=20261130-624"></script>
+<script src="../shared/лица.js?v=20261130-624"></script>
+<script src="../shared/эфир.js?v=20261130-624"></script>
+<script src="../shared/icons.js?v=20261130-624"></script>
+<script src="../shared/window.js?v=20261130-624"></script>
+<script src="../shared/продавец.js?v=20261130-624"></script>
+<script src="../shared/без-копий.js?v=20261130-624"></script>
+<script src="../shared/time.js?v=20261130-624"></script>
+<script src="../shared/auth.js?v=20261130-624"></script>
+<script src="../shared/lang.js?v=20261130-624"></script>
+<script src="../shared/account.js?v=20261130-624"></script>
+<script src="../shared/shell.js?v=20261130-624"></script>
 <script>
 'use strict';
 
@@ -1535,7 +1535,10 @@ function выбратьЛицо() {
       фото: true,
       видео: true,
       сторона: 640,
+      /* v=624: первой в ряду — «вернуть первоначальную». */
+      сброс: true,
       потом: function (о) {
+        if (о.сброс) { вернутьПервоначальную(); return; }
         if (о.цвет) новыйЦвет = о.цвет;
         var что = о.фото || о.значок;
         if (что) новоеЛицо = что;
@@ -1544,6 +1547,50 @@ function выбратьЛицо() {
       }
     });
   }).catch(function () { полеЛица.click(); });
+}
+
+/* ── ВЕРНУТЬ ПЕРВОНАЧАЛЬНУЮ ИКОНКУ ────────────────────────────────────
+   v=624. Анна: «кнопка удаляет что было и ставит первоначальную; и всё
+   делается моментально, у меня и у всех пользователей».
+
+   Поэтому здесь не «запомнили, не забудь сохранить», а сразу: убираем
+   лицо у себя на глазах, говорим серверу и живём дальше. Сервер
+   разошлёт весть profile_changed всем, кто в сети, и кружки в ленте,
+   чатах и группах сменятся тем же мгновением — этим занимается склад
+   лиц (shared/лица.js).
+
+   Первоначальная иконка — не картинка и не файл: это общий знак
+   человека, который стоит в кружке у всех, у кого своего лица нет.
+   Поэтому «вернуть» значит стереть адрес, а не поставить другой. */
+function вернутьПервоначальную() {
+  /* Своя память окна: правка могла держать выбранное, но не
+     сохранённое лицо — его тоже снимаем, иначе «Сохранить» вернуло бы
+     его обратно. */
+  новоеЛицо = null;
+  новыйЦвет = null;
+  Я.avatar_url = '';
+  Я.avatar_color = '';
+
+  /* 1. У себя — сразу, не дожидаясь сервера: кольцо в портфолио,
+        кружок в шапке и все кружки страницы. */
+  if (CW.лица) CW.лица.сменилось(Я.id, '', '');
+  if (CW.обновитьЛицо) CW.обновитьЛицо('', '');
+  if (CW.яПоправить) CW.яПоправить({ avatar_url: '', avatar_color: '' });
+  лицоВнутрь(null);
+
+  /* 2. И серверу — он скажет остальным.
+        Пересобирать окно ДО ответа нельзя: сборка спрашивает сервер
+        заново и привезёт оттуда прежнее лицо — оно там ещё старое. */
+  CW.спросить('/me', {
+    способ: 'PATCH', сроком: 20000,
+    тело: { avatar_url: '', avatar_color: '' }
+  }).then(function () {
+    CW.сказать(Т('Иконка возвращена'));
+    собрать();
+  }).catch(function (е) {
+    CW.сказать((е && е.message) || Т('Не вышло вернуть иконку'));
+    собрать();
+  });
 }
 
 /* Ужатие картинки живёт в shared/ui.js: одна на профиль, обложку,
