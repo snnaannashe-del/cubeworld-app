@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Реклама · CubeWorld</title>
+<link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
+<link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
+<link rel="icon" href="icons/favicon.svg?v=20261130-631">
+<link rel="stylesheet" href="shared/style.css?v=20261130-631">
+<link rel="stylesheet" href="shared/window.css?v=20261130-631">
+<link rel="stylesheet" href="shared/account.css?v=20261130-631">
+<script src="shared/theme.js?v=20261130-631"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261130-631">
+<!--
+  КАБИНЕТ РЕКЛАМОДАТЕЛЯ.
+
+  Решения, по которым это собрано (разговор 30 ноября, записка
+  «Реклама — что решили перед сборкой» в проекте):
+
+      платят   только купленными CUBE — наградные не годятся;
+      где      полка справа и карточка в ленте между постами;
+      кто      человек заводит сам, показ идёт после «да» от Анны;
+      цена     за показы, CPM: столько-то CUBE за тысячу;
+      кому     вся выручка площадке.
+
+  Цены спрашиваем у сервера (/ads/prices), а не пишем числом: поменяем
+  там — поменяется и здесь, и в списаниях.
+-->
+<style>
+.рек-верх{
+  background:rgba(var(--синий-ргб),.05); border:1px solid rgba(var(--синий-ргб),.4);
+  border-radius:16px; padding:18px 20px; margin-bottom:16px;
+  font-size:0.9667rem; line-height:1.7;
+}
+.рек-верх b{ color:var(--синий); font-weight:700; }
+.рек-верх .числа{ display:flex; flex-wrap:wrap; gap:18px; margin-top:10px; }
+.рек-верх .число{ font-size:0.8333rem; color:var(--текст2); }
+.рек-верх .число b{ display:block; font-size:1.2rem; color:var(--текст); }
+
+.рек-кн{
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  width:100%; padding:15px; border-radius:14px; border:none; cursor:pointer;
+  background:var(--синий); color:#fff; font-size:1rem; font-weight:700;
+  font-family:inherit; margin-bottom:18px;
+}
+.рек-кн svg{ width:18px; height:18px; }
+
+.рек-список{ display:flex; flex-direction:column; gap:12px; }
+.рек-карта{
+  border:1px solid var(--край); border-radius:16px; background:var(--окно);
+  padding:16px 18px;
+}
+.рек-карта .верх{ display:flex; align-items:center; gap:12px; }
+.рек-карта .кадр{
+  width:54px; height:54px; flex:0 0 54px; border-radius:10px; overflow:hidden;
+  background:var(--поле); display:flex; align-items:center; justify-content:center;
+  color:var(--текст3);
+}
+.рек-карта .кадр img{ width:100%; height:100%; object-fit:cover; display:block; }
+.рек-карта .имя{ font-size:1rem; font-weight:700; }
+.рек-карта .где{ font-size:0.8rem; color:var(--текст3); margin-top:3px; }
+.рек-карта .метка{
+  margin-inline-start:auto; font-size:0.7333rem; padding:4px 11px; white-space:nowrap;
+  border-radius:var(--радиус-круг); border:1px solid currentColor;
+}
+.рек-карта .метка.идёт{ color:var(--зелёный); }
+.рек-карта .метка.проверка{ color:var(--жёлтый); }
+.рек-карта .метка.пауза{ color:var(--текст3); }
+.рек-карта .метка.кончился{ color:var(--текст3); }
+.рек-карта .метка.отклонено{ color:var(--красный); }
+
+.рек-карта .числа{
+  display:flex; flex-wrap:wrap; gap:16px; margin-top:13px;
+  font-size:0.8rem; color:var(--текст3);
+}
+.рек-карта .числа b{ color:var(--текст); font-weight:700; }
+.рек-карта .полоса{
+  height:5px; border-radius:3px; background:var(--поле); margin-top:11px; overflow:hidden;
+}
+.рек-карта .полоса i{ display:block; height:100%; background:var(--синий); }
+.рек-карта .причина{
+  margin-top:11px; font-size:0.8667rem; line-height:1.6; color:var(--красный);
+}
+.рек-карта .дела{ display:flex; flex-wrap:wrap; gap:8px; margin-top:13px; }
+.рек-карта .дела button{
+  padding:8px 14px; border-radius:var(--радиус-круг); cursor:pointer;
+  border:1px solid var(--край); background:var(--поле); color:var(--текст2);
+  font-family:inherit; font-size:0.8333rem; font-weight:600;
+}
+.рек-карта .дела button.главная{ border-color:transparent; background:var(--синий); color:#fff; }
+.рек-карта .дела button.опасная{ color:var(--красный); border-color:rgba(255,59,48,.35); }
+
+.рек-поле{ margin-bottom:14px; }
+.рек-поле .над{
+  font-size:0.7667rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--текст2); margin-bottom:7px;
+}
+.рек-поле input[type=text], .рек-поле textarea{
+  width:100%; padding:12px 14px; border-radius:12px; font-family:inherit;
+  border:1px solid var(--край); background:var(--поле); color:var(--текст);
+  font-size:0.9667rem;
+}
+.рек-поле textarea{ min-height:84px; resize:vertical; }
+.рек-где{ display:flex; gap:8px; }
+.рек-где button{
+  flex:1; padding:12px; border-radius:12px; cursor:pointer; font-family:inherit;
+  border:1px solid var(--край); background:var(--поле); color:var(--текст2);
+  font-size:0.9rem; font-weight:600;
+}
+.рек-где button.тут{ border-color:var(--синий); color:var(--синий);
+  background:rgba(var(--синий-ргб),.12); }
+.рек-кадр{
+  display:flex; align-items:center; gap:12px;
+}
+.рек-кадр .показ{
+  width:76px; height:48px; border-radius:9px; overflow:hidden; background:var(--поле);
+  display:flex; align-items:center; justify-content:center; color:var(--текст3);
+}
+.рек-кадр .показ img{ width:100%; height:100%; object-fit:cover; }
+.мелким{ font-size:0.9rem; line-height:1.7; color:var(--текст3); }
+</style>
+</head>
+<body>
+
+<script src="shared/api.js?v=20261130-631"></script>
+<script src="shared/ui.js?v=20261130-631"></script>
+<script src="shared/смайлы.js?v=20261130-631"></script>
+<script src="shared/лица.js?v=20261130-631"></script>
+<script src="shared/эфир.js?v=20261130-631"></script>
+<script src="shared/icons.js?v=20261130-631"></script>
+<script src="shared/window.js?v=20261130-631"></script>
+<script src="shared/без-копий.js?v=20261130-631"></script>
+<script src="shared/time.js?v=20261130-631"></script>
+<script src="shared/auth.js?v=20261130-631"></script>
+<script src="shared/lang.js?v=20261130-631"></script>
+<script src="shared/account.js?v=20261130-631"></script>
+<script src="shared/shell.js?v=20261130-631"></script>
+<script>
+'use strict';
+
+CW.оболочка('ads').then(function (место) {
+
+CW.заглавие(место, { имя: Т('Реклама') });
+
+var тело = document.createElement('div');
+место.appendChild(тело);
+CW.ждём(тело);
+
+var ЦЕНЫ = { cpm: { 'полка': 1, 'лента': 3 }, min_budget: 20 };
+var КУБЫ = { revenue_cube: 0, reward_cube: 0 };
+var СПИСОК = [];
+
+собрать();
+
+function собрать() {
+  CW.спросить('/ads/mine', { сроком: 20000 })
+    .then(function (д) {
+      СПИСОК = (д && д.ads) || [];
+      if (д && д.prices) ЦЕНЫ = д.prices;
+      if (д && д.cube) КУБЫ = д.cube;
+      показать();
+    })
+    .catch(function (е) {
+      тело.innerHTML = '';
+      var б = document.createElement('div');
+      б.className = 'беда';
+      б.textContent = е.сеть ? Т('Нет связи с сервером')
+                             : (е.message || Т('Не вышло получить объявления'));
+      тело.appendChild(б);
+    });
+}
+
+function показать() {
+  тело.innerHTML = '';
+
+  /* ── сверху: чем платим и почём ──
+     Про наградные говорим сразу, а не в отказе: человек иначе доберётся
+     до оплаты и получит «нельзя» на последнем шаге. */
+  var верх = CW.кусок('рек-верх',
+      '<div>' + CW.безопасно(Т('Рекламу можно оплатить только купленными CUBE — наградные для этого не годятся.')) + '</div>'
+    + '<div class="числа">'
+    + '<div class="число">' + CW.безопасно(Т('Купленных CUBE'))
+    +   '<b>' + CW.число(КУБЫ.revenue_cube || 0) + '</b></div>'
+    + '<div class="число">' + CW.безопасно(Т('Полка справа, за тысячу показов'))
+    +   '<b>' + CW.число((ЦЕНЫ.cpm || {})['полка'] || 0) + ' CUBE</b></div>'
+    + '<div class="число">' + CW.безопасно(Т('Лента, за тысячу показов'))
+    +   '<b>' + CW.число((ЦЕНЫ.cpm || {})['лента'] || 0) + ' CUBE</b></div>'
+    + '</div>');
+  тело.appendChild(верх);
+
+  var кн = document.createElement('button');
+  кн.type = 'button';
+  кн.className = 'рек-кн';
+  кн.innerHTML = CW.значок('рупор', 18)
+               + '<span>' + CW.безопасно(Т('Новое объявление')) + '</span>';
+  кн.onclick = новое;
+  тело.appendChild(кн);
+
+  if (!СПИСОК.length) {
+    тело.appendChild(CW.кусок('пусто-строка', CW.безопасно(Т('Объявлений пока нет'))));
+    return;
+  }
+
+  var список = CW.кусок('рек-список');
+  СПИСОК.forEach(function (о) { список.appendChild(карта(о)); });
+  тело.appendChild(список);
+}
+
+/* ── одно объявление ────────────────────────────────────────────────
+   Показы, переходы и деньги стоят рядом: человек платит за показы, и
+   видеть их он должен раньше, чем всё остальное. */
+function карта(о) {
+  var к = CW.кусок('рек-карта');
+  var бюджет = Number(о.budget || 0);
+  var потрачено = Number(о.spent || 0);
+  var доля = бюджет > 0 ? Math.min(100, Math.round(потрачено / бюджет * 100)) : 0;
+
+  var верх = CW.кусок('верх');
+  var кадр = CW.кусок('кадр', о.image
+    ? '<img src="' + CW.безопасно(о.image) + '" alt="">'
+    : CW.значок('картинка', 20));
+  верх.appendChild(кадр);
+  верх.appendChild(CW.кусок('',
+      '<div class="имя">' + CW.безопасно(о.title || '') + '</div>'
+    + '<div class="где">' + CW.безопасно(о.place === 'лента' ? Т('В ленте')
+                                                             : Т('Полка справа')) + '</div>'));
+  верх.appendChild(CW.кусок('метка ' + CW.безопасно(состояниеКлюч(о.state)),
+                            CW.безопасно(состояниеСловом(о.state))));
+  к.appendChild(верх);
+
+  к.appendChild(CW.кусок('числа',
+      '<div>' + CW.безопасно(Т('Показы')) + ': <b>' + CW.число(о.views || 0) + '</b></div>'
+    + '<div>' + CW.безопасно(Т('Переходы')) + ': <b>' + CW.число(о.clicks || 0) + '</b></div>'
+    + '<div>' + CW.безопасно(Т('Потрачено')) + ': <b>' + CW.число(потрачено) + ' CUBE</b></div>'
+    + '<div>' + CW.безопасно(Т('Бюджет')) + ': <b>' + CW.число(бюджет) + ' CUBE</b></div>'));
+  к.appendChild(CW.кусок('полоса', '<i style="width:' + доля + '%"></i>'));
+
+  if (о.state === 'отклонено' && о.reason) {
+    к.appendChild(CW.кусок('причина',
+      CW.безопасно(Т('Причина') + ': ' + о.reason)));
+  }
+
+  var дела = CW.кусок('дела');
+  дела.appendChild(кнопка(Т('Пополнить'), 'главная', function () { пополнить(о); }));
+  if (о.state === 'идёт') {
+    дела.appendChild(кнопка(Т('Пауза'), '', function () { состояние(о, 'pause'); }));
+  } else if (о.state === 'пауза') {
+    дела.appendChild(кнопка(Т('Пустить'), '', function () { состояние(о, 'resume'); }));
+  }
+  дела.appendChild(кнопка(Т('Удалить'), 'опасная', function () { убрать(о); }));
+  к.appendChild(дела);
+  return к;
+}
+
+function кнопка(подпись, класс, делать) {
+  var б = document.createElement('button');
+  б.type = 'button';
+  if (класс) б.className = класс;
+  б.textContent = подпись;
+  б.onclick = делать;
+  return б;
+}
+
+function состояниеКлюч(с) {
+  var ключи = { 'идёт': 'идёт', 'проверка': 'проверка', 'пауза': 'пауза',
+                'кончился': 'кончился', 'отклонено': 'отклонено' };
+  return ключи[String(с || '')] || 'проверка';
+}
+
+function состояниеСловом(с) {
+  if (с === 'идёт') return Т('Идёт');
+  if (с === 'пауза') return Т('На паузе');
+  if (с === 'кончился') return Т('Бюджет кончился');
+  if (с === 'отклонено') return Т('Отклонено');
+  return Т('На проверке');
+}
+
+/* ── новое объявление ───────────────────────────────────────────────
+   Картинку держим прямо в объявлении (data:), как держим снимки в
+   других местах программы: своего склада картинок у сервера нет, а
+   заводить его ради рекламы — отдельная работа. Поэтому и предел
+   небольшой, его говорит сервер. */
+function новое() {
+  var место = 'полка';
+  var картинка = '';
+
+  var окно = CW.модалка({
+    имя: 'реклама-новое', знак: 'рупор',
+    заголовок: Т('Новое объявление'),
+    подзаголовок: Т('Покажем после проверки'),
+    подвал: [
+      { подпись: Т('Отмена'), делать: function () { окно.закрыть(); } },
+      { подпись: Т('Завести'), главная: true, делать: завести }
+    ]
+  });
+  окно.открыть();
+
+  var где = CW.кусок('рек-поле',
+      '<div class="над">' + CW.безопасно(Т('Где показывать')) + '</div>');
+  var ряд = CW.кусок('рек-где');
+  [['полка', Т('Полка справа')], ['лента', Т('В ленте')]].forEach(function (п) {
+    var б = document.createElement('button');
+    б.type = 'button';
+    б.className = п[0] === место ? 'тут' : '';
+    б.textContent = п[1];
+    б.onclick = function () {
+      место = п[0];
+      [].slice.call(ряд.children).forEach(function (д) { д.className = ''; });
+      б.className = 'тут';
+    };
+    ряд.appendChild(б);
+  });
+  где.appendChild(ряд);
+  окно.тело.appendChild(где);
+
+  var заголовок = поле('Заголовок', 'text');
+  var текст = поле('Текст', 'textarea');
+  окно.тело.appendChild(заголовок.узел);
+  окно.тело.appendChild(текст.узел);
+
+  /* картинка */
+  var кадрПоле = CW.кусок('рек-поле',
+      '<div class="над">' + CW.безопасно(Т('Картинка')) + '</div>');
+  var кадрРяд = CW.кусок('рек-кадр');
+  var показ = CW.кусок('показ', CW.значок('картинка', 18));
+  var выбрать = document.createElement('button');
+  выбрать.type = 'button';
+  выбрать.className = 'фп-выбор';
+  выбрать.textContent = Т('Выбрать картинку');
+  var файл = document.createElement('input');
+  файл.type = 'file';
+  файл.accept = 'image/*';
+  файл.style.display = 'none';
+  выбрать.onclick = function () { файл.click(); };
+  файл.onchange = function () {
+    var ф = файл.files && файл.files[0];
+    if (!ф) return;
+    var предел = Number(ЦЕНЫ.max_image || 1048576);
+    if (ф.size > предел) {
+      CW.сказать(Т.с('Картинка больше {сколько} КБ', { сколько: Math.round(предел / 1024) }));
+      return;
+    }
+    var ч = new FileReader();
+    ч.onload = function () {
+      картинка = String(ч.result || '');
+      показ.innerHTML = '<img src="' + CW.безопасно(картинка) + '" alt="">';
+    };
+    ч.readAsDataURL(ф);
+  };
+  кадрРяд.appendChild(показ);
+  кадрРяд.appendChild(выбрать);
+  кадрРяд.appendChild(файл);
+  кадрПоле.appendChild(кадрРяд);
+  окно.тело.appendChild(кадрПоле);
+
+  var ссылка = поле('Ссылка', 'text');
+  ссылка.ввод.placeholder = 'https://';
+  окно.тело.appendChild(ссылка.узел);
+
+  окно.тело.appendChild(CW.кусок('мелким',
+    CW.безопасно(Т('На карточке будет стоять пометка «Реклама» — этого требует закон.'))));
+
+  function завести() {
+    var имя = (заголовок.ввод.value || '').trim();
+    if (!имя) { CW.сказать(Т('Без заголовка объявление не показать')); return; }
+    окно.занят(true);
+    CW.спросить('/ads', { способ: 'POST', тело: {
+      place: место, title: имя, body: текст.ввод.value || '',
+      image: картинка, link: (ссылка.ввод.value || '').trim()
+    } }).then(function () {
+      окно.закрыть();
+      CW.сказать(Т('Объявление на проверке'));
+      собрать();
+    }).catch(function (е) {
+      окно.занят(false);
+      CW.сказать((е && е.message) || Т('Не вышло завести'));
+    });
+  }
+}
+
+function поле(подпись, вид) {
+  var у = CW.кусок('рек-поле',
+      '<div class="над">' + CW.безопасно(Т(подпись)) + '</div>');
+  var ввод = document.createElement(вид === 'textarea' ? 'textarea' : 'input');
+  if (вид !== 'textarea') ввод.type = 'text';
+  у.appendChild(ввод);
+  return { узел: у, ввод: ввод };
+}
+
+/* ── деньги ─────────────────────────────────────────────────────────
+   Кладём только купленные CUBE. Сервер это проверит ещё раз — здесь
+   проверяем, чтобы сказать раньше и понятнее. */
+function пополнить(о) {
+  var мин = Number(ЦЕНЫ.min_budget || 20);
+  var М = CW.модалка({
+    имя: 'реклама-бюджет', знак: 'монета',
+    заголовок: Т('Пополнить бюджет'),
+    подзаголовок: Т.с('Купленных CUBE: {сколько}',
+                      { сколько: CW.число(КУБЫ.revenue_cube || 0) }),
+    подвал: [
+      { подпись: Т('Отмена'), делать: function () { М.закрыть(); } },
+      { подпись: Т('Положить'), главная: true, делать: положить }
+    ]
+  });
+  М.открыть();
+  var Ф = CW.поля(М.тело, [
+    { имя: 'cube', подпись: Т('Сколько CUBE положить'), вид: 'число',
+      значение: мин, надо: true }
+  ]);
+
+  function положить() {
+    var сколько = Number(Ф.взять('cube') || 0);
+    if (!(сколько >= мин)) {
+      CW.сказать(Т.с('Меньше {сколько} CUBE класть незачем', { сколько: мин }));
+      return;
+    }
+    М.занят(true);
+    CW.спросить('/ads/' + о.id + '/budget',
+                { способ: 'POST', тело: { cube: сколько } })
+      .then(function () { М.закрыть(); CW.сказать(Т('Бюджет пополнен')); собрать(); })
+      .catch(function (е) {
+        М.занят(false);
+        CW.сказать((е && е.message) || Т('Не вышло положить'));
+      });
+  }
+}
+
+function состояние(о, как) {
+  CW.спросить('/ads/' + о.id + '/' + как, { способ: 'POST' })
+    .then(собрать)
+    .catch(function (е) { CW.сказать((е && е.message) || Т('Не вышло')); });
+}
+
+function убрать(о) {
+  CW.лист([
+    { заголовок: Т.с('Удалить объявление «{имя}»?', { имя: о.title || '' }) },
+    { зн: CW.значок('урна', 16), подпись: Т('Удалить'), опасная: true,
+      делать: function () {
+        CW.спросить('/ads/' + о.id, { способ: 'DELETE' })
+          .then(function () { CW.сказать(Т('Объявление удалено')); собрать(); })
+          .catch(function (е) { CW.сказать((е && е.message) || Т('Не вышло удалить')); });
+      } },
+    { зн: CW.рисунок('M6 6 18 18M18 6 6 18', 15), подпись: Т('Оставить') }
+  ]);
+}
+
+});
+</script>
+</body>
+</html>
