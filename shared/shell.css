@@ -1434,17 +1434,23 @@ html[data-тема="светлая"] .пузырь.чужое:not(.медиа){
   padding:0 18px 10px; font-size:0.8rem; color:var(--текст3); min-height:17px;
 }
 
-/* Полки содержимого: «Фото · Видео · Аудио · Ссылки» со счётом. */
+/* Полки содержимого: «Фото · Видео · Аудио · Файлы · Ссылки» со счётом.
+   v=628: пять полок в строку на телефоне не влезают, поэтому строка
+   ОДНА и листается вбок — перенос на второй ряд съедал высоту у самой
+   переписки. Та же повадка, что у полки файлов в окне сведений. */
 .пер-вкладки{
-  display:flex; gap:7px; padding:12px 16px; overflow-x:auto; overflow-y:hidden;
-  scrollbar-width:none; flex:0 0 auto;
+  display:flex; flex-wrap:nowrap; gap:7px; padding:12px 16px;
+  overflow-x:auto; overflow-y:hidden;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch; flex:0 0 auto;
 }
 .пер-вкладки::-webkit-scrollbar{ display:none; }
 .пер-вкладка{
-  flex:0 0 auto; cursor:pointer; padding:7px 14px; font-family:inherit;
+  flex:0 0 auto; cursor:pointer; padding:7px 13px; font-family:inherit;
+  display:flex; align-items:center; gap:6px; white-space:nowrap;
   border-radius:var(--радиус-круг); border:1px solid var(--край);
   background:var(--поле); color:var(--текст2); font-size:0.8333rem; font-weight:600;
 }
+.пер-вкладка svg{ width:14px; height:14px; opacity:.8; }
 .пер-вкладка:hover{ color:var(--текст); }
 .пер-вкладка.тут{
   border-color:rgba(74,158,255,.9); color:var(--текст);
