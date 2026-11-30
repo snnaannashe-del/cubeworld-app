@@ -2613,12 +2613,19 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
 /* «Жесты рукой», «во весь экран» и «свернуть» — три одинаковых
    кругляша в ряд: одно описание на всех, чтобы они не разъехались в
    размере, как только кто-то поправит один. */
-.эф-воВесь, .эф-жесты{
-  width:34px; height:34px; flex:0 0 34px; border-radius:50%;
+/* v=618: «позвать» и «батл» в этом же ряду и по этому же описанию.
+   Прежде у них своего вида не было вовсе — браузер рисовал их как
+   обычные кнопки, серыми прямоугольниками рядом с нашими кругляшами.
+   Анна: «что это за иконки, можешь на наши заменить?» */
+.эф-воВесь, .эф-жесты, .эф-звать, .эф-батл{
+  width:34px; height:34px; flex:0 0 34px; border-radius:50%; padding:0;
   border:none; background:var(--поле); color:var(--текст2);
   display:flex; align-items:center; justify-content:center; cursor:pointer;
 }
-.эф-воВесь:hover, .эф-жесты:hover{ color:var(--текст); }
+.эф-воВесь:hover, .эф-жесты:hover,
+.эф-звать:hover, .эф-батл:hover{ color:var(--текст); background:var(--край); }
+/* Пока батл идёт, кнопка горит жёлтым — как жесты горят синим. */
+.эф-батл.горит{ background:rgba(250,204,21,.18); color:#facc15; }
 /* Пока жесты идут, кнопка горит синим: по ней видно, смотрит камера на
    руку или нет. */
 .эф-жесты.горит{ background:rgba(74,158,255,.18); color:var(--синий); }
@@ -2652,15 +2659,19 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
   touch-action:pan-x; overscroll-behavior-x:contain;
 }
 .эф-гости::-webkit-scrollbar{ display:none; }
+/* v=618, просьба Анны: «убрать чёрную обводку у двух иконок». Под
+   плиткой была тёмная коробка со своим стеклом, и на светлом кадре
+   она читалась как чёрная рамка вокруг лица. Теперь коробки нет:
+   видно само лицо, а имя и счёт лежат на нём своей подложкой. */
 .эф-гость{
-  flex:0 0 86px; border-radius:12px; padding:5px; cursor:pointer;
-  background:rgba(8,10,18,.62); backdrop-filter:blur(4px);
-  border:1.5px solid transparent; text-align:center;
+  flex:0 0 86px; border-radius:12px; padding:0; cursor:pointer;
+  background:none; border:1.5px solid transparent; text-align:center;
+  overflow:hidden;
 }
 .эф-гости.толпа .эф-гость{ flex:0 0 68px; padding:4px; }
 .эф-гость.выбран{ border-color:var(--синий); }
 .эф-гость .кадрик{
-  height:58px; border-radius:9px; overflow:hidden; background:#05070c;
+  height:58px; border-radius:9px; overflow:hidden; background:rgba(5,7,12,.35);
   display:flex; align-items:center; justify-content:center;
 }
 .эф-гости.толпа .эф-гость .кадрик{ height:46px; }
@@ -2668,8 +2679,12 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
 .эф-гость .нм{
   font-size:0.7333rem; color:#fff; margin-top:3px;
   overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  text-shadow:0 1px 3px rgba(0,0,0,.85);
 }
-.эф-гость .сч{ font-size:0.6667rem; color:#facc15; font-weight:700; }
+.эф-гость .сч{
+  font-size:0.6667rem; color:#facc15; font-weight:700;
+  text-shadow:0 1px 3px rgba(0,0,0,.85);
+}
 
 /* ── ТАБЛО БАТЛА ──
    Висит сверху кадра: часы и счёт участников. Первый выделен цветом —
@@ -2741,10 +2756,18 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
 .эф-строка.реакция{ font-size:1.0667rem; }
 .эф-строка.подарок{ color:var(--жёлтый); }
 
+/* v=618, просьба Анны: «смайлы у нас была одна строка и я листал
+   слайдер — верни обратно». Реакции стоят ОДНОЙ строкой и листаются
+   вбок. В несколько рядов они съедали треть окна и отодвигали
+   разговор; строка занимает сорок точек и всегда на одном месте. */
 .эф-реакции{
-  display:flex; gap:6px; flex-wrap:wrap;
+  display:flex; gap:6px; flex-wrap:nowrap;
+  overflow-x:auto; overflow-y:hidden; scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-x; overscroll-behavior-x:contain;
   padding:8px 12px; border-top:1px solid var(--край);
 }
+.эф-реакции::-webkit-scrollbar{ display:none; }
 .эф-реакция{
   width:38px; height:38px; flex:0 0 38px; border-radius:50%;
   border:none; background:var(--поле); cursor:pointer;
@@ -2964,7 +2987,8 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
 /* Реакций стало двадцать четыре, и столбиком в боковой колонке они
    занимали бы пол-окна. Держим их в своей коробке с прокруткой: три
    ряда видно, остальные прокручиваются. */
-.эф-реакции{ max-height:104px; overflow-y:auto; overscroll-behavior:contain; }
+/* Прежняя высота в три ряда больше не нужна: строка одна. */
+.эф-реакции{ max-height:none; }
 
 /* ═════════════════════════════════════════════════════════════════════
    ЭФИР НА ТЕЛЕФОНЕ: КАДР - ВЕСЬ ЭКРАН, ОСТАЛЬНОЕ ПОВЕРХ НЕГО
