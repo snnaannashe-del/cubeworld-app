@@ -8,12 +8,12 @@
 <title>Реклама · CubeWorld</title>
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261130-632">
-<link rel="stylesheet" href="shared/style.css?v=20261130-632">
-<link rel="stylesheet" href="shared/window.css?v=20261130-632">
-<link rel="stylesheet" href="shared/account.css?v=20261130-632">
-<script src="shared/theme.js?v=20261130-632"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261130-632">
+<link rel="icon" href="icons/favicon.svg?v=20261130-633">
+<link rel="stylesheet" href="shared/style.css?v=20261130-633">
+<link rel="stylesheet" href="shared/window.css?v=20261130-633">
+<link rel="stylesheet" href="shared/account.css?v=20261130-633">
+<script src="shared/theme.js?v=20261130-633"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261130-633">
 <!--
   КАБИНЕТ РЕКЛАМОДАТЕЛЯ.
 
@@ -36,9 +36,35 @@
   font-size:0.9667rem; line-height:1.7;
 }
 .рек-верх b{ color:var(--синий); font-weight:700; }
-.рек-верх .числа{ display:flex; flex-wrap:wrap; gap:18px; margin-top:10px; }
-.рек-верх .число{ font-size:0.8333rem; color:var(--текст2); }
-.рек-верх .число b{ display:block; font-size:1.2rem; color:var(--текст); }
+/* Три числа: на широком экране столбиками, на телефоне строками
+   «подпись — значение».
+
+   v=633. На телефоне три подписи в один ряд не влезали: «Купленных
+   CUBE» и «Полка справа, за тысячу показов» слипались в строку, а
+   «Лента» уезжала под них, и читалось это как одно число на двоих.
+   Строками — влезает на любом языке, даже когда подпись длинная
+   (по-немецки она вдвое длиннее русской). */
+.рек-верх .числа{
+  display:grid; grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:16px; margin-top:12px;
+}
+.рек-верх .число{ font-size:0.8333rem; color:var(--текст2); min-width:0; }
+.рек-верх .число b{
+  display:block; font-size:1.2rem; color:var(--текст); margin-top:4px;
+}
+@media (max-width: 620px){
+  .рек-верх{ padding:16px; }
+  .рек-верх .числа{ grid-template-columns:1fr; gap:0; margin-top:14px; }
+  .рек-верх .число{
+    display:flex; align-items:baseline; justify-content:space-between;
+    gap:14px; padding:10px 0; border-bottom:1px solid var(--край);
+  }
+  .рек-верх .число:first-child{ padding-top:0; }
+  .рек-верх .число:last-child{ border-bottom:none; padding-bottom:0; }
+  .рек-верх .число b{
+    display:inline; margin-top:0; font-size:1rem; white-space:nowrap;
+  }
+}
 
 .рек-кн{
   display:flex; align-items:center; justify-content:center; gap:9px;
@@ -132,23 +158,48 @@
   font-size:0.9667rem;
 }
 .мелким{ font-size:0.9rem; line-height:1.7; color:var(--текст3); }
+
+/* ── телефон (v=633) ──
+   Кнопка «Новое объявление» ниже, числа карточки — столбиком по две в
+   ряд, кнопки дел тянутся на всю ширину поровну. Всё это затем, чтобы
+   длинные слова других языков не выталкивали ничего за край. */
+@media (max-width: 620px){
+  .рек-кн{ padding:14px; font-size:0.9667rem; }
+  .рек-карта{ padding:14px; }
+  .рек-карта .кадр{ width:46px; height:46px; flex:0 0 46px; }
+  .рек-карта .имя{ font-size:0.9333rem; }
+  .рек-карта .метка{ font-size:0.7rem; padding:3px 9px; }
+  .рек-карта .числа{
+    display:grid; grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:8px 14px;
+  }
+  .рек-карта .дела{ gap:7px; }
+  .рек-карта .дела button{ flex:1 1 auto; padding:10px 12px; }
+  /* Кнопки выбора — сеткой, а не строкой: три слова («Любой ·
+     Мужской · Женский») в строку на телефоне не встают, а на немецком
+     и подавно. Сетка сама решает, сколько поместится, и кнопки
+     остаются одного роста. */
+  .рек-где{ display:grid; grid-template-columns:repeat(auto-fit, minmax(96px, 1fr)); gap:7px; }
+  .рек-где button{ padding:11px 6px; font-size:0.8667rem; }
+  .мелким + .мелким{ margin-top:10px; }
+}
 </style>
 </head>
 <body>
 
-<script src="shared/api.js?v=20261130-632"></script>
-<script src="shared/ui.js?v=20261130-632"></script>
-<script src="shared/смайлы.js?v=20261130-632"></script>
-<script src="shared/лица.js?v=20261130-632"></script>
-<script src="shared/эфир.js?v=20261130-632"></script>
-<script src="shared/icons.js?v=20261130-632"></script>
-<script src="shared/window.js?v=20261130-632"></script>
-<script src="shared/без-копий.js?v=20261130-632"></script>
-<script src="shared/time.js?v=20261130-632"></script>
-<script src="shared/auth.js?v=20261130-632"></script>
-<script src="shared/lang.js?v=20261130-632"></script>
-<script src="shared/account.js?v=20261130-632"></script>
-<script src="shared/shell.js?v=20261130-632"></script>
+<script src="shared/api.js?v=20261130-633"></script>
+<script src="shared/ui.js?v=20261130-633"></script>
+<script src="shared/смайлы.js?v=20261130-633"></script>
+<script src="shared/лица.js?v=20261130-633"></script>
+<script src="shared/эфир.js?v=20261130-633"></script>
+<script src="shared/icons.js?v=20261130-633"></script>
+<script src="shared/window.js?v=20261130-633"></script>
+<script src="shared/без-копий.js?v=20261130-633"></script>
+<script src="shared/time.js?v=20261130-633"></script>
+<script src="shared/auth.js?v=20261130-633"></script>
+<script src="shared/lang.js?v=20261130-633"></script>
+<script src="shared/account.js?v=20261130-633"></script>
+<script src="shared/shell.js?v=20261130-633"></script>
 <script>
 'use strict';
 

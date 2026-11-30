@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261130-632">
-<link rel="stylesheet" href="shared/style.css?v=20261130-632">
-<link rel="stylesheet" href="shared/window.css?v=20261130-632">
-<link rel="stylesheet" href="shared/account.css?v=20261130-632">
-<script src="shared/theme.js?v=20261130-632"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261130-632">
+<link rel="icon" href="icons/favicon.svg?v=20261130-633">
+<link rel="stylesheet" href="shared/style.css?v=20261130-633">
+<link rel="stylesheet" href="shared/window.css?v=20261130-633">
+<link rel="stylesheet" href="shared/account.css?v=20261130-633">
+<script src="shared/theme.js?v=20261130-633"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261130-633">
 <!--
   ЗАРАБОТАТЬ.
 
@@ -185,6 +185,24 @@
 }
 .награда .сколько.свободно svg{ width:14px; height:14px; }
 
+/* ── кнопка-строка «Реклама» (v=633) ──
+   Стоит под наградами и выглядит как их строка, но ведёт на страницу:
+   поэтому у неё стрелка справа, подсветка при наведении и палец. */
+.кн-реклама{
+  display:flex; align-items:center; gap:10px; width:100%;
+  padding:11px 10px; margin:2px 0 14px; cursor:pointer;
+  font-family:inherit; font-size:12.5px; color:var(--текст);
+  border:1px solid var(--край); border-radius:12px; background:var(--окно);
+}
+.кн-реклама:hover{ border-color:var(--край2); background:var(--поле); }
+.кн-реклама .знак{ display:flex; flex:0 0 17px; color:var(--текст3); }
+.кн-реклама .знак svg{ width:16px; height:16px; }
+.кн-реклама .что{ font-weight:600; }
+.кн-реклама .стрелка{
+  margin-inline-start:auto; display:flex; color:var(--текст3);
+}
+.кн-реклама .стрелка svg{ width:15px; height:15px; }
+
 /* ── знак подсказки у заголовка «Награды» ──
    Четыре строки про то, как считаются начисления, человек читает один
    раз, а место занимали бы всегда. Поэтому они живут под знаком: нажал
@@ -274,20 +292,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261130-632"></script>
-<script src="shared/ui.js?v=20261130-632"></script>
-<script src="shared/смайлы.js?v=20261130-632"></script>
-<script src="shared/лица.js?v=20261130-632"></script>
-<script src="shared/эфир.js?v=20261130-632"></script>
-<script src="shared/icons.js?v=20261130-632"></script>
-<script src="shared/window.js?v=20261130-632"></script>
-<script src="shared/без-копий.js?v=20261130-632"></script>
-<script src="shared/time.js?v=20261130-632"></script>
-<script src="shared/auth.js?v=20261130-632"></script>
-<script src="shared/lang.js?v=20261130-632"></script>
-<script src="shared/account.js?v=20261130-632"></script>
-<script src="shared/shell.js?v=20261130-632"></script>
-<script src="shared/wallets.js?v=20261130-632"></script>
+<script src="shared/api.js?v=20261130-633"></script>
+<script src="shared/ui.js?v=20261130-633"></script>
+<script src="shared/смайлы.js?v=20261130-633"></script>
+<script src="shared/лица.js?v=20261130-633"></script>
+<script src="shared/эфир.js?v=20261130-633"></script>
+<script src="shared/icons.js?v=20261130-633"></script>
+<script src="shared/window.js?v=20261130-633"></script>
+<script src="shared/без-копий.js?v=20261130-633"></script>
+<script src="shared/time.js?v=20261130-633"></script>
+<script src="shared/auth.js?v=20261130-633"></script>
+<script src="shared/lang.js?v=20261130-633"></script>
+<script src="shared/account.js?v=20261130-633"></script>
+<script src="shared/shell.js?v=20261130-633"></script>
+<script src="shared/wallets.js?v=20261130-633"></script>
 <script>
 'use strict';
 
@@ -360,6 +378,7 @@ function показать() {
   тело.appendChild(кускомПримечание());
   тело.appendChild(кускомШапкаНаград());
   тело.appendChild(кускомНаграды());
+  тело.appendChild(кускомРекламы());
   тело.appendChild(кусок('раздел', Т('Начисления')));
   тело.appendChild(кускомНачисления());
   тело.appendChild(кусок('раздел', Т('Уровень')));
@@ -647,6 +666,25 @@ function кускомНаграды() {
             + CW.безопасно(с2.цена) + '</span>')));
   });
   return где;
+}
+
+/* ── ВХОД В КАБИНЕТ РЕКЛАМЫ ──
+   v=633. Анна: «перенеси кнопку „Реклама" внутрь „Заработать"». Из
+   меню она ушла, а место у неё здесь, сразу под наградами: наверху
+   страницы — чем человек зарабатывает, тут — чем платит, когда хочет,
+   чтобы увидели его самого.
+
+   Это кнопка-строка, а не ещё одна награда: наградные строки говорят
+   «сколько дадут», а эта уводит на другую страницу. */
+function кускомРекламы() {
+  var б = document.createElement('button');
+  б.type = 'button';
+  б.className = 'кн-реклама';
+  б.innerHTML = '<span class="знак">' + CW.значок('рупор') + '</span>'
+              + '<span class="что">' + CW.безопасно(Т('Реклама')) + '</span>'
+              + '<span class="стрелка">' + CW.значок('вправо', 16) + '</span>';
+  б.onclick = function () { CW.уйти(CW.раздел('ads')); };
+  return б;
 }
 
 /* Строчки «Доля в фонде открывается подпиской. Расчётный курс…» под
