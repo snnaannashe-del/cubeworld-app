@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261130-626">
-<link rel="stylesheet" href="../shared/style.css?v=20261130-626">
-<link rel="stylesheet" href="../shared/window.css?v=20261130-626">
-<link rel="stylesheet" href="../shared/account.css?v=20261130-626">
-<script src="../shared/theme.js?v=20261130-626"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261130-626">
+<link rel="icon" href="../icons/favicon.svg?v=20261130-627">
+<link rel="stylesheet" href="../shared/style.css?v=20261130-627">
+<link rel="stylesheet" href="../shared/window.css?v=20261130-627">
+<link rel="stylesheet" href="../shared/account.css?v=20261130-627">
+<script src="../shared/theme.js?v=20261130-627"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261130-627">
 <!--
   ИЗБРАННОЕ — стоячее окно шириной 10 см, как портфолио и правка профиля.
 
@@ -70,24 +70,24 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261130-626"></script>
-<script src="../shared/ui.js?v=20261130-626"></script>
-<script src="../shared/смайлы.js?v=20261130-626"></script>
-<script src="../shared/лица.js?v=20261130-626"></script>
-<script src="../shared/эфир.js?v=20261130-626"></script>
-<script src="../shared/icons.js?v=20261130-626"></script>
-<script src="../shared/window.js?v=20261130-626"></script>
-<script src="../shared/без-копий.js?v=20261130-626"></script>
-<script src="../shared/time.js?v=20261130-626"></script>
-<script src="../shared/auth.js?v=20261130-626"></script>
-<script src="../shared/lang.js?v=20261130-626"></script>
-<script src="../shared/account.js?v=20261130-626"></script>
-<script src="../shared/shell.js?v=20261130-626"></script>
-<script src="../shared/вложения.js?v=20261130-626"></script>
-<script src="../shared/запись-голоса.js?v=20261130-626"></script>
-<script src="../shared/кнопки-сообщения.js?v=20261130-626"></script>
-<script src="../shared/кадр-ролика.js?v=20261130-626"></script>
-<script src="../shared/chat.js?v=20261130-626"></script>
+<script src="../shared/api.js?v=20261130-627"></script>
+<script src="../shared/ui.js?v=20261130-627"></script>
+<script src="../shared/смайлы.js?v=20261130-627"></script>
+<script src="../shared/лица.js?v=20261130-627"></script>
+<script src="../shared/эфир.js?v=20261130-627"></script>
+<script src="../shared/icons.js?v=20261130-627"></script>
+<script src="../shared/window.js?v=20261130-627"></script>
+<script src="../shared/без-копий.js?v=20261130-627"></script>
+<script src="../shared/time.js?v=20261130-627"></script>
+<script src="../shared/auth.js?v=20261130-627"></script>
+<script src="../shared/lang.js?v=20261130-627"></script>
+<script src="../shared/account.js?v=20261130-627"></script>
+<script src="../shared/shell.js?v=20261130-627"></script>
+<script src="../shared/вложения.js?v=20261130-627"></script>
+<script src="../shared/запись-голоса.js?v=20261130-627"></script>
+<script src="../shared/кнопки-сообщения.js?v=20261130-627"></script>
+<script src="../shared/кадр-ролика.js?v=20261130-627"></script>
+<script src="../shared/chat.js?v=20261130-627"></script>
 <script>
 'use strict';
 
@@ -960,6 +960,11 @@ function менюОкна(е, кнопка) {
   CW.лист([
     /* Те же два пункта, что в чатах и в группах: собирает их общий
        файл (shared/кнопки-сообщения.js). */
+    /* v=627: та же полка файлов, что у групп и у лички. Записи
+       избранного перекладываем в вид сообщения — полка одна на всех, и
+       знать про два разных вида записи ей незачем. */
+    { зн: CW.значок('звено', 16), подпись: Т('Файлы переписки'),
+      делать: показатьФайлы },
     { зн: CW.значок('кнопка', 16), подпись: Т('Добавить кнопку'),
       делать: function () { CW.кнопкиСообщения.добавить({ одна: true, ввод: ввод }); } },
     { зн: CW.значок('клетки', 16), подпись: Т('Добавить ряд кнопок'),
@@ -967,6 +972,42 @@ function менюОкна(е, кнопка) {
     { зн: CW.значок('урна', 16), подпись: Т('Очистить переписку'),
       опасная: true, делать: спроситьОчистку }
   ], кнопка ? { узел: кнопка } : null);
+}
+
+/* ── ПОЛКА ФАЙЛОВ ──
+   Запись избранного и сообщение переписки устроены по-разному: у
+   записи «text» и «fileUrl», у сообщения «content» и «msg_type».
+   Перекладываем здесь, одной рукой: полка общая, и подстраиваться под
+   два вида записи она не должна. */
+function показатьФайлы() {
+  var я = (CW.ясныйЯ() || {}).id;
+  var ряды = (С.записи || []).map(function (з) {
+    return {
+      id: з.id,
+      content: з.text || з.fileUrl || '',
+      msg_type: видЗаписи(з) || 'text',
+      file_url: з.fileUrl || '',
+      file_name: з.fileName || '',
+      created_at: з.savedAt || з.time || '',
+      user_id: я,
+      запись: з
+    };
+  });
+  CW.открыть('chat-files', {
+    род: 'избранное',
+    имя: Т('Избранное'),
+    сообщения: ряды,
+    удалить: function (сообщения) {
+      сообщения.forEach(function (м) {
+        var з = м && м.запись;
+        if (!з) return;
+        var где = С.записи.indexOf(з);
+        if (где >= 0) С.записи.splice(где, 1);
+      });
+      сохранить();
+    },
+    обновить: показать
+  });
 }
 
 function спроситьОчистку() {

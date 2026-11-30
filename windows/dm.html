@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261130-626">
-<link rel="stylesheet" href="../shared/style.css?v=20261130-626">
-<link rel="stylesheet" href="../shared/window.css?v=20261130-626">
-<link rel="stylesheet" href="../shared/account.css?v=20261130-626">
-<script src="../shared/theme.js?v=20261130-626"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261130-626">
+<link rel="icon" href="../icons/favicon.svg?v=20261130-627">
+<link rel="stylesheet" href="../shared/style.css?v=20261130-627">
+<link rel="stylesheet" href="../shared/window.css?v=20261130-627">
+<link rel="stylesheet" href="../shared/account.css?v=20261130-627">
+<script src="../shared/theme.js?v=20261130-627"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261130-627">
 <!--
   ЛИЧНАЯ ПЕРЕПИСКА — окно поверх программы, со своим адресом.
 
@@ -42,24 +42,24 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261130-626"></script>
-<script src="../shared/ui.js?v=20261130-626"></script>
-<script src="../shared/смайлы.js?v=20261130-626"></script>
-<script src="../shared/лица.js?v=20261130-626"></script>
-<script src="../shared/эфир.js?v=20261130-626"></script>
-<script src="../shared/icons.js?v=20261130-626"></script>
-<script src="../shared/window.js?v=20261130-626"></script>
-<script src="../shared/без-копий.js?v=20261130-626"></script>
-<script src="../shared/time.js?v=20261130-626"></script>
-<script src="../shared/auth.js?v=20261130-626"></script>
-<script src="../shared/lang.js?v=20261130-626"></script>
-<script src="../shared/account.js?v=20261130-626"></script>
-<script src="../shared/shell.js?v=20261130-626"></script>
-<script src="../shared/вложения.js?v=20261130-626"></script>
-<script src="../shared/запись-голоса.js?v=20261130-626"></script>
-<script src="../shared/кнопки-сообщения.js?v=20261130-626"></script>
-<script src="../shared/кадр-ролика.js?v=20261130-626"></script>
-<script src="../shared/chat.js?v=20261130-626"></script>
+<script src="../shared/api.js?v=20261130-627"></script>
+<script src="../shared/ui.js?v=20261130-627"></script>
+<script src="../shared/смайлы.js?v=20261130-627"></script>
+<script src="../shared/лица.js?v=20261130-627"></script>
+<script src="../shared/эфир.js?v=20261130-627"></script>
+<script src="../shared/icons.js?v=20261130-627"></script>
+<script src="../shared/window.js?v=20261130-627"></script>
+<script src="../shared/без-копий.js?v=20261130-627"></script>
+<script src="../shared/time.js?v=20261130-627"></script>
+<script src="../shared/auth.js?v=20261130-627"></script>
+<script src="../shared/lang.js?v=20261130-627"></script>
+<script src="../shared/account.js?v=20261130-627"></script>
+<script src="../shared/shell.js?v=20261130-627"></script>
+<script src="../shared/вложения.js?v=20261130-627"></script>
+<script src="../shared/запись-голоса.js?v=20261130-627"></script>
+<script src="../shared/кнопки-сообщения.js?v=20261130-627"></script>
+<script src="../shared/кадр-ролика.js?v=20261130-627"></script>
+<script src="../shared/chat.js?v=20261130-627"></script>
 <script>
 'use strict';
 
@@ -278,6 +278,18 @@ function меню(е, кнопка) {
        Всё про них знает общий файл (shared/кнопки-сообщения.js): он
        собирает, кладёт в полку над вводом и отправляет со следующим
        сообщением. Тот же пункт стоит в группах и в избранном. */
+    /* v=627: полка общих файлов — та же, что у групп и у избранного.
+       Считается по уже скачанным сообщениям, второй раз за ними
+       никто не ходит. */
+    { зн: CW.значок('звено', 16), подпись: Т('Файлы переписки'),
+      делать: function () {
+        CW.открыть('chat-files', {
+          род: 'чат', кто: КТО,
+          имя: CW.имяЧеловека(СОБЕСЕДНИК) || '',
+          сообщения: ПОСЛЕДНИЕ_ДМ,
+          обновить: function () { П.обновить(); }
+        });
+      } },
     { зн: CW.значок('кнопка', 16), подпись: Т('Добавить кнопку'),
       делать: function () { CW.кнопкиСообщения.добавить({ одна: true, ввод: П.ввод }); } },
     { зн: CW.значок('клетки', 16), подпись: Т('Добавить ряд кнопок'),

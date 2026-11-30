@@ -5759,3 +5759,91 @@ canvas.фл-клетка{
 /* Удаление насовсем стоит под правилом про полгода и отодвинуто от него:
    кнопка, прижатая к тексту, нажимается заодно с чтением. */
 .уст-правило + .уст-всё{ margin-top:14px; }
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   ОБЩИЕ ФАЙЛЫ ПЕРЕПИСКИ (shared/файлы-переписки.js) — v=627
+
+   Полка одна на группы, чаты и избранное. Полосы разделов — ОДНА
+   строка, которую листают вбок: пять слов в два ряда съедали высоту у
+   самих файлов, а на телефоне их и так немного.
+   ══════════════════════════════════════════════════════════════════════ */
+.фп{ display:block; }
+.фп-полки{
+  display:flex; flex-wrap:nowrap; gap:7px;
+  overflow-x:auto; overflow-y:hidden;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  padding-bottom:2px; margin-bottom:10px;
+}
+.фп-полки::-webkit-scrollbar{ display:none; }
+.фп-полка{
+  display:flex; align-items:center; gap:6px; flex:0 0 auto;
+  cursor:pointer; font-size:0.8rem; padding:6px 12px;
+  border-radius:var(--радиус-круг); color:var(--текст2);
+  border:1px solid var(--край); background:none;
+  font-family:var(--шрифт); white-space:nowrap;
+}
+.фп-полка svg{ width:14px; height:14px; opacity:.8; }
+.фп-полка i{
+  font-style:normal; font-size:0.7333rem; color:var(--текст3);
+}
+.фп-полка:hover{ color:var(--текст); border-color:var(--край2); }
+.фп-полка.тут{
+  color:var(--текст); border-color:rgba(var(--синий-ргб),.55);
+  background:rgba(var(--синий-ргб),.14);
+}
+.фп-полка.тут i{ color:var(--синий); }
+/* Пустая полка не прячется: человек должен видеть, что звука в этой
+   переписке нет вовсе, а не искать пропавшую кнопку. */
+.фп-полка.пусто{ opacity:.45; }
+
+.фп-дела{
+  display:flex; align-items:center; gap:9px; margin:0 0 10px;
+}
+.фп-выбор, .фп-удалить{
+  display:flex; align-items:center; gap:7px;
+  font-size:0.8rem; padding:6px 13px; cursor:pointer;
+  border-radius:var(--радиус-круг); border:1px solid var(--край);
+  background:none; color:var(--текст2); font-family:var(--шрифт);
+}
+.фп-выбор.тут{ color:var(--текст); border-color:var(--край2); }
+.фп-удалить{ color:var(--красный); border-color:rgba(255,59,48,.35); }
+.фп-удалить:disabled{ opacity:.45; cursor:default; }
+
+.фп-сетка{
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(84px, 1fr));
+  gap:7px;
+}
+.фп-плитка{
+  position:relative; aspect-ratio:1/1; border-radius:12px;
+  overflow:hidden; background:var(--поле); cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--текст3);
+}
+.фп-плитка img{ width:100%; height:100%; object-fit:cover; display:block; }
+.фп-плитка.ролик svg{ width:22px; height:22px; }
+
+.фп-строка{
+  display:flex; align-items:center; gap:10px;
+  padding:9px 10px; border-radius:12px; cursor:pointer;
+}
+.фп-строка:hover{ background:var(--поле); }
+.фп-строка .зн{ color:var(--текст3); display:flex; flex:0 0 auto; }
+.фп-строка .про{ flex:1; min-width:0; display:block; }
+.фп-строка .имя{
+  display:block; font-size:0.8667rem; color:var(--текст);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.фп-строка .когда{ display:block; font-size:0.7333rem; color:var(--текст3); }
+
+/* Галочка выбора. Пока не выбирают — её нет вовсе: пустые кружки у
+   каждого файла превращают полку в анкету. */
+.фп-плитка .галка, .фп-строка .галка{ display:none; }
+.фп-плитка.выбран .галка, .фп-строка.выбран .галка{
+  display:block; width:18px; height:18px; flex:0 0 18px;
+  border-radius:50%; background:var(--синий);
+  box-shadow:0 0 0 2px var(--окно);
+}
+.фп-плитка.выбран{ outline:2px solid var(--синий); outline-offset:-2px; }
+.фп-плитка.выбран .галка{ position:absolute; top:6px; inset-inline-end:6px; }
+.фп-строка.выбран{ background:rgba(var(--синий-ргб),.12); }

@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261130-626">
-<link rel="stylesheet" href="shared/style.css?v=20261130-626">
-<link rel="stylesheet" href="shared/window.css?v=20261130-626">
-<link rel="stylesheet" href="shared/account.css?v=20261130-626">
-<script src="shared/theme.js?v=20261130-626"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261130-626">
+<link rel="icon" href="icons/favicon.svg?v=20261130-627">
+<link rel="stylesheet" href="shared/style.css?v=20261130-627">
+<link rel="stylesheet" href="shared/window.css?v=20261130-627">
+<link rel="stylesheet" href="shared/account.css?v=20261130-627">
+<script src="shared/theme.js?v=20261130-627"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261130-627">
 <!--
   ГРУППЫ.
 
@@ -191,23 +191,24 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261130-626"></script>
-<script src="shared/ui.js?v=20261130-626"></script>
-<script src="shared/смайлы.js?v=20261130-626"></script>
-<script src="shared/лица.js?v=20261130-626"></script>
-<script src="shared/эфир.js?v=20261130-626"></script>
-<script src="shared/icons.js?v=20261130-626"></script>
-<script src="shared/window.js?v=20261130-626"></script>
-<script src="shared/без-копий.js?v=20261130-626"></script>
-<script src="shared/time.js?v=20261130-626"></script>
-<script src="shared/auth.js?v=20261130-626"></script>
-<script src="shared/lang.js?v=20261130-626"></script>
-<script src="shared/account.js?v=20261130-626"></script>
-<script src="shared/shell.js?v=20261130-626"></script>
-<script src="shared/вложения.js?v=20261130-626"></script>
-<script src="shared/запись-голоса.js?v=20261130-626"></script>
-<script src="shared/chat.js?v=20261130-626"></script>
-<script src="shared/shelf.js?v=20261130-626"></script>
+<script src="shared/api.js?v=20261130-627"></script>
+<script src="shared/ui.js?v=20261130-627"></script>
+<script src="shared/смайлы.js?v=20261130-627"></script>
+<script src="shared/лица.js?v=20261130-627"></script>
+<script src="shared/эфир.js?v=20261130-627"></script>
+<script src="shared/icons.js?v=20261130-627"></script>
+<script src="shared/window.js?v=20261130-627"></script>
+<script src="shared/без-копий.js?v=20261130-627"></script>
+<script src="shared/time.js?v=20261130-627"></script>
+<script src="shared/auth.js?v=20261130-627"></script>
+<script src="shared/lang.js?v=20261130-627"></script>
+<script src="shared/account.js?v=20261130-627"></script>
+<script src="shared/shell.js?v=20261130-627"></script>
+<script src="shared/вложения.js?v=20261130-627"></script>
+<script src="shared/запись-голоса.js?v=20261130-627"></script>
+<script src="shared/chat.js?v=20261130-627"></script>
+<script src="shared/shelf.js?v=20261130-627"></script>
+<script src="shared/архив.js?v=20261130-627"></script>
 <script>
 'use strict';
 
@@ -237,6 +238,13 @@ var правая = document.createElement('div');
 
 CW.ждём(левая);
 загрузить();
+
+/* Архив групп приезжает с человеком, а не живёт в одном браузере:
+   спрашиваем список и перерисовываемся, когда он приедет. */
+if (CW.архивГрупп) {
+  CW.архивГрупп.загрузить().then(function () { показатьСписок(); })
+    .catch(function () {});
+}
 
 /* ═══════════════════════════════════════════════════════════════════════
    ЗАГРУЗКА
@@ -294,6 +302,11 @@ function показатьСписок() {
     + '<span class="вк-ряд">'
     +   '<button class="вкладка-г" data-в="все">' + CW.безопасно(Т('Все группы')) + '</button>'
     +   '<button class="вкладка-г" data-в="мои">' + CW.безопасно(Т('Мои группы')) + '</button>'
+    /* v=627. Анна: «в раздел Группы вставь иконку архива, как в
+       чатах». Архив у групп свой и один на обе вкладки: убранная
+       группа не должна выглядывать из «Всех групп». */
+    +   '<button class="кругляш голый" id="кн-архив" title="' + CW.безопасно(Т('Архив')) + '">'
+    +     CW.значок('архив') + '</button>'
     +   '<button class="кругляш лупа" id="кн-искать" title="' + CW.безопасно(Т('Поиск')) + '">'
     +     CW.значок('лупа') + '</button>'
     + '</span>');
@@ -306,6 +319,13 @@ function показатьСписок() {
     б.classList.toggle('тут', С.вкладка === имя);
     б.onclick = function () { С.вкладка = имя; показатьСписок(); };
   });
+  вкладки.querySelector('#кн-архив').onclick = function () {
+    CW.открыть('archive', {
+      род: 'группы',
+      открыть: function (ид) { CW.уйти(CW.окно('group') + '?id=' + ид); },
+      потом: показатьСписок
+    });
+  };
   вкладки.querySelector('#кн-искать').onclick = function () {
     С.искать = !С.искать;
     показатьСписок();
@@ -367,6 +387,12 @@ function спроситьСервер() {
 
 function нарисовать(где) {
   var ряды = (С.вкладка === 'мои' ? С.мои : С.все);
+  /* Убранные в архив не показываем ни в «Моих», ни во «Всех»: архив
+     один на обе вкладки, иначе спрятанная группа выглядывала бы
+     соседней вкладкой. */
+  ряды = ряды.filter(function (г) {
+    return !(CW.архивГрупп && CW.архивГрупп.внутри(г.id));
+  });
   var свои = [];
 
   if (С.ищем) {
@@ -453,10 +479,53 @@ function строка(г) {
 
   if (CW.лица) CW.лица.группа(у.querySelector('.картинка'), г.id, г.avatar_ver);
 
+  /* Убрать группу в архив — долгим нажатием и правой кнопкой, как
+     переписку в чатах. Отдельной кнопки в строке нет нарочно: она
+     висела бы у каждой группы ради действия, которое делают раз в
+     месяц. */
+  вАрхивПоДолгому(у, г);
+
   у.querySelector('button').onclick = function (е) {
     войтиИлиОткрыть(г, е.currentTarget);
   };
   return у;
+}
+
+/* Долгое нажатие (650 мс) и правая кнопка — те же, что в чатах.
+   Уехал палец больше чем на десять точек — это была прокрутка. */
+function вАрхивПоДолгому(узел, г) {
+  var часы = null, X = 0, Y = 0, двинулся = false;
+
+  узел.oncontextmenu = function (е) { е.preventDefault(); спросить(); };
+
+  узел.addEventListener('touchstart', function (е) {
+    var т = е.touches && е.touches[0];
+    X = т ? т.clientX : 0; Y = т ? т.clientY : 0; двинулся = false;
+    часы = setTimeout(function () { if (!двинулся) спросить(); }, 650);
+  }, { passive: true });
+
+  узел.addEventListener('touchmove', function (е) {
+    var т = е.touches && е.touches[0];
+    if (!т) return;
+    if (Math.abs(т.clientX - X) > 10 || Math.abs(т.clientY - Y) > 10) {
+      двинулся = true; clearTimeout(часы);
+    }
+  }, { passive: true });
+
+  узел.addEventListener('touchend', function () { clearTimeout(часы); });
+  узел.addEventListener('touchcancel', function () { clearTimeout(часы); });
+
+  function спросить() {
+    if (!CW.архивГрупп) return;
+    (CW.нужен ? CW.нужен('shared/развеять.js') : Promise.reject())
+      .then(function () { return CW.развеять(узел); })
+      .catch(function () {})
+      .then(function () {
+        CW.архивГрупп.положить(г.id, г.name || ('#' + г.id));
+        CW.сказать(Т('Убрано в архив'));
+        показатьСписок();
+      });
+  }
 }
 
 function склонение(н) {

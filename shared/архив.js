@@ -28,110 +28,125 @@
        CW.архив.положить(uid, имя) → убрать переписку в архив
        CW.архив.вернуть(uid)       → достать обратно
        CW.архив.следить(fn)        → позвать, когда список изменился
+
+   ── ДВА СКЛАДА, ОДИН КОД ───────────────────────────────────────────
+   v=627. Анна: «в раздел Группы вставь иконку архива, как в чатах; у
+   групп архив свой, один на обе вкладки».
+
+   Списка стало два, а работа одна и та же, поэтому код один, а складов
+   два: CW.архив — переписки, CW.архивГрупп — группы. У каждого свой
+   ключ в браузере и своя строка в личном хранилище, и перепутать их
+   нельзя: номера людей и номера групп совпадают.
    ═══════════════════════════════════════════════════════════════════════ */
 (function (окно, документ) {
   'use strict';
   var CW = окно.CW = окно.CW || {};
 
-  var КЛЮЧ_БРАУЗЕРА = 'cw_архив';
-  var КЛЮЧ_СЕРВЕРА = 'архив';
   var ПРЕДЕЛ = 300;        /* больше трёхсот — это уже не архив, а свалка */
 
-  var СПИСОК = изБраузера();
-  var СЛУШАТЕЛИ = [];
-  var часы = null;
+  function сделать(КЛЮЧ_БРАУЗЕРА, КЛЮЧ_СЕРВЕРА) {
+    var склад;
 
-  function изБраузера() {
-    try {
-      var с = JSON.parse(окно.localStorage.getItem(КЛЮЧ_БРАУЗЕРА) || '[]');
-      return Array.isArray(с) ? с.filter(годится) : [];
-    } catch (е) { return []; }
+    var СПИСОК = изБраузера();
+    var СЛУШАТЕЛИ = [];
+    var часы = null;
+
+    function изБраузера() {
+      try {
+        var с = JSON.parse(окно.localStorage.getItem(КЛЮЧ_БРАУЗЕРА) || '[]');
+        return Array.isArray(с) ? с.filter(годится) : [];
+      } catch (е) { return []; }
+    }
+
+    function вБраузер() {
+      try {
+        окно.localStorage.setItem(КЛЮЧ_БРАУЗЕРА, JSON.stringify(СПИСОК));
+      } catch (е) {}
+    }
+
+    function годится(з) { return з && з.uid; }
+
+    /* Сводим два списка по номеру человека. Ничего не затираем молча:
+       чего нет в одном месте — добавляем, что есть в обоих — берём
+       свежее по метке времени. */
+    function свести(а, б) {
+      var где = {}, итог = [];
+      (а || []).concat(б || []).forEach(function (з) {
+        if (!годится(з)) return;
+        з.uid = String(з.uid);
+        var место = где[з.uid];
+        if (место === undefined) { где[з.uid] = итог.length; итог.push(з); return; }
+        if (Number(з.t || 0) > Number(итог[место].t || 0)) итог[место] = з;
+      });
+      itogSort(итог);
+      if (итог.length > ПРЕДЕЛ) итог = итог.slice(0, ПРЕДЕЛ);
+      return итог;
+    }
+
+    function itogSort(с) {
+      с.sort(function (х, у) { return Number(у.t || 0) - Number(х.t || 0); });
+    }
+
+    function сказать() {
+      СЛУШАТЕЛИ.forEach(function (fn) { try { fn(СПИСОК); } catch (е) {} });
+    }
+
+    function наСервер() {
+      clearTimeout(часы);
+      часы = setTimeout(function () {
+        var тело = {};
+        тело[КЛЮЧ_СЕРВЕРА] = { v: JSON.stringify(СПИСОК), t: Date.now() };
+        CW.спросить('/me/prefs', { способ: 'POST', тело: { prefs: тело }, тихо: true })
+          .catch(function () {});
+      }, 500);
+    }
+
+    склад = {
+      загрузить: function () {
+        return CW.спросить('/me/prefs?keys=' + КЛЮЧ_СЕРВЕРА, { тихо: true })
+          .then(function (д) {
+            var сырое = д && д.prefs && д.prefs[КЛЮЧ_СЕРВЕРА] && д.prefs[КЛЮЧ_СЕРВЕРА].v;
+            var сСервера = [];
+            try { сСервера = JSON.parse(сырое || '[]') || []; } catch (е) {}
+            var было = СПИСОК.length;
+            СПИСОК = свести(СПИСОК, Array.isArray(сСервера) ? сСервера : []);
+            вБраузер();
+            сказать();
+            /* На сервере не хватало того, что лежало в браузере — дошлём,
+               иначе с другого устройства архив будет неполным. */
+            if (СПИСОК.length !== сСервера.length || СПИСОК.length !== было) наСервер();
+            return СПИСОК;
+          })
+          .catch(function () { return СПИСОК; });
+      },
+
+      список: function () { return СПИСОК.slice(); },
+
+      внутри: function (uid) {
+        uid = String(uid);
+        return СПИСОК.some(function (з) { return String(з.uid) === uid; });
+      },
+
+      положить: function (uid, имя) {
+        uid = String(uid);
+        if (склад.внутри(uid)) return;
+        СПИСОК.unshift({ uid: uid, имя: имя || ('#' + uid), t: Date.now() });
+        if (СПИСОК.length > ПРЕДЕЛ) СПИСОК = СПИСОК.slice(0, ПРЕДЕЛ);
+        вБраузер(); наСервер(); сказать();
+      },
+
+      вернуть: function (uid) {
+        uid = String(uid);
+        СПИСОК = СПИСОК.filter(function (з) { return String(з.uid) !== uid; });
+        вБраузер(); наСервер(); сказать();
+      },
+
+      следить: function (fn) { if (typeof fn === 'function') СЛУШАТЕЛИ.push(fn); }
+    };
+    return склад;
   }
 
-  function вБраузер() {
-    try {
-      окно.localStorage.setItem(КЛЮЧ_БРАУЗЕРА, JSON.stringify(СПИСОК));
-    } catch (е) {}
-  }
-
-  function годится(з) { return з && з.uid; }
-
-  /* Сводим два списка по номеру человека. Ничего не затираем молча:
-     чего нет в одном месте — добавляем, что есть в обоих — берём
-     свежее по метке времени. */
-  function свести(а, б) {
-    var где = {}, итог = [];
-    (а || []).concat(б || []).forEach(function (з) {
-      if (!годится(з)) return;
-      з.uid = String(з.uid);
-      var место = где[з.uid];
-      if (место === undefined) { где[з.uid] = итог.length; итог.push(з); return; }
-      if (Number(з.t || 0) > Number(итог[место].t || 0)) итог[место] = з;
-    });
-    itogSort(итог);
-    if (итог.length > ПРЕДЕЛ) итог = итог.slice(0, ПРЕДЕЛ);
-    return итог;
-  }
-
-  function itogSort(с) {
-    с.sort(function (х, у) { return Number(у.t || 0) - Number(х.t || 0); });
-  }
-
-  function сказать() {
-    СЛУШАТЕЛИ.forEach(function (fn) { try { fn(СПИСОК); } catch (е) {} });
-  }
-
-  function наСервер() {
-    clearTimeout(часы);
-    часы = setTimeout(function () {
-      var тело = {};
-      тело[КЛЮЧ_СЕРВЕРА] = { v: JSON.stringify(СПИСОК), t: Date.now() };
-      CW.спросить('/me/prefs', { способ: 'POST', тело: { prefs: тело }, тихо: true })
-        .catch(function () {});
-    }, 500);
-  }
-
-  CW.архив = {
-    загрузить: function () {
-      return CW.спросить('/me/prefs?keys=' + КЛЮЧ_СЕРВЕРА, { тихо: true })
-        .then(function (д) {
-          var сырое = д && д.prefs && д.prefs[КЛЮЧ_СЕРВЕРА] && д.prefs[КЛЮЧ_СЕРВЕРА].v;
-          var сСервера = [];
-          try { сСервера = JSON.parse(сырое || '[]') || []; } catch (е) {}
-          var было = СПИСОК.length;
-          СПИСОК = свести(СПИСОК, Array.isArray(сСервера) ? сСервера : []);
-          вБраузер();
-          сказать();
-          /* На сервере не хватало того, что лежало в браузере — дошлём,
-             иначе с другого устройства архив будет неполным. */
-          if (СПИСОК.length !== сСервера.length || СПИСОК.length !== было) наСервер();
-          return СПИСОК;
-        })
-        .catch(function () { return СПИСОК; });
-    },
-
-    список: function () { return СПИСОК.slice(); },
-
-    внутри: function (uid) {
-      uid = String(uid);
-      return СПИСОК.some(function (з) { return String(з.uid) === uid; });
-    },
-
-    положить: function (uid, имя) {
-      uid = String(uid);
-      if (CW.архив.внутри(uid)) return;
-      СПИСОК.unshift({ uid: uid, имя: имя || ('#' + uid), t: Date.now() });
-      if (СПИСОК.length > ПРЕДЕЛ) СПИСОК = СПИСОК.slice(0, ПРЕДЕЛ);
-      вБраузер(); наСервер(); сказать();
-    },
-
-    вернуть: function (uid) {
-      uid = String(uid);
-      СПИСОК = СПИСОК.filter(function (з) { return String(з.uid) !== uid; });
-      вБраузер(); наСервер(); сказать();
-    },
-
-    следить: function (fn) { if (typeof fn === 'function') СЛУШАТЕЛИ.push(fn); }
-  };
+  CW.архив      = сделать('cw_архив',        'архив');
+  CW.архивГрупп = сделать('cw_архив_групп',  'архив-групп');
 
 })(window, document);
