@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261130-621">
+<link rel="icon" href="icons/favicon.svg?v=20261130-622">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261130-621">
-<link rel="stylesheet" href="shared/window.css?v=20261130-621">
-<link rel="stylesheet" href="shared/account.css?v=20261130-621">
-<script src="shared/theme.js?v=20261130-621"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261130-622">
+<link rel="stylesheet" href="shared/window.css?v=20261130-622">
+<link rel="stylesheet" href="shared/account.css?v=20261130-622">
+<script src="shared/theme.js?v=20261130-622"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -467,21 +467,21 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261130-621"></script>
-<script src="shared/ui.js?v=20261130-621"></script>
-<script src="shared/смайлы.js?v=20261130-621"></script>
-<script src="shared/лица.js?v=20261130-621"></script>
-<script src="shared/эфир.js?v=20261130-621"></script>
-<script src="shared/icons.js?v=20261130-621"></script>
-<script src="shared/window.js?v=20261130-621"></script>
-<script src="shared/без-копий.js?v=20261130-621"></script>
-<script src="shared/time.js?v=20261130-621"></script>
-<script src="shared/auth.js?v=20261130-621"></script>
-<script src="shared/lang.js?v=20261130-621"></script>
-<script src="shared/account.js?v=20261130-621"></script>
-<script src="shared/формы.js?v=20261130-621"></script>
-<script src="shared/игра.js?v=20261130-621"></script>
-<script src="shared/персонаж.js?v=20261130-621"></script>
+<script src="shared/api.js?v=20261130-622"></script>
+<script src="shared/ui.js?v=20261130-622"></script>
+<script src="shared/смайлы.js?v=20261130-622"></script>
+<script src="shared/лица.js?v=20261130-622"></script>
+<script src="shared/эфир.js?v=20261130-622"></script>
+<script src="shared/icons.js?v=20261130-622"></script>
+<script src="shared/window.js?v=20261130-622"></script>
+<script src="shared/без-копий.js?v=20261130-622"></script>
+<script src="shared/time.js?v=20261130-622"></script>
+<script src="shared/auth.js?v=20261130-622"></script>
+<script src="shared/lang.js?v=20261130-622"></script>
+<script src="shared/account.js?v=20261130-622"></script>
+<script src="shared/формы.js?v=20261130-622"></script>
+<script src="shared/игра.js?v=20261130-622"></script>
+<script src="shared/персонаж.js?v=20261130-622"></script>
 <script>
 'use strict';
 
@@ -1964,6 +1964,17 @@ function показатьМеня(я) {
 /* Перерисовку после смены снимка делает сам склад лиц: кнопка в углу
    одета через него (CW.лица.одеть), и свой слушатель «cw-лицо» здесь
    был вторым описанием той же работы. */
+
+/* ── СВЕЖЕЕ «Я» ───────────────────────────────────────────────────────
+   v=621. Анна: «имя не поменялось на странице world».
+
+   «Кто я» отвечает из запаса (shared/api.js): первым приходит прошлый
+   ответ, свежий — следом. Раньше мир брал только первый, и после
+   смены имени в портфолио здесь ещё две минуты стояло старое. Теперь
+   слушаем весть: приехало свежее — переставляем имя, баланс и лицо. */
+window.addEventListener('cw-я', function (е) {
+  показатьМеня((е && е.detail) || (CW.ясныйЯ && CW.ясныйЯ()));
+});
 
 /* Запроса /stats здесь больше нет: он приезжал ради одной надписи
    «N онлайн», а надписи не стало. Лишний запрос на каждом заходе в мир

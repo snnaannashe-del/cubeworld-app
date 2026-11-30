@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261130-621">
-<link rel="stylesheet" href="../shared/style.css?v=20261130-621">
-<link rel="stylesheet" href="../shared/window.css?v=20261130-621">
-<link rel="stylesheet" href="../shared/account.css?v=20261130-621">
-<script src="../shared/theme.js?v=20261130-621"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261130-621">
+<link rel="icon" href="../icons/favicon.svg?v=20261130-622">
+<link rel="stylesheet" href="../shared/style.css?v=20261130-622">
+<link rel="stylesheet" href="../shared/window.css?v=20261130-622">
+<link rel="stylesheet" href="../shared/account.css?v=20261130-622">
+<script src="../shared/theme.js?v=20261130-622"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261130-622">
 <!--
   ПРОФИЛЬ: два окна.
 
@@ -336,20 +336,20 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261130-621"></script>
-<script src="../shared/ui.js?v=20261130-621"></script>
-<script src="../shared/смайлы.js?v=20261130-621"></script>
-<script src="../shared/лица.js?v=20261130-621"></script>
-<script src="../shared/эфир.js?v=20261130-621"></script>
-<script src="../shared/icons.js?v=20261130-621"></script>
-<script src="../shared/window.js?v=20261130-621"></script>
-<script src="../shared/продавец.js?v=20261130-621"></script>
-<script src="../shared/без-копий.js?v=20261130-621"></script>
-<script src="../shared/time.js?v=20261130-621"></script>
-<script src="../shared/auth.js?v=20261130-621"></script>
-<script src="../shared/lang.js?v=20261130-621"></script>
-<script src="../shared/account.js?v=20261130-621"></script>
-<script src="../shared/shell.js?v=20261130-621"></script>
+<script src="../shared/api.js?v=20261130-622"></script>
+<script src="../shared/ui.js?v=20261130-622"></script>
+<script src="../shared/смайлы.js?v=20261130-622"></script>
+<script src="../shared/лица.js?v=20261130-622"></script>
+<script src="../shared/эфир.js?v=20261130-622"></script>
+<script src="../shared/icons.js?v=20261130-622"></script>
+<script src="../shared/window.js?v=20261130-622"></script>
+<script src="../shared/продавец.js?v=20261130-622"></script>
+<script src="../shared/без-копий.js?v=20261130-622"></script>
+<script src="../shared/time.js?v=20261130-622"></script>
+<script src="../shared/auth.js?v=20261130-622"></script>
+<script src="../shared/lang.js?v=20261130-622"></script>
+<script src="../shared/account.js?v=20261130-622"></script>
+<script src="../shared/shell.js?v=20261130-622"></script>
 <script>
 'use strict';
 
@@ -713,11 +713,22 @@ function портфолио() {
      Наведение на значок показывает короткую карточку, нажатие
      открывает окно с отзывами. */
   var номерЧеловека = Number(Я.id || Я.user_id || КТО) || 0;
-  var рядШапки = [{ имя: 'рейтинг', текст: зн('звезда'),
+  var рядШапки = [];
+  /* ── УСТРОЙСТВА ──
+     v=621. Анна: «эту иконку убрать с чатов и поставить на странице
+     портфолио вверху, только в своём аккаунте». Чужие входы не
+     показывает никто и никогда, поэтому у чужого портфолио этой
+     кнопки нет вовсе. */
+  if (!ЧУЖОЙ) {
+    рядШапки.push({ имя: 'устройства', текст: зн('устройства'),
+                    подсказка: Т('Устройства'),
+                    делать: function () { CW.открыть('devices'); } });
+  }
+  рядШапки.push({ имя: 'рейтинг', текст: зн('звезда'),
                     подсказка: Т('Рейтинг и отзывы'),
                     делать: function () {
                       if (CW.продавец && номерЧеловека) CW.продавец.окно(номерЧеловека);
-                    } }];
+                    } });
   рядШапки.push(ЧУЖОЙ
     /* Без «горит»: синяя подсветка держалась здесь всегда, хотя
        «горит» - это состояние (микрофон включён, меню открыто), а не
@@ -769,15 +780,10 @@ function портфолио() {
   метка.style.margin = '14px auto 0';
   внутри.appendChild(метка);
 
-  /* Статус живёт в личном хранилище. У чужого его не спросить, а
-     написать «В сети» наугад — значит соврать. */
-  if (!ЧУЖОЙ) {
-    var с = статусПо(Я.статус);
-    var строкаСтатуса = ок('div', 'про-статус',
-      '<span class="точка" style="background:' + с.цвет + '"></span>'
-      + '<span>' + с.подпись + '</span>');
-    внутри.appendChild(строкаСтатуса);
-  }
+  /* v=621. Анна: «удали с портфолио надпись „В сети“, она там не
+     нужна». Строки больше нет: под именем и так стоит тип аккаунта,
+     а «в сети» человек про себя и так знает — он здесь. Сам выбор
+     статуса в правке остался, он ещё пригодится. */
 
   /* Три числа нажимаются: за ними общее окно со списками — подписки,
      подписчики и лайки, с поиском по человеку и кнопкой подписки прямо
@@ -1612,6 +1618,26 @@ function сохранитьВсё(черновик, весть, кнопка, т
       if (новоеЛицо) Я.avatar_url = новоеЛицо;
       if (новыйЦвет) { Я.avatar_color = новыйЦвет; новыйЦвет = null; }
       новоеЛицо = null;
+
+      /* ── НОВОЕ ИМЯ — СРАЗУ ВЕЗДЕ ──────────────────────────────────
+         v=621. Анна: «имя не поменялось на странице world».
+
+         Ответ «кто я» лежит в запасе две минуты (shared/api.js), и
+         соседняя страница, открытая сразу после правки, доставала
+         оттуда прежнее имя. Поэтому правим «я» здесь же, как только
+         сервер сказал «сохранено»: запас переписывается новым, а
+         страницы слышат весть cw-я и переставляют имя у себя — шапка,
+         меню мира, кружок. Другим людям про смену говорит сервер
+         письмом profile_changed. */
+      if (CW.яПоправить) {
+        var своё = {};
+        if (тело.display_name != null) своё.display_name = тело.display_name;
+        if (ник) своё.username = ник;
+        if (Я.avatar_url) своё.avatar_url = Я.avatar_url;
+        if (Я.avatar_color) своё.avatar_color = Я.avatar_color;
+        своё.account_type = тело.account_type;
+        CW.яПоправить(своё);
+      }
       if (кнопка) кнопка.disabled = false;
       весть.className = 'весть хорошо';
       весть.textContent = Т('Сохранено');
