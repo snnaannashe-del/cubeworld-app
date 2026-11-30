@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261130-624">
-<link rel="stylesheet" href="../shared/style.css?v=20261130-624">
-<link rel="stylesheet" href="../shared/window.css?v=20261130-624">
-<link rel="stylesheet" href="../shared/account.css?v=20261130-624">
-<script src="../shared/theme.js?v=20261130-624"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261130-624">
+<link rel="icon" href="../icons/favicon.svg?v=20261130-625">
+<link rel="stylesheet" href="../shared/style.css?v=20261130-625">
+<link rel="stylesheet" href="../shared/window.css?v=20261130-625">
+<link rel="stylesheet" href="../shared/account.css?v=20261130-625">
+<script src="../shared/theme.js?v=20261130-625"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261130-625">
 <!--
   ПЕРЕПИСКА ГРУППЫ — окно поверх программы, со своим адресом.
 
@@ -43,24 +43,24 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261130-624"></script>
-<script src="../shared/ui.js?v=20261130-624"></script>
-<script src="../shared/смайлы.js?v=20261130-624"></script>
-<script src="../shared/лица.js?v=20261130-624"></script>
-<script src="../shared/эфир.js?v=20261130-624"></script>
-<script src="../shared/icons.js?v=20261130-624"></script>
-<script src="../shared/window.js?v=20261130-624"></script>
-<script src="../shared/без-копий.js?v=20261130-624"></script>
-<script src="../shared/time.js?v=20261130-624"></script>
-<script src="../shared/auth.js?v=20261130-624"></script>
-<script src="../shared/lang.js?v=20261130-624"></script>
-<script src="../shared/account.js?v=20261130-624"></script>
-<script src="../shared/shell.js?v=20261130-624"></script>
-<script src="../shared/вложения.js?v=20261130-624"></script>
-<script src="../shared/запись-голоса.js?v=20261130-624"></script>
-<script src="../shared/кнопки-сообщения.js?v=20261130-624"></script>
-<script src="../shared/кадр-ролика.js?v=20261130-624"></script>
-<script src="../shared/chat.js?v=20261130-624"></script>
+<script src="../shared/api.js?v=20261130-625"></script>
+<script src="../shared/ui.js?v=20261130-625"></script>
+<script src="../shared/смайлы.js?v=20261130-625"></script>
+<script src="../shared/лица.js?v=20261130-625"></script>
+<script src="../shared/эфир.js?v=20261130-625"></script>
+<script src="../shared/icons.js?v=20261130-625"></script>
+<script src="../shared/window.js?v=20261130-625"></script>
+<script src="../shared/без-копий.js?v=20261130-625"></script>
+<script src="../shared/time.js?v=20261130-625"></script>
+<script src="../shared/auth.js?v=20261130-625"></script>
+<script src="../shared/lang.js?v=20261130-625"></script>
+<script src="../shared/account.js?v=20261130-625"></script>
+<script src="../shared/shell.js?v=20261130-625"></script>
+<script src="../shared/вложения.js?v=20261130-625"></script>
+<script src="../shared/запись-голоса.js?v=20261130-625"></script>
+<script src="../shared/кнопки-сообщения.js?v=20261130-625"></script>
+<script src="../shared/кадр-ролика.js?v=20261130-625"></script>
+<script src="../shared/chat.js?v=20261130-625"></script>
 <script>
 'use strict';
 
@@ -479,7 +479,7 @@ function вСписок() { CW.уйти(CW.раздел('groups', CW.какой�
    значило бы запереть человека внутри. Тот же выход есть и в окне
    «Информация о группе», внизу. */
 function меню(е, кнопка) {
-  CW.лист([
+  var пункты = [
     { зн: CW.значок('микрофон', 16), подпись: Т('Аудиозвонок группе'),
       делать: function () { звонокГруппе(false); } },
     { зн: CW.значок('камера', 16), подпись: Т('Видеозвонок группе'),
@@ -500,7 +500,147 @@ function меню(е, кнопка) {
       делать: function () { CW.кнопкиСообщения.добавить({ ввод: П.ввод }); } },
     { зн: CW.значок('выйти', 16), подпись: Т('Выйти из группы'),
       опасная: true, делать: спроситьВыход }
-  ], кнопка ? { узел: кнопка } : null);
+  ];
+
+  /* ── ИКОНКА ГРУППЫ — ТОЛЬКО ХОЗЯИНУ ──
+     v=625. Прежде лицо группы выбиралось один раз, при создании, и
+     поменять его было негде вовсе. Пункт видит только хозяин: у
+     остальных он не работал бы, а неработающий пункт в меню хуже
+     отсутствующего. */
+  if (своя()) {
+    пункты.splice(3, 0, {
+      зн: CW.значок('картинка', 16), подпись: Т('Иконка группы'),
+      делать: иконкаГруппы
+    });
+  }
+
+  CW.лист(пункты, кнопка ? { узел: кнопка } : null);
+}
+
+function своя() {
+  var я = (CW.ясныйЯ && CW.ясныйЯ()) || null;
+  return !!(я && ГРУППА && Number(ГРУППА.owner_id) === Number(я.id));
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   ЛИЦО ГРУППЫ
+
+   Окно выбора общее — то же, что у портфолио и у куба. Первой в ряду
+   полок стоит «вернуть первоначальную»: она снимает и смайл, и снимок,
+   и группа снова показывается нашим знаком «двое».
+
+   Всё применяется сразу, без «не забудь сохранить»: сервер меняет лицо
+   и тем же мгновением говорит об этом всем участникам (group_changed,
+   group_media), а склад лиц перерисовывает кружки везде.
+   ═══════════════════════════════════════════════════════════════════════ */
+var полеИконки = null;
+
+function иконкаГруппы() {
+  CW.нужен('shared/выбор-знака.js').then(function () {
+    CW.выборЗнака({
+      заголовок: Т('Иконка группы'),
+      знак: ГРУППА.icon || '',
+      цвет: ГРУППА.icon_color || '',
+      цвета: true,
+      фото: true,
+      видео: true,
+      сброс: true,
+      сторона: 256,
+      своё: function (род) {
+        полеЛица(род === 'видео' ? 'video/*' : 'image/*').click();
+      },
+      потом: function (о) {
+        if (о.сброс) { лицоГруппыВернуть(); return; }
+        if (о.значок) лицоГруппыЗнак(о.значок, о.цвет || '');
+        else if (о.цвет && ГРУППА.icon) лицоГруппыЗнак(ГРУППА.icon, о.цвет);
+      }
+    });
+  }).catch(function () { CW.сказать(Т('Окно выбора не приехало')); });
+}
+
+function полеЛица(что) {
+  if (!полеИконки) {
+    полеИконки = document.createElement('input');
+    полеИконки.type = 'file';
+    полеИконки.style.display = 'none';
+    document.body.appendChild(полеИконки);
+    полеИконки.onchange = function () {
+      var ф = полеИконки.files && полеИконки.files[0];
+      полеИконки.value = '';
+      if (ф) лицоГруппыФайл(ф);
+    };
+  }
+  полеИконки.accept = что;
+  return полеИконки;
+}
+
+/* Смайл — одним запросом: сервер сам переключает лицо со снимка на
+   значок (avatar_mode) и говорит об этом участникам. */
+function лицоГруппыЗнак(знак, цвет) {
+  свежо();
+  CW.спросить('/groups/' + ИД, {
+    способ: 'PATCH', сроком: 20000,
+    тело: { icon: знак, icon_color: цвет || '' }
+  }).then(function () {
+    ГРУППА.icon = знак; ГРУППА.icon_color = цвет || '';
+    свежо();
+    узнатьГруппу();
+  }).catch(function (е) {
+    CW.сказать((е && е.message) || Т('Иконка не сменилась'));
+  });
+}
+
+/* Снимок или ролик: сперва везём файл в сведения группы, потом говорим
+   «этот — лицом». Два запроса, потому что снимки группы и её лицо —
+   одно и то же хранилище: лицо это первый снимок по порядку. */
+function лицоГруппыФайл(файл) {
+  if (файл.size > 12 * 1024 * 1024) {
+    CW.сказать(Т('Файл больше 12 МБ — возьми поменьше'));
+    return;
+  }
+  CW.сказать(Т('Везу картинку…'), 2000);
+  var пачка = new FormData();
+  пачка.append('file', файл, файл.name || 'лицо');
+  CW.спросить('/groups/' + ИД + '/media', {
+    способ: 'POST', тело: пачка, сроком: 180000
+  }).then(function (о) {
+    var ид = о && (о.id || о.media_id);
+    if (!ид) throw new Error(Т('Сервер не вернул номер снимка'));
+    return CW.спросить('/groups/' + ИД + '/media/' + ид + '/first',
+                       { способ: 'POST', сроком: 20000 });
+  }).then(function () {
+    ГРУППА.icon = '';
+    свежо();
+    узнатьГруппу();
+    CW.сказать(Т('Иконка сменилась'));
+  }).catch(function (е) {
+    CW.сказать((е && е.message) || Т('Иконка не сменилась'));
+  });
+}
+
+/* Вернуть первоначальную: пустой значок сервер понимает как «лицом
+   снова общий знак». Снимки при этом остаются в сведениях — человек
+   передумает, и возвращать будет нечего. */
+function лицоГруппыВернуть() {
+  ГРУППА.icon = '';
+  свежо();
+  CW.спросить('/groups/' + ИД, {
+    способ: 'PATCH', сроком: 20000, тело: { icon: '', icon_color: '' }
+  }).then(function () {
+    свежо();
+    узнатьГруппу();
+    CW.сказать(Т('Иконка возвращена'));
+  }).catch(function (е) {
+    CW.сказать((е && е.message) || Т('Не вышло вернуть иконку'));
+  });
+}
+
+/* Своему окну говорим сами, не дожидаясь круга через сеть: склад лиц
+   перерисует кружки группы с новой меткой. */
+function свежо() {
+  if (CW.лица && CW.лица.группаСменилась) {
+    CW.лица.группаСменилась(ИД, String(Date.now()).slice(-8));
+  }
 }
 
 /* ── ЗВОНОК ГРУППЕ ──

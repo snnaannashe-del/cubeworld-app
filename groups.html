@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261130-624">
-<link rel="stylesheet" href="shared/style.css?v=20261130-624">
-<link rel="stylesheet" href="shared/window.css?v=20261130-624">
-<link rel="stylesheet" href="shared/account.css?v=20261130-624">
-<script src="shared/theme.js?v=20261130-624"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261130-624">
+<link rel="icon" href="icons/favicon.svg?v=20261130-625">
+<link rel="stylesheet" href="shared/style.css?v=20261130-625">
+<link rel="stylesheet" href="shared/window.css?v=20261130-625">
+<link rel="stylesheet" href="shared/account.css?v=20261130-625">
+<script src="shared/theme.js?v=20261130-625"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261130-625">
 <!--
   ГРУППЫ.
 
@@ -185,23 +185,23 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261130-624"></script>
-<script src="shared/ui.js?v=20261130-624"></script>
-<script src="shared/смайлы.js?v=20261130-624"></script>
-<script src="shared/лица.js?v=20261130-624"></script>
-<script src="shared/эфир.js?v=20261130-624"></script>
-<script src="shared/icons.js?v=20261130-624"></script>
-<script src="shared/window.js?v=20261130-624"></script>
-<script src="shared/без-копий.js?v=20261130-624"></script>
-<script src="shared/time.js?v=20261130-624"></script>
-<script src="shared/auth.js?v=20261130-624"></script>
-<script src="shared/lang.js?v=20261130-624"></script>
-<script src="shared/account.js?v=20261130-624"></script>
-<script src="shared/shell.js?v=20261130-624"></script>
-<script src="shared/вложения.js?v=20261130-624"></script>
-<script src="shared/запись-голоса.js?v=20261130-624"></script>
-<script src="shared/chat.js?v=20261130-624"></script>
-<script src="shared/shelf.js?v=20261130-624"></script>
+<script src="shared/api.js?v=20261130-625"></script>
+<script src="shared/ui.js?v=20261130-625"></script>
+<script src="shared/смайлы.js?v=20261130-625"></script>
+<script src="shared/лица.js?v=20261130-625"></script>
+<script src="shared/эфир.js?v=20261130-625"></script>
+<script src="shared/icons.js?v=20261130-625"></script>
+<script src="shared/window.js?v=20261130-625"></script>
+<script src="shared/без-копий.js?v=20261130-625"></script>
+<script src="shared/time.js?v=20261130-625"></script>
+<script src="shared/auth.js?v=20261130-625"></script>
+<script src="shared/lang.js?v=20261130-625"></script>
+<script src="shared/account.js?v=20261130-625"></script>
+<script src="shared/shell.js?v=20261130-625"></script>
+<script src="shared/вложения.js?v=20261130-625"></script>
+<script src="shared/запись-голоса.js?v=20261130-625"></script>
+<script src="shared/chat.js?v=20261130-625"></script>
+<script src="shared/shelf.js?v=20261130-625"></script>
 <script>
 'use strict';
 
@@ -407,11 +407,24 @@ function нарисовать(где) {
    Своим знаком линиями смайл больше не подменяем: человек выбирал
    яблоко, а в списке оказывалась коробка. Красим фильтром — цветной
    смайл это картинка в шрифте, и «color» ей не указ. */
+/* Лицо группы в строке списка.
+
+   v=625. У группы, которая своей картинки не выбирала, стоит наш знак
+   «двое» — тот же, что у человека стоит человечек, и в таком же
+   кружке с переливом. Прежде здесь печатался смайл 👥: его рисует
+   система, и на маке, на телефоне и в Windows он выглядел по-разному,
+   а рядом с нашими белыми линиями — чужим.
+
+   Выбранный смайл, у которого есть наш знак (люди, джойстик, кит),
+   тоже рисуем своим: перевод один на всю программу (знакПоСмайлу). */
 function лицоГруппы(г) {
-  var з = г.icon || '👥';
+  var з = г.icon || '';
   var ц = г.icon_color || '';
+  var наш = з ? ((CW.знакПоСмайлу && CW.знакПоСмайлу(з)) || '') : 'двое';
+  var внутри = наш ? ('<span class="лицо-знак">' + CW.значок(наш) + '</span>')
+                   : CW.безопасно(з);
   return '<span' + (ц && CW.тонЗнака ? ' style="filter:' + CW.тонЗнака(ц) + '"' : '')
-       + '>' + CW.безопасно(з) + '</span>';
+       + '>' + внутри + '</span>';
 }
 
 function строка(г) {
