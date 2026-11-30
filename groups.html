@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261130-627">
-<link rel="stylesheet" href="shared/style.css?v=20261130-627">
-<link rel="stylesheet" href="shared/window.css?v=20261130-627">
-<link rel="stylesheet" href="shared/account.css?v=20261130-627">
-<script src="shared/theme.js?v=20261130-627"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261130-627">
+<link rel="icon" href="icons/favicon.svg?v=20261130-628">
+<link rel="stylesheet" href="shared/style.css?v=20261130-628">
+<link rel="stylesheet" href="shared/window.css?v=20261130-628">
+<link rel="stylesheet" href="shared/account.css?v=20261130-628">
+<script src="shared/theme.js?v=20261130-628"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261130-628">
 <!--
   ГРУППЫ.
 
@@ -191,24 +191,24 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261130-627"></script>
-<script src="shared/ui.js?v=20261130-627"></script>
-<script src="shared/смайлы.js?v=20261130-627"></script>
-<script src="shared/лица.js?v=20261130-627"></script>
-<script src="shared/эфир.js?v=20261130-627"></script>
-<script src="shared/icons.js?v=20261130-627"></script>
-<script src="shared/window.js?v=20261130-627"></script>
-<script src="shared/без-копий.js?v=20261130-627"></script>
-<script src="shared/time.js?v=20261130-627"></script>
-<script src="shared/auth.js?v=20261130-627"></script>
-<script src="shared/lang.js?v=20261130-627"></script>
-<script src="shared/account.js?v=20261130-627"></script>
-<script src="shared/shell.js?v=20261130-627"></script>
-<script src="shared/вложения.js?v=20261130-627"></script>
-<script src="shared/запись-голоса.js?v=20261130-627"></script>
-<script src="shared/chat.js?v=20261130-627"></script>
-<script src="shared/shelf.js?v=20261130-627"></script>
-<script src="shared/архив.js?v=20261130-627"></script>
+<script src="shared/api.js?v=20261130-628"></script>
+<script src="shared/ui.js?v=20261130-628"></script>
+<script src="shared/смайлы.js?v=20261130-628"></script>
+<script src="shared/лица.js?v=20261130-628"></script>
+<script src="shared/эфир.js?v=20261130-628"></script>
+<script src="shared/icons.js?v=20261130-628"></script>
+<script src="shared/window.js?v=20261130-628"></script>
+<script src="shared/без-копий.js?v=20261130-628"></script>
+<script src="shared/time.js?v=20261130-628"></script>
+<script src="shared/auth.js?v=20261130-628"></script>
+<script src="shared/lang.js?v=20261130-628"></script>
+<script src="shared/account.js?v=20261130-628"></script>
+<script src="shared/shell.js?v=20261130-628"></script>
+<script src="shared/вложения.js?v=20261130-628"></script>
+<script src="shared/запись-голоса.js?v=20261130-628"></script>
+<script src="shared/chat.js?v=20261130-628"></script>
+<script src="shared/shelf.js?v=20261130-628"></script>
+<script src="shared/архив.js?v=20261130-628"></script>
 <script>
 'use strict';
 
@@ -299,14 +299,15 @@ function показатьСписок() {
       '<h1>' + CW.безопасно(Т('Группы')) + '</h1>'
     + '<button class="кругляш" id="кн-новая" title="' + CW.безопасно(Т('Создать группу')) + '">'
     +   CW.значок('плюс') + '</button>'
+    /* v=628. Анна: «иконку с другой стороны, возле плюса поставь».
+       Архив и правда ближе к плюсу: обе кнопки про сам список — одна
+       заводит группу, другая убирает. Справа остались вкладки и
+       поиск — они про то, что в списке видно. */
+    + '<button class="кругляш голый" id="кн-архив" title="' + CW.безопасно(Т('Архив')) + '">'
+    +   CW.значок('архив') + '</button>'
     + '<span class="вк-ряд">'
     +   '<button class="вкладка-г" data-в="все">' + CW.безопасно(Т('Все группы')) + '</button>'
     +   '<button class="вкладка-г" data-в="мои">' + CW.безопасно(Т('Мои группы')) + '</button>'
-    /* v=627. Анна: «в раздел Группы вставь иконку архива, как в
-       чатах». Архив у групп свой и один на обе вкладки: убранная
-       группа не должна выглядывать из «Всех групп». */
-    +   '<button class="кругляш голый" id="кн-архив" title="' + CW.безопасно(Т('Архив')) + '">'
-    +     CW.значок('архив') + '</button>'
     +   '<button class="кругляш лупа" id="кн-искать" title="' + CW.безопасно(Т('Поиск')) + '">'
     +     CW.значок('лупа') + '</button>'
     + '</span>');
