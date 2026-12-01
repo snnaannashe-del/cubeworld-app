@@ -1340,6 +1340,7 @@ CW.словарь('cs', {
   'Убран: ': 'Odstraněn: ',
   'Убрать «': 'Odstranit «',
   'Убрать из группы': 'Odstranit ze skupiny',
+  'Рекламный кабинет': 'Reklamní kancelář',
   'Очистить переписку E2E у себя?': 'Vymazat konverzaci E2E u sebe?',
   'Шифрованное сообщение': 'Šifrovaná zpráva',
   'В чате E2E пока только текст': 'V chatu E2E zatím jen text',

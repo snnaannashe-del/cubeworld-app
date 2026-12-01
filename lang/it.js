@@ -1340,6 +1340,7 @@ CW.словарь('it', {
   'Убран: ': 'Tolto: ',
   'Убрать «': 'Togliere «',
   'Убрать из группы': 'Togliere dal gruppo',
+  'Рекламный кабинет': 'Ufficio pubblicità',
   'Очистить переписку E2E у себя?': 'Svuotare la chat E2E da te?',
   'Шифрованное сообщение': 'Messaggio cifrato',
   'В чате E2E пока только текст': 'Nella chat E2E per ora solo testo',

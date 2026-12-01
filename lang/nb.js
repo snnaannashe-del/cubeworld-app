@@ -1340,6 +1340,7 @@ CW.словарь('nb', {
   'Убран: ': 'Fjernet: ',
   'Убрать «': 'Fjern «',
   'Убрать из группы': 'Fjern fra gruppen',
+  'Рекламный кабинет': 'Annonsekontor',
   'Очистить переписку E2E у себя?': 'Tømme E2E-samtalen hos deg?',
   'Шифрованное сообщение': 'Kryptert melding',
   'В чате E2E пока только текст': 'I E2E-chatten er det foreløpig bare tekst',

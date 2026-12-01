@@ -1092,6 +1092,7 @@ CW.словарь('en', {
   'Убрать всё': 'Remove everything',
   'Убрать всё из корзины?': 'Empty the cart?',
   'Убрать из группы': 'Remove from the group',
+  'Рекламный кабинет': 'Ad office',
   'Очистить переписку E2E у себя?': 'Clear the E2E conversation for yourself?',
   'Шифрованное сообщение': 'Encrypted message',
   'В чате E2E пока только текст': 'Only text in an E2E chat for now',

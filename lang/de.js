@@ -1347,6 +1347,7 @@ CW.словарь('de', {
   'Убран: ': 'Entfernt: ',
   'Убрать «': 'Entfernen «',
   'Убрать из группы': 'Aus der Gruppe entfernen',
+  'Рекламный кабинет': 'Werbekonto',
   'Очистить переписку E2E у себя?': 'Den E2E-Verlauf bei dir löschen?',
   'Шифрованное сообщение': 'Verschlüsselte Nachricht',
   'В чате E2E пока только текст': 'Im E2E-Chat bisher nur Text',

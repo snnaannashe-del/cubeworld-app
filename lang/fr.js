@@ -1343,6 +1343,7 @@ CW.словарь('fr', {
   'Убран: ': 'Retiré : ',
   'Убрать «': 'Retirer «',
   'Убрать из группы': 'Retirer du groupe',
+  'Рекламный кабинет': 'Espace publicité',
   'Очистить переписку E2E у себя?': 'Vider la conversation E2E chez vous ?',
   'Шифрованное сообщение': 'Message chiffré',
   'В чате E2E пока только текст': 'Dans le chat E2E, du texte seulement pour l’instant',
