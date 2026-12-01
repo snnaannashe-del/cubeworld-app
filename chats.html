@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261201-649">
-<link rel="stylesheet" href="shared/style.css?v=20261201-649">
-<link rel="stylesheet" href="shared/window.css?v=20261201-649">
-<link rel="stylesheet" href="shared/account.css?v=20261201-649">
-<script src="shared/theme.js?v=20261201-649"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261201-649">
+<link rel="icon" href="icons/favicon.svg?v=20261201-650">
+<link rel="stylesheet" href="shared/style.css?v=20261201-650">
+<link rel="stylesheet" href="shared/window.css?v=20261201-650">
+<link rel="stylesheet" href="shared/account.css?v=20261201-650">
+<script src="shared/theme.js?v=20261201-650"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261201-650">
 <!--
   ЧАТЫ.
 
@@ -233,25 +233,25 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261201-649"></script>
-<script src="shared/ui.js?v=20261201-649"></script>
-<script src="shared/смайлы.js?v=20261201-649"></script>
-<script src="shared/лица.js?v=20261201-649"></script>
-<script src="shared/эфир.js?v=20261201-649"></script>
-<script src="shared/icons.js?v=20261201-649"></script>
-<script src="shared/window.js?v=20261201-649"></script>
-<script src="shared/без-копий.js?v=20261201-649"></script>
-<script src="shared/time.js?v=20261201-649"></script>
-<script src="shared/auth.js?v=20261201-649"></script>
-<script src="shared/lang.js?v=20261201-649"></script>
-<script src="shared/account.js?v=20261201-649"></script>
-<script src="shared/shell.js?v=20261201-649"></script>
-<script src="shared/вложения.js?v=20261201-649"></script>
-<script src="shared/запись-голоса.js?v=20261201-649"></script>
-<script src="shared/кнопки-сообщения.js?v=20261201-649"></script>
-<script src="shared/chat.js?v=20261201-649"></script>
-<script src="shared/shelf.js?v=20261201-649"></script>
-<script src="shared/архив.js?v=20261201-649"></script>
+<script src="shared/api.js?v=20261201-650"></script>
+<script src="shared/ui.js?v=20261201-650"></script>
+<script src="shared/смайлы.js?v=20261201-650"></script>
+<script src="shared/лица.js?v=20261201-650"></script>
+<script src="shared/эфир.js?v=20261201-650"></script>
+<script src="shared/icons.js?v=20261201-650"></script>
+<script src="shared/window.js?v=20261201-650"></script>
+<script src="shared/без-копий.js?v=20261201-650"></script>
+<script src="shared/time.js?v=20261201-650"></script>
+<script src="shared/auth.js?v=20261201-650"></script>
+<script src="shared/lang.js?v=20261201-650"></script>
+<script src="shared/account.js?v=20261201-650"></script>
+<script src="shared/shell.js?v=20261201-650"></script>
+<script src="shared/вложения.js?v=20261201-650"></script>
+<script src="shared/запись-голоса.js?v=20261201-650"></script>
+<script src="shared/кнопки-сообщения.js?v=20261201-650"></script>
+<script src="shared/chat.js?v=20261201-650"></script>
+<script src="shared/shelf.js?v=20261201-650"></script>
+<script src="shared/архив.js?v=20261201-650"></script>
 <script>
 'use strict';
 
@@ -426,6 +426,33 @@ function показатьСписок() {
     полка.appendChild(лента);
     левая.appendChild(полка);
     нарисоватьСторис(лента);
+
+    /* ── ПОЛКА ЖИВАЯ ──
+       v=650. Анна: «иконки-картинки историй должны моментально
+       обновляться». Прежде полка рисовалась один раз, когда её
+       открыли: сосед выкладывал историю, а здесь по-прежнему висело
+       «чужих сторис пока нет», пока не перезайдёшь.
+
+       Теперь две дороги. Первая: сервер говорит всем, кто в сети, что
+       история выложена (story_new), и полка перерисовывается в ту же
+       секунду. Вторая, на случай когда известие не дошло: человек
+       вернулся в программу с другой вкладки или из другого окна, и
+       мы спрашиваем заново. Чаще раза в полминуты не спрашиваем:
+       перещёлкивание вкладок не должно стучать в сервер. */
+    if (CW.сокет && CW.сокет.слушать) {
+      CW.сокет.слушать('story_new', function () {
+        var л = document.getElementById('сторис-лента');
+        if (л) нарисоватьСторис(л);
+      });
+    }
+    var спрошеноВ = Date.now();
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState !== 'visible') return;
+      if (Date.now() - спрошеноВ < 30000) return;
+      спрошеноВ = Date.now();
+      var л = document.getElementById('сторис-лента');
+      if (л) нарисоватьСторис(л);
+    });
   }
 
   /* Поиск. Поле собирает CW.строкаПоиска — одно на всю программу:
@@ -762,7 +789,13 @@ function полеСторис() {
   полеДляСторис.onchange = function () {
     var ф = полеДляСторис.files && полеДляСторис.files[0];
     полеДляСторис.value = '';
-    CW.открыть('create-story', { файл: ф || null, потом: загрузить });
+    CW.открыть('create-story', { файл: ф || null, потом: function () {
+      загрузить();
+      /* Своя история должна встать в кружок сразу, а не после того,
+         как сосед пришлёт известие. */
+      var л = document.getElementById('сторис-лента');
+      if (л) нарисоватьСторис(л);
+    } });
   };
   document.body.appendChild(полеДляСторис);
   return полеДляСторис;

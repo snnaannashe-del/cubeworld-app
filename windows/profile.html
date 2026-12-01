@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261201-649">
-<link rel="stylesheet" href="../shared/style.css?v=20261201-649">
-<link rel="stylesheet" href="../shared/window.css?v=20261201-649">
-<link rel="stylesheet" href="../shared/account.css?v=20261201-649">
-<script src="../shared/theme.js?v=20261201-649"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261201-649">
+<link rel="icon" href="../icons/favicon.svg?v=20261201-650">
+<link rel="stylesheet" href="../shared/style.css?v=20261201-650">
+<link rel="stylesheet" href="../shared/window.css?v=20261201-650">
+<link rel="stylesheet" href="../shared/account.css?v=20261201-650">
+<script src="../shared/theme.js?v=20261201-650"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261201-650">
 <!--
   ПРОФИЛЬ: два окна.
 
@@ -341,20 +341,20 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261201-649"></script>
-<script src="../shared/ui.js?v=20261201-649"></script>
-<script src="../shared/смайлы.js?v=20261201-649"></script>
-<script src="../shared/лица.js?v=20261201-649"></script>
-<script src="../shared/эфир.js?v=20261201-649"></script>
-<script src="../shared/icons.js?v=20261201-649"></script>
-<script src="../shared/window.js?v=20261201-649"></script>
-<script src="../shared/продавец.js?v=20261201-649"></script>
-<script src="../shared/без-копий.js?v=20261201-649"></script>
-<script src="../shared/time.js?v=20261201-649"></script>
-<script src="../shared/auth.js?v=20261201-649"></script>
-<script src="../shared/lang.js?v=20261201-649"></script>
-<script src="../shared/account.js?v=20261201-649"></script>
-<script src="../shared/shell.js?v=20261201-649"></script>
+<script src="../shared/api.js?v=20261201-650"></script>
+<script src="../shared/ui.js?v=20261201-650"></script>
+<script src="../shared/смайлы.js?v=20261201-650"></script>
+<script src="../shared/лица.js?v=20261201-650"></script>
+<script src="../shared/эфир.js?v=20261201-650"></script>
+<script src="../shared/icons.js?v=20261201-650"></script>
+<script src="../shared/window.js?v=20261201-650"></script>
+<script src="../shared/продавец.js?v=20261201-650"></script>
+<script src="../shared/без-копий.js?v=20261201-650"></script>
+<script src="../shared/time.js?v=20261201-650"></script>
+<script src="../shared/auth.js?v=20261201-650"></script>
+<script src="../shared/lang.js?v=20261201-650"></script>
+<script src="../shared/account.js?v=20261201-650"></script>
+<script src="../shared/shell.js?v=20261201-650"></script>
 <script>
 'use strict';
 
@@ -1362,14 +1362,32 @@ function правкаОкно() {
   }
 
   function строкаПроМеня(подпись, ключ, вид, предел, подсказка) {
+    /* ── ПОЧЕМУ ГОД НЕ type="number" ──
+       v=649. Анна прислала снимок: в «Годе рождения» стоит «-15».
+
+       Так и должно было выйти. У поля с числами maxlength не работает
+       вовсе (браузер его к числам не применяет), зато работают минус,
+       точка, «e» и две стрелочки сбоку, которыми год можно укрутить в
+       минус. Год рождения — не число, с которым считают, а четыре
+       цифры, поэтому берём обычное поле и сами оставляем в нём только
+       цифры. Клавиатура на телефоне всё равно откроется цифровой:
+       об этом говорит inputmode. */
+    var числом = (вид === 'number');
     гнездоПроМеня.appendChild(ок('div', 'пр-подпись', подпись));
     var п = ок('div', 'пр-поле',
-      '<input type="' + вид + '" maxlength="' + предел + '"'
+      '<input type="text" maxlength="' + предел + '"'
+      + (числом ? ' inputmode="numeric" autocomplete="off"' : '')
       + (подсказка ? ' placeholder="' + CW.безопасно(подсказка) + '"' : '') + '>');
     гнездоПроМеня.appendChild(п);
     var ввод = п.querySelector('input');
     ввод.value = черновик.проМеня[ключ] || '';
-    ввод.oninput = function () { черновик.проМеня[ключ] = this.value; };
+    ввод.oninput = function () {
+      if (числом) {
+        var цифры = this.value.replace(/\D+/g, '').slice(0, предел);
+        if (цифры !== this.value) this.value = цифры;
+      }
+      черновик.проМеня[ключ] = this.value;
+    };
   }
 
   function собратьБизнес() {
