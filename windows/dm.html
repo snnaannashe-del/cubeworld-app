@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261201-640">
-<link rel="stylesheet" href="../shared/style.css?v=20261201-640">
-<link rel="stylesheet" href="../shared/window.css?v=20261201-640">
-<link rel="stylesheet" href="../shared/account.css?v=20261201-640">
-<script src="../shared/theme.js?v=20261201-640"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261201-640">
+<link rel="icon" href="../icons/favicon.svg?v=20261201-641">
+<link rel="stylesheet" href="../shared/style.css?v=20261201-641">
+<link rel="stylesheet" href="../shared/window.css?v=20261201-641">
+<link rel="stylesheet" href="../shared/account.css?v=20261201-641">
+<script src="../shared/theme.js?v=20261201-641"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261201-641">
 <!--
   ЛИЧНАЯ ПЕРЕПИСКА — окно поверх программы, со своим адресом.
 
@@ -42,24 +42,24 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261201-640"></script>
-<script src="../shared/ui.js?v=20261201-640"></script>
-<script src="../shared/смайлы.js?v=20261201-640"></script>
-<script src="../shared/лица.js?v=20261201-640"></script>
-<script src="../shared/эфир.js?v=20261201-640"></script>
-<script src="../shared/icons.js?v=20261201-640"></script>
-<script src="../shared/window.js?v=20261201-640"></script>
-<script src="../shared/без-копий.js?v=20261201-640"></script>
-<script src="../shared/time.js?v=20261201-640"></script>
-<script src="../shared/auth.js?v=20261201-640"></script>
-<script src="../shared/lang.js?v=20261201-640"></script>
-<script src="../shared/account.js?v=20261201-640"></script>
-<script src="../shared/shell.js?v=20261201-640"></script>
-<script src="../shared/вложения.js?v=20261201-640"></script>
-<script src="../shared/запись-голоса.js?v=20261201-640"></script>
-<script src="../shared/кнопки-сообщения.js?v=20261201-640"></script>
-<script src="../shared/кадр-ролика.js?v=20261201-640"></script>
-<script src="../shared/chat.js?v=20261201-640"></script>
+<script src="../shared/api.js?v=20261201-641"></script>
+<script src="../shared/ui.js?v=20261201-641"></script>
+<script src="../shared/смайлы.js?v=20261201-641"></script>
+<script src="../shared/лица.js?v=20261201-641"></script>
+<script src="../shared/эфир.js?v=20261201-641"></script>
+<script src="../shared/icons.js?v=20261201-641"></script>
+<script src="../shared/window.js?v=20261201-641"></script>
+<script src="../shared/без-копий.js?v=20261201-641"></script>
+<script src="../shared/time.js?v=20261201-641"></script>
+<script src="../shared/auth.js?v=20261201-641"></script>
+<script src="../shared/lang.js?v=20261201-641"></script>
+<script src="../shared/account.js?v=20261201-641"></script>
+<script src="../shared/shell.js?v=20261201-641"></script>
+<script src="../shared/вложения.js?v=20261201-641"></script>
+<script src="../shared/запись-голоса.js?v=20261201-641"></script>
+<script src="../shared/кнопки-сообщения.js?v=20261201-641"></script>
+<script src="../shared/кадр-ролика.js?v=20261201-641"></script>
+<script src="../shared/chat.js?v=20261201-641"></script>
 <script>
 'use strict';
 
@@ -702,29 +702,47 @@ function ответитьНа(м, текст) {
   try { поле.setSelectionRange(поле.value.length, поле.value.length); } catch (е) {}
 }
 
+/* ── БЫСТРОЕ УДАЛЕНИЕ ──
+   v=641. Анна: «сделай маленькое окошко: у себя, у обоих для чатов и
+   у себя, у всех для групп, быстрое удаление».
+
+   Было большое окно-вопрос с одной кнопкой «Удалить», и выбора в нём не
+   было вовсе: своё сообщение всегда уходило у обоих. Теперь это лист
+   действий — тот же, которым удаляются файлы переписки, — и выбор
+   честный: у себя или у обоих.
+
+   «У себя» на сервере это both=0: сообщение прячется только у того, кто
+   удалил, у собеседника остаётся. */
 function удалитьСообщение(м, своё) {
-  CW.открыть('delete', {
-    заголовок: Т('Удалить сообщение?'),
-    что: CW.кнопкиСообщения.без(м.content || '').slice(0, 60),
-    кнопка: Т('Удалить'),
-    сказать: Т('Сообщение удалено'),
-    ещё: Т(своё ? 'Уйдёт у обоих.' : 'Уйдёт только у тебя.'),
-    делать: function () {
-      /* Пыль и удаление идут разом: ждать ответа сервера, чтобы начать
-         рассыпать, значит показать человеку задержку сети. Перерисовку
-         делаем, когда кончилось и то и другое. Не вышло удалить —
-         всё равно перерисовываем: пузырь вернётся на место, и человек
-         увидит, что ничего не произошло. */
-      var пыль = (CW.нужен ? CW.нужен('shared/развеять.js') : Promise.reject())
-        .then(function () { return CW.развеятьПузырь(м.id); })
-        .catch(function () {});
-      return CW.спросить('/dm/message/' + м.id + (своё ? '?both=1' : ''),
-                         { способ: 'DELETE' })
-        .then(function () { return пыль; })
-        .then(function () { П.обновить(); })
-        .catch(function (е) { П.обновить(); throw е; });
-    }
-  });
+  var пункты = [{ заголовок: Т('Удалить сообщение?') }];
+
+  пункты.push({ зн: CW.значок('урна', 16), подпись: Т('Удалить у себя'),
+                опасная: true, делать: function () { убрать(м, false); } });
+  if (своё) {
+    пункты.push({ зн: CW.значок('урна', 16), подпись: Т('Удалить у обоих'),
+                  опасная: true, делать: function () { убрать(м, true); } });
+  }
+  пункты.push({ зн: CW.значок('назад', 16), подпись: Т('Оставить') });
+  CW.лист(пункты);
+}
+
+function убрать(м, обоим) {
+  /* Пыль и удаление идут разом: ждать ответа сервера, чтобы начать
+     рассыпать, значит показать человеку задержку сети. Перерисовку
+     делаем, когда кончилось и то и другое. Не вышло удалить — всё
+     равно перерисовываем: пузырь вернётся на место, и человек увидит,
+     что ничего не произошло. */
+  var пыль = (CW.нужен ? CW.нужен('shared/развеять.js') : Promise.reject())
+    .then(function () { return CW.развеятьПузырь(м.id); })
+    .catch(function () {});
+  return CW.спросить('/dm/message/' + м.id + '?both=' + (обоим ? 1 : 0),
+                     { способ: 'DELETE' })
+    .then(function () { return пыль; })
+    .then(function () { CW.сказать(Т('Сообщение удалено')); П.обновить(); })
+    .catch(function (е) {
+      П.обновить();
+      CW.сказать((е && е.message) || Т('Не вышло удалить'));
+    });
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
