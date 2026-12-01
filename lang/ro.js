@@ -660,7 +660,7 @@ CW.словарь('ro', {
 'Звёзды': 'Stele',
 'Зелёный': 'Verde',
 'Игры': 'Jocuri',
-'Игры с кубами': 'Jocuri cu cuburi',
+'Танцы с кубами': 'Dansuri cu cuburi',
 'Инструменты': 'Unelte',
 'Истории · сутки': 'Povești · 24 h',
 'История движений': 'Istoricul mișcărilor',

@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261201-643">
+<link rel="icon" href="icons/favicon.svg?v=20261201-644">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261201-643">
-<link rel="stylesheet" href="shared/window.css?v=20261201-643">
-<link rel="stylesheet" href="shared/account.css?v=20261201-643">
-<script src="shared/theme.js?v=20261201-643"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261201-644">
+<link rel="stylesheet" href="shared/window.css?v=20261201-644">
+<link rel="stylesheet" href="shared/account.css?v=20261201-644">
+<script src="shared/theme.js?v=20261201-644"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -460,28 +460,28 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 <div class="столбик">
   <button class="мои"  id="кн-мои"  data-намёк="Мои кубы" title="Мои кубы"></button>
   <button class="ключ" id="кн-ключ" data-намёк="Войти по ключу куба" title="Войти по ключу куба"></button>
-  <button class="рука" id="кн-рука" data-намёк="Игры с кубами" title="Игры с кубами"></button>
+  <button class="рука" id="кн-рука" data-намёк="Танцы с кубами" title="Танцы с кубами"></button>
 </div>
 
 <div class="состояние" id="состояние" data-слово="Собираю мир…">Собираю мир…</div>
 
 </div>
 
-<script src="shared/api.js?v=20261201-643"></script>
-<script src="shared/ui.js?v=20261201-643"></script>
-<script src="shared/смайлы.js?v=20261201-643"></script>
-<script src="shared/лица.js?v=20261201-643"></script>
-<script src="shared/эфир.js?v=20261201-643"></script>
-<script src="shared/icons.js?v=20261201-643"></script>
-<script src="shared/window.js?v=20261201-643"></script>
-<script src="shared/без-копий.js?v=20261201-643"></script>
-<script src="shared/time.js?v=20261201-643"></script>
-<script src="shared/auth.js?v=20261201-643"></script>
-<script src="shared/lang.js?v=20261201-643"></script>
-<script src="shared/account.js?v=20261201-643"></script>
-<script src="shared/формы.js?v=20261201-643"></script>
-<script src="shared/игра.js?v=20261201-643"></script>
-<script src="shared/персонаж.js?v=20261201-643"></script>
+<script src="shared/api.js?v=20261201-644"></script>
+<script src="shared/ui.js?v=20261201-644"></script>
+<script src="shared/смайлы.js?v=20261201-644"></script>
+<script src="shared/лица.js?v=20261201-644"></script>
+<script src="shared/эфир.js?v=20261201-644"></script>
+<script src="shared/icons.js?v=20261201-644"></script>
+<script src="shared/window.js?v=20261201-644"></script>
+<script src="shared/без-копий.js?v=20261201-644"></script>
+<script src="shared/time.js?v=20261201-644"></script>
+<script src="shared/auth.js?v=20261201-644"></script>
+<script src="shared/lang.js?v=20261201-644"></script>
+<script src="shared/account.js?v=20261201-644"></script>
+<script src="shared/формы.js?v=20261201-644"></script>
+<script src="shared/игра.js?v=20261201-644"></script>
+<script src="shared/персонаж.js?v=20261201-644"></script>
 <script>
 'use strict';
 
@@ -1889,6 +1889,28 @@ function собрать() {
     состояние(е && е.сеть ? Т('Нет связи с сервером') : Т('Не вышло собрать мир'));
   });
 }
+
+/* ── НОВЫЙ КУБ ВСТАЁТ В МИР БЕЗ ПЕРЕЗАГРУЗКИ ──
+   v=644. Окно «Создать куб» кричит «cw-куб-создан», и мир слушает.
+
+   Два шага, и оба нужны. Первый: ставим куб из ответа сервера прямо
+   сейчас, чтобы человек увидел его в тот же миг, как закрыл окно.
+   Второй: перечитываем мир целиком — у нового куба могут быть поля,
+   которых в ответе создания нет (срок жизни, счётчики), и правда про
+   них у сервера. */
+window.addEventListener('cw-куб-создан', function (е) {
+  var к = е && е.detail;
+  if (к && к.id != null) {
+    var есть = М.кубы.some(function (с) { return String(с.id) === String(к.id); });
+    if (!есть) {
+      к.life = (к.life_left_seconds != null) ? к.life_left_seconds : 999999999;
+      М.мои[к.id] = true;
+      М.кубы = М.кубы.concat([к]);
+      пересобрать();
+    }
+  }
+  собрать();
+});
 
 function список(о) {
   if (!о) return [];

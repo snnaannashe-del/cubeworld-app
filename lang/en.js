@@ -597,7 +597,7 @@ CW.словарь('en', {
   'Играть': 'Play',
   'Игры': 'Games',
   'Игры не приехали': 'Games did not load',
-  'Игры с кубами': 'Games with cubes',
+  'Танцы с кубами': 'Dances with cubes',
   'Избранное очищено': 'Saved items cleared',
   'Изменить кнопки': 'Change the buttons',
   'Иконка Портфолио': 'Portfolio icon',

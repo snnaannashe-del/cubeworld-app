@@ -663,7 +663,7 @@ CW.словарь('fr', {
 'Звёзды': 'Étoiles',
 'Зелёный': 'Vert',
 'Игры': 'Jeux',
-'Игры с кубами': 'Jeux avec les cubes',
+'Танцы с кубами': 'Danses avec les cubes',
 'Инструменты': 'Outils',
 'Истории · сутки': 'Stories · 24 h',
 'История движений': 'Historique des mouvements',

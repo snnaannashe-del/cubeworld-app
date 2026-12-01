@@ -660,7 +660,7 @@ CW.словарь('it', {
 'Звёзды': 'Stelle',
 'Зелёный': 'Verde',
 'Игры': 'Giochi',
-'Игры с кубами': 'Giochi con i cubi',
+'Танцы с кубами': 'Balli con i cubi',
 'Инструменты': 'Strumenti',
 'Истории · сутки': 'Storie · 24 h',
 'История движений': 'Storico dei movimenti',

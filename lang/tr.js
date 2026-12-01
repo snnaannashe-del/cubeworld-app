@@ -660,7 +660,7 @@ CW.словарь('tr', {
 'Звёзды': 'Yıldızlar',
 'Зелёный': 'Yeşil',
 'Игры': 'Oyunlar',
-'Игры с кубами': 'Küplerle oyunlar',
+'Танцы с кубами': 'Küplerle dans',
 'Инструменты': 'Araçlar',
 'Истории · сутки': 'Hikâyeler · 24 s',
 'История движений': 'Hareket geçmişi',

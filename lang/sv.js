@@ -660,7 +660,7 @@ CW.словарь('sv', {
 'Звёзды': 'Stjärnor',
 'Зелёный': 'Grön',
 'Игры': 'Spel',
-'Игры с кубами': 'Spel med kuber',
+'Танцы с кубами': 'Dans med kuber',
 'Инструменты': 'Verktyg',
 'Истории · сутки': 'Stories · 24 h',
 'История движений': 'Transaktionshistorik',

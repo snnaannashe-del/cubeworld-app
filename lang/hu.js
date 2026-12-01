@@ -660,7 +660,7 @@ CW.словарь('hu', {
 'Звёзды': 'Csillagok',
 'Зелёный': 'Zöld',
 'Игры': 'Játékok',
-'Игры с кубами': 'Játékok kockákkal',
+'Танцы с кубами': 'Tánc a kockákkal',
 'Инструменты': 'Eszközök',
 'Истории · сутки': 'Történetek · 24 óra',
 'История движений': 'Mozgások előzményei',

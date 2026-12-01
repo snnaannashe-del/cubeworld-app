@@ -667,7 +667,7 @@ CW.словарь('de', {
 'Звёзды': 'Sterne',
 'Зелёный': 'Grün',
 'Игры': 'Spiele',
-'Игры с кубами': 'Spiele mit Würfeln',
+'Танцы с кубами': 'Tanz mit Würfeln',
 'Инструменты': 'Werkzeuge',
 'Истории · сутки': 'Storys · 24 Std.',
 'История движений': 'Bewegungen',

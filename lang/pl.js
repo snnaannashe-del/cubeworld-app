@@ -660,7 +660,7 @@ CW.словарь('pl', {
 'Звёзды': 'Gwiazdy',
 'Зелёный': 'Zielony',
 'Игры': 'Gry',
-'Игры с кубами': 'Gry z kostkami',
+'Танцы с кубами': 'Tańce z kostkami',
 'Инструменты': 'Narzędzia',
 'Истории · сутки': 'Relacje · 24 h',
 'История движений': 'Historia operacji',

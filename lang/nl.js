@@ -660,7 +660,7 @@ CW.словарь('nl', {
 'Звёзды': 'Sterren',
 'Зелёный': 'Groen',
 'Игры': 'Spellen',
-'Игры с кубами': 'Spellen met kubussen',
+'Танцы с кубами': 'Dansen met kubussen',
 'Инструменты': 'Gereedschap',
 'Истории · сутки': 'Verhalen · 24 u',
 'История движений': 'Overzicht van mutaties',

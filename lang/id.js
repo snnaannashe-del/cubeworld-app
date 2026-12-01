@@ -660,7 +660,7 @@ CW.словарь('id', {
 'Звёзды': 'Bintang',
 'Зелёный': 'Hijau',
 'Игры': 'Permainan',
-'Игры с кубами': 'Permainan dengan kubus',
+'Танцы с кубами': 'Tarian dengan kubus',
 'Инструменты': 'Alat',
 'Истории · сутки': 'Cerita · 24 jam',
 'История движений': 'Riwayat transaksi',

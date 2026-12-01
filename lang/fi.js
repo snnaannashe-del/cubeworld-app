@@ -660,7 +660,7 @@ CW.словарь('fi', {
 'Звёзды': 'Tähdet',
 'Зелёный': 'Vihreä',
 'Игры': 'Pelit',
-'Игры с кубами': 'Pelit kuutioilla',
+'Танцы с кубами': 'Tanssit kuutioiden kanssa',
 'Инструменты': 'Työkalut',
 'Истории · сутки': 'Tarinat · 24 h',
 'История движений': 'Tapahtumahistoria',

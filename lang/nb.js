@@ -660,7 +660,7 @@ CW.словарь('nb', {
 'Звёзды': 'Stjerner',
 'Зелёный': 'Grønn',
 'Игры': 'Spill',
-'Игры с кубами': 'Spill med kuber',
+'Танцы с кубами': 'Dans med kuber',
 'Инструменты': 'Verktøy',
 'Истории · сутки': 'Historier · 24 t',
 'История движений': 'Bevegelser',
