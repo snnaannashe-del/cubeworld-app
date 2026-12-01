@@ -8,12 +8,12 @@
 <title>Реклама · CubeWorld</title>
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261130-634">
-<link rel="stylesheet" href="shared/style.css?v=20261130-634">
-<link rel="stylesheet" href="shared/window.css?v=20261130-634">
-<link rel="stylesheet" href="shared/account.css?v=20261130-634">
-<script src="shared/theme.js?v=20261130-634"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261130-634">
+<link rel="icon" href="icons/favicon.svg?v=20261201-635">
+<link rel="stylesheet" href="shared/style.css?v=20261201-635">
+<link rel="stylesheet" href="shared/window.css?v=20261201-635">
+<link rel="stylesheet" href="shared/account.css?v=20261201-635">
+<script src="shared/theme.js?v=20261201-635"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261201-635">
 <!--
   КАБИНЕТ РЕКЛАМОДАТЕЛЯ.
 
@@ -204,19 +204,19 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261130-634"></script>
-<script src="shared/ui.js?v=20261130-634"></script>
-<script src="shared/смайлы.js?v=20261130-634"></script>
-<script src="shared/лица.js?v=20261130-634"></script>
-<script src="shared/эфир.js?v=20261130-634"></script>
-<script src="shared/icons.js?v=20261130-634"></script>
-<script src="shared/window.js?v=20261130-634"></script>
-<script src="shared/без-копий.js?v=20261130-634"></script>
-<script src="shared/time.js?v=20261130-634"></script>
-<script src="shared/auth.js?v=20261130-634"></script>
-<script src="shared/lang.js?v=20261130-634"></script>
-<script src="shared/account.js?v=20261130-634"></script>
-<script src="shared/shell.js?v=20261130-634"></script>
+<script src="shared/api.js?v=20261201-635"></script>
+<script src="shared/ui.js?v=20261201-635"></script>
+<script src="shared/смайлы.js?v=20261201-635"></script>
+<script src="shared/лица.js?v=20261201-635"></script>
+<script src="shared/эфир.js?v=20261201-635"></script>
+<script src="shared/icons.js?v=20261201-635"></script>
+<script src="shared/window.js?v=20261201-635"></script>
+<script src="shared/без-копий.js?v=20261201-635"></script>
+<script src="shared/time.js?v=20261201-635"></script>
+<script src="shared/auth.js?v=20261201-635"></script>
+<script src="shared/lang.js?v=20261201-635"></script>
+<script src="shared/account.js?v=20261201-635"></script>
+<script src="shared/shell.js?v=20261201-635"></script>
 <script>
 'use strict';
 
@@ -259,7 +259,7 @@ function показать() {
      Про наградные говорим сразу, а не в отказе: человек иначе доберётся
      до оплаты и получит «нельзя» на последнем шаге. */
   var верх = CW.кусок('рек-верх',
-      '<div>' + CW.безопасно(Т('Рекламу можно оплатить только купленными CUBE — наградные для этого не годятся.')) + '</div>'
+      '<div>' + CW.безопасно(Т('Рекламу можно оплатить только купленными CUBE. Наградные для этого не годятся.')) + '</div>'
     + '<div class="числа">'
     + '<div class="число">' + CW.безопасно(Т('Купленных CUBE'))
     +   '<b>' + CW.число(КУБЫ.revenue_cube || 0) + '</b></div>'
@@ -437,7 +437,7 @@ function новое() {
   var кадрПоле = CW.кусок('рек-поле',
       '<div class="над">' + CW.безопасно(Т('Картинки или ролик')) + '</div>');
   var кадрОписание = CW.кусок('рек-подсказка', CW.безопасно(
-      Т.с('До {сколько} картинок или один ролик до {секунд} секунд. Лучший вид кадра — {кадр}.',
+      Т.с('До {сколько} картинок или один ролик до {секунд} секунд. Лучший вид кадра {кадр}.',
           { сколько: ЦЕНЫ.max_photos || 5, секунд: ЦЕНЫ.max_seconds || 30,
             кадр: ЦЕНЫ.frame || '9:16' })));
   кадрПоле.appendChild(кадрОписание);
@@ -510,7 +510,7 @@ function новое() {
     var снимки = список.filter(function (ф) { return /^image\//.test(ф.type); });
 
     if (ролики.length && снимки.length) {
-      CW.сказать(Т('Или картинки, или один ролик — не вместе'));
+      CW.сказать(Т('Или картинки, или один ролик, не вместе'));
       return;
     }
     if (ролики.length) {
@@ -518,7 +518,7 @@ function новое() {
       взятьРолик(ролики[0]);
       return;
     }
-    if (видео) { CW.сказать(Т('Или картинки, или один ролик — не вместе')); return; }
+    if (видео) { CW.сказать(Т('Или картинки, или один ролик, не вместе')); return; }
 
     var предел = Number(ЦЕНЫ.max_image || 1048576);
     var сколько = Number(ЦЕНЫ.max_photos || 5);
@@ -640,8 +640,10 @@ function новое() {
   интересы.ввод.placeholder = Т('Через запятую');
   окно.тело.appendChild(интересы.узел);
 
-  окно.тело.appendChild(CW.кусок('мелким',
-    CW.безопасно(Т('Отбор идёт по тому, что человек сам указал о себе в профиле. Не указал — объявление с ограничением ему не покажут, и денег за это не возьмут.'))));
+  /* v=635: пояснение под отбором («показываем по тому, что человек сам
+     указал о себе») Анна попросила убрать совсем. Само правило в силе и
+     живёт на сервере: ограничение есть, а поле у человека пустое —
+     объявление ему не показывается и денег за это не берут. */
 
   /* v=634: строку «На карточке будет стоять пометка „Реклама"» Анна
      попросила убрать из формы. Сама пометка на карточке остаётся — она
