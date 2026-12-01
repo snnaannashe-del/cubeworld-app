@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261201-644">
-<link rel="stylesheet" href="../shared/style.css?v=20261201-644">
-<link rel="stylesheet" href="../shared/window.css?v=20261201-644">
-<link rel="stylesheet" href="../shared/account.css?v=20261201-644">
-<script src="../shared/theme.js?v=20261201-644"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261201-644">
+<link rel="icon" href="../icons/favicon.svg?v=20261201-645">
+<link rel="stylesheet" href="../shared/style.css?v=20261201-645">
+<link rel="stylesheet" href="../shared/window.css?v=20261201-645">
+<link rel="stylesheet" href="../shared/account.css?v=20261201-645">
+<script src="../shared/theme.js?v=20261201-645"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261201-645">
 <!--
   ЛИЧНАЯ ПЕРЕПИСКА — окно поверх программы, со своим адресом.
 
@@ -42,24 +42,24 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261201-644"></script>
-<script src="../shared/ui.js?v=20261201-644"></script>
-<script src="../shared/смайлы.js?v=20261201-644"></script>
-<script src="../shared/лица.js?v=20261201-644"></script>
-<script src="../shared/эфир.js?v=20261201-644"></script>
-<script src="../shared/icons.js?v=20261201-644"></script>
-<script src="../shared/window.js?v=20261201-644"></script>
-<script src="../shared/без-копий.js?v=20261201-644"></script>
-<script src="../shared/time.js?v=20261201-644"></script>
-<script src="../shared/auth.js?v=20261201-644"></script>
-<script src="../shared/lang.js?v=20261201-644"></script>
-<script src="../shared/account.js?v=20261201-644"></script>
-<script src="../shared/shell.js?v=20261201-644"></script>
-<script src="../shared/вложения.js?v=20261201-644"></script>
-<script src="../shared/запись-голоса.js?v=20261201-644"></script>
-<script src="../shared/кнопки-сообщения.js?v=20261201-644"></script>
-<script src="../shared/кадр-ролика.js?v=20261201-644"></script>
-<script src="../shared/chat.js?v=20261201-644"></script>
+<script src="../shared/api.js?v=20261201-645"></script>
+<script src="../shared/ui.js?v=20261201-645"></script>
+<script src="../shared/смайлы.js?v=20261201-645"></script>
+<script src="../shared/лица.js?v=20261201-645"></script>
+<script src="../shared/эфир.js?v=20261201-645"></script>
+<script src="../shared/icons.js?v=20261201-645"></script>
+<script src="../shared/window.js?v=20261201-645"></script>
+<script src="../shared/без-копий.js?v=20261201-645"></script>
+<script src="../shared/time.js?v=20261201-645"></script>
+<script src="../shared/auth.js?v=20261201-645"></script>
+<script src="../shared/lang.js?v=20261201-645"></script>
+<script src="../shared/account.js?v=20261201-645"></script>
+<script src="../shared/shell.js?v=20261201-645"></script>
+<script src="../shared/вложения.js?v=20261201-645"></script>
+<script src="../shared/запись-голоса.js?v=20261201-645"></script>
+<script src="../shared/кнопки-сообщения.js?v=20261201-645"></script>
+<script src="../shared/кадр-ролика.js?v=20261201-645"></script>
+<script src="../shared/chat.js?v=20261201-645"></script>
 <script>
 'use strict';
 
@@ -669,11 +669,20 @@ function начатьВыбор(первый) {
         }).filter(Boolean);
         CW.открыть('forward', { текст: строки.join('\n') });
       },
-      удалить: function (сп) {
-        return Promise.all(сп.map(function (ид) {
+      /* Два варианта вместо одного (v=645): «у обоих» показываем
+         только когда ВСЕ отмеченные мои. Чужое сообщение сервер у
+         собеседника не сотрёт, и обещать это кнопкой нечестно. */
+      подписьВсем: Т('Удалить у обоих'),
+      можноВсем: function (сп) {
+        var я = (CW.ясныйЯ() || {}).id;
+        return сп.length > 0 && сп.every(function (ид) {
           var м = найти(ид);
-          var своё = м && Number(м.from_user_id) === Number((CW.ясныйЯ() || {}).id);
-          return CW.спросить('/dm/message/' + ид + (своё ? '?both=1' : ''),
+          return м && Number(м.from_user_id) === Number(я);
+        });
+      },
+      удалить: function (сп, обоим) {
+        return Promise.all(сп.map(function (ид) {
+          return CW.спросить('/dm/message/' + ид + '?both=' + (обоим ? 1 : 0),
                              { способ: 'DELETE', тихо: true });
         })).then(function () { П.обновить(); });
       }

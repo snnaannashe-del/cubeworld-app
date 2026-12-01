@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261201-644">
-<link rel="stylesheet" href="../shared/style.css?v=20261201-644">
-<link rel="stylesheet" href="../shared/window.css?v=20261201-644">
-<link rel="stylesheet" href="../shared/account.css?v=20261201-644">
-<script src="../shared/theme.js?v=20261201-644"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261201-644">
+<link rel="icon" href="../icons/favicon.svg?v=20261201-645">
+<link rel="stylesheet" href="../shared/style.css?v=20261201-645">
+<link rel="stylesheet" href="../shared/window.css?v=20261201-645">
+<link rel="stylesheet" href="../shared/account.css?v=20261201-645">
+<script src="../shared/theme.js?v=20261201-645"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261201-645">
 <!--
   ПЕРЕПИСКА ГРУППЫ — окно поверх программы, со своим адресом.
 
@@ -43,25 +43,25 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261201-644"></script>
-<script src="../shared/ui.js?v=20261201-644"></script>
-<script src="../shared/смайлы.js?v=20261201-644"></script>
-<script src="../shared/лица.js?v=20261201-644"></script>
-<script src="../shared/эфир.js?v=20261201-644"></script>
-<script src="../shared/icons.js?v=20261201-644"></script>
-<script src="../shared/window.js?v=20261201-644"></script>
-<script src="../shared/без-копий.js?v=20261201-644"></script>
-<script src="../shared/time.js?v=20261201-644"></script>
-<script src="../shared/auth.js?v=20261201-644"></script>
-<script src="../shared/lang.js?v=20261201-644"></script>
-<script src="../shared/account.js?v=20261201-644"></script>
-<script src="../shared/shell.js?v=20261201-644"></script>
-<script src="../shared/вложения.js?v=20261201-644"></script>
-<script src="../shared/запись-голоса.js?v=20261201-644"></script>
-<script src="../shared/кнопки-сообщения.js?v=20261201-644"></script>
-<script src="../shared/кадр-ролика.js?v=20261201-644"></script>
-<script src="../shared/chat.js?v=20261201-644"></script>
-<script src="../shared/спрятанное.js?v=20261201-644"></script>
+<script src="../shared/api.js?v=20261201-645"></script>
+<script src="../shared/ui.js?v=20261201-645"></script>
+<script src="../shared/смайлы.js?v=20261201-645"></script>
+<script src="../shared/лица.js?v=20261201-645"></script>
+<script src="../shared/эфир.js?v=20261201-645"></script>
+<script src="../shared/icons.js?v=20261201-645"></script>
+<script src="../shared/window.js?v=20261201-645"></script>
+<script src="../shared/без-копий.js?v=20261201-645"></script>
+<script src="../shared/time.js?v=20261201-645"></script>
+<script src="../shared/auth.js?v=20261201-645"></script>
+<script src="../shared/lang.js?v=20261201-645"></script>
+<script src="../shared/account.js?v=20261201-645"></script>
+<script src="../shared/shell.js?v=20261201-645"></script>
+<script src="../shared/вложения.js?v=20261201-645"></script>
+<script src="../shared/запись-голоса.js?v=20261201-645"></script>
+<script src="../shared/кнопки-сообщения.js?v=20261201-645"></script>
+<script src="../shared/кадр-ролика.js?v=20261201-645"></script>
+<script src="../shared/chat.js?v=20261201-645"></script>
+<script src="../shared/спрятанное.js?v=20261201-645"></script>
 <script>
 'use strict';
 
@@ -365,13 +365,37 @@ function начатьВыбор(первый) {
         }).filter(Boolean);
         CW.открыть('forward', { текст: строки.join('\n') });
       },
-      /* Удалить в группе можно только своё: чужое сообщение сервер не
-         отдаст (403), и отмеченное чужое мы молча пропускаем. */
-      удалить: function (сп) {
+      /* Два варианта вместо одного (v=645), те же, что у одного
+         сообщения. «У себя» прячет отмеченное только у этого человека и
+         работает на любом сообщении. «У всех» стирает его в группе, и
+         показываем мы его автору своих сообщений, а хозяину группы
+         всегда: чужое сервер другому не отдаст (403). */
+      подписьВсем: Т('Удалить у всех'),
+      можноВсем: function (сп) {
         var я = (CW.ясныйЯ() || {}).id;
-        var мои = сп.filter(function (ид) {
+        if (ГРУППА && Number(ГРУППА.owner_id) === Number(я)) return true;
+        return сп.length > 0 && сп.every(function (ид) {
           var м = найти(ид);
           return м && Number(м.user_id || м.from_user_id) === Number(я);
+        });
+      },
+      удалить: function (сп, всем) {
+        var я = (CW.ясныйЯ() || {}).id;
+        var яХозяин = !!(ГРУППА && Number(ГРУППА.owner_id) === Number(я));
+
+        if (!всем) {
+          if (!(CW.спрятанное && CW.спрятанное.спрятать)) {
+            return Promise.reject(new Error(Т('Не вышло удалить')));
+          }
+          сп.forEach(function (ид) { CW.спрятанное.спрятать('г:' + ид); });
+          П.обновить();
+          return Promise.resolve();
+        }
+
+        var мои = сп.filter(function (ид) {
+          var м = найти(ид);
+          return м && (яХозяин ||
+                       Number(м.user_id || м.from_user_id) === Number(я));
         });
         if (!мои.length) {
           CW.сказать(Т('Удалять можно только свои сообщения'));
