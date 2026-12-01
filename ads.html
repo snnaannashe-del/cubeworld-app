@@ -8,19 +8,20 @@
 <title>Реклама · CubeWorld</title>
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261201-652">
-<link rel="stylesheet" href="shared/style.css?v=20261201-652">
-<link rel="stylesheet" href="shared/window.css?v=20261201-652">
-<link rel="stylesheet" href="shared/account.css?v=20261201-652">
-<script src="shared/theme.js?v=20261201-652"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261201-652">
+<link rel="icon" href="icons/favicon.svg?v=20261201-653">
+<link rel="stylesheet" href="shared/style.css?v=20261201-653">
+<link rel="stylesheet" href="shared/window.css?v=20261201-653">
+<link rel="stylesheet" href="shared/account.css?v=20261201-653">
+<script src="shared/theme.js?v=20261201-653"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261201-653">
 <!--
   КАБИНЕТ РЕКЛАМОДАТЕЛЯ.
 
   Решения, по которым это собрано (разговор 30 ноября, записка
   «Реклама — что решили перед сборкой» в проекте):
 
-      платят   только купленными CUBE — наградные не годятся;
+      платят   любыми CUBE: и купленными, и полученными на площадке
+               (v=653, круговорот: чаевые и подарки тратятся здесь же);
       где      полка справа и карточка в ленте между постами;
       кто      человек заводит сам, показ идёт после «да» от Анны;
       цена     за показы, CPM: столько-то CUBE за тысячу;
@@ -204,19 +205,19 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261201-652"></script>
-<script src="shared/ui.js?v=20261201-652"></script>
-<script src="shared/смайлы.js?v=20261201-652"></script>
-<script src="shared/лица.js?v=20261201-652"></script>
-<script src="shared/эфир.js?v=20261201-652"></script>
-<script src="shared/icons.js?v=20261201-652"></script>
-<script src="shared/window.js?v=20261201-652"></script>
-<script src="shared/без-копий.js?v=20261201-652"></script>
-<script src="shared/time.js?v=20261201-652"></script>
-<script src="shared/auth.js?v=20261201-652"></script>
-<script src="shared/lang.js?v=20261201-652"></script>
-<script src="shared/account.js?v=20261201-652"></script>
-<script src="shared/shell.js?v=20261201-652"></script>
+<script src="shared/api.js?v=20261201-653"></script>
+<script src="shared/ui.js?v=20261201-653"></script>
+<script src="shared/смайлы.js?v=20261201-653"></script>
+<script src="shared/лица.js?v=20261201-653"></script>
+<script src="shared/эфир.js?v=20261201-653"></script>
+<script src="shared/icons.js?v=20261201-653"></script>
+<script src="shared/window.js?v=20261201-653"></script>
+<script src="shared/без-копий.js?v=20261201-653"></script>
+<script src="shared/time.js?v=20261201-653"></script>
+<script src="shared/auth.js?v=20261201-653"></script>
+<script src="shared/lang.js?v=20261201-653"></script>
+<script src="shared/account.js?v=20261201-653"></script>
+<script src="shared/shell.js?v=20261201-653"></script>
 <script>
 'use strict';
 
@@ -256,13 +257,16 @@ function показать() {
   тело.innerHTML = '';
 
   /* ── сверху: чем платим и почём ──
-     Про наградные говорим сразу, а не в отказе: человек иначе доберётся
-     до оплаты и получит «нельзя» на последнем шаге. */
+     v=653. Анна описала круговорот: CUBE, полученные чаевыми, подарками
+     или за пост, тратятся здесь же — на подписку, товары, сигналы и
+     рекламу. Поэтому рекламу оплачивают ЛЮБЫЕ CUBE, и строка про
+     наградные ушла: запрета, о котором она предупреждала, больше нет.
+     Показываем весь счёт, а не одну его половину. */
   var верх = CW.кусок('рек-верх',
-      '<div>' + CW.безопасно(Т('Рекламу можно оплатить только купленными CUBE. Наградные для этого не годятся.')) + '</div>'
-    + '<div class="числа">'
-    + '<div class="число">' + CW.безопасно(Т('Купленных CUBE'))
-    +   '<b>' + CW.число(КУБЫ.revenue_cube || 0) + '</b></div>'
+      '<div class="числа">'
+    + '<div class="число">' + CW.безопасно(Т('Твои CUBE'))
+    +   '<b>' + CW.число(КУБЫ.cube_balance != null ? КУБЫ.cube_balance
+                        : ((КУБЫ.revenue_cube || 0) + (КУБЫ.reward_cube || 0))) + '</b></div>'
     + '<div class="число">' + CW.безопасно(Т('Полка справа, за тысячу показов'))
     +   '<b>' + CW.число((ЦЕНЫ.cpm || {})['полка'] || 0) + ' CUBE</b></div>'
     + '<div class="число">' + CW.безопасно(Т('Лента, за тысячу показов'))

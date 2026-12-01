@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261201-652">
-<link rel="stylesheet" href="shared/style.css?v=20261201-652">
-<link rel="stylesheet" href="shared/window.css?v=20261201-652">
-<link rel="stylesheet" href="shared/lang.css?v=20261201-652">
-<link rel="stylesheet" href="shared/ключ-окно.css?v=20261201-652">
-<script src="shared/theme.js?v=20261201-652"></script>
+<link rel="icon" href="icons/favicon.svg?v=20261201-653">
+<link rel="stylesheet" href="shared/style.css?v=20261201-653">
+<link rel="stylesheet" href="shared/window.css?v=20261201-653">
+<link rel="stylesheet" href="shared/lang.css?v=20261201-653">
+<link rel="stylesheet" href="shared/ключ-окно.css?v=20261201-653">
+<script src="shared/theme.js?v=20261201-653"></script>
 <!--
   ТАРИФЫ. Промежуточная страница между титулкой и входом.
 
@@ -309,20 +309,20 @@
 </div>
 </div>
 
-<script src="shared/api.js?v=20261201-652"></script>
-<script src="shared/ui.js?v=20261201-652"></script>
-<script src="shared/смайлы.js?v=20261201-652"></script>
-<script src="shared/лица.js?v=20261201-652"></script>
-<script src="shared/эфир.js?v=20261201-652"></script>
-<script src="shared/icons.js?v=20261201-652"></script>
-<script src="shared/window.js?v=20261201-652"></script>
-<script src="shared/без-копий.js?v=20261201-652"></script>
-<script src="shared/time.js?v=20261201-652"></script>
-<script src="shared/auth.js?v=20261201-652"></script>
-<script src="shared/words.js?v=20261201-652"></script>
-<script src="shared/небо.js?v=20261201-652"></script>
-<script src="shared/lang.js?v=20261201-652"></script>
-<script src="shared/ключ-окно.js?v=20261201-652"></script>
+<script src="shared/api.js?v=20261201-653"></script>
+<script src="shared/ui.js?v=20261201-653"></script>
+<script src="shared/смайлы.js?v=20261201-653"></script>
+<script src="shared/лица.js?v=20261201-653"></script>
+<script src="shared/эфир.js?v=20261201-653"></script>
+<script src="shared/icons.js?v=20261201-653"></script>
+<script src="shared/window.js?v=20261201-653"></script>
+<script src="shared/без-копий.js?v=20261201-653"></script>
+<script src="shared/time.js?v=20261201-653"></script>
+<script src="shared/auth.js?v=20261201-653"></script>
+<script src="shared/words.js?v=20261201-653"></script>
+<script src="shared/небо.js?v=20261201-653"></script>
+<script src="shared/lang.js?v=20261201-653"></script>
+<script src="shared/ключ-окно.js?v=20261201-653"></script>
 <script>
 'use strict';
 
@@ -353,35 +353,53 @@ var СРОК = 'месяц';      /* или «год» */
 
 /* Из чего состоит тариф. Слева — поле в ответе сервера, справа — ключ
    в словаре. null означает «есть у всех и всегда». */
+/* ── ЧТО ВХОДИТ В ТАРИФ ────────────────────────────────────────────
+   v=653. Список взят из таблицы Анны, строка в строку и в её порядке:
+   «вот полный список „Что" у нас есть, надо его исправить и вписать в
+   документы, и чтобы всё работало в соответствии с этими данными».
+
+   У строки может быть второе слово после двоеточия: число («Своих
+   кубов: 11»), мера («Место: 2 ГБ») или оговорка («Эфиры: демо счёт»).
+   Даёт его «знач» — она получает тариф с сервера и возвращает строку
+   или пустоту.
+
+   «поле» решает, рисовать ли строку вовсе: null значит «у всех». */
 var ЧЕРТЫ = [
-  { поле: null,           слово: 'tcubes',     счёт: 'cubes' },
-  { поле: null,           слово: 'fgames'     },
-  { поле: null,           слово: 'fmap'       },
-  { поле: null,           слово: 'ffeed'      },
-  /* У платных тарифов строка читается «Маркетплейс продавец»:
-     слово для них лежит отдельно, в «словоПлатно». */
-  { поле: null,           слово: 'fmarket',   словоПлатно: 'fmarketsell',
+  { поле: null,        слово: 'tcubes',     счёт: 'cubes' },
+  { поле: 'space',     слово: 'fspace',     счёт: 'gb',  хвост: 'ГБ' },
+  { поле: 'voice',     слово: 'fvoice'     },
+  { поле: null,        слово: 'fchats'     },
+  { поле: null,        слово: 'ffeedmusic' },
+  { поле: null,        слово: 'fdance'     },
+  /* Эфиры и майнинг на Випе работают, но счёт у них тренировочный:
+     подаренное и добытое на счёт не ложится. Об этом говорим прямо в
+     строке, а не мелким шрифтом под карточкой. */
+  { поле: 'streams',   слово: 'fstream',
+    знач: function (п) { return п.streams_demo ? CW.сл('tdemo') : ''; } },
+  { поле: null,        слово: 'fminwallet',
+    знач: function (п) { return п.mining_demo ? CW.сл('tdemo') : ''; } },
+  { поле: 'ads',       слово: 'fads'       },
+  /* У платных строка читается «Маркетплейс продавец» и несёт число
+     объявлений; у Випа это просто «Маркетплейс», он покупатель. */
+  { поле: null,        слово: 'fmarket',   словоПлатно: 'fmarketsell',
     счётПлатно: 'listings_month' },
-  { поле: null,           слово: 'fwallet'    },
-  { поле: 'streams',      слово: 'fstream'    },
-  { поле: 'music',        слово: 'fmusic'     },
-  { поле: 'signals',      слово: 'fsignal'    },
-  { поле: 'analytics',    слово: 'fanalytics' },
-  { поле: 'files',        слово: 'ffiles'     },
-  /* Чаевые и подарки: отправлять их — платная полка. Получать может
-     любой, в том числе на ВИПе, и это написано в документах. */
-  { поле: 'tips',         слово: 'ftips'      },
-  /* Майнинг стоит у ВСЕХ, а не только у Голда.
-     На карточке он висел в платной части, но в программе его никто не
-     закрывает: полоса в «Заработать» считает минуты в сети любому. Платной
-     остаётся доля в фонде наград — её и проверяет сервер. Обещание на
-     карточке должно совпадать с тем, что делает код. */
-  { поле: null,           слово: 'fmining'    },
-  /* «Рейтинг» убран с карточки: за ним в программе не стояло ничего, а
-     обещание в оплаченном тарифе должно что-то значить. Вернём строку,
-     когда возможность будет написана. */
-  { поле: 'space',        слово: 'fspace',    счёт: 'gb',   хвост: 'ГБ' },
-  { поле: 'signals',      слово: 'fsigmonth', счёт: 'signals_month' }
+  { поле: null,        слово: 'fbumps',
+    знач: function (п) { return п.bumps_month ? String(п.bumps_month) : null; } },
+  { поле: 'signals',   слово: 'fsigmonth', счёт: 'signals_month' },
+  { поле: null,        слово: 'fquartz',
+    знач: function (п) { return п.month ? '' : CW.сл('tquests'); } },
+  { поле: 'files',     слово: 'ffiles',
+    знач: function (п) {
+      var папки = (п.folders || 0) + ' ' + CW.сл('tfolders');
+      var файлы = п.files_max ? (п.files_max + ' ' + CW.сл('tfiles'))
+                              : CW.сл('tfits');
+      return папки + ' / ' + файлы;
+    } },
+  { поле: 'editor',    слово: 'feditor'    },
+  { поле: 'tips',      слово: 'ftipsonly'  },
+  { поле: 'gifts',     слово: 'fgifts'     },
+  { поле: 'fund',      слово: 'ffund'      },
+  { поле: 'analytics', слово: 'fanalytics' }
 ];
 
 /* Язык — общий выбор из shared/lang.js: тот же список, та же кнопка,
@@ -530,6 +548,15 @@ function черты() {
     var счёт = (ч.счётПлатно && п.month) ? ч.счётПлатно : ч.счёт;
     if (счёт && п[счёт] != null) {
       текст += ': ' + п[счёт] + (ч.хвост ? ' ' + CW.сл('tgb') : '');
+    }
+
+    /* Второе слово строки. Пустая строка значит «ничего не дописываем»,
+       а null — «строки нет вовсе»: так «Поднятий в месяц» исчезает у
+       того, у кого их ноль, вместо «Поднятий в месяц: 0». */
+    if (ч.знач) {
+      var допись = ч.знач(п);
+      if (допись === null) return;
+      if (допись) текст += ': ' + допись;
     }
 
     var с = document.createElement('div');

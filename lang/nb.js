@@ -1398,6 +1398,7 @@ CW.словарь('nb', {
   'Идёт': 'Går',
   'Картинка больше {сколько} КБ': 'Bildet er over {сколько} KB',
   'Купленных CUBE': 'Kjøpte CUBE',
+  'Твои CUBE': 'Dine CUBE',
   'Купленных CUBE: {сколько}': 'Kjøpte CUBE: {сколько}',
   'Лента, за тысячу показов': 'Strøm, per tusen visninger',
   'Меньше {сколько} CUBE класть незачем': 'Å legge inn mindre enn {сколько} CUBE har lite for seg',

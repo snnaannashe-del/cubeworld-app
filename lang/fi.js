@@ -1398,6 +1398,7 @@ CW.словарь('fi', {
   'Идёт': 'Käynnissä',
   'Картинка больше {сколько} КБ': 'Kuva on yli {сколько} kt',
   'Купленных CUBE': 'Ostetut CUBE',
+  'Твои CUBE': 'Sinun CUBE',
   'Купленных CUBE: {сколько}': 'Ostetut CUBE: {сколько}',
   'Лента, за тысячу показов': 'Syöte, tuhatta näyttöä kohden',
   'Меньше {сколько} CUBE класть незачем': 'Alle {сколько} CUBE ei kannata laittaa',

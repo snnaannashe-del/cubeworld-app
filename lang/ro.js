@@ -1398,6 +1398,7 @@ CW.словарь('ro', {
   'Идёт': 'Merge',
   'Картинка больше {сколько} КБ': 'Imaginea trece de {сколько} KB',
   'Купленных CUBE': 'CUBE cumpărați',
+  'Твои CUBE': 'CUBE tăi',
   'Купленных CUBE: {сколько}': 'CUBE cumpărați: {сколько}',
   'Лента, за тысячу показов': 'Flux, la mia de afișări',
   'Меньше {сколько} CUBE класть незачем': 'Mai puțin de {сколько} CUBE nu are rost',

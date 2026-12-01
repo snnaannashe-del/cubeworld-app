@@ -1401,6 +1401,7 @@ CW.словарь('fr', {
   'Идёт': 'En cours',
   'Картинка больше {сколько} КБ': 'L’image dépasse {сколько} Ko',
   'Купленных CUBE': 'CUBE achetés',
+  'Твои CUBE': 'Tes CUBE',
   'Купленных CUBE: {сколько}': 'CUBE achetés : {сколько}',
   'Лента, за тысячу показов': 'Fil, pour mille affichages',
   'Меньше {сколько} CUBE класть незачем': 'Mettre moins de {сколько} CUBE n’a pas de sens',

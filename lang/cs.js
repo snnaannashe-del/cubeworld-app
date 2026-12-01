@@ -1398,6 +1398,7 @@ CW.словарь('cs', {
   'Идёт': 'Běží',
   'Картинка больше {сколько} КБ': 'Obrázek je větší než {сколько} KB',
   'Купленных CUBE': 'Koupené CUBE',
+  'Твои CUBE': 'Tvoje CUBE',
   'Купленных CUBE: {сколько}': 'Koupené CUBE: {сколько}',
   'Лента, за тысячу показов': 'Kanál, za tisíc zobrazení',
   'Меньше {сколько} CUBE класть незачем': 'Dávat méně než {сколько} CUBE nemá smysl',

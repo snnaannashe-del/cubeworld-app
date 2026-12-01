@@ -1398,6 +1398,7 @@ CW.словарь('da', {
   'Идёт': 'Kører',
   'Картинка больше {сколько} КБ': 'Billedet er over {сколько} KB',
   'Купленных CUBE': 'Købte CUBE',
+  'Твои CUBE': 'Dine CUBE',
   'Купленных CUBE: {сколько}': 'Købte CUBE: {сколько}',
   'Лента, за тысячу показов': 'Feed, pr. tusind visninger',
   'Меньше {сколько} CUBE класть незачем': 'Det nytter ikke at lægge mindre end {сколько} CUBE',

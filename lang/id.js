@@ -1398,6 +1398,7 @@ CW.словарь('id', {
   'Идёт': 'Berjalan',
   'Картинка больше {сколько} КБ': 'Gambar lebih dari {сколько} KB',
   'Купленных CUBE': 'CUBE yang dibeli',
+  'Твои CUBE': 'CUBE kamu',
   'Купленных CUBE: {сколько}': 'CUBE yang dibeli: {сколько}',
   'Лента, за тысячу показов': 'Beranda, per seribu tayangan',
   'Меньше {сколько} CUBE класть незачем': 'Kurang dari {сколько} CUBE tidak ada gunanya',

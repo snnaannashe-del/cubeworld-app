@@ -1398,6 +1398,7 @@ CW.словарь('nl', {
   'Идёт': 'Loopt',
   'Картинка больше {сколько} КБ': 'De afbeelding is groter dan {сколько} KB',
   'Купленных CUBE': 'Gekochte CUBE',
+  'Твои CUBE': 'Jouw CUBE',
   'Купленных CUBE: {сколько}': 'Gekochte CUBE: {сколько}',
   'Лента, за тысячу показов': 'Tijdlijn, per duizend vertoningen',
   'Меньше {сколько} CUBE класть незачем': 'Minder dan {сколько} CUBE inleggen heeft geen zin',

@@ -1398,6 +1398,7 @@ CW.словарь('tr', {
   'Идёт': 'Yayında',
   'Картинка больше {сколько} КБ': 'Görsel {сколько} KB\'tan büyük',
   'Купленных CUBE': 'Satın alınan CUBE',
+  'Твои CUBE': 'CUBE’lerin',
   'Купленных CUBE: {сколько}': 'Satın alınan CUBE: {сколько}',
   'Лента, за тысячу показов': 'Akış, bin gösterim başına',
   'Меньше {сколько} CUBE класть незачем': '{сколько} CUBE\'den azını koymanın anlamı yok',

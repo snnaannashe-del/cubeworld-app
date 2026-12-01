@@ -1398,6 +1398,7 @@ CW.словарь('hu', {
   'Идёт': 'Fut',
   'Картинка больше {сколько} КБ': 'A kép nagyobb, mint {сколько} KB',
   'Купленных CUBE': 'Vásárolt CUBE',
+  'Твои CUBE': 'A CUBE-jaid',
   'Купленных CUBE: {сколько}': 'Vásárolt CUBE: {сколько}',
   'Лента, за тысячу показов': 'Hírfolyam, ezer megjelenésre',
   'Меньше {сколько} CUBE класть незачем': '{сколько} CUBE-nál kevesebbet nincs értelme betenni',
