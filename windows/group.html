@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261201-650">
-<link rel="stylesheet" href="../shared/style.css?v=20261201-650">
-<link rel="stylesheet" href="../shared/window.css?v=20261201-650">
-<link rel="stylesheet" href="../shared/account.css?v=20261201-650">
-<script src="../shared/theme.js?v=20261201-650"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261201-650">
+<link rel="icon" href="../icons/favicon.svg?v=20261201-651">
+<link rel="stylesheet" href="../shared/style.css?v=20261201-651">
+<link rel="stylesheet" href="../shared/window.css?v=20261201-651">
+<link rel="stylesheet" href="../shared/account.css?v=20261201-651">
+<script src="../shared/theme.js?v=20261201-651"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261201-651">
 <!--
   ПЕРЕПИСКА ГРУППЫ — окно поверх программы, со своим адресом.
 
@@ -43,25 +43,25 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261201-650"></script>
-<script src="../shared/ui.js?v=20261201-650"></script>
-<script src="../shared/смайлы.js?v=20261201-650"></script>
-<script src="../shared/лица.js?v=20261201-650"></script>
-<script src="../shared/эфир.js?v=20261201-650"></script>
-<script src="../shared/icons.js?v=20261201-650"></script>
-<script src="../shared/window.js?v=20261201-650"></script>
-<script src="../shared/без-копий.js?v=20261201-650"></script>
-<script src="../shared/time.js?v=20261201-650"></script>
-<script src="../shared/auth.js?v=20261201-650"></script>
-<script src="../shared/lang.js?v=20261201-650"></script>
-<script src="../shared/account.js?v=20261201-650"></script>
-<script src="../shared/shell.js?v=20261201-650"></script>
-<script src="../shared/вложения.js?v=20261201-650"></script>
-<script src="../shared/запись-голоса.js?v=20261201-650"></script>
-<script src="../shared/кнопки-сообщения.js?v=20261201-650"></script>
-<script src="../shared/кадр-ролика.js?v=20261201-650"></script>
-<script src="../shared/chat.js?v=20261201-650"></script>
-<script src="../shared/спрятанное.js?v=20261201-650"></script>
+<script src="../shared/api.js?v=20261201-651"></script>
+<script src="../shared/ui.js?v=20261201-651"></script>
+<script src="../shared/смайлы.js?v=20261201-651"></script>
+<script src="../shared/лица.js?v=20261201-651"></script>
+<script src="../shared/эфир.js?v=20261201-651"></script>
+<script src="../shared/icons.js?v=20261201-651"></script>
+<script src="../shared/window.js?v=20261201-651"></script>
+<script src="../shared/без-копий.js?v=20261201-651"></script>
+<script src="../shared/time.js?v=20261201-651"></script>
+<script src="../shared/auth.js?v=20261201-651"></script>
+<script src="../shared/lang.js?v=20261201-651"></script>
+<script src="../shared/account.js?v=20261201-651"></script>
+<script src="../shared/shell.js?v=20261201-651"></script>
+<script src="../shared/вложения.js?v=20261201-651"></script>
+<script src="../shared/запись-голоса.js?v=20261201-651"></script>
+<script src="../shared/кнопки-сообщения.js?v=20261201-651"></script>
+<script src="../shared/кадр-ролика.js?v=20261201-651"></script>
+<script src="../shared/chat.js?v=20261201-651"></script>
+<script src="../shared/спрятанное.js?v=20261201-651"></script>
 <script>
 'use strict';
 
@@ -167,7 +167,12 @@ var П = CW.перепискаОкно({
          карточкой. Пока звонок сюда не попадал, карточка в группе
          выходила пустой: без времени разговора и всегда со значком
          микрофона, даже если звонок был видео. */
-      текст: вид ? ((вид === 'geo' || вид === 'call') ? рам.текст : '') : рам.текст,
+      /* v=651 · Подпись под вложением. Прежде её в группе не было
+         вовсе: в content лежит адрес файла, а отдельного поля сервер
+         не знал. Теперь знает, и слово под снимком в группе живёт так
+         же, как в личной переписке. */
+      текст: вид ? ((вид === 'geo' || вид === 'call') ? рам.текст : (м.caption || ''))
+                 : рам.текст,
       когда: CW.часы(м.created_at),
       метка: Date.parse(м.created_at) || 0,
       /* Метка «изменено» в группе была потеряна: сервер её отдаёт
@@ -217,7 +222,9 @@ var П = CW.перепискаОкно({
        «кадр» — привью ролика, снятое при отправке: встаёт между
        адресом и кнопками, потому что кнопки ищут себя последними. */
     var тело = { content: CW.кадрРолика.вшить(о.адрес, о.кадр) + (о.хвост || ''),
-                 msg_type: о.тип };
+                 msg_type: о.тип,
+                 /* Подпись едет своим полем: в content лежит адрес. */
+                 caption: о.подпись || '' };
     /* Срок у группы зовётся expire_seconds — так его назвал сервер.
        Кнопка «∞» в ряду ввода одна и та же для текста и вложения. */
     if (о.срок) тело.expire_seconds = о.срок;
@@ -265,11 +272,11 @@ function менюСообщения(м, своё, x, y) {
     var адрес = вид && вид !== 'geo' && вид !== 'call'
       ? (м.file_url || рам.текст || '') : '';
     var имя = м.file_name || (адрес ? имяИзАдреса(адрес) : '');
-    var род = CW.родСообщения(вид, имя, адрес);
+    var род = CW.родСообщения(вид, имя, адрес, рам.текст);
     /* У звонка «скопировать» должно давать человеческие слова, а не
        служебную строку «call:аудио:состоялся:6». */
     var текст = вид === 'call' ? CW.звонокСловами(рам.текст, своё).строкой
-              : (вид ? '' : рам.текст);
+              : (вид ? (м.caption || '') : рам.текст);
     /* Правка пересобирает content заново, и привью обязано остаться:
        иначе первое же «Изменить» стирало бы кадр ролика. */
     function основой(что) { return CW.кадрРолика.вшить(что, рам.кадр); }
@@ -284,10 +291,17 @@ function менюСообщения(м, своё, x, y) {
         скопировать: function () { CW.вбуфер(текст || адрес || '', Т('Скопировано')); },
         /* Правка не трогает кнопки: сняли перед показом, пришили
            обратно при сохранении. */
-        изменить: (своё && !вид) ? function (новый) {
+        /* v=651 · Править можно и вложение: у слов правятся сами
+           слова, у снимка, ролика и файла — подпись под ним. Прежде
+           «Изменить» в группе у вложения не показывалось вовсе:
+           подписи там не было, и править было нечего. */
+        изменить: своё ? function (новый) {
+          var тело = вид
+            ? { content: CW.кнопкиСообщения.вшить(основой(адрес), раз.набор),
+                caption: новый }
+            : { content: CW.кнопкиСообщения.вшить(новый, раз.набор) };
           return CW.спросить('/groups/' + ИД + '/messages/' + м.id, {
-            способ: 'PUT',
-            тело: { content: CW.кнопкиСообщения.вшить(новый, раз.набор) }
+            способ: 'PUT', тело: тело
           }).then(function () { П.обновить(); });
         } : null,
         /* Правка самих кнопок. У вложения в группе тоже работает:
@@ -303,6 +317,12 @@ function менюСообщения(м, своё, x, y) {
           }
         } : null,
         сохранить: адрес ? function () { CW.сохранитьФайл(адрес, имя); } : null,
+        /* Корзина замены: первый файл встаёт на место этого сообщения,
+           остальные уходят следом отдельными. Подпись сохраняется
+           вместе с первым. Та же повадка, что в личной переписке. */
+        файлы: (своё && адрес) ? function (корзина, подпись) {
+          return заменитьФайлы(м, раз, корзина, подпись);
+        } : null,
         /* Заменить один файл в пачке, не трогая остальные. В группе
            сервер хранит адрес в самом content, поэтому правка - та же
            правка текста, только текстом едет новый адрес. */
@@ -451,6 +471,61 @@ function удалитьСообщение(м, своё) {
   }
   пункты.push({ зн: CW.значок('назад', 16), подпись: Т('Оставить') });
   CW.лист(пункты);
+}
+
+/* ── ЗАМЕНИТЬ ФАЙЛЫ В ГРУППЕ ──
+   v=651. «Изменить» у вложения берёт до десяти файлов: первый встаёт
+   на место этого сообщения, остальные уходят следом отдельными. Путь
+   свой, мимо shared/вложения.js, поэтому привью ролика снимаем здесь
+   же: без кадра заменённый ролик остался бы пустым прямоугольником. */
+function заменитьФайлы(м, раз, корзина, подпись) {
+  CW.сказать(Т('Везу файлы…'), 2500);
+  var первый = корзина[0];
+  return Promise.all([CW.залить(первый, родЗаливки(первый)),
+                      CW.кадрРолика.заготовить(первый)])
+    .then(function (пара) {
+      return CW.спросить('/groups/' + ИД + '/messages/' + м.id, {
+        способ: 'PUT',
+        тело: { content: CW.кнопкиСообщения.вшить(
+                  CW.кадрРолика.вшить(пара[0].адрес, пара[1]), раз.набор),
+                caption: подпись || '' }
+      });
+    })
+    .then(function () {
+      var шаг = Promise.resolve();
+      корзина.slice(1).forEach(function (ф) {
+        шаг = шаг.then(function () {
+          return Promise.all([CW.залить(ф, родЗаливки(ф)),
+                              CW.кадрРолика.заготовить(ф)]).then(function (пара) {
+            return CW.спросить('/groups/' + ИД + '/messages', {
+              способ: 'POST', сроком: 25000,
+              тело: { content: CW.кадрРолика.вшить(пара[0].адрес, пара[1]),
+                      msg_type: видФайла(ф) }
+            });
+          });
+        });
+      });
+      return шаг;
+    })
+    .then(function () {
+      CW.сказать(корзина.length > 1
+        ? Т.с('Готово: {н} файла', { н: корзина.length }) : Т('Файл заменён'), 2500);
+      П.обновить();
+    });
+}
+
+function видФайла(ф) {
+  var т = String(ф.type || '');
+  if (т.indexOf('image/') === 0) return 'image';
+  if (т.indexOf('video/') === 0) return 'video';
+  if (т.indexOf('audio/') === 0) return 'audio';
+  return 'file';
+}
+
+function родЗаливки(ф) {
+  var в = видФайла(ф);
+  return в === 'image' ? 'image' : (в === 'video' ? 'movie'
+       : (в === 'audio' ? 'audio' : 'doc'));
 }
 
 function пылью(ид) {

@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261201-650">
-<link rel="stylesheet" href="../shared/style.css?v=20261201-650">
-<link rel="stylesheet" href="../shared/window.css?v=20261201-650">
-<link rel="stylesheet" href="../shared/account.css?v=20261201-650">
-<script src="../shared/theme.js?v=20261201-650"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261201-650">
+<link rel="icon" href="../icons/favicon.svg?v=20261201-651">
+<link rel="stylesheet" href="../shared/style.css?v=20261201-651">
+<link rel="stylesheet" href="../shared/window.css?v=20261201-651">
+<link rel="stylesheet" href="../shared/account.css?v=20261201-651">
+<script src="../shared/theme.js?v=20261201-651"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261201-651">
 <!--
   ИЗБРАННОЕ — стоячее окно шириной 10 см, как портфолио и правка профиля.
 
@@ -70,24 +70,24 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261201-650"></script>
-<script src="../shared/ui.js?v=20261201-650"></script>
-<script src="../shared/смайлы.js?v=20261201-650"></script>
-<script src="../shared/лица.js?v=20261201-650"></script>
-<script src="../shared/эфир.js?v=20261201-650"></script>
-<script src="../shared/icons.js?v=20261201-650"></script>
-<script src="../shared/window.js?v=20261201-650"></script>
-<script src="../shared/без-копий.js?v=20261201-650"></script>
-<script src="../shared/time.js?v=20261201-650"></script>
-<script src="../shared/auth.js?v=20261201-650"></script>
-<script src="../shared/lang.js?v=20261201-650"></script>
-<script src="../shared/account.js?v=20261201-650"></script>
-<script src="../shared/shell.js?v=20261201-650"></script>
-<script src="../shared/вложения.js?v=20261201-650"></script>
-<script src="../shared/запись-голоса.js?v=20261201-650"></script>
-<script src="../shared/кнопки-сообщения.js?v=20261201-650"></script>
-<script src="../shared/кадр-ролика.js?v=20261201-650"></script>
-<script src="../shared/chat.js?v=20261201-650"></script>
+<script src="../shared/api.js?v=20261201-651"></script>
+<script src="../shared/ui.js?v=20261201-651"></script>
+<script src="../shared/смайлы.js?v=20261201-651"></script>
+<script src="../shared/лица.js?v=20261201-651"></script>
+<script src="../shared/эфир.js?v=20261201-651"></script>
+<script src="../shared/icons.js?v=20261201-651"></script>
+<script src="../shared/window.js?v=20261201-651"></script>
+<script src="../shared/без-копий.js?v=20261201-651"></script>
+<script src="../shared/time.js?v=20261201-651"></script>
+<script src="../shared/auth.js?v=20261201-651"></script>
+<script src="../shared/lang.js?v=20261201-651"></script>
+<script src="../shared/account.js?v=20261201-651"></script>
+<script src="../shared/shell.js?v=20261201-651"></script>
+<script src="../shared/вложения.js?v=20261201-651"></script>
+<script src="../shared/запись-голоса.js?v=20261201-651"></script>
+<script src="../shared/кнопки-сообщения.js?v=20261201-651"></script>
+<script src="../shared/кадр-ролика.js?v=20261201-651"></script>
+<script src="../shared/chat.js?v=20261201-651"></script>
 <script>
 'use strict';
 
@@ -609,7 +609,7 @@ function менюЗаписи(з, x, y) {
     var раз = CW.кнопкиСообщения.разобрать(з.text || '');
     var род = /^geo:/i.test(String(раз.текст || ''))
       ? 'место'
-      : CW.родСообщения(з.fileName ? 'file' : '', з.fileName, адрес);
+      : CW.родСообщения(з.fileName ? 'file' : '', з.fileName, адрес, раз.текст);
 
     CW.менюСообщения({
       род: род,
@@ -638,6 +638,44 @@ function менюЗаписи(з, x, y) {
           }
         },
         сохранить: адрес ? function () { CW.сохранитьФайл(адрес, з.fileName || ''); } : null,
+        /* v=651 · Корзина замены внутри «Изменить»: скрепка в шапке
+           берёт до десяти файлов, первый встаёт на место этой заметки,
+           остальные ложатся следом новыми. Подпись остаётся у первой.
+           Отдельного пункта «Заменить файл» больше нет: в списке
+           действий Анны его не было, а делал он ровно это же. */
+        файлы: адрес ? function (корзина, подпись) {
+          return (CW.вложения ? Promise.resolve() : CW.нужен('shared/вложения.js'))
+            .then(function () {
+              return CW.вложения.отправить([корзина[0]], 'авто', '', function (о) {
+                з.fileUrl = о.адрес;
+                з.fileName = о.имя || з.fileName;
+                з.fileSize = о.размер || 0;
+                з.кадр = о.кадр || '';
+                з.text = CW.кнопкиСообщения.вшить(подпись || '', раз.набор);
+                з.изменена = true;
+                сохранить();
+                return Promise.resolve();
+              });
+            })
+            .then(function () {
+              var шаг = Promise.resolve();
+              корзина.slice(1).forEach(function (ф) {
+                шаг = шаг.then(function () {
+                  return CW.вложения.отправить([ф], 'авто', '', function (о) {
+                    добавить('', { имя: о.имя, размер: о.размер, адрес: о.адрес,
+                                   кадр: о.кадр || '' });
+                    return Promise.resolve();
+                  });
+                });
+              });
+              return шаг;
+            })
+            .then(function () {
+              CW.сказать(корзина.length > 1
+                ? Т.с('Готово: {н} файла', { н: корзина.length })
+                : Т('Файл заменён'), 2500);
+            });
+        } : null,
         /* Заменить файл в заметке. Новый файл уезжает на склад тем же
            путём, что и при добавлении: в заметке остаётся ссылка, а
            предел размера — тарифный, а не 900 КБ. */
