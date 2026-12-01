@@ -290,6 +290,7 @@ CW.словарь('hu', {
 'Начисления': 'Jóváírások',
 'Начисления закрываются раз в сутки.': 'A jóváírások naponta egyszer zárulnak.',
 'Начисляется только подписчикам.': 'Csak előfizetőknek jár.',
+'Это демо счёт: на Випе майнинг тренировочный, добытое не начисляется.': 'Ez demó számla: a Vipen a bányászat gyakorlás, a kibányászott nem íródik jóvá.',
 'Наши миры на своих местах': 'Világaink a helyükön',
 'Нашлось: {н}': 'Találat: {н}',
 'Не вышло': 'Nem sikerült',

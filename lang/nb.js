@@ -290,6 +290,7 @@ CW.словарь('nb', {
 'Начисления': 'Godskrivinger',
 'Начисления закрываются раз в сутки.': 'Godskrivingene lukkes én gang i døgnet.',
 'Начисляется только подписчикам.': 'Godskrives bare abonnenter.',
+'Это демо счёт: на Випе майнинг тренировочный, добытое не начисляется.': 'Dette er en demokonto: på Vip er utvinning trening, og det utvunne krediteres ikke.',
 'Наши миры на своих местах': 'Våre verdener på sine plasser',
 'Нашлось: {н}': 'Fant: {н}',
 'Не вышло': 'Det gikk ikke',

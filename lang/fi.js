@@ -290,6 +290,7 @@ CW.словарь('fi', {
 'Начисления': 'Hyvitykset',
 'Начисления закрываются раз в сутки.': 'Hyvitykset suljetaan kerran vuorokaudessa.',
 'Начисляется только подписчикам.': 'Hyvitetään vain tilaajille.',
+'Это демо счёт: на Випе майнинг тренировочный, добытое не начисляется.': 'Tämä on demotili: Vipissä louhinta on harjoittelua eikä louhittua hyvitetä.',
 'Наши миры на своих местах': 'Maailmamme paikoillaan',
 'Нашлось: {н}': 'Löytyi: {н}',
 'Не вышло': 'Ei onnistunut',

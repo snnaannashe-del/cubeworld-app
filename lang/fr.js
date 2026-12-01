@@ -293,6 +293,7 @@ CW.словарь('fr', {
 'Начисления': 'Crédits',
 'Начисления закрываются раз в сутки.': 'Les crédits sont clôturés une fois par jour.',
 'Начисляется только подписчикам.': 'Crédité uniquement aux abonnés.',
+'Это демо счёт: на Випе майнинг тренировочный, добытое не начисляется.': 'C’est un compte démo : sur Vip le minage est un entraînement, le minéé n’est pas crédité.',
 'Наши миры на своих местах': 'Nos mondes à leur place',
 'Нашлось: {н}': 'Trouvé : {н}',
 'Не вышло': 'Ça n’a pas marché',

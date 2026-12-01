@@ -293,6 +293,7 @@ CW.словарь('es', {
 'Начисления': 'Abonos',
 'Начисления закрываются раз в сутки.': 'Los abonos se cierran una vez al día.',
 'Начисляется только подписчикам.': 'Solo se abona a los suscriptores.',
+'Это демо счёт: на Випе майнинг тренировочный, добытое не начисляется.': 'Es una cuenta demo: en Vip la minería es de práctica y lo minado no se acredita.',
 'Наши миры на своих местах': 'Nuestros mundos en su sitio',
 'Нашлось: {н}': 'Encontrado: {н}',
 'Не вышло': 'No funcionó',

@@ -290,6 +290,7 @@ CW.словарь('nl', {
 'Начисления': 'Bijschrijvingen',
 'Начисления закрываются раз в сутки.': 'Bijschrijvingen worden eens per dag afgesloten.',
 'Начисляется только подписчикам.': 'Alleen voor abonnees.',
+'Это демо счёт: на Випе майнинг тренировочный, добытое не начисляется.': 'Dit is een democount: op Vip is minen oefenen en wordt het gedolvene niet bijgeschreven.',
 'Наши миры на своих местах': 'Onze werelden op hun plek',
 'Нашлось: {н}': 'Gevonden: {н}',
 'Не вышло': 'Het lukte niet',

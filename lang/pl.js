@@ -290,6 +290,7 @@ CW.словарь('pl', {
 'Начисления': 'Naliczenia',
 'Начисления закрываются раз в сутки.': 'Naliczenia zamykają się raz na dobę.',
 'Начисляется только подписчикам.': 'Naliczane tylko subskrybentom.',
+'Это демо счёт: на Випе майнинг тренировочный, добытое не начисляется.': 'To konto demo: na Vipie kopanie jest treningowe, wykopane nie jest naliczane.',
 'Наши миры на своих местах': 'Nasze światy na swoich miejscach',
 'Нашлось: {н}': 'Znaleziono: {н}',
 'Не вышло': 'Nie udało się',

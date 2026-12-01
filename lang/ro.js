@@ -290,6 +290,7 @@ CW.словарь('ro', {
 'Начисления': 'Acordări',
 'Начисления закрываются раз в сутки.': 'Acordările se închid o dată pe zi.',
 'Начисляется только подписчикам.': 'Se acordă doar abonaților.',
+'Это демо счёт: на Випе майнинг тренировочный, добытое не начисляется.': 'Este un cont demo: pe Vip mineritul e de antrenament, iar ce extragi nu se acordă.',
 'Наши миры на своих местах': 'Lumile noastre la locul lor',
 'Нашлось: {н}': 'Găsite: {н}',
 'Не вышло': 'Nu a reușit',

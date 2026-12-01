@@ -290,6 +290,7 @@ CW.словарь('id', {
 'Начисления': 'Kredit',
 'Начисления закрываются раз в сутки.': 'Kredit ditutup sekali sehari.',
 'Начисляется только подписчикам.': 'Hanya diberikan kepada pelanggan.',
+'Это демо счёт: на Випе майнинг тренировочный, добытое не начисляется.': 'Ini akun demo: di Vip penambangan hanya latihan, hasilnya tidak masuk saldo.',
 'Наши миры на своих местах': 'Dunia kita di tempatnya',
 'Нашлось: {н}': 'Ditemukan: {н}',
 'Не вышло': 'Tidak berhasil',

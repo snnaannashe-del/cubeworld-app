@@ -290,6 +290,7 @@ CW.словарь('it', {
 'Начисления': 'Accrediti',
 'Начисления закрываются раз в сутки.': 'Gli accrediti si chiudono una volta al giorno.',
 'Начисляется только подписчикам.': 'Accreditato solo agli abbonati.',
+'Это демо счёт: на Випе майнинг тренировочный, добытое не начисляется.': 'È un conto demo: su Vip il mining è di prova e il ricavato non viene accreditato.',
 'Наши миры на своих местах': 'I nostri mondi al loro posto',
 'Нашлось: {н}': 'Trovati: {н}',
 'Не вышло': 'Non ha funzionato',

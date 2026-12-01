@@ -1531,6 +1531,7 @@ CW.словарь('en', {
   'Начисление приходит раз в сутки, за прошедший день. Пост и комментарий оплачиваются один раз, когда наберут ': 'Credits arrive once a day, for the day just gone. A post or a comment is paid once, when it reaches ',
   'Начисления': 'Credits',
   'Начисляется только подписчикам.': 'Credited to subscribers only.',
+  'Это демо счёт: на Випе майнинг тренировочный, добытое не начисляется.': 'This is a demo account: on Vip mining is practice only, what you mine is not credited.',
   'Подписка есть: награды начисляются. Полный доступ к инструментам: общение, публикации, сообщества и своё цифровое пространство.': 'Subscription active: rewards are being credited. Full access to the tools: talking, publishing, communities and your own digital space.',
   'Пост в ленте или группе': 'A post in the feed or a group',
   'активных дней': 'active days',

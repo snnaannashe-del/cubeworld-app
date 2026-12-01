@@ -290,6 +290,7 @@ CW.словарь('cs', {
 'Начисления': 'Připsání',
 'Начисления закрываются раз в сутки.': 'Připsání se uzavírají jednou denně.',
 'Начисляется только подписчикам.': 'Připisuje se jen předplatitelům.',
+'Это демо счёт: на Випе майнинг тренировочный, добытое не начисляется.': 'Toto je demo účet: na Vipu je těžba tréninková, vytěžené se nepřipisuje.',
 'Наши миры на своих местах': 'Naše světy na svých místech',
 'Нашлось: {н}': 'Nalezeno: {н}',
 'Не вышло': 'Nepovedlo se',

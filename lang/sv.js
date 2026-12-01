@@ -290,6 +290,7 @@ CW.словарь('sv', {
 'Начисления': 'Krediteringar',
 'Начисления закрываются раз в сутки.': 'Krediteringarna stängs en gång om dygnet.',
 'Начисляется только подписчикам.': 'Krediteras bara prenumeranter.',
+'Это демо счёт: на Випе майнинг тренировочный, добытое не начисляется.': 'Det här är ett demokonto: på Vip är brytningen träning och det brutna krediteras inte.',
 'Наши миры на своих местах': 'Våra världar på sina platser',
 'Нашлось: {н}': 'Hittade: {н}',
 'Не вышло': 'Det gick inte',

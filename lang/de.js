@@ -297,6 +297,7 @@ CW.словарь('de', {
 'Начисления': 'Gutschriften',
 'Начисления закрываются раз в сутки.': 'Gutschriften werden einmal am Tag abgeschlossen.',
 'Начисляется только подписчикам.': 'Nur für Abonnenten.',
+'Это демо счёт: на Випе майнинг тренировочный, добытое не начисляется.': 'Das ist ein Demo-Konto: Bei Vip ist das Mining nur Übung, Erspieltes wird nicht gutgeschrieben.',
 'Наши миры на своих местах': 'Unsere Welten an ihren Plätzen',
 'Нашлось: {н}': 'Gefunden: {н}',
 'Не вышло': 'Hat nicht geklappt',

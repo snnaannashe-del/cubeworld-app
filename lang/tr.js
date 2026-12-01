@@ -290,6 +290,7 @@ CW.словарь('tr', {
 'Начисления': 'Hesaplamalar',
 'Начисления закрываются раз в сутки.': 'Hesaplamalar günde bir kez kapanır.',
 'Начисляется только подписчикам.': 'Yalnızca abonelere verilir.',
+'Это демо счёт: на Випе майнинг тренировочный, добытое не начисляется.': 'Bu bir demo hesap: Vip’te madencilik alıştırmadır, kazanılan hesaba geçmez.',
 'Наши миры на своих местах': 'Dünyalarımız yerli yerinde',
 'Нашлось: {н}': 'Bulunan: {н}',
 'Не вышло': 'Olmadı',
