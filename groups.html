@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261201-639">
-<link rel="stylesheet" href="shared/style.css?v=20261201-639">
-<link rel="stylesheet" href="shared/window.css?v=20261201-639">
-<link rel="stylesheet" href="shared/account.css?v=20261201-639">
-<script src="shared/theme.js?v=20261201-639"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261201-639">
+<link rel="icon" href="icons/favicon.svg?v=20261201-640">
+<link rel="stylesheet" href="shared/style.css?v=20261201-640">
+<link rel="stylesheet" href="shared/window.css?v=20261201-640">
+<link rel="stylesheet" href="shared/account.css?v=20261201-640">
+<script src="shared/theme.js?v=20261201-640"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261201-640">
 <!--
   ГРУППЫ.
 
@@ -109,6 +109,30 @@
   border:1px solid var(--край); border-radius:14px;
   overflow:hidden; background:var(--окно);
 }
+/* ── СПИСОК ЛИСТАЕТСЯ ВНУТРИ КАРТОЧКИ (v=640) ──
+   Анна: «не хватает слайдера для листания, а то если много открытых
+   чатов, не могу смотреть».
+
+   Список стоял с overflow:hidden (так скругляются углы у первой и
+   последней строки) и рос сколько надо. Карточка при этом упиралась в
+   высоту колонки, и всё, что ниже, просто обрезалось: ни колесом, ни
+   полосой до него было не добраться. Шестнадцать групп на экране в
+   900 точек уезжали за край.
+
+   Теперь карточка держится в границах колонки и листается внутри себя.
+   Полоса видимая и тонкая, как у страницы: без неё на компьютере не
+   видно, что ниже что-то есть. */
+.список-групп{
+  overflow-x:hidden; overflow-y:auto; min-height:0; flex:0 1 auto;
+  overscroll-behavior:contain;
+}
+.список-групп::-webkit-scrollbar{ width:9px; }
+.список-групп::-webkit-scrollbar-thumb{
+  background:var(--край2); border-radius:5px;
+  border:2px solid transparent; background-clip:content-box;
+}
+.список-групп::-webkit-scrollbar-track{ background:transparent; }
+
 /* Пусто — это надпись посреди пустого места, а не пустая карточка с
    рамкой. Так же сделано в чатах. */
 /* Пустая надпись стоит посреди свободного места, а не жмётся к
@@ -191,24 +215,24 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261201-639"></script>
-<script src="shared/ui.js?v=20261201-639"></script>
-<script src="shared/смайлы.js?v=20261201-639"></script>
-<script src="shared/лица.js?v=20261201-639"></script>
-<script src="shared/эфир.js?v=20261201-639"></script>
-<script src="shared/icons.js?v=20261201-639"></script>
-<script src="shared/window.js?v=20261201-639"></script>
-<script src="shared/без-копий.js?v=20261201-639"></script>
-<script src="shared/time.js?v=20261201-639"></script>
-<script src="shared/auth.js?v=20261201-639"></script>
-<script src="shared/lang.js?v=20261201-639"></script>
-<script src="shared/account.js?v=20261201-639"></script>
-<script src="shared/shell.js?v=20261201-639"></script>
-<script src="shared/вложения.js?v=20261201-639"></script>
-<script src="shared/запись-голоса.js?v=20261201-639"></script>
-<script src="shared/chat.js?v=20261201-639"></script>
-<script src="shared/shelf.js?v=20261201-639"></script>
-<script src="shared/архив.js?v=20261201-639"></script>
+<script src="shared/api.js?v=20261201-640"></script>
+<script src="shared/ui.js?v=20261201-640"></script>
+<script src="shared/смайлы.js?v=20261201-640"></script>
+<script src="shared/лица.js?v=20261201-640"></script>
+<script src="shared/эфир.js?v=20261201-640"></script>
+<script src="shared/icons.js?v=20261201-640"></script>
+<script src="shared/window.js?v=20261201-640"></script>
+<script src="shared/без-копий.js?v=20261201-640"></script>
+<script src="shared/time.js?v=20261201-640"></script>
+<script src="shared/auth.js?v=20261201-640"></script>
+<script src="shared/lang.js?v=20261201-640"></script>
+<script src="shared/account.js?v=20261201-640"></script>
+<script src="shared/shell.js?v=20261201-640"></script>
+<script src="shared/вложения.js?v=20261201-640"></script>
+<script src="shared/запись-голоса.js?v=20261201-640"></script>
+<script src="shared/chat.js?v=20261201-640"></script>
+<script src="shared/shelf.js?v=20261201-640"></script>
+<script src="shared/архив.js?v=20261201-640"></script>
 <script>
 'use strict';
 
