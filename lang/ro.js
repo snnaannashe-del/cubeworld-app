@@ -1383,6 +1383,7 @@ CW.словарь('ro', {
   'любая, или через запятую': 'oricare, sau despărțite prin virgulă',
   'любой, или через запятую': 'oricare, sau despărțite prin virgulă',
   'через запятую: музыка, спорт, крипта': 'prin virgulă: muzică, sport, cripto',
+  'музыка, спорт': 'muzică, sport',
   'Без заголовка объявление не показать': 'Fără titlu anunțul nu se poate arăta',
   'Бюджет': 'Buget',
   'Бюджет кончился': 'Bugetul s-a terminat',

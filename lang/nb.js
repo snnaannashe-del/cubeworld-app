@@ -1383,6 +1383,7 @@ CW.словарь('nb', {
   'любая, или через запятую': 'hvilken som helst, eller med komma',
   'любой, или через запятую': 'hvilken som helst, eller med komma',
   'через запятую: музыка, спорт, крипта': 'med komma: musikk, sport, krypto',
+  'музыка, спорт': 'musikk, sport',
   'Без заголовка объявление не показать': 'Uten overskrift kan annonsen ikke vises',
   'Бюджет': 'Budsjett',
   'Бюджет кончился': 'Budsjettet er brukt opp',

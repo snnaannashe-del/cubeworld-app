@@ -1386,6 +1386,7 @@ CW.словарь('es', {
   'любая, или через запятую': 'cualquiera, o separados por comas',
   'любой, или через запятую': 'cualquiera, o separados por comas',
   'через запятую: музыка, спорт, крипта': 'separados por comas: música, deporte, cripto',
+  'музыка, спорт': 'música, deporte',
   'Без заголовка объявление не показать': 'Sin título el anuncio no se puede mostrar',
   'Бюджет': 'Presupuesto',
   'Бюджет кончился': 'El presupuesto se acabó',

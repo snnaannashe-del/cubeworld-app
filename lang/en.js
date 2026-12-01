@@ -1135,6 +1135,7 @@ CW.словарь('en', {
   'любая, или через запятую': 'any, or separated by commas',
   'любой, или через запятую': 'any, or separated by commas',
   'через запятую: музыка, спорт, крипта': 'comma-separated: music, sport, crypto',
+  'музыка, спорт': 'music, sport',
   'Без заголовка объявление не показать': 'An ad without a title cannot be shown',
   'Бюджет': 'Budget',
   'Бюджет кончился': 'Budget is spent',

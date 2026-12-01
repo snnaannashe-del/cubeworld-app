@@ -1383,6 +1383,7 @@ CW.словарь('it', {
   'любая, или через запятую': 'qualsiasi, o separati da virgole',
   'любой, или через запятую': 'qualsiasi, o separati da virgole',
   'через запятую: музыка, спорт, крипта': 'separati da virgole: musica, sport, cripto',
+  'музыка, спорт': 'musica, sport',
   'Без заголовка объявление не показать': 'Senza titolo l’annuncio non si può mostrare',
   'Бюджет': 'Budget',
   'Бюджет кончился': 'Il budget è finito',

@@ -1383,6 +1383,7 @@ CW.словарь('pl', {
   'любая, или через запятую': 'dowolny, lub po przecinku',
   'любой, или через запятую': 'dowolne, lub po przecinku',
   'через запятую: музыка, спорт, крипта': 'po przecinku: muzyka, sport, krypto',
+  'музыка, спорт': 'muzyka, sport',
   'Без заголовка объявление не показать': 'Bez nagłówka ogłoszenia nie pokażemy',
   'Бюджет': 'Budżet',
   'Бюджет кончился': 'Budżet się skończył',

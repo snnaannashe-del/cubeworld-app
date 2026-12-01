@@ -1383,6 +1383,7 @@ CW.словарь('id', {
   'любая, или через запятую': 'apa saja, atau dipisah koma',
   'любой, или через запятую': 'apa saja, atau dipisah koma',
   'через запятую: музыка, спорт, крипта': 'dipisah koma: musik, olahraga, kripto',
+  'музыка, спорт': 'musik, olahraga',
   'Без заголовка объявление не показать': 'Tanpa judul iklan tidak bisa ditampilkan',
   'Бюджет': 'Anggaran',
   'Бюджет кончился': 'Anggaran habis',

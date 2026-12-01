@@ -1386,6 +1386,7 @@ CW.словарь('fr', {
   'любая, или через запятую': 'n’importe lequel, ou séparés par des virgules',
   'любой, или через запятую': 'n’importe lequel, ou séparés par des virgules',
   'через запятую: музыка, спорт, крипта': 'séparés par des virgules : musique, sport, crypto',
+  'музыка, спорт': 'musique, sport',
   'Без заголовка объявление не показать': 'Sans titre, l’annonce ne peut pas être montrée',
   'Бюджет': 'Budget',
   'Бюджет кончился': 'Le budget est épuisé',

@@ -1386,6 +1386,7 @@ CW.словарь('pt', {
   'любая, или через запятую': 'qualquer, ou separados por vírgulas',
   'любой, или через запятую': 'qualquer, ou separados por vírgulas',
   'через запятую: музыка, спорт, крипта': 'separados por vírgulas: música, desporto, cripto',
+  'музыка, спорт': 'música, esporte',
   'Без заголовка объявление не показать': 'Sem título o anúncio não dá para mostrar',
   'Бюджет': 'Orçamento',
   'Бюджет кончился': 'O orçamento acabou',

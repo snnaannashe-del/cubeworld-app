@@ -1383,6 +1383,7 @@ CW.словарь('nl', {
   'любая, или через запятую': 'elke, of door komma’s gescheiden',
   'любой, или через запятую': 'elke, of door komma’s gescheiden',
   'через запятую: музыка, спорт, крипта': 'door komma’s: muziek, sport, crypto',
+  'музыка, спорт': 'muziek, sport',
   'Без заголовка объявление не показать': 'Zonder kop kunnen we de advertentie niet tonen',
   'Бюджет': 'Budget',
   'Бюджет кончился': 'Het budget is op',

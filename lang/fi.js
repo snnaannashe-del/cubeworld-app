@@ -1383,6 +1383,7 @@ CW.словарь('fi', {
   'любая, или через запятую': 'mikä tahansa, tai pilkuilla',
   'любой, или через запятую': 'mikä tahansa, tai pilkuilla',
   'через запятую: музыка, спорт, крипта': 'pilkuilla: musiikki, urheilu, krypto',
+  'музыка, спорт': 'musiikki, urheilu',
   'Без заголовка объявление не показать': 'Ilman otsikkoa mainosta ei voi näyttää',
   'Бюджет': 'Budjetti',
   'Бюджет кончился': 'Budjetti loppui',

@@ -1383,6 +1383,7 @@ CW.словарь('tr', {
   'любая, или через запятую': 'herhangi biri, ya da virgülle',
   'любой, или через запятую': 'herhangi biri, ya da virgülle',
   'через запятую: музыка, спорт, крипта': 'virgülle: müzik, spor, kripto',
+  'музыка, спорт': 'müzik, spor',
   'Без заголовка объявление не показать': 'Başlık olmadan ilan gösterilemez',
   'Бюджет': 'Bütçe',
   'Бюджет кончился': 'Bütçe bitti',

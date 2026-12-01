@@ -1383,6 +1383,7 @@ CW.словарь('hu', {
   'любая, или через запятую': 'bármelyik, vagy vesszővel',
   'любой, или через запятую': 'bármelyik, vagy vesszővel',
   'через запятую: музыка, спорт, крипта': 'vesszővel: zene, sport, kripto',
+  'музыка, спорт': 'zene, sport',
   'Без заголовка объявление не показать': 'Cím nélkül a hirdetést nem lehet megmutatni',
   'Бюджет': 'Keret',
   'Бюджет кончился': 'A keret elfogyott',

@@ -1383,6 +1383,7 @@ CW.словарь('vi', {
   'любая, или через запятую': 'bất kỳ, hoặc cách nhau bằng dấu phẩy',
   'любой, или через запятую': 'bất kỳ, hoặc cách nhau bằng dấu phẩy',
   'через запятую: музыка, спорт, крипта': 'cách nhau bằng dấu phẩy: âm nhạc, thể thao, tiền mã hoá',
+  'музыка, спорт': 'âm nhạc, thể thao',
   'Без заголовка объявление не показать': 'Không có tiêu đề thì không hiện được quảng cáo',
   'Бюджет': 'Ngân sách',
   'Бюджет кончился': 'Ngân sách đã hết',

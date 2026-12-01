@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261201-645">
-<link rel="stylesheet" href="../shared/style.css?v=20261201-645">
-<link rel="stylesheet" href="../shared/window.css?v=20261201-645">
-<link rel="stylesheet" href="../shared/account.css?v=20261201-645">
-<script src="../shared/theme.js?v=20261201-645"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261201-645">
+<link rel="icon" href="../icons/favicon.svg?v=20261201-646">
+<link rel="stylesheet" href="../shared/style.css?v=20261201-646">
+<link rel="stylesheet" href="../shared/window.css?v=20261201-646">
+<link rel="stylesheet" href="../shared/account.css?v=20261201-646">
+<script src="../shared/theme.js?v=20261201-646"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261201-646">
 <!--
   ПРОФИЛЬ: два окна.
 
@@ -341,20 +341,20 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261201-645"></script>
-<script src="../shared/ui.js?v=20261201-645"></script>
-<script src="../shared/смайлы.js?v=20261201-645"></script>
-<script src="../shared/лица.js?v=20261201-645"></script>
-<script src="../shared/эфир.js?v=20261201-645"></script>
-<script src="../shared/icons.js?v=20261201-645"></script>
-<script src="../shared/window.js?v=20261201-645"></script>
-<script src="../shared/продавец.js?v=20261201-645"></script>
-<script src="../shared/без-копий.js?v=20261201-645"></script>
-<script src="../shared/time.js?v=20261201-645"></script>
-<script src="../shared/auth.js?v=20261201-645"></script>
-<script src="../shared/lang.js?v=20261201-645"></script>
-<script src="../shared/account.js?v=20261201-645"></script>
-<script src="../shared/shell.js?v=20261201-645"></script>
+<script src="../shared/api.js?v=20261201-646"></script>
+<script src="../shared/ui.js?v=20261201-646"></script>
+<script src="../shared/смайлы.js?v=20261201-646"></script>
+<script src="../shared/лица.js?v=20261201-646"></script>
+<script src="../shared/эфир.js?v=20261201-646"></script>
+<script src="../shared/icons.js?v=20261201-646"></script>
+<script src="../shared/window.js?v=20261201-646"></script>
+<script src="../shared/продавец.js?v=20261201-646"></script>
+<script src="../shared/без-копий.js?v=20261201-646"></script>
+<script src="../shared/time.js?v=20261201-646"></script>
+<script src="../shared/auth.js?v=20261201-646"></script>
+<script src="../shared/lang.js?v=20261201-646"></script>
+<script src="../shared/account.js?v=20261201-646"></script>
+<script src="../shared/shell.js?v=20261201-646"></script>
 <script>
 'use strict';
 
@@ -1294,15 +1294,25 @@ function правкаОкно() {
      соседям по переписке ни год рождения, ни пол не показываются.
      Пусто — значит реклама с таким ограничением ему не покажется. */
   function собратьПроМеня() {
-    гнездоПроМеня.appendChild(ок('div', 'пр-подпись',
-      CW.безопасно(Т('О себе')) + ' <span class="тихо">'
-      + CW.безопасно(Т('видно только тебе')) + '</span>'));
+    /* v=645. Анна, про бизнес-аккаунт: «удали все эти 3 блока, это не
+       надо, всё это есть ниже». Ниже у бизнеса своя карточка: описание,
+       ссылки и адрес, и адрес говорит ту же страну и тот же город.
+       Поэтому бизнесу остаются только те три строки, которых в карточке
+       нет: год рождения, пол и интересы. */
+    var бизнес = (черновик.тип === 'business');
 
-    гнездоПроМеня.appendChild(ок('div', 'пр-мелким',
-      CW.безопасно(Т('По этому подбирается реклама. Пусто: объявления с таким отбором к тебе не попадут.'))));
+    if (!бизнес) {
+      гнездоПроМеня.appendChild(ок('div', 'пр-подпись',
+        CW.безопасно(Т('О себе')) + ' <span class="тихо">'
+        + CW.безопасно(Т('видно только тебе')) + '</span>'));
 
-    строкаПроМеня(Т('Страна'), 'страна', 'text', 40);
-    строкаПроМеня(Т('Город'), 'город', 'text', 40);
+      гнездоПроМеня.appendChild(ок('div', 'пр-мелким',
+        CW.безопасно(Т('По этому подбирается реклама. Пусто: объявления с таким отбором к тебе не попадут.'))));
+
+      строкаПроМеня(Т('Страна'), 'страна', 'text', 40);
+      строкаПроМеня(Т('Город'), 'город', 'text', 40);
+    }
+
     строкаПроМеня(Т('Год рождения'), 'год', 'number', 4);
 
     гнездоПроМеня.appendChild(ок('div', 'пр-подпись', Т('Пол')));
@@ -1319,8 +1329,11 @@ function правкаОкно() {
       полРяд.appendChild(б);
     });
 
+    /* v=645. Анна: «через запятую и двоеточие убрать, оставить только
+       музыка, спорт». Серая подсказка в поле показывает пример, а не
+       объясняет правила: запятую человек и так видит в самом примере. */
     строкаПроМеня(Т('Интересы'), 'интересы', 'text', 200,
-                  Т('через запятую: музыка, спорт, крипта'));
+                  Т('музыка, спорт'));
   }
 
   function строкаПроМеня(подпись, ключ, вид, предел, подсказка) {

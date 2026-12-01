@@ -1383,6 +1383,7 @@ CW.словарь('cs', {
   'любая, или через запятую': 'jakákoli, nebo přes čárku',
   'любой, или через запятую': 'jakékoli, nebo přes čárku',
   'через запятую: музыка, спорт, крипта': 'přes čárku: hudba, sport, krypto',
+  'музыка, спорт': 'hudba, sport',
   'Без заголовка объявление не показать': 'Bez nadpisu inzerát nezobrazíme',
   'Бюджет': 'Rozpočet',
   'Бюджет кончился': 'Rozpočet došel',

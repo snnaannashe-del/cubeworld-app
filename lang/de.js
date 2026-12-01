@@ -1390,6 +1390,7 @@ CW.словарь('de', {
   'любая, или через запятую': 'beliebig, oder per Komma getrennt',
   'любой, или через запятую': 'beliebig, oder per Komma getrennt',
   'через запятую: музыка, спорт, крипта': 'per Komma: Musik, Sport, Krypto',
+  'музыка, спорт': 'Musik, Sport',
   'Без заголовка объявление не показать': 'Ohne Überschrift lässt sich die Anzeige nicht zeigen',
   'Бюджет': 'Budget',
   'Бюджет кончился': 'Budget ist aufgebraucht',
