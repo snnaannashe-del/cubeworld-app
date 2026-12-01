@@ -1343,6 +1343,8 @@ CW.словарь('fr', {
   'Убран: ': 'Retiré : ',
   'Убрать «': 'Retirer «',
   'Убрать из группы': 'Retirer du groupe',
+  'Очистить переписку E2E у себя?': 'Vider la conversation E2E chez vous ?',
+  'Шифрованное сообщение': 'Message chiffré',
   'В чате E2E пока только текст': 'Dans le chat E2E, du texte seulement pour l’instant',
   'Не вышло запечатать сообщение': 'Le message n’a pas pu être scellé',
   'Обычный чат': 'Chat ordinaire',

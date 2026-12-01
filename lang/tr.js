@@ -1340,6 +1340,8 @@ CW.словарь('tr', {
   'Убран: ': 'Kaldırıldı: ',
   'Убрать «': 'Kaldır «',
   'Убрать из группы': 'Gruptan çıkar',
+  'Очистить переписку E2E у себя?': 'E2E sohbetini kendinde temizleyelim mi?',
+  'Шифрованное сообщение': 'Şifreli mesaj',
   'В чате E2E пока только текст': 'E2E sohbetinde şimdilik yalnızca metin',
   'Не вышло запечатать сообщение': 'Mesaj mühürlenemedi',
   'Обычный чат': 'Normal sohbet',

@@ -1340,6 +1340,8 @@ CW.словарь('fi', {
   'Убран: ': 'Poistettu: ',
   'Убрать «': 'Poista «',
   'Убрать из группы': 'Poista ryhmästä',
+  'Очистить переписку E2E у себя?': 'Tyhjennetäänkö E2E-keskustelu sinulta?',
+  'Шифрованное сообщение': 'Salattu viesti',
   'В чате E2E пока только текст': 'E2E-keskustelussa toistaiseksi vain tekstiä',
   'Не вышло запечатать сообщение': 'Viestiä ei voitu sinetöidä',
   'Обычный чат': 'Tavallinen keskustelu',

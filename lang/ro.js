@@ -1340,6 +1340,8 @@ CW.словарь('ro', {
   'Убран: ': 'Scos: ',
   'Убрать «': 'Scoate «',
   'Убрать из группы': 'Scoate din grup',
+  'Очистить переписку E2E у себя?': 'Golim conversația E2E la tine?',
+  'Шифрованное сообщение': 'Mesaj criptat',
   'В чате E2E пока только текст': 'În chatul E2E deocamdată doar text',
   'Не вышло запечатать сообщение': 'Mesajul nu a putut fi sigilat',
   'Обычный чат': 'Chat obișnuit',

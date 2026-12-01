@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261201-636">
-<link rel="stylesheet" href="shared/style.css?v=20261201-636">
-<link rel="stylesheet" href="shared/window.css?v=20261201-636">
-<link rel="stylesheet" href="shared/account.css?v=20261201-636">
-<script src="shared/theme.js?v=20261201-636"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261201-636">
+<link rel="icon" href="icons/favicon.svg?v=20261201-637">
+<link rel="stylesheet" href="shared/style.css?v=20261201-637">
+<link rel="stylesheet" href="shared/window.css?v=20261201-637">
+<link rel="stylesheet" href="shared/account.css?v=20261201-637">
+<script src="shared/theme.js?v=20261201-637"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261201-637">
 <!--
   ЧАТЫ.
 
@@ -80,6 +80,17 @@
   font-size:0.8667rem; color:var(--текст3); margin-top:3px;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
 }
+/* ── ЗАМОК У ШИФРОВАННОЙ ПЕРЕПИСКИ (v=637) ──
+   Наш значок, а не смайл: смайл красится шрифтом телефона и в списке
+   выглядит чужой наклейкой. Зелёный — цвет «замкнуто», тот же, что у
+   галочек «прочитано» по смыслу «всё хорошо». */
+.переписка .зн-шифр{
+  display:inline-flex; vertical-align:-2px; margin-inline-end:5px;
+  color:var(--зелёный);
+}
+.переписка .зн-шифр svg{ width:13px; height:13px; }
+.переписка .последнее.шифр{ color:var(--текст3); font-style:italic; }
+
 .переписка .справа{ text-align:end; flex:0 0 auto; }
 .переписка .когда{ font-size:0.7667rem; color:var(--текст3); }
 /* Галочки перед временем: одна «доставлено», две синие «прочитано».
@@ -198,25 +209,25 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261201-636"></script>
-<script src="shared/ui.js?v=20261201-636"></script>
-<script src="shared/смайлы.js?v=20261201-636"></script>
-<script src="shared/лица.js?v=20261201-636"></script>
-<script src="shared/эфир.js?v=20261201-636"></script>
-<script src="shared/icons.js?v=20261201-636"></script>
-<script src="shared/window.js?v=20261201-636"></script>
-<script src="shared/без-копий.js?v=20261201-636"></script>
-<script src="shared/time.js?v=20261201-636"></script>
-<script src="shared/auth.js?v=20261201-636"></script>
-<script src="shared/lang.js?v=20261201-636"></script>
-<script src="shared/account.js?v=20261201-636"></script>
-<script src="shared/shell.js?v=20261201-636"></script>
-<script src="shared/вложения.js?v=20261201-636"></script>
-<script src="shared/запись-голоса.js?v=20261201-636"></script>
-<script src="shared/кнопки-сообщения.js?v=20261201-636"></script>
-<script src="shared/chat.js?v=20261201-636"></script>
-<script src="shared/shelf.js?v=20261201-636"></script>
-<script src="shared/архив.js?v=20261201-636"></script>
+<script src="shared/api.js?v=20261201-637"></script>
+<script src="shared/ui.js?v=20261201-637"></script>
+<script src="shared/смайлы.js?v=20261201-637"></script>
+<script src="shared/лица.js?v=20261201-637"></script>
+<script src="shared/эфир.js?v=20261201-637"></script>
+<script src="shared/icons.js?v=20261201-637"></script>
+<script src="shared/window.js?v=20261201-637"></script>
+<script src="shared/без-копий.js?v=20261201-637"></script>
+<script src="shared/time.js?v=20261201-637"></script>
+<script src="shared/auth.js?v=20261201-637"></script>
+<script src="shared/lang.js?v=20261201-637"></script>
+<script src="shared/account.js?v=20261201-637"></script>
+<script src="shared/shell.js?v=20261201-637"></script>
+<script src="shared/вложения.js?v=20261201-637"></script>
+<script src="shared/запись-голоса.js?v=20261201-637"></script>
+<script src="shared/кнопки-сообщения.js?v=20261201-637"></script>
+<script src="shared/chat.js?v=20261201-637"></script>
+<script src="shared/shelf.js?v=20261201-637"></script>
+<script src="shared/архив.js?v=20261201-637"></script>
 <script>
 'use strict';
 
@@ -432,7 +443,7 @@ function показатьСписок() {
     var ряды = С.входящие.filter(function (п) {
       /* Убранное в архив не показываем — в том и смысл архива. При
          поиске тоже: человек ищет среди того, что у него в списке. */
-      if (CW.архив && CW.архив.внутри(п.peer_id)) return false;
+      if (CW.архив && CW.архив.внутри(ключСтроки(п))) return false;
       if (!что) return true;
       return CW.ровно(п.display_name).indexOf(что) >= 0;
     });
@@ -457,8 +468,10 @@ function показатьСписок() {
           '<span class="лицо cw-кружок">' + CW.значок('человек') + '</span>'
         + '<span class="кто">'
         +   '<div class="имя" data-имя="' + CW.безопасно(String(п.peer_id)) + '">'
+        +     (п.e2e ? '<span class="зн-шифр">' + CW.значок('замок', 13) + '</span>' : '')
         +     CW.безопасно(CW.имяЧеловека(п)) + '</div>'
-        +   '<div class="последнее">' + CW.безопасно(последнее(п)) + '</div>'
+        +   '<div class="последнее' + (п.e2e ? ' шифр' : '') + '">'
+        +     CW.безопасно(последнее(п)) + '</div>'
         + '</span>'
         + '<span class="справа">'
         +   '<div class="когда">' + галочки(п) + CW.безопасно(когдаБыло(п)) + '</div>'
@@ -474,7 +487,7 @@ function показатьСписок() {
       if (CW.лица) CW.лица.подписать(б.querySelector('.имя'), п.peer_id,
                                      CW.имяЧеловека(п));
 
-      б.onclick = function () { открыть(п.peer_id, п.display_name); };
+      б.onclick = function () { открыть(п.peer_id, п.display_name, п.e2e); };
       /* ── УБРАТЬ В АРХИВ ──
          Долгое нажатие пальцем и правая кнопка мышью — два разных
          способа сказать одно и то же, и оба должны работать: на
@@ -521,7 +534,8 @@ function убратьПоДолгому(узел, п) {
       .then(function () { return CW.развеять(узел); })
       .catch(function () {})
       .then(function () {
-        CW.архив.положить(п.peer_id, CW.имяЧеловека(п));
+        CW.архив.положить(ключСтроки(п), CW.имяЧеловека(п)
+                          + (п.e2e ? ' · ' + Т('Чат E2E') : ''));
         CW.сказать(Т('Убрано в архив'));
         показатьСписок();
       });
@@ -554,6 +568,9 @@ function галочки(п) {
    сверены с ответом, а не угаданы: с «last_content» строка была бы
    пустой у всех. */
 function последнее(п) {
+  /* v=637 · Шифрованную строку подписываем сами и на своём языке:
+     сервер её содержимого не знает и перевести не может. */
+  if (п.e2e) return Т('Шифрованное сообщение');
   var текст = п.last_msg || п.last_content || '';
   var вид = п.last_type || 'text';
   /* Пометки формата в строке списка не рисуются, поэтому и знаки их
@@ -761,9 +778,18 @@ function смотретьСторис(человек, кадр) {
    нельзя было дать ссылку. Имя передаём в адресе, чтобы окно встало с
    ним сразу, не дожидаясь ответа сервера.
    ═══════════════════════════════════════════════════════════════════════ */
-function открыть(кто, имя) {
+function открыть(кто, имя, шифр) {
   CW.уйти(CW.окно('dm') + '?user=' + кто
-          + (имя ? '&имя=' + encodeURIComponent(имя) : ''));
+          + (имя ? '&имя=' + encodeURIComponent(имя) : '')
+          + (шифр ? '&e2e=1' : ''));
+}
+
+/* ── ДВЕ СТРОКИ НА ОДНОГО ЧЕЛОВЕКА ──
+   v=637. Обычная переписка и шифрованная стоят в списке отдельно, как
+   в других программах: это разные разговоры, и убирать в архив их надо
+   по отдельности. Поэтому у шифрованной свой ключ: «12:e2e». */
+function ключСтроки(п) {
+  return п && п.e2e ? (п.peer_id + ':e2e') : (п && п.peer_id);
 }
 
 });

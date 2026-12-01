@@ -1340,6 +1340,8 @@ CW.словарь('nl', {
   'Убран: ': 'Weggehaald: ',
   'Убрать «': 'Weghalen «',
   'Убрать из группы': 'Uit de groep halen',
+  'Очистить переписку E2E у себя?': 'Het E2E-gesprek bij jou wissen?',
+  'Шифрованное сообщение': 'Versleuteld bericht',
   'В чате E2E пока только текст': 'In de E2E-chat voorlopig alleen tekst',
   'Не вышло запечатать сообщение': 'Het bericht kon niet worden verzegeld',
   'Обычный чат': 'Gewone chat',

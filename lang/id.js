@@ -1340,6 +1340,8 @@ CW.словарь('id', {
   'Убран: ': 'Dihapus: ',
   'Убрать «': 'Hapus «',
   'Убрать из группы': 'Keluarkan dari grup',
+  'Очистить переписку E2E у себя?': 'Bersihkan obrolan E2E di sisimu?',
+  'Шифрованное сообщение': 'Pesan terenkripsi',
   'В чате E2E пока только текст': 'Di obrolan E2E untuk saat ini hanya teks',
   'Не вышло запечатать сообщение': 'Pesan gagal disegel',
   'Обычный чат': 'Obrolan biasa',

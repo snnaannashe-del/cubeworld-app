@@ -1340,6 +1340,8 @@ CW.словарь('hu', {
   'Убран: ': 'Eltávolítva: ',
   'Убрать «': 'Eltávolítás «',
   'Убрать из группы': 'Eltávolítás a csoportból',
+  'Очистить переписку E2E у себя?': 'Törlöd magadnál az E2E beszélgetést?',
+  'Шифрованное сообщение': 'Titkosított üzenet',
   'В чате E2E пока только текст': 'Az E2E csevegésben egyelőre csak szöveg',
   'Не вышло запечатать сообщение': 'Az üzenetet nem sikerült lepecsételni',
   'Обычный чат': 'Szokásos csevegés',
