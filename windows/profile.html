@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261201-648">
-<link rel="stylesheet" href="../shared/style.css?v=20261201-648">
-<link rel="stylesheet" href="../shared/window.css?v=20261201-648">
-<link rel="stylesheet" href="../shared/account.css?v=20261201-648">
-<script src="../shared/theme.js?v=20261201-648"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261201-648">
+<link rel="icon" href="../icons/favicon.svg?v=20261201-649">
+<link rel="stylesheet" href="../shared/style.css?v=20261201-649">
+<link rel="stylesheet" href="../shared/window.css?v=20261201-649">
+<link rel="stylesheet" href="../shared/account.css?v=20261201-649">
+<script src="../shared/theme.js?v=20261201-649"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261201-649">
 <!--
   ПРОФИЛЬ: два окна.
 
@@ -341,20 +341,20 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261201-648"></script>
-<script src="../shared/ui.js?v=20261201-648"></script>
-<script src="../shared/смайлы.js?v=20261201-648"></script>
-<script src="../shared/лица.js?v=20261201-648"></script>
-<script src="../shared/эфир.js?v=20261201-648"></script>
-<script src="../shared/icons.js?v=20261201-648"></script>
-<script src="../shared/window.js?v=20261201-648"></script>
-<script src="../shared/продавец.js?v=20261201-648"></script>
-<script src="../shared/без-копий.js?v=20261201-648"></script>
-<script src="../shared/time.js?v=20261201-648"></script>
-<script src="../shared/auth.js?v=20261201-648"></script>
-<script src="../shared/lang.js?v=20261201-648"></script>
-<script src="../shared/account.js?v=20261201-648"></script>
-<script src="../shared/shell.js?v=20261201-648"></script>
+<script src="../shared/api.js?v=20261201-649"></script>
+<script src="../shared/ui.js?v=20261201-649"></script>
+<script src="../shared/смайлы.js?v=20261201-649"></script>
+<script src="../shared/лица.js?v=20261201-649"></script>
+<script src="../shared/эфир.js?v=20261201-649"></script>
+<script src="../shared/icons.js?v=20261201-649"></script>
+<script src="../shared/window.js?v=20261201-649"></script>
+<script src="../shared/продавец.js?v=20261201-649"></script>
+<script src="../shared/без-копий.js?v=20261201-649"></script>
+<script src="../shared/time.js?v=20261201-649"></script>
+<script src="../shared/auth.js?v=20261201-649"></script>
+<script src="../shared/lang.js?v=20261201-649"></script>
+<script src="../shared/account.js?v=20261201-649"></script>
+<script src="../shared/shell.js?v=20261201-649"></script>
 <script>
 'use strict';
 
@@ -1305,10 +1305,16 @@ function правкаОкно() {
        совсем: Анна попросила убрать их и у публичного тоже. Каждая
        строка и так подписана своим словом, а чужого эти строки не
        касаются: они лежат в личном хранилище и видны только хозяину. */
-    if (!бизнес) {
-      строкаПроМеня(Т('Страна'), 'страна', 'text', 40);
-      строкаПроМеня(Т('Город'), 'город', 'text', 40);
-    }
+    /* v=648. Анна: «в публичном сделай одну строку, как в бизнесе».
+       Было две пустые строки, «Страна» и «Город», и у обеих внутри
+       было пусто. Стала одна, с подсказкой внутри, как «Адрес» у
+       бизнеса.
+
+       Наверх по-прежнему уезжают два отдельных слова: отбор рекламы
+       (реклама_подходит на сервере) сверяет страну и город порознь, и
+       ломать это ради одной строки на экране незачем. Поэтому строку
+       делим по первой запятой: до неё страна, после неё город. */
+    if (!бизнес) строкаГдеЖиву();
 
     строкаПроМеня(Т('Год рождения'), 'год', 'number', 4);
 
@@ -1331,6 +1337,28 @@ function правкаОкно() {
        объясняет правила: запятую человек и так видит в самом примере. */
     строкаПроМеня(Т('Интересы'), 'интересы', 'text', 200,
                   Т('музыка, спорт'));
+  }
+
+  /* Одна строка на страну и город. Пишут её как говорят: «Испания,
+     Барселона». Что до первой запятой — страна, что после — город;
+     без запятой считаем, что сказали страну. */
+  function строкаГдеЖиву() {
+    гнездоПроМеня.appendChild(ок('div', 'пр-подпись', Т('Страна и город')));
+    var п = ок('div', 'пр-поле',
+      '<input type="text" maxlength="80" placeholder="'
+      + CW.безопасно(Т('Страна, город')) + '">');
+    гнездоПроМеня.appendChild(п);
+
+    var ввод = п.querySelector('input');
+    var страна = (черновик.проМеня.страна || '').trim();
+    var город = (черновик.проМеня.город || '').trim();
+    ввод.value = (страна && город) ? (страна + ', ' + город)
+                                   : (страна || город || '');
+    ввод.oninput = function () {
+      var куски = this.value.split(',');
+      черновик.проМеня.страна = (куски[0] || '').trim();
+      черновик.проМеня.город = куски.slice(1).join(',').trim();
+    };
   }
 
   function строкаПроМеня(подпись, ключ, вид, предел, подсказка) {
