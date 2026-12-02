@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261202-673">
-<link rel="stylesheet" href="shared/style.css?v=20261202-673">
-<link rel="stylesheet" href="shared/window.css?v=20261202-673">
-<link rel="stylesheet" href="shared/account.css?v=20261202-673">
-<script src="shared/theme.js?v=20261202-673"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261202-673">
+<link rel="icon" href="icons/favicon.svg?v=20261202-674">
+<link rel="stylesheet" href="shared/style.css?v=20261202-674">
+<link rel="stylesheet" href="shared/window.css?v=20261202-674">
+<link rel="stylesheet" href="shared/account.css?v=20261202-674">
+<script src="shared/theme.js?v=20261202-674"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261202-674">
 <!--
   ЛЕНТА.
 
@@ -98,8 +98,20 @@
    телефонной границы — той же, по которой оболочка прячет боковое
    меню и показывает нижнюю полосу (980 точек, shell.css). На
    настольном экране шапка на месте, как в чатах и группах. */
+/* v=674. Анна показала переход на ленту: шапка предыдущей страницы
+   стоит поверх ленты, пока идёт переход. Снимок старой шапки браузеру
+   не с чем сложить - на ленте шапки нет, - а общее правило перехода
+   (shared/shell.css) запрещало снимкам полос двигаться вообще, и он
+   стоял до конца.
+
+   Там же это починено по-общему, через «пары нет». Здесь то же самое
+   сказано прямо и без условий: на телефоне у ленты шапки НЕТ НИКОГДА,
+   значит любой снимок шапки на ней - чужой, и показывать его нечего.
+   Правило простое, его поймёт и тот браузер, который «пары нет» не
+   понимает. */
 @media (max-width:980px){
   .об-верх{ display:none; }
+  ::view-transition-old(cw-шапка){ animation: none; opacity: 0; }
 }
 
 /* ── вкладки поверх колонки ──────────────────────────────────────── */
@@ -467,20 +479,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261202-673"></script>
-<script src="shared/ui.js?v=20261202-673"></script>
-<script src="shared/смайлы.js?v=20261202-673"></script>
-<script src="shared/лица.js?v=20261202-673"></script>
-<script src="shared/эфир.js?v=20261202-673"></script>
-<script src="shared/icons.js?v=20261202-673"></script>
-<script src="shared/window.js?v=20261202-673"></script>
-<script src="shared/без-копий.js?v=20261202-673"></script>
-<script src="shared/time.js?v=20261202-673"></script>
-<script src="shared/auth.js?v=20261202-673"></script>
-<script src="shared/lang.js?v=20261202-673"></script>
-<script src="shared/account.js?v=20261202-673"></script>
-<script src="shared/shell.js?v=20261202-673"></script>
-<script src="shared/shelf.js?v=20261202-673"></script>
+<script src="shared/api.js?v=20261202-674"></script>
+<script src="shared/ui.js?v=20261202-674"></script>
+<script src="shared/смайлы.js?v=20261202-674"></script>
+<script src="shared/лица.js?v=20261202-674"></script>
+<script src="shared/эфир.js?v=20261202-674"></script>
+<script src="shared/icons.js?v=20261202-674"></script>
+<script src="shared/window.js?v=20261202-674"></script>
+<script src="shared/без-копий.js?v=20261202-674"></script>
+<script src="shared/time.js?v=20261202-674"></script>
+<script src="shared/auth.js?v=20261202-674"></script>
+<script src="shared/lang.js?v=20261202-674"></script>
+<script src="shared/account.js?v=20261202-674"></script>
+<script src="shared/shell.js?v=20261202-674"></script>
+<script src="shared/shelf.js?v=20261202-674"></script>
 <script>
 'use strict';
 
