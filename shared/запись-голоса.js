@@ -94,7 +94,9 @@
         return;
       }
 
-      окно.navigator.mediaDevices.getUserMedia({ audio: true }).then(function (поток) {
+      /* Голосовое пишем тем микрофоном, который человек выбрал. */
+      var усл = CW.устройства ? CW.устройства.звук({}) : true;
+      окно.navigator.mediaDevices.getUserMedia({ audio: усл }).then(function (поток) {
         var тип = выбратьТип();
         var п;
         try {

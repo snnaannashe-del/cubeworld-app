@@ -17,13 +17,13 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261202-672">
+<link rel="icon" href="icons/favicon.svg?v=20261202-673">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261202-672">
-<link rel="stylesheet" href="shared/window.css?v=20261202-672">
-<link rel="stylesheet" href="shared/lang.css?v=20261202-672">
-<link rel="stylesheet" href="shared/ключ-окно.css?v=20261202-672">
-<script src="shared/theme.js?v=20261202-672"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261202-673">
+<link rel="stylesheet" href="shared/window.css?v=20261202-673">
+<link rel="stylesheet" href="shared/lang.css?v=20261202-673">
+<link rel="stylesheet" href="shared/ключ-окно.css?v=20261202-673">
+<script src="shared/theme.js?v=20261202-673"></script>
 <script>
 /* Завеса. Ставится до первой отрисовки, снимается в самом низу
    страницы, когда слова, цены и счётчики на местах.
@@ -587,20 +587,20 @@ html.наливается .экран{ opacity:0; }
 </div>
 </div>
 
-<script src="shared/api.js?v=20261202-672"></script>
-<script src="shared/ui.js?v=20261202-672"></script>
-<script src="shared/смайлы.js?v=20261202-672"></script>
-<script src="shared/лица.js?v=20261202-672"></script>
-<script src="shared/эфир.js?v=20261202-672"></script>
-<script src="shared/icons.js?v=20261202-672"></script>
-<script src="shared/window.js?v=20261202-672"></script>
-<script src="shared/без-копий.js?v=20261202-672"></script>
-<script src="shared/time.js?v=20261202-672"></script>
-<script src="shared/auth.js?v=20261202-672"></script>
-<script src="shared/words.js?v=20261202-672"></script>
-<script src="shared/небо.js?v=20261202-672"></script>
-<script src="shared/lang.js?v=20261202-672"></script>
-<script src="shared/ключ-окно.js?v=20261202-672"></script>
+<script src="shared/api.js?v=20261202-673"></script>
+<script src="shared/ui.js?v=20261202-673"></script>
+<script src="shared/смайлы.js?v=20261202-673"></script>
+<script src="shared/лица.js?v=20261202-673"></script>
+<script src="shared/эфир.js?v=20261202-673"></script>
+<script src="shared/icons.js?v=20261202-673"></script>
+<script src="shared/window.js?v=20261202-673"></script>
+<script src="shared/без-копий.js?v=20261202-673"></script>
+<script src="shared/time.js?v=20261202-673"></script>
+<script src="shared/auth.js?v=20261202-673"></script>
+<script src="shared/words.js?v=20261202-673"></script>
+<script src="shared/небо.js?v=20261202-673"></script>
+<script src="shared/lang.js?v=20261202-673"></script>
+<script src="shared/ключ-окно.js?v=20261202-673"></script>
 <script>
 'use strict';
 
@@ -853,6 +853,22 @@ document.querySelectorAll('.тариф').forEach(function (к) {
     $('вход').classList.add('раскрыт');
     весть('весть', Т('Тебя позвали в куб. Войди своим ключом, '
                  + 'и я открою его сразу.'), 'ждём');
+    return;
+  }
+
+  /* ── КОД ЧЕЛОВЕКА: index.html?who=00012345678 ──
+     Это то, что лежит в квадратном коде из окна «QR-код». Ссылкой он
+     сделан нарочно: чужая камера, которая про нас ничего не знает,
+     просто откроет адрес, и дальше разберёмся мы сами. Номер человека
+     запоминаем, а открывает его портфолио уже мир — сразу после
+     входа, тем же порядком, что и ключ куба. */
+  var кто = (п.get('who') || п.get('кто') || '').trim();
+  if (кто && /^\d{6,16}$/.test(кто)) {
+    CW.положить('cw_кто_открыть', кто);
+    if (ВОШЛИ) { CW.уйти('world.html'); return; }
+    $('вход').classList.add('раскрыт');
+    весть('весть', Т('Тебя позвали к человеку. Войди своим ключом, '
+                 + 'и я открою его страницу.'), 'ждём');
   }
 })();
 

@@ -225,6 +225,21 @@
         return;
       }
       кнКамера.disabled = true;
+      /* Железо берём то, что выбрано в «Звуке и камере», а не какое
+         придётся: иначе человек выбрал наушники, а говорит во
+         встроенный микрофон. Выбора нет - условия остаются прежними. */
+      var звукУсл = {
+        echoCancellation: { ideal: true },
+        noiseSuppression: { ideal: true },
+        autoGainControl:  { ideal: true },
+        channelCount:     { ideal: 1 }
+      };
+      var видеоУсл = видео ? { facingMode: 'user' } : false;
+      if (CW.устройства) {
+        звукУсл = CW.устройства.звук(звукУсл);
+        видеоУсл = видео ? CW.устройства.видео({ facingMode: 'user' }) : false;
+      }
+
       окно.navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } })
         .then(function (вп) {
           кнКамера.disabled = false;
@@ -315,13 +330,8 @@
            эфир. Теперь просим прямо и три вещи сразу: вычитание эха,
            подавление шума и выравнивание громкости. Все три — это
            обычная телефонная обработка, её ждёт любой, кто звонит. */
-        audio: {
-          echoCancellation: { ideal: true },
-          noiseSuppression: { ideal: true },
-          autoGainControl:  { ideal: true },
-          channelCount:     { ideal: 1 }
-        },
-        video: видео ? { facingMode: 'user' } : false
+        audio: звукУсл,
+        video: видеоУсл
       }).then(function (поток) {
         С.поток = поток;
         обработкуВключить(поток);
@@ -491,6 +501,10 @@
         ч = ЧУЖИЕ[ид] = { узел: узел, видео: в };
       }
       ч.видео.srcObject = поток;
+      /* Чужой голос играем в тот динамик, который человек выбрал в
+         «Звуке и камере». Не вышло - играем куда велит система: это
+         лучше тишины, и говорить об этом вслух незачем. */
+      if (CW.устройства) CW.устройства.вДинамик(ч.видео);
       var пуск = ч.видео.play();
       if (пуск && пуск.catch) пуск.catch(function () {});
       экран.classList.add('есть-чужой');

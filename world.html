@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261202-672">
+<link rel="icon" href="icons/favicon.svg?v=20261202-673">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261202-672">
-<link rel="stylesheet" href="shared/window.css?v=20261202-672">
-<link rel="stylesheet" href="shared/account.css?v=20261202-672">
-<script src="shared/theme.js?v=20261202-672"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261202-673">
+<link rel="stylesheet" href="shared/window.css?v=20261202-673">
+<link rel="stylesheet" href="shared/account.css?v=20261202-673">
+<script src="shared/theme.js?v=20261202-673"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -467,21 +467,21 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261202-672"></script>
-<script src="shared/ui.js?v=20261202-672"></script>
-<script src="shared/смайлы.js?v=20261202-672"></script>
-<script src="shared/лица.js?v=20261202-672"></script>
-<script src="shared/эфир.js?v=20261202-672"></script>
-<script src="shared/icons.js?v=20261202-672"></script>
-<script src="shared/window.js?v=20261202-672"></script>
-<script src="shared/без-копий.js?v=20261202-672"></script>
-<script src="shared/time.js?v=20261202-672"></script>
-<script src="shared/auth.js?v=20261202-672"></script>
-<script src="shared/lang.js?v=20261202-672"></script>
-<script src="shared/account.js?v=20261202-672"></script>
-<script src="shared/формы.js?v=20261202-672"></script>
-<script src="shared/игра.js?v=20261202-672"></script>
-<script src="shared/персонаж.js?v=20261202-672"></script>
+<script src="shared/api.js?v=20261202-673"></script>
+<script src="shared/ui.js?v=20261202-673"></script>
+<script src="shared/смайлы.js?v=20261202-673"></script>
+<script src="shared/лица.js?v=20261202-673"></script>
+<script src="shared/эфир.js?v=20261202-673"></script>
+<script src="shared/icons.js?v=20261202-673"></script>
+<script src="shared/window.js?v=20261202-673"></script>
+<script src="shared/без-копий.js?v=20261202-673"></script>
+<script src="shared/time.js?v=20261202-673"></script>
+<script src="shared/auth.js?v=20261202-673"></script>
+<script src="shared/lang.js?v=20261202-673"></script>
+<script src="shared/account.js?v=20261202-673"></script>
+<script src="shared/формы.js?v=20261202-673"></script>
+<script src="shared/игра.js?v=20261202-673"></script>
+<script src="shared/персонаж.js?v=20261202-673"></script>
 <script>
 'use strict';
 
@@ -1961,6 +1961,27 @@ function изБраузера() {
   if (!ключ) return;
   CW.убрать('cw_ключ_куба');
   CW.открыть('join-by-key', { ключ: ключ });
+})();
+
+/* ── ПРИШЛИ ПО КВАДРАТНОМУ КОДУ ЧЕЛОВЕКА ──
+   Титулка запомнила номер из ссылки «?who=…» и увела сюда. Находим
+   человека по номеру и открываем его портфолио. Память чистим сразу,
+   иначе чужая страница открывалась бы при каждом заходе в мир.
+
+   Не нашли — говорим прямо. Молча ничего не открыть хуже всего:
+   человек стоял с чужим кодом в руках и не понял, что произошло. */
+(function () {
+  var номер = '';
+  try { номер = CW.взять('cw_кто_открыть') || ''; } catch (е) {}
+  if (!номер) return;
+  CW.убрать('cw_кто_открыть');
+  CW.спросить('/users/search?q=' + encodeURIComponent(номер), { тихо: true })
+    .then(function (ряды) {
+      var кто = (ряды || [])[0];
+      if (кто && кто.id) CW.вПортфолио(кто.id);
+      else CW.сказать(Т('Никого не нашла по этому коду'));
+    })
+    .catch(function () { CW.сказать(Т('Никого не нашла по этому коду')); });
 })();
 
 function показатьМеня(я) {

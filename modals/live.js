@@ -658,7 +658,10 @@ CW.модаль('live', function (данные) {
     if (режим === 'куб') кубыПоверх();
     КАМЕРАПРОШЕНА = true;
 
-    navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+    /* Камера и микрофон эфира - те же, что выбраны в «Звуке и камере». */
+    var видеоУсл = CW.устройства ? CW.устройства.видео({}) : true;
+    var звукУсл  = CW.устройства ? CW.устройства.звук({})  : true;
+    navigator.mediaDevices.getUserMedia({ video: видеоУсл, audio: звукУсл })
       .then(function (п) {
         ПОТОК = п;
         У.видео.srcObject = п;

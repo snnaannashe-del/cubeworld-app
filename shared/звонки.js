@@ -515,7 +515,10 @@
     if (микЗвонка) return Promise.resolve(микЗвонка);
     var у = окно.navigator && окно.navigator.mediaDevices;
     if (!у || !у.getUserMedia) return Promise.reject(new Error('нет микрофона'));
-    return у.getUserMedia({ audio: { echoCancellation: { ideal: true } } })
+    /* Тот же микрофон, что и в разговоре: выбранный в «Звуке и камере». */
+    var усл = { echoCancellation: { ideal: true } };
+    if (CW.устройства) усл = CW.устройства.звук(усл);
+    return у.getUserMedia({ audio: усл })
       .then(function (п) { микЗвонка = п; return п; });
   }
 
