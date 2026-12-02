@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261202-671">
-<link rel="stylesheet" href="shared/style.css?v=20261202-671">
-<link rel="stylesheet" href="shared/window.css?v=20261202-671">
-<link rel="stylesheet" href="shared/account.css?v=20261202-671">
-<script src="shared/theme.js?v=20261202-671"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261202-671">
+<link rel="icon" href="icons/favicon.svg?v=20261202-672">
+<link rel="stylesheet" href="shared/style.css?v=20261202-672">
+<link rel="stylesheet" href="shared/window.css?v=20261202-672">
+<link rel="stylesheet" href="shared/account.css?v=20261202-672">
+<script src="shared/theme.js?v=20261202-672"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261202-672">
 <!--
   ЛЕНТА.
 
@@ -386,6 +386,13 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 .дело .счёт{ font-size:0.7333rem; font-weight:700; color:rgba(255,255,255,.92);
   text-shadow:0 1px 3px rgba(0,0,0,.6); min-height:13px; }
 .дело:hover .зн{ transform:scale(1.08); }
+/* Глазок стоит в том же ряду, но он не кнопка: ни нажатия, ни отклика
+   на наведение. Линия у него тоньше остальных и цвет приглушён, чтобы
+   он читался как подпись, а не как четвёртое действие. */
+.дело.глазок{ cursor:default; }
+.дело.глазок:hover .зн{ transform:none; }
+.дело.глазок .зн{ color:rgba(255,255,255,.82); }
+.дело.глазок .зн svg{ width:25px; height:25px; stroke-width:2.2; }
 /* ── СДЕЛАННОЕ ГОРИТ ОДНИМ ЦВЕТОМ ──
    Синий у стрелки был единственным цветом в этом ряду, и он читался
    как «это уже твоё». Теперь так же горит сердце, когда лайк
@@ -460,20 +467,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261202-671"></script>
-<script src="shared/ui.js?v=20261202-671"></script>
-<script src="shared/смайлы.js?v=20261202-671"></script>
-<script src="shared/лица.js?v=20261202-671"></script>
-<script src="shared/эфир.js?v=20261202-671"></script>
-<script src="shared/icons.js?v=20261202-671"></script>
-<script src="shared/window.js?v=20261202-671"></script>
-<script src="shared/без-копий.js?v=20261202-671"></script>
-<script src="shared/time.js?v=20261202-671"></script>
-<script src="shared/auth.js?v=20261202-671"></script>
-<script src="shared/lang.js?v=20261202-671"></script>
-<script src="shared/account.js?v=20261202-671"></script>
-<script src="shared/shell.js?v=20261202-671"></script>
-<script src="shared/shelf.js?v=20261202-671"></script>
+<script src="shared/api.js?v=20261202-672"></script>
+<script src="shared/ui.js?v=20261202-672"></script>
+<script src="shared/смайлы.js?v=20261202-672"></script>
+<script src="shared/лица.js?v=20261202-672"></script>
+<script src="shared/эфир.js?v=20261202-672"></script>
+<script src="shared/icons.js?v=20261202-672"></script>
+<script src="shared/window.js?v=20261202-672"></script>
+<script src="shared/без-копий.js?v=20261202-672"></script>
+<script src="shared/time.js?v=20261202-672"></script>
+<script src="shared/auth.js?v=20261202-672"></script>
+<script src="shared/lang.js?v=20261202-672"></script>
+<script src="shared/account.js?v=20261202-672"></script>
+<script src="shared/shell.js?v=20261202-672"></script>
+<script src="shared/shelf.js?v=20261202-672"></script>
 <script>
 'use strict';
 
@@ -1221,6 +1228,7 @@ function сделатьКадр(п) {
                 п.comment_count || 0)
     +     дело('сердце', 'сердце' + (п.liked ? ' горит' : ''), п.likes || 0)
     +     дело('поделиться', 'поделиться', '')
+    +     глазок(п)
     +   '</div>'
     + '</div>';
 
@@ -1382,6 +1390,22 @@ function дело(знак, класс, счёт) {
        + '<span class="зн">' + CW.значок(знак) + '</span>'
        + '<span class="счёт">' + (счёт === '' ? '' : CW.безопасно(кругло(счёт))) + '</span>'
        + '</button>';
+}
+
+/* ── ГЛАЗОК: СКОЛЬКО РАЗ ЗАПИСЬ ПОСМОТРЕЛИ ──
+   Сервер считал просмотры с самого начала и отдавал их в view_count, а
+   на экране их не было нигде: число жило только внутри подсчёта очков
+   для вкладки «Рек». У историй глазок был, у эфира был, у ленты нет.
+
+   Это НЕ кнопка, и сделана она не кнопкой нарочно: нажимать тут нечего,
+   а кнопка, которая ничего не делает, человека обманывает. Поэтому div,
+   и в голосовые команды он не попадает. */
+function глазок(п) {
+  var н = Number(п.view_count || п.views || 0);
+  return '<div class="дело глазок">'
+       + '<span class="зн">' + CW.значок('глаз') + '</span>'
+       + '<span class="счёт">' + CW.безопасно(кругло(н)) + '</span>'
+       + '</div>';
 }
 
 function теги(п) {
@@ -1643,7 +1667,16 @@ function встал(кадр) {
   if (!С.видели[номер]) {
     С.часы[номер] = setTimeout(function () {
       С.видели[номер] = 1;
-      CW.спросить('/feed/' + номер + '/view', { способ: 'POST', тихо: true });
+      CW.спросить('/feed/' + номер + '/view', { способ: 'POST', тихо: true })
+        .then(function (о) {
+          /* Сервер отвечает тем, сколько стало. Перерисовываем глазок
+             этой записи: иначе своё же засчитанное появится только
+             после перезагрузки ленты. */
+          if (!о || о.views == null) return;
+          var г = кадр.querySelector('.дело.глазок .счёт');
+          if (г) г.textContent = кругло(о.views);
+        })
+        .catch(function () { /* не сочлось — не беда, число живёт на сервере */ });
     }, 3000);
   }
 

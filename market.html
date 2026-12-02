@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261202-671">
-<link rel="stylesheet" href="shared/style.css?v=20261202-671">
-<link rel="stylesheet" href="shared/window.css?v=20261202-671">
-<link rel="stylesheet" href="shared/account.css?v=20261202-671">
-<script src="shared/theme.js?v=20261202-671"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261202-671">
+<link rel="icon" href="icons/favicon.svg?v=20261202-672">
+<link rel="stylesheet" href="shared/style.css?v=20261202-672">
+<link rel="stylesheet" href="shared/window.css?v=20261202-672">
+<link rel="stylesheet" href="shared/account.css?v=20261202-672">
+<script src="shared/theme.js?v=20261202-672"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261202-672">
 <!--
   МАРКЕТПЛЕЙС.
 
@@ -296,6 +296,13 @@
   font-size:0.7667rem; padding:4px 11px; border-radius:var(--радиус-круг);
   border:1px solid var(--край2); color:var(--текст2);
 }
+/* Глазок стоит в том же ряду, что состояние и остаток, но говорит не
+   о товаре, а о внимании к нему: рамки нет, цвет приглушён. */
+.знач-состояния.глазок{
+  border:0; padding:4px 2px; display:inline-flex; align-items:center; gap:5px;
+  color:var(--текст3);
+}
+.знач-состояния.глазок .зн{ display:inline-flex; }
 .товар .текст{ font-size:0.9333rem; line-height:1.7; color:var(--текст2);
   white-space:pre-wrap; word-break:break-word; margin-bottom:16px; }
 .свойства{ border:1px solid var(--край); border-radius:12px; overflow:hidden;
@@ -431,21 +438,21 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261202-671"></script>
-<script src="shared/ui.js?v=20261202-671"></script>
-<script src="shared/смайлы.js?v=20261202-671"></script>
-<script src="shared/лица.js?v=20261202-671"></script>
-<script src="shared/эфир.js?v=20261202-671"></script>
-<script src="shared/icons.js?v=20261202-671"></script>
-<script src="shared/window.js?v=20261202-671"></script>
-<script src="shared/продавец.js?v=20261202-671"></script>
-<script src="shared/корзина.js?v=20261202-671"></script>
-<script src="shared/без-копий.js?v=20261202-671"></script>
-<script src="shared/time.js?v=20261202-671"></script>
-<script src="shared/auth.js?v=20261202-671"></script>
-<script src="shared/lang.js?v=20261202-671"></script>
-<script src="shared/account.js?v=20261202-671"></script>
-<script src="shared/shell.js?v=20261202-671"></script>
+<script src="shared/api.js?v=20261202-672"></script>
+<script src="shared/ui.js?v=20261202-672"></script>
+<script src="shared/смайлы.js?v=20261202-672"></script>
+<script src="shared/лица.js?v=20261202-672"></script>
+<script src="shared/эфир.js?v=20261202-672"></script>
+<script src="shared/icons.js?v=20261202-672"></script>
+<script src="shared/window.js?v=20261202-672"></script>
+<script src="shared/продавец.js?v=20261202-672"></script>
+<script src="shared/корзина.js?v=20261202-672"></script>
+<script src="shared/без-копий.js?v=20261202-672"></script>
+<script src="shared/time.js?v=20261202-672"></script>
+<script src="shared/auth.js?v=20261202-672"></script>
+<script src="shared/lang.js?v=20261202-672"></script>
+<script src="shared/account.js?v=20261202-672"></script>
+<script src="shared/shell.js?v=20261202-672"></script>
 <script>
 'use strict';
 
@@ -1207,6 +1214,17 @@ function нарисоватьОписание(куда, т) {
     ценаСтрока.appendChild(ок('span', 'знач-состояния',
       т.qty > 0 ? Т.с('осталось {н} шт', { н: т.qty })
                 : Т('разобрали')));
+  }
+  /* ── ГЛАЗОК: СКОЛЬКО РАЗ ВЕЩЬ ОТКРЫВАЛИ ──
+     Сервер считает это с самого начала (shop_view) и отдаёт в поле
+     views, а на экране число не показывалось нигде. Продавцу оно
+     нужнее всех: по нему видно, смотрят товар или он лежит молча.
+     Слова здесь нет нарочно, только значок и число: переводить нечего,
+     и в любом языке это читается одинаково. */
+  if (Number(т.views) > 0) {
+    ценаСтрока.appendChild(ок('span', 'знач-состояния глазок',
+      '<span class="зн">' + CW.значок('глаз', 13) + '</span>'
+      + CW.безопасно(CW.число(Number(т.views)))));
   }
   куда.appendChild(ценаСтрока);
 
