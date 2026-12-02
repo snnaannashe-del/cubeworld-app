@@ -10,9 +10,9 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261202-664">
-<link rel="stylesheet" href="shared/style.css?v=20261202-664">
-<script src="shared/theme.js?v=20261202-664"></script>
+<link rel="icon" href="icons/favicon.svg?v=20261202-665">
+<link rel="stylesheet" href="shared/style.css?v=20261202-665">
+<script src="shared/theme.js?v=20261202-665"></script>
 <!--
   КУЗНИЦА — служебная страница хозяина. Для всех остальных это просто
   окошко с полем «Код», и так задумано.
@@ -138,8 +138,8 @@ th{ color:var(--текст3); font-weight:600; }
 <body>
 <div class="об" id="об"></div>
 
-<script src="shared/api.js?v=20261202-664"></script>
-<script src="shared/lang.js?v=20261202-664"></script>
+<script src="shared/api.js?v=20261202-665"></script>
+<script src="shared/lang.js?v=20261202-665"></script>
 <script>
 'use strict';
 (function () {
@@ -317,6 +317,18 @@ th{ color:var(--текст3); font-weight:600; }
   /* ── Мелочи ───────────────────────────────────────────────────── */
   function деньги(ч) { return (Math.round(Number(ч || 0) * 100) / 100).toFixed(2); }
   function мб(б) { return (Math.round(Number(б || 0) / 1048576 * 10) / 10); }
+  /* Вес человеческими словами. «Копий 1, занято 0 МБ» выглядит как
+     поломка, хотя копия пустой базы и правда весит двенадцать
+     килобайт. Округление, которое превращает настоящее число в ноль,
+     обманывает не меньше, чем неверное число. */
+  function вес(байт) {
+    var б = Number(байт || 0);
+    if (б <= 0) return '0';
+    if (б < 1024) return б + ' Б';
+    if (б < 1048576) return (Math.round(б / 1024 * 10) / 10) + ' КБ';
+    if (б < 1073741824) return (Math.round(б / 1048576 * 10) / 10) + ' МБ';
+    return (Math.round(б / 1073741824 * 100) / 100) + ' ГБ';
+  }
   function безопасно(с) {
     return String(с == null ? '' : с).replace(/[&<>"']/g, function (з) {
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[з];
@@ -443,12 +455,16 @@ th{ color:var(--текст3); font-weight:600; }
            ? '<div class="беда" style="margin-top:6px">Модель отказывала подряд, '
              + 'не спрашиваем её ещё ' + м['молчим_ещё_с'] + ' с.</div>' : ''));
 
-      if (!дела.length) {
-        п.innerHTML = шапка + карта('<div class="тихо">Пусто. Это хорошая новость.</div>');
-        return;
-      }
-
-      п.innerHTML = шапка + карта('<table id="дела"><tr>'
+      /* ПУСТАЯ ОЧЕРЕДЬ ЭТО ОБЫЧНОЕ СОСТОЯНИЕ, А НЕ ИСКЛЮЧЕНИЕ.
+         Здесь стоял выход из вкладки, когда жаловаться не на что, и
+         вместе с очередью исчезали «Последнее на площадке» и «Человек».
+         То есть ровно в том случае, который бывает каждый день, вкладка
+         оставалась без двух из трёх своих карточек, а именно они и
+         нужны, когда жалоб нет: смотреть самой. Поймано Анной на живой
+         площадке с пустой очередью. */
+      п.innerHTML = шапка + (!дела.length
+        ? карта('<div class="тихо">Пусто. Это хорошая новость.</div>')
+        : карта('<table id="дела"><tr>'
         + '<th>№</th><th>Что</th><th>Почему</th><th>Текст</th><th>Когда</th><th></th></tr>'
         + дела.map(function (с) {
             var ждёт = (с['status'] === 'новый' || с['status'] === 'pending');
@@ -463,7 +479,7 @@ th{ color:var(--текст3); font-weight:600; }
                   ? '<button class="мелкая" data-оставить="' + с['id'] + '">Оставить</button> '
                     + '<button class="мелкая опасная" data-удалить="' + с['id'] + '">Удалить</button>'
                   : '<span class="тихо">' + безопасно(с['status'] || '') + '</span>') + '</td></tr>';
-          }).join('') + '</table>');
+          }).join('') + '</table>'));
 
       кнопки(п, 'оставить', function (ид, б) { решить(ид, 'оставлено', б); });
       кнопки(п, 'удалить',  function (ид, б) { подтвердить(б, function () {
@@ -787,7 +803,8 @@ th{ color:var(--текст3); font-weight:600; }
           + '</div>'
           + '<div class="сетка" style="margin-top:10px">'
           + плитка(д['копий'] || 0, 'копий в запасе')
-          + плитка(д['занято МБ'] || 0, 'МБ занято')
+          + плитка(вес(д['занято'] != null ? д['занято']
+                       : (д['занято МБ'] || 0) * 1048576), 'занято')
           + '</div>'
           + '<div class="ряд" style="margin-top:12px">'
           + '<button class="главная" id="к-снять">Снять копию сейчас</button>'
@@ -809,10 +826,11 @@ th{ color:var(--текст3); font-weight:600; }
           + 'работать, если увидит не всё.</div>', 'хранилище')
       + карта('<b>Что лежит в запасе</b>' + (!копии.length
           ? '<div class="тихо">Пока ни одной копии.</div>'
-          : '<table><tr><th>Имя</th><th>МБ</th><th>Когда</th></tr>'
+          : '<table><tr><th>Имя</th><th>Вес</th><th>Когда</th></tr>'
             + копии.map(function (к) {
                 return '<tr><td>' + безопасно(к['имя']) + '</td>'
-                  + '<td>' + (к['МБ'] || 0) + '</td>'
+                  + '<td>' + вес(к['байт'] != null ? к['байт']
+                                 : (к['МБ'] || 0) * 1048576) + '</td>'
                   + '<td class="тихо">' + безопасно(к['когда'] || '') + '</td></tr>';
               }).join('') + '</table>'));
 
