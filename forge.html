@@ -10,9 +10,9 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261202-660">
-<link rel="stylesheet" href="shared/style.css?v=20261202-660">
-<script src="shared/theme.js?v=20261202-660"></script>
+<link rel="icon" href="icons/favicon.svg?v=20261202-661">
+<link rel="stylesheet" href="shared/style.css?v=20261202-661">
+<script src="shared/theme.js?v=20261202-661"></script>
 <!--
   КУЗНИЦА — служебная страница хозяина. Для всех остальных это просто
   окошко с полем «Код», и так задумано.
@@ -138,8 +138,8 @@ th{ color:var(--текст3); font-weight:600; }
 <body>
 <div class="об" id="об"></div>
 
-<script src="shared/api.js?v=20261202-660"></script>
-<script src="shared/lang.js?v=20261202-660"></script>
+<script src="shared/api.js?v=20261202-661"></script>
+<script src="shared/lang.js?v=20261202-661"></script>
 <script>
 'use strict';
 (function () {
@@ -189,8 +189,6 @@ th{ color:var(--текст3); font-weight:600; }
     дверь();
     беда('Такого кода нет.');
   }
-
-  рисовать();
 
   function рисовать() {
     if (!КЛЮЧ) { дверь(); return; }
@@ -846,6 +844,20 @@ th{ color:var(--текст3); font-weight:600; }
       })
       .catch(function () { б.disabled = false; и.textContent = 'сервер не ответил'; });
   }
+
+  /* ── ПУСК В САМОМ КОНЦЕ, И ЭТО ВАЖНО ──
+     Здесь стоял вызов рисовать() в начале файла, сразу после чтения
+     ключа. При первом входе это незаметно: сперва показывается дверь, и
+     к моменту, когда человек нажмёт «Открыть», файл прочитан целиком.
+
+     А при обновлении страницы ключ уже лежит в памяти вкладки, дверь
+     пропускается, и отрисовка начинается раньше, чем объявлен список
+     вкладок. Получался заголовок без единой кнопки под ним. Поймано
+     Анной на боевой странице: моя проверка в браузере каждый раз
+     заходила с чистой вкладки и этого увидеть не могла.
+
+     Правило простое: ничего не запускаем, пока файл не дочитан. */
+  рисовать();
 
   function закрытьЗаявку(ид, что) {
     fetch(CW.адрес + '/admin/reserve/payouts/' + ид + '/' + что, {
