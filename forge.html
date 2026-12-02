@@ -10,9 +10,9 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261202-663">
-<link rel="stylesheet" href="shared/style.css?v=20261202-663">
-<script src="shared/theme.js?v=20261202-663"></script>
+<link rel="icon" href="icons/favicon.svg?v=20261202-664">
+<link rel="stylesheet" href="shared/style.css?v=20261202-664">
+<script src="shared/theme.js?v=20261202-664"></script>
 <!--
   КУЗНИЦА — служебная страница хозяина. Для всех остальных это просто
   окошко с полем «Код», и так задумано.
@@ -138,8 +138,8 @@ th{ color:var(--текст3); font-weight:600; }
 <body>
 <div class="об" id="об"></div>
 
-<script src="shared/api.js?v=20261202-663"></script>
-<script src="shared/lang.js?v=20261202-663"></script>
+<script src="shared/api.js?v=20261202-664"></script>
+<script src="shared/lang.js?v=20261202-664"></script>
 <script>
 'use strict';
 (function () {
@@ -470,6 +470,7 @@ th{ color:var(--текст3); font-weight:600; }
         решить(ид, 'удалено', б);
       }); });
       свежее(п);
+      люди(п);
     }).catch(function (е) { сорвалось(п, е); });
   }
 
@@ -479,10 +480,10 @@ th{ color:var(--текст3); font-weight:600; }
      ровно так же, как нажимается кнопка. Поэтому спрашиваем самой
      кнопкой: первое нажатие меняет слово, второе делает. Передумал —
      через пять секунд слово возвращается само. */
-  function подтвердить(б, делать) {
+  function подтвердить(б, делать, слово) {
     if (б.getAttribute('data-ждёт')) { делать(); return; }
     var было = б.textContent;
-    б.textContent = 'Точно убрать?';
+    б.textContent = слово || 'Точно убрать?';
     б.setAttribute('data-ждёт', '1');
     setTimeout(function () {
       if (!б.getAttribute('data-ждёт')) return;
@@ -564,6 +565,95 @@ th{ color:var(--текст3); font-weight:600; }
       if (у) у.innerHTML = '<b>Последнее на площадке</b>'
         + '<div class="беда">Не прочиталось.</div>';
     });
+  }
+
+  /* ── ЧЕЛОВЕК ──
+     Убрать вещь мало. Нарушает не вещь: тот, кто выложил одно, завтра
+     выложит второе, и уборка превращается в работу без конца.
+
+     Закрытый человек теряет разом и ключ, и все выданные токены, и
+     открытый сокет: ждать, пока истечёт срок, не надо. Написанное им
+     при этом остаётся, и это нарочно: бывает, что закрыть надо
+     человека, а его записи трогать незачем. Для них есть своя кнопка
+     выше. */
+  function люди(п) {
+    var место = document.createElement('div');
+    п.appendChild(место);
+    место.innerHTML = карта('<b>Человек</b>'
+      + '<div class="тихо">Закрыть вход тому, кто нарушает, а не только убрать '
+      + 'за ним. Закрытый теряет ключ, все выданные пропуска и связь сразу.</div>'
+      + '<div class="сетка" style="margin-top:10px">'
+      + '<div><label>Номер или имя</label><input id="л-кто" placeholder="12 или Аня"></div>'
+      + '<div><label>Повод</label><input id="л-повод" placeholder="спам в ленте"></div>'
+      + '</div>'
+      + '<div class="ряд" style="margin-top:12px">'
+      + '<button id="л-найти">Найти</button>'
+      + '<span class="тихо" id="л-итог"></span></div>'
+      + '<div id="л-список" style="margin-top:12px"></div>', 'люди');
+
+    var найти = document.getElementById('л-найти');
+    найти.onclick = искать;
+    document.getElementById('л-кто').addEventListener('keydown', function (е) {
+      if (е.key === 'Enter') искать();
+    });
+    искать();
+
+    function искать() {
+      var что = (document.getElementById('л-кто').value || '').trim();
+      var где = document.getElementById('л-список');
+      где.innerHTML = '<div class="тихо">смотрю…</div>';
+      спрос('/admin/users?limit=20&q=' + encodeURIComponent(что))
+        .then(function (д) {
+          var ряды = д['люди'] || [];
+          if (!ряды.length) { где.innerHTML = '<div class="тихо">Никого не нашлось.</div>'; return; }
+          где.innerHTML = '<table><tr><th>№</th><th>Имя</th><th>Ключ</th>'
+            + '<th>Состояние</th><th>Пришёл</th><th></th></tr>'
+            + ряды.map(function (ч) {
+                return '<tr><td>' + ч['id'] + '</td>'
+                  + '<td>' + безопасно(ч['имя'] || '-') + '</td>'
+                  + '<td class="тихо">' + безопасно(ч['ключ'] || '') + '</td>'
+                  + '<td>' + (ч['живой']
+                      ? '<span class="добро">открыт</span>'
+                      : '<span class="беда">закрыт</span><br><span class="тихо">'
+                        + безопасно(ч['повод'] || '') + '</span>') + '</td>'
+                  + '<td class="тихо">' + когда(ч['пришёл']) + '</td>'
+                  + '<td>' + (ч['живой']
+                      ? '<button class="мелкая опасная" data-закрыть="' + ч['id'] + '">Закрыть</button>'
+                      : '<button class="мелкая" data-открыть="' + ч['id'] + '">Открыть</button>')
+                  + '</td></tr>';
+              }).join('') + '</table>';
+          кнопки(где, 'закрыть', function (ид, б) {
+            подтвердить(б, function () { дверь_человеку(ид, 'block', б); },
+                        'Точно закрыть?');
+          });
+          кнопки(где, 'открыть', function (ид, б) { дверь_человеку(ид, 'unblock', б); });
+        })
+        .catch(function (е) {
+          где.innerHTML = '<div class="беда">' + безопасно((е && е.message) || 'не вышло') + '</div>';
+        });
+    }
+
+    function дверь_человеку(ид, что, б) {
+      var итог = document.getElementById('л-итог');
+      итог.className = 'тихо'; итог.textContent = 'минуту…';
+      if (б) б.disabled = true;
+      var повод = (document.getElementById('л-повод').value || '').trim();
+      спрос('/admin/users/' + ид + '/' + что,
+            { способ: 'POST', тело: (что === 'block' ? { reason: повод } : {}) })
+        .then(function (о) {
+          var с = о['сводка'] || {};
+          итог.className = 'добро';
+          итог.textContent = (что === 'block'
+            ? ('закрыт № ' + ид + (с['выброшен из сети'] ? ', выброшен из сети' : ''))
+            : ('открыт № ' + ид));
+          искать();
+        })
+        .catch(function (е) {
+          итог.className = 'беда';
+          итог.textContent = (е && е.message) || 'не вышло';
+          if (б) б.disabled = false;
+        });
+    }
   }
 
   function таблицаСвежего(имя, вид, ряды, поля) {
