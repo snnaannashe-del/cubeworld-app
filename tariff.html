@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261202-657">
-<link rel="stylesheet" href="shared/style.css?v=20261202-657">
-<link rel="stylesheet" href="shared/window.css?v=20261202-657">
-<link rel="stylesheet" href="shared/lang.css?v=20261202-657">
-<link rel="stylesheet" href="shared/ключ-окно.css?v=20261202-657">
-<script src="shared/theme.js?v=20261202-657"></script>
+<link rel="icon" href="icons/favicon.svg?v=20261202-658">
+<link rel="stylesheet" href="shared/style.css?v=20261202-658">
+<link rel="stylesheet" href="shared/window.css?v=20261202-658">
+<link rel="stylesheet" href="shared/lang.css?v=20261202-658">
+<link rel="stylesheet" href="shared/ключ-окно.css?v=20261202-658">
+<script src="shared/theme.js?v=20261202-658"></script>
 <!--
   ТАРИФЫ. Промежуточная страница между титулкой и входом.
 
@@ -309,20 +309,20 @@
 </div>
 </div>
 
-<script src="shared/api.js?v=20261202-657"></script>
-<script src="shared/ui.js?v=20261202-657"></script>
-<script src="shared/смайлы.js?v=20261202-657"></script>
-<script src="shared/лица.js?v=20261202-657"></script>
-<script src="shared/эфир.js?v=20261202-657"></script>
-<script src="shared/icons.js?v=20261202-657"></script>
-<script src="shared/window.js?v=20261202-657"></script>
-<script src="shared/без-копий.js?v=20261202-657"></script>
-<script src="shared/time.js?v=20261202-657"></script>
-<script src="shared/auth.js?v=20261202-657"></script>
-<script src="shared/words.js?v=20261202-657"></script>
-<script src="shared/небо.js?v=20261202-657"></script>
-<script src="shared/lang.js?v=20261202-657"></script>
-<script src="shared/ключ-окно.js?v=20261202-657"></script>
+<script src="shared/api.js?v=20261202-658"></script>
+<script src="shared/ui.js?v=20261202-658"></script>
+<script src="shared/смайлы.js?v=20261202-658"></script>
+<script src="shared/лица.js?v=20261202-658"></script>
+<script src="shared/эфир.js?v=20261202-658"></script>
+<script src="shared/icons.js?v=20261202-658"></script>
+<script src="shared/window.js?v=20261202-658"></script>
+<script src="shared/без-копий.js?v=20261202-658"></script>
+<script src="shared/time.js?v=20261202-658"></script>
+<script src="shared/auth.js?v=20261202-658"></script>
+<script src="shared/words.js?v=20261202-658"></script>
+<script src="shared/небо.js?v=20261202-658"></script>
+<script src="shared/lang.js?v=20261202-658"></script>
+<script src="shared/ключ-окно.js?v=20261202-658"></script>
 <script>
 'use strict';
 
@@ -472,7 +472,10 @@ function цена() {
   место.innerHTML = '';
 
   if (!ПЛАНЫ || !ПЛАНЫ[ТАРИФ]) {
-    $('цена').textContent = '-';
+    /* Пока таблица не пришла, не пишем ни «-», ни своего числа. Пустое
+       место честнее подставного значения, которое через миг сменится
+       другим: человек успевает прочитать первое и запомнить его. */
+    $('цена').textContent = '';
     $('за-срок').textContent = '';
     return;
   }
@@ -531,7 +534,21 @@ function черты() {
   var да = $('входит');
   да.innerHTML = '';
 
-  if (!ПЛАНЫ || !ПЛАНЫ[ТАРИФ]) return;
+  /* ТАБЛИЦА ЕЩЁ НЕ ПРИШЛА.
+     Здесь нельзя рисовать «пока что-нибудь»: список тарифа это обещание,
+     и показать сперва короткое обещание, а через полсекунды длинное
+     значит соврать дважды. Поэтому ждём молча, а если сервер не ответил
+     совсем, говорим об этом прямо, вместо того чтобы выдумывать строки. */
+  if (!ПЛАНЫ || !ПЛАНЫ[ТАРИФ]) {
+    if (ОТВЕТ === 'беда') {
+      var б = document.createElement('div');
+      б.className = 'строка';
+      б.textContent = CW.сл('mNet');
+      да.appendChild(б);
+    }
+    $('раздел-входит').style.display = да.children.length ? '' : 'none';
+    return;
+  }
   var п = ПЛАНЫ[ТАРИФ];
 
   ЧЕРТЫ.forEach(function (ч) {
@@ -587,50 +604,33 @@ function весть(куда, текст, вид) {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   ТАРИФЫ: СВОЯ ТАБЛИЦА И ТАБЛИЦА С СЕРВЕРА
+   ТАБЛИЦА ТАРИФОВ: ОДНА, И ОНА НА СЕРВЕРЕ
 
-   Витрина не должна ждать выкладки сервера. Пока на Render лежит старый
-   database.py, он отвечает по-старому: десять кубов у Сильвера, ни
-   музыки, ни создания файлов. Страница показывала это и выглядела
-   враньём, хотя в коде всё уже исправлено.
+   Здесь лежала вторая копия таблицы, своя. Её завели, когда на Render
+   стоял старый сервер и отвечал неправдой: десять кубов у Сильвера, ни
+   музыки, ни создания файлов. Копия показывала правильное, пока сервер
+   не выложат.
 
-   Поэтому здесь лежит своя таблица — ровно та же, что в ТАРИФЫ на
-   сервере. Ответ сервера принимаем целиком только если он НОВЫЙ: это
-   видно по полю music, которого у старого нет. Старый ответ берём лишь
-   ради цен и порядка, а числа и черты показываем свои. Выложишь сервер —
-   и он снова главный, менять тут ничего не придётся.
+   Сервер давно выложен, а копия осталась, и из защиты превратилась в
+   поломку. Страница рисовала сперва её, потом настоящую: человек видел
+   у ВИПа семь строк, а через полсекунды шестнадцать. Список тарифа это
+   обещание, и показать сперва короткое обещание, а следом длинное
+   значит соврать дважды, даже если второе верное.
+
+   Копии больше нет. Таблица одна, она на сервере, и страница ждёт её
+   молча. Не ответил — говорим «нет связи» и не выдумываем строк:
+   выдуманный список хуже отсутствующего, потому что ему верят.
    ═══════════════════════════════════════════════════════════════════════ */
-var СВОИ_ПЛАНЫ = {
-  free:   { cubes: 3,  month: 0,     year: 0,
-            streams:false, music:false, files:false, mining:false,
-            rating:false, space:false, signals:false, analytics:false },
-  silver: { cubes: 11, month: 6.99,  year: 59.99,
-            streams:true,  music:true,  files:false, mining:false,
-            rating:false, space:false, signals:true,  analytics:true },
-  gold:   { cubes: 33, month: 14.99, year: 125.99,
-            streams:true,  music:true,  files:true,  mining:true,
-            rating:true,  space:true,  signals:true,  analytics:true }
-};
-ПЛАНЫ = СВОИ_ПЛАНЫ;
+var ОТВЕТ = 'ждём';          /* 'ждём' | 'есть' | 'беда' */
 
 CW.спросить('/plans', { тихо: true, сроком: 14000 }).then(function (д) {
-  if (!д || !д.plans) return;
-  var новый = д.plans.silver && ('music' in д.plans.silver);
-  if (новый) {
-    ПЛАНЫ = д.plans;
-  } else {
-    /* Старый сервер: цены у него живые, их и берём, остальное своё. */
-    Object.keys(СВОИ_ПЛАНЫ).forEach(function (имя) {
-      var с = д.plans[имя];
-      if (!с) return;
-      if (typeof с.month === 'number') СВОИ_ПЛАНЫ[имя].month = с.month;
-      if (typeof с.year  === 'number') СВОИ_ПЛАНЫ[имя].year  = с.year;
-    });
-  }
+  if (!д || !д.plans) { ОТВЕТ = 'беда'; нарисоватьВсё(); return; }
+  ПЛАНЫ = д.plans;
+  ОТВЕТ = 'есть';
   if (Array.isArray(д.order) && д.order.length) ПОРЯДОК = д.order;
   нарисоватьВсё();
 }).catch(function () {
-  /* Сети нет — рисуем по своей таблице, без красной вести на весь экран. */
+  ОТВЕТ = 'беда';
   нарисоватьВсё();
 });
 
