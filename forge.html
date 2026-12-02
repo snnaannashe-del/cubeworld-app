@@ -4,17 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <meta name="robots" content="noindex,nofollow">
-<title>Резерв · CubeWorld</title>
+<title>Кузница · CubeWorld</title>
 <!-- v=613: заранее здороваемся с сервером. Первый запрос страницы
      идёт к нему же, и без этого браузер тратит на знакомство
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261202-656">
-<link rel="stylesheet" href="shared/style.css?v=20261202-656">
-<script src="shared/theme.js?v=20261202-656"></script>
+<link rel="icon" href="icons/favicon.svg?v=20261202-657">
+<link rel="stylesheet" href="shared/style.css?v=20261202-657">
+<script src="shared/theme.js?v=20261202-657"></script>
 <!--
-  РЕЗЕРВ ПЛОЩАДКИ — служебная страница.
+  КУЗНИЦА — служебная страница хозяина. Для всех остальных это просто
+  окошко с полем «Код», и так задумано.
+
+  ПОЧЕМУ ИМЯ НЕ ГОВОРЯЩЕЕ. Прежде страница звалась reserve.html и прямо
+  с порога объявляла: «Служебная страница. Нужен ключ администратора».
+  Слова admin, panel, reserve лежат в словарях любого сканера, и такую
+  дверь находят не люди, а переборщики. Выдуманное игровое слово в
+  словарях не лежит, а запрос по чужому пути наш сторож ловит ещё до
+  двери.
+
+  ЧЕСТНО ПРО ЭТУ МАСКИРОВКУ. Она для глаза и для сканера, а не для того,
+  кто откроет исходный текст страницы: там по-прежнему видно, куда она
+  обращается. Настоящая дверь одна и прежняя — пароль площадки. Прятать
+  код ценой нечитаемости я не стал: запутанный код защищает хуже, чем
+  хороший пароль, а чинить его потом нам.
+
+  ЧТО ВНУТРИ.
 
   Половина каждого подарка и каждых чаевых остаётся площадке
   (сервер: transfer_cube_split, доля 50%). Эта половина не ложится
@@ -70,19 +86,24 @@ th{ color:var(--текст3); font-weight:600; }
 <body>
 <div class="об" id="об"></div>
 
-<script src="shared/api.js?v=20261202-656"></script>
-<script src="shared/lang.js?v=20261202-656"></script>
+<script src="shared/api.js?v=20261202-657"></script>
+<script src="shared/lang.js?v=20261202-657"></script>
 <script>
 'use strict';
 (function () {
   var об = document.getElementById('об');
   var КЛЮЧ = '';
-  try { КЛЮЧ = sessionStorage.getItem('cw_админ') || ''; } catch (е) { КЛЮЧ = ''; }
+  try { КЛЮЧ = sessionStorage.getItem('cw_кузница') || ''; } catch (е) { КЛЮЧ = ''; }
 
   рисовать();
 
   function рисовать() {
     if (!КЛЮЧ) { дверь(); return; }
+    нутро();
+    спросить();
+  }
+
+  function нутро() {
     об.innerHTML = '<h1>Резерв площадки</h1>'
                  + '<p class="под">Половина каждого подарка и каждых чаевых.</p>'
                  + '<div class="карта" id="итог">смотрю…</div>'
@@ -90,24 +111,61 @@ th{ color:var(--текст3); font-weight:600; }
                  + '<div class="карта" id="заявки"></div>'
                  + '<div class="карта" id="обложки"></div>'
                  + '<div class="карта" id="книга"></div>';
-    спросить();
   }
 
+  /* Первое окно ничего о себе не рассказывает: обычное игровое окошко
+     с полем «Код». Ни «админ», ни «служебная», ни «пароль площадки».
+     Кто сюда забрёл случайно, уходит, не поняв, куда забрёл. */
   function дверь() {
-    об.innerHTML = '<h1>Резерв площадки</h1>'
-                 + '<p class="под">Служебная страница. Нужен ключ администратора.</p>'
+    об.innerHTML = '<h1>Кузница</h1>'
+                 + '<p class="под">Закрытая мастерская. Открывается кодом.</p>'
                  + '<div class="карта">'
-                 + '<label>Ключ администратора</label>'
-                 + '<input id="кл" type="password" autocomplete="off">'
+                 + '<label>Код</label>'
+                 + '<input id="кл" type="password" autocomplete="off" inputmode="text">'
                  + '<div class="ряд" style="margin-top:12px">'
-                 + '<button class="главная" id="войти">Войти</button></div>'
+                 + '<button class="главная" id="войти">Открыть</button></div>'
                  + '<div class="беда" id="беда" hidden></div></div>';
-    document.getElementById('войти').onclick = function () {
-      КЛЮЧ = document.getElementById('кл').value.trim();
-      if (!КЛЮЧ) return;
-      try { sessionStorage.setItem('cw_админ', КЛЮЧ); } catch (е) {}
-      рисовать();
+    var кн = document.getElementById('войти');
+    кн.onclick = function () {
+      var код = document.getElementById('кл').value.trim();
+      if (!код) return;
+      /* Спрашиваем сервер ДО того, как что-нибудь нарисуем. Иначе любой,
+         кто ввёл что угодно, на секунду видел настоящее содержимое: оно
+         рисовалось сразу, а отказ приходил потом. Так маскировка не
+         стоила бы ничего. */
+      /* Заголовки HTTP ходят только латиницей. Код с русскими буквами
+         fetch даже не отправит, он бросит ошибку ещё в браузере, и
+         человек увидел бы невнятное «не сейчас» вместо «такого кода
+         нет». Отвечаем сами, тем же словом, что и на любой неверный. */
+      if (/[^\u0000-\u00ff]/.test(код)) { беда('Такого кода нет.'); return; }
+      кн.disabled = true;
+      беда('');
+      fetch(CW.адрес + '/admin/reserve', { headers: { 'X-Admin-Secret': код } })
+        .then(function (о) {
+          if (о.status === 403) { беда('Такого кода нет.'); return null; }
+          if (!о.ok) { беда('Не сейчас, попробуй позже.'); return null; }
+          return о.json();
+        })
+        .then(function (д) {
+          if (!д) return;
+          КЛЮЧ = код;
+          try { sessionStorage.setItem('cw_кузница', КЛЮЧ); } catch (е) {}
+          нутро();
+          показать(д);
+        })
+        .catch(function () { беда('Не сейчас, попробуй позже.'); })
+        .then(function () { кн.disabled = false; });
     };
+    document.getElementById('кл').addEventListener('keydown', function (е) {
+      if (е.key === 'Enter') кн.click();
+    });
+  }
+
+  function беда(текст) {
+    var б = document.getElementById('беда');
+    if (!б) return;
+    б.hidden = !текст;
+    б.textContent = текст || '';
   }
 
   function спросить() {
@@ -115,10 +173,11 @@ th{ color:var(--текст3); font-weight:600; }
       .then(function (о) {
         if (о.status === 403) {
           КЛЮЧ = '';
-          try { sessionStorage.removeItem('cw_админ'); } catch (е) {}
+          try { sessionStorage.removeItem('cw_кузница'); } catch (е) {}
           дверь();
-          var б = document.getElementById('беда');
-          if (б) { б.hidden = false; б.textContent = 'Ключ не подошёл.'; }
+          /* Тот же ответ, что у любого неверного кода в игре. Из него
+             не видно, существует ли вообще то, что за дверью. */
+          беда('Такого кода нет.');
           return null;
         }
         return о.json();
