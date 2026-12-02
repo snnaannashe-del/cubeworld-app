@@ -10,9 +10,9 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261202-661">
-<link rel="stylesheet" href="shared/style.css?v=20261202-661">
-<script src="shared/theme.js?v=20261202-661"></script>
+<link rel="icon" href="icons/favicon.svg?v=20261202-662">
+<link rel="stylesheet" href="shared/style.css?v=20261202-662">
+<script src="shared/theme.js?v=20261202-662"></script>
 <!--
   КУЗНИЦА — служебная страница хозяина. Для всех остальных это просто
   окошко с полем «Код», и так задумано.
@@ -138,8 +138,8 @@ th{ color:var(--текст3); font-weight:600; }
 <body>
 <div class="об" id="об"></div>
 
-<script src="shared/api.js?v=20261202-661"></script>
-<script src="shared/lang.js?v=20261202-661"></script>
+<script src="shared/api.js?v=20261202-662"></script>
+<script src="shared/lang.js?v=20261202-662"></script>
 <script>
 'use strict';
 (function () {
@@ -438,20 +438,152 @@ th{ color:var(--текст3); font-weight:600; }
                   : '<span class="тихо">' + безопасно(с['status'] || '') + '</span>') + '</td></tr>';
           }).join('') + '</table>');
 
-      кнопки(п, 'оставить', function (ид) { решить(ид, 'оставлено'); });
-      кнопки(п, 'удалить',  function (ид) { решить(ид, 'удалено'); });
+      кнопки(п, 'оставить', function (ид, б) { решить(ид, 'оставлено', б); });
+      кнопки(п, 'удалить',  function (ид, б) { подтвердить(б, function () {
+        решить(ид, 'удалено', б);
+      }); });
+      свежее(п);
     }).catch(function (е) { сорвалось(п, е); });
   }
 
-  function решить(ид, как) {
-    спрос('/admin/moderation/' + ид + '/' + encodeURIComponent(как), { способ: 'POST' })
-      .then(function () { открыть('присмотр'); })
-      .catch(function (е) { alert((е && е.message) || 'Не вышло'); });
+  /* ── ДВА НАЖАТИЯ ВМЕСТО ОКНА БРАУЗЕРА ──
+     Удаление необратимо, значит спросить надо. Но окно confirm() на
+     телефоне выскакивает поверх всего и закрывается случайным касанием
+     ровно так же, как нажимается кнопка. Поэтому спрашиваем самой
+     кнопкой: первое нажатие меняет слово, второе делает. Передумал —
+     через пять секунд слово возвращается само. */
+  function подтвердить(б, делать) {
+    if (б.getAttribute('data-ждёт')) { делать(); return; }
+    var было = б.textContent;
+    б.textContent = 'Точно убрать?';
+    б.setAttribute('data-ждёт', '1');
+    setTimeout(function () {
+      if (!б.getAttribute('data-ждёт')) return;
+      б.removeAttribute('data-ждёт');
+      б.textContent = было;
+    }, 5000);
   }
 
+  function решить(ид, как, б) {
+    if (б) { б.disabled = true; б.textContent = 'минуту…'; }
+    спрос('/admin/moderation/' + ид + '/' + encodeURIComponent(как), { способ: 'POST' })
+      .then(function (о) {
+        /* Говорим, что именно случилось. У старых дел ссылки на вещь
+           нет, и сервер честно отвечает «пометка поставлена, вещь на
+           месте». Промолчать здесь значит вернуть прежнюю ложь, когда
+           кнопка делала вид. */
+        if (как === 'удалено' && о && о['убрано'] === false) {
+          alert(о['почему'] || 'Вещь убрать не вышло.');
+        }
+        открыть('присмотр');
+      })
+      .catch(function (е) { alert((е && е.message) || 'Не вышло'); открыть('присмотр'); });
+  }
+
+  /* ── СВЕЖЕЕ И РУЧНАЯ УБОРКА ──
+     Самое частое нарушение никто не пометит: человек назвал куб бранью,
+     и это видно всем, а жаловаться некому. Поэтому рядом с очередью
+     жалоб стоит список последнего и поле «убрать по номеру». */
+  function свежее(п) {
+    var место = document.createElement('div');
+    п.appendChild(место);
+    место.innerHTML = карта('<b>Последнее на площадке</b>'
+      + '<div class="тихо">Смотрим сами, не дожидаясь жалобы.</div>'
+      + '<div class="тихо" style="margin-top:8px">смотрю…</div>', 'свежее')
+    + карта('<b>Убрать по номеру</b>'
+      + '<div class="тихо">Когда вещь на глазах, а жалобы на неё нет.</div>'
+      + '<div class="сетка" style="margin-top:10px">'
+      + '<div><label>Что</label><input id="у-вид" placeholder="куб"></div>'
+      + '<div><label>Номер</label><input id="у-ид" inputmode="numeric"></div>'
+      + '</div>'
+      + '<div class="ряд" style="margin-top:12px">'
+      + '<button class="опасная" id="у-дать">Убрать</button>'
+      + '<span class="тихо" id="у-итог"></span></div>'
+      + '<div class="тихо" style="margin-top:8px" id="у-виды"></div>');
+
+    var дать = document.getElementById('у-дать');
+    дать.onclick = function () {
+      подтвердить(дать, function () {
+        убрать((document.getElementById('у-вид').value || '').trim(),
+               (document.getElementById('у-ид').value || '').trim(),
+               document.getElementById('у-итог'));
+      });
+    };
+
+    спрос('/admin/recent?limit=15').then(function (д) {
+      var с = д['свежее'] || {};
+      var виды = document.getElementById('у-виды');
+      if (виды) виды.textContent = 'Виды: ' + (д['виды'] || []).join(', ');
+      document.getElementById('свежее').innerHTML = '<b>Последнее на площадке</b>'
+        + '<div class="тихо">Смотрим сами, не дожидаясь жалобы.</div>'
+        + таблицаСвежего('Кубы', 'куб', с['кубы'] || [], function (р) {
+            return [безопасно(р['name'] || ''), безопасно(р['description'] || '')];
+          })
+        + таблицаСвежего('Записи', 'запись', с['записи'] || [], function (р) {
+            return [безопасно(р['title'] || р['content'] || ''),
+                    безопасно(р['display_name'] || '')];
+          })
+        + таблицаСвежего('Истории', 'история', с['истории'] || [], function (р) {
+            return [безопасно(р['caption'] || ''), ''];
+          });
+      кнопки(document.getElementById('свежее'), 'убрать2', function (что, б) {
+        подтвердить(б, function () {
+          var ч = что.split(':');
+          убрать(ч[0], ч[1], null, б);
+        });
+      });
+    }).catch(function () {
+      var у = document.getElementById('свежее');
+      if (у) у.innerHTML = '<b>Последнее на площадке</b>'
+        + '<div class="беда">Не прочиталось.</div>';
+    });
+  }
+
+  function таблицаСвежего(имя, вид, ряды, поля) {
+    if (!ряды.length) return '<div class="тихо" style="margin-top:12px"><b>' + имя
+      + '</b>: пусто</div>';
+    return '<div style="margin-top:14px"><b>' + имя + '</b></div>'
+      + '<table><tr><th>№</th><th>Что</th><th>Кто</th><th>Когда</th><th></th></tr>'
+      + ряды.map(function (р) {
+          var з = поля(р);
+          return '<tr><td>' + р['id'] + '</td>'
+            + '<td>' + String(з[0]).slice(0, 90) + '</td>'
+            + '<td class="тихо">' + (з[1] || (р['user_id'] == null ? '' : ('№' + р['user_id']))) + '</td>'
+            + '<td class="тихо">' + когда(р['created_at']) + '</td>'
+            + '<td><button class="мелкая опасная" data-убрать2="' + вид + ':' + р['id']
+            + '">Убрать</button></td></tr>';
+        }).join('') + '</table>';
+  }
+
+  function убрать(вид, ид, итог, кнопка) {
+    if (!вид || !ид) return;
+    if (итог) { итог.className = 'тихо'; итог.textContent = 'убираю…'; }
+    if (кнопка) { кнопка.disabled = true; кнопка.textContent = 'убираю…'; }
+    спрос('/admin/remove', { способ: 'POST', тело: { kind: вид, id: Number(ид) } })
+      .then(function (о) {
+        var с = о['сводка'] || {};
+        if (итог) {
+          итог.className = о['ok'] ? 'добро' : 'беда';
+          итог.textContent = о['ok']
+            ? ('убрано: ' + вид + ' ' + ид)
+            : ('не нашлось: ' + вид + ' ' + ид
+               + ((с['беды'] || []).length ? ' · ' + с['беды'].join('; ') : ''));
+        }
+        if (о['ok']) открыть('присмотр');
+        else if (кнопка) { кнопка.disabled = false; кнопка.textContent = 'Убрать'; }
+      })
+      .catch(function (е) {
+        if (итог) { итог.className = 'беда'; итог.textContent = (е && е.message) || 'не вышло'; }
+        if (кнопка) { кнопка.disabled = false; кнопка.textContent = 'Убрать'; }
+      });
+  }
+
+  /* Второй довод это сама кнопка: по ней и спрашивают подтверждение,
+     и её же гасят на время работы. Без неё пришлось бы искать кнопку
+     заново по разметке, которая к тому времени уже перерисована. */
   function кнопки(где, имя, делать) {
     [].slice.call(где.querySelectorAll('[data-' + имя + ']')).forEach(function (б) {
-      б.onclick = function () { делать(б.getAttribute('data-' + имя)); };
+      б.onclick = function () { делать(б.getAttribute('data-' + имя), б); };
     });
   }
 
