@@ -2670,6 +2670,55 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
    большой оставить». */
 .эф-кадр video{ width:100%; height:100%; object-fit:cover; display:block; }
 
+/* ── ЖИВОЙ КАДР У ЗРИТЕЛЯ (v=691) ────────────────────────────────────
+   Зрителю видео напрямую не доходит, и вместо чёрного прямоугольника
+   здесь стоит картинка с экрана ведущего, свежая раз в две с
+   половиной секунды. Вписываем целиком (contain), а не обрезаем:
+   кадр и так маленький, и срезать у него края значило бы потерять то
+   немногое, что зрителю видно. Сзади тот же кадр размытым, чтобы по
+   бокам не чернело. */
+.эф-живой{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:contain; display:block; z-index:1; background:#05070c;
+}
+
+/* ── ОДИН УЧАСТНИК КРУПНО (v=691) ──
+   Поверх кадра, но под плитками: плитки остаются доступны, чтобы можно
+   было развернуть соседа, не закрывая этого. */
+.эф-крупно{
+  position:absolute; inset:0; z-index:2;
+  background:rgba(3,5,10,.92); display:flex;
+  align-items:center; justify-content:center; flex-direction:column;
+}
+.эф-крупно[hidden]{ display:none; }
+.эф-крупно-место{
+  flex:1; min-height:0; width:100%;
+  display:flex; align-items:center; justify-content:center;
+}
+.эф-крупно-место video{
+  max-width:100%; max-height:100%; width:auto; height:auto;
+  object-fit:contain; border-radius:12px;
+}
+/* Имя и крестик одной строкой под кадром. Крестик в углу кадра на
+   телефоне уезжал под шапку окна: кадр эфира занимает весь экран. */
+.эф-крупно-низ{
+  flex:0 0 auto; display:flex; align-items:center; gap:10px;
+  padding:8px 12px 12px; width:100%; box-sizing:border-box;
+  justify-content:center;
+}
+.эф-крупно-имя{
+  color:#fff; font-size:0.8667rem; font-weight:600;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  text-shadow:0 1px 3px rgba(0,0,0,.85);
+}
+.эф-крупно-крест{
+  flex:0 0 32px;
+  width:32px; height:32px; border-radius:50%; border:none; padding:0;
+  background:rgba(255,255,255,.14); color:#fff; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+}
+.эф-крупно-крест:hover{ background:rgba(255,255,255,.26); }
+
 /* ── УЧАСТНИКИ В КАДРЕ (v=613) ───────────────────────────────────────
    Полоса плиток поверх кадра: у каждого участника лицо, имя и счёт
    подарков. Она же выбор, кому дарить: нажал плитку — подарки уходят
@@ -2699,6 +2748,16 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
 }
 .эф-гости.толпа .эф-гость .кадрик{ height:46px; }
 .эф-гость .кадрик video{ width:100%; height:100%; object-fit:cover; }
+/* Кнопка «показать крупно» в углу плитки (v=691). Своя, а не нажатие
+   по плитке: нажатие по плитке выбирает, кому уходят подарки. */
+.эф-гость{ position:relative; }
+.эф-шире{
+  position:absolute; top:3px; inset-inline-end:3px; z-index:2;
+  width:22px; height:22px; border-radius:50%; border:none; padding:0;
+  background:rgba(8,10,18,.6); color:#fff; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+}
+.эф-шире:hover{ background:rgba(8,10,18,.9); }
 .эф-гость .нм{
   font-size:0.7333rem; color:#fff; margin-top:3px;
   overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
@@ -2778,6 +2837,12 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
 /* Реакция и подарок — не разговор, и выглядят иначе: крупнее и в цвете. */
 .эф-строка.реакция{ font-size:1.0667rem; }
 .эф-строка.подарок{ color:var(--жёлтый); }
+/* Кто подсоединился (v=691). Это слова самого эфира, а не чья-то
+   реплика: по центру, бледнее и мельче, чтобы не спорить с разговором. */
+.эф-строка.вход{
+  font-size:0.7333rem; color:var(--текст3);
+  text-align:center; opacity:.85;
+}
 
 /* v=618, просьба Анны: «смайлы у нас была одна строка и я листал
    слайдер — верни обратно». Реакции стоят ОДНОЙ строкой и листаются
@@ -3130,6 +3195,12 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
   }
   .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-гости.толпа .эф-гость .кадрик{
     height:40px;
+  }
+  /* Крупная плитка на телефоне живёт между полосой лиц сверху и
+     разговором снизу: кадр здесь во весь экран, и без отступов имя
+     участника уехало бы под кнопки подарков. v=691. */
+  .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-крупно{
+    padding:calc(152px + env(safe-area-inset-top)) 8px 34vh;
   }
   /* «Закончить эфир» на телефоне - красный кругляш со знаком: слова
      рядом с тремя другими кнопками не умещаются, а само действие

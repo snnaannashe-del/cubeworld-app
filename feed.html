@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261203-690">
-<link rel="stylesheet" href="shared/style.css?v=20261203-690">
-<link rel="stylesheet" href="shared/window.css?v=20261203-690">
-<link rel="stylesheet" href="shared/account.css?v=20261203-690">
-<script src="shared/theme.js?v=20261203-690"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261203-690">
+<link rel="icon" href="icons/favicon.svg?v=20261203-691">
+<link rel="stylesheet" href="shared/style.css?v=20261203-691">
+<link rel="stylesheet" href="shared/window.css?v=20261203-691">
+<link rel="stylesheet" href="shared/account.css?v=20261203-691">
+<script src="shared/theme.js?v=20261203-691"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261203-691">
 <!--
   ЛЕНТА.
 
@@ -387,6 +387,19 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 }
 .стрим:hover{ background:rgba(255,255,255,.1); }
 .стрим:active{ background:rgba(255,255,255,.14); }
+/* Живой кадр эфира (v=691). Широкая полоса сверху карточки: по ней
+   видно, что там идёт, ещё до того как зайдёшь. Пока ведущий не
+   положил ни одного кадра, картинки просто нет, и карточка выглядит
+   как раньше - пустого серого места на её месте не будет. */
+.эфк-кадр{
+  width:100%; aspect-ratio:3 / 4; object-fit:cover; display:block;
+  border-radius:11px; background:#05070c;
+  /* Эфир снимают стоя, кадр у него 9:16, и середина такого кадра это
+     грудь, а не лицо. Поэтому берём не середину, а верхнюю треть:
+     широкая полоса 16:9 срезала ведущему голову. */
+  object-position:50% 30%;
+}
+.эфк-кадр[hidden]{ display:none; }
 .эфк-верх{ display:flex; align-items:center; gap:11px; min-width:0; }
 .эфк-про{ min-width:0; }
 .эфк-имя{ font-size:0.9333rem; font-weight:700;
@@ -597,20 +610,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261203-690"></script>
-<script src="shared/ui.js?v=20261203-690"></script>
-<script src="shared/смайлы.js?v=20261203-690"></script>
-<script src="shared/лица.js?v=20261203-690"></script>
-<script src="shared/эфир.js?v=20261203-690"></script>
-<script src="shared/icons.js?v=20261203-690"></script>
-<script src="shared/window.js?v=20261203-690"></script>
-<script src="shared/без-копий.js?v=20261203-690"></script>
-<script src="shared/time.js?v=20261203-690"></script>
-<script src="shared/auth.js?v=20261203-690"></script>
-<script src="shared/lang.js?v=20261203-690"></script>
-<script src="shared/account.js?v=20261203-690"></script>
-<script src="shared/shell.js?v=20261203-690"></script>
-<script src="shared/shelf.js?v=20261203-690"></script>
+<script src="shared/api.js?v=20261203-691"></script>
+<script src="shared/ui.js?v=20261203-691"></script>
+<script src="shared/смайлы.js?v=20261203-691"></script>
+<script src="shared/лица.js?v=20261203-691"></script>
+<script src="shared/эфир.js?v=20261203-691"></script>
+<script src="shared/icons.js?v=20261203-691"></script>
+<script src="shared/window.js?v=20261203-691"></script>
+<script src="shared/без-копий.js?v=20261203-691"></script>
+<script src="shared/time.js?v=20261203-691"></script>
+<script src="shared/auth.js?v=20261203-691"></script>
+<script src="shared/lang.js?v=20261203-691"></script>
+<script src="shared/account.js?v=20261203-691"></script>
+<script src="shared/shell.js?v=20261203-691"></script>
+<script src="shared/shelf.js?v=20261203-691"></script>
 <script>
 'use strict';
 
@@ -1160,6 +1173,12 @@ var ЭФИРЫТЯНЕМ = false;
 
 function эфирыЧасыСтоп() {
   if (ЭФИРЫЧАСЫ) { clearInterval(ЭФИРЫЧАСЫ); ЭФИРЫЧАСЫ = null; }
+  /* Кадры живут вместе со списком: ушли с вкладки - перестали их
+     просить, и карточки забываем. Иначе по уходе остались бы часы,
+     которые каждые три секунды тянут картинки для списка, которого
+     на экране нет. v=691. */
+  кадрыЭфировСтоп();
+  ЭФИРКАРТЫ = {};
 }
 
 function эфирыТянуть(первый) {
@@ -1192,52 +1211,146 @@ function эфирыТянуть(первый) {
     .then(function () { ЭФИРЫТЯНЕМ = false; });
 }
 
+/* ── КАРТОЧКИ ОБНОВЛЯЮТСЯ, А НЕ ПЕРЕСОБИРАЮТСЯ ──────────────────────
+   v=691. Прежде список рисовался заново каждые десять секунд: старое
+   стиралось, новое вставлялось. С одними буквами это было незаметно,
+   с живым кадром стало бы мигание раз в десять секунд у каждой
+   карточки — картинка загружалась бы с нуля.
+
+   Поэтому теперь сверка: кого не стало - убираем, кто появился -
+   вставляем, у остальных меняем только числа. Узлы карточек живут,
+   пока живёт эфир. */
+var ЭФИРКАРТЫ = {};        /* ид эфира → части карточки */
+var ЭФИРКАДРЧАСЫ = null;
+
 function эфирыПоказать() {
   полоса.classList.add('стримы-вид');
-  полоса.innerHTML = '';
-  if (!ЭФИРЫ.length) { полоса.appendChild(пустоеМесто()); return; }
+  if (!ЭФИРЫ.length) {
+    ЭФИРКАРТЫ = {};
+    кадрыЭфировСтоп();
+    полоса.innerHTML = '';
+    полоса.appendChild(пустоеМесто());
+    return;
+  }
 
-  var сетка = сделать('div', 'стримы');
+  var сетка = полоса.querySelector('.стримы');
+  if (!сетка) {
+    ЭФИРКАРТЫ = {};
+    полоса.innerHTML = '';
+    сетка = сделать('div', 'стримы');
+    полоса.appendChild(сетка);
+  }
+
+  var живые = {};
   ЭФИРЫ.forEach(function (э) {
-    var к = сделать('button', 'стрим');
-    к.type = 'button';
-    к.dataset.ид = String(э.id);
-
-    var верх = сделать('div', 'эфк-верх');
-    верх.appendChild(CW.кружок({ размер: 44, кто: э.user_id,
-                                 снимок: э.avatar_url, версия: э.avatar_ver }));
-    var про = сделать('div', 'эфк-про');
-    var имя = сделать('div', 'эфк-имя');
-    имя.textContent = CW.имяЧеловека(э) || Т('Пользователь');
-    var назв = сделать('div', 'эфк-назв');
-    назв.textContent = э.title || '';
-    про.appendChild(имя);
-    про.appendChild(назв);
-    верх.appendChild(про);
-    к.appendChild(верх);
-
-    var низ = сделать('div', 'эфк-низ');
-    var метка = сделать('span', 'эфк-метка');
-    метка.textContent = Т('В ЭФИРЕ');
-    низ.appendChild(метка);
-    var глаз = сделать('span', 'эфк-счёт');
-    глаз.innerHTML = CW.значок('глаз', 13)
-                   + '<span>' + Number(э.viewers || 0) + '</span>';
-    низ.appendChild(глаз);
-    var серд = сделать('span', 'эфк-счёт');
-    серд.innerHTML = CW.значок('сердце', 13)
-                   + '<span>' + Number(э.likes || 0) + '</span>';
-    низ.appendChild(серд);
-    к.appendChild(низ);
-
-    к.onclick = function () { CW.открыть('live', { ид: Number(э.id) }); };
-    сетка.appendChild(к);
+    var ид = String(э.id);
+    живые[ид] = true;
+    var ч = ЭФИРКАРТЫ[ид];
+    if (!ч) { ч = эфирКарточку(э); ЭФИРКАРТЫ[ид] = ч; }
+    сетка.appendChild(ч.узел);         /* заодно расставляет по порядку */
+    ч.имя.textContent = CW.имяЧеловека(э) || Т('Пользователь');
+    ч.назв.textContent = э.title || '';
+    ч.глазЧисло.textContent = String(Number(э.viewers || 0));
+    ч.сердЧисло.textContent = String(Number(э.likes || 0));
+    ч.естьКадр = !!э.has_frame;
+    if (!ч.естьКадр) { ч.кадр.hidden = true; ч.кадр.removeAttribute('src'); }
   });
-  полоса.appendChild(сетка);
+
+  Object.keys(ЭФИРКАРТЫ).forEach(function (ид) {
+    if (живые[ид]) return;
+    var ч = ЭФИРКАРТЫ[ид];
+    if (ч && ч.узел && ч.узел.parentNode) ч.узел.parentNode.removeChild(ч.узел);
+    delete ЭФИРКАРТЫ[ид];
+  });
+
+  кадрыЭфировВести();
+}
+
+function эфирКарточку(э) {
+  var к = сделать('button', 'стрим');
+  к.type = 'button';
+  к.dataset.ид = String(э.id);
+
+  /* ── ЖИВОЙ КАДР НА КАРТОЧКЕ (v=691) ──
+     Анна: «думал, что это будет как лента обычная и там видео идёт
+     онлайн». Видео всех идущих эфиров разом не показать: на каждое
+     нужно отдельное соединение. Зато кадр с экрана ведущего,
+     обновляемый раз в три секунды, показать можно - и по нему сразу
+     видно, что там происходит. */
+  var кадр = сделать('img', 'эфк-кадр');
+  кадр.alt = '';
+  кадр.hidden = true;
+  к.appendChild(кадр);
+
+  var верх = сделать('div', 'эфк-верх');
+  верх.appendChild(CW.кружок({ размер: 44, кто: э.user_id,
+                               снимок: э.avatar_url, версия: э.avatar_ver }));
+  var про = сделать('div', 'эфк-про');
+  var имя = сделать('div', 'эфк-имя');
+  var назв = сделать('div', 'эфк-назв');
+  про.appendChild(имя);
+  про.appendChild(назв);
+  верх.appendChild(про);
+  к.appendChild(верх);
+
+  var низ = сделать('div', 'эфк-низ');
+  var метка = сделать('span', 'эфк-метка');
+  метка.textContent = Т('В ЭФИРЕ');
+  низ.appendChild(метка);
+  var глаз = сделать('span', 'эфк-счёт');
+  глаз.innerHTML = CW.значок('глаз', 13) + '<span></span>';
+  низ.appendChild(глаз);
+  var серд = сделать('span', 'эфк-счёт');
+  серд.innerHTML = CW.значок('сердце', 13) + '<span></span>';
+  низ.appendChild(серд);
+  к.appendChild(низ);
+
+  var ид = Number(э.id);
+  к.onclick = function () { CW.открыть('live', { ид: ид }); };
+
+  return { узел: к, имя: имя, назв: назв, кадр: кадр, ид: ид,
+           глазЧисло: глаз.querySelector('span'),
+           сердЧисло: серд.querySelector('span'),
+           естьКадр: false, тянем: false };
+}
+
+/* Кадры обновляем своими часами, чаще, чем список: список меняется
+   редко (эфир начался или кончился), а картинка живёт. Каждый новый
+   кадр сперва загружаем в сторонке и ставим на место только готовым:
+   иначе карточка белела бы на миг при каждой замене. */
+function кадрыЭфировВести() {
+  if (ЭФИРКАДРЧАСЫ) return;
+  кадрыЭфировШаг();
+  ЭФИРКАДРЧАСЫ = setInterval(кадрыЭфировШаг, 3000);
+}
+
+function кадрыЭфировСтоп() {
+  if (ЭФИРКАДРЧАСЫ) { clearInterval(ЭФИРКАДРЧАСЫ); ЭФИРКАДРЧАСЫ = null; }
+}
+
+function кадрыЭфировШаг() {
+  if (С.вкладка !== 'live' || document.hidden) return;
+  Object.keys(ЭФИРКАРТЫ).forEach(function (ид) {
+    var ч = ЭФИРКАРТЫ[ид];
+    if (!ч || !ч.естьКадр || ч.тянем) return;
+    ч.тянем = true;
+    var новый = new Image();
+    новый.onload = function () {
+      ч.тянем = false;
+      if (!ЭФИРКАРТЫ[ид]) return;
+      ч.кадр.src = новый.src;
+      ч.кадр.hidden = false;
+    };
+    новый.onerror = function () { ч.тянем = false; };
+    новый.src = CW.файл('/streams/' + ч.ид + '/frame.jpg') + '?т=' + Date.now();
+  });
 }
 
 /* Ушли со страницы — часы стримов больше не нужны. */
-window.addEventListener('pagehide', эфирыЧасыСтоп);
+window.addEventListener('pagehide', function () {
+  эфирыЧасыСтоп();
+  кадрыЭфировСтоп();
+});
 
 function отобрать() {
   /* Стримы рисует свой показ: отбор записей к ним отношения не имеет.

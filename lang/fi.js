@@ -3452,4 +3452,6 @@ CW.словарь('fi', {
   'Сейчас никто не в эфире': 'Kukaan ei lähetä juuri nyt',
   'Здесь появятся живые эфиры: нажми на любой, чтобы смотреть.': 'Tähän ilmestyvät lähetykset: napauta mitä tahansa katsellaksesi.',
   'Эфир закончен': 'Lähetys on päättynyt',
+  '{имя} теперь в эфире': '{имя} liittyi lähetykseen',
+  'Показать крупно': 'Näytä suurena',
 });

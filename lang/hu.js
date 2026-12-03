@@ -3452,4 +3452,6 @@ CW.словарь('hu', {
   'Сейчас никто не в эфире': 'Most senki sincs adásban',
   'Здесь появятся живые эфиры: нажми на любой, чтобы смотреть.': 'Itt jelennek meg az élő adások: koppints bármelyikre a nézéshez.',
   'Эфир закончен': 'Az adás véget ért',
+  '{имя} теперь в эфире': '{имя} csatlakozott az adáshoz',
+  'Показать крупно': 'Megjelenítés nagyban',
 });

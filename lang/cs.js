@@ -3452,4 +3452,6 @@ CW.словарь('cs', {
   'Сейчас никто не в эфире': 'Teď nikdo nevysílá',
   'Здесь появятся живые эфиры: нажми на любой, чтобы смотреть.': 'Tady se objeví živá vysílání: klepni na kterékoli a dívej se.',
   'Эфир закончен': 'Vysílání skončilo',
+  '{имя} теперь в эфире': '{имя} se připojil k vysílání',
+  'Показать крупно': 'Zobrazit zvětšeně',
 });

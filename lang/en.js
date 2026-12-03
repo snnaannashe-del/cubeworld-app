@@ -3566,4 +3566,6 @@ CW.словарь('en', {
   'Сейчас никто не в эфире': 'No one is live right now',
   'Здесь появятся живые эфиры: нажми на любой, чтобы смотреть.': 'Live streams will appear here: tap any one to watch.',
   'Эфир закончен': 'The stream has ended',
+  '{имя} теперь в эфире': '{имя} joined the stream',
+  'Показать крупно': 'Show large',
 });

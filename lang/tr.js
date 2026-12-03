@@ -3452,4 +3452,6 @@ CW.словарь('tr', {
   'Сейчас никто не в эфире': 'Şu anda kimse yayında değil',
   'Здесь появятся живые эфиры: нажми на любой, чтобы смотреть.': 'Canlı yayınlar burada görünür: izlemek için birine dokun.',
   'Эфир закончен': 'Yayın sona erdi',
+  '{имя} теперь в эфире': '{имя} yayına katıldı',
+  'Показать крупно': 'Büyük göster',
 });

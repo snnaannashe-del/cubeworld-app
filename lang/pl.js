@@ -3452,4 +3452,6 @@ CW.словарь('pl', {
   'Сейчас никто не в эфире': 'Nikt teraz nie nadaje',
   'Здесь появятся живые эфиры: нажми на любой, чтобы смотреть.': 'Tu pojawią się transmisje: dotknij dowolnej, żeby oglądać.',
   'Эфир закончен': 'Transmisja zakończona',
+  '{имя} теперь в эфире': '{имя} dołączył do transmisji',
+  'Показать крупно': 'Pokaż w dużym rozmiarze',
 });

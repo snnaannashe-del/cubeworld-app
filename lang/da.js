@@ -3452,4 +3452,6 @@ CW.словарь('da', {
   'Сейчас никто не в эфире': 'Ingen sender lige nu',
   'Здесь появятся живые эфиры: нажми на любой, чтобы смотреть.': 'Her dukker udsendelserne op: tryk på en for at se.',
   'Эфир закончен': 'Udsendelsen er slut',
+  '{имя} теперь в эфире': '{имя} er kommet med i streamen',
+  'Показать крупно': 'Vis stort',
 });

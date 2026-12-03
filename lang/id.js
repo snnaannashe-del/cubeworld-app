@@ -3452,4 +3452,6 @@ CW.словарь('id', {
   'Сейчас никто не в эфире': 'Sekarang tidak ada yang siaran',
   'Здесь появятся живые эфиры: нажми на любой, чтобы смотреть.': 'Siaran langsung muncul di sini: ketuk salah satu untuk menonton.',
   'Эфир закончен': 'Siaran sudah berakhir',
+  '{имя} теперь в эфире': '{имя} bergabung ke siaran',
+  'Показать крупно': 'Tampilkan besar',
 });

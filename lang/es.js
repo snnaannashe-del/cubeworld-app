@@ -3455,4 +3455,6 @@ CW.словарь('es', {
   'Сейчас никто не в эфире': 'Ahora nadie está en directo',
   'Здесь появятся живые эфиры: нажми на любой, чтобы смотреть.': 'Aquí aparecerán los directos: toca cualquiera para verlo.',
   'Эфир закончен': 'El directo ha terminado',
+  '{имя} теперь в эфире': '{имя} se unió a la transmisión',
+  'Показать крупно': 'Ver en grande',
 });

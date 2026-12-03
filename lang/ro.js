@@ -3452,4 +3452,6 @@ CW.словарь('ro', {
   'Сейчас никто не в эфире': 'Acum nu transmite nimeni',
   'Здесь появятся живые эфиры: нажми на любой, чтобы смотреть.': 'Aici apar transmisiunile: atinge oricare ca să te uiți.',
   'Эфир закончен': 'Transmisiunea s-a încheiat',
+  '{имя} теперь в эфире': '{имя} s-a alăturat transmisiunii',
+  'Показать крупно': 'Afișează mare',
 });
