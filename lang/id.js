@@ -3448,4 +3448,5 @@ CW.словарь('id', {
   'Открывает': 'Membuka',
   'Значка нет, показать шаги': 'Tidak ada ikon, tampilkan langkahnya',
   'Готово, значок добавлен': 'Selesai, ikon sudah ditambahkan',
+  'Камеру забрало другое окно': 'Kamera diambil jendela lain',
 });

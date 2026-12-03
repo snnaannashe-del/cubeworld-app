@@ -3448,4 +3448,5 @@ CW.словарь('hu', {
   'Открывает': 'Megnyitja',
   'Значка нет, показать шаги': 'Nincs ikon, mutasd a lépéseket',
   'Готово, значок добавлен': 'Kész, az ikon hozzáadva',
+  'Камеру забрало другое окно': 'A kamerát egy másik ablak vette át',
 });

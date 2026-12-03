@@ -3448,4 +3448,5 @@ CW.словарь('ro', {
   'Открывает': 'Deschide',
   'Значка нет, показать шаги': 'Nu există pictograma, arată pașii',
   'Готово, значок добавлен': 'Gata, pictograma a fost adăugată',
+  'Камеру забрало другое окно': 'Camera a fost preluată de altă fereastră',
 });

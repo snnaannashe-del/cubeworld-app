@@ -3448,4 +3448,5 @@ CW.словарь('nb', {
   'Открывает': 'Åpner',
   'Значка нет, показать шаги': 'Ingen ikon, vis trinnene',
   'Готово, значок добавлен': 'Ferdig, ikonet er lagt til',
+  'Камеру забрало другое окно': 'Et annet vindu tok kameraet',
 });

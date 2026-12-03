@@ -1443,10 +1443,13 @@
          работает до записи, на живом потоке, и сделает больше, чем
          любая правка уже записанного. Если браузер этих ручек не
          знает, он просто отдаст обычный микрофон. */
-      return окно.navigator.mediaDevices.getUserMedia({
-          audio: { noiseSuppression: true, echoCancellation: true, autoGainControl: true }
+      /* v=679: микрофон берём через распорядителя (shared/поток.js),
+         иначе голосовые команды продолжали бы слушать то, что человек
+         наговаривает в озвучку. */
+      return CW.медиа('озвучка', {
+          звук: { noiseSuppression: true, echoCancellation: true, autoGainControl: true }
         })
-        .catch(function () { return окно.navigator.mediaDevices.getUserMedia({ audio: true }); })
+        .catch(function () { return CW.медиа('озвучка', { звук: true }); })
         .then(function (поток) {
           var вид = подходящийЗвук();
           var писарь = new окно.MediaRecorder(поток, вид ? { mimeType: вид } : undefined);
@@ -1464,6 +1467,7 @@
               return new Promise(function (готово, беда) {
                 писарь.onstop = function () {
                   поток.getTracks().forEach(function (д) { д.stop(); });
+                  if (CW.медиаОтдать) CW.медиаОтдать('озвучка');
                   var капля = new Blob(куски, { type: писарь.mimeType || 'audio/webm' });
                   if (!капля.size) { беда(new Error(Т('Запись вышла пустой'))); return; }
                   var имя = 'озвучка' + (/mp4/.test(капля.type) ? '.m4a' : '.webm');
@@ -1475,6 +1479,7 @@
             бросить: function () {
               try { писарь.stop(); } catch (е) {}
               поток.getTracks().forEach(function (д) { д.stop(); });
+              if (CW.медиаОтдать) CW.медиаОтдать('озвучка');
             }
           };
         });

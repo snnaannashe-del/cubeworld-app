@@ -49,9 +49,11 @@
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         беда(new Error(Т('нет камеры'))); return;
       }
-      navigator.mediaDevices.getUserMedia({
-        video: { facingMode: 'user', width: { ideal: 320 }, height: { ideal: 240 } },
-        audio: false
+      /* Через распорядителя (shared/поток.js): камера одна, и жесты
+         уступают её звонку и эфиру, а не отнимают молча. v=679. */
+      CW.медиа('жесты', {
+        видео: { facingMode: 'user', width: { ideal: 320 }, height: { ideal: 240 } },
+        уступить: function () { поток = null; }
       }).then(function (п) {
         поток = п;
         var в = документ.createElement('video');
@@ -74,6 +76,7 @@
       try { поток.getTracks().forEach(function (д) { д.stop(); }); } catch (е) {}
     }
     поток = null;
+    if (CW.медиаОтдать) CW.медиаОтдать('жесты');
     if (видео && видео.parentNode) видео.parentNode.removeChild(видео);
     видео = null;
   }

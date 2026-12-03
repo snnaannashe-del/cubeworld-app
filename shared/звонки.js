@@ -513,19 +513,23 @@
 
   function голосовуюСессию() {
     if (микЗвонка) return Promise.resolve(микЗвонка);
-    var у = окно.navigator && окно.navigator.mediaDevices;
-    if (!у || !у.getUserMedia) return Promise.reject(new Error('нет микрофона'));
-    /* Тот же микрофон, что и в разговоре: выбранный в «Звуке и камере». */
+    /* Тот же микрофон, что и в разговоре: выбранный в «Звуке и камере».
+       Берём через распорядителя (shared/поток.js): пока микрофон у нас,
+       голосовые команды встают на паузу сами, а после отпускания
+       продолжают слушать. v=679. */
     var усл = { echoCancellation: { ideal: true } };
     if (CW.устройства) усл = CW.устройства.звук(усл);
-    return у.getUserMedia({ audio: усл })
-      .then(function (п) { микЗвонка = п; return п; });
+    if (!CW.медиа) return Promise.reject(new Error('нет микрофона'));
+    return CW.медиа('звонок-ожидание', {
+      группа: 'звонок',
+      звук: усл,
+      уступить: function () { микЗвонка = null; }
+    }).then(function (п) { микЗвонка = п; return п; });
   }
 
   function отпуститьСессию() {
-    if (!микЗвонка) return;
-    try { микЗвонка.getTracks().forEach(function (д) { д.stop(); }); } catch (е) {}
     микЗвонка = null;
+    if (CW.медиаОтдать) CW.медиаОтдать('звонок-ожидание');
   }
 
   function звякнуть() {

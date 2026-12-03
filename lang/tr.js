@@ -3448,4 +3448,5 @@ CW.словарь('tr', {
   'Открывает': 'Açtığı adres',
   'Значка нет, показать шаги': 'Simge yok, adımları göster',
   'Готово, значок добавлен': 'Tamam, simge eklendi',
+  'Камеру забрало другое окно': 'Kamerayı başka bir pencere aldı',
 });

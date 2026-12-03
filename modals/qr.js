@@ -199,7 +199,16 @@ CW.модаль('qr', function (данные) {
     var условия = { facingMode: { ideal: 'environment' } };
     var просьба = CW.устройства ? CW.устройства.видео(условия) : условия;
 
-    ж.getUserMedia({ video: просьба, audio: false }).then(function (поток) {
+    /* v=679: через распорядителя (shared/поток.js). Камера одна: пока
+       мы читаем код, фон режима камеры уступает, а как закроем окно,
+       он поднимется обратно сам. */
+    CW.медиа('квадкод', {
+      видео: просьба,
+      уступить: function () {
+        ПОТОК = null;
+        строка.textContent = Т('Камеру забрало другое окно');
+      }
+    }).then(function (поток) {
       ПОТОК = поток;
       в.srcObject = поток;
       var и = в.play();
@@ -307,9 +316,7 @@ CW.модаль('qr', function (данные) {
 
   function стоп() {
     if (ЧАСЫ) { window.clearInterval(ЧАСЫ); ЧАСЫ = null; }
-    if (ПОТОК) {
-      try { ПОТОК.getTracks().forEach(function (д) { д.stop(); }); } catch (е) {}
-      ПОТОК = null;
-    }
+    ПОТОК = null;
+    if (CW.медиаОтдать) CW.медиаОтдать('квадкод');
   }
 });

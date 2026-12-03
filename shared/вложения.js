@@ -218,9 +218,10 @@
       кнЗапись.disabled = true;
       кнОтмена.onclick = закрыть;
 
-      окно.navigator.mediaDevices.getUserMedia({
-        video: { width: { ideal: 480 }, height: { ideal: 480 }, facingMode: 'user' },
-        audio: true
+      /* v=679: через распорядителя, см. shared/поток.js. */
+      CW.медиа('кружок', {
+        видео: { width: { ideal: 480 }, height: { ideal: 480 }, facingMode: 'user' },
+        звук: true
       }).then(function (п) {
         поток = п;
         видео.srcObject = п;
@@ -267,6 +268,7 @@
       }
 
       function закрытьПоток() {
+        if (CW.медиаОтдать) CW.медиаОтдать('кружок');
         if (!поток) return;
         поток.getTracks().forEach(function (д) { try { д.stop(); } catch (е) {} });
         поток = null;

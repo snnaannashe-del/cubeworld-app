@@ -181,12 +181,17 @@ CW.модаль('av', function (данные) {
     }
     if (кн) кн.disabled = true;
 
-    ж.getUserMedia({
-      audio: CW.устройства.звук({ echoCancellation: { ideal: true } }),
-      video: CW.устройства.видео({})
+    /* v=679: железо берём через распорядителя (shared/поток.js).
+       Проверка тут самая невинная, но камера и микрофон одни на всех:
+       если идёт звонок или эфир, отнимать у них нельзя, а они у нас
+       могут. */
+    CW.медиа('проверка', {
+      звук: CW.устройства.звук({ echoCancellation: { ideal: true } }),
+      видео: CW.устройства.видео({}),
+      уступить: function () { ПОТОК = null; стоп(); }
     }).catch(function () {
       /* Камеры может не быть вовсе: тогда проверяем хотя бы микрофон. */
-      return ж.getUserMedia({ audio: CW.устройства.звук({}), video: false });
+      return CW.медиа('проверка', { звук: CW.устройства.звук({}) });
     }).then(function (поток) {
       ПОТОК = поток;
       if (кн) { кн.disabled = false; одетьКнопку(кн); }
@@ -257,10 +262,8 @@ CW.модаль('av', function (данные) {
   function стоп() {
     if (КАДР) { try { window.cancelAnimationFrame(КАДР); } catch (е) {} КАДР = null; }
     if (СЛУХ) { try { СЛУХ.к.close(); } catch (е) {} СЛУХ = null; }
-    if (ПОТОК) {
-      try { ПОТОК.getTracks().forEach(function (д) { д.stop(); }); } catch (е) {}
-      ПОТОК = null;
-    }
+    if (ПОТОК) { ПОТОК = null; }
+    if (CW.медиаОтдать) CW.медиаОтдать('проверка');
     var о = поле.querySelector('.ав-окошко');
     if (о) {
       о.classList.remove('видно');

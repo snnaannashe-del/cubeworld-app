@@ -3563,4 +3563,5 @@ CW.словарь('en', {
   'Открывает': 'Opens',
   'Значка нет, показать шаги': 'No icon, show the steps',
   'Готово, значок добавлен': 'Done, the icon is added',
+  'Камеру забрало другое окно': 'Another window took the camera',
 });

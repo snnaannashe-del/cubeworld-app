@@ -3448,4 +3448,5 @@ CW.словарь('cs', {
   'Открывает': 'Otevírá',
   'Значка нет, показать шаги': 'Ikona chybí, ukázat kroky',
   'Готово, значок добавлен': 'Hotovo, ikona je přidaná',
+  'Камеру забрало другое окно': 'Kameru si vzalo jiné okno',
 });
