@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261202-675">
-<link rel="stylesheet" href="shared/style.css?v=20261202-675">
-<link rel="stylesheet" href="shared/window.css?v=20261202-675">
-<link rel="stylesheet" href="shared/account.css?v=20261202-675">
-<script src="shared/theme.js?v=20261202-675"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261202-675">
+<link rel="icon" href="icons/favicon.svg?v=20261202-676">
+<link rel="stylesheet" href="shared/style.css?v=20261202-676">
+<link rel="stylesheet" href="shared/window.css?v=20261202-676">
+<link rel="stylesheet" href="shared/account.css?v=20261202-676">
+<script src="shared/theme.js?v=20261202-676"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261202-676">
 <!--
   ЛЕНТА.
 
@@ -98,20 +98,45 @@
    телефонной границы — той же, по которой оболочка прячет боковое
    меню и показывает нижнюю полосу (980 точек, shell.css). На
    настольном экране шапка на месте, как в чатах и группах. */
-/* v=674. Анна показала переход на ленту: шапка предыдущей страницы
-   стоит поверх ленты, пока идёт переход. Снимок старой шапки браузеру
-   не с чем сложить - на ленте шапки нет, - а общее правило перехода
-   (shared/shell.css) запрещало снимкам полос двигаться вообще, и он
-   стоял до конца.
+/* ── ЛЕНТА НА ТЕЛЕФОНЕ ВЫХОДИТ ИЗ ПЕРЕЛИВА ────────────────────────
+   v=675. Переход между разделами идёт переливом: браузер показывает
+   старую страницу, проявляет новую, а полосы (шапку, подвал, меню)
+   держит неподвижными, чтобы менялась только середина. Держит он их
+   старым снимком: новая страница в свой первый кадр шапки ещё не
+   имеет, её строит скрипт.
 
-   Там же это починено по-общему, через «пары нет». Здесь то же самое
-   сказано прямо и без условий: на телефоне у ленты шапки НЕТ НИКОГДА,
-   значит любой снимок шапки на ней - чужой, и показывать его нечего.
-   Правило простое, его поймёт и тот браузер, который «пары нет» не
-   понимает. */
+   С лентой это не работает ни в одну сторону, и обе стороны Анна
+   показала снимками.
+
+   Едем НА ленту: шапки у ленты нет, а старый снимок стоит, и человек
+   видит шапку чатов поверх ленты. В 674-й я дал этому снимку плавно
+   гаснуть; Анна ответила: «ты не исправил, ты сделал это медленнее».
+   Верно: полосы, которой тут быть не должно, не должно быть видно ни
+   одного кадра.
+
+   Едем С ленты: держать нечем, старого снимка нет вовсе. Шапка новой
+   страницы проявляется вместе со всей страницей, полпути стоит
+   полупрозрачной, и айфон подкладывает под часы своё матовое стекло.
+   Это и есть то свечение, про которое Анна сказала «мы говорили его
+   везде убрать».
+
+   Поэтому лента на телефоне в перелив не входит вовсе: переход к ней
+   и от неё мгновенный, как было до 615-й. Между остальными разделами
+   перелив остаётся прежним, там полосы стоят неподвижно и всё ровно.
+
+   Правило ниже гасит шапку и в том браузере, который @view-transition
+   внутри @media не понял: тогда перелив останется, а чужая шапка на
+   ленте всё равно не покажется. */
 @media (max-width:980px){
   .об-верх{ display:none; }
+  @view-transition { navigation: none; }
   ::view-transition-old(cw-шапка){ animation: none; opacity: 0; }
+
+  /* Глухая полоса под часами (shared/style.css, «та же полоса, но
+     всегда») ленте не нужна и мешает: шапки тут нет, и место под
+     часами занимает сам кадр. Закрасить его чёрной плашкой значило
+     бы отрезать у ролика полтора сантиметра сверху. */
+  body::before{ display:none; }
 }
 
 /* ── вкладки поверх колонки ──────────────────────────────────────── */
@@ -479,20 +504,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261202-675"></script>
-<script src="shared/ui.js?v=20261202-675"></script>
-<script src="shared/смайлы.js?v=20261202-675"></script>
-<script src="shared/лица.js?v=20261202-675"></script>
-<script src="shared/эфир.js?v=20261202-675"></script>
-<script src="shared/icons.js?v=20261202-675"></script>
-<script src="shared/window.js?v=20261202-675"></script>
-<script src="shared/без-копий.js?v=20261202-675"></script>
-<script src="shared/time.js?v=20261202-675"></script>
-<script src="shared/auth.js?v=20261202-675"></script>
-<script src="shared/lang.js?v=20261202-675"></script>
-<script src="shared/account.js?v=20261202-675"></script>
-<script src="shared/shell.js?v=20261202-675"></script>
-<script src="shared/shelf.js?v=20261202-675"></script>
+<script src="shared/api.js?v=20261202-676"></script>
+<script src="shared/ui.js?v=20261202-676"></script>
+<script src="shared/смайлы.js?v=20261202-676"></script>
+<script src="shared/лица.js?v=20261202-676"></script>
+<script src="shared/эфир.js?v=20261202-676"></script>
+<script src="shared/icons.js?v=20261202-676"></script>
+<script src="shared/window.js?v=20261202-676"></script>
+<script src="shared/без-копий.js?v=20261202-676"></script>
+<script src="shared/time.js?v=20261202-676"></script>
+<script src="shared/auth.js?v=20261202-676"></script>
+<script src="shared/lang.js?v=20261202-676"></script>
+<script src="shared/account.js?v=20261202-676"></script>
+<script src="shared/shell.js?v=20261202-676"></script>
+<script src="shared/shelf.js?v=20261202-676"></script>
 <script>
 'use strict';
 
