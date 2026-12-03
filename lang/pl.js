@@ -3449,4 +3449,5 @@ CW.словарь('pl', {
   'Значка нет, показать шаги': 'Nie ma ikony, pokaż kroki',
   'Готово, значок добавлен': 'Gotowe, ikona dodana',
   'Камеру забрало другое окно': 'Kamerę przejęło inne okno',
+  'Ролик длиннее трёх минут': 'Film jest dłuższy niż trzy minuty',
 });

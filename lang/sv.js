@@ -3449,4 +3449,5 @@ CW.словарь('sv', {
   'Значка нет, показать шаги': 'Ingen ikon, visa stegen',
   'Готово, значок добавлен': 'Klart, ikonen är tillagd',
   'Камеру забрало другое окно': 'Ett annat fönster tog kameran',
+  'Ролик длиннее трёх минут': 'Klippet är längre än tre minuter',
 });

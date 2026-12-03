@@ -3449,4 +3449,5 @@ CW.словарь('id', {
   'Значка нет, показать шаги': 'Tidak ada ikon, tampilkan langkahnya',
   'Готово, значок добавлен': 'Selesai, ikon sudah ditambahkan',
   'Камеру забрало другое окно': 'Kamera diambil jendela lain',
+  'Ролик длиннее трёх минут': 'Videonya lebih dari tiga menit',
 });

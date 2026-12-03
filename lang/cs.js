@@ -3449,4 +3449,5 @@ CW.словарь('cs', {
   'Значка нет, показать шаги': 'Ikona chybí, ukázat kroky',
   'Готово, значок добавлен': 'Hotovo, ikona je přidaná',
   'Камеру забрало другое окно': 'Kameru si vzalo jiné okno',
+  'Ролик длиннее трёх минут': 'Video je delší než tři minuty',
 });

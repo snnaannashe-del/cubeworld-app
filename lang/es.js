@@ -3452,4 +3452,5 @@ CW.словарь('es', {
   'Значка нет, показать шаги': 'No hay icono, muestra los pasos',
   'Готово, значок добавлен': 'Listo, el icono está añadido',
   'Камеру забрало другое окно': 'Otra ventana se llevó la cámara',
+  'Ролик длиннее трёх минут': 'El vídeo dura más de tres minutos',
 });
