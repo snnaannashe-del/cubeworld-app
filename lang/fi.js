@@ -2479,7 +2479,6 @@ CW.словарь('fi', {
   'Скрыть UID': 'Piilota UID',
   'Со звуком. Выключить ответ вслух': 'Äänellä. Sammuta ääneen vastaaminen',
   'Твоя оценка: {раздел}': 'Sinun arvosanasi: {раздел}',
-  'Человек #{н}': 'Henkilö #{н}',
   'выбрано: {н}': 'valittu: {н}',
   'модалка {имя} не назвалась': 'ikkuna {имя} ei ilmoittautunut',
   'нашлось {н}': 'löytyi: {н}',

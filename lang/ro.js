@@ -2479,7 +2479,6 @@ CW.словарь('ro', {
   'Скрыть UID': 'Ascunde UID-ul',
   'Со звуком. Выключить ответ вслух': 'Cu sunet. Oprește răspunsul cu voce tare',
   'Твоя оценка: {раздел}': 'Nota ta: {раздел}',
-  'Человек #{н}': 'Persoana #{н}',
   'выбрано: {н}': 'alese: {н}',
   'модалка {имя} не назвалась': 'fereastra {имя} nu s-a anunțat',
   'нашлось {н}': 'găsite: {н}',

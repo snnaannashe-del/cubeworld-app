@@ -2479,7 +2479,6 @@ CW.словарь('nl', {
   'Скрыть UID': 'UID verbergen',
   'Со звуком. Выключить ответ вслух': 'Met geluid. Antwoord hardop uitzetten',
   'Твоя оценка: {раздел}': 'Jouw cijfer: {раздел}',
-  'Человек #{н}': 'Persoon #{н}',
   'выбрано: {н}': 'gekozen: {н}',
   'модалка {имя} не назвалась': 'venster {имя} heeft zich niet gemeld',
   'нашлось {н}': 'gevonden: {н}',

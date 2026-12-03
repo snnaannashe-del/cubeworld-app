@@ -2479,7 +2479,6 @@ CW.словарь('hu', {
   'Скрыть UID': 'UID elrejtése',
   'Со звуком. Выключить ответ вслух': 'Hanggal. A hangos válasz kikapcsolása',
   'Твоя оценка: {раздел}': 'A te osztályzatod: {раздел}',
-  'Человек #{н}': 'Ember #{н}',
   'выбрано: {н}': 'kiválasztva: {н}',
   'модалка {имя} не назвалась': 'a(z) {имя} ablak nem jelentkezett',
   'нашлось {н}': 'találat: {н}',

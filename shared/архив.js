@@ -130,7 +130,7 @@
       положить: function (uid, имя) {
         uid = String(uid);
         if (склад.внутри(uid)) return;
-        СПИСОК.unshift({ uid: uid, имя: имя || ('#' + uid), t: Date.now() });
+        СПИСОК.unshift({ uid: uid, имя: имя || Т('Пользователь'), t: Date.now() });
         if (СПИСОК.length > ПРЕДЕЛ) СПИСОК = СПИСОК.slice(0, ПРЕДЕЛ);
         вБраузер(); наСервер(); сказать();
       },

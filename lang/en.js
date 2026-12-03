@@ -2601,7 +2601,6 @@ CW.словарь('en', {
   'Скрыть UID': 'Hide UID',
   'Со звуком. Выключить ответ вслух': 'Sound is on. Turn off spoken answers',
   'Твоя оценка: {раздел}': 'Your rating: {раздел}',
-  'Человек #{н}': 'Person #{н}',
   'выбрано: {н}': 'selected: {н}',
   'модалка {имя} не назвалась': 'the {имя} modal did not register',
   'нашлось {н}': 'found {н}',

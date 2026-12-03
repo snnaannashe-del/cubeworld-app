@@ -62,7 +62,7 @@
     var ид = Number(п.stream_id || 0);
     if (!ид) return;
     if (документ.querySelector('.ок-подложка[data-окно="эфир"]')) return;
-    var кто = п.from_name || ('#' + (п.from || ''));
+    var кто = п.from_name || Т('Пользователь');
     CW.лист([
       { заголовок: CW.Т.с
           ? CW.Т.с('{кто} зовёт в эфир', { кто: кто })

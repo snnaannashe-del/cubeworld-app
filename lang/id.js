@@ -2479,7 +2479,6 @@ CW.словарь('id', {
   'Скрыть UID': 'Sembunyikan UID',
   'Со звуком. Выключить ответ вслух': 'Dengan suara. Matikan jawaban bersuara',
   'Твоя оценка: {раздел}': 'Nilaimu: {раздел}',
-  'Человек #{н}': 'Orang #{н}',
   'выбрано: {н}': 'terpilih: {н}',
   'модалка {имя} не назвалась': 'jendela {имя} tidak menyebut dirinya',
   'нашлось {н}': 'ditemukan: {н}',

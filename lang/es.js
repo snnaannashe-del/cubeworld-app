@@ -2482,7 +2482,6 @@ CW.словарь('es', {
   'Скрыть UID': 'Ocultar el UID',
   'Со звуком. Выключить ответ вслух': 'Con sonido. Apagar la respuesta en voz alta',
   'Твоя оценка: {раздел}': 'Tu nota: {раздел}',
-  'Человек #{н}': 'Persona #{н}',
   'выбрано: {н}': 'elegido: {н}',
   'модалка {имя} не назвалась': 'la ventana {имя} no se anunció',
   'нашлось {н}': 'encontrado: {н}',
