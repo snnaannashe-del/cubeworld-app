@@ -122,7 +122,6 @@ CW.словарь('id', {
 'Движений по счёту ещё не было.': 'Belum ada transaksi di akun.',
 'День и ночь': 'Siang dan malam',
 'Держим солнце впереди, у края дня': 'Matahari di depan, di tepi siang',
-'Рек': 'Rec',
 'До': 'Hingga',
 'Добавить': 'Tambah',
 'Добавить ещё': 'Tambah satu lagi',
@@ -378,7 +377,6 @@ CW.словарь('id', {
 'Погода': 'Cuaca',
 'Поделиться': 'Bagikan',
 'Подписка': 'Langganan',
-'Подпишись на авторов: в этой вкладке будут только их новые публикации.': 'Ikuti kreator: di tab ini hanya ada unggahan baru mereka.',
 'Подчёркнутый': 'Bergaris bawah',
 'Пожаловаться': 'Laporkan',
 'Пожары': 'Kebakaran',
@@ -390,7 +388,6 @@ CW.словарь('id', {
 'Поиск по избранному': 'Cari di tersimpan',
 'Поиск по ленте': 'Cari di beranda',
 'Поиск по переписке': 'Cari di percakapan ini',
-'Пока не на кого смотреть': 'Belum ada yang bisa dilihat',
 'Пока никто не переходил по твоей ссылке.': 'Belum ada yang memakai tautanmu.',
 'Пока ничего не начислено.': 'Belum ada kredit.',
 'Пока пусто': 'Masih kosong',
@@ -3449,4 +3446,10 @@ CW.словарь('id', {
   'Готово, значок добавлен': 'Selesai, ikon sudah ditambahkan',
   'Камеру забрало другое окно': 'Kamera diambil jendela lain',
   'Ролик длиннее трёх минут': 'Videonya lebih dari tiga menit',
+
+  /* вкладка «Стримы» в ленте, v=689 */
+  'Стримы': 'Siaran',
+  'Сейчас никто не в эфире': 'Sekarang tidak ada yang siaran',
+  'Здесь появятся живые эфиры: нажми на любой, чтобы смотреть.': 'Siaran langsung muncul di sini: ketuk salah satu untuk menonton.',
+  'Эфир закончен': 'Siaran sudah berakhir',
 });

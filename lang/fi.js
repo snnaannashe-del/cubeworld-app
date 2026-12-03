@@ -122,7 +122,6 @@ CW.словарь('fi', {
 'Движений по счёту ещё не было.': 'Tilillä ei ole vielä ollut tapahtumia.',
 'День и ночь': 'Päivä ja yö',
 'Держим солнце впереди, у края дня': 'Pidämme auringon edessä, päivän reunalla',
-'Рек': 'Rec',
 'До': 'Asti',
 'Добавить': 'Lisää',
 'Добавить ещё': 'Lisää vielä yksi',
@@ -378,7 +377,6 @@ CW.словарь('fi', {
 'Погода': 'Sää',
 'Поделиться': 'Jaa',
 'Подписка': 'Tilaus',
-'Подпишись на авторов: в этой вкладке будут только их новые публикации.': 'Seuraa tekijöitä: tällä välilehdellä näkyvät vain heidän uudet julkaisunsa.',
 'Подчёркнутый': 'Alleviivattu',
 'Пожаловаться': 'Ilmoita',
 'Пожары': 'Palot',
@@ -390,7 +388,6 @@ CW.словарь('fi', {
 'Поиск по избранному': 'Hae tallennetuista',
 'Поиск по ленте': 'Hae virrasta',
 'Поиск по переписке': 'Hae tästä keskustelusta',
-'Пока не на кого смотреть': 'Ei vielä ketään katsottavaa',
 'Пока никто не переходил по твоей ссылке.': 'Kukaan ei ole vielä käyttänyt linkkiäsi.',
 'Пока ничего не начислено.': 'Mitään ei ole vielä hyvitetty.',
 'Пока пусто': 'Vielä tyhjä',
@@ -3449,4 +3446,10 @@ CW.словарь('fi', {
   'Готово, значок добавлен': 'Valmis, kuvake on lisätty',
   'Камеру забрало другое окно': 'Toinen ikkuna otti kameran',
   'Ролик длиннее трёх минут': 'Video on yli kolme minuuttia pitkä',
+
+  /* вкладка «Стримы» в ленте, v=689 */
+  'Стримы': 'Lähetykset',
+  'Сейчас никто не в эфире': 'Kukaan ei lähetä juuri nyt',
+  'Здесь появятся живые эфиры: нажми на любой, чтобы смотреть.': 'Tähän ilmestyvät lähetykset: napauta mitä tahansa katsellaksesi.',
+  'Эфир закончен': 'Lähetys on päättynyt',
 });

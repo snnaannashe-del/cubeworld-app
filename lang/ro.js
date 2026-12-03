@@ -122,7 +122,6 @@ CW.словарь('ro', {
 'Движений по счёту ещё не было.': 'Nu au fost încă mișcări în cont.',
 'День и ночь': 'Zi și noapte',
 'Держим солнце впереди, у края дня': 'Ținem soarele în față, la marginea zilei',
-'Рек': 'Rec',
 'До': 'Până la',
 'Добавить': 'Adaugă',
 'Добавить ещё': 'Adaugă încă',
@@ -378,7 +377,6 @@ CW.словарь('ro', {
 'Погода': 'Vremea',
 'Поделиться': 'Partajează',
 'Подписка': 'Abonament',
-'Подпишись на авторов: в этой вкладке будут только их новые публикации.': 'Abonează-te la autori: în această filă vor fi doar postările lor noi.',
 'Подчёркнутый': 'Subliniat',
 'Пожаловаться': 'Raportează',
 'Пожары': 'Incendii',
@@ -390,7 +388,6 @@ CW.словарь('ro', {
 'Поиск по избранному': 'Caută în salvate',
 'Поиск по ленте': 'Caută în flux',
 'Поиск по переписке': 'Caută în această conversație',
-'Пока не на кого смотреть': 'Încă nu e nimeni de privit',
 'Пока никто не переходил по твоей ссылке.': 'Încă nimeni nu a folosit linkul tău.',
 'Пока ничего не начислено.': 'Încă nu s-a acordat nimic.',
 'Пока пусто': 'Încă nimic aici',
@@ -3449,4 +3446,10 @@ CW.словарь('ro', {
   'Готово, значок добавлен': 'Gata, pictograma a fost adăugată',
   'Камеру забрало другое окно': 'Camera a fost preluată de altă fereastră',
   'Ролик длиннее трёх минут': 'Clipul este mai lung de trei minute',
+
+  /* вкладка «Стримы» в ленте, v=689 */
+  'Стримы': 'Transmisiuni',
+  'Сейчас никто не в эфире': 'Acum nu transmite nimeni',
+  'Здесь появятся живые эфиры: нажми на любой, чтобы смотреть.': 'Aici apar transmisiunile: atinge oricare ca să te uiți.',
+  'Эфир закончен': 'Transmisiunea s-a încheiat',
 });

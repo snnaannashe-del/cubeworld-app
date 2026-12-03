@@ -122,7 +122,6 @@ CW.словарь('hu', {
 'Движений по счёту ещё не было.': 'A számlán még nem volt mozgás.',
 'День и ночь': 'Nap és éjszaka',
 'Держим солнце впереди, у края дня': 'A napot elöl tartjuk, a nappal szélén',
-'Рек': 'Rec',
 'До': 'Eddig',
 'Добавить': 'Hozzáadás',
 'Добавить ещё': 'Még egyet',
@@ -378,7 +377,6 @@ CW.словарь('hu', {
 'Погода': 'Időjárás',
 'Поделиться': 'Megosztás',
 'Подписка': 'Előfizetés',
-'Подпишись на авторов: в этой вкладке будут только их новые публикации.': 'Kövess szerzőket: ezen a lapon csak az ő új bejegyzéseik lesznek.',
 'Подчёркнутый': 'Aláhúzott',
 'Пожаловаться': 'Bejelentés',
 'Пожары': 'Tűzvészek',
@@ -390,7 +388,6 @@ CW.словарь('hu', {
 'Поиск по избранному': 'Keresés a mentettekben',
 'Поиск по ленте': 'Keresés a hírfolyamban',
 'Поиск по переписке': 'Keresés ebben a beszélgetésben',
-'Пока не на кого смотреть': 'Még nincs kit megnézni',
 'Пока никто не переходил по твоей ссылке.': 'A linkedet még senki nem használta.',
 'Пока ничего не начислено.': 'Még nem írtunk jóvá semmit.',
 'Пока пусто': 'Még nincs itt semmi',
@@ -3449,4 +3446,10 @@ CW.словарь('hu', {
   'Готово, значок добавлен': 'Kész, az ikon hozzáadva',
   'Камеру забрало другое окно': 'A kamerát egy másik ablak vette át',
   'Ролик длиннее трёх минут': 'A videó hosszabb három percnél',
+
+  /* вкладка «Стримы» в ленте, v=689 */
+  'Стримы': 'Adások',
+  'Сейчас никто не в эфире': 'Most senki sincs adásban',
+  'Здесь появятся живые эфиры: нажми на любой, чтобы смотреть.': 'Itt jelennek meg az élő adások: koppints bármelyikre a nézéshez.',
+  'Эфир закончен': 'Az adás véget ért',
 });

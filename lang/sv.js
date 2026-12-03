@@ -122,7 +122,6 @@ CW.словарь('sv', {
 'Движений по счёту ещё не было.': 'Det har inte funnits några rörelser på kontot än.',
 'День и ночь': 'Dag och natt',
 'Держим солнце впереди, у края дня': 'Vi håller solen framför oss, vid dagens kant',
-'Рек': 'Rec',
 'До': 'Till',
 'Добавить': 'Lägg till',
 'Добавить ещё': 'Lägg till en mer',
@@ -378,7 +377,6 @@ CW.словарь('sv', {
 'Погода': 'Väder',
 'Поделиться': 'Dela',
 'Подписка': 'Prenumeration',
-'Подпишись на авторов: в этой вкладке будут только их новые публикации.': 'Följ skapare: i den här fliken visas bara deras nya inlägg.',
 'Подчёркнутый': 'Understruken',
 'Пожаловаться': 'Rapportera',
 'Пожары': 'Bränder',
@@ -390,7 +388,6 @@ CW.словарь('sv', {
 'Поиск по избранному': 'Sök i sparat',
 'Поиск по ленте': 'Sök i flödet',
 'Поиск по переписке': 'Sök i den här konversationen',
-'Пока не на кого смотреть': 'Ingen att titta på än',
 'Пока никто не переходил по твоей ссылке.': 'Ingen har använt din länk än.',
 'Пока ничего не начислено.': 'Inget har krediterats än.',
 'Пока пусто': 'Tomt än',
@@ -3449,4 +3446,10 @@ CW.словарь('sv', {
   'Готово, значок добавлен': 'Klart, ikonen är tillagd',
   'Камеру забрало другое окно': 'Ett annat fönster tog kameran',
   'Ролик длиннее трёх минут': 'Klippet är längre än tre minuter',
+
+  /* вкладка «Стримы» в ленте, v=689 */
+  'Стримы': 'Sändningar',
+  'Сейчас никто не в эфире': 'Ingen sänder just nu',
+  'Здесь появятся живые эфиры: нажми на любой, чтобы смотреть.': 'Här dyker sändningarna upp: tryck på någon för att se.',
+  'Эфир закончен': 'Sändningen är slut',
 });

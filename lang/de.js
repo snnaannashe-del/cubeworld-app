@@ -129,7 +129,6 @@ CW.словарь('de', {
 'Движений по счёту ещё не было.': 'Auf dem Konto gab es noch keine Bewegungen.',
 'День и ночь': 'Tag und Nacht',
 'Держим солнце впереди, у края дня': 'Die Sonne voraus, am Rand des Tages',
-'Рек': 'Rec',
 'До': 'Bis',
 'Добавить': 'Hinzufügen',
 'Добавить ещё': 'Noch eine hinzufügen',
@@ -385,7 +384,6 @@ CW.словарь('de', {
 'Погода': 'Wetter',
 'Поделиться': 'Teilen',
 'Подписка': 'Abo',
-'Подпишись на авторов: в этой вкладке будут только их новые публикации.': 'Folge einigen Autoren: dieser Reiter zeigt nur ihre neuen Beiträge.',
 'Подчёркнутый': 'Unterstrichen',
 'Пожаловаться': 'Melden',
 'Пожары': 'Brände',
@@ -397,7 +395,6 @@ CW.словарь('de', {
 'Поиск по избранному': 'In Gespeichertem suchen',
 'Поиск по ленте': 'Im Feed suchen',
 'Поиск по переписке': 'In diesem Chat suchen',
-'Пока не на кого смотреть': 'Noch niemand zum Zusehen',
 'Пока никто не переходил по твоей ссылке.': 'Noch niemand hat deinen Link benutzt.',
 'Пока ничего не начислено.': 'Noch nichts gutgeschrieben.',
 'Пока пусто': 'Hier ist noch nichts',
@@ -3458,4 +3455,10 @@ CW.словарь('de', {
   'Готово, значок добавлен': 'Fertig, das Symbol ist da',
   'Камеру забрало другое окно': 'Ein anderes Fenster hat die Kamera übernommen',
   'Ролик длиннее трёх минут': 'Das Video ist länger als drei Minuten',
+
+  /* вкладка «Стримы» в ленте, v=689 */
+  'Стримы': 'Streams',
+  'Сейчас никто не в эфире': 'Gerade ist niemand live',
+  'Здесь появятся живые эфиры: нажми на любой, чтобы смотреть.': 'Hier erscheinen die Livestreams: tippe einen an, um zuzusehen.',
+  'Эфир закончен': 'Der Livestream ist beendet',
 });

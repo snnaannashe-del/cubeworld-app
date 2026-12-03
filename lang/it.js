@@ -122,7 +122,6 @@ CW.словарь('it', {
 'Движений по счёту ещё не было.': 'Non ci sono ancora movimenti sul conto.',
 'День и ночь': 'Giorno e notte',
 'Держим солнце впереди, у края дня': 'Con il sole davanti, sul bordo del giorno',
-'Рек': 'Rec',
 'До': 'Fino a',
 'Добавить': 'Aggiungi',
 'Добавить ещё': 'Aggiungine un’altra',
@@ -378,7 +377,6 @@ CW.словарь('it', {
 'Погода': 'Meteo',
 'Поделиться': 'Condividi',
 'Подписка': 'Abbonamento',
-'Подпишись на авторов: в этой вкладке будут только их новые публикации.': 'Segui qualche autore: questa scheda mostra solo i loro nuovi post.',
 'Подчёркнутый': 'Sottolineato',
 'Пожаловаться': 'Segnala',
 'Пожары': 'Incendi',
@@ -390,7 +388,6 @@ CW.словарь('it', {
 'Поиск по избранному': 'Cerca nei salvati',
 'Поиск по ленте': 'Cerca nel feed',
 'Поиск по переписке': 'Cerca in questa conversazione',
-'Пока не на кого смотреть': 'Per ora non c’è nessuno da guardare',
 'Пока никто не переходил по твоей ссылке.': 'Nessuno ha ancora usato il tuo link.',
 'Пока ничего не начислено.': 'Non è stato ancora accreditato nulla.',
 'Пока пусто': 'Qui non c’è ancora niente',
@@ -3449,4 +3446,10 @@ CW.словарь('it', {
   'Готово, значок добавлен': 'Fatto, l’icona è stata aggiunta',
   'Камеру забрало другое окно': 'Un’altra finestra ha preso la fotocamera',
   'Ролик длиннее трёх минут': 'Il video dura più di tre minuti',
+
+  /* вкладка «Стримы» в ленте, v=689 */
+  'Стримы': 'Dirette',
+  'Сейчас никто не в эфире': 'Ora nessuno è in diretta',
+  'Здесь появятся живые эфиры: нажми на любой, чтобы смотреть.': 'Qui appariranno le dirette: tocca una per guardarla.',
+  'Эфир закончен': 'La diretta è finita',
 });

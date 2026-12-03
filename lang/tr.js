@@ -122,7 +122,6 @@ CW.словарь('tr', {
 'Движений по счёту ещё не было.': 'Hesapta henüz hareket olmadı.',
 'День и ночь': 'Gündüz ve gece',
 'Держим солнце впереди, у края дня': 'Güneş önümüzde, günün kıyısında',
-'Рек': 'Rec',
 'До': 'Bitiş',
 'Добавить': 'Ekle',
 'Добавить ещё': 'Bir tane daha ekle',
@@ -378,7 +377,6 @@ CW.словарь('tr', {
 'Погода': 'Hava',
 'Поделиться': 'Paylaş',
 'Подписка': 'Abonelik',
-'Подпишись на авторов: в этой вкладке будут только их новые публикации.': 'Yazarları takip et: bu sekmede yalnızca onların yeni gönderileri olur.',
 'Подчёркнутый': 'Altı çizili',
 'Пожаловаться': 'Şikâyet et',
 'Пожары': 'Yangınlar',
@@ -390,7 +388,6 @@ CW.словарь('tr', {
 'Поиск по избранному': 'Kaydedilenlerde ara',
 'Поиск по ленте': 'Akışta ara',
 'Поиск по переписке': 'Bu sohbette ara',
-'Пока не на кого смотреть': 'Henüz izlenecek kimse yok',
 'Пока никто не переходил по твоей ссылке.': 'Bağlantını henüz kimse kullanmadı.',
 'Пока ничего не начислено.': 'Henüz hiçbir şey hesaplanmadı.',
 'Пока пусто': 'Burada henüz bir şey yok',
@@ -3449,4 +3446,10 @@ CW.словарь('tr', {
   'Готово, значок добавлен': 'Tamam, simge eklendi',
   'Камеру забрало другое окно': 'Kamerayı başka bir pencere aldı',
   'Ролик длиннее трёх минут': 'Video üç dakikadan uzun',
+
+  /* вкладка «Стримы» в ленте, v=689 */
+  'Стримы': 'Yayınlar',
+  'Сейчас никто не в эфире': 'Şu anda kimse yayında değil',
+  'Здесь появятся живые эфиры: нажми на любой, чтобы смотреть.': 'Canlı yayınlar burada görünür: izlemek için birine dokun.',
+  'Эфир закончен': 'Yayın sona erdi',
 });

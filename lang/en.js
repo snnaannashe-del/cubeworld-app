@@ -107,7 +107,6 @@ CW.словарь('en', {
   /* вкладки и шапка */
   'Шортс':      'Shorts',
   'Посты':      'Posts',
-  'Рек':   'Rec',
   'Топ':        'Top',
   'Поиск по ленте':   'Search the feed',
   'Скрыть шапку':     'Hide the header',
@@ -127,9 +126,6 @@ CW.словарь('en', {
   'Повторить': 'Retry',
 
   /* пустые экраны */
-  'Пока не на кого смотреть': 'No one to watch yet',
-  'Подпишись на авторов: в этой вкладке будут только их новые публикации.':
-    'Follow some authors: this tab shows only their new posts.',
   'Нет постов (POST)':  'No posts yet (POST)',
   'Нет видео (SHORT)':  'No videos yet (SHORT)',
   'Лента пуста':        'The feed is empty',
@@ -3564,4 +3560,10 @@ CW.словарь('en', {
   'Готово, значок добавлен': 'Done, the icon is added',
   'Камеру забрало другое окно': 'Another window took the camera',
   'Ролик длиннее трёх минут': 'The clip is longer than three minutes',
+
+  /* вкладка «Стримы» в ленте, v=689 */
+  'Стримы': 'Streams',
+  'Сейчас никто не в эфире': 'No one is live right now',
+  'Здесь появятся живые эфиры: нажми на любой, чтобы смотреть.': 'Live streams will appear here: tap any one to watch.',
+  'Эфир закончен': 'The stream has ended',
 });
