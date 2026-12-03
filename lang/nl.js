@@ -3443,4 +3443,9 @@ CW.словарь('nl', {
   'Никого не нашла по этому коду': 'Niemand gevonden met deze code',
   'Тебя позвали к человеку. Войди своим ключом, и я открою его страницу.': 'Je bent naar iemand uitgenodigd. Log in met je sleutel, dan open ik zijn pagina.',
   'Это твой собственный код': 'Dit is je eigen code',
+  'Значок уже на экране': 'Het pictogram staat al op je beginscherm',
+  'Второй значок будет копией того же приложения и ничего не добавит.': 'Een tweede pictogram is slechts een kopie van dezelfde app en voegt niets toe.',
+  'Открывает': 'Opent',
+  'Значка нет, показать шаги': 'Geen pictogram, toon de stappen',
+  'Готово, значок добавлен': 'Klaar, het pictogram staat er',
 });

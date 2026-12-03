@@ -3446,4 +3446,9 @@ CW.словарь('es', {
   'Никого не нашла по этому коду': 'No encontré a nadie con este código',
   'Тебя позвали к человеку. Войди своим ключом, и я открою его страницу.': 'Te han invitado a una persona. Entra con tu llave y abriré su página.',
   'Это твой собственный код': 'Este es tu propio código',
+  'Значок уже на экране': 'El icono ya está en la pantalla de inicio',
+  'Второй значок будет копией того же приложения и ничего не добавит.': 'Un segundo icono es solo una copia de la misma aplicación y no añade nada.',
+  'Открывает': 'Abre',
+  'Значка нет, показать шаги': 'No hay icono, muestra los pasos',
+  'Готово, значок добавлен': 'Listo, el icono está añadido',
 });

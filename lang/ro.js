@@ -3443,4 +3443,9 @@ CW.словарь('ro', {
   'Никого не нашла по этому коду': 'Nu am găsit pe nimeni după acest cod',
   'Тебя позвали к человеку. Войди своим ключом, и я открою его страницу.': 'Ai fost invitat la o persoană. Intră cu cheia ta și îi deschid pagina.',
   'Это твой собственный код': 'Acesta e propriul tău cod',
+  'Значок уже на экране': 'Pictograma este deja pe ecranul principal',
+  'Второй значок будет копией того же приложения и ничего не добавит.': 'A doua pictogramă este doar o copie a aceleiași aplicații și nu adaugă nimic.',
+  'Открывает': 'Deschide',
+  'Значка нет, показать шаги': 'Nu există pictograma, arată pașii',
+  'Готово, значок добавлен': 'Gata, pictograma a fost adăugată',
 });

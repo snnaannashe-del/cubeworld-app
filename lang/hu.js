@@ -3443,4 +3443,9 @@ CW.словарь('hu', {
   'Никого не нашла по этому коду': 'Ezzel a kóddal senkit nem találtam',
   'Тебя позвали к человеку. Войди своим ключом, и я открою его страницу.': 'Meghívtak egy emberhez. Lépj be a kulcsoddal, és megnyitom az oldalát.',
   'Это твой собственный код': 'Ez a saját kódod',
+  'Значок уже на экране': 'Az ikon már a kezdőképernyőn van',
+  'Второй значок будет копией того же приложения и ничего не добавит.': 'A második ikon ugyanannak az alkalmazásnak a másolata, semmit sem ad hozzá.',
+  'Открывает': 'Megnyitja',
+  'Значка нет, показать шаги': 'Nincs ikon, mutasd a lépéseket',
+  'Готово, значок добавлен': 'Kész, az ikon hozzáadva',
 });

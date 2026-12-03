@@ -3443,4 +3443,9 @@ CW.словарь('tr', {
   'Никого не нашла по этому коду': 'Bu kodla kimse bulunamadı',
   'Тебя позвали к человеку. Войди своим ключом, и я открою его страницу.': 'Seni bir kişiye çağırdılar. Anahtarınla gir, sayfasını açayım.',
   'Это твой собственный код': 'Bu senin kendi kodun',
+  'Значок уже на экране': 'Simge zaten ana ekranda',
+  'Второй значок будет копией того же приложения и ничего не добавит.': 'İkinci simge aynı uygulamanın kopyasıdır ve hiçbir şey eklemez.',
+  'Открывает': 'Açtığı adres',
+  'Значка нет, показать шаги': 'Simge yok, adımları göster',
+  'Готово, значок добавлен': 'Tamam, simge eklendi',
 });

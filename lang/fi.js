@@ -3443,4 +3443,9 @@ CW.словарь('fi', {
   'Никого не нашла по этому коду': 'Tällä koodilla ei löytynyt ketään',
   'Тебя позвали к человеку. Войди своим ключом, и я открою его страницу.': 'Sinut kutsuttiin ihmisen luo. Kirjaudu avaimellasi, niin avaan hänen sivunsa.',
   'Это твой собственный код': 'Tämä on oma koodisi',
+  'Значок уже на экране': 'Kuvake on jo aloitusnäytöllä',
+  'Второй значок будет копией того же приложения и ничего не добавит.': 'Toinen kuvake on vain kopio samasta sovelluksesta eikä tuo mitään lisää.',
+  'Открывает': 'Avaa',
+  'Значка нет, показать шаги': 'Kuvaketta ei ole, näytä vaiheet',
+  'Готово, значок добавлен': 'Valmis, kuvake on lisätty',
 });

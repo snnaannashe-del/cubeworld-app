@@ -3443,4 +3443,9 @@ CW.словарь('nb', {
   'Никого не нашла по этому коду': 'Fant ingen med denne koden',
   'Тебя позвали к человеку. Войди своим ключом, и я открою его страницу.': 'Du er invitert til en person. Logg inn med nøkkelen din, så åpner jeg siden.',
   'Это твой собственный код': 'Dette er din egen kode',
+  'Значок уже на экране': 'Ikonet er allerede på hjemskjermen',
+  'Второй значок будет копией того же приложения и ничего не добавит.': 'Et andre ikon er bare en kopi av samme app og gir ingenting nytt.',
+  'Открывает': 'Åpner',
+  'Значка нет, показать шаги': 'Ingen ikon, vis trinnene',
+  'Готово, значок добавлен': 'Ferdig, ikonet er lagt til',
 });
