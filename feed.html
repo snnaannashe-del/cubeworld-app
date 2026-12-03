@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261203-682">
-<link rel="stylesheet" href="shared/style.css?v=20261203-682">
-<link rel="stylesheet" href="shared/window.css?v=20261203-682">
-<link rel="stylesheet" href="shared/account.css?v=20261203-682">
-<script src="shared/theme.js?v=20261203-682"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261203-682">
+<link rel="icon" href="icons/favicon.svg?v=20261203-683">
+<link rel="stylesheet" href="shared/style.css?v=20261203-683">
+<link rel="stylesheet" href="shared/window.css?v=20261203-683">
+<link rel="stylesheet" href="shared/account.css?v=20261203-683">
+<script src="shared/theme.js?v=20261203-683"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261203-683">
 <!--
   ЛЕНТА.
 
@@ -137,6 +137,34 @@
      часами занимает сам кадр. Закрасить его чёрной плашкой значило
      бы отрезать у ролика полтора сантиметра сверху. */
   body::before{ display:none; }
+
+  /* ── КАДР ВО ВЕСЬ ЭКРАН ──
+     v=683. Полоса разделов внизу стояла РЯДОМ с кадром и отъедала у
+     него шестьдесят точек. Из-за этого место под ролик было ни то ни
+     сё: ни форма экрана телефона, ни 9:16, и ровно снятое видео
+     всегда оказывалось то ýже, то ниже своего места.
+
+     Теперь полоса лежит ПОВЕРХ кадра, как в тиктоке, и место под
+     ролик - это весь экран. Снятое этим же телефоном видео садится
+     в него точно.
+
+     Краска полосы из глухой стала растяжкой: под ней теперь видео, и
+     глухая плашка отрезала бы у него низ. Вкладки сверху лежали
+     поверх кадра и раньше (.вкладки, position:absolute), их трогать
+     не надо. */
+  .об-низ, .об-низ.тёмное-пятно{
+    position:fixed; left:0; right:0; bottom:0;
+    background:linear-gradient(to top,
+      rgba(1,1,12,.92) 0%, rgba(1,1,12,.72) 55%, rgba(1,1,12,0) 100%);
+    backdrop-filter:none; -webkit-backdrop-filter:none;
+    border-top:none;
+  }
+  /* Автор, подпись и кнопки стоят внутри кадра и теперь оказались бы
+     под этой полосой. Поднимаем их ровно на её высоту.
+
+     Через «.кадр .низ», а не просто «.низ»: правило самого низа стоит
+     в этом же файле НИЖЕ, и при равном весе побеждало бы оно. */
+  .кадр .низ{ padding-bottom:calc(70px + min(8px, var(--низ-край))); }
 }
 
 /* ── вкладки поверх колонки ──────────────────────────────────────── */
@@ -280,6 +308,18 @@
    видно. */
 .кадр video{ width:100%; height:100%; object-fit:contain; display:block;
   position:relative; z-index:1; }
+/* ── А ЕСЛИ РАЗНИЦА КРОШЕЧНАЯ, ЛУЧШЕ ЗАПОЛНИТЬ ──
+   v=683. Показывать целиком всегда - честно, но некрасиво: ролик,
+   который расходится с местом на три процента, получал по краю
+   пустую полоску в палец шириной, и ради неё терялось полэкрана
+   впечатления. Три процента на глаз не видны ни так, ни эдак.
+
+   Поэтому порог: расходится меньше чем на восьмую часть - заполняем,
+   и по краю теряется пара процентов; расходится сильно (снято вбок,
+   квадратом) - показываем целиком, с размытой подложкой. Кто считает
+   разницу, смотри подогнать() ниже. */
+.кадр.заполнить video{ object-fit:cover; }
+.кадр.заполнить .снимок-фон{ display:none; }
 /* v=614: пока первого кадра нет (у записи нет обложки), на его месте
    мягко мерцает тот же серый, что и везде в программе, — не чёрная
    дыра, по которой непонятно, сломано оно или грузится. */
@@ -517,20 +557,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261203-682"></script>
-<script src="shared/ui.js?v=20261203-682"></script>
-<script src="shared/смайлы.js?v=20261203-682"></script>
-<script src="shared/лица.js?v=20261203-682"></script>
-<script src="shared/эфир.js?v=20261203-682"></script>
-<script src="shared/icons.js?v=20261203-682"></script>
-<script src="shared/window.js?v=20261203-682"></script>
-<script src="shared/без-копий.js?v=20261203-682"></script>
-<script src="shared/time.js?v=20261203-682"></script>
-<script src="shared/auth.js?v=20261203-682"></script>
-<script src="shared/lang.js?v=20261203-682"></script>
-<script src="shared/account.js?v=20261203-682"></script>
-<script src="shared/shell.js?v=20261203-682"></script>
-<script src="shared/shelf.js?v=20261203-682"></script>
+<script src="shared/api.js?v=20261203-683"></script>
+<script src="shared/ui.js?v=20261203-683"></script>
+<script src="shared/смайлы.js?v=20261203-683"></script>
+<script src="shared/лица.js?v=20261203-683"></script>
+<script src="shared/эфир.js?v=20261203-683"></script>
+<script src="shared/icons.js?v=20261203-683"></script>
+<script src="shared/window.js?v=20261203-683"></script>
+<script src="shared/без-копий.js?v=20261203-683"></script>
+<script src="shared/time.js?v=20261203-683"></script>
+<script src="shared/auth.js?v=20261203-683"></script>
+<script src="shared/lang.js?v=20261203-683"></script>
+<script src="shared/account.js?v=20261203-683"></script>
+<script src="shared/shell.js?v=20261203-683"></script>
+<script src="shared/shelf.js?v=20261203-683"></script>
 <script>
 'use strict';
 
@@ -1383,6 +1423,43 @@ function роликНеОткрылся(кадр) {
   if (ж && ж.parentNode) ж.parentNode.removeChild(ж);
 }
 
+/* ── ЗАПОЛНИТЬ ИЛИ ПОКАЗАТЬ ЦЕЛИКОМ ──
+   v=683. Анна выложила два ролика и увидела по краям пустые полосы:
+   «какое видео будет полным? как мне залить полное».
+
+   Полного формата на все телефоны не бывает: место под кадр - это
+   экран телефона, а он у каждого свой. Поэтому правило не про формат,
+   а про разницу.
+
+   Считаем, насколько форма ролика расходится с формой места. Меньше
+   восьмой части - заполняем место целиком, и по краю теряется пара
+   процентов, которых глазом не видно. Больше - показываем ролик
+   целиком, ничего не срезая, а пустое место закрывает размытая
+   подложка из обложки.
+
+   Восьмая часть выбрана так: снятое самим телефоном видео (форма
+   экрана) и обычное вертикальное 9:16 расходятся с местом примерно
+   на эту величину, и первое должно заполнять, а второе - нет, чтобы
+   у человека не срезало голову. */
+var ПОРОГ_ЗАПОЛНЕНИЯ = 0.08;
+
+function подогнать(кадр) {
+  var ролик = кадр.querySelector('video');
+  if (!ролик) return;
+  var м = кадр.getBoundingClientRect();
+  if (!ролик.videoWidth || !ролик.videoHeight || !м.width || !м.height) return;
+  var уРолика = ролик.videoWidth / ролик.videoHeight;
+  var уМеста  = м.width / м.height;
+  var разница = Math.abs(уРолика - уМеста) / уМеста;
+  кадр.classList.toggle('заполнить', разница <= ПОРОГ_ЗАПОЛНЕНИЯ);
+}
+
+/* Повернули телефон - место сменило форму, и ответ может стать
+   другим. Пересчитываем все подготовленные кадры разом. */
+window.addEventListener('resize', function () {
+  [].slice.call(полоса.querySelectorAll('.кадр')).forEach(подогнать);
+});
+
 /* ── подготовка кадра: адреса встают на место ────────────────────── */
 function готовить(кадр) {
   if (кадр._готов) return;
@@ -1413,6 +1490,11 @@ function готовить(кадр) {
     if (ролик.dataset.заставка) ролик.poster = CW.файл(ролик.dataset.заставка);
     if (ролик.dataset.ссылка) ролик.src = CW.файл(ролик.dataset.ссылка) + '#t=0.001';
     ролик.preload = 'metadata';
+    /* Форму ролика браузер узнаёт только из метаданных, поэтому
+       подгоняем, когда они пришли, и ещё раз при повороте телефона:
+       место меняет форму вместе с экраном. */
+    ролик.addEventListener('loadedmetadata', function () { подогнать(кадр); });
+    подогнать(кадр);
     /* ── ПОКА КАДРА НЕТ, НА ЕГО МЕСТЕ НЕ ЧЁРНОТА ──
        v=614. У записи без обложки показывать нечего, пока браузер не
        разберёт начало ролика. Раньше там стоял чёрный прямоугольник —
