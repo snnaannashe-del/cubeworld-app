@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261203-681">
-<link rel="stylesheet" href="shared/style.css?v=20261203-681">
-<link rel="stylesheet" href="shared/window.css?v=20261203-681">
-<link rel="stylesheet" href="shared/account.css?v=20261203-681">
-<script src="shared/theme.js?v=20261203-681"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261203-681">
+<link rel="icon" href="icons/favicon.svg?v=20261203-682">
+<link rel="stylesheet" href="shared/style.css?v=20261203-682">
+<link rel="stylesheet" href="shared/window.css?v=20261203-682">
+<link rel="stylesheet" href="shared/account.css?v=20261203-682">
+<script src="shared/theme.js?v=20261203-682"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261203-682">
 <!--
   ЛЕНТА.
 
@@ -267,12 +267,26 @@
   display:flex; align-items:center; justify-content:center;
 }
 .кадр.спрятан{ display:none; }
-.кадр video{ width:100%; height:100%; object-fit:cover; display:block; }
+/* ── РОЛИК ПОКАЗЫВАЕМ ЦЕЛИКОМ, НИЧЕГО НЕ ОБРЕЗАЯ ──
+   v=682. Здесь стояло object-fit: cover, то есть «заполнить кадр, а
+   что не влезло — отрезать». Экран телефона выше, чем 9:16, и ровно
+   снятый ролик 9:16 терял полоски слева и справа: Анна выложила своё
+   видео и увидела подрезанный кадр.
+
+   Снимок в ленте так не обрезается с самого начала (.снимок ниже:
+   «сам снимок целиком — ничего не режем»), и у ролика теперь то же
+   правило. Пустое место по краям закрывает размытая подложка из
+   обложки — тот же приём, что у снимка, поэтому чёрных полей не
+   видно. */
+.кадр video{ width:100%; height:100%; object-fit:contain; display:block;
+  position:relative; z-index:1; }
 /* v=614: пока первого кадра нет (у записи нет обложки), на его месте
    мягко мерцает тот же серый, что и везде в программе, — не чёрная
    дыра, по которой непонятно, сломано оно или грузится. */
 .кадр.ждёт-кадра::after{
-  content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
+  /* v=682: слой стоит ВЫШЕ самого ролика (у того теперь z-index 1),
+     иначе мерцание оказалось бы под ним и его не было бы видно. */
+  content:''; position:absolute; inset:0; z-index:2; pointer-events:none;
   background:linear-gradient(100deg,
     #0d1018 28%, rgba(148,163,184,.14) 46%, #0d1018 64%);
   background-size:300% 100%;
@@ -423,13 +437,12 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 .дело .счёт{ font-size:0.7333rem; font-weight:700; color:rgba(255,255,255,.92);
   text-shadow:0 1px 3px rgba(0,0,0,.6); min-height:13px; }
 .дело:hover .зн{ transform:scale(1.08); }
-/* Глазок стоит в том же ряду, но он не кнопка: ни нажатия, ни отклика
-   на наведение. Линия у него тоньше остальных и цвет приглушён, чтобы
-   он читался как подпись, а не как четвёртое действие. */
-.дело.глазок{ cursor:default; }
-.дело.глазок:hover .зн{ transform:none; }
-.дело.глазок .зн{ color:rgba(255,255,255,.82); }
-.дело.глазок .зн svg{ width:25px; height:25px; stroke-width:2.2; }
+/* ── ГЛАЗКА В ЭТОМ РЯДУ НЕТ ──
+   v=682. Он тут стоял с v=672 и Анна попросила его убрать: ряд справа
+   это «что сделать с записью», а просмотры делать нечего. Теперь
+   число живёт там, где на него смотрят нарочно, — на клетке в
+   портфолио (windows/profile.html). Считаться просмотр не перестал:
+   это делает POST /feed/{номер}/view ниже, и он остался. */
 /* ── СДЕЛАННОЕ ГОРИТ ОДНИМ ЦВЕТОМ ──
    Синий у стрелки был единственным цветом в этом ряду, и он читался
    как «это уже твоё». Теперь так же горит сердце, когда лайк
@@ -504,20 +517,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261203-681"></script>
-<script src="shared/ui.js?v=20261203-681"></script>
-<script src="shared/смайлы.js?v=20261203-681"></script>
-<script src="shared/лица.js?v=20261203-681"></script>
-<script src="shared/эфир.js?v=20261203-681"></script>
-<script src="shared/icons.js?v=20261203-681"></script>
-<script src="shared/window.js?v=20261203-681"></script>
-<script src="shared/без-копий.js?v=20261203-681"></script>
-<script src="shared/time.js?v=20261203-681"></script>
-<script src="shared/auth.js?v=20261203-681"></script>
-<script src="shared/lang.js?v=20261203-681"></script>
-<script src="shared/account.js?v=20261203-681"></script>
-<script src="shared/shell.js?v=20261203-681"></script>
-<script src="shared/shelf.js?v=20261203-681"></script>
+<script src="shared/api.js?v=20261203-682"></script>
+<script src="shared/ui.js?v=20261203-682"></script>
+<script src="shared/смайлы.js?v=20261203-682"></script>
+<script src="shared/лица.js?v=20261203-682"></script>
+<script src="shared/эфир.js?v=20261203-682"></script>
+<script src="shared/icons.js?v=20261203-682"></script>
+<script src="shared/window.js?v=20261203-682"></script>
+<script src="shared/без-копий.js?v=20261203-682"></script>
+<script src="shared/time.js?v=20261203-682"></script>
+<script src="shared/auth.js?v=20261203-682"></script>
+<script src="shared/lang.js?v=20261203-682"></script>
+<script src="shared/account.js?v=20261203-682"></script>
+<script src="shared/shell.js?v=20261203-682"></script>
+<script src="shared/shelf.js?v=20261203-682"></script>
 <script>
 'use strict';
 
@@ -1265,7 +1278,6 @@ function сделатьКадр(п) {
                 п.comment_count || 0)
     +     дело('сердце', 'сердце' + (п.liked ? ' горит' : ''), п.likes || 0)
     +     дело('поделиться', 'поделиться', '')
-    +     глазок(п)
     +   '</div>'
     + '</div>';
 
@@ -1429,22 +1441,6 @@ function дело(знак, класс, счёт) {
        + '</button>';
 }
 
-/* ── ГЛАЗОК: СКОЛЬКО РАЗ ЗАПИСЬ ПОСМОТРЕЛИ ──
-   Сервер считал просмотры с самого начала и отдавал их в view_count, а
-   на экране их не было нигде: число жило только внутри подсчёта очков
-   для вкладки «Рек». У историй глазок был, у эфира был, у ленты нет.
-
-   Это НЕ кнопка, и сделана она не кнопкой нарочно: нажимать тут нечего,
-   а кнопка, которая ничего не делает, человека обманывает. Поэтому div,
-   и в голосовые команды он не попадает. */
-function глазок(п) {
-  var н = Number(п.view_count || п.views || 0);
-  return '<div class="дело глазок">'
-       + '<span class="зн">' + CW.значок('глаз') + '</span>'
-       + '<span class="счёт">' + CW.безопасно(кругло(н)) + '</span>'
-       + '</div>';
-}
-
 function теги(п) {
   var т = CW.теги(п.tags);
   if (!т.length) return '';
@@ -1501,7 +1497,15 @@ function медиа(п) {
     if (н) return '<div class="ютуб" data-ютуб="' + н[1] + '"></div>';
   }
 
-  return '<video playsinline webkit-playsinline loop preload="none"'
+  /* Подложка под ролик — та же, что под снимком: его собственная
+     обложка, размытая и притушенная. Ролик стоит поверх неё целиком,
+     и по краям, где он уже кончился, видно размытое продолжение, а
+     не чёрные поля. Обложки нет — остаётся чёрный фон кадра, как
+     раньше. */
+  return (заставка
+            ? '<div class="снимок-фон" data-фон="' + CW.безопасно(заставка) + '"></div>'
+            : '')
+       + '<video playsinline webkit-playsinline loop preload="none"'
        + (плейлист ? ' data-плейлист="' + CW.безопасно(плейлист) + '"'
                    : ' data-ссылка="' + CW.безопасно(ссылка) + '"')
        + (заставка ? ' data-заставка="' + CW.безопасно(заставка) + '"' : '')
@@ -1700,19 +1704,15 @@ function встал(кадр) {
     }
   }
 
-  /* просмотр — через три секунды и один раз */
+  /* ── ПРОСМОТР: ЧЕРЕЗ ТРИ СЕКУНДЫ И ОДИН РАЗ ──
+     Число на кадре больше не показывается (v=682, см. ряд «.дела»
+     выше), но считать его мы не перестали: оно нужно в портфолио и в
+     подсчёте очков вкладки «Рек». Что ответил сервер, здесь больше
+     не разбираем: рисовать стало нечего. */
   if (!С.видели[номер]) {
     С.часы[номер] = setTimeout(function () {
       С.видели[номер] = 1;
       CW.спросить('/feed/' + номер + '/view', { способ: 'POST', тихо: true })
-        .then(function (о) {
-          /* Сервер отвечает тем, сколько стало. Перерисовываем глазок
-             этой записи: иначе своё же засчитанное появится только
-             после перезагрузки ленты. */
-          if (!о || о.views == null) return;
-          var г = кадр.querySelector('.дело.глазок .счёт');
-          if (г) г.textContent = кругло(о.views);
-        })
         .catch(function () { /* не сочлось — не беда, число живёт на сервере */ });
     }, 3000);
   }

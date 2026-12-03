@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261203-681">
-<link rel="stylesheet" href="../shared/style.css?v=20261203-681">
-<link rel="stylesheet" href="../shared/window.css?v=20261203-681">
-<link rel="stylesheet" href="../shared/account.css?v=20261203-681">
-<script src="../shared/theme.js?v=20261203-681"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261203-681">
+<link rel="icon" href="../icons/favicon.svg?v=20261203-682">
+<link rel="stylesheet" href="../shared/style.css?v=20261203-682">
+<link rel="stylesheet" href="../shared/window.css?v=20261203-682">
+<link rel="stylesheet" href="../shared/account.css?v=20261203-682">
+<script src="../shared/theme.js?v=20261203-682"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261203-682">
 <!--
   ПРОФИЛЬ: два окна.
 
@@ -341,20 +341,20 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261203-681"></script>
-<script src="../shared/ui.js?v=20261203-681"></script>
-<script src="../shared/смайлы.js?v=20261203-681"></script>
-<script src="../shared/лица.js?v=20261203-681"></script>
-<script src="../shared/эфир.js?v=20261203-681"></script>
-<script src="../shared/icons.js?v=20261203-681"></script>
-<script src="../shared/window.js?v=20261203-681"></script>
-<script src="../shared/продавец.js?v=20261203-681"></script>
-<script src="../shared/без-копий.js?v=20261203-681"></script>
-<script src="../shared/time.js?v=20261203-681"></script>
-<script src="../shared/auth.js?v=20261203-681"></script>
-<script src="../shared/lang.js?v=20261203-681"></script>
-<script src="../shared/account.js?v=20261203-681"></script>
-<script src="../shared/shell.js?v=20261203-681"></script>
+<script src="../shared/api.js?v=20261203-682"></script>
+<script src="../shared/ui.js?v=20261203-682"></script>
+<script src="../shared/смайлы.js?v=20261203-682"></script>
+<script src="../shared/лица.js?v=20261203-682"></script>
+<script src="../shared/эфир.js?v=20261203-682"></script>
+<script src="../shared/icons.js?v=20261203-682"></script>
+<script src="../shared/window.js?v=20261203-682"></script>
+<script src="../shared/продавец.js?v=20261203-682"></script>
+<script src="../shared/без-копий.js?v=20261203-682"></script>
+<script src="../shared/time.js?v=20261203-682"></script>
+<script src="../shared/auth.js?v=20261203-682"></script>
+<script src="../shared/lang.js?v=20261203-682"></script>
+<script src="../shared/account.js?v=20261203-682"></script>
+<script src="../shared/shell.js?v=20261203-682"></script>
 <script>
 'use strict';
 
@@ -1018,15 +1018,43 @@ function нарисоватьСетку() {
       return;
     }
 
+    /* ── НА КЛЕТКЕ ВИДНО, ЧТО ЭТО ЗА ЗАПИСЬ ──
+       v=682. Клетка брала только готовую картинку, и у шортса без
+       обложки на её месте стояла серая плашка с куском описания. Анна
+       прислала снимок: «там чего то нету картинки видео».
+
+       Порядок такой же, как в ленте:
+         1. привью, выбранное при создании (poster_url / image_url),
+         2. первый кадр самого ролика,
+         3. и только если нет ни ролика, ни картинки — слова.
+
+       Первый кадр берёт сам браузер: ему довольно метаданных и метки
+       #t=0.1 в адресе. Десятую долю секунды, а не нулевую, берём по
+       той же причине, что и в окне записи: у многих роликов самый
+       первый кадр чёрный. */
     var снимок = з.poster_url || з.image_url || з.file_url || '';
-    к.innerHTML = снимок
-      ? '<img loading="lazy" alt="" src="' + CW.безопасно(CW.файл(снимок)) + '">'
-      : '<span class="нет">' + CW.безопасно(
-          (з.title || з.description || Т('Без названия')).slice(0, 60)) + '</span>';
-    if (з.view_count) {
-      к.innerHTML += '<span class="смотры">' + зн('глазок', 11) + ' '
-                   + кругло(з.view_count) + '</span>';
+    var ролик  = з.video_url || з.hls_url || '';
+    if (снимок) {
+      к.innerHTML = '<img loading="lazy" alt="" src="'
+                  + CW.безопасно(CW.файл(снимок)) + '">';
+    } else if (ролик && !/youtu/i.test(ролик)) {
+      к.innerHTML = '<video muted playsinline preload="metadata" src="'
+                  + CW.безопасно(CW.файл(ролик)) + '#t=0.1"></video>';
+    } else {
+      к.innerHTML = '<span class="нет">' + CW.безопасно(
+        (з.title || з.description || Т('Без названия')).slice(0, 60)) + '</span>';
     }
+    /* ── ГЛАЗОК С ПРОСМОТРАМИ ──
+       v=682. Он переехал сюда из ленты: там он стоял в ряду действий
+       справа, где ему не место, а здесь человек смотрит на свои
+       записи нарочно и число ему как раз нужно.
+
+       Показываем ВСЕГДА, даже ноль. Прежде стояло «если просмотры
+       есть»: у свежей записи глазка не было вовсе, и выходило, будто
+       просмотры показываются не у всех. */
+    к.innerHTML += '<span class="смотры">' + зн('глаз', 11) + ' '
+                 + CW.безопасно(кругло(Number(з.view_count || з.views || 0)))
+                 + '</span>';
     к.onclick = function () { CW.уйти(CW.раздел('feed') + '?post=' + з.id); };
     сетка.appendChild(к);
   });
