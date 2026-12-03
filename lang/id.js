@@ -3454,4 +3454,5 @@ CW.словарь('id', {
   'Эфир закончен': 'Siaran sudah berakhir',
   '{имя} теперь в эфире': '{имя} bergabung ke siaran',
   'Показать крупно': 'Tampilkan besar',
+  'Нажми на кадр, чтобы включить звук': 'Ketuk gambar untuk menyalakan suara',
 });

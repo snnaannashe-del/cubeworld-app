@@ -3454,4 +3454,5 @@ CW.словарь('fi', {
   'Эфир закончен': 'Lähetys on päättynyt',
   '{имя} теперь в эфире': '{имя} liittyi lähetykseen',
   'Показать крупно': 'Näytä suurena',
+  'Нажми на кадр, чтобы включить звук': 'Napauta kuvaa ottaaksesi äänen käyttöön',
 });

@@ -3454,4 +3454,5 @@ CW.словарь('nl', {
   'Эфир закончен': 'De livestream is afgelopen',
   '{имя} теперь в эфире': '{имя} doet nu mee aan de stream',
   'Показать крупно': 'Groot weergeven',
+  'Нажми на кадр, чтобы включить звук': 'Tik op het beeld om het geluid aan te zetten',
 });

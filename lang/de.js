@@ -3463,4 +3463,5 @@ CW.словарь('de', {
   'Эфир закончен': 'Der Livestream ist beendet',
   '{имя} теперь в эфире': '{имя} ist jetzt im Stream',
   'Показать крупно': 'Groß anzeigen',
+  'Нажми на кадр, чтобы включить звук': 'Tippe auf das Bild, um den Ton einzuschalten',
 });

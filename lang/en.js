@@ -3568,4 +3568,5 @@ CW.словарь('en', {
   'Эфир закончен': 'The stream has ended',
   '{имя} теперь в эфире': '{имя} joined the stream',
   'Показать крупно': 'Show large',
+  'Нажми на кадр, чтобы включить звук': 'Tap the picture to turn on sound',
 });

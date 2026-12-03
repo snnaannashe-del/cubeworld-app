@@ -3454,4 +3454,5 @@ CW.словарь('hu', {
   'Эфир закончен': 'Az adás véget ért',
   '{имя} теперь в эфире': '{имя} csatlakozott az adáshoz',
   'Показать крупно': 'Megjelenítés nagyban',
+  'Нажми на кадр, чтобы включить звук': 'Koppints a képre a hang bekapcsolásához',
 });

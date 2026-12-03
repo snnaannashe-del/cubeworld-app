@@ -3454,4 +3454,5 @@ CW.словарь('nb', {
   'Эфир закончен': 'Sendingen er slutt',
   '{имя} теперь в эфире': '{имя} ble med i sendingen',
   'Показать крупно': 'Vis stort',
+  'Нажми на кадр, чтобы включить звук': 'Trykk på bildet for å slå på lyden',
 });

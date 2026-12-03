@@ -3454,4 +3454,5 @@ CW.словарь('ro', {
   'Эфир закончен': 'Transmisiunea s-a încheiat',
   '{имя} теперь в эфире': '{имя} s-a alăturat transmisiunii',
   'Показать крупно': 'Afișează mare',
+  'Нажми на кадр, чтобы включить звук': 'Atinge imaginea pentru a porni sunetul',
 });

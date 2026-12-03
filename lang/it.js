@@ -3454,4 +3454,5 @@ CW.словарь('it', {
   'Эфир закончен': 'La diretta è finita',
   '{имя} теперь в эфире': '{имя} è entrato nella diretta',
   'Показать крупно': 'Mostra in grande',
+  'Нажми на кадр, чтобы включить звук': 'Tocca l’immagine per attivare l’audio',
 });
