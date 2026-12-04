@@ -3569,4 +3569,8 @@ CW.словарь('en', {
   '{имя} теперь в эфире': '{имя} joined the stream',
   'Показать крупно': 'Show large',
   'Нажми на кадр, чтобы включить звук': 'Tap the picture to turn on sound',
+  'Поставить сердце': 'Send a heart',
+  'Видео идёт зрителям через посредника': 'Video reaches viewers through the media server',
+  'Зрители видят кадр: посредник не подхватил': 'Viewers see a still frame: the media server did not pick it up',
+  'Как идёт эфир': 'How the stream is going',
 });

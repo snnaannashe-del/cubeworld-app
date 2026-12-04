@@ -3455,4 +3455,8 @@ CW.словарь('nb', {
   '{имя} теперь в эфире': '{имя} ble med i sendingen',
   'Показать крупно': 'Vis stort',
   'Нажми на кадр, чтобы включить звук': 'Trykk på bildet for å slå på lyden',
+  'Поставить сердце': 'Send et hjerte',
+  'Видео идёт зрителям через посредника': 'Videoen når seerne via mellomleddet',
+  'Зрители видят кадр: посредник не подхватил': 'Seerne ser et stillbilde: mellomleddet tok ikke over',
+  'Как идёт эфир': 'Hvordan sendingen går',
 });

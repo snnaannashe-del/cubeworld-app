@@ -3455,4 +3455,8 @@ CW.словарь('sv', {
   '{имя} теперь в эфире': '{имя} gick med i sändningen',
   'Показать крупно': 'Visa stort',
   'Нажми на кадр, чтобы включить звук': 'Tryck på bilden för att slå på ljudet',
+  'Поставить сердце': 'Skicka ett hjärta',
+  'Видео идёт зрителям через посредника': 'Videon når tittarna via mellanservern',
+  'Зрители видят кадр: посредник не подхватил': 'Tittarna ser en stillbild: mellanservern tog inte över',
+  'Как идёт эфир': 'Hur sändningen går',
 });

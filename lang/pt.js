@@ -3458,4 +3458,8 @@ CW.словарь('pt', {
   '{имя} теперь в эфире': '{имя} entrou na transmissão',
   'Показать крупно': 'Ver em grande',
   'Нажми на кадр, чтобы включить звук': 'Toca na imagem para ligar o som',
+  'Поставить сердце': 'Enviar um coração',
+  'Видео идёт зрителям через посредника': 'O vídeo chega aos espectadores pelo servidor intermédio',
+  'Зрители видят кадр: посредник не подхватил': 'Os espectadores veem uma imagem fixa: o servidor intermédio não assumiu',
+  'Как идёт эфир': 'Como vai a transmissão',
 });

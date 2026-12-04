@@ -3455,4 +3455,8 @@ CW.словарь('fi', {
   '{имя} теперь в эфире': '{имя} liittyi lähetykseen',
   'Показать крупно': 'Näytä suurena',
   'Нажми на кадр, чтобы включить звук': 'Napauta kuvaa ottaaksesi äänen käyttöön',
+  'Поставить сердце': 'Lähetä sydän',
+  'Видео идёт зрителям через посредника': 'Video kulkee katsojille välityspalvelimen kautta',
+  'Зрители видят кадр: посредник не подхватил': 'Katsojat näkevät pysäytyskuvan: välityspalvelin ei ottanut vastaan',
+  'Как идёт эфир': 'Miten lähetys sujuu',
 });

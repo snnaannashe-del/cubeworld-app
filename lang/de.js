@@ -3464,4 +3464,8 @@ CW.словарь('de', {
   '{имя} теперь в эфире': '{имя} ist jetzt im Stream',
   'Показать крупно': 'Groß anzeigen',
   'Нажми на кадр, чтобы включить звук': 'Tippe auf das Bild, um den Ton einzuschalten',
+  'Поставить сердце': 'Herz senden',
+  'Видео идёт зрителям через посредника': 'Das Video erreicht die Zuschauer über den Vermittler',
+  'Зрители видят кадр: посредник не подхватил': 'Zuschauer sehen ein Standbild: der Vermittler hat nicht übernommen',
+  'Как идёт эфир': 'Wie läuft der Stream',
 });

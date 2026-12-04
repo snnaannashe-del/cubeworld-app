@@ -3455,4 +3455,8 @@ CW.словарь('hu', {
   '{имя} теперь в эфире': '{имя} csatlakozott az adáshoz',
   'Показать крупно': 'Megjelenítés nagyban',
   'Нажми на кадр, чтобы включить звук': 'Koppints a képre a hang bekapcsolásához',
+  'Поставить сердце': 'Szív küldése',
+  'Видео идёт зрителям через посредника': 'A videó közvetítőn át jut a nézőkhöz',
+  'Зрители видят кадр: посредник не подхватил': 'A nézők állóképet látnak: a közvetítő nem vette át az adást',
+  'Как идёт эфир': 'Hogy megy az adás',
 });

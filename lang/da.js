@@ -3455,4 +3455,8 @@ CW.словарь('da', {
   '{имя} теперь в эфире': '{имя} er kommet med i streamen',
   'Показать крупно': 'Vis stort',
   'Нажми на кадр, чтобы включить звук': 'Tryk på billedet for at slå lyd til',
+  'Поставить сердце': 'Send et hjerte',
+  'Видео идёт зрителям через посредника': 'Videoen når seerne via mellemleddet',
+  'Зрители видят кадр: посредник не подхватил': 'Seerne ser et stillbillede: mellemleddet tog ikke over',
+  'Как идёт эфир': 'Hvordan går sendingen',
 });

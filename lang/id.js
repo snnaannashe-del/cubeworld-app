@@ -3455,4 +3455,8 @@ CW.словарь('id', {
   '{имя} теперь в эфире': '{имя} bergabung ke siaran',
   'Показать крупно': 'Tampilkan besar',
   'Нажми на кадр, чтобы включить звук': 'Ketuk gambar untuk menyalakan suara',
+  'Поставить сердце': 'Kirim hati',
+  'Видео идёт зрителям через посредника': 'Video sampai ke penonton lewat server perantara',
+  'Зрители видят кадр: посредник не подхватил': 'Penonton melihat gambar diam: server perantara tidak mengambilnya',
+  'Как идёт эфир': 'Bagaimana siaran berjalan',
 });

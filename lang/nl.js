@@ -3455,4 +3455,8 @@ CW.словарь('nl', {
   '{имя} теперь в эфире': '{имя} doet nu mee aan de stream',
   'Показать крупно': 'Groot weergeven',
   'Нажми на кадр, чтобы включить звук': 'Tik op het beeld om het geluid aan te zetten',
+  'Поставить сердце': 'Stuur een hart',
+  'Видео идёт зрителям через посредника': 'De video bereikt kijkers via de tussenserver',
+  'Зрители видят кадр: посредник не подхватил': 'Kijkers zien een stilstaand beeld: de tussenserver nam het niet over',
+  'Как идёт эфир': 'Hoe de stream loopt',
 });

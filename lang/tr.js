@@ -3455,4 +3455,8 @@ CW.словарь('tr', {
   '{имя} теперь в эфире': '{имя} yayına katıldı',
   'Показать крупно': 'Büyük göster',
   'Нажми на кадр, чтобы включить звук': 'Sesi açmak için görüntüye dokun',
+  'Поставить сердце': 'Kalp gönder',
+  'Видео идёт зрителям через посредника': 'Video izleyicilere aracı sunucu üzerinden ulaşıyor',
+  'Зрители видят кадр: посредник не подхватил': 'İzleyiciler durağan bir kare görüyor: aracı sunucu akışı almadı',
+  'Как идёт эфир': 'Yayın nasıl gidiyor',
 });

@@ -3455,4 +3455,8 @@ CW.словарь('ro', {
   '{имя} теперь в эфире': '{имя} s-a alăturat transmisiunii',
   'Показать крупно': 'Afișează mare',
   'Нажми на кадр, чтобы включить звук': 'Atinge imaginea pentru a porni sunetul',
+  'Поставить сердце': 'Trimite o inimă',
+  'Видео идёт зрителям через посредника': 'Videoclipul ajunge la spectatori prin serverul intermediar',
+  'Зрители видят кадр: посредник не подхватил': 'Spectatorii văd un cadru fix: serverul intermediar nu a preluat',
+  'Как идёт эфир': 'Cum merge transmisiunea',
 });

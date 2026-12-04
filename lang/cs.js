@@ -3455,4 +3455,8 @@ CW.словарь('cs', {
   '{имя} теперь в эфире': '{имя} se připojil k vysílání',
   'Показать крупно': 'Zobrazit zvětšeně',
   'Нажми на кадр, чтобы включить звук': 'Klepni na obraz pro zapnutí zvuku',
+  'Поставить сердце': 'Poslat srdce',
+  'Видео идёт зрителям через посредника': 'Video jde divákům přes prostředníka',
+  'Зрители видят кадр: посредник не подхватил': 'Diváci vidí snímek: prostředník stream nepřevzal',
+  'Как идёт эфир': 'Jak jde vysílání',
 });

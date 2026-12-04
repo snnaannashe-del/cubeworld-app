@@ -3455,4 +3455,8 @@ CW.словарь('it', {
   '{имя} теперь в эфире': '{имя} è entrato nella diretta',
   'Показать крупно': 'Mostra in grande',
   'Нажми на кадр, чтобы включить звук': 'Tocca l’immagine per attivare l’audio',
+  'Поставить сердце': 'Manda un cuore',
+  'Видео идёт зрителям через посредника': 'Il video arriva agli spettatori tramite il server intermedio',
+  'Зрители видят кадр: посредник не подхватил': 'Gli spettatori vedono un fermo immagine: il server non ha preso il flusso',
+  'Как идёт эфир': 'Come va la diretta',
 });
