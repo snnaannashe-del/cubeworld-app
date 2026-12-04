@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261204-697">
-<link rel="stylesheet" href="shared/style.css?v=20261204-697">
-<link rel="stylesheet" href="shared/window.css?v=20261204-697">
-<link rel="stylesheet" href="shared/account.css?v=20261204-697">
-<script src="shared/theme.js?v=20261204-697"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261204-697">
+<link rel="icon" href="icons/favicon.svg?v=20261204-698">
+<link rel="stylesheet" href="shared/style.css?v=20261204-698">
+<link rel="stylesheet" href="shared/window.css?v=20261204-698">
+<link rel="stylesheet" href="shared/account.css?v=20261204-698">
+<script src="shared/theme.js?v=20261204-698"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261204-698">
 <!--
   ЛЕНТА.
 
@@ -159,16 +159,26 @@
      ролик - это весь экран. Снятое этим же телефоном видео садится
      в него точно.
 
-     Краска полосы из глухой стала растяжкой: под ней теперь видео, и
-     глухая плашка отрезала бы у него низ. Вкладки сверху лежали
-     поверх кадра и раньше (.вкладки, position:absolute), их трогать
-     не надо. */
+     Вкладки сверху лежали поверх кадра и раньше (.вкладки,
+     position:absolute), их трогать не надо.
+
+     v=698 · ПОЛОСА СНОВА ГЛУХАЯ. В 683-й краска полосы стала
+     растяжкой от прозрачного к тёмному: под полосой теперь видео, и
+     казалось, что так мягче. Анна сказала об этом дважды:
+
+       «ты еще и нежнее меню сделал полупрозрачным ужасно смотрица»
+       «нижнее меню верхняя часть прозрачная все также, а я говорил
+        вернуть ее»
+
+     Возвращаю ровно то, что было до 683-й: глухой --т-фон и волосяная
+     черта сверху. Черта входит в высоту (box-sizing:border-box в
+     shell.css), поэтому верхний край полосы остаётся на прежнем
+     месте, и шкала под него подогнана. */
   .об-низ, .об-низ.тёмное-пятно{
     position:fixed; left:0; right:0; bottom:0;
-    background:linear-gradient(to top,
-      rgba(1,1,12,.92) 0%, rgba(1,1,12,.72) 55%, rgba(1,1,12,0) 100%);
+    background:var(--т-фон);
     backdrop-filter:none; -webkit-backdrop-filter:none;
-    border-top:none;
+    border-top:1px solid var(--край);
   }
   /* Автор, подпись и кнопки стоят внутри кадра и теперь оказались бы
      под этой полосой. Поднимаем их ровно на её высоту.
@@ -181,8 +191,44 @@
 
      Через «.кадр .жила», а не просто «.жила»: своё правило у шкалы
      стоит в этом же файле НИЖЕ, и при равном весе побеждало бы оно.
-     Та же ловушка, что была у подписи под роликом. */
-  .кадр .жила{ bottom:calc(60px + var(--низ-край)); }
+     Та же ловушка, что была у подписи под роликом.
+
+     v=698 · ПОЧЕМУ МЕЖДУ ШКАЛОЙ И МЕНЮ БЫЛА ЩЕЛЬ. Высота полосы
+     считается как 60 плюс min(8px, низ-край): весь безопасный низ
+     айфона там не нужен, оставлены восемь точек (shell.css, v=523).
+     А я поднял шкалу на 60 плюс ВЕСЬ низ-край. На телефоне Анны это
+     34 точки против восьми, то есть шкала висела на 26 точек выше
+     края полосы. Она это и увидела: «к ней, к её краю, прижималась
+     полоса». Берём ту же мерку, что у самой полосы, слово в слово. */
+  .кадр .жила{ bottom:calc(60px + min(8px, var(--низ-край))); }
+
+  /* ── ПОЛКИ ВНУТРИ КАДРА ТОЖЕ ОСТАНАВЛИВАЮТСЯ У МЕНЮ ──
+     v=698. Анна: «первый комментарий не могу написать, ячейка полем
+     под низом». На снимке видно: полка комментариев выехала, а строка
+     ввода оказалась ПОД нижним меню, и нажать в неё нечем.
+
+     Отчего. Полка стоит внутри кадра (inset:0, прижата к низу), а
+     кадр с 683-й идёт во весь экран, под меню. Значит низ полки, а с
+     ним и поле ввода, всегда оказывается под полосой разделов.
+
+     Поднимаем сам низ полки на высоту полосы - ровно той же меркой,
+     что у самой полосы и у шкалы. Поднимаем подложку, а не поле: так
+     вместе с полем поднимается и затемнение, и полка нигде не
+     наползает на меню.
+
+     Правило только для ленты: в историях и в эфире кадр свой, и
+     нижней полосы над ним нет.
+
+     Подложка «Действий» (CW.лист) краску и место берёт из строки
+     стиля прямо в узле, а строка в узле весомее любого правила -
+     подвинуть её отсюда нечем. Зато сам лист внутри неё стоит по
+     правилу, и поднимаем его. */
+  .кадр > .ок-подложка.вкадре{
+    bottom:calc(60px + min(8px, var(--низ-край)));
+  }
+  .кадр .cw-лист.вкадре{
+    bottom:calc(60px + min(8px, var(--низ-край)));
+  }
 }
 
 /* ── вкладки поверх колонки ──────────────────────────────────────── */
@@ -636,24 +682,48 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
     margin:0; border:none; border-radius:0; }
 }
 
+/* ── ВРЕМЕННАЯ МЕРКА ВЕРХА ──────────────────────────────────────────
+   v=698, и в следующей сборке её здесь не будет.
+
+   Чёрную полосу под часами я гашу с 697-й, а на телефоне Анны она
+   стоит. По снимку видно только одно: полоса ровно в высоту
+   безопасного верха и краска у неё чистый чёрный, а не наш #01010c.
+   Значит красит её не страница. Но чем это доказать, не спросив сам
+   телефон, у меня нечем: ни стенд, ни настольный браузер
+   безопасного верха не имеют вовсе.
+
+   Поэтому лента на телефоне пятнадцать секунд показывает шесть
+   чисел и сама их убирает. Одного снимка хватит, чтобы знать точно,
+   кто красит верх, и больше не гадать.
+
+   Ничего не ловит и ни на что не влияет: pointer-events:none. */
+.мерка{
+  position:fixed; z-index:200; top:0; left:0;
+  padding:3px 6px; pointer-events:none;
+  font:600 10px/1.45 ui-monospace, Menlo, Consolas, monospace;
+  color:#7CFFB2; background:rgba(0,0,0,.72); white-space:pre;
+  border-bottom-right-radius:8px;
+}
+@media (min-width:981px){ .мерка{ display:none; } }
+
 </style>
 </head>
 <body>
 
-<script src="shared/api.js?v=20261204-697"></script>
-<script src="shared/ui.js?v=20261204-697"></script>
-<script src="shared/смайлы.js?v=20261204-697"></script>
-<script src="shared/лица.js?v=20261204-697"></script>
-<script src="shared/эфир.js?v=20261204-697"></script>
-<script src="shared/icons.js?v=20261204-697"></script>
-<script src="shared/window.js?v=20261204-697"></script>
-<script src="shared/без-копий.js?v=20261204-697"></script>
-<script src="shared/time.js?v=20261204-697"></script>
-<script src="shared/auth.js?v=20261204-697"></script>
-<script src="shared/lang.js?v=20261204-697"></script>
-<script src="shared/account.js?v=20261204-697"></script>
-<script src="shared/shell.js?v=20261204-697"></script>
-<script src="shared/shelf.js?v=20261204-697"></script>
+<script src="shared/api.js?v=20261204-698"></script>
+<script src="shared/ui.js?v=20261204-698"></script>
+<script src="shared/смайлы.js?v=20261204-698"></script>
+<script src="shared/лица.js?v=20261204-698"></script>
+<script src="shared/эфир.js?v=20261204-698"></script>
+<script src="shared/icons.js?v=20261204-698"></script>
+<script src="shared/window.js?v=20261204-698"></script>
+<script src="shared/без-копий.js?v=20261204-698"></script>
+<script src="shared/time.js?v=20261204-698"></script>
+<script src="shared/auth.js?v=20261204-698"></script>
+<script src="shared/lang.js?v=20261204-698"></script>
+<script src="shared/account.js?v=20261204-698"></script>
+<script src="shared/shell.js?v=20261204-698"></script>
+<script src="shared/shelf.js?v=20261204-698"></script>
 <script>
 'use strict';
 
@@ -2429,6 +2499,54 @@ function подписатьКадр(кадр, п) {
     }, 120);
   });
   }
+})();
+
+/* ── ВРЕМЕННАЯ МЕРКА ВЕРХА. v=698, уберу в следующей сборке ──────────
+   Шесть чисел, по которым видно, кто красит полосу под часами.
+
+     вверх  env(safe-area-inset-top) в точках. Ноль значит, что айфон
+            не пустил страницу под часы вовсе: полосу рисует он сам,
+            и никакое правило стиля её не уберёт.
+     вниз   env(safe-area-inset-bottom). Он у нас точно не ноль, по
+            нему и видно, что мерки вообще приходят.
+     экран  вся высота экрана телефона.
+     окно   сколько из неё досталось странице.
+     рама   где стоит верх нашей рамы.
+     кадр   где начинается картинка.
+     знак   открыто со значка на столе или во вкладке браузера.
+
+   Меряем env() единственным способом, каким его вообще можно
+   прочитать из кода: ставим пустую коробочку ростом с этот отступ и
+   спрашиваем её высоту. */
+(function мерка() {
+  if (!окноУзкое()) return;
+  function взять(что) {
+    var к = document.createElement('div');
+    к.style.cssText = 'position:fixed;top:0;left:0;width:0;visibility:hidden;'
+                    + 'height:env(' + что + ');';
+    document.body.appendChild(к);
+    var в = Math.round(к.getBoundingClientRect().height);
+    к.remove();
+    return в;
+  }
+  function окноУзкое() { return window.innerWidth <= 980; }
+  setTimeout(function () {
+    var рама = document.querySelector('.об-рама');
+    var кадр = document.querySelector('.кадр');
+    var строка = сделать('div', 'мерка');
+    строка.textContent =
+      'вверх ' + взять('safe-area-inset-top')
+      + '  вниз ' + взять('safe-area-inset-bottom') + '\n'
+      + 'экран ' + (window.screen && window.screen.height || 0)
+      + '  окно ' + window.innerHeight
+      + '  вид ' + Math.round((window.visualViewport || {}).height || 0) + '\n'
+      + 'рама ' + (рама ? Math.round(рама.getBoundingClientRect().top) : '?')
+      + '  кадр ' + (кадр ? Math.round(кадр.getBoundingClientRect().top) : '?')
+      + '  знак ' + (window.matchMedia('(display-mode: standalone)').matches
+                     ? 'да' : 'нет');
+    document.body.appendChild(строка);
+    setTimeout(function () { строка.remove(); }, 15000);
+  }, 1200);
 })();
 
 /* ── мелочь ─────────────────────────────────────────────────────────── */
