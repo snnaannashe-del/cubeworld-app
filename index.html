@@ -17,13 +17,13 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261204-737">
+<link rel="icon" href="icons/favicon.svg?v=20261204-738">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261204-737">
-<link rel="stylesheet" href="shared/window.css?v=20261204-737">
-<link rel="stylesheet" href="shared/lang.css?v=20261204-737">
-<link rel="stylesheet" href="shared/ключ-окно.css?v=20261204-737">
-<script src="shared/theme.js?v=20261204-737"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261204-738">
+<link rel="stylesheet" href="shared/window.css?v=20261204-738">
+<link rel="stylesheet" href="shared/lang.css?v=20261204-738">
+<link rel="stylesheet" href="shared/ключ-окно.css?v=20261204-738">
+<script src="shared/theme.js?v=20261204-738"></script>
 <script>
 /* Завеса. Ставится до первой отрисовки, снимается в самом низу
    страницы, когда слова, цены и счётчики на местах.
@@ -587,20 +587,20 @@ html.наливается .экран{ opacity:0; }
 </div>
 </div>
 
-<script src="shared/api.js?v=20261204-737"></script>
-<script src="shared/ui.js?v=20261204-737"></script>
-<script src="shared/смайлы.js?v=20261204-737"></script>
-<script src="shared/лица.js?v=20261204-737"></script>
-<script src="shared/эфир.js?v=20261204-737"></script>
-<script src="shared/icons.js?v=20261204-737"></script>
-<script src="shared/window.js?v=20261204-737"></script>
-<script src="shared/без-копий.js?v=20261204-737"></script>
-<script src="shared/time.js?v=20261204-737"></script>
-<script src="shared/auth.js?v=20261204-737"></script>
-<script src="shared/words.js?v=20261204-737"></script>
-<script src="shared/небо.js?v=20261204-737"></script>
-<script src="shared/lang.js?v=20261204-737"></script>
-<script src="shared/ключ-окно.js?v=20261204-737"></script>
+<script src="shared/api.js?v=20261204-738"></script>
+<script src="shared/ui.js?v=20261204-738"></script>
+<script src="shared/смайлы.js?v=20261204-738"></script>
+<script src="shared/лица.js?v=20261204-738"></script>
+<script src="shared/эфир.js?v=20261204-738"></script>
+<script src="shared/icons.js?v=20261204-738"></script>
+<script src="shared/window.js?v=20261204-738"></script>
+<script src="shared/без-копий.js?v=20261204-738"></script>
+<script src="shared/time.js?v=20261204-738"></script>
+<script src="shared/auth.js?v=20261204-738"></script>
+<script src="shared/words.js?v=20261204-738"></script>
+<script src="shared/небо.js?v=20261204-738"></script>
+<script src="shared/lang.js?v=20261204-738"></script>
+<script src="shared/ключ-окно.js?v=20261204-738"></script>
 <script>
 'use strict';
 
@@ -675,7 +675,19 @@ function показатьЦены() {
   });
 }
 
-CW.спросить('/plans', { тихо: true, сроком: 12000 }).then(function (д) {
+/* ── ЦЕНЫ ИЗ ЗАПАСА, СВЕЖЕЕ СЛЕДОМ ──────────────────────────────────
+   v=738. Мерено на живом сайте с компьютера Анны: до первой картинки
+   проходило 1612 мс, и два обращения к серверу занимали 1028 и 1412 мс.
+   Цены меняются раз в месяцы, а ждал их человек на каждом открытии.
+
+   «запас» отдаёт вчерашнюю копию НЕМЕДЛЕННО и тут же спрашивает
+   сервер; если ответ другой, «свежее» перерисовывает цены на месте.
+   Сутки это не срок годности, а срок, после которого копию покажут
+   ещё раз: свежее всё равно спрашивается каждый раз. */
+CW.спросить('/plans', { тихо: true, сроком: 12000, запас: 86400,
+  свежее: function (д) {
+    if (д && д.plans) { ТАРИФЫ = д.plans; показатьЦены(); }
+  } }).then(function (д) {
   if (д && д.plans) { ТАРИФЫ = д.plans; показатьЦены(); }
   готов('цены');
 }).catch(function () { готов('цены'); });
@@ -683,13 +695,20 @@ CW.спросить('/plans', { тихо: true, сроком: 12000 }).then(func
 /* ═══════════════════════════════════════════════════════════════════════
    СЧЁТЧИКИ
    ═══════════════════════════════════════════════════════════════════════ */
-CW.спросить('/stats', { тихо: true, сроком: 9000 }).then(function (д) {
+/* Счётчики тоже из запаса: число кубов и людей за ночь не меняется
+   настолько, чтобы ради него держать человека перед пустым местом.
+   Свежее приходит следом и правит цифры на месте. v=738. */
+CW.спросить('/stats', { тихо: true, сроком: 9000, запас: 600,
+  свежее: показатьСчёт }).then(показатьСчёт)
+  .catch(function () {}).then(function () { готов('счёт'); });
+
+function показатьСчёт(д) {
   if (!д) return;
   /* Поля сервера: total_cubes, total_users, online_users. */
   if (д.total_cubes  != null) $('ч-кубов').textContent  = д.total_cubes.toLocaleString('ru');
   if (д.total_users  != null) $('ч-людей').textContent  = д.total_users.toLocaleString('ru');
   if (д.online_users != null) $('ч-онлайн').textContent = д.online_users.toLocaleString('ru');
-}).catch(function () {}).then(function () { готов('счёт'); });
+}
 
 /* ═══════════════════════════════════════════════════════════════════════
    ВХОД ПО КЛЮЧУ
