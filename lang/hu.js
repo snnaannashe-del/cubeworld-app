@@ -3459,4 +3459,5 @@ CW.словарь('hu', {
   'Видео идёт зрителям через посредника': 'A videó közvetítőn át jut a nézőkhöz',
   'Зрители видят кадр: посредник не подхватил': 'A nézők állóképet látnak: a közvetítő nem vette át az adást',
   'Как идёт эфир': 'Hogy megy az adás',
+  'Окно перевода не приехало': 'Az átutalási ablak nem jött be',
 });

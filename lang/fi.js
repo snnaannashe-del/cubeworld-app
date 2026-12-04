@@ -3459,4 +3459,5 @@ CW.словарь('fi', {
   'Видео идёт зрителям через посредника': 'Video kulkee katsojille välityspalvelimen kautta',
   'Зрители видят кадр: посредник не подхватил': 'Katsojat näkevät pysäytyskuvan: välityspalvelin ei ottanut vastaan',
   'Как идёт эфир': 'Miten lähetys sujuu',
+  'Окно перевода не приехало': 'Siirtoikkuna ei latautunut',
 });

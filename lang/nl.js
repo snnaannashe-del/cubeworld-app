@@ -3459,4 +3459,5 @@ CW.словарь('nl', {
   'Видео идёт зрителям через посредника': 'De video bereikt kijkers via de tussenserver',
   'Зрители видят кадр: посредник не подхватил': 'Kijkers zien een stilstaand beeld: de tussenserver nam het niet over',
   'Как идёт эфир': 'Hoe de stream loopt',
+  'Окно перевода не приехало': 'Het overschrijfvenster kwam niet',
 });

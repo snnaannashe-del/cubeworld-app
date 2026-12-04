@@ -3459,4 +3459,5 @@ CW.словарь('id', {
   'Видео идёт зрителям через посредника': 'Video sampai ke penonton lewat server perantara',
   'Зрители видят кадр: посредник не подхватил': 'Penonton melihat gambar diam: server perantara tidak mengambilnya',
   'Как идёт эфир': 'Bagaimana siaran berjalan',
+  'Окно перевода не приехало': 'Jendela transfer tidak termuat',
 });

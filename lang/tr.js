@@ -3459,4 +3459,5 @@ CW.словарь('tr', {
   'Видео идёт зрителям через посредника': 'Video izleyicilere aracı sunucu üzerinden ulaşıyor',
   'Зрители видят кадр: посредник не подхватил': 'İzleyiciler durağan bir kare görüyor: aracı sunucu akışı almadı',
   'Как идёт эфир': 'Yayın nasıl gidiyor',
+  'Окно перевода не приехало': 'Transfer penceresi açılmadı',
 });

@@ -3459,4 +3459,5 @@ CW.словарь('cs', {
   'Видео идёт зрителям через посредника': 'Video jde divákům přes prostředníka',
   'Зрители видят кадр: посредник не подхватил': 'Diváci vidí snímek: prostředník stream nepřevzal',
   'Как идёт эфир': 'Jak jde vysílání',
+  'Окно перевода не приехало': 'Okno převodu nedorazilo',
 });

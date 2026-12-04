@@ -3459,4 +3459,5 @@ CW.словарь('vi', {
   'Видео идёт зрителям через посредника': 'Video đến người xem qua máy chủ trung gian',
   'Зрители видят кадр: посредник не подхватил': 'Người xem thấy ảnh tĩnh: máy chủ trung gian chưa nhận luồng',
   'Как идёт эфир': 'Buổi phát đang thế nào',
+  'Окно перевода не приехало': 'Cửa sổ chuyển tiền không mở được',
 });

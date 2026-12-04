@@ -3462,4 +3462,5 @@ CW.словарь('fr', {
   'Видео идёт зрителям через посредника': 'La vidéo arrive aux spectateurs via le serveur relais',
   'Зрители видят кадр: посредник не подхватил': 'Les spectateurs voient une image fixe : le relais n’a pas pris le flux',
   'Как идёт эфир': 'Comment se passe le direct',
+  'Окно перевода не приехало': 'La fenêtre de transfert n’est pas arrivée',
 });

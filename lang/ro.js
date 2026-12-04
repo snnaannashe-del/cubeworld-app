@@ -3459,4 +3459,5 @@ CW.словарь('ro', {
   'Видео идёт зрителям через посредника': 'Videoclipul ajunge la spectatori prin serverul intermediar',
   'Зрители видят кадр: посредник не подхватил': 'Spectatorii văd un cadru fix: serverul intermediar nu a preluat',
   'Как идёт эфир': 'Cum merge transmisiunea',
+  'Окно перевода не приехало': 'Fereastra de transfer nu s-a încărcat',
 });

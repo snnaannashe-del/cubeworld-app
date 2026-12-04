@@ -3459,4 +3459,5 @@ CW.словарь('nb', {
   'Видео идёт зрителям через посредника': 'Videoen når seerne via mellomleddet',
   'Зрители видят кадр: посредник не подхватил': 'Seerne ser et stillbilde: mellomleddet tok ikke over',
   'Как идёт эфир': 'Hvordan sendingen går',
+  'Окно перевода не приехало': 'Overføringsvinduet kom ikke fram',
 });

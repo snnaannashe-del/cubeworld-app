@@ -3462,4 +3462,5 @@ CW.словарь('pt', {
   'Видео идёт зрителям через посредника': 'O vídeo chega aos espectadores pelo servidor intermédio',
   'Зрители видят кадр: посредник не подхватил': 'Os espectadores veem uma imagem fixa: o servidor intermédio não assumiu',
   'Как идёт эфир': 'Como vai a transmissão',
+  'Окно перевода не приехало': 'A janela de transferência não abriu',
 });
