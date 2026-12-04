@@ -6250,3 +6250,12 @@ canvas.фл-клетка{
 }
 .нп-камера:active{ background:rgba(0,0,0,.7); }
 .нп-слот.есть .нп-камера, .нп-слот.назван .нп-камера{ display:none; }
+
+/* Временная мерка камеры. v=708, в следующей сборке её не будет. */
+.кам-мерка{
+  position:absolute; left:10px; z-index:6; pointer-events:none;
+  top:calc(12px + env(safe-area-inset-top));
+  font:600 10px/1.5 ui-monospace, Menlo, Consolas, monospace;
+  color:#7CFFB2; background:rgba(0,0,0,.6); white-space:pre;
+  padding:4px 7px; border-radius:7px;
+}
