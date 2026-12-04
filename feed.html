@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261204-720">
-<link rel="stylesheet" href="shared/style.css?v=20261204-720">
-<link rel="stylesheet" href="shared/window.css?v=20261204-720">
-<link rel="stylesheet" href="shared/account.css?v=20261204-720">
-<script src="shared/theme.js?v=20261204-720"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261204-720">
+<link rel="icon" href="icons/favicon.svg?v=20261204-721">
+<link rel="stylesheet" href="shared/style.css?v=20261204-721">
+<link rel="stylesheet" href="shared/window.css?v=20261204-721">
+<link rel="stylesheet" href="shared/account.css?v=20261204-721">
+<script src="shared/theme.js?v=20261204-721"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261204-721">
 <!--
   ЛЕНТА.
 
@@ -461,7 +461,10 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
   position:absolute; left:0; right:0; top:0; z-index:2;
   display:flex; align-items:center; gap:10px;
   padding:calc(60px + env(safe-area-inset-top)) 14px 14px;
-  background:linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,0));
+  /* Без затемнения сверху. v=721, просьба Анны: «убери тень вверху у
+     всех карточек». Буквы держит их собственная тень, а не тёмная
+     полоса на четверть кадра. */
+  background:none; text-shadow:0 1px 3px rgba(0,0,0,.75);
 }
 .эф-слайд .эфк-низ{
   position:absolute; left:14px; bottom:calc(96px + var(--низ-край)); z-index:2;
@@ -715,20 +718,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261204-720"></script>
-<script src="shared/ui.js?v=20261204-720"></script>
-<script src="shared/смайлы.js?v=20261204-720"></script>
-<script src="shared/лица.js?v=20261204-720"></script>
-<script src="shared/эфир.js?v=20261204-720"></script>
-<script src="shared/icons.js?v=20261204-720"></script>
-<script src="shared/window.js?v=20261204-720"></script>
-<script src="shared/без-копий.js?v=20261204-720"></script>
-<script src="shared/time.js?v=20261204-720"></script>
-<script src="shared/auth.js?v=20261204-720"></script>
-<script src="shared/lang.js?v=20261204-720"></script>
-<script src="shared/account.js?v=20261204-720"></script>
-<script src="shared/shell.js?v=20261204-720"></script>
-<script src="shared/shelf.js?v=20261204-720"></script>
+<script src="shared/api.js?v=20261204-721"></script>
+<script src="shared/ui.js?v=20261204-721"></script>
+<script src="shared/смайлы.js?v=20261204-721"></script>
+<script src="shared/лица.js?v=20261204-721"></script>
+<script src="shared/эфир.js?v=20261204-721"></script>
+<script src="shared/icons.js?v=20261204-721"></script>
+<script src="shared/window.js?v=20261204-721"></script>
+<script src="shared/без-копий.js?v=20261204-721"></script>
+<script src="shared/time.js?v=20261204-721"></script>
+<script src="shared/auth.js?v=20261204-721"></script>
+<script src="shared/lang.js?v=20261204-721"></script>
+<script src="shared/account.js?v=20261204-721"></script>
+<script src="shared/shell.js?v=20261204-721"></script>
+<script src="shared/shelf.js?v=20261204-721"></script>
 <script>
 'use strict';
 
