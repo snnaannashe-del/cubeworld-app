@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261204-723">
-<link rel="stylesheet" href="shared/style.css?v=20261204-723">
-<link rel="stylesheet" href="shared/window.css?v=20261204-723">
-<link rel="stylesheet" href="shared/account.css?v=20261204-723">
-<script src="shared/theme.js?v=20261204-723"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261204-723">
+<link rel="icon" href="icons/favicon.svg?v=20261204-724">
+<link rel="stylesheet" href="shared/style.css?v=20261204-724">
+<link rel="stylesheet" href="shared/window.css?v=20261204-724">
+<link rel="stylesheet" href="shared/account.css?v=20261204-724">
+<script src="shared/theme.js?v=20261204-724"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261204-724">
 <!--
   ЛЕНТА.
 
@@ -718,20 +718,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261204-723"></script>
-<script src="shared/ui.js?v=20261204-723"></script>
-<script src="shared/смайлы.js?v=20261204-723"></script>
-<script src="shared/лица.js?v=20261204-723"></script>
-<script src="shared/эфир.js?v=20261204-723"></script>
-<script src="shared/icons.js?v=20261204-723"></script>
-<script src="shared/window.js?v=20261204-723"></script>
-<script src="shared/без-копий.js?v=20261204-723"></script>
-<script src="shared/time.js?v=20261204-723"></script>
-<script src="shared/auth.js?v=20261204-723"></script>
-<script src="shared/lang.js?v=20261204-723"></script>
-<script src="shared/account.js?v=20261204-723"></script>
-<script src="shared/shell.js?v=20261204-723"></script>
-<script src="shared/shelf.js?v=20261204-723"></script>
+<script src="shared/api.js?v=20261204-724"></script>
+<script src="shared/ui.js?v=20261204-724"></script>
+<script src="shared/смайлы.js?v=20261204-724"></script>
+<script src="shared/лица.js?v=20261204-724"></script>
+<script src="shared/эфир.js?v=20261204-724"></script>
+<script src="shared/icons.js?v=20261204-724"></script>
+<script src="shared/window.js?v=20261204-724"></script>
+<script src="shared/без-копий.js?v=20261204-724"></script>
+<script src="shared/time.js?v=20261204-724"></script>
+<script src="shared/auth.js?v=20261204-724"></script>
+<script src="shared/lang.js?v=20261204-724"></script>
+<script src="shared/account.js?v=20261204-724"></script>
+<script src="shared/shell.js?v=20261204-724"></script>
+<script src="shared/shelf.js?v=20261204-724"></script>
 <script>
 'use strict';
 
@@ -1350,12 +1350,31 @@ function эфирыПоказать() {
   var сетка = полоса;
 
   var живые = {};
+  var живыхПоряд = 0;
   ЭФИРЫ.forEach(function (э) {
     var ид = String(э.id);
     живые[ид] = true;
     var ч = ЭФИРКАРТЫ[ид];
     if (!ч) { ч = эфирКарточку(э); ЭФИРКАРТЫ[ид] = ч; }
-    сетка.appendChild(ч.узел);         /* заодно расставляет по порядку */
+    /* ── НЕ ПЕРЕСАЖИВАЕМ КАДР, КОТОРЫЙ И ТАК НА МЕСТЕ ────────────────
+       v=724. Анна: «эта рамка вся дёргается целиком, как дёргались
+       когда-то модальные окна».
+
+       Здесь стоял простой appendChild на каждый эфир, каждые десять
+       секунд. Он не «расставляет по порядку» тихо: он ВЫНИМАЕТ узел из
+       разметки и вставляет обратно. Измерено наблюдателем: за
+       пятнадцать секунд кадр с идущим эфиром вынимали один раз.
+
+       А внутри этого кадра живёт окно эфира с играющим видео. Вынуть
+       и вставить обратно узел с <video> значит заново его подключить:
+       картинка моргает, прокрутка прыгает. Раз в десять секунд. Это и
+       есть дёрганье.
+
+       Теперь трогаем узел, только если он и правда стоит не там, где
+       должен. */
+    var где = сетка.children[живыхПоряд];
+    if (где !== ч.узел) сетка.insertBefore(ч.узел, где || null);
+    живыхПоряд++;
     ч.имя.textContent = CW.имяЧеловека(э) || Т('Пользователь');
     ч.назв.textContent = э.title || '';
     ч.глазЧисло.textContent = String(Number(э.viewers || 0));
