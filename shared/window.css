@@ -6288,6 +6288,17 @@ canvas.фл-клетка{
 }
 .кам-вид.тут{ color:#facc15; background:rgba(255,255,255,.12); }
 
+/* Временная мерка эфира у зрителя. v=720: пять строк чисел из самого
+   соединения вместо моих догадок о рывках. Уберу, как станет ясна
+   причина, ровно как убрали зелёную мерку камеры. */
+.эф-мерка{
+  position:absolute; left:10px; z-index:6; pointer-events:none;
+  top:calc(54px + env(safe-area-inset-top));
+  font:600 10px/1.5 ui-monospace, Menlo, Consolas, monospace;
+  color:#7CFFB2; background:rgba(0,0,0,.62); white-space:pre;
+  padding:5px 8px; border-radius:7px;
+}
+
 /* Ряд кратностей стоит над нижним рядом, как у телефона. Кружки, а не
    полоска: так их различает палец, не глядя. v=713.
 
