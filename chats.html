@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261204-714">
-<link rel="stylesheet" href="shared/style.css?v=20261204-714">
-<link rel="stylesheet" href="shared/window.css?v=20261204-714">
-<link rel="stylesheet" href="shared/account.css?v=20261204-714">
-<script src="shared/theme.js?v=20261204-714"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261204-714">
+<link rel="icon" href="icons/favicon.svg?v=20261204-715">
+<link rel="stylesheet" href="shared/style.css?v=20261204-715">
+<link rel="stylesheet" href="shared/window.css?v=20261204-715">
+<link rel="stylesheet" href="shared/account.css?v=20261204-715">
+<script src="shared/theme.js?v=20261204-715"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261204-715">
 <!--
   ЧАТЫ.
 
@@ -233,25 +233,25 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261204-714"></script>
-<script src="shared/ui.js?v=20261204-714"></script>
-<script src="shared/смайлы.js?v=20261204-714"></script>
-<script src="shared/лица.js?v=20261204-714"></script>
-<script src="shared/эфир.js?v=20261204-714"></script>
-<script src="shared/icons.js?v=20261204-714"></script>
-<script src="shared/window.js?v=20261204-714"></script>
-<script src="shared/без-копий.js?v=20261204-714"></script>
-<script src="shared/time.js?v=20261204-714"></script>
-<script src="shared/auth.js?v=20261204-714"></script>
-<script src="shared/lang.js?v=20261204-714"></script>
-<script src="shared/account.js?v=20261204-714"></script>
-<script src="shared/shell.js?v=20261204-714"></script>
-<script src="shared/вложения.js?v=20261204-714"></script>
-<script src="shared/запись-голоса.js?v=20261204-714"></script>
-<script src="shared/кнопки-сообщения.js?v=20261204-714"></script>
-<script src="shared/chat.js?v=20261204-714"></script>
-<script src="shared/shelf.js?v=20261204-714"></script>
-<script src="shared/архив.js?v=20261204-714"></script>
+<script src="shared/api.js?v=20261204-715"></script>
+<script src="shared/ui.js?v=20261204-715"></script>
+<script src="shared/смайлы.js?v=20261204-715"></script>
+<script src="shared/лица.js?v=20261204-715"></script>
+<script src="shared/эфир.js?v=20261204-715"></script>
+<script src="shared/icons.js?v=20261204-715"></script>
+<script src="shared/window.js?v=20261204-715"></script>
+<script src="shared/без-копий.js?v=20261204-715"></script>
+<script src="shared/time.js?v=20261204-715"></script>
+<script src="shared/auth.js?v=20261204-715"></script>
+<script src="shared/lang.js?v=20261204-715"></script>
+<script src="shared/account.js?v=20261204-715"></script>
+<script src="shared/shell.js?v=20261204-715"></script>
+<script src="shared/вложения.js?v=20261204-715"></script>
+<script src="shared/запись-голоса.js?v=20261204-715"></script>
+<script src="shared/кнопки-сообщения.js?v=20261204-715"></script>
+<script src="shared/chat.js?v=20261204-715"></script>
+<script src="shared/shelf.js?v=20261204-715"></script>
+<script src="shared/архив.js?v=20261204-715"></script>
 <script>
 'use strict';
 
@@ -698,19 +698,31 @@ function нарисоватьСторис(куда) {
      сторис, возвращался в чаты и видел ровно то же, что до этого, —
      выглядело так, будто ничего не произошло.
 
-     «+» ведёт сразу в галерею: выбрать снимок или снять на месте.
-     Поле выбора нажимаем здесь, прямо в нажатии человека, — окно
-     сторис приезжает отдельным файлом, и к моменту его загрузки
-     браузер уже не считает нажатие «живым» и галерею не откроет.
-     Телефон на image/*,video/* сам предложит и камеру, и галерею;
-     capture мы не ставим нарочно — он отнимает выбор. */
+     ── ПОЧЕМУ ЗДЕСЬ СПРАШИВАЮТ, А НЕ ВЕДУТ СРАЗУ В ГАЛЕРЕЮ ──
+     v=714. Анна: «я пока проверяю, в истории ты не добавил кнопку
+     камеры нашей, её там нет, нужно добавить».
+
+     И правда не было, хотя в самом окне сторис она стоит с v=707.
+     Дело в том, что досюда это окно не доезжало вовсе: «+» нажимал
+     поле выбора файла НЕМЕДЛЕННО и уводил человека в галерею
+     телефона. Окно сторис открывалось уже потом, с готовым файлом, и
+     кнопку «Камера» в нём никто не видел ни разу.
+
+     Прежнее объяснение («телефон на image/*,video/* сам предложит и
+     камеру») держалось ровно до тех пор, пока своей камеры у нас не
+     было. Теперь она есть, и телефонная даёт мельче и в чужой доле
+     кадра - то самое, с чего всё началось.
+
+     Поэтому спрашиваем: наша камера или галерея. Нажатие на пункт
+     списка это тоже живое нажатие человека, и поле выбора из него
+     открывается так же исправно, как открывалось отсюда. */
   var своя = document.createElement('div');
   своя.className = 'сторис-человек своя';
   var кругСвой = document.createElement('button');
   кругСвой.type = 'button';
   кругСвой.className = 'круг';
   кругСвой.innerHTML = CW.значок('плюс', 16);
-  кругСвой.onclick = function () { полеСторис().click(); };
+  кругСвой.onclick = function (е) { откудаСторис(е.currentTarget); };
   своя.appendChild(кругСвой);
   своя.appendChild(CW.эл('span', 'имя', Т('Моя')));
   куда.appendChild(своя);
@@ -737,7 +749,7 @@ function нарисоватьСторис(куда) {
       ещё.className = 'добавить';
       ещё.title = Т('Добавить ещё');
       ещё.innerHTML = CW.значок('плюс', 11);
-      ещё.onclick = function () { полеСторис().click(); };
+      ещё.onclick = function (е) { откудаСторис(е.currentTarget); };
       своя.appendChild(ещё);
     }
 
@@ -778,6 +790,31 @@ function картинкуВКруг(круг, шт) {
 /* Поле выбора для сторис держим в разметке заранее: созданное по
    нажатию, в части браузеров оно окно выбора не открывает — нажатие
    уже потрачено на создание узла. */
+/* Откуда брать сторис: наша камера или галерея телефона. Слова оба
+   словарные, новых не выдумываю. v=714. */
+function откудаСторис(узел) {
+  CW.лист([
+    { зн: CW.значок('камера', 16), подпись: Т('Камера'),
+      делать: function () {
+        CW.открыть('камера', { потом: function (ф) {
+          if (!ф) return;
+          CW.открыть('create-story', { файл: ф, потом: сторисОбновить });
+        } });
+      } },
+    { зн: CW.значок('картинка', 16), подпись: Т('Фото или видео'),
+      делать: function () { полеСторис().click(); } }
+  ], узел ? { узел: узел } : null);
+}
+
+/* Одно и то же после выкладки, откуда бы файл ни взялся: обновить
+   список и поставить свою историю в кружок сразу, не дожидаясь, пока
+   сосед пришлёт известие. */
+function сторисОбновить() {
+  загрузить();
+  var л = document.getElementById('сторис-лента');
+  if (л) нарисоватьСторис(л);
+}
+
 var полеДляСторис = null;
 function полеСторис() {
   if (полеДляСторис) return полеДляСторис;
@@ -789,13 +826,7 @@ function полеСторис() {
   полеДляСторис.onchange = function () {
     var ф = полеДляСторис.files && полеДляСторис.files[0];
     полеДляСторис.value = '';
-    CW.открыть('create-story', { файл: ф || null, потом: function () {
-      загрузить();
-      /* Своя история должна встать в кружок сразу, а не после того,
-         как сосед пришлёт известие. */
-      var л = document.getElementById('сторис-лента');
-      if (л) нарисоватьСторис(л);
-    } });
+    CW.открыть('create-story', { файл: ф || null, потом: сторисОбновить });
   };
   document.body.appendChild(полеДляСторис);
   return полеДляСторис;
