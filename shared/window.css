@@ -6142,3 +6142,111 @@ canvas.фл-клетка{
 }
 .кр-руками input:focus{ border-color:var(--синий); }
 .кр-руками .уст-кнопка{ margin:0; flex:0 0 auto; width:auto; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   СВОЯ КАМЕРА (modals/камера.js). v=707.
+
+   Анна прислала телеграм рядом с нашим выбором файла: «у нас видео
+   камера плохо показывает, надо как в тг, но сильно не усложнять».
+   Поэтому здесь ровно то, что есть у неё на снимке телеграма, и
+   ничего сверх: видоискатель во весь экран, круглый затвор, слева
+   крестик, справа поворот, под ними «Видео / Фото».
+   ═══════════════════════════════════════════════════════════════════ */
+.кам-окно .ок-окно{
+  background:#000; border:none; border-radius:0;
+  max-width:none; max-height:none; width:100%; height:100%;
+  padding-top:0;
+}
+/* Шапка окна камере не нужна: она съела бы треть видоискателя, а
+   закрывают камеру крестиком внизу. */
+.кам-окно .ок-шапка{ display:none; }
+.кам-окно .ок-тело{ padding:0; overflow:hidden; }
+
+.кам-поле{
+  position:relative; width:100%; height:100%;
+  background:#000; overflow:hidden;
+}
+/* Видоискатель заполняет экран, как в телеграме: доля камеры и доля
+   экрана не совпадают почти никогда, и «вписать» оставляло бы
+   чёрные поля сверху и снизу. Сам СНИМОК при этом берётся целиком,
+   без обрезки: обрезает только показ. */
+.кам-видео{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; display:block; background:#000;
+}
+/* Передняя камера показана зеркально, как у всех. Сохраняется не
+   зеркально, см. снять() в modals/камера.js. */
+.кам-поле.зеркало .кам-видео{ transform:scaleX(-1); }
+
+.кам-строка{
+  position:absolute; left:0; right:0; top:50%; transform:translateY(-50%);
+  text-align:center; color:#fff; font-size:0.9333rem; padding:0 24px;
+  text-shadow:0 1px 3px rgba(0,0,0,.6);
+}
+
+.кам-часы{
+  position:absolute; left:50%; transform:translateX(-50%);
+  top:calc(14px + env(safe-area-inset-top));
+  background:rgba(220,38,38,.92); color:#fff;
+  font-size:0.8rem; font-weight:700; letter-spacing:.04em;
+  padding:4px 12px; border-radius:999px;
+}
+
+/* Нижний ряд и переключатель стоят над полосой жестов телефона. */
+.кам-низ{
+  position:absolute; left:0; right:0;
+  bottom:calc(74px + var(--низ-край));
+  display:flex; align-items:center; justify-content:space-around;
+}
+.кам-сбоку{
+  width:44px; height:44px; border-radius:50%;
+  background:rgba(255,255,255,.14); border:none; color:#fff;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+}
+.кам-сбоку:active{ background:rgba(255,255,255,.26); }
+
+/* Затвор: белый круг под снимок, красный под ролик, квадрат внутри
+   пока идёт запись. Так он и выглядит на снимке Анны. */
+.кам-затвор{
+  width:74px; height:74px; border-radius:50%;
+  background:#fff; border:4px solid rgba(255,255,255,.55);
+  cursor:pointer; padding:0;
+  transition:background .15s ease, border-radius .15s ease;
+}
+.кам-затвор.ролик{ background:#f43f5e; }
+.кам-затвор.пишет{ border-radius:22px; }
+.кам-затвор:disabled{ opacity:.45; cursor:default; }
+
+.кам-выбор{
+  position:absolute; left:50%; transform:translateX(-50%);
+  bottom:calc(22px + var(--низ-край));
+  display:flex; gap:4px; padding:4px;
+  background:rgba(0,0,0,.45); border-radius:999px;
+}
+.кам-вид{
+  border:none; background:none; cursor:pointer;
+  color:rgba(255,255,255,.72); font-size:0.8rem; font-weight:700;
+  letter-spacing:.06em; text-transform:uppercase;
+  padding:7px 16px; border-radius:999px;
+}
+.кам-вид.тут{ color:#facc15; background:rgba(255,255,255,.12); }
+
+/* Кнопка «Камера» под выбором файла: в истории и в посте. v=707. */
+.ст-камера{
+  width:100%; display:flex; align-items:center; justify-content:center;
+  gap:9px; margin:0 0 14px;
+}
+
+/* ── ЗНАЧОК КАМЕРЫ В КЛЕТКЕ ПОСТА ──────────────────────────────────
+   v=707. Стоит в левом верхнем углу, напротив крестика «Убрать» в
+   правом: два угла, два разных дела, спутать трудно. Пока клетка
+   пуста - он виден, занята - прячется, как и всё остальное
+   содержимое клетки под снимком. */
+.нп-камера{
+  position:absolute; top:7px; left:7px; z-index:3;
+  width:24px; height:24px; border-radius:50%; border:none; padding:0;
+  background:rgba(0,0,0,.45); color:#fff; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+}
+.нп-камера:active{ background:rgba(0,0,0,.7); }
+.нп-слот.есть .нп-камера, .нп-слот.назван .нп-камера{ display:none; }
