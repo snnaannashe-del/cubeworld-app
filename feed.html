@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261204-715">
-<link rel="stylesheet" href="shared/style.css?v=20261204-715">
-<link rel="stylesheet" href="shared/window.css?v=20261204-715">
-<link rel="stylesheet" href="shared/account.css?v=20261204-715">
-<script src="shared/theme.js?v=20261204-715"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261204-715">
+<link rel="icon" href="icons/favicon.svg?v=20261204-716">
+<link rel="stylesheet" href="shared/style.css?v=20261204-716">
+<link rel="stylesheet" href="shared/window.css?v=20261204-716">
+<link rel="stylesheet" href="shared/account.css?v=20261204-716">
+<script src="shared/theme.js?v=20261204-716"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261204-716">
 <!--
   ЛЕНТА.
 
@@ -679,20 +679,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261204-715"></script>
-<script src="shared/ui.js?v=20261204-715"></script>
-<script src="shared/смайлы.js?v=20261204-715"></script>
-<script src="shared/лица.js?v=20261204-715"></script>
-<script src="shared/эфир.js?v=20261204-715"></script>
-<script src="shared/icons.js?v=20261204-715"></script>
-<script src="shared/window.js?v=20261204-715"></script>
-<script src="shared/без-копий.js?v=20261204-715"></script>
-<script src="shared/time.js?v=20261204-715"></script>
-<script src="shared/auth.js?v=20261204-715"></script>
-<script src="shared/lang.js?v=20261204-715"></script>
-<script src="shared/account.js?v=20261204-715"></script>
-<script src="shared/shell.js?v=20261204-715"></script>
-<script src="shared/shelf.js?v=20261204-715"></script>
+<script src="shared/api.js?v=20261204-716"></script>
+<script src="shared/ui.js?v=20261204-716"></script>
+<script src="shared/смайлы.js?v=20261204-716"></script>
+<script src="shared/лица.js?v=20261204-716"></script>
+<script src="shared/эфир.js?v=20261204-716"></script>
+<script src="shared/icons.js?v=20261204-716"></script>
+<script src="shared/window.js?v=20261204-716"></script>
+<script src="shared/без-копий.js?v=20261204-716"></script>
+<script src="shared/time.js?v=20261204-716"></script>
+<script src="shared/auth.js?v=20261204-716"></script>
+<script src="shared/lang.js?v=20261204-716"></script>
+<script src="shared/account.js?v=20261204-716"></script>
+<script src="shared/shell.js?v=20261204-716"></script>
+<script src="shared/shelf.js?v=20261204-716"></script>
 <script>
 'use strict';
 
@@ -1333,6 +1333,60 @@ function эфирыПоказать() {
   });
 
   кадрыЭфировВести();
+  эфирыСамиОткрыть();
+}
+
+/* ── ОДНО МЕСТО, А НЕ ДВА ──────────────────────────────────────────
+   v=716. Анна: «непонятно зачем его вообще разворачивать и усложнять,
+   делать 2 разных окна, если я показывал как это в тикток, и тебе
+   надо это окно показывать во время нажатия стримы и чтобы я листал
+   так пользователей».
+
+   Прежде здесь было два места: столбик карточек и отдельное окно
+   эфира, которое из карточки разворачивалось. В тиктоке место одно.
+
+   Теперь окно эфира получает ВЕСЬ список идущих эфиров и своё место в
+   нём, и смахивание внутри окна уводит к соседнему ведущему (листание
+   живёт в modals/live.js). Карточки остаются на своём месте для тех,
+   кто хочет выбрать глазами, но ходить через них больше не обязательно:
+   вкладка открывает первый эфир сама, см. эфирыСамиОткрыть.
+
+   Кадр отдаём вместе со списком: лента уже держит свежий кадр каждого
+   эфира, и сосед встанет картинкой сразу, без чёрного мига. */
+function эфирСписок() {
+  return ЭФИРЫ.map(function (э) {
+    var ч = ЭФИРКАРТЫ[String(э.id)];
+    return { id: Number(э.id),
+             кадр: (ч && ч.кадр && !ч.кадр.hidden) ? (ч.кадр.src || '') : '' };
+  });
+}
+
+function эфирОткрыть(ид) {
+  var список = эфирСписок();
+  var место = 0;
+  for (var i = 0; i < список.length; i++) {
+    if (Number(список[i].id) === Number(ид)) { место = i; break; }
+  }
+  CW.открыть('live', { ид: Number(ид), список: список, место: место,
+                       кадр: (список[место] && список[место].кадр) || '' });
+}
+
+/* ── ВКЛАДКА САМА ОТКРЫВАЕТ ПЕРВЫЙ ЭФИР ──
+   Ровно то, о чём просила Анна: нажал «Стримы» и ты уже внутри.
+
+   Один раз на заход во вкладку, и только если эфиры есть. Иначе
+   человек, закрывший окно, тут же получал бы его обратно и выйти не
+   мог бы вовсе. Ушёл на другую вкладку и вернулся - откроется снова,
+   и это верно: он пришёл смотреть эфиры. */
+var ЭФИРОТКРЫТ = false;
+
+function эфирыСамиОткрыть() {
+  if (ЭФИРОТКРЫТ || С.вкладка !== 'live' || !ЭФИРЫ.length) return;
+  /* Окно эфира уже стоит на экране (человек вернулся на страницу, не
+     закрыв его): второе поверх первого не ставим. */
+  if (document.querySelector('.ок-подложка .эф-кадр')) { ЭФИРОТКРЫТ = true; return; }
+  ЭФИРОТКРЫТ = true;
+  эфирОткрыть(ЭФИРЫ[0].id);
 }
 
 function эфирКарточку(э) {
@@ -1375,7 +1429,7 @@ function эфирКарточку(э) {
   к.appendChild(низ);
 
   var ид = Number(э.id);
-  к.onclick = function () { CW.открыть('live', { ид: ид }); };
+  к.onclick = function () { эфирОткрыть(ид); };
 
   return { узел: к, имя: имя, назв: назв, кадр: кадр, ид: ид,
            глазЧисло: глаз.querySelector('span'),
@@ -1542,7 +1596,8 @@ function сменитьВкладку(имя) {
   /* Подписки нужны только «Для тебя». Если лента не перезагружалась,
      спросить их всё равно надо — внутри стоит защита от повтора. */
   /* Стримы живут своей ручкой и своими часами. */
-  if (имя === 'live') эфирыТянуть(true); else эфирыЧасыСтоп();
+  if (имя === 'live') { ЭФИРОТКРЫТ = false; эфирыТянуть(true); }
+  else эфирыЧасыСтоп();
 }
 
 /* Откуда вкладка берёт записи. «Для тебя» и «Топ» теперь берут одну и
