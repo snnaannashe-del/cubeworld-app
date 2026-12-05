@@ -23,12 +23,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261205-792">
-<link rel="stylesheet" href="shared/style.css?v=20261205-792">
-<link rel="stylesheet" href="shared/window.css?v=20261205-792">
-<link rel="stylesheet" href="shared/account.css?v=20261205-792">
-<script src="shared/theme.js?v=20261205-792"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261205-792">
+<link rel="icon" href="icons/favicon.svg?v=20261205-793">
+<link rel="stylesheet" href="shared/style.css?v=20261205-793">
+<link rel="stylesheet" href="shared/window.css?v=20261205-793">
+<link rel="stylesheet" href="shared/account.css?v=20261205-793">
+<script src="shared/theme.js?v=20261205-793"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261205-793">
 <!--
   ЛЕНТА.
 
@@ -281,6 +281,11 @@
 }
 .птичка.видно{ display:flex; }
 .птичка svg{ width:14px; height:14px; transform:rotate(180deg); }
+/* Крестик показа одного человека: тот же кружок, что у птички, но
+   значок не перевёрнут и сам он чуть крупнее - это выход, а не
+   мелкая подсказка. v=793. */
+.птичка.крест{ width:32px; height:32px; background:rgba(0,0,0,.45); }
+.птичка.крест svg{ width:16px; height:16px; transform:none; }
 
 .вк-поиск{
   display:none; align-items:center; gap:7px; padding:8px 12px;
@@ -724,20 +729,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261205-792"></script>
-<script src="shared/ui.js?v=20261205-792"></script>
-<script src="shared/смайлы.js?v=20261205-792"></script>
-<script src="shared/лица.js?v=20261205-792"></script>
-<script src="shared/эфир.js?v=20261205-792"></script>
-<script src="shared/icons.js?v=20261205-792"></script>
-<script src="shared/window.js?v=20261205-792"></script>
-<script src="shared/без-копий.js?v=20261205-792"></script>
-<script src="shared/time.js?v=20261205-792"></script>
-<script src="shared/auth.js?v=20261205-792"></script>
-<script src="shared/lang.js?v=20261205-792"></script>
-<script src="shared/account.js?v=20261205-792"></script>
-<script src="shared/shell.js?v=20261205-792"></script>
-<script src="shared/shelf.js?v=20261205-792"></script>
+<script src="shared/api.js?v=20261205-793"></script>
+<script src="shared/ui.js?v=20261205-793"></script>
+<script src="shared/смайлы.js?v=20261205-793"></script>
+<script src="shared/лица.js?v=20261205-793"></script>
+<script src="shared/эфир.js?v=20261205-793"></script>
+<script src="shared/icons.js?v=20261205-793"></script>
+<script src="shared/window.js?v=20261205-793"></script>
+<script src="shared/без-копий.js?v=20261205-793"></script>
+<script src="shared/time.js?v=20261205-793"></script>
+<script src="shared/auth.js?v=20261205-793"></script>
+<script src="shared/lang.js?v=20261205-793"></script>
+<script src="shared/account.js?v=20261205-793"></script>
+<script src="shared/shell.js?v=20261205-793"></script>
+<script src="shared/shelf.js?v=20261205-793"></script>
 <script>
 'use strict';
 
@@ -857,7 +862,35 @@ var птичка = сделать('button', 'птичка');
 птичка.title = Т('Показать шапку');
 столб.appendChild(птичка);
 
+/* ── ПОКАЗ ОДНОГО ЧЕЛОВЕКА: ВМЕСТО ШАПКИ КРЕСТИК ──
+   v=793. Анна: «вместо верхнего меню крест справа в углу, который
+   возвращает в портфолио того человека».
+
+   Вкладки «Шортс · Посты · Стримы · Топ» и поиск тут не нужны и
+   мешают: человек пришёл смотреть ролики одного автора, а не
+   перебирать всю ленту. Поэтому в этом показе шапки нет вовсе, а на
+   её месте, там же, где стояла птичка, стоит крестик. Он один и
+   ведёт назад, в портфолио того же человека. */
+var крестик = null;
+if (С.автор) {
+  вкладки.classList.add('спрятаны');
+  вкладки.hidden = true;
+  крестик = сделать('button', 'птичка крест видно');
+  крестик.type = 'button';
+  крестик.innerHTML = CW.значок('крест');
+  крестик.title = Т('Закрыть');
+  крестик.onclick = function () {
+    /* Уводим тем же общим способом, каким ведёт лицо в кадре:
+       CW.вПортфолио. Своё имя довода («?кто=») знает только он, и
+       второго такого места в программе быть не должно. */
+    if (CW.вПортфолио) CW.вПортфолио(С.автор);
+    else CW.уйти(CW.окно('profile') + '?кто=' + encodeURIComponent(С.автор));
+  };
+  столб.appendChild(крестик);
+}
+
 кнСвернуть.onclick = птичка.onclick = function () {
+  if (С.автор) return;          /* тут шапки нет, возвращать нечего */
   var спрятано = вкладки.classList.toggle('спрятаны');
   птичка.classList.toggle('видно', спрятано);
   if (спрятано) закрытьПоиск();
