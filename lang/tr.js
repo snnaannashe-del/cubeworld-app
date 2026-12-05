@@ -351,7 +351,6 @@ CW.словарь('tr', {
 'Отправить': 'Gönder',
 'Отправить CUBE': 'CUBE gönder',
 'Оформление': 'Görünüm',
-'Оформление открыто отдельным окном. Закрой его, чтобы вернуться.': 'Görünüm ayrı bir penceredir. Dönmek için kapat.',
 'Очистить': 'Temizle',
 'Очистить избранное целиком?': 'Kaydedilenler tümüyle temizlensin mi?',
 'Очистить переписку': 'Sohbeti temizle',

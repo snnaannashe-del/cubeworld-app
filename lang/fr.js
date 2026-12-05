@@ -354,7 +354,6 @@ CW.словарь('fr', {
 'Отправить': 'Envoyer',
 'Отправить CUBE': 'Envoyer des CUBE',
 'Оформление': 'Apparence',
-'Оформление открыто отдельным окном. Закрой его, чтобы вернуться.': 'L’apparence est une fenêtre à part. Ferme-la pour revenir.',
 'Очистить': 'Vider',
 'Очистить избранное целиком?': 'Vider complètement les enregistrements ?',
 'Очистить переписку': 'Vider la conversation',

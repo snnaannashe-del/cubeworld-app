@@ -354,7 +354,6 @@ CW.словарь('pt', {
 'Отправить': 'Enviar',
 'Отправить CUBE': 'Enviar CUBE',
 'Оформление': 'Aspeto',
-'Оформление открыто отдельным окном. Закрой его, чтобы вернуться.': 'O aspeto é uma janela à parte. Fecha-a para voltar.',
 'Очистить': 'Esvaziar',
 'Очистить избранное целиком?': 'Esvaziar os guardados por completo?',
 'Очистить переписку': 'Esvaziar a conversa',

@@ -351,7 +351,6 @@ CW.словарь('ro', {
 'Отправить': 'Trimite',
 'Отправить CUBE': 'Trimite CUBE',
 'Оформление': 'Aspect',
-'Оформление открыто отдельным окном. Закрой его, чтобы вернуться.': 'Aspectul e o fereastră separată. Închide-o ca să te întorci.',
 'Очистить': 'Golește',
 'Очистить избранное целиком?': 'Golești complet salvatele?',
 'Очистить переписку': 'Golește conversația',

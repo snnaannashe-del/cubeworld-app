@@ -351,7 +351,6 @@ CW.словарь('id', {
 'Отправить': 'Kirim',
 'Отправить CUBE': 'Kirim CUBE',
 'Оформление': 'Tampilan',
-'Оформление открыто отдельным окном. Закрой его, чтобы вернуться.': 'Tampilan adalah jendela terpisah. Tutup untuk kembali.',
 'Очистить': 'Kosongkan',
 'Очистить избранное целиком?': 'Kosongkan seluruh tersimpan?',
 'Очистить переписку': 'Kosongkan percakapan',

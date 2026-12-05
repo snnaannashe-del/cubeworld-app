@@ -351,7 +351,6 @@ CW.словарь('sv', {
 'Отправить': 'Skicka',
 'Отправить CUBE': 'Skicka CUBE',
 'Оформление': 'Utseende',
-'Оформление открыто отдельным окном. Закрой его, чтобы вернуться.': 'Utseendet är ett eget fönster. Stäng det för att komma tillbaka.',
 'Очистить': 'Rensa',
 'Очистить избранное целиком?': 'Rensa hela sparat?',
 'Очистить переписку': 'Rensa konversationen',

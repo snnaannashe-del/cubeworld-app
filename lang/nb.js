@@ -351,7 +351,6 @@ CW.словарь('nb', {
 'Отправить': 'Send',
 'Отправить CUBE': 'Send CUBE',
 'Оформление': 'Utseende',
-'Оформление открыто отдельным окном. Закрой его, чтобы вернуться.': 'Utseendet er et eget vindu. Lukk det for å komme tilbake.',
 'Очистить': 'Tøm',
 'Очистить избранное целиком?': 'Tømme hele lagrede?',
 'Очистить переписку': 'Tøm samtalen',

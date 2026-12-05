@@ -351,7 +351,6 @@ CW.словарь('fi', {
 'Отправить': 'Lähetä',
 'Отправить CUBE': 'Lähetä CUBE',
 'Оформление': 'Ulkoasu',
-'Оформление открыто отдельным окном. Закрой его, чтобы вернуться.': 'Ulkoasu on oma ikkuna. Sulje se, niin pääset takaisin.',
 'Очистить': 'Tyhjennä',
 'Очистить избранное целиком?': 'Tyhjennetäänkö kaikki tallennetut?',
 'Очистить переписку': 'Tyhjennä keskustelu',

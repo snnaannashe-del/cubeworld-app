@@ -1411,7 +1411,6 @@ CW.словарь('en', {
   'Обои стоят': 'Wallpaper is set',
   'Окна': 'Windows',
   'Осталось {н} дней': '{н} days left',
-  'Оформление открыто отдельным окном. Закрой его, чтобы вернуться.': 'Appearance is a separate window. Close it to go back.',
   'Поиск открыт отдельным окном. Закрой его, чтобы вернуться.': 'Search is a separate window. Close it to go back.',
   'Пока тихо. Новых событий в кубах и наград нет.': 'Quiet so far. No new cube events and no rewards.',
   'Почерк': 'Style',

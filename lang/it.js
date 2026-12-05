@@ -351,7 +351,6 @@ CW.словарь('it', {
 'Отправить': 'Invia',
 'Отправить CUBE': 'Invia CUBE',
 'Оформление': 'Aspetto',
-'Оформление открыто отдельным окном. Закрой его, чтобы вернуться.': 'L’aspetto è una finestra a parte. Chiudila per tornare.',
 'Очистить': 'Svuota',
 'Очистить избранное целиком?': 'Svuotare del tutto i salvati?',
 'Очистить переписку': 'Svuota la conversazione',

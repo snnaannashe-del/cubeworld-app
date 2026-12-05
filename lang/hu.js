@@ -351,7 +351,6 @@ CW.словарь('hu', {
 'Отправить': 'Küldés',
 'Отправить CUBE': 'CUBE küldése',
 'Оформление': 'Megjelenés',
-'Оформление открыто отдельным окном. Закрой его, чтобы вернуться.': 'A megjelenés külön ablak. Zárd be, és visszajutsz.',
 'Очистить': 'Kiürítés',
 'Очистить избранное целиком?': 'Kiürítsük az egész mentettet?',
 'Очистить переписку': 'Beszélgetés kiürítése',

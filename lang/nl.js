@@ -351,7 +351,6 @@ CW.словарь('nl', {
 'Отправить': 'Versturen',
 'Отправить CUBE': 'CUBE versturen',
 'Оформление': 'Vormgeving',
-'Оформление открыто отдельным окном. Закрой его, чтобы вернуться.': 'Vormgeving is een apart venster. Sluit het om terug te gaan.',
 'Очистить': 'Legen',
 'Очистить избранное целиком?': 'Bewaard helemaal legen?',
 'Очистить переписку': 'Gesprek legen',

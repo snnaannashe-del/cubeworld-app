@@ -351,7 +351,6 @@ CW.словарь('cs', {
 'Отправить': 'Odeslat',
 'Отправить CUBE': 'Poslat CUBE',
 'Оформление': 'Vzhled',
-'Оформление открыто отдельным окном. Закрой его, чтобы вернуться.': 'Vzhled je samostatné okno. Zavři ho a vrátíš se.',
 'Очистить': 'Vymazat',
 'Очистить избранное целиком?': 'Vymazat celé uložené?',
 'Очистить переписку': 'Vymazat konverzaci',

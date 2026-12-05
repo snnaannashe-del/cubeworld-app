@@ -358,7 +358,6 @@ CW.словарь('de', {
 'Отправить': 'Senden',
 'Отправить CUBE': 'CUBE senden',
 'Оформление': 'Darstellung',
-'Оформление открыто отдельным окном. Закрой его, чтобы вернуться.': 'Die Darstellung ist ein eigenes Fenster. Schließe es, um zurückzugehen.',
 'Очистить': 'Leeren',
 'Очистить избранное целиком?': 'Gespeichertes komplett leeren?',
 'Очистить переписку': 'Chat leeren',

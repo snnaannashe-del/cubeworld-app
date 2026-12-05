@@ -23,12 +23,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261205-752">
-<link rel="stylesheet" href="../shared/style.css?v=20261205-752">
-<link rel="stylesheet" href="../shared/window.css?v=20261205-752">
-<link rel="stylesheet" href="../shared/account.css?v=20261205-752">
-<script src="../shared/theme.js?v=20261205-752"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261205-752">
+<link rel="icon" href="../icons/favicon.svg?v=20261205-753">
+<link rel="stylesheet" href="../shared/style.css?v=20261205-753">
+<link rel="stylesheet" href="../shared/window.css?v=20261205-753">
+<link rel="stylesheet" href="../shared/account.css?v=20261205-753">
+<script src="../shared/theme.js?v=20261205-753"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261205-753">
 <!--
   ОФОРМЛЕНИЕ — окно поверх программы.
   /home/claude/новое/cubeworld-app/windows/theme.html
@@ -453,21 +453,21 @@ html[data-цена-цвет="свой"] .оф-курс .цена{ color:var(--ц
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261205-752"></script>
-<script src="../shared/ui.js?v=20261205-752"></script>
-<script src="../shared/смайлы.js?v=20261205-752"></script>
-<script src="../shared/лица.js?v=20261205-752"></script>
-<script src="../shared/эфир.js?v=20261205-752"></script>
-<script src="../shared/icons.js?v=20261205-752"></script>
-<script src="../shared/window.js?v=20261205-752"></script>
-<script src="../shared/без-копий.js?v=20261205-752"></script>
-<script src="../shared/time.js?v=20261205-752"></script>
-<script src="../shared/auth.js?v=20261205-752"></script>
-<script src="../shared/lang.js?v=20261205-752"></script>
-<script src="../shared/account.js?v=20261205-752"></script>
-<script src="../shared/shell.js?v=20261205-752"></script>
-<script src="../shared/words.js?v=20261205-752"></script>
-<script src="../shared/голос.js?v=20261205-752"></script>
+<script src="../shared/api.js?v=20261205-753"></script>
+<script src="../shared/ui.js?v=20261205-753"></script>
+<script src="../shared/смайлы.js?v=20261205-753"></script>
+<script src="../shared/лица.js?v=20261205-753"></script>
+<script src="../shared/эфир.js?v=20261205-753"></script>
+<script src="../shared/icons.js?v=20261205-753"></script>
+<script src="../shared/window.js?v=20261205-753"></script>
+<script src="../shared/без-копий.js?v=20261205-753"></script>
+<script src="../shared/time.js?v=20261205-753"></script>
+<script src="../shared/auth.js?v=20261205-753"></script>
+<script src="../shared/lang.js?v=20261205-753"></script>
+<script src="../shared/account.js?v=20261205-753"></script>
+<script src="../shared/shell.js?v=20261205-753"></script>
+<script src="../shared/words.js?v=20261205-753"></script>
+<script src="../shared/голос.js?v=20261205-753"></script>
 <script>
 'use strict';
 
@@ -494,7 +494,10 @@ var О = CW.оформление;
    закроют, и их может быть сколько угодно сразу. */
 var СТВОРКИ = {};
 
-CW.подОкном(место, Т('Оформление открыто отдельным окном. Закрой его, чтобы вернуться.'));
+/* Строки «Оформление открыто отдельным окном» здесь больше нет. v=753,
+   просьба Анны по снимку: в режиме камеры подложка окна прозрачная, и
+   эта строка читалась прямо поверх настроек. Пояснять, что окно это
+   окно, незачем: его и так закрывают крестиком. */
 
 var ОКНО = CW.стойка({
   имя: 'оформление',

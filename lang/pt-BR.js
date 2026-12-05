@@ -83,7 +83,6 @@ CW.словарь('pt-BR', {
 'Нужно имя файла': 'É preciso um nome de arquivo',
 'Определяю, где ты…': 'Descobrindo onde você está…',
 'Оформление': 'Aparência',
-'Оформление открыто отдельным окном. Закрой его, чтобы вернуться.': 'A aparência é uma janela separada. Feche-a para voltar.',
 'Очистить переписку у себя?': 'Esvaziar esta conversa só para você?',
 'Папка не найдена или файлов уже слишком много': 'Pasta não encontrada, ou já há arquivos a mais',
 'Переписка не открылась': 'A conversa não abriu',
