@@ -23,12 +23,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261205-791">
-<link rel="stylesheet" href="shared/style.css?v=20261205-791">
-<link rel="stylesheet" href="shared/window.css?v=20261205-791">
-<link rel="stylesheet" href="shared/account.css?v=20261205-791">
-<script src="shared/theme.js?v=20261205-791"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261205-791">
+<link rel="icon" href="icons/favicon.svg?v=20261205-792">
+<link rel="stylesheet" href="shared/style.css?v=20261205-792">
+<link rel="stylesheet" href="shared/window.css?v=20261205-792">
+<link rel="stylesheet" href="shared/account.css?v=20261205-792">
+<script src="shared/theme.js?v=20261205-792"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261205-792">
 <!--
   ЛЕНТА.
 
@@ -724,20 +724,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261205-791"></script>
-<script src="shared/ui.js?v=20261205-791"></script>
-<script src="shared/смайлы.js?v=20261205-791"></script>
-<script src="shared/лица.js?v=20261205-791"></script>
-<script src="shared/эфир.js?v=20261205-791"></script>
-<script src="shared/icons.js?v=20261205-791"></script>
-<script src="shared/window.js?v=20261205-791"></script>
-<script src="shared/без-копий.js?v=20261205-791"></script>
-<script src="shared/time.js?v=20261205-791"></script>
-<script src="shared/auth.js?v=20261205-791"></script>
-<script src="shared/lang.js?v=20261205-791"></script>
-<script src="shared/account.js?v=20261205-791"></script>
-<script src="shared/shell.js?v=20261205-791"></script>
-<script src="shared/shelf.js?v=20261205-791"></script>
+<script src="shared/api.js?v=20261205-792"></script>
+<script src="shared/ui.js?v=20261205-792"></script>
+<script src="shared/смайлы.js?v=20261205-792"></script>
+<script src="shared/лица.js?v=20261205-792"></script>
+<script src="shared/эфир.js?v=20261205-792"></script>
+<script src="shared/icons.js?v=20261205-792"></script>
+<script src="shared/window.js?v=20261205-792"></script>
+<script src="shared/без-копий.js?v=20261205-792"></script>
+<script src="shared/time.js?v=20261205-792"></script>
+<script src="shared/auth.js?v=20261205-792"></script>
+<script src="shared/lang.js?v=20261205-792"></script>
+<script src="shared/account.js?v=20261205-792"></script>
+<script src="shared/shell.js?v=20261205-792"></script>
+<script src="shared/shelf.js?v=20261205-792"></script>
 <script>
 'use strict';
 
@@ -769,8 +769,26 @@ var ВКЛАДКИ = [
 var ЗА_РАЗ = 30;          /* сколько записей просим у сервера за раз */
 var ДОБОР  = 4;           /* столько лишних страниц разрешаем добрать */
 
+/* ── ЧЕЙ ПОКАЗ ──
+   v=792. Анна: «если я открываю в портфолио у себя или у другого
+   человека, должна быть такая же лента и листаться только с его
+   видео».
+
+   Второго проигрывателя мы заводить не будем: он уже есть здесь, со
+   всеми кнопками, полоской, звуком и разговором. Вместо этого лента
+   умеет показывать записи ОДНОГО человека: портфолио открывает её же
+   с «?автор=номер». Так кнопки, поведение и починки остаются в одном
+   месте на всю программу, а не расходятся двумя копиями. */
+var АВТОР = (function () {
+  try {
+    var в = new URLSearchParams(location.search);
+    return String(в.get('автор') || в.get('author') || '').trim();
+  } catch (е) { return ''; }
+})();
+
 var С = {
   вкладка: вспомнитьВкладку(),
+  автор: АВТОР,
   всё: [],               /* всё, что принесли с сервера */
   сдвиг: 0,
   ещёЕсть: true,
@@ -1069,6 +1087,10 @@ function взятьПервое() {
    разом: его порядок считается по всему, что есть, и догружать туда
    нечего. «Стримы» сюда не заходят вовсе, у них своя ручка. */
 function адресЛенты() {
+  /* Записи одного человека отдаёт своя ручка и отдаёт целиком:
+     страницами её делить незачем, у человека их десятки, а не
+     тысячи. v=792. */
+  if (С.автор) return '/feed/user/' + encodeURIComponent(С.автор);
   if (С.вкладка === 'top') return '/feed?limit=100&offset=0';
   return '/feed?limit=' + ЗА_РАЗ + '&offset=' + С.сдвиг;
 }
@@ -1110,6 +1132,9 @@ function подгрузитьСвежее(д) {
 
 function подгрузить(первый) {
   if (С.грузим || (!первый && !С.ещёЕсть)) return;
+  /* Записи одного человека приезжают одним списком: второй страницы
+     у этой ручки нет. v=792. */
+  if (С.автор && !первый) return;
   С.грузим = true;
 
   /* v=615: первая порция ленты идёт из запаса — кадры встают сразу,
@@ -1128,7 +1153,7 @@ function подгрузить(первый) {
       С.грузим = false;
       С.сбой = false;
       попытка = 0;
-      if (С.вкладка === 'top') С.ещёЕсть = false;
+      if (С.вкладка === 'top' || С.автор) С.ещёЕсть = false;
       else {
         С.сдвиг += ЗА_РАЗ;
         С.ещёЕсть = д.length >= ЗА_РАЗ;
@@ -1164,6 +1189,7 @@ function подгрузить(первый) {
    сервере есть ещё — доберём. Иначе человек видит «Нет постов» при том,
    что посты есть, просто лежат глубже. */
 function добрать(осталосьПопыток) {
+  if (С.автор) return;                  /* всё его уже приехало. v=792 */
   if (осталосьПопыток <= 0 || !С.ещёЕсть || С.грузим) return;
   if (отобранные().length >= 3) return;
   CW.спросить(адресЛенты(), { тихо: true }).then(function (д) {
@@ -1259,6 +1285,9 @@ function возрастЧасов(п) {
 function отобранные() {
   var нужен = (ВКЛАДКИ.filter(function (в) { return в.имя === С.вкладка; })[0] || {}).вид;
   var ряды = С.всё.filter(function (п) {
+    /* Показ одного человека: чужое сюда не попадает, даже если
+       приехало попутно. v=792. */
+    if (С.автор && String(п.user_id || '') !== String(С.автор)) return false;
     if (нужен === 'все') return true;
     return родЗаписи(п) === нужен;
   });
@@ -2668,6 +2697,9 @@ function подписатьКадр(кадр, п) {
   }
 
   function искатьГлубже() {
+  /* В показе одного человека глубже искать негде: его записи приехали
+     все разом, и общая лента сюда не нужна. v=792. */
+  if (С.автор) { CW.сказать(Т('Этой публикации в ленте уже нет')); return; }
   /* Запись может лежать глубже первой страницы — просим сразу сотню. */
   CW.спросить('/feed?limit=100&offset=0', { тихо: true }).then(function (д) {
     if (!Array.isArray(д)) return;

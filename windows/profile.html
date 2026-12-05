@@ -23,12 +23,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261205-791">
-<link rel="stylesheet" href="../shared/style.css?v=20261205-791">
-<link rel="stylesheet" href="../shared/window.css?v=20261205-791">
-<link rel="stylesheet" href="../shared/account.css?v=20261205-791">
-<script src="../shared/theme.js?v=20261205-791"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261205-791">
+<link rel="icon" href="../icons/favicon.svg?v=20261205-792">
+<link rel="stylesheet" href="../shared/style.css?v=20261205-792">
+<link rel="stylesheet" href="../shared/window.css?v=20261205-792">
+<link rel="stylesheet" href="../shared/account.css?v=20261205-792">
+<script src="../shared/theme.js?v=20261205-792"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261205-792">
 <!--
   ПРОФИЛЬ: два окна.
 
@@ -348,20 +348,20 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261205-791"></script>
-<script src="../shared/ui.js?v=20261205-791"></script>
-<script src="../shared/смайлы.js?v=20261205-791"></script>
-<script src="../shared/лица.js?v=20261205-791"></script>
-<script src="../shared/эфир.js?v=20261205-791"></script>
-<script src="../shared/icons.js?v=20261205-791"></script>
-<script src="../shared/window.js?v=20261205-791"></script>
-<script src="../shared/продавец.js?v=20261205-791"></script>
-<script src="../shared/без-копий.js?v=20261205-791"></script>
-<script src="../shared/time.js?v=20261205-791"></script>
-<script src="../shared/auth.js?v=20261205-791"></script>
-<script src="../shared/lang.js?v=20261205-791"></script>
-<script src="../shared/account.js?v=20261205-791"></script>
-<script src="../shared/shell.js?v=20261205-791"></script>
+<script src="../shared/api.js?v=20261205-792"></script>
+<script src="../shared/ui.js?v=20261205-792"></script>
+<script src="../shared/смайлы.js?v=20261205-792"></script>
+<script src="../shared/лица.js?v=20261205-792"></script>
+<script src="../shared/эфир.js?v=20261205-792"></script>
+<script src="../shared/icons.js?v=20261205-792"></script>
+<script src="../shared/window.js?v=20261205-792"></script>
+<script src="../shared/продавец.js?v=20261205-792"></script>
+<script src="../shared/без-копий.js?v=20261205-792"></script>
+<script src="../shared/time.js?v=20261205-792"></script>
+<script src="../shared/auth.js?v=20261205-792"></script>
+<script src="../shared/lang.js?v=20261205-792"></script>
+<script src="../shared/account.js?v=20261205-792"></script>
+<script src="../shared/shell.js?v=20261205-792"></script>
 <script>
 'use strict';
 
@@ -1083,7 +1083,21 @@ function нарисоватьСетку() {
     к.innerHTML += '<span class="смотры">' + зн('глаз', 11) + ' '
                  + CW.безопасно(кругло(Number(з.view_count || з.views || 0)))
                  + '</span>';
-    к.onclick = function () { CW.уйти(CW.раздел('feed') + '?post=' + з.id); };
+    /* ── ОТКРЫВАЕМ ТУ ЖЕ ЛЕНТУ, ТОЛЬКО ЕГО ──
+       v=792. Анна: «если я открываю в портфолио у себя или у другого
+       человека, должна быть такая же лента и листаться только с его
+       видео».
+
+       Второго проигрывателя не заводим: тот, что в ленте, уже умеет
+       всё - полоску, звук, сердце, разговор, «поделиться». Уводим в
+       него же с «?автор=», и лента показывает только этого человека.
+       Кнопки и починки остаются в одном месте на всю программу. */
+    к.onclick = function () {
+      var чей = String(з.user_id || (ЧУЖОЙ ? КТО : (Я.id || '')) || '');
+      CW.уйти(CW.раздел('feed')
+              + (чей ? '?автор=' + encodeURIComponent(чей) + '&post=' : '?post=')
+              + з.id);
+    };
     сетка.appendChild(к);
   });
 }
