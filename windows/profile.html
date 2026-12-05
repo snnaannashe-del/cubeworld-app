@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261205-739">
-<link rel="stylesheet" href="../shared/style.css?v=20261205-739">
-<link rel="stylesheet" href="../shared/window.css?v=20261205-739">
-<link rel="stylesheet" href="../shared/account.css?v=20261205-739">
-<script src="../shared/theme.js?v=20261205-739"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261205-739">
+<link rel="icon" href="../icons/favicon.svg?v=20261205-740">
+<link rel="stylesheet" href="../shared/style.css?v=20261205-740">
+<link rel="stylesheet" href="../shared/window.css?v=20261205-740">
+<link rel="stylesheet" href="../shared/account.css?v=20261205-740">
+<script src="../shared/theme.js?v=20261205-740"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261205-740">
 <!--
   ПРОФИЛЬ: два окна.
 
@@ -341,20 +341,20 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261205-739"></script>
-<script src="../shared/ui.js?v=20261205-739"></script>
-<script src="../shared/смайлы.js?v=20261205-739"></script>
-<script src="../shared/лица.js?v=20261205-739"></script>
-<script src="../shared/эфир.js?v=20261205-739"></script>
-<script src="../shared/icons.js?v=20261205-739"></script>
-<script src="../shared/window.js?v=20261205-739"></script>
-<script src="../shared/продавец.js?v=20261205-739"></script>
-<script src="../shared/без-копий.js?v=20261205-739"></script>
-<script src="../shared/time.js?v=20261205-739"></script>
-<script src="../shared/auth.js?v=20261205-739"></script>
-<script src="../shared/lang.js?v=20261205-739"></script>
-<script src="../shared/account.js?v=20261205-739"></script>
-<script src="../shared/shell.js?v=20261205-739"></script>
+<script src="../shared/api.js?v=20261205-740"></script>
+<script src="../shared/ui.js?v=20261205-740"></script>
+<script src="../shared/смайлы.js?v=20261205-740"></script>
+<script src="../shared/лица.js?v=20261205-740"></script>
+<script src="../shared/эфир.js?v=20261205-740"></script>
+<script src="../shared/icons.js?v=20261205-740"></script>
+<script src="../shared/window.js?v=20261205-740"></script>
+<script src="../shared/продавец.js?v=20261205-740"></script>
+<script src="../shared/без-копий.js?v=20261205-740"></script>
+<script src="../shared/time.js?v=20261205-740"></script>
+<script src="../shared/auth.js?v=20261205-740"></script>
+<script src="../shared/lang.js?v=20261205-740"></script>
+<script src="../shared/account.js?v=20261205-740"></script>
+<script src="../shared/shell.js?v=20261205-740"></script>
 <script>
 'use strict';
 
@@ -449,8 +449,24 @@ var внутри = ОКНО.тело;
 место.appendChild(ок('div', 'пусто-строка',
   Т('Профиль открыт отдельным окном. Закрой его, чтобы вернуться.')));
 
-CW.ждём(внутри);
+/* ── ПОЛОСКИ ТОЛЬКО ПРИ ПЕРВОМ В ЖИЗНИ ЗАХОДЕ ──────────────────────
+   v=740. Портфолио собирается из шести ответов сразу, и пока они шли,
+   на экране стояли серые полоски. Теперь ответы лежат в запасе, и при
+   втором заходе портфолио встаёт сразу; полоски рисуем, только если
+   копии нет. Чьё портфолио открыто, знаем из адреса, а своё узнаём у
+   памяти: CW.ясныйЯ() отвечает, не спрашивая сервер. */
+var ктоСейчас = КТО || ((CW.ясныйЯ && CW.ясныйЯ()) || {}).id || '';
+CW.ждём(внутри, ктоСейчас ? ('/users/' + ктоСейчас) : null);
 собрать();
+
+/* Свежие ответы приезжают следом и собирают портфолио заново, но
+   ровно один раз: иначе каждая пересборка просила бы сервер снова. */
+var ПЕРЕСОБРАНО = false;
+function пересобрать() {
+  if (ПЕРЕСОБРАНО) return;
+  ПЕРЕСОБРАНО = true;
+  собрать();
+}
 
 /* ═══════════════════════════════════════════════════════════════════════
    ЗАГРУЗКА
@@ -478,12 +494,14 @@ function собрать() {
 
     var чей = Я.id;
     return Promise.all([
-      CW.спросить('/users/' + чей, { тихо: true }),
-      CW.спросить('/follow/' + чей, { тихо: true }),
+      CW.спросить('/users/' + чей, { тихо: true, запас: 180,
+                                     свежее: пересобрать }),
+      CW.спросить('/follow/' + чей, { тихо: true, запас: 180 }),
       /* Личное хранилище есть только своё: чужое спрашивать не у кого. */
       ЧУЖОЙ ? Promise.resolve(null)
             : CW.спросить('/me/prefs?keys=' + значения(КЛЮЧИ).join(','), { тихо: true }),
-      CW.спросить('/feed/user/' + чей, { тихо: true }),
+      CW.спросить('/feed/user/' + чей, { тихо: true, запас: 120,
+                                         свежее: пересобрать }),
       /* Сторис живут сутки и лежат своей ручкой. Спрашиваем их здесь
          же, одним заходом: по ним кружок лица получает метку «есть
          история», а полка «Истории» — свой список. */
