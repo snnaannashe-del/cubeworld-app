@@ -23,12 +23,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261205-794">
-<link rel="stylesheet" href="shared/style.css?v=20261205-794">
-<link rel="stylesheet" href="shared/window.css?v=20261205-794">
-<link rel="stylesheet" href="shared/account.css?v=20261205-794">
-<script src="shared/theme.js?v=20261205-794"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261205-794">
+<link rel="icon" href="icons/favicon.svg?v=20261205-795">
+<link rel="stylesheet" href="shared/style.css?v=20261205-795">
+<link rel="stylesheet" href="shared/window.css?v=20261205-795">
+<link rel="stylesheet" href="shared/account.css?v=20261205-795">
+<script src="shared/theme.js?v=20261205-795"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261205-795">
 <!--
   ЛЕНТА.
 
@@ -729,20 +729,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261205-794"></script>
-<script src="shared/ui.js?v=20261205-794"></script>
-<script src="shared/смайлы.js?v=20261205-794"></script>
-<script src="shared/лица.js?v=20261205-794"></script>
-<script src="shared/эфир.js?v=20261205-794"></script>
-<script src="shared/icons.js?v=20261205-794"></script>
-<script src="shared/window.js?v=20261205-794"></script>
-<script src="shared/без-копий.js?v=20261205-794"></script>
-<script src="shared/time.js?v=20261205-794"></script>
-<script src="shared/auth.js?v=20261205-794"></script>
-<script src="shared/lang.js?v=20261205-794"></script>
-<script src="shared/account.js?v=20261205-794"></script>
-<script src="shared/shell.js?v=20261205-794"></script>
-<script src="shared/shelf.js?v=20261205-794"></script>
+<script src="shared/api.js?v=20261205-795"></script>
+<script src="shared/ui.js?v=20261205-795"></script>
+<script src="shared/смайлы.js?v=20261205-795"></script>
+<script src="shared/лица.js?v=20261205-795"></script>
+<script src="shared/эфир.js?v=20261205-795"></script>
+<script src="shared/icons.js?v=20261205-795"></script>
+<script src="shared/window.js?v=20261205-795"></script>
+<script src="shared/без-копий.js?v=20261205-795"></script>
+<script src="shared/time.js?v=20261205-795"></script>
+<script src="shared/auth.js?v=20261205-795"></script>
+<script src="shared/lang.js?v=20261205-795"></script>
+<script src="shared/account.js?v=20261205-795"></script>
+<script src="shared/shell.js?v=20261205-795"></script>
+<script src="shared/shelf.js?v=20261205-795"></script>
 <script>
 'use strict';
 
@@ -880,9 +880,15 @@ if (С.автор) {
   крестик.innerHTML = CW.значок('крест');
   крестик.title = Т('Закрыть');
   крестик.onclick = function () {
-    /* Уводим тем же общим способом, каким ведёт лицо в кадре:
-       CW.вПортфолио. Своё имя довода («?кто=») знает только он, и
-       второго такого места в программе быть не должно. */
+    /* ── КРЕСТИК ВОЗВРАЩАЕТ В ПОРТФОЛИО ТОГО ЖЕ ЧЕЛОВЕКА ──
+       v=795. Это середина пути, а не выход из него. Путь такой:
+       общая лента → лицо автора → портфолио → его ролики → крестик →
+       портфолио → крестик или нажатие мимо окна → общая лента, на тот
+       самый кадр, по автору которого человек и нажал.
+
+       Круга тут больше нет: страницу одного автора общая память
+       «откуда пришли» не запоминает (shared/ui.js), поэтому портфолио
+       по-прежнему помнит ленту и возвращает именно в неё. */
     if (CW.вПортфолио) CW.вПортфолио(С.автор);
     else CW.уйти(CW.окно('profile') + '?кто=' + encodeURIComponent(С.автор));
   };
