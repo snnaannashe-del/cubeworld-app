@@ -951,6 +951,7 @@ CW.словарь('nl', {
   'Ещё раз': 'Nog een keer',
   'Жестокость': 'Wreedheid',
   'Жесты включены': 'De gebaren staan aan',
+  'Жесты выключены': 'Gebaren uit',
   'Жесты не включились, играй нажатиями': 'De gebaren gingen niet aan, speel met tikken',
   'Жесты не приехали': 'De gebaren kwamen niet aan',
   'Жесты рукой': 'Gebaren met de hand',

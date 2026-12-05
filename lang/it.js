@@ -951,6 +951,7 @@ CW.словарь('it', {
   'Ещё раз': 'Ancora una volta',
   'Жестокость': 'Crudeltà',
   'Жесты включены': 'I gesti sono accesi',
+  'Жесты выключены': 'Gesti disattivati',
   'Жесты не включились, играй нажатиями': 'I gesti non si sono accesi, gioca con i tocchi',
   'Жесты не приехали': 'I gesti non sono arrivati',
   'Жесты рукой': 'Gesti con la mano',

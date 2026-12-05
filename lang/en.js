@@ -531,6 +531,7 @@ CW.словарь('en', {
   'Жду картинку с камеры…': 'Waiting for the camera…',
   'Жестокость': 'Violence',
   'Жесты включены': 'Gestures are on',
+  'Жесты выключены': 'Gestures are off',
   'Жесты не включились, играй нажатиями': 'Gestures did not start, play by tapping',
   'Жесты не приехали': 'Gestures did not load',
   'Жесты рукой': 'Hand gestures',

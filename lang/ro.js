@@ -951,6 +951,7 @@ CW.словарь('ro', {
   'Ещё раз': 'Încă o dată',
   'Жестокость': 'Cruzime',
   'Жесты включены': 'Gesturile sunt pornite',
+  'Жесты выключены': 'Gesturi dezactivate',
   'Жесты не включились, играй нажатиями': 'Gesturile nu au pornit, joacă-te cu atingeri',
   'Жесты не приехали': 'Gesturile nu au ajuns',
   'Жесты рукой': 'Gesturi cu mâna',

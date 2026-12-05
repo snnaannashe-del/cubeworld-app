@@ -23,12 +23,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261205-751">
-<link rel="stylesheet" href="shared/style.css?v=20261205-751">
-<link rel="stylesheet" href="shared/window.css?v=20261205-751">
-<link rel="stylesheet" href="shared/account.css?v=20261205-751">
-<script src="shared/theme.js?v=20261205-751"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261205-751">
+<link rel="icon" href="icons/favicon.svg?v=20261205-752">
+<link rel="stylesheet" href="shared/style.css?v=20261205-752">
+<link rel="stylesheet" href="shared/window.css?v=20261205-752">
+<link rel="stylesheet" href="shared/account.css?v=20261205-752">
+<script src="shared/theme.js?v=20261205-752"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261205-752">
 <!--
   ЛЕНТА.
 
@@ -672,8 +672,7 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 .пусто-лента .знак svg{ width:46px; height:46px; }
 .пусто-лента .слово{ font-size:1.0333rem; font-weight:600;
   color:rgba(255,255,255,.9); }
-.пусто-лента .под{ font-size:0.8667rem; color:rgba(255,255,255,.45);
-  line-height:1.7; max-width:300px; }
+.пусто-лента.грузим .слово{ visibility:hidden; }
 .пусто-лента.сбой .знак{ color:var(--красный); }
 /* Кнопка «Повторить» под красной карточкой. Вид взят у общей кнопки
    программы (.кнопка в shared/style.css), только заметнее: на чёрном
@@ -725,20 +724,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261205-751"></script>
-<script src="shared/ui.js?v=20261205-751"></script>
-<script src="shared/смайлы.js?v=20261205-751"></script>
-<script src="shared/лица.js?v=20261205-751"></script>
-<script src="shared/эфир.js?v=20261205-751"></script>
-<script src="shared/icons.js?v=20261205-751"></script>
-<script src="shared/window.js?v=20261205-751"></script>
-<script src="shared/без-копий.js?v=20261205-751"></script>
-<script src="shared/time.js?v=20261205-751"></script>
-<script src="shared/auth.js?v=20261205-751"></script>
-<script src="shared/lang.js?v=20261205-751"></script>
-<script src="shared/account.js?v=20261205-751"></script>
-<script src="shared/shell.js?v=20261205-751"></script>
-<script src="shared/shelf.js?v=20261205-751"></script>
+<script src="shared/api.js?v=20261205-752"></script>
+<script src="shared/ui.js?v=20261205-752"></script>
+<script src="shared/смайлы.js?v=20261205-752"></script>
+<script src="shared/лица.js?v=20261205-752"></script>
+<script src="shared/эфир.js?v=20261205-752"></script>
+<script src="shared/icons.js?v=20261205-752"></script>
+<script src="shared/window.js?v=20261205-752"></script>
+<script src="shared/без-копий.js?v=20261205-752"></script>
+<script src="shared/time.js?v=20261205-752"></script>
+<script src="shared/auth.js?v=20261205-752"></script>
+<script src="shared/lang.js?v=20261205-752"></script>
+<script src="shared/account.js?v=20261205-752"></script>
+<script src="shared/shell.js?v=20261205-752"></script>
+<script src="shared/shelf.js?v=20261205-752"></script>
 <script>
 'use strict';
 
@@ -1056,7 +1055,11 @@ function взятьПервое() {
      бы, что попытки не кончаются никогда - лента так и висела бы на
      «Загрузка», молча дёргая сервер. */
   попытка = 0;
-  полоса.innerHTML = '<div class="кружит"><i></i></div>';
+  /* Во время загрузки стоит та же карточка, что и у пустой ленты:
+     один значок на одном месте. Прежде здесь крутился кружок, и экран
+     менялся дважды - сначала кружок, потом пустое место. v=752. */
+  полоса.innerHTML = '';
+  полоса.appendChild(пустоеМесто(true));
   подгрузить(true);
 }
 
@@ -1147,7 +1150,7 @@ function подгрузить(первый) {
         var пауза = ПАУЗЫ[попытка];
         попытка += 1;
         полоса.innerHTML = '';
-        CW.ждём(полоса);
+        полоса.appendChild(пустоеМесто(true));
         setTimeout(function () { подгрузить(true); }, пауза);
         return;
       }
@@ -1196,7 +1199,7 @@ function бедаЛенты(е) {
     С.сбой = false;
     попытка = 0;                 /* нажали руками - снова три попытки */
     полоса.innerHTML = '';
-    CW.ждём(полоса);
+    полоса.appendChild(пустоеМесто(true));
     подгрузить(true);
   };
   у.appendChild(кн);
@@ -1301,7 +1304,8 @@ function эфирыТянуть(первый) {
   if (первый) {
     ЭФИРЫ = [];
     эфирВКадреСнять();
-    полоса.innerHTML = '<div class="кружит"><i></i></div>';
+    полоса.innerHTML = '';
+    полоса.appendChild(пустоеМесто(true));
     эфирыЧасыСтоп();
     ЭФИРЫЧАСЫ = setInterval(function () { эфирыТянуть(false); }, 10000);
   }
@@ -1667,29 +1671,30 @@ function подходит(п) {
   return всё.indexOf(что) >= 0;
 }
 
-function пустоеМесто() {
+/* ── ПУСТАЯ ЛЕНТА ──────────────────────────────────────────────────
+   v=752, просьба Анны: нижнего пояснения под заголовком больше нет ни
+   на одной вкладке и ни на одном языке. «Нажми Добавить контент» это
+   указание на кнопку, которая и так стоит рядом справа.
+
+   И вторая её просьба: страница во время загрузки и пустая страница
+   должны быть ОДНОЙ страницей. Поэтому и там, и там один и тот же
+   узел: тот же значок на том же месте. Пока ответа нет, стоит только
+   значок; слово появляется, когда стало ясно, что показывать нечего.
+   Слова «Загрузка» в ленте больше нет вовсе: экран менялся дважды, а
+   меняется теперь один раз. */
+function пустоеМесто(грузим) {
   if (С.сбой) return бедаЛенты(null);
-  if (С.вкладка === 'live') {
-    return пустое('камера', Т('Сейчас никто не в эфире'),
-      Т('Здесь появятся живые эфиры: нажми на любой, чтобы смотреть.'));
-  }
-  if (С.вкладка === 'post') {
-    return пустое('лист', Т('Нет постов (POST)'),
-      Т('Нажми «Добавить контент»: опубликуй SHORT или POST, и он появится здесь сразу.'));
-  }
-  if (С.вкладка === 'shorts') {
-    return пустое('камера', Т('Нет видео (SHORT)'),
-      Т('Нажми «Добавить контент»: опубликуй SHORT или POST, и он появится здесь сразу.'));
-  }
-  return пустое('звезда', Т('Лента пуста'),
-    Т('Нажми «Добавить контент»: опубликуй SHORT или POST, и он появится здесь сразу.'));
+  if (С.вкладка === 'live')   return пустое('камера', Т('Сейчас никто не в эфире'), грузим);
+  if (С.вкладка === 'post')   return пустое('лист',   Т('Нет постов (POST)'), грузим);
+  if (С.вкладка === 'shorts') return пустое('камера', Т('Нет видео (SHORT)'), грузим);
+  return пустое('звезда', Т('Лента пуста'), грузим);
 }
 
-function пустое(знак, слово, под, сбой) {
-  var у = сделать('div', 'пусто-лента' + (сбой ? ' сбой' : ''));
+function пустое(знак, слово, грузим, сбой) {
+  var у = сделать('div', 'пусто-лента' + (сбой ? ' сбой' : '')
+                       + (грузим ? ' грузим' : ''));
   у.innerHTML = '<div class="знак">' + CW.значок(знак) + '</div>'
-              + '<div class="слово">' + CW.безопасно(слово) + '</div>'
-              + '<div class="под">' + CW.безопасно(под) + '</div>';
+              + '<div class="слово">' + CW.безопасно(слово) + '</div>';
   return у;
 }
 

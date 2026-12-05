@@ -958,6 +958,7 @@ CW.словарь('de', {
   'Ещё раз': 'Noch einmal',
   'Жестокость': 'Grausamkeit',
   'Жесты включены': 'Gesten sind an',
+  'Жесты выключены': 'Gesten sind aus',
   'Жесты не включились, играй нажатиями': 'Gesten gingen nicht an, spiele mit Tippen',
   'Жесты не приехали': 'Gesten kamen nicht an',
   'Жесты рукой': 'Gesten mit der Hand',

@@ -951,6 +951,7 @@ CW.словарь('fi', {
   'Ещё раз': 'Vielä kerran',
   'Жестокость': 'Julmuus',
   'Жесты включены': 'Eleet ovat päällä',
+  'Жесты выключены': 'Eleet pois',
   'Жесты не включились, играй нажатиями': 'Eleet eivät menneet päälle, pelaa napautuksilla',
   'Жесты не приехали': 'Eleet eivät tulleet',
   'Жесты рукой': 'Käden eleet',

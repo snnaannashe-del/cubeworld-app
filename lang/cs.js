@@ -951,6 +951,7 @@ CW.словарь('cs', {
   'Ещё раз': 'Ještě jednou',
   'Жестокость': 'Krutost',
   'Жесты включены': 'Gesta jsou zapnutá',
+  'Жесты выключены': 'Gesta vypnuta',
   'Жесты не включились, играй нажатиями': 'Gesta se nezapnula, hraj ťukáním',
   'Жесты не приехали': 'Gesta nedojela',
   'Жесты рукой': 'Gesta rukou',

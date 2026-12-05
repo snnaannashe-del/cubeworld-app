@@ -951,6 +951,7 @@ CW.словарь('hu', {
   'Ещё раз': 'Még egyszer',
   'Жестокость': 'Kegyetlenség',
   'Жесты включены': 'A mozdulatok be vannak kapcsolva',
+  'Жесты выключены': 'Kézmozdulatok kikapcsolva',
   'Жесты не включились, играй нажатиями': 'A mozdulatok nem kapcsoltak be, játssz koppintással',
   'Жесты не приехали': 'A mozdulatok nem érkeztek meg',
   'Жесты рукой': 'Kézmozdulatok',

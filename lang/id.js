@@ -951,6 +951,7 @@ CW.словарь('id', {
   'Ещё раз': 'Sekali lagi',
   'Жестокость': 'Kekejaman',
   'Жесты включены': 'Gerakan sudah menyala',
+  'Жесты выключены': 'Gestur dimatikan',
   'Жесты не включились, играй нажатиями': 'Gerakan tidak menyala, main dengan ketukan',
   'Жесты не приехали': 'Gerakan tidak sampai',
   'Жесты рукой': 'Gerakan tangan',

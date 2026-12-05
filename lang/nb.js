@@ -951,6 +951,7 @@ CW.словарь('nb', {
   'Ещё раз': 'En gang til',
   'Жестокость': 'Grusomhet',
   'Жесты включены': 'Gestene er på',
+  'Жесты выключены': 'Håndbevegelser av',
   'Жесты не включились, играй нажатиями': 'Gestene slo seg ikke på, spill med trykk',
   'Жесты не приехали': 'Gestene kom ikke fram',
   'Жесты рукой': 'Gester med hånden',

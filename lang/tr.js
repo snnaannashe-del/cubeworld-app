@@ -951,6 +951,7 @@ CW.словарь('tr', {
   'Ещё раз': 'Bir daha',
   'Жестокость': 'Zulüm',
   'Жесты включены': 'Hareketler açık',
+  'Жесты выключены': 'Hareketler kapalı',
   'Жесты не включились, играй нажатиями': 'Hareketler açılmadı, dokunarak oyna',
   'Жесты не приехали': 'Hareketler gelmedi',
   'Жесты рукой': 'Elle hareketler',
