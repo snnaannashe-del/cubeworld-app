@@ -23,12 +23,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261205-764">
-<link rel="stylesheet" href="../shared/style.css?v=20261205-764">
-<link rel="stylesheet" href="../shared/window.css?v=20261205-764">
-<link rel="stylesheet" href="../shared/account.css?v=20261205-764">
-<script src="../shared/theme.js?v=20261205-764"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261205-764">
+<link rel="icon" href="../icons/favicon.svg?v=20261205-765">
+<link rel="stylesheet" href="../shared/style.css?v=20261205-765">
+<link rel="stylesheet" href="../shared/window.css?v=20261205-765">
+<link rel="stylesheet" href="../shared/account.css?v=20261205-765">
+<script src="../shared/theme.js?v=20261205-765"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261205-765">
 <!--
   ЛИЧНАЯ ПЕРЕПИСКА — окно поверх программы, со своим адресом.
 
@@ -49,24 +49,24 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261205-764"></script>
-<script src="../shared/ui.js?v=20261205-764"></script>
-<script src="../shared/смайлы.js?v=20261205-764"></script>
-<script src="../shared/лица.js?v=20261205-764"></script>
-<script src="../shared/эфир.js?v=20261205-764"></script>
-<script src="../shared/icons.js?v=20261205-764"></script>
-<script src="../shared/window.js?v=20261205-764"></script>
-<script src="../shared/без-копий.js?v=20261205-764"></script>
-<script src="../shared/time.js?v=20261205-764"></script>
-<script src="../shared/auth.js?v=20261205-764"></script>
-<script src="../shared/lang.js?v=20261205-764"></script>
-<script src="../shared/account.js?v=20261205-764"></script>
-<script src="../shared/shell.js?v=20261205-764"></script>
-<script src="../shared/вложения.js?v=20261205-764"></script>
-<script src="../shared/запись-голоса.js?v=20261205-764"></script>
-<script src="../shared/кнопки-сообщения.js?v=20261205-764"></script>
-<script src="../shared/кадр-ролика.js?v=20261205-764"></script>
-<script src="../shared/chat.js?v=20261205-764"></script>
+<script src="../shared/api.js?v=20261205-765"></script>
+<script src="../shared/ui.js?v=20261205-765"></script>
+<script src="../shared/смайлы.js?v=20261205-765"></script>
+<script src="../shared/лица.js?v=20261205-765"></script>
+<script src="../shared/эфир.js?v=20261205-765"></script>
+<script src="../shared/icons.js?v=20261205-765"></script>
+<script src="../shared/window.js?v=20261205-765"></script>
+<script src="../shared/без-копий.js?v=20261205-765"></script>
+<script src="../shared/time.js?v=20261205-765"></script>
+<script src="../shared/auth.js?v=20261205-765"></script>
+<script src="../shared/lang.js?v=20261205-765"></script>
+<script src="../shared/account.js?v=20261205-765"></script>
+<script src="../shared/shell.js?v=20261205-765"></script>
+<script src="../shared/вложения.js?v=20261205-765"></script>
+<script src="../shared/запись-голоса.js?v=20261205-765"></script>
+<script src="../shared/кнопки-сообщения.js?v=20261205-765"></script>
+<script src="../shared/кадр-ролика.js?v=20261205-765"></script>
+<script src="../shared/chat.js?v=20261205-765"></script>
 <script>
 'use strict';
 
@@ -92,9 +92,15 @@ var E2E = (function () {
   catch (е) { return false; }
 })();
 
+/* Имя из адреса. Номер именем не считаем: Анна сняла на видео, как в
+   шапке долю секунды стоит «60001600216», а потом он сменяется на
+   «@flower2». Лучше короткая пустота, чем неверное слово, которое
+   тут же подменят. v=765. */
 var ИМЯ = (function () {
   var и = '';
   try { и = new URLSearchParams(location.search).get('имя') || ''; } catch (е) {}
+  и = String(и || '').trim();
+  if (CW.уидЛи && CW.уидЛи(и)) return '';
   return и;
 })();
 
@@ -125,7 +131,11 @@ var П = CW.перепискаОкно({
   имя: 'переписка',
   память: { кто: КТО },
   кружок: { кто: КТО },
-  заголовок: ИМЯ || CW.уидЧеловека({ peer_id: КТО }),
+  /* Пока сервер не ответил, берём имя из склада лиц: список чатов
+     уже положил туда «@flower2», и шапка встаёт с ним с первого
+     кадра. Нет в складе - шапка пустая, и номер в ней не мелькает:
+     настоящая строка приедет через миг из узнатьКто(). v=765. */
+  заголовок: ИМЯ || (CW.лица && CW.лица.имя ? CW.лица.имя(КТО) : ''),
   подзаголовок: E2E ? Т('Чат E2E') : '',
   /* Лицо, имя и ник в шапке ведут в портфолио собеседника: это первое,
      куда человек тянется, когда хочет понять, с кем говорит. */

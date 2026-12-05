@@ -23,12 +23,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261205-764">
-<link rel="stylesheet" href="../shared/style.css?v=20261205-764">
-<link rel="stylesheet" href="../shared/window.css?v=20261205-764">
-<link rel="stylesheet" href="../shared/account.css?v=20261205-764">
-<script src="../shared/theme.js?v=20261205-764"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261205-764">
+<link rel="icon" href="../icons/favicon.svg?v=20261205-765">
+<link rel="stylesheet" href="../shared/style.css?v=20261205-765">
+<link rel="stylesheet" href="../shared/window.css?v=20261205-765">
+<link rel="stylesheet" href="../shared/account.css?v=20261205-765">
+<script src="../shared/theme.js?v=20261205-765"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261205-765">
 <!--
   ПРОФИЛЬ: два окна.
 
@@ -348,20 +348,20 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261205-764"></script>
-<script src="../shared/ui.js?v=20261205-764"></script>
-<script src="../shared/смайлы.js?v=20261205-764"></script>
-<script src="../shared/лица.js?v=20261205-764"></script>
-<script src="../shared/эфир.js?v=20261205-764"></script>
-<script src="../shared/icons.js?v=20261205-764"></script>
-<script src="../shared/window.js?v=20261205-764"></script>
-<script src="../shared/продавец.js?v=20261205-764"></script>
-<script src="../shared/без-копий.js?v=20261205-764"></script>
-<script src="../shared/time.js?v=20261205-764"></script>
-<script src="../shared/auth.js?v=20261205-764"></script>
-<script src="../shared/lang.js?v=20261205-764"></script>
-<script src="../shared/account.js?v=20261205-764"></script>
-<script src="../shared/shell.js?v=20261205-764"></script>
+<script src="../shared/api.js?v=20261205-765"></script>
+<script src="../shared/ui.js?v=20261205-765"></script>
+<script src="../shared/смайлы.js?v=20261205-765"></script>
+<script src="../shared/лица.js?v=20261205-765"></script>
+<script src="../shared/эфир.js?v=20261205-765"></script>
+<script src="../shared/icons.js?v=20261205-765"></script>
+<script src="../shared/window.js?v=20261205-765"></script>
+<script src="../shared/продавец.js?v=20261205-765"></script>
+<script src="../shared/без-копий.js?v=20261205-765"></script>
+<script src="../shared/time.js?v=20261205-765"></script>
+<script src="../shared/auth.js?v=20261205-765"></script>
+<script src="../shared/lang.js?v=20261205-765"></script>
+<script src="../shared/account.js?v=20261205-765"></script>
+<script src="../shared/shell.js?v=20261205-765"></script>
 <script>
 'use strict';
 
@@ -632,7 +632,7 @@ function статусПо(имя) {
    ═══════════════════════════════════════════════════════════════════════ */
 function написатьЕму() {
   CW.уйти(CW.окно('dm') + '?user=' + encodeURIComponent(Я.id)
-          + '&имя=' + encodeURIComponent(Я.display_name || номерUID()));
+          + '&имя=' + encodeURIComponent(CW.имяЧеловека(Я)));
 }
 
 /* ── ЧТО МОЖНО СДЕЛАТЬ С ЧУЖИМ ──────────────────────────────────────
@@ -652,7 +652,7 @@ function написатьЕму() {
    Состояние всех трёх спрашивается одним запросом /people/{id}/relation
    при открытии окна: три галочки — не повод для трёх походов. */
 function менюЧужого(е, кнопка) {
-  var имя = Я.display_name || номерUID();
+  var имя = CW.имяЧеловека(Я);
   CW.лист([
     { зн: CW.значок(Я.подписан ? 'галка' : 'человек-плюс', 16),
       подпись: Я.подписан ? Т('Вы подписаны') : Т('Подписаться'),
@@ -701,7 +701,7 @@ function переключитьУведомления() {
    поэтому спрашиваем, а не делаем с одного нажатия. Снятие такого
    вопроса не требует: оно ничего не ломает. */
 function спроситьБлокировку() {
-  var имя = Я.display_name || номерUID();
+  var имя = CW.имяЧеловека(Я);
   if (Я.заблокирован) { блокировать(false); return; }
   CW.лист([
     { заголовок: Т.с('Заблокировать «{имя}»?', { имя: имя }) },
@@ -725,7 +725,7 @@ function блокировать(надо) {
 
 function позвонитьЕму() {
   CW.уйти(CW.окно('call') + '?user=' + encodeURIComponent(Я.id)
-          + '&имя=' + encodeURIComponent(Я.display_name || номерUID()));
+          + '&имя=' + encodeURIComponent(CW.имяЧеловека(Я)));
 }
 
 function портфолио() {
@@ -803,11 +803,15 @@ function портфолио() {
   }
 
   var имя = ок('div', 'про-имя');
-  имя.textContent = Я.display_name || номерUID();
+  имя.textContent = CW.имяЧеловека(Я);
   внутри.appendChild(имя);
 
-  if (Я.username) {
-    внутри.appendChild(ок('div', 'про-ник', '@' + CW.безопасно(Я.username)));
+  /* Вторая строка только тогда, когда первая - имя. Если имени нет,
+     ником уже названо само портфолио, и повторять его под собой
+     значит написать «@flower2» дважды. v=765. */
+  var подпись = CW.подписьЧеловека(Я);
+  if (подпись) {
+    внутри.appendChild(ок('div', 'про-ник', CW.безопасно(подпись)));
   }
 
   var т = типПо(типСейчас());
@@ -836,7 +840,7 @@ function портфолио() {
       б.type = 'button';
       б.onclick = function () {
         CW.открыть('people', { кто: Я.id, полка: п[2],
-                               имя: Я.display_name || номерUID() });
+                               имя: CW.имяЧеловека(Я) });
       };
       счёты.appendChild(б);
     });
@@ -1104,7 +1108,7 @@ function смотретьИсторию(шт) {
   CW.открыть('story', {
     человек: {
       user_id: ЧУЖОЙ ? КТО : (Я.id || ''),
-      display_name: Я.display_name || номерUID(),
+      display_name: CW.имяЧеловека(Я),
       avatar_ver: Я.avatar_ver || '',
       mine: !ЧУЖОЙ,
       items: список
