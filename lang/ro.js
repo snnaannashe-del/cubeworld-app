@@ -3471,4 +3471,11 @@ CW.словарь('ro', {
   'Цвет за полем': 'Culoarea din spatele câmpului',
   'Поля по бокам, их видно на большом экране': 'Marginile laterale, se văd pe ecran mare',
   'Вернуть обычный': 'Înapoi la normal',
+  'Качество картинки': 'Calitatea imaginii',
+  'Объёмный мир': 'Lume în 3D',
+  'Рисует видеокарта: настоящий свет и глубина. Процессор свободнее, кадры ровнее. Выключи, если что-то не так.': 'O desenează placa video: lumină și adâncime reale. Procesorul este mai liber, cadrele mai stabile. Oprește dacă ceva nu arată bine.',
+  'Объёмный мир включён': 'Lumea în 3D este pornită',
+  'Вернулись в плоский мир': 'Ne-am întors în lumea plată',
+  'Этот браузер не умеет трёхмерный мир': 'Acest browser nu poate lumea în 3D',
+  'Трёхмерный мир не завёлся, остаёмся в плоском': 'Lumea în 3D nu a pornit, rămânem în cea plată',
 });

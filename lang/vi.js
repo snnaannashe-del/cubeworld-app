@@ -3471,4 +3471,11 @@ CW.словарь('vi', {
   'Цвет за полем': 'Màu phía sau sân',
   'Поля по бокам, их видно на большом экране': 'Lề hai bên, thấy trên màn hình lớn',
   'Вернуть обычный': 'Trở lại bình thường',
+  'Качество картинки': 'Chất lượng hình ảnh',
+  'Объёмный мир': 'Thế giới ba chiều',
+  'Рисует видеокарта: настоящий свет и глубина. Процессор свободнее, кадры ровнее. Выключи, если что-то не так.': 'Do card đồ họa vẽ: ánh sáng và chiều sâu thật. Bộ xử lý nhẹ gánh hơn, khung hình mượt hơn. Tắt đi nếu thấy gì đó sai.',
+  'Объёмный мир включён': 'Đã bật thế giới ba chiều',
+  'Вернулись в плоский мир': 'Quay lại thế giới phẳng',
+  'Этот браузер не умеет трёхмерный мир': 'Trình duyệt này không chạy được thế giới ba chiều',
+  'Трёхмерный мир не завёлся, остаёмся в плоском': 'Thế giới ba chiều không khởi động, ở lại thế giới phẳng',
 });

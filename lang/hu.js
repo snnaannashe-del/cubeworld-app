@@ -3471,4 +3471,11 @@ CW.словарь('hu', {
   'Цвет за полем': 'A mező mögötti szín',
   'Поля по бокам, их видно на большом экране': 'Oldalsó margók, nagy képernyőn látszanak',
   'Вернуть обычный': 'Vissza a szokásoshoz',
+  'Качество картинки': 'Képminőség',
+  'Объёмный мир': 'Térbeli világ',
+  'Рисует видеокарта: настоящий свет и глубина. Процессор свободнее, кадры ровнее. Выключи, если что-то не так.': 'A videokártya rajzolja: valódi fény és mélység. A processzor szabadabb, a képek egyenletesebbek. Kapcsold ki, ha valami nem stimmel.',
+  'Объёмный мир включён': 'A térbeli világ be van kapcsolva',
+  'Вернулись в плоский мир': 'Vissza a lapos világba',
+  'Этот браузер не умеет трёхмерный мир': 'Ez a böngésző nem bírja a térbeli világot',
+  'Трёхмерный мир не завёлся, остаёмся в плоском': 'A térbeli világ nem indult el, maradunk a laposnál',
 });

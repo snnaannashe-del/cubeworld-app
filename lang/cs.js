@@ -3471,4 +3471,11 @@ CW.словарь('cs', {
   'Цвет за полем': 'Barva za polem',
   'Поля по бокам, их видно на большом экране': 'Boční okraje, vidět na velké obrazovce',
   'Вернуть обычный': 'Zpět na obvyklé',
+  'Качество картинки': 'Kvalita obrazu',
+  'Объёмный мир': 'Prostorový svět',
+  'Рисует видеокарта: настоящий свет и глубина. Процессор свободнее, кадры ровнее. Выключи, если что-то не так.': 'Kreslí grafická karta: skutečné světlo a hloubka. Procesor má volněji, snímky jsou plynulejší. Vypni, pokud něco nesedí.',
+  'Объёмный мир включён': 'Prostorový svět je zapnutý',
+  'Вернулись в плоский мир': 'Zpět v plochém světě',
+  'Этот браузер не умеет трёхмерный мир': 'Tento prohlížeč prostorový svět neumí',
+  'Трёхмерный мир не завёлся, остаёмся в плоском': 'Prostorový svět se nerozběhl, zůstáváme v plochém',
 });

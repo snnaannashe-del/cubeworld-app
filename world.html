@@ -23,12 +23,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261206-796">
+<link rel="icon" href="icons/favicon.svg?v=20261206-797">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261206-796">
-<link rel="stylesheet" href="shared/window.css?v=20261206-796">
-<link rel="stylesheet" href="shared/account.css?v=20261206-796">
-<script src="shared/theme.js?v=20261206-796"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261206-797">
+<link rel="stylesheet" href="shared/window.css?v=20261206-797">
+<link rel="stylesheet" href="shared/account.css?v=20261206-797">
+<script src="shared/theme.js?v=20261206-797"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -237,6 +237,13 @@ html[data-камера="да"] .состояние{ background:rgba(8,8,30,.34);
   overflow:hidden; cursor:grab; touch-action:none; }
 #обёртка.тянем{ cursor:grabbing; }
 #полотно{ display:block; width:100%; height:100%; }
+/* Холст видеокарты стоит там же и теми же размерами. Прячем не
+   display:none, а признаком hidden: так его размер остаётся
+   предсказуемым, когда режим переключают на ходу. v=797. */
+#полотно3д{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+#полотно3д[hidden]{ display:none; }
+#полотно.спрятан{ display:none; }
+
 
 /* ── водяной знак ──
    Та же пара цветов, что в полосе наверху: «Cube» светлой сталью,
@@ -478,6 +485,9 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 <div id="обёртка">
   <canvas id="полотно"></canvas>
+  <!-- Холст видеокарты. Лежит ровно на месте плоского и включается
+       только в режиме 3D; в 2D его нет на экране вовсе. v=797. -->
+  <canvas id="полотно3д" hidden></canvas>
   <div class="водяной тёмное-пятно">Cube<i>World</i></div>
 </div>
 
@@ -508,21 +518,22 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261206-796"></script>
-<script src="shared/ui.js?v=20261206-796"></script>
-<script src="shared/смайлы.js?v=20261206-796"></script>
-<script src="shared/лица.js?v=20261206-796"></script>
-<script src="shared/эфир.js?v=20261206-796"></script>
-<script src="shared/icons.js?v=20261206-796"></script>
-<script src="shared/window.js?v=20261206-796"></script>
-<script src="shared/без-копий.js?v=20261206-796"></script>
-<script src="shared/time.js?v=20261206-796"></script>
-<script src="shared/auth.js?v=20261206-796"></script>
-<script src="shared/lang.js?v=20261206-796"></script>
-<script src="shared/account.js?v=20261206-796"></script>
-<script src="shared/формы.js?v=20261206-796"></script>
-<script src="shared/игра.js?v=20261206-796"></script>
-<script src="shared/персонаж.js?v=20261206-796"></script>
+<script src="shared/api.js?v=20261206-797"></script>
+<script src="shared/ui.js?v=20261206-797"></script>
+<script src="shared/смайлы.js?v=20261206-797"></script>
+<script src="shared/лица.js?v=20261206-797"></script>
+<script src="shared/эфир.js?v=20261206-797"></script>
+<script src="shared/icons.js?v=20261206-797"></script>
+<script src="shared/window.js?v=20261206-797"></script>
+<script src="shared/без-копий.js?v=20261206-797"></script>
+<script src="shared/time.js?v=20261206-797"></script>
+<script src="shared/auth.js?v=20261206-797"></script>
+<script src="shared/lang.js?v=20261206-797"></script>
+<script src="shared/account.js?v=20261206-797"></script>
+<script src="shared/формы.js?v=20261206-797"></script>
+<script src="shared/мир3д.js?v=20261206-797"></script>
+<script src="shared/игра.js?v=20261206-797"></script>
+<script src="shared/персонаж.js?v=20261206-797"></script>
 <script>
 'use strict';
 
@@ -589,6 +600,87 @@ var М = {
 
 var ХОЛСТ = $('полотно');
 var К = ХОЛСТ.getContext('2d');
+
+/* ═══════════════════════════════════════════════════════════════════════
+   ДВА РЕЖИМА: ПЛОСКИЙ И НА ВИДЕОКАРТЕ
+
+   v=797. Анна: «сделай тогда 2 режима 2D и 3D только правильно».
+
+   Плоский мир остаётся как был и остаётся по умолчанию: он проверен
+   и работает везде. Режим видеокарты включается человеком и в любой
+   миг выключается обратно.
+
+   Выбор помним в браузере, чтобы он пережил переход между разделами.
+   Довод «?3д=да» в адресе включает его разово - этим удобно
+   проверять, не трогая настройку.
+
+   Если видеокарты нет, библиотека не поднялась или что-то пошло не
+   так - молча возвращаемся к плоскому миру. Пустого экрана человек
+   не увидит никогда.
+   ═══════════════════════════════════════════════════════════════════════ */
+var ХОЛСТ3Д = $('полотно3д');
+var КЛЮЧ3Д = 'cw_мир_3d';
+
+function хотим3Д() {
+  try {
+    var в = new URLSearchParams(location.search).get('3д');
+    if (в === 'да')  { localStorage.setItem(КЛЮЧ3Д, '1'); return true; }
+    if (в === 'нет') { localStorage.setItem(КЛЮЧ3Д, '0'); return false; }
+  } catch (е) {}
+  try { return localStorage.getItem(КЛЮЧ3Д) === '1'; } catch (е) { return false; }
+}
+
+var РЕЖИМ3Д = false;          /* рисует ли сейчас видеокарта */
+
+function включить3Д(надо) {
+  try { localStorage.setItem(КЛЮЧ3Д, надо ? '1' : '0'); } catch (е) {}
+  if (!надо) {
+    РЕЖИМ3Д = false;
+    ХОЛСТ3Д.hidden = true;
+    ХОЛСТ.classList.remove('спрятан');
+    if (CW.мир3д && CW.мир3д.живой()) CW.мир3д.погасить();
+    return Promise.resolve(false);
+  }
+  if (!CW.мир3д || !CW.мир3д.можно()) {
+    CW.сказать && CW.сказать(Т('Этот браузер не умеет трёхмерный мир'));
+    return Promise.resolve(false);
+  }
+  return CW.мир3д.завести(ХОЛСТ3Д).then(function () {
+    РЕЖИМ3Д = true;
+    ХОЛСТ3Д.hidden = false;
+    ХОЛСТ.classList.add('спрятан');
+    CW.мир3д.пересобрать(М);
+    return true;
+  }).catch(function (е) {
+    РЕЖИМ3Д = false;
+    ХОЛСТ3Д.hidden = true;
+    ХОЛСТ.classList.remove('спрятан');
+    try { окно3дСказать(е); } catch (ж) {}
+    return false;
+  });
+}
+
+function окно3дСказать(е) {
+  if (CW.сказать) CW.сказать(Т('Трёхмерный мир не завёлся, остаёмся в плоском'));
+  if (window.console) console.warn('[мир3д] ' + ((е && е.message) || е));
+}
+
+/* ── РУЧКИ ДЛЯ ПРОБ ──
+   Весь мир живёт в замыкании, и снаружи до него не дотянуться. Пробе
+   нужно уметь подставить свои кубы и спросить, куда они попали на
+   экране, - иначе два режима не с чем сравнивать. В бою этим никто не
+   пользуется: ручки ничего не меняют, они только зовут то, что и так
+   происходит само. v=797. */
+CW.мирПроба = {
+  пересобрать: function () { пересобрать(); },
+  наЭкран: function (x, y, z) { return наЭкран(x, y, z); }
+};
+
+/* Наружу - для переключателя в «Танцах с кубами». */
+CW.мирРежим = {
+  трёхмерный: function () { return РЕЖИМ3Д; },
+  переключить: function (надо) { return включить3Д(!!надо); }
+};
 
 /* ═══════════════════════════════════════════════════════════════════════
    ТОЧКА ПРОСТРАНСТВА → ТОЧКА ЭКРАНА.
@@ -1235,6 +1327,19 @@ function круг() {
      «сейчас», и кубы в них дрожат. Игра не идёт — шаг сразу выходит. */
   if (CW.игра) CW.игра.шаг();
 
+  /* ── РИСУЕТ ВИДЕОКАРТА ──
+     v=797. В этом режиме плоский холст не трогаем вовсе: ни неба, ни
+     звёзд, ни граней. Видеокарта рисует ту же сцену сама, а нам
+     остаётся только подсказка - и она работает, потому что экранные
+     сx, сy, сr кладёт в тела сам рисовальщик. */
+  if (РЕЖИМ3Д && CW.мир3д && CW.мир3д.живой()) {
+    М.подНосом = CW.мир3д.подНосом(М, М.мышьX, М.мышьY);
+    CW.мир3д.кадр(М, время);
+    показатьПодсказку();
+    if (МЕРКА) меркаКадр(меркаНачало, performance.now());
+    return;
+  }
+
   /* небо */
   /* ── РЕЖИМ КАМЕРЫ ──
      Небо и звёзды рисует холст, и он закрывает собой всё, что лежит
@@ -1459,6 +1564,7 @@ function пересобрать() {
     ? ''
     : (М.кубы.length ? Т('Ни один куб не отмечен в Юниверсе') : Т('Кубов пока нет')),
     М.тела.length > 0);
+  if (РЕЖИМ3Д && CW.мир3д && CW.мир3д.живой()) CW.мир3д.пересобрать(М);
 }
 
 function вОтборе(куб) {
@@ -2348,6 +2454,15 @@ for (var i = 0; i < 220; i++) {
 }
 
 померить();
+
+/* ── ЗАПУСК РЕЖИМА ВИДЕОКАРТЫ ──
+   Включаем после первой разметки, а не до: рисовальщику нужен размер
+   холста, а он известен только после померить(). Не вышло - остаёмся
+   в плоском мире, и человек этого даже не заметит. v=797. */
+if (хотим3Д()) {
+  setTimeout(function () { включить3Д(true); }, 0);
+}
+
 window.addEventListener('resize', перемерить);
 window.addEventListener('orientationchange', перемерить);
 /* Клавиатура меняет не размер окна, а размер ВИДИМОГО, и события

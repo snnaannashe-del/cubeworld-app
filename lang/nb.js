@@ -3471,4 +3471,11 @@ CW.словарь('nb', {
   'Цвет за полем': 'Farge bak feltet',
   'Поля по бокам, их видно на большом экране': 'Sidemarger, synlig på stor skjerm',
   'Вернуть обычный': 'Tilbake til vanlig',
+  'Качество картинки': 'Bildekvalitet',
+  'Объёмный мир': '3D-verden',
+  'Рисует видеокарта: настоящий свет и глубина. Процессор свободнее, кадры ровнее. Выключи, если что-то не так.': 'Tegnes av skjermkortet: ekte lys og dybde. Prosessoren får bedre plass og bildene blir jevnere. Slå av hvis noe ser feil ut.',
+  'Объёмный мир включён': '3D-verdenen er på',
+  'Вернулись в плоский мир': 'Tilbake i den flate verdenen',
+  'Этот браузер не умеет трёхмерный мир': 'Denne nettleseren klarer ikke 3D-verdenen',
+  'Трёхмерный мир не завёлся, остаёмся в плоском': '3D-verdenen startet ikke, vi blir i den flate',
 });

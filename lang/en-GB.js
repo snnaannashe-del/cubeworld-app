@@ -47,4 +47,11 @@ CW.словарь('en-GB', {
 'отменён': 'cancelled',
   'Цвет поля': 'Field colour',
   'Цвет за полем': 'Colour behind the field',
+  'Качество картинки': 'Picture quality',
+  'Объёмный мир': '3D world',
+  'Рисует видеокарта: настоящий свет и глубина. Процессор свободнее, кадры ровнее. Выключи, если что-то не так.': 'Drawn by the graphics card: real light and depth. The processor is freer, frames steadier. Turn it off if something looks wrong.',
+  'Объёмный мир включён': '3D world is on',
+  'Вернулись в плоский мир': 'Back to the flat world',
+  'Этот браузер не умеет трёхмерный мир': 'This browser cannot do the 3D world',
+  'Трёхмерный мир не завёлся, остаёмся в плоском': 'The 3D world did not start, staying flat',
 });

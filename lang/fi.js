@@ -3471,4 +3471,11 @@ CW.словарь('fi', {
   'Цвет за полем': 'Kentän takana oleva väri',
   'Поля по бокам, их видно на большом экране': 'Sivureunat, näkyvät isolla näytöllä',
   'Вернуть обычный': 'Takaisin tavalliseen',
+  'Качество картинки': 'Kuvanlaatu',
+  'Объёмный мир': 'Kolmiulotteinen maailma',
+  'Рисует видеокарта: настоящий свет и глубина. Процессор свободнее, кадры ровнее. Выключи, если что-то не так.': 'Piirtää näytönohjain: aitoa valoa ja syvyyttä. Suoritin vapautuu ja kuva kulkee tasaisemmin. Kytke pois, jos jokin näyttää väärältä.',
+  'Объёмный мир включён': 'Kolmiulotteinen maailma on päällä',
+  'Вернулись в плоский мир': 'Takaisin litteään maailmaan',
+  'Этот браузер не умеет трёхмерный мир': 'Tämä selain ei osaa kolmiulotteista maailmaa',
+  'Трёхмерный мир не завёлся, остаёмся в плоском': 'Kolmiulotteinen maailma ei käynnistynyt, jäädään litteään',
 });

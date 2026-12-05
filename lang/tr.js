@@ -3471,4 +3471,11 @@ CW.словарь('tr', {
   'Цвет за полем': 'Alanın arkasındaki renk',
   'Поля по бокам, их видно на большом экране': 'Yan boşluklar, büyük ekranda görünür',
   'Вернуть обычный': 'Normale dön',
+  'Качество картинки': 'Görüntü kalitesi',
+  'Объёмный мир': 'Üç boyutlu dünya',
+  'Рисует видеокарта: настоящий свет и глубина. Процессор свободнее, кадры ровнее. Выключи, если что-то не так.': 'Ekran kartı çiziyor: gerçek ışık ve derinlik. İşlemci daha rahat, kareler daha düzgün. Bir şey ters giderse kapat.',
+  'Объёмный мир включён': 'Üç boyutlu dünya açık',
+  'Вернулись в плоский мир': 'Düz dünyaya döndük',
+  'Этот браузер не умеет трёхмерный мир': 'Bu tarayıcı üç boyutlu dünyayı kaldırmıyor',
+  'Трёхмерный мир не завёлся, остаёмся в плоском': 'Üç boyutlu dünya başlamadı, düzde kalıyoruz',
 });

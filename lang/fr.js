@@ -3474,4 +3474,11 @@ CW.словарь('fr', {
   'Цвет за полем': 'Couleur derrière le champ',
   'Поля по бокам, их видно на большом экране': 'Marges latérales, visibles sur grand écran',
   'Вернуть обычный': 'Revenir au normal',
+  'Качество картинки': 'Qualité de l’image',
+  'Объёмный мир': 'Monde en 3D',
+  'Рисует видеокарта: настоящий свет и глубина. Процессор свободнее, кадры ровнее. Выключи, если что-то не так.': 'Dessiné par la carte graphique : lumière et profondeur réelles. Le processeur est plus libre, les images plus stables. Désactive si quelque chose cloche.',
+  'Объёмный мир включён': 'Monde en 3D activé',
+  'Вернулись в плоский мир': 'Retour au monde plat',
+  'Этот браузер не умеет трёхмерный мир': 'Ce navigateur ne gère pas le monde en 3D',
+  'Трёхмерный мир не завёлся, остаёмся в плоском': 'Le monde en 3D n’a pas démarré, on reste en plat',
 });

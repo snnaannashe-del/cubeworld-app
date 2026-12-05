@@ -3471,4 +3471,11 @@ CW.словарь('id', {
   'Цвет за полем': 'Warna di belakang bidang',
   'Поля по бокам, их видно на большом экране': 'Margin samping, terlihat di layar besar',
   'Вернуть обычный': 'Kembali ke biasa',
+  'Качество картинки': 'Kualitas gambar',
+  'Объёмный мир': 'Dunia tiga dimensi',
+  'Рисует видеокарта: настоящий свет и глубина. Процессор свободнее, кадры ровнее. Выключи, если что-то не так.': 'Digambar oleh kartu grafis: cahaya dan kedalaman yang nyata. Prosesor lebih lega, gambar lebih stabil. Matikan kalau ada yang aneh.',
+  'Объёмный мир включён': 'Dunia tiga dimensi menyala',
+  'Вернулись в плоский мир': 'Kembali ke dunia datar',
+  'Этот браузер не умеет трёхмерный мир': 'Peramban ini tidak sanggup dunia tiga dimensi',
+  'Трёхмерный мир не завёлся, остаёмся в плоском': 'Dunia tiga dimensi tidak jalan, tetap di yang datar',
 });

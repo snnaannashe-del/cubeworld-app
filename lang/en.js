@@ -3585,4 +3585,11 @@ CW.словарь('en', {
   'Цвет за полем': 'Color behind the field',
   'Поля по бокам, их видно на большом экране': 'Side margins, visible on a big screen',
   'Вернуть обычный': 'Back to normal',
+  'Качество картинки': 'Picture quality',
+  'Объёмный мир': '3D world',
+  'Рисует видеокарта: настоящий свет и глубина. Процессор свободнее, кадры ровнее. Выключи, если что-то не так.': 'Drawn by the graphics card: real light and depth. The processor is freer, frames steadier. Turn it off if something looks wrong.',
+  'Объёмный мир включён': '3D world is on',
+  'Вернулись в плоский мир': 'Back to the flat world',
+  'Этот браузер не умеет трёхмерный мир': 'This browser cannot do the 3D world',
+  'Трёхмерный мир не завёлся, остаёмся в плоском': 'The 3D world did not start, staying flat',
 });
