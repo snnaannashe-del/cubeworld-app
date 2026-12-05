@@ -3362,6 +3362,8 @@ CW.словарь('fi', {
   '5 минут': '5 minuuttia',
   '10 минут': '10 minuuttia',
   'Батл начался': 'Battle alkoi',
+  'Серия побед': 'Voittoputki',
+  'Передышка после батла: ещё {сек} с': 'Tauko battlen jälkeen: {сек} s jäljellä',
   'Батл не завёлся': 'Battle ei käynnistynyt',
   'Не вышло остановить': 'Pysäytys ei onnistunut',
   'Батл окончен': 'Battle ohi',

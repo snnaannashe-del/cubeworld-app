@@ -3362,6 +3362,8 @@ CW.словарь('tr', {
   '5 минут': '5 dakika',
   '10 минут': '10 dakika',
   'Батл начался': 'Battle başladı',
+  'Серия побед': 'Galibiyet serisi',
+  'Передышка после батла: ещё {сек} с': 'Battle sonrası mola: {сек} sn kaldı',
   'Батл не завёлся': 'Battle başlamadı',
   'Не вышло остановить': 'Durdurulamadı',
   'Батл окончен': 'Battle bitti',

@@ -3362,6 +3362,8 @@ CW.словарь('hu', {
   '5 минут': '5 perc',
   '10 минут': '10 perc',
   'Батл начался': 'A battle elkezdődött',
+  'Серия побед': 'Győzelmi sorozat',
+  'Передышка после батла: ещё {сек} с': 'Pihenő a battle után: még {сек} s',
   'Батл не завёлся': 'A battle nem indult el',
   'Не вышло остановить': 'Nem sikerült leállítani',
   'Батл окончен': 'Battle vége',

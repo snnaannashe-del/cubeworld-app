@@ -3362,6 +3362,8 @@ CW.словарь('nl', {
   '5 минут': '5 minuten',
   '10 минут': '10 minuten',
   'Батл начался': 'De battle is begonnen',
+  'Серия побед': 'Winstreak',
+  'Передышка после батла: ещё {сек} с': 'Pauze na de battle: nog {сек} s',
   'Батл не завёлся': 'De battle is niet gestart',
   'Не вышло остановить': 'Stoppen lukte niet',
   'Батл окончен': 'Battle voorbij',

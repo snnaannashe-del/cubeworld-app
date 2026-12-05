@@ -3362,6 +3362,8 @@ CW.словарь('ro', {
   '5 минут': '5 minute',
   '10 минут': '10 minute',
   'Батл начался': 'Battle-ul a început',
+  'Серия побед': 'Serie de victorii',
+  'Передышка после батла: ещё {сек} с': 'Pauză după battle: încă {сек} s',
   'Батл не завёлся': 'Battle-ul nu a pornit',
   'Не вышло остановить': 'Nu s-a putut opri',
   'Батл окончен': 'Battle încheiat',

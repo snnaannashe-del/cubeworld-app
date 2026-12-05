@@ -3362,6 +3362,8 @@ CW.словарь('nb', {
   '5 минут': '5 minutter',
   '10 минут': '10 minutter',
   'Батл начался': 'Battlen har begynt',
+  'Серия побед': 'Seiersrekke',
+  'Передышка после батла: ещё {сек} с': 'Pause etter battlen: {сек} s igjen',
   'Батл не завёлся': 'Battlen startet ikke',
   'Не вышло остановить': 'Kunne ikke stoppes',
   'Батл окончен': 'Battle ferdig',

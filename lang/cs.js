@@ -3362,6 +3362,8 @@ CW.словарь('cs', {
   '5 минут': '5 minut',
   '10 минут': '10 minut',
   'Батл начался': 'Battle začal',
+  'Серия побед': 'Série výher',
+  'Передышка после батла: ещё {сек} с': 'Pauza po battlu: ještě {сек} s',
   'Батл не завёлся': 'Battle se nespustil',
   'Не вышло остановить': 'Nepovedlo se zastavit',
   'Батл окончен': 'Battle skončil',

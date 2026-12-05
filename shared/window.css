@@ -2944,6 +2944,14 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
   text-overflow:ellipsis; white-space:nowrap; }
 .эф-табло .мест i{ font-style:normal; color:#facc15; font-weight:800; }
 .эф-табло .мест.первый b{ color:#fff; }
+/* ── СЕРИЯ ПОБЕД ───────────────────────────────────────────────────
+   Плашка «WIN x4» у имени в табло: от двух побед подряд. Слово не
+   переводится нарочно, цифра читается на любом языке. v=751. */
+.эф-табло .серия{
+  font-style:normal; font-size:0.6rem; font-weight:800; letter-spacing:.3px;
+  padding:1px 5px; border-radius:999px; white-space:nowrap;
+  color:#0b1020; background:linear-gradient(135deg,#fde047,#f59e0b);
+}
 
 /* ── ПОЛОСКА ПЕРЕТЯГИВАНИЯ В БАТЛЕ ────────────────────────────────
    v=710, по снимку тиктока от Анны: видно, кто кого перетягивает.
@@ -2961,6 +2969,9 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
 
 /* Кнопка «Батл» горит, пока батл идёт. */
 .эф-батл.горит{ color:#facc15; background:rgba(250,204,21,.16); }
+/* Передышка после батла: кнопка видна, но приглушена. Нажатие на неё
+   говорит, сколько осталось, а не открывает выбор минут. v=751. */
+.эф-батл.остыть{ opacity:.45; }
 
 /* Список людей в полке «Позвать в эфир». */
 .эф-ктото{
@@ -2984,6 +2995,18 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
 .бт-имя{ font-size:1.2rem; font-weight:800; margin-top:12px; }
 .бт-слово{ font-size:0.8rem; color:var(--текст3); margin-top:3px; }
 .бт-сумма{ font-size:1.0667rem; font-weight:800; color:#facc15; margin-top:6px; }
+/* Серия побед в окне итога: плашка и подпись в одну строку. v=751. */
+.бт-серия{
+  margin-top:9px; display:inline-flex; align-items:center; gap:7px;
+  padding:4px 9px 4px 5px; border-radius:999px;
+  background:rgba(250,204,21,.12);
+}
+.бт-серия .зн{
+  font-size:0.6667rem; font-weight:800; letter-spacing:.3px;
+  padding:2px 7px; border-radius:999px;
+  color:#0b1020; background:linear-gradient(135deg,#fde047,#f59e0b);
+}
+.бт-серия .сл{ font-size:0.7333rem; color:var(--текст3); }
 .бт-ряд{ margin-top:16px; display:flex; flex-direction:column; gap:5px; }
 .бт-место{
   display:flex; align-items:center; gap:9px; padding:7px 10px;
