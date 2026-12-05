@@ -3467,4 +3467,8 @@ CW.словарь('vi', {
   'Зрители видят кадр: посредник не подхватил': 'Người xem thấy ảnh tĩnh: máy chủ trung gian chưa nhận luồng',
   'Как идёт эфир': 'Buổi phát đang thế nào',
   'Окно перевода не приехало': 'Cửa sổ chuyển tiền không mở được',
+  'Цвет поля': 'Màu của sân',
+  'Цвет за полем': 'Màu phía sau sân',
+  'Поля по бокам, их видно на большом экране': 'Lề hai bên, thấy trên màn hình lớn',
+  'Вернуть обычный': 'Trở lại bình thường',
 });

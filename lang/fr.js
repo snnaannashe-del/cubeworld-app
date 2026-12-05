@@ -3470,4 +3470,8 @@ CW.словарь('fr', {
   'Зрители видят кадр: посредник не подхватил': 'Les spectateurs voient une image fixe : le relais n’a pas pris le flux',
   'Как идёт эфир': 'Comment se passe le direct',
   'Окно перевода не приехало': 'La fenêtre de transfert n’est pas arrivée',
+  'Цвет поля': 'Couleur du champ',
+  'Цвет за полем': 'Couleur derrière le champ',
+  'Поля по бокам, их видно на большом экране': 'Marges latérales, visibles sur grand écran',
+  'Вернуть обычный': 'Revenir au normal',
 });

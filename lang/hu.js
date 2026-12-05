@@ -3467,4 +3467,8 @@ CW.словарь('hu', {
   'Зрители видят кадр: посредник не подхватил': 'A nézők állóképet látnak: a közvetítő nem vette át az adást',
   'Как идёт эфир': 'Hogy megy az adás',
   'Окно перевода не приехало': 'Az átutalási ablak nem jött be',
+  'Цвет поля': 'A mező színe',
+  'Цвет за полем': 'A mező mögötti szín',
+  'Поля по бокам, их видно на большом экране': 'Oldalsó margók, nagy képernyőn látszanak',
+  'Вернуть обычный': 'Vissza a szokásoshoz',
 });

@@ -3476,4 +3476,8 @@ CW.словарь('de', {
   'Зрители видят кадр: посредник не подхватил': 'Zuschauer sehen ein Standbild: der Vermittler hat nicht übernommen',
   'Как идёт эфир': 'Wie läuft der Stream',
   'Окно перевода не приехало': 'Das Überweisungsfenster kam nicht an',
+  'Цвет поля': 'Feldfarbe',
+  'Цвет за полем': 'Farbe hinter dem Feld',
+  'Поля по бокам, их видно на большом экране': 'Seitenränder, auf großem Bildschirm sichtbar',
+  'Вернуть обычный': 'Zurück zum Normalen',
 });

@@ -44,5 +44,7 @@ CW.словарь('en-GB', {
 'Цвет цены': 'Price colour',
 'Цвета': 'Colours',
 'Эту заявку уже не отменить': 'This request can no longer be cancelled',
-'отменён': 'cancelled'
+'отменён': 'cancelled',
+  'Цвет поля': 'Field colour',
+  'Цвет за полем': 'Colour behind the field',
 });

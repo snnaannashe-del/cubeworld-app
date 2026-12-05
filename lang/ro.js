@@ -3467,4 +3467,8 @@ CW.словарь('ro', {
   'Зрители видят кадр: посредник не подхватил': 'Spectatorii văd un cadru fix: serverul intermediar nu a preluat',
   'Как идёт эфир': 'Cum merge transmisiunea',
   'Окно перевода не приехало': 'Fereastra de transfer nu s-a încărcat',
+  'Цвет поля': 'Culoarea câmpului',
+  'Цвет за полем': 'Culoarea din spatele câmpului',
+  'Поля по бокам, их видно на большом экране': 'Marginile laterale, se văd pe ecran mare',
+  'Вернуть обычный': 'Înapoi la normal',
 });

@@ -23,12 +23,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261205-765">
+<link rel="icon" href="icons/favicon.svg?v=20261205-766">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261205-765">
-<link rel="stylesheet" href="shared/window.css?v=20261205-765">
-<link rel="stylesheet" href="shared/account.css?v=20261205-765">
-<script src="shared/theme.js?v=20261205-765"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261205-766">
+<link rel="stylesheet" href="shared/window.css?v=20261205-766">
+<link rel="stylesheet" href="shared/account.css?v=20261205-766">
+<script src="shared/theme.js?v=20261205-766"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -55,6 +55,20 @@
 <style>
 .рама{ background:#030310; }
 
+/* ── ЦВЕТ ПОЛЯ ВЫБИРАЕТ ЧЕЛОВЕК ──
+   v=766. Анна: «добавить меню выбора цвета, над ним написать Цвет
+   поля, и шкалу прозрачности, чтобы работало и для стримов, и для
+   страницы world в целом».
+
+   Поле — рама, где летают кубы; за полем — отступы по бокам, их видно
+   только на настольном экране. Обе краски считает shared/theme.js и
+   кладёт сюда готовыми строками. Нет выбора - нет переменной, и
+   запасное значение в var() оставляет ровно то, что было: чёрное небо
+   и тёмные поля. Красим background-color, а не background: под телом
+   могут лежать обои, и сокращённая запись стёрла бы их. */
+.рама{ background-color:var(--поле-фон, #030310); }
+html[data-поле="своё"] body{ background-color:var(--заполе-фон, var(--фон)); }
+
 /* ── МИР ПОД КАМЕРОЙ ──
    v=508. Мир — единственная страница со своими красками: звёздное небо
    рисуется холстом, а не заливкой, и поэтому режим камеры его не брал.
@@ -75,8 +89,12 @@
    камера видна, просто по-разному. Поля по бокам самые глухие, рама
    почти чистая, шапка между ними. Самой картинки это не трогает —
    меняются только фоны, как Анна и просила. */
-html[data-камера="да"] body{ background:rgba(0,0,6,.55); }
-html[data-камера="да"] .рама{ background:rgba(3,3,16,.22); }
+/* Под камерой выбранный цвет идёт подкраской, а не заливкой: его
+   прозрачность theme.js уже умножил на прежние плотности (.55 у полей
+   по бокам, .22 у рамы). Поэтому живая картинка видна и с цветом, и
+   человек правит её густоту той же шкалой. v=766. */
+html[data-камера="да"] body{ background-color:var(--заполе-фон-к, rgba(0,0,6,.55)); }
+html[data-камера="да"] .рама{ background-color:var(--поле-фон-к, rgba(3,3,16,.22)); }
 html[data-камера="да"] .верх{
   background:rgba(5,5,24,.62);
   backdrop-filter:none; -webkit-backdrop-filter:none;
@@ -474,21 +492,21 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261205-765"></script>
-<script src="shared/ui.js?v=20261205-765"></script>
-<script src="shared/смайлы.js?v=20261205-765"></script>
-<script src="shared/лица.js?v=20261205-765"></script>
-<script src="shared/эфир.js?v=20261205-765"></script>
-<script src="shared/icons.js?v=20261205-765"></script>
-<script src="shared/window.js?v=20261205-765"></script>
-<script src="shared/без-копий.js?v=20261205-765"></script>
-<script src="shared/time.js?v=20261205-765"></script>
-<script src="shared/auth.js?v=20261205-765"></script>
-<script src="shared/lang.js?v=20261205-765"></script>
-<script src="shared/account.js?v=20261205-765"></script>
-<script src="shared/формы.js?v=20261205-765"></script>
-<script src="shared/игра.js?v=20261205-765"></script>
-<script src="shared/персонаж.js?v=20261205-765"></script>
+<script src="shared/api.js?v=20261205-766"></script>
+<script src="shared/ui.js?v=20261205-766"></script>
+<script src="shared/смайлы.js?v=20261205-766"></script>
+<script src="shared/лица.js?v=20261205-766"></script>
+<script src="shared/эфир.js?v=20261205-766"></script>
+<script src="shared/icons.js?v=20261205-766"></script>
+<script src="shared/window.js?v=20261205-766"></script>
+<script src="shared/без-копий.js?v=20261205-766"></script>
+<script src="shared/time.js?v=20261205-766"></script>
+<script src="shared/auth.js?v=20261205-766"></script>
+<script src="shared/lang.js?v=20261205-766"></script>
+<script src="shared/account.js?v=20261205-766"></script>
+<script src="shared/формы.js?v=20261205-766"></script>
+<script src="shared/игра.js?v=20261205-766"></script>
+<script src="shared/персонаж.js?v=20261205-766"></script>
 <script>
 'use strict';
 
@@ -1164,9 +1182,40 @@ function круг() {
      Метку читаем с <html> каждый кадр, а не один раз при запуске:
      человек меняет тему, не перезагружая страницу, и мир обязан
      откликнуться сразу. Чтение атрибута стоит доли микросекунды. */
+  /* ── СВОЙ ЦВЕТ ПОЛЯ ──
+     v=766. Анна выбирает цвет поля в «Танцах с кубами», и красить им
+     надо именно холст: заливка рамы под ним не видна, её закрывает
+     звёздное небо. Числа кладёт shared/theme.js в CW.полеМира, здесь
+     только рисуем. Глубина остаётся прежней: середина светлее, края
+     темнее, - иначе ровная заливка выглядит плоской бумагой.
+
+     Холст сперва ОЧИЩАЕМ: тогда прозрачность из шкалы действительно
+     работает, и сквозь неё видно то, что под холстом (заливку рамы, а
+     в режиме камеры - живую картинку). */
   var подКамерой = document.documentElement.getAttribute('data-камера') === 'да';
+  var своё = CW.полеМира || null;
   if (подКамерой) {
     К.clearRect(0, 0, М.Ш, М.В);
+    /* Под камерой свой цвет идёт подкраской, той же плотности, что и
+       прежние фоны страницы (.22), умноженной на выбранную шкалу: так
+       цвет виден, а лицо в кадре не теряется. */
+    if (своё) {
+      К.fillStyle = 'rgba(' + своё.тройка + ',' + (своё.альфа * 0.22).toFixed(3) + ')';
+      К.fillRect(0, 0, М.Ш, М.В);
+    }
+  } else if (своё) {
+    К.clearRect(0, 0, М.Ш, М.В);
+    var а = своё.альфа;
+    var ч = своё.тройка.split(',').map(Number);
+    var темнее = function (к) {
+      return 'rgba(' + Math.round(ч[0] * к) + ',' + Math.round(ч[1] * к) + ','
+           + Math.round(ч[2] * к) + ',' + а.toFixed(3) + ')';
+    };
+    var своёНебо = К.createRadialGradient(М.Ш/2, М.В/2, 0, М.Ш/2, М.В/2, Math.max(М.Ш, М.В) * 0.75);
+    своёНебо.addColorStop(0, темнее(1));
+    своёНебо.addColorStop(0.55, темнее(0.62));
+    своёНебо.addColorStop(1, темнее(0.42));
+    К.fillStyle = своёНебо; К.fillRect(0, 0, М.Ш, М.В);
   } else {
   var небо = К.createRadialGradient(М.Ш/2, М.В/2, 0, М.Ш/2, М.В/2, Math.max(М.Ш, М.В) * 0.75);
   небо.addColorStop(0, '#0c0a2e');

@@ -166,5 +166,6 @@ CW.словарь('pt-BR', {
 'файла': 'arquivos',
 'файлов': 'arquivos',
 'файлы, ключи, доступы': 'arquivos, chaves, acessos',
-'＋  Добавить ссылку': '＋  Adicionar um link'
+'＋  Добавить ссылку': '＋  Adicionar um link',
+  'Поля по бокам, их видно на большом экране': 'Margens laterais, visíveis em tela grande',
 });

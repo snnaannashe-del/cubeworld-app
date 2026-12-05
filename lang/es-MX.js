@@ -96,4 +96,8 @@ CW.словарь('es-MX', {
   'Развернуть': 'Ampliar',
   'Трубка': 'Colgar',
   'Камеру не дали': 'No dieron la cámara',
+  'Цвет поля': 'Color del campo',
+  'Цвет за полем': 'Color detrás del campo',
+  'Поля по бокам, их видно на большом экране': 'Márgenes laterales, se ven en pantalla grande',
+  'Вернуть обычный': 'Volver a lo normal',
 });

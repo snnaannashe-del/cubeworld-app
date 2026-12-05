@@ -3581,4 +3581,8 @@ CW.словарь('en', {
   'Зрители видят кадр: посредник не подхватил': 'Viewers see a still frame: the media server did not pick it up',
   'Как идёт эфир': 'How the stream is going',
   'Окно перевода не приехало': 'The transfer window did not load',
+  'Цвет поля': 'Field color',
+  'Цвет за полем': 'Color behind the field',
+  'Поля по бокам, их видно на большом экране': 'Side margins, visible on a big screen',
+  'Вернуть обычный': 'Back to normal',
 });

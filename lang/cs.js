@@ -3467,4 +3467,8 @@ CW.словарь('cs', {
   'Зрители видят кадр: посредник не подхватил': 'Diváci vidí snímek: prostředník stream nepřevzal',
   'Как идёт эфир': 'Jak jde vysílání',
   'Окно перевода не приехало': 'Okno převodu nedorazilo',
+  'Цвет поля': 'Barva pole',
+  'Цвет за полем': 'Barva za polem',
+  'Поля по бокам, их видно на большом экране': 'Boční okraje, vidět na velké obrazovce',
+  'Вернуть обычный': 'Zpět na obvyklé',
 });

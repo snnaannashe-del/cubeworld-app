@@ -3467,4 +3467,8 @@ CW.словарь('pl', {
   'Зрители видят кадр: посредник не подхватил': 'Widzowie widzą nieruchomy kadr: serwer pośredniczący nie przejął transmisji',
   'Как идёт эфир': 'Jak idzie transmisja',
   'Окно перевода не приехало': 'Okno przelewu nie wczytało się',
+  'Цвет поля': 'Kolor pola',
+  'Цвет за полем': 'Kolor za polem',
+  'Поля по бокам, их видно на большом экране': 'Marginesy boczne, widoczne na dużym ekranie',
+  'Вернуть обычный': 'Przywróć zwykły',
 });

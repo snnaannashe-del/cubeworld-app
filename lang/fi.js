@@ -3467,4 +3467,8 @@ CW.словарь('fi', {
   'Зрители видят кадр: посредник не подхватил': 'Katsojat näkevät pysäytyskuvan: välityspalvelin ei ottanut vastaan',
   'Как идёт эфир': 'Miten lähetys sujuu',
   'Окно перевода не приехало': 'Siirtoikkuna ei latautunut',
+  'Цвет поля': 'Kentän väri',
+  'Цвет за полем': 'Kentän takana oleva väri',
+  'Поля по бокам, их видно на большом экране': 'Sivureunat, näkyvät isolla näytöllä',
+  'Вернуть обычный': 'Takaisin tavalliseen',
 });

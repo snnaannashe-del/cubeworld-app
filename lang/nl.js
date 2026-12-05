@@ -3467,4 +3467,8 @@ CW.словарь('nl', {
   'Зрители видят кадр: посредник не подхватил': 'Kijkers zien een stilstaand beeld: de tussenserver nam het niet over',
   'Как идёт эфир': 'Hoe de stream loopt',
   'Окно перевода не приехало': 'Het overschrijfvenster kwam niet',
+  'Цвет поля': 'Veldkleur',
+  'Цвет за полем': 'Kleur achter het veld',
+  'Поля по бокам, их видно на большом экране': 'Zijranden, zichtbaar op een groot scherm',
+  'Вернуть обычный': 'Terug naar normaal',
 });

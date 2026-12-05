@@ -3467,4 +3467,8 @@ CW.словарь('tr', {
   'Зрители видят кадр: посредник не подхватил': 'İzleyiciler durağan bir kare görüyor: aracı sunucu akışı almadı',
   'Как идёт эфир': 'Yayın nasıl gidiyor',
   'Окно перевода не приехало': 'Transfer penceresi açılmadı',
+  'Цвет поля': 'Alan rengi',
+  'Цвет за полем': 'Alanın arkasındaki renk',
+  'Поля по бокам, их видно на большом экране': 'Yan boşluklar, büyük ekranda görünür',
+  'Вернуть обычный': 'Normale dön',
 });

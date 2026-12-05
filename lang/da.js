@@ -3467,4 +3467,8 @@ CW.словарь('da', {
   'Зрители видят кадр: посредник не подхватил': 'Seerne ser et stillbillede: mellemleddet tog ikke over',
   'Как идёт эфир': 'Hvordan går sendingen',
   'Окно перевода не приехало': 'Overførselsvinduet kom ikke frem',
+  'Цвет поля': 'Feltets farve',
+  'Цвет за полем': 'Farve bag feltet',
+  'Поля по бокам, их видно на большом экране': 'Sidemargener, ses på stor skærm',
+  'Вернуть обычный': 'Tilbage til normalt',
 });
