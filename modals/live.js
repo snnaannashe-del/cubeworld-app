@@ -318,7 +318,9 @@ CW.модаль('live', function (данные) {
       .forEach(function (х) { х.classList.remove('мигнула'); });
     if (б.classList.contains('горит')) return;
     б.classList.add('мигнула');
-    ДЕЛАВСПЫШКА = setTimeout(function () { б.classList.remove('мигнула'); }, 520);
+    /* Почти секунда вместо полусекунды: Анна не успевала увидеть
+       обводку и думала, что кнопка не нажалась. v=768. */
+    ДЕЛАВСПЫШКА = setTimeout(function () { б.classList.remove('мигнула'); }, 900);
   }
 
   /* ── ПЛЕЕР ──
