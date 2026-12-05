@@ -1214,6 +1214,10 @@
      задумано. */
   CW.подОкном = function (место, текст) {
     if (!место) return null;
+    /* Эта страница ЕСТЬ окно: под ним пусто, затемнять нечего. Метку
+       читает window.css и не красит подложку чёрным. v=744. */
+    try { документ.documentElement.setAttribute('data-окно-страница', 'да'); }
+    catch (е) {}
     var у = документ.createElement('div');
     у.className = 'пусто-строка';
     у.textContent = текст || '';
