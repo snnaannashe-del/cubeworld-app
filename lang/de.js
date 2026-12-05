@@ -960,6 +960,8 @@ CW.словарь('de', {
   'Жесты выключены': 'Gesten sind aus',
   'этот браузер не умеет распознавание речи': 'dieser Browser kann keine Spracherkennung',
   'микрофон занят: эфир, звонок или запись': 'Mikrofon belegt: Livestream, Anruf oder Aufnahme',
+  'нажми микрофон: после перехода нужно нажатие': 'Mikrofon antippen: nach dem Wechsel ist ein Tippen nötig',
+  'После перехода нажми микрофон ещё раз': 'Nach dem Seitenwechsel das Mikrofon erneut antippen',
   'Микрофон занят: эфиром, звонком или записью': 'Das Mikrofon ist belegt: Livestream, Anruf oder Aufnahme',
   'Жесты не включились, играй нажатиями': 'Gesten gingen nicht an, spiele mit Tippen',
   'Жесты не приехали': 'Gesten kamen nicht an',

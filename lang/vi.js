@@ -953,6 +953,8 @@ CW.словарь('vi', {
   'Жесты выключены': 'Đã tắt cử chỉ',
   'этот браузер не умеет распознавание речи': 'trình duyệt này không nhận dạng giọng nói',
   'микрофон занят: эфир, звонок или запись': 'micro đang bận: phát trực tiếp, cuộc gọi hoặc ghi âm',
+  'нажми микрофон: после перехода нужно нажатие': 'chạm vào micro: sau khi chuyển trang cần chạm',
+  'После перехода нажми микрофон ещё раз': 'Sau khi chuyển trang, hãy chạm lại vào micro',
   'Микрофон занят: эфиром, звонком или записью': 'Micro đang bận: phát trực tiếp, cuộc gọi hoặc ghi âm',
   'Жесты не включились, играй нажатиями': 'Cử chỉ không bật được, hãy chơi bằng cách chạm',
   'Жесты не приехали': 'Cử chỉ chưa về',

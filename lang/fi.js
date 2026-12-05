@@ -953,6 +953,8 @@ CW.словарь('fi', {
   'Жесты выключены': 'Eleet pois',
   'этот браузер не умеет распознавание речи': 'tämä selain ei tunnista puhetta',
   'микрофон занят: эфир, звонок или запись': 'mikrofoni varattu: lähetys, puhelu tai nauhoitus',
+  'нажми микрофон: после перехода нужно нажатие': 'napauta mikrofonia: siirtymän jälkeen tarvitaan napautus',
+  'После перехода нажми микрофон ещё раз': 'Napauta mikrofonia uudelleen siirtymän jälkeen',
   'Микрофон занят: эфиром, звонком или записью': 'Mikrofoni on varattu: lähetys, puhelu tai nauhoitus',
   'Жесты не включились, играй нажатиями': 'Eleet eivät menneet päälle, pelaa napautuksilla',
   'Жесты не приехали': 'Eleet eivät tulleet',

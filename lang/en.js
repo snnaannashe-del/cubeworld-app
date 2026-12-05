@@ -534,6 +534,8 @@ CW.словарь('en', {
   'Жесты выключены': 'Gestures are off',
   'этот браузер не умеет распознавание речи': 'this browser has no speech recognition',
   'микрофон занят: эфир, звонок или запись': 'microphone busy: live, call or recording',
+  'нажми микрофон: после перехода нужно нажатие': 'tap the mic: a tap is needed after a page change',
+  'После перехода нажми микрофон ещё раз': 'After the page change, tap the mic again',
   'Микрофон занят: эфиром, звонком или записью': 'The microphone is busy with a live, a call or a recording',
   'Жесты не включились, играй нажатиями': 'Gestures did not start, play by tapping',
   'Жесты не приехали': 'Gestures did not load',

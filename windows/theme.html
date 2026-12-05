@@ -23,12 +23,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261205-755">
-<link rel="stylesheet" href="../shared/style.css?v=20261205-755">
-<link rel="stylesheet" href="../shared/window.css?v=20261205-755">
-<link rel="stylesheet" href="../shared/account.css?v=20261205-755">
-<script src="../shared/theme.js?v=20261205-755"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261205-755">
+<link rel="icon" href="../icons/favicon.svg?v=20261205-756">
+<link rel="stylesheet" href="../shared/style.css?v=20261205-756">
+<link rel="stylesheet" href="../shared/window.css?v=20261205-756">
+<link rel="stylesheet" href="../shared/account.css?v=20261205-756">
+<script src="../shared/theme.js?v=20261205-756"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261205-756">
 <!--
   ОФОРМЛЕНИЕ — окно поверх программы.
   /home/claude/новое/cubeworld-app/windows/theme.html
@@ -453,21 +453,21 @@ html[data-цена-цвет="свой"] .оф-курс .цена{ color:var(--ц
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261205-755"></script>
-<script src="../shared/ui.js?v=20261205-755"></script>
-<script src="../shared/смайлы.js?v=20261205-755"></script>
-<script src="../shared/лица.js?v=20261205-755"></script>
-<script src="../shared/эфир.js?v=20261205-755"></script>
-<script src="../shared/icons.js?v=20261205-755"></script>
-<script src="../shared/window.js?v=20261205-755"></script>
-<script src="../shared/без-копий.js?v=20261205-755"></script>
-<script src="../shared/time.js?v=20261205-755"></script>
-<script src="../shared/auth.js?v=20261205-755"></script>
-<script src="../shared/lang.js?v=20261205-755"></script>
-<script src="../shared/account.js?v=20261205-755"></script>
-<script src="../shared/shell.js?v=20261205-755"></script>
-<script src="../shared/words.js?v=20261205-755"></script>
-<script src="../shared/голос.js?v=20261205-755"></script>
+<script src="../shared/api.js?v=20261205-756"></script>
+<script src="../shared/ui.js?v=20261205-756"></script>
+<script src="../shared/смайлы.js?v=20261205-756"></script>
+<script src="../shared/лица.js?v=20261205-756"></script>
+<script src="../shared/эфир.js?v=20261205-756"></script>
+<script src="../shared/icons.js?v=20261205-756"></script>
+<script src="../shared/window.js?v=20261205-756"></script>
+<script src="../shared/без-копий.js?v=20261205-756"></script>
+<script src="../shared/time.js?v=20261205-756"></script>
+<script src="../shared/auth.js?v=20261205-756"></script>
+<script src="../shared/lang.js?v=20261205-756"></script>
+<script src="../shared/account.js?v=20261205-756"></script>
+<script src="../shared/shell.js?v=20261205-756"></script>
+<script src="../shared/words.js?v=20261205-756"></script>
+<script src="../shared/голос.js?v=20261205-756"></script>
 <script>
 'use strict';
 
@@ -1245,8 +1245,37 @@ function лента(с) {
 /* ═══════════════════════════════════════════════════════════════════════
    ГОЛОСОВОЙ ПОМОЩНИК
    ═══════════════════════════════════════════════════════════════════════ */
+/* ── ОДНО СОСТОЯНИЕ НА ТРИ МЕСТА ──────────────────────────────────
+   v=756. Анна прислала три снимка подряд: в шапке микрофон горит, в
+   «Оформлении» написано «Выключен», в окне команд «поднимаю
+   микрофон». Выключатель один, `CW.голос`, а показывали его три места
+   по-своему: эта карточка рисовалась один раз и обновлялась только от
+   своей же кнопки.
+
+   Теперь карточка подписана на сам выключатель и перерисовывается от
+   любого изменения, кто бы его ни сделал: шапка, окно команд или
+   распорядитель, отдавший микрофон эфиру. */
+var ГНЕЗДОГОЛОСА = null, ПОДПИСАНЫНАГОЛОС = false;
+
+function голосОбновить() {
+  /* Старое гнездо запоминаем ДО того, как собрать новое: сборка сама
+     переписывает ГНЕЗДОГОЛОСА на себя, и без этой строки мы пытались
+     бы заменить новый узел новым же. */
+  var старое = ГНЕЗДОГОЛОСА;
+  if (!старое || !старое.parentNode) return;
+  var где = старое.parentNode;
+  var новое = голос(О.взять());
+  где.replaceChild(новое, старое);
+  ГНЕЗДОГОЛОСА = новое;
+}
+
 function голос(с) {
   var гнездо = ок('div', 'оф-голос');
+  ГНЕЗДОГОЛОСА = гнездо;
+  if (!ПОДПИСАНЫНАГОЛОС && CW.голос && CW.голос.следить) {
+    ПОДПИСАНЫНАГОЛОС = true;
+    CW.голос.следить(голосОбновить);
+  }
   var беда = CW.голос && CW.голос.беда ? CW.голос.беда() : '';
   var идёт = !!(CW.голос && CW.голос.идёт && CW.голос.идёт());
 

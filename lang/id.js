@@ -953,6 +953,8 @@ CW.словарь('id', {
   'Жесты выключены': 'Gestur dimatikan',
   'этот браузер не умеет распознавание речи': 'peramban ini tidak mengenali suara',
   'микрофон занят: эфир, звонок или запись': 'mikrofon sibuk: siaran, panggilan atau rekaman',
+  'нажми микрофон: после перехода нужно нажатие': 'ketuk mikrofon: setelah pindah halaman perlu ketukan',
+  'После перехода нажми микрофон ещё раз': 'Setelah pindah halaman, ketuk mikrofon lagi',
   'Микрофон занят: эфиром, звонком или записью': 'Mikrofon sedang dipakai: siaran, panggilan atau rekaman',
   'Жесты не включились, играй нажатиями': 'Gerakan tidak menyala, main dengan ketukan',
   'Жесты не приехали': 'Gerakan tidak sampai',

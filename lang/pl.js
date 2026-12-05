@@ -953,6 +953,8 @@ CW.словарь('pl', {
   'Жесты выключены': 'Gesty wyłączone',
   'этот браузер не умеет распознавание речи': 'ta przeglądarka nie rozpoznaje mowy',
   'микрофон занят: эфир, звонок или запись': 'mikrofon zajęty: transmisja, połączenie lub nagranie',
+  'нажми микрофон: после перехода нужно нажатие': 'dotknij mikrofonu: po przejściu potrzebne jest dotknięcie',
+  'После перехода нажми микрофон ещё раз': 'Po przejściu dotknij mikrofonu jeszcze raz',
   'Микрофон занят: эфиром, звонком или записью': 'Mikrofon jest zajęty: transmisja, połączenie lub nagranie',
   'Жесты не включились, играй нажатиями': 'Gesty się nie włączyły, graj dotknięciami',
   'Жесты не приехали': 'Gesty nie dojechały',

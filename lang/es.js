@@ -956,6 +956,8 @@ CW.словарь('es', {
   'Жесты выключены': 'Gestos desactivados',
   'этот браузер не умеет распознавание речи': 'este navegador no reconoce voz',
   'микрофон занят: эфир, звонок или запись': 'micrófono ocupado: directo, llamada o grabación',
+  'нажми микрофон: после перехода нужно нажатие': 'toca el micrófono: tras el cambio hace falta tocar',
+  'После перехода нажми микрофон ещё раз': 'Tras el cambio de página, toca el micrófono otra vez',
   'Микрофон занят: эфиром, звонком или записью': 'El micrófono está ocupado: directo, llamada o grabación',
   'Жесты не включились, играй нажатиями': 'Los gestos no se activaron, juega con toques',
   'Жесты не приехали': 'Los gestos no llegaron',

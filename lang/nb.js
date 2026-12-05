@@ -953,6 +953,8 @@ CW.словарь('nb', {
   'Жесты выключены': 'Håndbevegelser av',
   'этот браузер не умеет распознавание речи': 'denne nettleseren kan ikke talegjenkjenning',
   'микрофон занят: эфир, звонок или запись': 'mikrofonen er opptatt: sending, samtale eller opptak',
+  'нажми микрофон: после перехода нужно нажатие': 'trykk på mikrofonen: etter bytte kreves et trykk',
+  'После перехода нажми микрофон ещё раз': 'Trykk på mikrofonen igjen etter byttet',
   'Микрофон занят: эфиром, звонком или записью': 'Mikrofonen er opptatt av sending, samtale eller opptak',
   'Жесты не включились, играй нажатиями': 'Gestene slo seg ikke på, spill med trykk',
   'Жесты не приехали': 'Gestene kom ikke fram',

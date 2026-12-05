@@ -953,6 +953,8 @@ CW.словарь('sv', {
   'Жесты выключены': 'Gester av',
   'этот браузер не умеет распознавание речи': 'den här webbläsaren klarar inte taligenkänning',
   'микрофон занят: эфир, звонок или запись': 'mikrofonen upptagen: sändning, samtal eller inspelning',
+  'нажми микрофон: после перехода нужно нажатие': 'tryck på mikrofonen: efter sidbyte krävs en tryckning',
+  'После перехода нажми микрофон ещё раз': 'Tryck på mikrofonen igen efter sidbytet',
   'Микрофон занят: эфиром, звонком или записью': 'Mikrofonen är upptagen av sändning, samtal eller inspelning',
   'Жесты не включились, играй нажатиями': 'Gesterna slogs inte på, spela med tryck',
   'Жесты не приехали': 'Gesterna kom inte fram',

@@ -953,6 +953,8 @@ CW.словарь('hu', {
   'Жесты выключены': 'Kézmozdulatok kikapcsolva',
   'этот браузер не умеет распознавание речи': 'ez a böngésző nem ismeri fel a beszédet',
   'микрофон занят: эфир, звонок или запись': 'a mikrofon foglalt: élő, hívás vagy felvétel',
+  'нажми микрофон: после перехода нужно нажатие': 'koppints a mikrofonra: váltás után érintés kell',
+  'После перехода нажми микрофон ещё раз': 'Váltás után koppints újra a mikrofonra',
   'Микрофон занят: эфиром, звонком или записью': 'A mikrofon foglalt: élő adás, hívás vagy felvétel',
   'Жесты не включились, играй нажатиями': 'A mozdulatok nem kapcsoltak be, játssz koppintással',
   'Жесты не приехали': 'A mozdulatok nem érkeztek meg',

@@ -215,6 +215,23 @@ body{ background:var(--вне-рамы); }
   color:var(--текст);
   box-shadow:0 0 0 3px rgba(var(--синий-ргб), .15);
 }
+/* ── МИКРОФОН ЖДЁТ НАЖАТИЯ ──────────────────────────────────────────
+   v=756. На яблоке после перехода распознавание поднимается только из
+   нажатия. Кнопка в это время не горит (она и правда не слушает), но и
+   не молчит: тихо пульсирует, чтобы было видно, что дело за одним
+   нажатием, а не за поломкой. */
+.об-круг.ждёт{
+  border-color:rgba(var(--синий-ргб), .55);
+  animation:об-ждёт 1.8s ease-in-out infinite;
+}
+@keyframes об-ждёт{
+  0%, 100%{ box-shadow:0 0 0 0 rgba(var(--синий-ргб), .30); }
+  50%     { box-shadow:0 0 0 4px rgba(var(--синий-ргб), 0); }
+}
+@media (prefers-reduced-motion: reduce){
+  .об-круг.ждёт{ animation:none; box-shadow:0 0 0 3px rgba(var(--синий-ргб), .18); }
+}
+
 .об-круг .счёт{
   position:absolute; top:-3px; right:-3px; min-width:18px; height:18px;
   border-radius:9px; background:var(--красный); color:#fff;

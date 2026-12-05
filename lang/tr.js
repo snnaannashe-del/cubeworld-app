@@ -953,6 +953,8 @@ CW.словарь('tr', {
   'Жесты выключены': 'Hareketler kapalı',
   'этот браузер не умеет распознавание речи': 'bu tarayıcı konuşma tanımıyor',
   'микрофон занят: эфир, звонок или запись': 'mikrofon meşgul: yayın, arama veya kayıt',
+  'нажми микрофон: после перехода нужно нажатие': 'mikrofona dokun: sayfa değişince dokunmak gerekir',
+  'После перехода нажми микрофон ещё раз': 'Sayfa değiştikten sonra mikrofona tekrar dokun',
   'Микрофон занят: эфиром, звонком или записью': 'Mikrofon meşgul: yayın, arama veya kayıt',
   'Жесты не включились, играй нажатиями': 'Hareketler açılmadı, dokunarak oyna',
   'Жесты не приехали': 'Hareketler gelmedi',

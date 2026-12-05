@@ -953,6 +953,8 @@ CW.словарь('ro', {
   'Жесты выключены': 'Gesturi dezactivate',
   'этот браузер не умеет распознавание речи': 'acest browser nu recunoaște vorbirea',
   'микрофон занят: эфир, звонок или запись': 'microfon ocupat: live, apel sau înregistrare',
+  'нажми микрофон: после перехода нужно нажатие': 'atinge microfonul: după schimbare e nevoie de o atingere',
+  'После перехода нажми микрофон ещё раз': 'După schimbarea paginii atinge din nou microfonul',
   'Микрофон занят: эфиром, звонком или записью': 'Microfonul este ocupat: live, apel sau înregistrare',
   'Жесты не включились, играй нажатиями': 'Gesturile nu au pornit, joacă-te cu atingeri',
   'Жесты не приехали': 'Gesturile nu au ajuns',

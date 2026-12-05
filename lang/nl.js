@@ -953,6 +953,8 @@ CW.словарь('nl', {
   'Жесты выключены': 'Gebaren uit',
   'этот браузер не умеет распознавание речи': 'deze browser kan geen spraakherkenning',
   'микрофон занят: эфир, звонок или запись': 'microfoon bezet: live, gesprek of opname',
+  'нажми микрофон: после перехода нужно нажатие': 'tik op de microfoon: na een paginawissel is een tik nodig',
+  'После перехода нажми микрофон ещё раз': 'Tik na de paginawissel opnieuw op de microfoon',
   'Микрофон занят: эфиром, звонком или записью': 'De microfoon is bezet: live, gesprek of opname',
   'Жесты не включились, играй нажатиями': 'De gebaren gingen niet aan, speel met tikken',
   'Жесты не приехали': 'De gebaren kwamen niet aan',

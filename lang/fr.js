@@ -956,6 +956,8 @@ CW.словарь('fr', {
   'Жесты выключены': 'Gestes désactivés',
   'этот браузер не умеет распознавание речи': 'ce navigateur ne reconnaît pas la parole',
   'микрофон занят: эфир, звонок или запись': 'micro occupé: direct, appel ou enregistrement',
+  'нажми микрофон: после перехода нужно нажатие': 'touche le micro: un appui est requis après un changement',
+  'После перехода нажми микрофон ещё раз': 'Après le changement de page, touche à nouveau le micro',
   'Микрофон занят: эфиром, звонком или записью': 'Le micro est occupé: direct, appel ou enregistrement',
   'Жесты не включились, играй нажатиями': 'Les gestes ne se sont pas activés, joue avec les appuis',
   'Жесты не приехали': 'Les gestes ne sont pas arrivés',
