@@ -23,12 +23,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261205-763">
-<link rel="stylesheet" href="../shared/style.css?v=20261205-763">
-<link rel="stylesheet" href="../shared/window.css?v=20261205-763">
-<link rel="stylesheet" href="../shared/account.css?v=20261205-763">
-<script src="../shared/theme.js?v=20261205-763"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261205-763">
+<link rel="icon" href="../icons/favicon.svg?v=20261205-764">
+<link rel="stylesheet" href="../shared/style.css?v=20261205-764">
+<link rel="stylesheet" href="../shared/window.css?v=20261205-764">
+<link rel="stylesheet" href="../shared/account.css?v=20261205-764">
+<script src="../shared/theme.js?v=20261205-764"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261205-764">
 <!--
   ЛИЧНАЯ ПЕРЕПИСКА — окно поверх программы, со своим адресом.
 
@@ -49,24 +49,24 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261205-763"></script>
-<script src="../shared/ui.js?v=20261205-763"></script>
-<script src="../shared/смайлы.js?v=20261205-763"></script>
-<script src="../shared/лица.js?v=20261205-763"></script>
-<script src="../shared/эфир.js?v=20261205-763"></script>
-<script src="../shared/icons.js?v=20261205-763"></script>
-<script src="../shared/window.js?v=20261205-763"></script>
-<script src="../shared/без-копий.js?v=20261205-763"></script>
-<script src="../shared/time.js?v=20261205-763"></script>
-<script src="../shared/auth.js?v=20261205-763"></script>
-<script src="../shared/lang.js?v=20261205-763"></script>
-<script src="../shared/account.js?v=20261205-763"></script>
-<script src="../shared/shell.js?v=20261205-763"></script>
-<script src="../shared/вложения.js?v=20261205-763"></script>
-<script src="../shared/запись-голоса.js?v=20261205-763"></script>
-<script src="../shared/кнопки-сообщения.js?v=20261205-763"></script>
-<script src="../shared/кадр-ролика.js?v=20261205-763"></script>
-<script src="../shared/chat.js?v=20261205-763"></script>
+<script src="../shared/api.js?v=20261205-764"></script>
+<script src="../shared/ui.js?v=20261205-764"></script>
+<script src="../shared/смайлы.js?v=20261205-764"></script>
+<script src="../shared/лица.js?v=20261205-764"></script>
+<script src="../shared/эфир.js?v=20261205-764"></script>
+<script src="../shared/icons.js?v=20261205-764"></script>
+<script src="../shared/window.js?v=20261205-764"></script>
+<script src="../shared/без-копий.js?v=20261205-764"></script>
+<script src="../shared/time.js?v=20261205-764"></script>
+<script src="../shared/auth.js?v=20261205-764"></script>
+<script src="../shared/lang.js?v=20261205-764"></script>
+<script src="../shared/account.js?v=20261205-764"></script>
+<script src="../shared/shell.js?v=20261205-764"></script>
+<script src="../shared/вложения.js?v=20261205-764"></script>
+<script src="../shared/запись-голоса.js?v=20261205-764"></script>
+<script src="../shared/кнопки-сообщения.js?v=20261205-764"></script>
+<script src="../shared/кадр-ролика.js?v=20261205-764"></script>
+<script src="../shared/chat.js?v=20261205-764"></script>
 <script>
 'use strict';
 
@@ -125,7 +125,7 @@ var П = CW.перепискаОкно({
   имя: 'переписка',
   память: { кто: КТО },
   кружок: { кто: КТО },
-  заголовок: ИМЯ || ('#' + КТО),
+  заголовок: ИМЯ || CW.уидЧеловека({ peer_id: КТО }),
   подзаголовок: E2E ? Т('Чат E2E') : '',
   /* Лицо, имя и ник в шапке ведут в портфолио собеседника: это первое,
      куда человек тянется, когда хочет понять, с кем говорит. */
@@ -341,11 +341,17 @@ function узнатьКто() {
       display_name: ч.display_name || ч.username || '',
       avatar_url: ч.avatar_url || ''
     };
+    /* Имя, ник и UID по одному правилу на всю программу (shared/api.js):
+       есть имя - имя, под ним @ник; есть только ник - он первой
+       строкой; нет ничего - UID, и второй строки нет. Строки «UID ·
+       номер» под именем больше нет: Анна просила не писать UID там,
+       где есть имя или ник. v=764. */
+    var ктоОн = { display_name: ч.display_name || '', username: ч.username || '',
+                  uid: ч.uid || '', peer_id: КТО };
     П.шапку({
       кружок: { кто: КТО, снимок: СОБЕСЕДНИК.avatar_url },
-      заголовок: CW.имяЧеловека(СОБЕСЕДНИК) || Т('Пользователь'),
-      подзаголовок: E2E ? Т('Чат E2E')
-                        : (ч.username ? '@' + ч.username : ('UID · ' + (ч.uid || КТО))),
+      заголовок: CW.имяЧеловека(ктоОн),
+      подзаголовок: E2E ? Т('Чат E2E') : CW.подписьЧеловека(ктоОн),
       нажатие: вПортфолио,
       назад: вСписок,
       крест: true
