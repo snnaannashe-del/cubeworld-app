@@ -23,12 +23,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261205-779">
-<link rel="stylesheet" href="shared/style.css?v=20261205-779">
-<link rel="stylesheet" href="shared/window.css?v=20261205-779">
-<link rel="stylesheet" href="shared/account.css?v=20261205-779">
-<script src="shared/theme.js?v=20261205-779"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261205-779">
+<link rel="icon" href="icons/favicon.svg?v=20261205-790">
+<link rel="stylesheet" href="shared/style.css?v=20261205-790">
+<link rel="stylesheet" href="shared/window.css?v=20261205-790">
+<link rel="stylesheet" href="shared/account.css?v=20261205-790">
+<script src="shared/theme.js?v=20261205-790"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261205-790">
 <!--
   ЛЕНТА.
 
@@ -724,20 +724,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261205-779"></script>
-<script src="shared/ui.js?v=20261205-779"></script>
-<script src="shared/смайлы.js?v=20261205-779"></script>
-<script src="shared/лица.js?v=20261205-779"></script>
-<script src="shared/эфир.js?v=20261205-779"></script>
-<script src="shared/icons.js?v=20261205-779"></script>
-<script src="shared/window.js?v=20261205-779"></script>
-<script src="shared/без-копий.js?v=20261205-779"></script>
-<script src="shared/time.js?v=20261205-779"></script>
-<script src="shared/auth.js?v=20261205-779"></script>
-<script src="shared/lang.js?v=20261205-779"></script>
-<script src="shared/account.js?v=20261205-779"></script>
-<script src="shared/shell.js?v=20261205-779"></script>
-<script src="shared/shelf.js?v=20261205-779"></script>
+<script src="shared/api.js?v=20261205-790"></script>
+<script src="shared/ui.js?v=20261205-790"></script>
+<script src="shared/смайлы.js?v=20261205-790"></script>
+<script src="shared/лица.js?v=20261205-790"></script>
+<script src="shared/эфир.js?v=20261205-790"></script>
+<script src="shared/icons.js?v=20261205-790"></script>
+<script src="shared/window.js?v=20261205-790"></script>
+<script src="shared/без-копий.js?v=20261205-790"></script>
+<script src="shared/time.js?v=20261205-790"></script>
+<script src="shared/auth.js?v=20261205-790"></script>
+<script src="shared/lang.js?v=20261205-790"></script>
+<script src="shared/account.js?v=20261205-790"></script>
+<script src="shared/shell.js?v=20261205-790"></script>
+<script src="shared/shelf.js?v=20261205-790"></script>
 <script>
 'use strict';
 
@@ -1856,18 +1856,39 @@ function сделатьКадр(п) {
    mp4 ничего не меняется: ошибки нет — нет и запасного пути. */
 function запасныйПуть(кадр, ролик) {
   var свой = CW.свойПуть ? CW.свойПуть(ролик.currentSrc || ролик.src) : '';
-  if (!свой || ролик.dataset.запас === 'да') { роликНеОткрылся(кадр); return; }
+  if (!свой || ролик.dataset.запас === 'да') { роликНеОткрылся(кадр, ролик); return; }
   ролик.dataset.запас = 'да';
   ролик.src = свой + '#t=0.001';
   ролик.load();
 }
 
-function роликНеОткрылся(кадр) {
+/* ── ПУСТЬ ЧЁРНЫЙ ПРЯМОУГОЛЬНИК САМ СКАЖЕТ, ПОЧЕМУ ──
+   v=790. «Ролик не открылся» это не причина, а итог, и чинить по нему
+   нечего. У браузера причина есть, он её прячет в номер от 1 до 4:
+   1 отменено, 2 оборвалась сеть, 3 файл битый, 4 такой файл браузер
+   не берёт или его по адресу нет. Четвёртая и третья это совсем
+   разные поломки, и лечатся они в разных местах.
+
+   Поэтому под надписью показываем номер, слово и сам адрес. Это не
+   украшение: без него мы опять будем гадать, как гадали весь день с
+   «нет связи с сервером». */
+var ПОЧЕМУВИДЕО = { 1: 'отменено', 2: 'оборвалась сеть',
+                    3: 'файл битый', 4: 'файл не взяли или его нет' };
+
+function роликНеОткрылся(кадр, ролик) {
   var где = кадр.querySelector('video');
   if (!где) return;
+  var узел = ролик || где;
+  var код = (узел && узел.error && узел.error.code) || 0;
+  var адрес = String((узел && (узел.currentSrc || узел.src)) || '');
+  var хвост = адрес.replace(/^https?:\/\//, '').slice(-54);
+  var причина = код ? (код + ' · ' + (ПОЧЕМУВИДЕО[код] || '?')) : 'причины нет';
   var у = сделать('div', 'файл-кадр сбой');
   у.innerHTML = '<div class="знак">' + CW.значок('внимание') + '</div>'
-              + '<div class="что">' + CW.безопасно(Т('Ролик не открылся')) + '</div>';
+              + '<div class="что">' + CW.безопасно(Т('Ролик не открылся')) + '</div>'
+              + '<div class="что" style="opacity:.6;font-size:12px;'
+              + 'word-break:break-all;padding:0 12px">'
+              + CW.безопасно(причина + ' · ' + хвост) + '</div>';
   где.parentNode.replaceChild(у, где);
   var ж = кадр.querySelector('.жила');
   if (ж && ж.parentNode) ж.parentNode.removeChild(ж);
