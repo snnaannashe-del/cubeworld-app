@@ -23,12 +23,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261205-749">
+<link rel="icon" href="icons/favicon.svg?v=20261205-750">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261205-749">
-<link rel="stylesheet" href="shared/window.css?v=20261205-749">
-<link rel="stylesheet" href="shared/account.css?v=20261205-749">
-<script src="shared/theme.js?v=20261205-749"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261205-750">
+<link rel="stylesheet" href="shared/window.css?v=20261205-750">
+<link rel="stylesheet" href="shared/account.css?v=20261205-750">
+<script src="shared/theme.js?v=20261205-750"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -474,21 +474,21 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261205-749"></script>
-<script src="shared/ui.js?v=20261205-749"></script>
-<script src="shared/смайлы.js?v=20261205-749"></script>
-<script src="shared/лица.js?v=20261205-749"></script>
-<script src="shared/эфир.js?v=20261205-749"></script>
-<script src="shared/icons.js?v=20261205-749"></script>
-<script src="shared/window.js?v=20261205-749"></script>
-<script src="shared/без-копий.js?v=20261205-749"></script>
-<script src="shared/time.js?v=20261205-749"></script>
-<script src="shared/auth.js?v=20261205-749"></script>
-<script src="shared/lang.js?v=20261205-749"></script>
-<script src="shared/account.js?v=20261205-749"></script>
-<script src="shared/формы.js?v=20261205-749"></script>
-<script src="shared/игра.js?v=20261205-749"></script>
-<script src="shared/персонаж.js?v=20261205-749"></script>
+<script src="shared/api.js?v=20261205-750"></script>
+<script src="shared/ui.js?v=20261205-750"></script>
+<script src="shared/смайлы.js?v=20261205-750"></script>
+<script src="shared/лица.js?v=20261205-750"></script>
+<script src="shared/эфир.js?v=20261205-750"></script>
+<script src="shared/icons.js?v=20261205-750"></script>
+<script src="shared/window.js?v=20261205-750"></script>
+<script src="shared/без-копий.js?v=20261205-750"></script>
+<script src="shared/time.js?v=20261205-750"></script>
+<script src="shared/auth.js?v=20261205-750"></script>
+<script src="shared/lang.js?v=20261205-750"></script>
+<script src="shared/account.js?v=20261205-750"></script>
+<script src="shared/формы.js?v=20261205-750"></script>
+<script src="shared/игра.js?v=20261205-750"></script>
+<script src="shared/персонаж.js?v=20261205-750"></script>
 <script>
 'use strict';
 
@@ -1858,6 +1858,13 @@ try {
 /* ═══════════════════════════════════════════════════════════════════════
    ЗАГРУЗКА. Оба вопроса уходят сразу и одновременно.
    ═══════════════════════════════════════════════════════════════════════ */
+var ПЕРЕСОБРАНПОСВЕЖЕМУ = false;
+function пересобратьПоСвежему() {
+  if (ПЕРЕСОБРАНПОСВЕЖЕМУ) return;
+  ПЕРЕСОБРАНПОСВЕЖЕМУ = true;
+  собрать();
+}
+
 function собрать() {
   CW.кто().then(показатьМеня);
 
@@ -1866,10 +1873,19 @@ function собрать() {
      потом половину убрать. */
   М.отбор = изБраузера();
 
+  /* ── МИР СОБИРАЕТСЯ ИЗ ЗАПАСА, А СВЕЖЕЕ ПОДЪЕЗЖАЕТ СЛЕДОМ ──────────
+     v=750. Мир самая тяжёлая страница: три ответа сервера, и пока они
+     шли, человек смотрел на пустое полотно. Теперь прошлые кубы
+     встают сразу, а свежий ответ пересобирает мир ровно один раз.
+
+     Второй раз не пересобираем нарочно: пересборка двигает кубы, и
+     делать это дважды подряд значит дёргать картинку на ровном месте.
+     Срок у запаса короткий, полторы минуты: кубы живут по часам, и
+     показывать вчерашние было бы неправдой. */
   Promise.all([
-    CW.спросить('/cubes',       { тихо: true }),
-    CW.спросить('/me/cubes',    { тихо: true }),
-    CW.спросить('/me/universe', { тихо: true })
+    CW.спросить('/cubes',       { тихо: true, запас: 90, свежее: пересобратьПоСвежему }),
+    CW.спросить('/me/cubes',    { тихо: true, запас: 90 }),
+    CW.спросить('/me/universe', { тихо: true, запас: 300 })
       .catch(function () { return null; })
   ]).then(function (о) {
     var всеК = список(о[0]), моиК = список(о[1]);
