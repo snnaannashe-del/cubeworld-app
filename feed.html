@@ -23,12 +23,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261205-753">
-<link rel="stylesheet" href="shared/style.css?v=20261205-753">
-<link rel="stylesheet" href="shared/window.css?v=20261205-753">
-<link rel="stylesheet" href="shared/account.css?v=20261205-753">
-<script src="shared/theme.js?v=20261205-753"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261205-753">
+<link rel="icon" href="icons/favicon.svg?v=20261205-754">
+<link rel="stylesheet" href="shared/style.css?v=20261205-754">
+<link rel="stylesheet" href="shared/window.css?v=20261205-754">
+<link rel="stylesheet" href="shared/account.css?v=20261205-754">
+<script src="shared/theme.js?v=20261205-754"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261205-754">
 <!--
   ЛЕНТА.
 
@@ -724,20 +724,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261205-753"></script>
-<script src="shared/ui.js?v=20261205-753"></script>
-<script src="shared/смайлы.js?v=20261205-753"></script>
-<script src="shared/лица.js?v=20261205-753"></script>
-<script src="shared/эфир.js?v=20261205-753"></script>
-<script src="shared/icons.js?v=20261205-753"></script>
-<script src="shared/window.js?v=20261205-753"></script>
-<script src="shared/без-копий.js?v=20261205-753"></script>
-<script src="shared/time.js?v=20261205-753"></script>
-<script src="shared/auth.js?v=20261205-753"></script>
-<script src="shared/lang.js?v=20261205-753"></script>
-<script src="shared/account.js?v=20261205-753"></script>
-<script src="shared/shell.js?v=20261205-753"></script>
-<script src="shared/shelf.js?v=20261205-753"></script>
+<script src="shared/api.js?v=20261205-754"></script>
+<script src="shared/ui.js?v=20261205-754"></script>
+<script src="shared/смайлы.js?v=20261205-754"></script>
+<script src="shared/лица.js?v=20261205-754"></script>
+<script src="shared/эфир.js?v=20261205-754"></script>
+<script src="shared/icons.js?v=20261205-754"></script>
+<script src="shared/window.js?v=20261205-754"></script>
+<script src="shared/без-копий.js?v=20261205-754"></script>
+<script src="shared/time.js?v=20261205-754"></script>
+<script src="shared/auth.js?v=20261205-754"></script>
+<script src="shared/lang.js?v=20261205-754"></script>
+<script src="shared/account.js?v=20261205-754"></script>
+<script src="shared/shell.js?v=20261205-754"></script>
+<script src="shared/shelf.js?v=20261205-754"></script>
 <script>
 'use strict';
 
@@ -2385,9 +2385,43 @@ function взятьТихо() {
   catch (е) { return true; }
 }
 
+/* ── МУЗЫКА И ЗВУК ЛЕНТЫ ─────────────────────────────────────────
+   v=754. Пока в ленте звук включён, музыка молчит; выключили звук -
+   музыка возвращается сама, но только если уступала она нам. Решает
+   это сам проигрыватель (shared/музыка.js), здесь мы только говорим,
+   звучим мы сейчас или нет.
+
+   Проигрыватель грузим по требованию: на странице, где музыки нет и
+   не было, тянуть его ради тишины незачем. */
+function музыкеСказать(звучим) {
+  if (!CW.нужен) return;
+  CW.нужен('shared/музыка.js').then(function () {
+    if (!CW.музыка || !CW.музыка.уступить) return;
+    if (звучим) CW.музыка.уступить('лента');
+    else CW.музыка.вернуть('лента');
+  }).catch(function () {});
+}
+
+/* Уходя со страницы, возвращаем музыке её право: звук ленты с этой
+   страницей и кончится, а закладка музыки уедет на следующую уже со
+   словом «играло». Иначе человек включил звук в ленте, ушёл в чаты -
+   и песня не вернулась никогда. v=754. */
+/* Страница открылась, а звук в ленте был оставлен включённым -
+   музыка уступает сразу, не дожидаясь нажатия. v=754. */
+if (!С.тихо) музыкеСказать(true);
+
+window.addEventListener('pagehide', function () {
+  if (!С.тихо && CW.музыка && CW.музыка.вернуть) {
+    try { CW.музыка.вернуть('лента'); } catch (е) {}
+  }
+});
+
 function переключитьЗвук() {
   С.тихо = !С.тихо;
   try { localStorage.setItem('cw_feed_звук', С.тихо ? 'нет' : 'да'); } catch (е) {}
+  /* Музыка уступает звуку ленты и возвращается, когда звук выключили.
+     Два звука разом это не выбор человека, а недосмотр. v=754. */
+  музыкеСказать(!С.тихо);
   нарисоватьЗвук();
   var кадр = полоса.querySelector('.кадр[data-номер="' + С.текущий + '"]');
   var ролик = кадр && кадр.querySelector('video');
