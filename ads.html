@@ -15,12 +15,12 @@
 <title>Реклама · CubeWorld</title>
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261205-748">
-<link rel="stylesheet" href="shared/style.css?v=20261205-748">
-<link rel="stylesheet" href="shared/window.css?v=20261205-748">
-<link rel="stylesheet" href="shared/account.css?v=20261205-748">
-<script src="shared/theme.js?v=20261205-748"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261205-748">
+<link rel="icon" href="icons/favicon.svg?v=20261205-749">
+<link rel="stylesheet" href="shared/style.css?v=20261205-749">
+<link rel="stylesheet" href="shared/window.css?v=20261205-749">
+<link rel="stylesheet" href="shared/account.css?v=20261205-749">
+<script src="shared/theme.js?v=20261205-749"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261205-749">
 <!--
   КАБИНЕТ РЕКЛАМОДАТЕЛЯ.
 
@@ -212,19 +212,19 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261205-748"></script>
-<script src="shared/ui.js?v=20261205-748"></script>
-<script src="shared/смайлы.js?v=20261205-748"></script>
-<script src="shared/лица.js?v=20261205-748"></script>
-<script src="shared/эфир.js?v=20261205-748"></script>
-<script src="shared/icons.js?v=20261205-748"></script>
-<script src="shared/window.js?v=20261205-748"></script>
-<script src="shared/без-копий.js?v=20261205-748"></script>
-<script src="shared/time.js?v=20261205-748"></script>
-<script src="shared/auth.js?v=20261205-748"></script>
-<script src="shared/lang.js?v=20261205-748"></script>
-<script src="shared/account.js?v=20261205-748"></script>
-<script src="shared/shell.js?v=20261205-748"></script>
+<script src="shared/api.js?v=20261205-749"></script>
+<script src="shared/ui.js?v=20261205-749"></script>
+<script src="shared/смайлы.js?v=20261205-749"></script>
+<script src="shared/лица.js?v=20261205-749"></script>
+<script src="shared/эфир.js?v=20261205-749"></script>
+<script src="shared/icons.js?v=20261205-749"></script>
+<script src="shared/window.js?v=20261205-749"></script>
+<script src="shared/без-копий.js?v=20261205-749"></script>
+<script src="shared/time.js?v=20261205-749"></script>
+<script src="shared/auth.js?v=20261205-749"></script>
+<script src="shared/lang.js?v=20261205-749"></script>
+<script src="shared/account.js?v=20261205-749"></script>
+<script src="shared/shell.js?v=20261205-749"></script>
 <script>
 'use strict';
 
@@ -234,7 +234,9 @@ CW.заглавие(место, { имя: Т('Реклама') });
 
 var тело = document.createElement('div');
 место.appendChild(тело);
-CW.ждём(тело);
+/* Слово «Загрузка» только при первом в жизни заходе: дальше список
+   объявлений лежит в запасе и встаёт сразу. v=749. */
+CW.ждём(тело, '/ads/mine');
 
 var ЦЕНЫ = { cpm: { 'полка': 1, 'лента': 3 }, min_budget: 20 };
 var КУБЫ = { revenue_cube: 0, reward_cube: 0 };
@@ -243,13 +245,16 @@ var СПИСОК = [];
 собрать();
 
 function собрать() {
-  CW.спросить('/ads/mine', { сроком: 20000 })
-    .then(function (д) {
-      СПИСОК = (д && д.ads) || [];
-      if (д && д.prices) ЦЕНЫ = д.prices;
-      if (д && д.cube) КУБЫ = д.cube;
-      показать();
-    })
+  /* Прошлый список показываем сразу, свежий приезжает следом и
+     перерисовывает. v=749. */
+  function принять(д) {
+    СПИСОК = (д && д.ads) || [];
+    if (д && д.prices) ЦЕНЫ = д.prices;
+    if (д && д.cube) КУБЫ = д.cube;
+    показать();
+  }
+  CW.спросить('/ads/mine', { сроком: 20000, запас: 180, свежее: принять })
+    .then(принять)
     .catch(function (е) {
       тело.innerHTML = '';
       var б = document.createElement('div');
