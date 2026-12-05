@@ -23,12 +23,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261205-793">
-<link rel="stylesheet" href="shared/style.css?v=20261205-793">
-<link rel="stylesheet" href="shared/window.css?v=20261205-793">
-<link rel="stylesheet" href="shared/account.css?v=20261205-793">
-<script src="shared/theme.js?v=20261205-793"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261205-793">
+<link rel="icon" href="icons/favicon.svg?v=20261205-794">
+<link rel="stylesheet" href="shared/style.css?v=20261205-794">
+<link rel="stylesheet" href="shared/window.css?v=20261205-794">
+<link rel="stylesheet" href="shared/account.css?v=20261205-794">
+<script src="shared/theme.js?v=20261205-794"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261205-794">
 <!--
   ЛЕНТА.
 
@@ -729,20 +729,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261205-793"></script>
-<script src="shared/ui.js?v=20261205-793"></script>
-<script src="shared/смайлы.js?v=20261205-793"></script>
-<script src="shared/лица.js?v=20261205-793"></script>
-<script src="shared/эфир.js?v=20261205-793"></script>
-<script src="shared/icons.js?v=20261205-793"></script>
-<script src="shared/window.js?v=20261205-793"></script>
-<script src="shared/без-копий.js?v=20261205-793"></script>
-<script src="shared/time.js?v=20261205-793"></script>
-<script src="shared/auth.js?v=20261205-793"></script>
-<script src="shared/lang.js?v=20261205-793"></script>
-<script src="shared/account.js?v=20261205-793"></script>
-<script src="shared/shell.js?v=20261205-793"></script>
-<script src="shared/shelf.js?v=20261205-793"></script>
+<script src="shared/api.js?v=20261205-794"></script>
+<script src="shared/ui.js?v=20261205-794"></script>
+<script src="shared/смайлы.js?v=20261205-794"></script>
+<script src="shared/лица.js?v=20261205-794"></script>
+<script src="shared/эфир.js?v=20261205-794"></script>
+<script src="shared/icons.js?v=20261205-794"></script>
+<script src="shared/window.js?v=20261205-794"></script>
+<script src="shared/без-копий.js?v=20261205-794"></script>
+<script src="shared/time.js?v=20261205-794"></script>
+<script src="shared/auth.js?v=20261205-794"></script>
+<script src="shared/lang.js?v=20261205-794"></script>
+<script src="shared/account.js?v=20261205-794"></script>
+<script src="shared/shell.js?v=20261205-794"></script>
+<script src="shared/shelf.js?v=20261205-794"></script>
 <script>
 'use strict';
 
@@ -2302,8 +2302,20 @@ function номерВАдрес(номер) {
   адресЧасы = теперь;
   try {
     var вопрос = new URLSearchParams(location.search);
-    if ((вопрос.get('post') || вопрос.get('пост')) === String(номер)) return;
-    вопрос.set('пост', String(номер));
+    /* ── ИМЯ ДОВОДА ОДНО, А НЕ ДВА ──
+       v=794. Листание всегда писало «пост=», а портфолио открывает
+       ленту с «post=». В адресе оказывались оба сразу, читается
+       первый - и возврат приходил не на тот кадр, который человек
+       смотрел, а на тот, с которого вошёл.
+
+       Теперь пишем тем же именем, какое в адресе уже есть, а второе
+       убираем. Какое имя ни пришло бы по ссылке, в адресе остаётся
+       ровно одно, и оно всегда про текущий кадр. */
+    var имя = вопрос.has('post') ? 'post' : 'пост';
+    var другое = имя === 'post' ? 'пост' : 'post';
+    if (вопрос.get(имя) === String(номер) && !вопрос.has(другое)) return;
+    вопрос.delete(другое);
+    вопрос.set(имя, String(номер));
     history.replaceState(history.state, '',
       location.pathname + '?' + вопрос.toString());
   } catch (е) {}
