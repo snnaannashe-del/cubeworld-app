@@ -2690,19 +2690,61 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
   overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
 }
 /* Метка «в эфире» — единственное место окна, где красный уместен: он
-   значит «идёт прямо сейчас», а не «ошибка». */
+   значит «идёт прямо сейчас», а не «ошибка».
+
+   ── ТОЧКА ВМЕСТО СЛОВА ──
+   v=767. Анна: «слово Эфир удалить, оставь только точку красную и
+   передвинуть к Мой эфир, а две иконки вставить, там поместится».
+   Метка была пилюлей со словом и занимала треть шапки; теперь это
+   одна горящая точка у самого имени, а освободившееся место ушло под
+   кнопки действий и плеера. Пульс оставлен: что эфир живой, точка
+   говорит сама, без слова. */
+.эф-строка{ display:flex; align-items:center; gap:7px; min-width:0; }
+.эф-строка b{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .эф-метка{
-  display:flex; align-items:center; gap:6px;
-  padding:5px 11px; border-radius:999px;
-  background:rgba(248,113,113,.16); color:#ff6b6b;
-  font-size:0.7rem; font-weight:700; letter-spacing:.08em;
-}
-.эф-метка::before{
-  content:''; width:7px; height:7px; border-radius:50%;
+  flex:0 0 auto; width:8px; height:8px; border-radius:50%;
   background:#ff6b6b; box-shadow:0 0 8px #ff6b6b;
+  animation:эф-пульс 1.8s ease-in-out infinite;
 }
-.эф-метка.погас{ background:var(--поле); color:var(--текст3); }
-.эф-метка.погас::before{ background:var(--текст3); box-shadow:none; }
+@keyframes эф-пульс{ 0%,100%{ opacity:1; } 50%{ opacity:.45; } }
+.эф-метка.погас{ background:var(--текст3); box-shadow:none; animation:none; }
+@media (prefers-reduced-motion:reduce){ .эф-метка{ animation:none; } }
+
+/* ── ДЕЙСТВИЯ И ПЛЕЕР В ШАПКЕ ЭФИРА ─────────────────────────────────
+   v=767. Те же кругляши, что «жесты» и «во весь экран» рядом: ряд в
+   шапке один, и новая кнопка в нём не должна выделяться ничем, кроме
+   своего значка. */
+.эф-дела, .эф-плеер{
+  width:34px; height:34px; flex:0 0 34px; border-radius:50%; padding:0;
+  border:none; background:var(--поле); color:var(--текст2);
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  transition:background .13s ease, color .13s ease;
+}
+.эф-дела:hover, .эф-плеер:hover{ color:var(--текст); background:var(--край); }
+.эф-дела.горит{ background:rgba(74,158,255,.18); color:var(--синий); }
+
+/* ── ПЛИТКИ ДЕЙСТВИЙ В ПОЛКЕ ЭФИРА ──────────────────────────────────
+   «Вместительной», как просила Анна: в «Танцах с кубами» у плитки есть
+   подпись и их четыре в ряд, отчего окно выходит чуть не во весь
+   экран. Здесь подписи ушли в подсказку, плиток пять в ряд, и все
+   двадцать умещаются в четыре строки полки, не закрывая кадр. */
+.эф-дела-сетка{
+  display:grid; gap:7px;
+  grid-template-columns:repeat(auto-fill, minmax(46px, 1fr));
+}
+.эф-дело{
+  height:46px; border-radius:12px; cursor:pointer; padding:0;
+  display:flex; align-items:center; justify-content:center;
+  border:1px solid var(--край); background:var(--поле);
+  transition:border-color .13s, background .13s, transform .1s;
+}
+.эф-дело:hover{ border-color:var(--край2); }
+.эф-дело:active{ transform:scale(.93); }
+.эф-дело .зн{ display:flex; }
+.эф-дело .зн svg{ width:19px; height:19px; }
+.эф-дело.горит{ border-color:var(--синий); background:rgba(74,158,255,.14); }
+.эф-дело.мигнула{ border-color:var(--синий); background:rgba(74,158,255,.26); }
+.эф-дело.сброс .зн{ color:var(--текст3); }
 
 .эф-счёт{
   display:flex; align-items:center; gap:6px;
@@ -3366,15 +3408,14 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
   .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-лицо{
     width:30px; height:30px; flex:0 0 30px;
   }
-  /* Метка и счётчики - мельче и теснее: на 390 точках ширины рядом с
-     ними стоят ещё три кнопки. Метка держится одной строкой: разбитая
-     на две, она растягивала шапку и съедала имя. Счётчики остаются без
-     подложки - значок и число, этого довольно. */
-  .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-метка{
-    padding:4px 8px; font-size:0.6333rem; letter-spacing:.04em;
-    white-space:nowrap; flex:0 0 auto; gap:5px;
-    background:rgba(248,113,113,.26);
-  }
+  /* Счётчики - мельче и теснее: на 390 точках ширины рядом с ними
+     стоят ещё кнопки. Остаются без подложки: значок и число, этого
+     довольно.
+
+     Метке своего правила здесь больше нет. v=767: она стала точкой и
+     на телефоне такая же, как на большом экране, - восемь точек
+     рядом с именем. Прежнее правило давало ей поля и свою подкладку,
+     и точка выходила овалом 16 на 8. */
   .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-счёт{
     padding:0; gap:4px; font-size:0.7333rem;
     background:none; color:#fff; flex:0 0 auto;
@@ -3392,6 +3433,8 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
   .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-жесты,
   .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-звать,
   .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-батл,
+  .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-дела,
+  .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-плеер,
   .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-свернуть{
     width:30px; height:30px; flex:0 0 30px; padding:0;
     border-radius:50%; display:flex; align-items:center;
@@ -3406,6 +3449,8 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
      правило для настольного вида стоит выше, но сюда не дотягивалось:
      у здешнего селектора сила больше. */
   .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-жесты[hidden],
+  .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-дела[hidden],
+  .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-плеер[hidden],
   .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-звать[hidden],
   .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-батл[hidden],
   .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-свернуть[hidden]{
