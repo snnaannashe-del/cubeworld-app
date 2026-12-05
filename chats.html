@@ -23,12 +23,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261205-784">
-<link rel="stylesheet" href="shared/style.css?v=20261205-784">
-<link rel="stylesheet" href="shared/window.css?v=20261205-784">
-<link rel="stylesheet" href="shared/account.css?v=20261205-784">
-<script src="shared/theme.js?v=20261205-784"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261205-784">
+<link rel="icon" href="icons/favicon.svg?v=20261205-785">
+<link rel="stylesheet" href="shared/style.css?v=20261205-785">
+<link rel="stylesheet" href="shared/window.css?v=20261205-785">
+<link rel="stylesheet" href="shared/account.css?v=20261205-785">
+<script src="shared/theme.js?v=20261205-785"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261205-785">
 <!--
   ЧАТЫ.
 
@@ -240,25 +240,25 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261205-784"></script>
-<script src="shared/ui.js?v=20261205-784"></script>
-<script src="shared/смайлы.js?v=20261205-784"></script>
-<script src="shared/лица.js?v=20261205-784"></script>
-<script src="shared/эфир.js?v=20261205-784"></script>
-<script src="shared/icons.js?v=20261205-784"></script>
-<script src="shared/window.js?v=20261205-784"></script>
-<script src="shared/без-копий.js?v=20261205-784"></script>
-<script src="shared/time.js?v=20261205-784"></script>
-<script src="shared/auth.js?v=20261205-784"></script>
-<script src="shared/lang.js?v=20261205-784"></script>
-<script src="shared/account.js?v=20261205-784"></script>
-<script src="shared/shell.js?v=20261205-784"></script>
-<script src="shared/вложения.js?v=20261205-784"></script>
-<script src="shared/запись-голоса.js?v=20261205-784"></script>
-<script src="shared/кнопки-сообщения.js?v=20261205-784"></script>
-<script src="shared/chat.js?v=20261205-784"></script>
-<script src="shared/shelf.js?v=20261205-784"></script>
-<script src="shared/архив.js?v=20261205-784"></script>
+<script src="shared/api.js?v=20261205-785"></script>
+<script src="shared/ui.js?v=20261205-785"></script>
+<script src="shared/смайлы.js?v=20261205-785"></script>
+<script src="shared/лица.js?v=20261205-785"></script>
+<script src="shared/эфир.js?v=20261205-785"></script>
+<script src="shared/icons.js?v=20261205-785"></script>
+<script src="shared/window.js?v=20261205-785"></script>
+<script src="shared/без-копий.js?v=20261205-785"></script>
+<script src="shared/time.js?v=20261205-785"></script>
+<script src="shared/auth.js?v=20261205-785"></script>
+<script src="shared/lang.js?v=20261205-785"></script>
+<script src="shared/account.js?v=20261205-785"></script>
+<script src="shared/shell.js?v=20261205-785"></script>
+<script src="shared/вложения.js?v=20261205-785"></script>
+<script src="shared/запись-голоса.js?v=20261205-785"></script>
+<script src="shared/кнопки-сообщения.js?v=20261205-785"></script>
+<script src="shared/chat.js?v=20261205-785"></script>
+<script src="shared/shelf.js?v=20261205-785"></script>
+<script src="shared/архив.js?v=20261205-785"></script>
 <script>
 'use strict';
 
@@ -698,7 +698,19 @@ function искатьЛюдей(что, куда) {
    В кружке — первый кадр сторис. Адрес /stories/{id}/media сервер
    отдаёт без ключа (он и в боевой открыт), поэтому обычный <img>.
    ═══════════════════════════════════════════════════════════════════════ */
+var СТОРИС_ЗАБЕГ = 0;   /* какой по счёту рисунок полосы сейчас главный */
+
 function нарисоватьСторис(куда) {
+  /* ── ТОЛЬКО ПОСЛЕДНИЙ РИСУНОК ЧЕГО-ТО СТОИТ ──
+     v=785. Анна показала полосу с двумя одинаковыми надписями «чужих
+     сторис пока нет». Полосу рисуют дважды подряд: при открытии и
+     сразу после того, как сторис выложена. Оба раза очищают ряд, оба
+     уходят спрашивать сервер, и оба ответа потом дописывают в ряд
+     свою надпись - в ряд, который к тому времени уже чужой.
+
+     Поэтому каждый рисунок берёт себе номер, и ответ, пришедший не к
+     своему номеру, молчит. */
+  var мойЗабег = ++СТОРИС_ЗАБЕГ;
   куда.innerHTML = '';
 
   /* ── СВОЙ КРУЖОК ───────────────────────────────────────────────
@@ -744,6 +756,7 @@ function нарисоватьСторис(куда) {
   куда.appendChild(ждём);
 
   CW.спросить('/stories', { тихо: true }).then(function (д) {
+    if (мойЗабег !== СТОРИС_ЗАБЕГ) return;      /* нас уже перерисовали */
     С.люди = (д && д.people) || [];
     var чужие = С.люди.filter(function (ч) { return !ч.mine; });
     var моё = С.люди.filter(function (ч) { return ч.mine; })[0];
@@ -783,6 +796,7 @@ function нарисоватьСторис(куда) {
       картинкуВКруг(б.querySelector('.круг'), (ч.items || [])[0]);
     });
   }).catch(function () {
+    if (мойЗабег !== СТОРИС_ЗАБЕГ) return;
     if (ждём.parentNode) ждём.textContent = Т('Сторис не ответили');
   });
 }
@@ -793,11 +807,20 @@ function нарисоватьСторис(куда) {
    там остаётся наш человек линиями. */
 function картинкуВКруг(круг, шт) {
   if (!круг || !шт) return;
-  if ((шт.kind === 'video') || /video/.test(шт.mime || '')) return;
+  var адрес = CW.адрес + шт.url;
+  /* ── РОЛИК ТОЖЕ ПОКАЗЫВАЕТ КАДР ──
+     v=785. У ролика кружок оставался пустым значком: качать ради
+     кадра весь ролик нельзя, а взять кадр было неоткуда. Теперь
+     сервер кладёт первый кадр рядом с файлом и отдаёт его по
+     отдельному адресу. Нет его - картинка просто не загрузится, и в
+     кружке останется прежний значок: onload до него не дойдёт. */
+  if ((шт.kind === 'video') || /video/.test(шт.mime || '')) {
+    адрес = CW.адрес + '/stories/' + шт.id + '/poster';
+  }
   var и = document.createElement('img');
   и.alt = '';
   и.onload = function () { круг.innerHTML = ''; круг.appendChild(и); };
-  и.src = CW.адрес + шт.url;
+  и.src = адрес;
 }
 
 /* Поле выбора для сторис держим в разметке заранее: созданное по
