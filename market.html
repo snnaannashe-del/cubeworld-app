@@ -16,12 +16,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261204-738">
-<link rel="stylesheet" href="shared/style.css?v=20261204-738">
-<link rel="stylesheet" href="shared/window.css?v=20261204-738">
-<link rel="stylesheet" href="shared/account.css?v=20261204-738">
-<script src="shared/theme.js?v=20261204-738"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261204-738">
+<link rel="icon" href="icons/favicon.svg?v=20261205-739">
+<link rel="stylesheet" href="shared/style.css?v=20261205-739">
+<link rel="stylesheet" href="shared/window.css?v=20261205-739">
+<link rel="stylesheet" href="shared/account.css?v=20261205-739">
+<script src="shared/theme.js?v=20261205-739"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261205-739">
 <!--
   МАРКЕТПЛЕЙС.
 
@@ -438,21 +438,21 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261204-738"></script>
-<script src="shared/ui.js?v=20261204-738"></script>
-<script src="shared/смайлы.js?v=20261204-738"></script>
-<script src="shared/лица.js?v=20261204-738"></script>
-<script src="shared/эфир.js?v=20261204-738"></script>
-<script src="shared/icons.js?v=20261204-738"></script>
-<script src="shared/window.js?v=20261204-738"></script>
-<script src="shared/продавец.js?v=20261204-738"></script>
-<script src="shared/корзина.js?v=20261204-738"></script>
-<script src="shared/без-копий.js?v=20261204-738"></script>
-<script src="shared/time.js?v=20261204-738"></script>
-<script src="shared/auth.js?v=20261204-738"></script>
-<script src="shared/lang.js?v=20261204-738"></script>
-<script src="shared/account.js?v=20261204-738"></script>
-<script src="shared/shell.js?v=20261204-738"></script>
+<script src="shared/api.js?v=20261205-739"></script>
+<script src="shared/ui.js?v=20261205-739"></script>
+<script src="shared/смайлы.js?v=20261205-739"></script>
+<script src="shared/лица.js?v=20261205-739"></script>
+<script src="shared/эфир.js?v=20261205-739"></script>
+<script src="shared/icons.js?v=20261205-739"></script>
+<script src="shared/window.js?v=20261205-739"></script>
+<script src="shared/продавец.js?v=20261205-739"></script>
+<script src="shared/корзина.js?v=20261205-739"></script>
+<script src="shared/без-копий.js?v=20261205-739"></script>
+<script src="shared/time.js?v=20261205-739"></script>
+<script src="shared/auth.js?v=20261205-739"></script>
+<script src="shared/lang.js?v=20261205-739"></script>
+<script src="shared/account.js?v=20261205-739"></script>
+<script src="shared/shell.js?v=20261205-739"></script>
 <script>
 'use strict';
 
@@ -763,23 +763,33 @@ function кнПода(значение, подпись) {
 function загрузить() {
   var мой = ++С.шаг;
   С.открыт = null;
-  CW.ждём(списком);
 
+  /* Адрес считаем ДО полосок: по нему видно, лежит ли ответ в запасе.
+     Лежит - полоски не рисуем вовсе, товары встанут сразу. v=739. */
   var путь = собратьПуть();
-  CW.спросить(путь, { сроком: 25000 })
-    .then(function (д) {
-      if (мой !== С.шаг) return;
-      запомнитьРазделы(д);
-      if (С.вид === 'bought' && С.режим === 'shop') {
-        С.заказы = (д && д.orders) || [];
-      } else if (С.вид === 'sold') {
-        С.заказы = (д && д.orders) || [];
-      } else {
-        С.товары = (д && д.items) || [];
-      }
-      нарисоватьВерх();
-      нарисоватьСписок();
-    })
+  CW.ждём(списком, путь);
+
+  /* Прошлый список показываем немедленно, свежий приезжает следом и
+     перерисовывает. Шаг при этом проверяем снова: человек мог успеть
+     нажать другой раздел. v=739. */
+  /* Одно и то же дело зовут двое: ответ из запаса и свежий ответ.
+     Поэтому оно вынесено в имя, а не живёт внутри одного из них. */
+  function положить(д) {
+    if (мой !== С.шаг) return;
+    запомнитьРазделы(д);
+    if (С.вид === 'bought' && С.режим === 'shop') {
+      С.заказы = (д && д.orders) || [];
+    } else if (С.вид === 'sold') {
+      С.заказы = (д && д.orders) || [];
+    } else {
+      С.товары = (д && д.items) || [];
+    }
+    нарисоватьВерх();
+    нарисоватьСписок();
+  }
+
+  CW.спросить(путь, { сроком: 25000, запас: 180, свежее: положить })
+    .then(положить)
     .catch(function (е) {
       if (мой !== С.шаг) return;
       списком.innerHTML = '';
