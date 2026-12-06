@@ -23,12 +23,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261206-836">
-<link rel="stylesheet" href="shared/style.css?v=20261206-836">
-<link rel="stylesheet" href="shared/window.css?v=20261206-836">
-<link rel="stylesheet" href="shared/account.css?v=20261206-836">
-<script src="shared/theme.js?v=20261206-836"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261206-836">
+<link rel="icon" href="icons/favicon.svg?v=20261206-841">
+<link rel="stylesheet" href="shared/style.css?v=20261206-841">
+<link rel="stylesheet" href="shared/window.css?v=20261206-841">
+<link rel="stylesheet" href="shared/account.css?v=20261206-841">
+<script src="shared/theme.js?v=20261206-841"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261206-841">
 <!--
   ГРУППЫ.
 
@@ -227,24 +227,24 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261206-836"></script>
-<script src="shared/ui.js?v=20261206-836"></script>
-<script src="shared/смайлы.js?v=20261206-836"></script>
-<script src="shared/лица.js?v=20261206-836"></script>
-<script src="shared/эфир.js?v=20261206-836"></script>
-<script src="shared/icons.js?v=20261206-836"></script>
-<script src="shared/window.js?v=20261206-836"></script>
-<script src="shared/без-копий.js?v=20261206-836"></script>
-<script src="shared/time.js?v=20261206-836"></script>
-<script src="shared/auth.js?v=20261206-836"></script>
-<script src="shared/lang.js?v=20261206-836"></script>
-<script src="shared/account.js?v=20261206-836"></script>
-<script src="shared/shell.js?v=20261206-836"></script>
-<script src="shared/вложения.js?v=20261206-836"></script>
-<script src="shared/запись-голоса.js?v=20261206-836"></script>
-<script src="shared/chat.js?v=20261206-836"></script>
-<script src="shared/shelf.js?v=20261206-836"></script>
-<script src="shared/архив.js?v=20261206-836"></script>
+<script src="shared/api.js?v=20261206-841"></script>
+<script src="shared/ui.js?v=20261206-841"></script>
+<script src="shared/смайлы.js?v=20261206-841"></script>
+<script src="shared/лица.js?v=20261206-841"></script>
+<script src="shared/эфир.js?v=20261206-841"></script>
+<script src="shared/icons.js?v=20261206-841"></script>
+<script src="shared/window.js?v=20261206-841"></script>
+<script src="shared/без-копий.js?v=20261206-841"></script>
+<script src="shared/time.js?v=20261206-841"></script>
+<script src="shared/auth.js?v=20261206-841"></script>
+<script src="shared/lang.js?v=20261206-841"></script>
+<script src="shared/account.js?v=20261206-841"></script>
+<script src="shared/shell.js?v=20261206-841"></script>
+<script src="shared/вложения.js?v=20261206-841"></script>
+<script src="shared/запись-голоса.js?v=20261206-841"></script>
+<script src="shared/chat.js?v=20261206-841"></script>
+<script src="shared/shelf.js?v=20261206-841"></script>
+<script src="shared/архив.js?v=20261206-841"></script>
 <script>
 'use strict';
 
@@ -493,7 +493,10 @@ function лицоГруппы(г) {
   var наш = з ? ((CW.знакПоСмайлу && CW.знакПоСмайлу(з)) || '') : 'двое';
   var внутри = наш ? ('<span class="лицо-знак">' + CW.значок(наш) + '</span>')
                    : CW.безопасно(з);
-  return '<span' + (ц && CW.тонЗнака ? ' style="filter:' + CW.тонЗнака(ц) + '"' : '')
+  /* v=841 · Белый цвет тонЗнака отдаёт пустой строкой: краски нет,
+     и писать в style нечего. Прежде получалось style="filter:". */
+  var тон = (ц && CW.тонЗнака) ? CW.тонЗнака(ц) : '';
+  return '<span' + (тон ? ' style="filter:' + тон + '"' : '')
        + '>' + внутри + '</span>';
 }
 
