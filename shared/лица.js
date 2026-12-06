@@ -506,13 +506,27 @@
     var и = new окно.Image();
     и.alt = '';
     и.className = 'лицо-снимок';
+    /* Рисуем тем же кадром, а не следующим: иначе на переходе между
+       страницами кружок успевает мигнуть значком. v=836. */
+    try { и.decoding = 'sync'; } catch (е) {}
     и.dataset.откуда = куда;
     и.onload = function () {
       /* Прозрачная точка 1×1 — ответ «снимка нет»: значок честнее. */
       if (и.naturalWidth <= 2) return;
       запомнитьКартинку(куда, и);
+      /* ── РОВНО И БЕЗ РЫВКА. v=836 ──
+         Анна: «иконки чего они боком? поправь их ровно. И чтобы
+         аватарки держались намертво и не дёргались при переходах».
+
+         Боком они были от самого снимка: телефон пишет в фотографию
+         метку поворота, а браузер её для фона и для вписанной
+         картинки не всегда применяет. image-orientation: from-image
+         говорит применять всегда, и снимок встаёт так, как человек
+         его снял. object-position: center держит середину снимка в
+         середине кружка при любом его размере. */
       и.style.cssText =
-        'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block';
+        'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;'
+        + 'object-position:center;image-orientation:from-image;display:block';
       if (было && было.parentNode) было.parentNode.removeChild(было);
       показать(прежнее(узел), false);
       узел.appendChild(и);

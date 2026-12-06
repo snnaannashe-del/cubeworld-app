@@ -23,12 +23,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261206-835">
-<link rel="stylesheet" href="shared/style.css?v=20261206-835">
-<link rel="stylesheet" href="shared/window.css?v=20261206-835">
-<link rel="stylesheet" href="shared/account.css?v=20261206-835">
-<script src="shared/theme.js?v=20261206-835"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261206-835">
+<link rel="icon" href="icons/favicon.svg?v=20261206-836">
+<link rel="stylesheet" href="shared/style.css?v=20261206-836">
+<link rel="stylesheet" href="shared/window.css?v=20261206-836">
+<link rel="stylesheet" href="shared/account.css?v=20261206-836">
+<script src="shared/theme.js?v=20261206-836"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261206-836">
 <!--
   ГРУППЫ.
 
@@ -166,7 +166,12 @@
   display:flex; align-items:center; justify-content:center;
   font-size:1.0667rem; overflow:hidden;
 }
-.группа .картинка img{ width:100%; height:100%; object-fit:cover; display:block; }
+.группа .картинка img{
+  width:100%; height:100%; object-fit:cover; object-position:center;
+  /* Снимок с телефона несёт в себе метку поворота. Без этой строки
+     браузер её не применяет, и фотография лежит боком. v=836. */
+  image-orientation:from-image; display:block;
+}
 /* v=626. Анна: «иконки группы и чаты по ширине обводки и размеру
    разные, надо сделать один стиль — такой, как у себя».
 
@@ -222,24 +227,24 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261206-835"></script>
-<script src="shared/ui.js?v=20261206-835"></script>
-<script src="shared/смайлы.js?v=20261206-835"></script>
-<script src="shared/лица.js?v=20261206-835"></script>
-<script src="shared/эфир.js?v=20261206-835"></script>
-<script src="shared/icons.js?v=20261206-835"></script>
-<script src="shared/window.js?v=20261206-835"></script>
-<script src="shared/без-копий.js?v=20261206-835"></script>
-<script src="shared/time.js?v=20261206-835"></script>
-<script src="shared/auth.js?v=20261206-835"></script>
-<script src="shared/lang.js?v=20261206-835"></script>
-<script src="shared/account.js?v=20261206-835"></script>
-<script src="shared/shell.js?v=20261206-835"></script>
-<script src="shared/вложения.js?v=20261206-835"></script>
-<script src="shared/запись-голоса.js?v=20261206-835"></script>
-<script src="shared/chat.js?v=20261206-835"></script>
-<script src="shared/shelf.js?v=20261206-835"></script>
-<script src="shared/архив.js?v=20261206-835"></script>
+<script src="shared/api.js?v=20261206-836"></script>
+<script src="shared/ui.js?v=20261206-836"></script>
+<script src="shared/смайлы.js?v=20261206-836"></script>
+<script src="shared/лица.js?v=20261206-836"></script>
+<script src="shared/эфир.js?v=20261206-836"></script>
+<script src="shared/icons.js?v=20261206-836"></script>
+<script src="shared/window.js?v=20261206-836"></script>
+<script src="shared/без-копий.js?v=20261206-836"></script>
+<script src="shared/time.js?v=20261206-836"></script>
+<script src="shared/auth.js?v=20261206-836"></script>
+<script src="shared/lang.js?v=20261206-836"></script>
+<script src="shared/account.js?v=20261206-836"></script>
+<script src="shared/shell.js?v=20261206-836"></script>
+<script src="shared/вложения.js?v=20261206-836"></script>
+<script src="shared/запись-голоса.js?v=20261206-836"></script>
+<script src="shared/chat.js?v=20261206-836"></script>
+<script src="shared/shelf.js?v=20261206-836"></script>
+<script src="shared/архив.js?v=20261206-836"></script>
 <script>
 'use strict';
 
@@ -519,7 +524,24 @@ function строка(г) {
   вАрхивПоДолгому(у, г);
 
   у.querySelector('button').onclick = function (е) {
+    е.stopPropagation();
     войтиИлиОткрыть(г, е.currentTarget);
+  };
+
+  /* ── ВСЯ СТРОКА ОТКРЫВАЕТ ГРУППУ. v=836 ──
+     Анна: «группа открывается не только на кнопку открыть, но и на
+     всю область чата, надо исправить». Так и в переписках: ткнул в
+     строку - вошёл. Кнопка остаётся на месте, она делает то же самое
+     и говорит словом, что будет.
+
+     Долгое нажатие (архив) при этом не срабатывает как открытие: оно
+     ставит свой знак на узле, и мы его здесь читаем. */
+  у.style.cursor = 'pointer';
+  у.onclick = function (е) {
+    if (у.dataset.долгое === 'да') { у.dataset.долгое = ''; return; }
+    var ц = е.target;
+    if (ц && ц.closest && ц.closest('button')) return;
+    войтиИлиОткрыть(г, у.querySelector('button'));
   };
   return у;
 }
@@ -550,6 +572,10 @@ function вАрхивПоДолгому(узел, г) {
 
   function спросить() {
     if (!CW.архивГрупп) return;
+    /* Знак для щелчка: долгое нажатие заканчивается обычным кликом, и
+       без этого знака группа открывалась бы сразу после вопроса про
+       архив. v=836. */
+    try { узел.dataset.долгое = 'да'; } catch (е) {}
     (CW.нужен ? CW.нужен('shared/развеять.js') : Promise.reject())
       .then(function () { return CW.развеять(узел); })
       .catch(function () {})
