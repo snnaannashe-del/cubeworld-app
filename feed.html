@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261206-859" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261206-860" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261206-859" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261206-860" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261206-859">
-<link rel="stylesheet" href="shared/style.css?v=20261206-859">
-<link rel="stylesheet" href="shared/window.css?v=20261206-859">
-<link rel="stylesheet" href="shared/account.css?v=20261206-859">
-<script src="shared/theme.js?v=20261206-859"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261206-859">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261206-860">
+<link rel="stylesheet" href="shared/style.css?v=20261206-860">
+<link rel="stylesheet" href="shared/window.css?v=20261206-860">
+<link rel="stylesheet" href="shared/account.css?v=20261206-860">
+<script src="shared/theme.js?v=20261206-860"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261206-860">
 <!--
   ЛЕНТА.
 
@@ -405,24 +405,10 @@
    разницу, смотри подогнать() ниже. */
 .кадр.заполнить video{ object-fit:cover; }
 .кадр.заполнить .снимок-фон{ display:none; }
-/* v=614: пока первого кадра нет (у записи нет обложки), на его месте
-   мягко мерцает тот же серый, что и везде в программе, — не чёрная
-   дыра, по которой непонятно, сломано оно или грузится. */
-.кадр.ждёт-кадра::after{
-  /* v=682: слой стоит ВЫШЕ самого ролика (у того теперь z-index 1),
-     иначе мерцание оказалось бы под ним и его не было бы видно. */
-  content:''; position:absolute; inset:0; z-index:2; pointer-events:none;
-  background:linear-gradient(100deg,
-    #0d1018 28%, rgba(148,163,184,.14) 46%, #0d1018 64%);
-  background-size:300% 100%;
-  animation:кадр-мерцание 1.4s ease-in-out infinite;
-}
-@keyframes кадр-мерцание{
-  0%{ background-position:100% 50%; }
-  100%{ background-position:0 50%; }
-}
-html[data-движение="нет"] .кадр.ждёт-кадра::after{ animation:none; }
-@media (prefers-reduced-motion: reduce){ .кадр.ждёт-кадра::after{ animation:none; } }
+/* ── СЕРОЕ МЕРЦАНИЕ НА КАДРЕ УБРАНО. v=860 ──
+   Анна: «что это появилось на ленте первые секунды... убери это».
+   Пока у ролика нет первого кадра, на его месте теперь просто
+   чёрный фон кадра, без серой простыни и бегающего блика. */
 
 /* снимок: размытая подложка, сам снимок целиком — ничего не режем */
 .снимок-фон{
@@ -748,20 +734,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261206-859"></script>
-<script src="shared/ui.js?v=20261206-859"></script>
-<script src="shared/смайлы.js?v=20261206-859"></script>
-<script src="shared/лица.js?v=20261206-859"></script>
-<script src="shared/эфир.js?v=20261206-859"></script>
-<script src="shared/icons.js?v=20261206-859"></script>
-<script src="shared/window.js?v=20261206-859"></script>
-<script src="shared/без-копий.js?v=20261206-859"></script>
-<script src="shared/time.js?v=20261206-859"></script>
-<script src="shared/auth.js?v=20261206-859"></script>
-<script src="shared/lang.js?v=20261206-859"></script>
-<script src="shared/account.js?v=20261206-859"></script>
-<script src="shared/shell.js?v=20261206-859"></script>
-<script src="shared/shelf.js?v=20261206-859"></script>
+<script src="shared/api.js?v=20261206-860"></script>
+<script src="shared/ui.js?v=20261206-860"></script>
+<script src="shared/смайлы.js?v=20261206-860"></script>
+<script src="shared/лица.js?v=20261206-860"></script>
+<script src="shared/эфир.js?v=20261206-860"></script>
+<script src="shared/icons.js?v=20261206-860"></script>
+<script src="shared/window.js?v=20261206-860"></script>
+<script src="shared/без-копий.js?v=20261206-860"></script>
+<script src="shared/time.js?v=20261206-860"></script>
+<script src="shared/auth.js?v=20261206-860"></script>
+<script src="shared/lang.js?v=20261206-860"></script>
+<script src="shared/account.js?v=20261206-860"></script>
+<script src="shared/shell.js?v=20261206-860"></script>
+<script src="shared/shelf.js?v=20261206-860"></script>
 <script>
 'use strict';
 
@@ -2134,15 +2120,7 @@ function готовить(кадр) {
 
        Запись с обложкой этого не видит вовсе: у неё картинка стоит
        сразу. */
-    if (!ролик.poster) {
-      кадр.classList.add('ждёт-кадра');
-      var хватит = function () { кадр.classList.remove('ждёт-кадра'); };
-      ролик.addEventListener('loadeddata', хватит, { once: true });
-      ролик.addEventListener('error', хватит, { once: true });
-      /* Десять секунд и снимаем: мерцать вечно хуже, чем показать
-         то, что есть. */
-      setTimeout(хватит, 10000);
-    }
+    /* v=860 · Серого мерцания больше нет, ставить нечего. */
   }
 }
 
