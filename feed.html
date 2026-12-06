@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261206-855" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261206-856" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261206-855" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261206-856" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261206-855">
-<link rel="stylesheet" href="shared/style.css?v=20261206-855">
-<link rel="stylesheet" href="shared/window.css?v=20261206-855">
-<link rel="stylesheet" href="shared/account.css?v=20261206-855">
-<script src="shared/theme.js?v=20261206-855"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261206-855">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261206-856">
+<link rel="stylesheet" href="shared/style.css?v=20261206-856">
+<link rel="stylesheet" href="shared/window.css?v=20261206-856">
+<link rel="stylesheet" href="shared/account.css?v=20261206-856">
+<script src="shared/theme.js?v=20261206-856"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261206-856">
 <!--
   ЛЕНТА.
 
@@ -748,20 +748,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261206-855"></script>
-<script src="shared/ui.js?v=20261206-855"></script>
-<script src="shared/смайлы.js?v=20261206-855"></script>
-<script src="shared/лица.js?v=20261206-855"></script>
-<script src="shared/эфир.js?v=20261206-855"></script>
-<script src="shared/icons.js?v=20261206-855"></script>
-<script src="shared/window.js?v=20261206-855"></script>
-<script src="shared/без-копий.js?v=20261206-855"></script>
-<script src="shared/time.js?v=20261206-855"></script>
-<script src="shared/auth.js?v=20261206-855"></script>
-<script src="shared/lang.js?v=20261206-855"></script>
-<script src="shared/account.js?v=20261206-855"></script>
-<script src="shared/shell.js?v=20261206-855"></script>
-<script src="shared/shelf.js?v=20261206-855"></script>
+<script src="shared/api.js?v=20261206-856"></script>
+<script src="shared/ui.js?v=20261206-856"></script>
+<script src="shared/смайлы.js?v=20261206-856"></script>
+<script src="shared/лица.js?v=20261206-856"></script>
+<script src="shared/эфир.js?v=20261206-856"></script>
+<script src="shared/icons.js?v=20261206-856"></script>
+<script src="shared/window.js?v=20261206-856"></script>
+<script src="shared/без-копий.js?v=20261206-856"></script>
+<script src="shared/time.js?v=20261206-856"></script>
+<script src="shared/auth.js?v=20261206-856"></script>
+<script src="shared/lang.js?v=20261206-856"></script>
+<script src="shared/account.js?v=20261206-856"></script>
+<script src="shared/shell.js?v=20261206-856"></script>
+<script src="shared/shelf.js?v=20261206-856"></script>
 <script>
 'use strict';
 
@@ -2410,6 +2410,28 @@ function встал(кадр) {
   var ролик = кадр.querySelector('video');
   if (ролик) {
     ролик.muted = С.тихо;
+    /* ── ПЕРВЫЙ РОЛИК ЖДЁТ НАЖАТИЯ. v=856 ──
+       Анна: «звук может включаться с кнопкой плей, а кнопка плей
+       включается на первом видео, потому что оно стоит? ДА».
+
+       Так и сделано. Пока человек на этой странице ничего не тронул,
+       браузер звук запрещает - любой, и айфон особенно. Поэтому
+       первый ролик мы не запускаем вовсе: он стоит на первом кадре,
+       на нём горит кружок «играть». Одно нажатие - и он идёт СО
+       ЗВУКОМ. Дальше листание пускает ролики само: касание уже было,
+       и запрета больше нет. */
+    if (!ТРОГАЛИ && !С.тихо) {
+      приложитьПлейлист(ролик).then(function () {
+        try { if (ролик.currentTime < 0.01) ролик.currentTime = 0.001; } catch (е) {}
+        ролик.pause();
+        кадр.querySelector('.пауза').classList.add('видно');
+      });
+      ЖДЁМНАЖАТИЯ = true;
+      нарисоватьЗвук();
+      var дальше0 = кадр.nextElementSibling;
+      if (дальше0 && дальше0.classList && дальше0.classList.contains('кадр')) готовить(дальше0);
+      return;
+    }
     кадр.querySelector('.пауза').classList.remove('видно');
     приложитьПлейлист(ролик).then(function () {
       /* v=855 · Подтолкнуть первый кадр: без этого браузер на телефоне
@@ -2418,14 +2440,22 @@ function встал(кадр) {
          кадр немедленно. */
       try { if (ролик.currentTime < 0.01) ролик.currentTime = 0.001; } catch (е) {}
       ролик.play().catch(function () {
-        /* браузер не дал играть со звуком — включаем без звука и играем.
-           v=854: и запоминаем, что звук человек хотел. Первое же его
-           касание экрана включит звук само: к тому мигу касание
-           есть, и браузер больше не возражает. */
-        ролик.muted = true;
+        /* ── ПЕРВЫЙ РОЛИК ЖДЁТ НАЖАТИЯ «ИГРАТЬ». v=856 ──
+           Анна: «звук может включаться с кнопкой плей? а кнопка плей
+           включается на первом видео, потому что оно стоит?».
+
+           Да, так можно, и только так. Браузер не даёт запустить звук
+           сам, но после нажатия человека даёт сразу. Поэтому, когда он
+           отказал, мы НЕ играем немым: ролик честно стоит на первом
+           кадре, и на нём виден кружок «играть». Одно нажатие - и
+           ролик идёт СО ЗВУКОМ с самого начала.
+
+           Прежде (v=854) он в этом случае играл немым, и человек
+           видел кино без звука, не понимая, что надо тронуть экран. */
         ЗВУКЖДЁТ = !С.тихо;
+        ролик.pause();
+        кадр.querySelector('.пауза').classList.add('видно');
         нарисоватьЗвук();
-        ролик.play().catch(function () {});
       });
     });
     /* следующий ролик заранее: тогда листание кажется мгновенным */
@@ -2484,8 +2514,13 @@ function щёлкнуть(кадр, ролик) {
 var ЖДЁМ_ВТОРОГО = null;
 
 function нажали(кадр, ролик) {
-  /* v=854 · Звук ждал касания - это оно. Пуск-паузу не трогаем. */
+  /* v=854 · Звук ждал касания - это оно. Пуск-паузу не трогаем.
+     v=856 · И то же касание приходит сюда дважды: сперва как
+     pointerdown на всю страницу (там мы и пускаем ролик), потом как
+     click по кадру. Второй раз нельзя трогать пуск-паузу - иначе
+     только что пущенный ролик тут же встаёт обратно. */
   if (звукРазбудить(кадр)) return;
+  if (РАЗБУЖЕНО && (Date.now() - РАЗБУЖЕНО) < 700) return;
   if (ЖДЁМ_ВТОРОГО) {
     clearTimeout(ЖДЁМ_ВТОРОГО.часы);
     var было = ЖДЁМ_ВТОРОГО;
@@ -2644,24 +2679,39 @@ function переключитьЗвук() {
    Чтобы это касание не сработало заодно как «пауза», нажатие по
    кадру в этот миг тратится только на звук. */
 var ЗВУКЖДЁТ = false;
+/* Человек уже тронул эту страницу? До первого касания браузер не даёт
+   звука, и первый ролик стоит с кружком «играть». v=856. */
+var ТРОГАЛИ = false;
+var ЖДЁМНАЖАТИЯ = false;
+var РАЗБУЖЕНО = 0;
 
 function звукРазбудить(кадр) {
-  if (!ЗВУКЖДЁТ || С.тихо) return false;
-  ЗВУКЖДЁТ = false;
+  if (!ЗВУКЖДЁТ && !ЖДЁМНАЖАТИЯ) return false;
+  if (С.тихо) return false;
+  ЗВУКЖДЁТ = false; ЖДЁМНАЖАТИЯ = false; ТРОГАЛИ = true;
+  РАЗБУЖЕНО = Date.now();
   var к = кадр || полоса.querySelector('.кадр[data-номер="' + С.текущий + '"]');
   var ролик = к && к.querySelector('video');
   if (!ролик) return false;
+  /* v=856 · Одно нажатие делает всё сразу: снимает немоту, убирает
+     кружок «играть» и запускает ролик со звуком. */
   ролик.muted = false;
-  if (ролик.paused) ролик.play().catch(function () {});
+  if (к) к.querySelector('.пауза').classList.remove('видно');
+  ролик.play().catch(function () {
+    /* Совсем отказал - играем хотя бы немым, лишь бы шло. */
+    ролик.muted = true;
+    ролик.play().catch(function () {});
+  });
   нарисоватьЗвук();
-  if (к) мигнутьЗвуком(к);
   return true;
 }
 
 /* Любое первое касание страницы, даже не по кадру. */
 ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (с) {
-  document.addEventListener(с, function () { звукРазбудить(null); },
-                            { passive: true });
+  document.addEventListener(с, function () {
+    ТРОГАЛИ = true;              /* касание было - запрета больше нет */
+    звукРазбудить(null);
+  }, { passive: true });
 });
 
 function нарисоватьЗвук() {
@@ -2914,10 +2964,11 @@ function подписатьКадр(кадр, п) {
    кадров и признак «звук ждёт касания». Людям она ничего не делает. */
 CW.лентаДляПробы = {
   готовить: готовить,
+  нажали: нажали,
   встал: встал,
   состояние: function () { return С; },
   полоса: function () { return полоса; },
-  звукЖдёт: function () { return ЗВУКЖДЁТ; },
+  звукЖдёт: function () { return ЗВУКЖДЁТ || ЖДЁМНАЖАТИЯ; },
   звукЖдатьПоставить: function (да) { ЗВУКЖДЁТ = !!да; },
   взятьТихо: взятьТихо
 };
