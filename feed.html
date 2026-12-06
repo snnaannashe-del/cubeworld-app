@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261206-857" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261206-858" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261206-857" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261206-858" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261206-857">
-<link rel="stylesheet" href="shared/style.css?v=20261206-857">
-<link rel="stylesheet" href="shared/window.css?v=20261206-857">
-<link rel="stylesheet" href="shared/account.css?v=20261206-857">
-<script src="shared/theme.js?v=20261206-857"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261206-857">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261206-858">
+<link rel="stylesheet" href="shared/style.css?v=20261206-858">
+<link rel="stylesheet" href="shared/window.css?v=20261206-858">
+<link rel="stylesheet" href="shared/account.css?v=20261206-858">
+<script src="shared/theme.js?v=20261206-858"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261206-858">
 <!--
   ЛЕНТА.
 
@@ -748,20 +748,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261206-857"></script>
-<script src="shared/ui.js?v=20261206-857"></script>
-<script src="shared/смайлы.js?v=20261206-857"></script>
-<script src="shared/лица.js?v=20261206-857"></script>
-<script src="shared/эфир.js?v=20261206-857"></script>
-<script src="shared/icons.js?v=20261206-857"></script>
-<script src="shared/window.js?v=20261206-857"></script>
-<script src="shared/без-копий.js?v=20261206-857"></script>
-<script src="shared/time.js?v=20261206-857"></script>
-<script src="shared/auth.js?v=20261206-857"></script>
-<script src="shared/lang.js?v=20261206-857"></script>
-<script src="shared/account.js?v=20261206-857"></script>
-<script src="shared/shell.js?v=20261206-857"></script>
-<script src="shared/shelf.js?v=20261206-857"></script>
+<script src="shared/api.js?v=20261206-858"></script>
+<script src="shared/ui.js?v=20261206-858"></script>
+<script src="shared/смайлы.js?v=20261206-858"></script>
+<script src="shared/лица.js?v=20261206-858"></script>
+<script src="shared/эфир.js?v=20261206-858"></script>
+<script src="shared/icons.js?v=20261206-858"></script>
+<script src="shared/window.js?v=20261206-858"></script>
+<script src="shared/без-копий.js?v=20261206-858"></script>
+<script src="shared/time.js?v=20261206-858"></script>
+<script src="shared/auth.js?v=20261206-858"></script>
+<script src="shared/lang.js?v=20261206-858"></script>
+<script src="shared/account.js?v=20261206-858"></script>
+<script src="shared/shell.js?v=20261206-858"></script>
+<script src="shared/shelf.js?v=20261206-858"></script>
 <script>
 'use strict';
 
@@ -2709,8 +2709,54 @@ function звукРазбудить(кадр) {
   document.addEventListener(с, function () {
     ТРОГАЛИ = true;              /* касание было - запрета больше нет */
     звукРазбудить(null);
+    роликиРазрешить();
   }, { passive: true });
 });
+
+/* ── ПОЧЕМУ КАЖДЫЙ ВТОРОЙ ШЁЛ БЕЗ ЗВУКА. v=858 ──
+   Анна: «видео везде идёт, но каждое второе или третье без звука».
+
+   Айфон даёт право на звук не странице, а КАЖДОМУ ролику отдельно, и
+   только если его запустили прямо во время касания человека. Первый
+   ролик человек пускает пальцем - у него право есть. Следующие
+   запускает прокрутка, а прокрутка для айфона не касание: им в звуке
+   отказано, и они идут немыми.
+
+   Лечится известным приёмом: пока касание ещё идёт, мы молча пускаем
+   и тут же останавливаем соседние ролики. Этого хватает, чтобы право
+   на звук за ними закрепилось, и когда до них дойдёт очередь, они
+   заиграют со звуком сами.
+
+   Трогаем только нынешний и два соседних, и только один раз на
+   ролик: лишнего не качаем и ничего не слышно - ролик немой те
+   доли секунды, что длится приём. */
+function роликиРазрешить() {
+  if (С.тихо) return;
+  var текущий = полоса.querySelector('.кадр[data-номер="' + С.текущий + '"]');
+  var кадры = [].slice.call(полоса.querySelectorAll('.кадр:not(.спрятан)'));
+  var где = кадры.indexOf(текущий);
+  if (где < 0) где = 0;
+  кадры.slice(где, где + 3).forEach(function (к) {
+    var в = к.querySelector('video');
+    if (!в || в.dataset.разрешён === 'да') return;
+    в.dataset.разрешён = 'да';
+    if (к === текущий) return;        /* нынешний и так играет */
+    готовить(к);
+    var былоНемо = в.muted;
+    в.muted = true;                   /* чтобы приём не был слышен */
+    var п = в.play();
+    if (п && п.then) {
+      п.then(function () {
+        в.pause();
+        try { в.currentTime = 0; } catch (е) {}
+        в.muted = былоНемо;
+      }).catch(function () {
+        в.muted = былоНемо;
+        в.dataset.разрешён = '';      /* не вышло - попробуем в другой раз */
+      });
+    }
+  });
+}
 
 function нарисоватьЗвук() {
   [].slice.call(полоса.querySelectorAll('.кадр video')).forEach(function (в) {
