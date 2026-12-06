@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261206-856" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261206-857" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261206-856" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261206-857" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261206-856">
-<link rel="stylesheet" href="shared/style.css?v=20261206-856">
-<link rel="stylesheet" href="shared/window.css?v=20261206-856">
-<link rel="stylesheet" href="shared/account.css?v=20261206-856">
-<script src="shared/theme.js?v=20261206-856"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261206-856">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261206-857">
+<link rel="stylesheet" href="shared/style.css?v=20261206-857">
+<link rel="stylesheet" href="shared/window.css?v=20261206-857">
+<link rel="stylesheet" href="shared/account.css?v=20261206-857">
+<script src="shared/theme.js?v=20261206-857"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261206-857">
 <!--
   ЛЕНТА.
 
@@ -748,20 +748,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261206-856"></script>
-<script src="shared/ui.js?v=20261206-856"></script>
-<script src="shared/смайлы.js?v=20261206-856"></script>
-<script src="shared/лица.js?v=20261206-856"></script>
-<script src="shared/эфир.js?v=20261206-856"></script>
-<script src="shared/icons.js?v=20261206-856"></script>
-<script src="shared/window.js?v=20261206-856"></script>
-<script src="shared/без-копий.js?v=20261206-856"></script>
-<script src="shared/time.js?v=20261206-856"></script>
-<script src="shared/auth.js?v=20261206-856"></script>
-<script src="shared/lang.js?v=20261206-856"></script>
-<script src="shared/account.js?v=20261206-856"></script>
-<script src="shared/shell.js?v=20261206-856"></script>
-<script src="shared/shelf.js?v=20261206-856"></script>
+<script src="shared/api.js?v=20261206-857"></script>
+<script src="shared/ui.js?v=20261206-857"></script>
+<script src="shared/смайлы.js?v=20261206-857"></script>
+<script src="shared/лица.js?v=20261206-857"></script>
+<script src="shared/эфир.js?v=20261206-857"></script>
+<script src="shared/icons.js?v=20261206-857"></script>
+<script src="shared/window.js?v=20261206-857"></script>
+<script src="shared/без-копий.js?v=20261206-857"></script>
+<script src="shared/time.js?v=20261206-857"></script>
+<script src="shared/auth.js?v=20261206-857"></script>
+<script src="shared/lang.js?v=20261206-857"></script>
+<script src="shared/account.js?v=20261206-857"></script>
+<script src="shared/shell.js?v=20261206-857"></script>
+<script src="shared/shelf.js?v=20261206-857"></script>
 <script>
 'use strict';
 
@@ -2440,22 +2440,20 @@ function встал(кадр) {
          кадр немедленно. */
       try { if (ролик.currentTime < 0.01) ролик.currentTime = 0.001; } catch (е) {}
       ролик.play().catch(function () {
-        /* ── ПЕРВЫЙ РОЛИК ЖДЁТ НАЖАТИЯ «ИГРАТЬ». v=856 ──
-           Анна: «звук может включаться с кнопкой плей? а кнопка плей
-           включается на первом видео, потому что оно стоит?».
+        /* ── ОТКАЗ НА ПОЛПУТИ: ИГРАЕМ, А НЕ ВСТАЁМ. v=857 ──
+           Анна: «откуда когда я листаю ленту снова надо нажимать плей
+           на роликах, они как стоят на месте через один?».
 
-           Да, так можно, и только так. Браузер не даёт запустить звук
-           сам, но после нажатия человека даёт сразу. Поэтому, когда он
-           отказал, мы НЕ играем немым: ролик честно стоит на первом
-           кадре, и на нём виден кружок «играть». Одно нажатие - и
-           ролик идёт СО ЗВУКОМ с самого начала.
-
-           Прежде (v=854) он в этом случае играл немым, и человек
-           видел кино без звука, не понимая, что надо тронуть экран. */
+           Моя ошибка в v=856: я поставил «стоять и ждать нажатия» на
+           КАЖДЫЙ ролик. Кнопка нужна только у самого первого, пока
+           человек ничего не трогал (это отдельная ветка выше). Здесь
+           человек уже листает, и ролик обязан идти. Браузер отказал
+           со звуком - играем немым и помним, что звук был нужен:
+           ближайшее касание его включит. */
+        ролик.muted = true;
         ЗВУКЖДЁТ = !С.тихо;
-        ролик.pause();
-        кадр.querySelector('.пауза').classList.add('видно');
         нарисоватьЗвук();
+        ролик.play().catch(function () {});
       });
     });
     /* следующий ролик заранее: тогда листание кажется мгновенным */
