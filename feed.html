@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261206-858" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261206-859" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261206-858" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261206-859" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261206-858">
-<link rel="stylesheet" href="shared/style.css?v=20261206-858">
-<link rel="stylesheet" href="shared/window.css?v=20261206-858">
-<link rel="stylesheet" href="shared/account.css?v=20261206-858">
-<script src="shared/theme.js?v=20261206-858"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261206-858">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261206-859">
+<link rel="stylesheet" href="shared/style.css?v=20261206-859">
+<link rel="stylesheet" href="shared/window.css?v=20261206-859">
+<link rel="stylesheet" href="shared/account.css?v=20261206-859">
+<script src="shared/theme.js?v=20261206-859"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261206-859">
 <!--
   ЛЕНТА.
 
@@ -748,20 +748,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261206-858"></script>
-<script src="shared/ui.js?v=20261206-858"></script>
-<script src="shared/смайлы.js?v=20261206-858"></script>
-<script src="shared/лица.js?v=20261206-858"></script>
-<script src="shared/эфир.js?v=20261206-858"></script>
-<script src="shared/icons.js?v=20261206-858"></script>
-<script src="shared/window.js?v=20261206-858"></script>
-<script src="shared/без-копий.js?v=20261206-858"></script>
-<script src="shared/time.js?v=20261206-858"></script>
-<script src="shared/auth.js?v=20261206-858"></script>
-<script src="shared/lang.js?v=20261206-858"></script>
-<script src="shared/account.js?v=20261206-858"></script>
-<script src="shared/shell.js?v=20261206-858"></script>
-<script src="shared/shelf.js?v=20261206-858"></script>
+<script src="shared/api.js?v=20261206-859"></script>
+<script src="shared/ui.js?v=20261206-859"></script>
+<script src="shared/смайлы.js?v=20261206-859"></script>
+<script src="shared/лица.js?v=20261206-859"></script>
+<script src="shared/эфир.js?v=20261206-859"></script>
+<script src="shared/icons.js?v=20261206-859"></script>
+<script src="shared/window.js?v=20261206-859"></script>
+<script src="shared/без-копий.js?v=20261206-859"></script>
+<script src="shared/time.js?v=20261206-859"></script>
+<script src="shared/auth.js?v=20261206-859"></script>
+<script src="shared/lang.js?v=20261206-859"></script>
+<script src="shared/account.js?v=20261206-859"></script>
+<script src="shared/shell.js?v=20261206-859"></script>
+<script src="shared/shelf.js?v=20261206-859"></script>
 <script>
 'use strict';
 
@@ -2683,6 +2683,32 @@ var ТРОГАЛИ = false;
 var ЖДЁМНАЖАТИЯ = false;
 var РАЗБУЖЕНО = 0;
 
+/* ── ЗВУК ДОСТАЁТСЯ ТОМУ, КТО ВСТАЛ НА ЭКРАН. v=859 ──
+   Анна: «слышно через один».
+
+   Вот отчего. Касание при листании приходит РАНЬШЕ, чем лента
+   доехала до нового кадра. Мы включали звук тому ролику, который в
+   этот миг ещё считался нынешним, то есть уходящему. Новый кадр
+   вставал уже немым - и так через раз.
+
+   Теперь после касания мы ещё трижды, по ходу прокрутки, включаем
+   звук тому кадру, который стоит на экране в этот миг. Касание уже
+   было, и браузер не возражает. */
+function звукДогнать() {
+  if (С.тихо) return;
+  [120, 400, 900].forEach(function (через) {
+    setTimeout(function () {
+      if (С.тихо) return;
+      var к = полоса.querySelector('.кадр[data-номер="' + С.текущий + '"]');
+      var в = к && к.querySelector('video');
+      if (!в || !в.muted) return;
+      в.muted = false;
+      if (в.paused) в.play().catch(function () { в.muted = true; });
+      нарисоватьЗвук();
+    }, через);
+  });
+}
+
 function звукРазбудить(кадр) {
   if (!ЗВУКЖДЁТ && !ЖДЁМНАЖАТИЯ) return false;
   if (С.тихо) return false;
@@ -2710,6 +2736,7 @@ function звукРазбудить(кадр) {
     ТРОГАЛИ = true;              /* касание было - запрета больше нет */
     звукРазбудить(null);
     роликиРазрешить();
+    звукДогнать();               /* v=859, догнать новый кадр */
   }, { passive: true });
 });
 
