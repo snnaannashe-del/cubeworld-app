@@ -24,13 +24,55 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261206-846" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261206-848" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261206-846" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261206-848" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261206-846">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261206-848">
+<!-- ── ЭКРАН ЗАПУСКА НА АЙФОНЕ. v=848 ──
+     Анна: «на андроиде при запуске виден синий куб, почему его нет на
+     айфоне, можешь добавить?».
+
+     Андроид рисует этот экран сам: берёт из манифеста цвет фона и
+     значок. Айфон так не умеет вовсе - ему нужна готовая картинка
+     ровно под размер экрана, иначе он показывает пустоту, пока
+     страница грузится. Поэтому ниже по одной картинке на каждый
+     размер айфона и айпада; телефон выбирает свою сам по размеру и
+     плотности экрана, остальные не качает. -->
+<link rel="apple-touch-startup-image" href="icons/пуск/375x667@2.png"
+      media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/пуск/414x736@3.png"
+      media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/пуск/375x812@3.png"
+      media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/пуск/414x896@2.png"
+      media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/пуск/414x896@3.png"
+      media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/пуск/390x844@3.png"
+      media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/пуск/428x926@3.png"
+      media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/пуск/393x852@3.png"
+      media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/пуск/430x932@3.png"
+      media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/пуск/402x874@3.png"
+      media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/пуск/440x956@3.png"
+      media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/пуск/320x568@2.png"
+      media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/пуск/768x1024@2.png"
+      media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/пуск/834x1112@2.png"
+      media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/пуск/834x1194@2.png"
+      media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/пуск/1024x1366@2.png"
+      media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- ── КАК ССЫЛКА ВЫГЛЯДИТ У ДРУГИХ. v=844 ──
      Телеграм, ватсап, фейсбук и поисковые карточки берут картинку и
@@ -49,11 +91,11 @@
 <meta name="twitter:title" content="CubeWorld">
 <meta name="twitter:description" content="Временные зашифрованные пространства в трёхмерном мире. Без почты, без телефона, только ключ.">
 <meta name="twitter:image" content="https://cube-world.space/icons/og.png">
-<link rel="stylesheet" href="shared/style.css?v=20261206-846">
-<link rel="stylesheet" href="shared/window.css?v=20261206-846">
-<link rel="stylesheet" href="shared/lang.css?v=20261206-846">
-<link rel="stylesheet" href="shared/ключ-окно.css?v=20261206-846">
-<script src="shared/theme.js?v=20261206-846"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261206-848">
+<link rel="stylesheet" href="shared/window.css?v=20261206-848">
+<link rel="stylesheet" href="shared/lang.css?v=20261206-848">
+<link rel="stylesheet" href="shared/ключ-окно.css?v=20261206-848">
+<script src="shared/theme.js?v=20261206-848"></script>
 <script>
 /* Завеса. Ставится до первой отрисовки, снимается в самом низу
    страницы, когда слова, цены и счётчики на местах.
@@ -627,20 +669,20 @@ html.наливается .экран{ opacity:0; }
 </div>
 </div>
 
-<script src="shared/api.js?v=20261206-846"></script>
-<script src="shared/ui.js?v=20261206-846"></script>
-<script src="shared/смайлы.js?v=20261206-846"></script>
-<script src="shared/лица.js?v=20261206-846"></script>
-<script src="shared/эфир.js?v=20261206-846"></script>
-<script src="shared/icons.js?v=20261206-846"></script>
-<script src="shared/window.js?v=20261206-846"></script>
-<script src="shared/без-копий.js?v=20261206-846"></script>
-<script src="shared/time.js?v=20261206-846"></script>
-<script src="shared/auth.js?v=20261206-846"></script>
-<script src="shared/words.js?v=20261206-846"></script>
-<script src="shared/небо.js?v=20261206-846"></script>
-<script src="shared/lang.js?v=20261206-846"></script>
-<script src="shared/ключ-окно.js?v=20261206-846"></script>
+<script src="shared/api.js?v=20261206-848"></script>
+<script src="shared/ui.js?v=20261206-848"></script>
+<script src="shared/смайлы.js?v=20261206-848"></script>
+<script src="shared/лица.js?v=20261206-848"></script>
+<script src="shared/эфир.js?v=20261206-848"></script>
+<script src="shared/icons.js?v=20261206-848"></script>
+<script src="shared/window.js?v=20261206-848"></script>
+<script src="shared/без-копий.js?v=20261206-848"></script>
+<script src="shared/time.js?v=20261206-848"></script>
+<script src="shared/auth.js?v=20261206-848"></script>
+<script src="shared/words.js?v=20261206-848"></script>
+<script src="shared/небо.js?v=20261206-848"></script>
+<script src="shared/lang.js?v=20261206-848"></script>
+<script src="shared/ключ-окно.js?v=20261206-848"></script>
 <script>
 'use strict';
 
