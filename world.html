@@ -23,12 +23,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261206-803">
+<link rel="icon" href="icons/favicon.svg?v=20261206-804">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261206-803">
-<link rel="stylesheet" href="shared/window.css?v=20261206-803">
-<link rel="stylesheet" href="shared/account.css?v=20261206-803">
-<script src="shared/theme.js?v=20261206-803"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261206-804">
+<link rel="stylesheet" href="shared/window.css?v=20261206-804">
+<link rel="stylesheet" href="shared/account.css?v=20261206-804">
+<script src="shared/theme.js?v=20261206-804"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -537,22 +537,22 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261206-803"></script>
-<script src="shared/ui.js?v=20261206-803"></script>
-<script src="shared/смайлы.js?v=20261206-803"></script>
-<script src="shared/лица.js?v=20261206-803"></script>
-<script src="shared/эфир.js?v=20261206-803"></script>
-<script src="shared/icons.js?v=20261206-803"></script>
-<script src="shared/window.js?v=20261206-803"></script>
-<script src="shared/без-копий.js?v=20261206-803"></script>
-<script src="shared/time.js?v=20261206-803"></script>
-<script src="shared/auth.js?v=20261206-803"></script>
-<script src="shared/lang.js?v=20261206-803"></script>
-<script src="shared/account.js?v=20261206-803"></script>
-<script src="shared/формы.js?v=20261206-803"></script>
-<script src="shared/мир3д.js?v=20261206-803"></script>
-<script src="shared/игра.js?v=20261206-803"></script>
-<script src="shared/персонаж.js?v=20261206-803"></script>
+<script src="shared/api.js?v=20261206-804"></script>
+<script src="shared/ui.js?v=20261206-804"></script>
+<script src="shared/смайлы.js?v=20261206-804"></script>
+<script src="shared/лица.js?v=20261206-804"></script>
+<script src="shared/эфир.js?v=20261206-804"></script>
+<script src="shared/icons.js?v=20261206-804"></script>
+<script src="shared/window.js?v=20261206-804"></script>
+<script src="shared/без-копий.js?v=20261206-804"></script>
+<script src="shared/time.js?v=20261206-804"></script>
+<script src="shared/auth.js?v=20261206-804"></script>
+<script src="shared/lang.js?v=20261206-804"></script>
+<script src="shared/account.js?v=20261206-804"></script>
+<script src="shared/формы.js?v=20261206-804"></script>
+<script src="shared/мир3д.js?v=20261206-804"></script>
+<script src="shared/игра.js?v=20261206-804"></script>
+<script src="shared/персонаж.js?v=20261206-804"></script>
 <script>
 'use strict';
 
@@ -711,6 +711,66 @@ function мирОбновитьПоНастройке() {
 }
 if (CW.формы && CW.формы.следить)    CW.формы.следить(мирОбновитьПоНастройке);
 if (CW.персонаж && CW.персонаж.следить) CW.персонаж.следить(мирОбновитьПоНастройке);
+
+/* ═══════════════════════════════════════════════════════════════════════
+   С КАКОГО ХОЛСТА СНИМАТЬ МИР ДЛЯ ЭФИРА
+
+   v=804. Анна: «давай теперь в стрим всё это протянем так же».
+
+   Эфир «кубами» снимал ПЛОСКИЙ холст - он один и был. В объёмном
+   режиме на плоском холсте остаётся только лицо персонажа, и в эфир
+   уходила почти пустая картинка.
+
+   Отдать эфиру холст видеокарты напрямую нельзя. Видеокарта очищает
+   свой кадр сразу после показа, и чужой drawImage по своим часам
+   (эфир снимает пятнадцать раз в секунду) получил бы пустоту. Хранить
+   кадр можно попросить и видеокарту (preserveDrawingBuffer), но это
+   стоит памяти и скорости на каждом кадре, даже когда эфира нет.
+
+   Поэтому снимок делаем САМИ и ровно в тот миг, когда он есть: сразу
+   после рисования, внутри своего же кадра. Копия ложится в обычный
+   холст, и эфир снимает с него как раньше - он и не знает, что
+   что-то изменилось.
+
+   Снимаем только пока спрашивают: эфир зовёт CW.мирХолст() на каждом
+   своём кадре, и если четыре секунды никто не позвал - перестаём.
+   Нет эфира - нет и лишней работы.
+   ═══════════════════════════════════════════════════════════════════════ */
+var СНИМОК = null, СНИМОКК = null, СНИМОККОГДА = 0;
+
+CW.мирХолст = function () {
+  if (!(РЕЖИМ3Д && CW.мир3д && CW.мир3д.живой())) return ХОЛСТ;
+  СНИМОККОГДА = Date.now();
+  if (!СНИМОК) {
+    СНИМОК = document.createElement('canvas');
+    СНИМОК.width = Math.max(2, ХОЛСТ3Д.width || 2);
+    СНИМОК.height = Math.max(2, ХОЛСТ3Д.height || 2);
+    СНИМОКК = СНИМОК.getContext('2d');
+    снятьМир();
+  }
+  return СНИМОК;
+};
+
+function снятьМир() {
+  if (!СНИМОК || !СНИМОКК || !ХОЛСТ3Д.width) return;
+  if (СНИМОК.width !== ХОЛСТ3Д.width || СНИМОК.height !== ХОЛСТ3Д.height) {
+    СНИМОК.width = ХОЛСТ3Д.width;
+    СНИМОК.height = ХОЛСТ3Д.height;
+  }
+  try {
+    СНИМОКК.clearRect(0, 0, СНИМОК.width, СНИМОК.height);
+    СНИМОКК.drawImage(ХОЛСТ3Д, 0, 0, СНИМОК.width, СНИМОК.height);
+    /* Поверх - плоский холст: в объёмном режиме на нём лицо
+       персонажа, и в эфире кот должен быть тоже. */
+    if (ХОЛСТ.width) {
+      СНИМОКК.drawImage(ХОЛСТ, 0, 0, СНИМОК.width, СНИМОК.height);
+    }
+  } catch (е) {}
+}
+
+/* Пробе нужно видеть снимок, НЕ прося его: иначе она сама же и
+   продлевала бы съёмку и не могла проверить, что та прекращается. */
+CW.мирСнимокДляПробы = function () { return СНИМОК; };
 
 /* Наружу - для переключателя в «Танцах с кубами». */
 CW.мирРежим = {
@@ -1424,6 +1484,9 @@ function круг() {
       var он = CW.персонаж.тело();
       if (он && !он.скрыт) CW.персонаж.лицо(К, он);
     }
+    /* Снимок для эфира - здесь и только здесь: кадр видеокарты живёт
+       до конца этого захода, дальше он очищается. v=804. */
+    if (СНИМОК && Date.now() - СНИМОККОГДА < 4000) снятьМир();
     показатьПодсказку();
     if (МЕРКА) меркаКадр(меркаНачало, performance.now());
     return;
