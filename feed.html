@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261206-852" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261206-853" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261206-852" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261206-853" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261206-852">
-<link rel="stylesheet" href="shared/style.css?v=20261206-852">
-<link rel="stylesheet" href="shared/window.css?v=20261206-852">
-<link rel="stylesheet" href="shared/account.css?v=20261206-852">
-<script src="shared/theme.js?v=20261206-852"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261206-852">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261206-853">
+<link rel="stylesheet" href="shared/style.css?v=20261206-853">
+<link rel="stylesheet" href="shared/window.css?v=20261206-853">
+<link rel="stylesheet" href="shared/account.css?v=20261206-853">
+<script src="shared/theme.js?v=20261206-853"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261206-853">
 <!--
   ЛЕНТА.
 
@@ -597,7 +597,10 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 }
 /* У знака звука внутри наш значок линиями, а не буква: ему отступ
    слева не нужен, он и так по середине. */
-.звуком i{ padding-inline-start:0; }
+/* v=853 · Знак звука стоит ВЫШЕ кружка «играть», а не поверх него:
+   Анна «подними иконку выше кнопки плей». Девяносто точек - ровно
+   на полтора кружка, и два знака рядом уже не спорят. */
+.звуком i{ padding-inline-start:0; transform:translateY(-90px); }
 .звуком i svg{ width:28px; height:28px; }
 
 /* ── низ кадра: слева автор, справа действия ─────────────────────── */
@@ -745,20 +748,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261206-852"></script>
-<script src="shared/ui.js?v=20261206-852"></script>
-<script src="shared/смайлы.js?v=20261206-852"></script>
-<script src="shared/лица.js?v=20261206-852"></script>
-<script src="shared/эфир.js?v=20261206-852"></script>
-<script src="shared/icons.js?v=20261206-852"></script>
-<script src="shared/window.js?v=20261206-852"></script>
-<script src="shared/без-копий.js?v=20261206-852"></script>
-<script src="shared/time.js?v=20261206-852"></script>
-<script src="shared/auth.js?v=20261206-852"></script>
-<script src="shared/lang.js?v=20261206-852"></script>
-<script src="shared/account.js?v=20261206-852"></script>
-<script src="shared/shell.js?v=20261206-852"></script>
-<script src="shared/shelf.js?v=20261206-852"></script>
+<script src="shared/api.js?v=20261206-853"></script>
+<script src="shared/ui.js?v=20261206-853"></script>
+<script src="shared/смайлы.js?v=20261206-853"></script>
+<script src="shared/лица.js?v=20261206-853"></script>
+<script src="shared/эфир.js?v=20261206-853"></script>
+<script src="shared/icons.js?v=20261206-853"></script>
+<script src="shared/window.js?v=20261206-853"></script>
+<script src="shared/без-копий.js?v=20261206-853"></script>
+<script src="shared/time.js?v=20261206-853"></script>
+<script src="shared/auth.js?v=20261206-853"></script>
+<script src="shared/lang.js?v=20261206-853"></script>
+<script src="shared/account.js?v=20261206-853"></script>
+<script src="shared/shell.js?v=20261206-853"></script>
+<script src="shared/shelf.js?v=20261206-853"></script>
 <script>
 'use strict';
 
@@ -2093,7 +2096,12 @@ function готовить(кадр) {
   if (ролик) {
     if (ролик.dataset.заставка) ролик.poster = CW.файл(ролик.dataset.заставка);
     if (ролик.dataset.ссылка) ролик.src = CW.файл(ролик.dataset.ссылка) + '#t=0.001';
-    ролик.preload = 'metadata';
+    /* v=853 · Качаем заранее, а не по требованию. Анна: «кадр стоит,
+       видео не идёт, шкала идёт, доходит до конца и потом оживает».
+       При preload=metadata браузер берёт только заголовок, и первые
+       секунды картинки просто нет, хотя время уже идёт. Готовим мы
+       нынешний кадр и следующий, так что лишнего не качается. */
+    ролик.preload = 'auto';
     /* Форму ролика браузер узнаёт только из метаданных, поэтому
        подгоняем, когда они пришли, и ещё раз при повороте телефона:
        место меняет форму вместе с экраном. */
@@ -2512,7 +2520,12 @@ function приложитьПлейлист(ролик) {
       return false;
     }
     try {
-      var х = new window.Hls({ maxBufferLength: 20, startLevel: -1 });
+      /* v=853 · startLevel 0 - начинаем с самой лёгкой дорожки, и
+         картинка появляется сразу; дальше hls сам поднимет качество
+         по скорости сети. При -1 он выбирал тяжёлую и первые секунды
+         кадр стоял. */
+      var х = new window.Hls({ maxBufferLength: 20, startLevel: 0,
+                               maxMaxBufferLength: 30 });
       /* Плейлист тоже через CW.файл: приходит он относительным
          (/uploads/…), а hls.js пошёл бы за ним на сам сайт, где
          никакого видео нет. */
@@ -2525,9 +2538,16 @@ function приложитьПлейлист(ролик) {
 }
 
 /* ── звук ───────────────────────────────────────────────────────────── */
+/* v=853 · Звук включён, пока человек сам его не выключил. Анна:
+   «надо сделать наоборот, чтобы он был включённый, когда мы зашли
+   на страницу». Раньше было наоборот: молчим, пока не разрешили.
+
+   Если браузер не даст играть со звуком (айфон так и делает, пока
+   человек ничего не нажал), кадр сам перейдёт на тихий ход - это
+   умеет встал(): поймал отказ, выключил звук, заиграл. */
 function взятьТихо() {
-  try { return localStorage.getItem('cw_feed_звук') !== 'да'; }
-  catch (е) { return true; }
+  try { return localStorage.getItem('cw_feed_звук') === 'нет'; }
+  catch (е) { return false; }
 }
 
 /* ── МУЗЫКА И ЗВУК ЛЕНТЫ ─────────────────────────────────────────
