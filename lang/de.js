@@ -693,6 +693,7 @@ CW.словарь('de', {
 'Мои кубы': 'Meine Würfel',
 'Мой куб': 'Mein Würfel',
 'Мой эфир': 'Mein Stream',
+'Мой': 'Mein',
 'Монетизация': 'Einnahmen',
 'Названия': 'Ortsnamen',
 'Наклейка': 'Sticker',

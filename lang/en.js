@@ -717,6 +717,7 @@ CW.словарь('en', {
   'Мои товары': 'My items',
   'Мой аккаунт': 'My account',
   'Мой эфир': 'My stream',
+  'Мой': 'My',
   'Монет нет': 'No coins',
   'Монета': 'Coin',
   'Монтажный стол не приехал': 'The editing table did not load',

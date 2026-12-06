@@ -689,6 +689,7 @@ CW.словарь('pt', {
 'Мои кубы': 'Os meus cubos',
 'Мой куб': 'O meu cubo',
 'Мой эфир': 'O meu direto',
+'Мой': 'Meu',
 'Монетизация': 'Rendimentos',
 'Названия': 'Nomes de lugares',
 'Наклейка': 'Autocolante',

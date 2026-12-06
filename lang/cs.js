@@ -686,6 +686,7 @@ CW.словарь('cs', {
 'Мои кубы': 'Moje kostky',
 'Мой куб': 'Moje kostka',
 'Мой эфир': 'Moje vysílání',
+'Мой': 'Moje',
 'Монетизация': 'Výdělek',
 'Названия': 'Názvy míst',
 'Наклейка': 'Samolepka',

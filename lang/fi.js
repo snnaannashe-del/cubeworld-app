@@ -686,6 +686,7 @@ CW.словарь('fi', {
 'Мои кубы': 'Omat kuutiot',
 'Мой куб': 'Oma kuutio',
 'Мой эфир': 'Oma lähetys',
+'Мой': 'Oma',
 'Монетизация': 'Tulot',
 'Названия': 'Paikannimet',
 'Наклейка': 'Tarra',

@@ -686,6 +686,7 @@ CW.словарь('nb', {
 'Мои кубы': 'Mine kuber',
 'Мой куб': 'Min kube',
 'Мой эфир': 'Min sending',
+'Мой': 'Min',
 'Монетизация': 'Inntekter',
 'Названия': 'Stedsnavn',
 'Наклейка': 'Klistremerke',

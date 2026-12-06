@@ -686,6 +686,7 @@ CW.словарь('id', {
 'Мои кубы': 'Kubus saya',
 'Мой куб': 'Kubus saya',
 'Мой эфир': 'Siaran saya',
+'Мой': 'Saya',
 'Монетизация': 'Penghasilan',
 'Названия': 'Nama tempat',
 'Наклейка': 'Stiker',

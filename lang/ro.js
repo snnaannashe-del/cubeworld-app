@@ -686,6 +686,7 @@ CW.словарь('ro', {
 'Мои кубы': 'Cuburile mele',
 'Мой куб': 'Cubul meu',
 'Мой эфир': 'Transmisiunea mea',
+'Мой': 'A mea',
 'Монетизация': 'Câștiguri',
 'Названия': 'Nume de locuri',
 'Наклейка': 'Abțibild',
