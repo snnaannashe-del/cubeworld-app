@@ -308,7 +308,6 @@ CW.словарь('vi', {
 'Не указано, кому звоним': 'Chưa chỉ rõ gọi cho ai',
 'Не указано, с кем переписка': 'Chưa chỉ rõ trò chuyện với ai',
 'Нет видео (SHORT)': 'Chưa có video (SHORT)',
-'Нет постов (POST)': 'Chưa có bài đăng (POST)',
 'Нет связи с сервером': 'Không có kết nối tới máy chủ',
 'Ни шагу в воду: считаем по материкам': 'Không một bước xuống nước: tính trên đất liền',
 'Ни шагу на берег: морской путь': 'Không một bước lên bờ: đường biển',

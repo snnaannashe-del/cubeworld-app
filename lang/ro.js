@@ -308,7 +308,6 @@ CW.словарь('ro', {
 'Не указано, кому звоним': 'Nu e indicat cui sunăm',
 'Не указано, с кем переписка': 'Nu e indicat cu cine e conversația',
 'Нет видео (SHORT)': 'Încă niciun video (SHORT)',
-'Нет постов (POST)': 'Încă nicio postare (POST)',
 'Нет связи с сервером': 'Nu e legătură cu serverul',
 'Ни шагу в воду: считаем по материкам': 'Niciun pas în apă: calculăm pe uscat',
 'Ни шагу на берег: морской путь': 'Niciun pas pe uscat: drum pe mare',

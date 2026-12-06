@@ -311,7 +311,6 @@ CW.словарь('fr', {
 'Не указано, кому звоним': 'Personne à appeler n’est indiquée',
 'Не указано, с кем переписка': 'Aucun interlocuteur indiqué',
 'Нет видео (SHORT)': 'Pas encore de vidéos (SHORT)',
-'Нет постов (POST)': 'Pas encore de publications (POST)',
 'Нет связи с сервером': 'Pas de connexion au serveur',
 'Ни шагу в воду: считаем по материкам': 'Pas un pas dans l’eau : uniquement par les terres',
 'Ни шагу на берег: морской путь': 'Pas un pas à terre : la route maritime',

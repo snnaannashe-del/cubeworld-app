@@ -308,7 +308,6 @@ CW.словарь('id', {
 'Не указано, кому звоним': 'Tidak ditentukan siapa yang dipanggil',
 'Не указано, с кем переписка': 'Tidak ditentukan dengan siapa percakapannya',
 'Нет видео (SHORT)': 'Belum ada video (SHORT)',
-'Нет постов (POST)': 'Belum ada postingan (POST)',
 'Нет связи с сервером': 'Tidak ada koneksi ke server',
 'Ни шагу в воду: считаем по материкам': 'Tak selangkah pun ke air: dihitung di darat',
 'Ни шагу на берег: морской путь': 'Tak selangkah pun ke darat: jalur laut',

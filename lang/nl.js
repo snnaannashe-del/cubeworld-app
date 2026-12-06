@@ -308,7 +308,6 @@ CW.словарь('nl', {
 'Не указано, кому звоним': 'Er is niet opgegeven wie we bellen',
 'Не указано, с кем переписка': 'Er is geen gesprekspartner opgegeven',
 'Нет видео (SHORT)': 'Nog geen video’s (SHORT)',
-'Нет постов (POST)': 'Nog geen berichten (POST)',
 'Нет связи с сервером': 'Geen verbinding met de server',
 'Ни шагу в воду: считаем по материкам': 'Geen stap in het water: alleen over land',
 'Ни шагу на берег: морской путь': 'Geen stap aan land: de zeeroute',

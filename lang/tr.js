@@ -308,7 +308,6 @@ CW.словарь('tr', {
 'Не указано, кому звоним': 'Kimin aranacağı belirtilmedi',
 'Не указано, с кем переписка': 'Sohbetin kiminle olduğu belirtilmedi',
 'Нет видео (SHORT)': 'Henüz video yok (SHORT)',
-'Нет постов (POST)': 'Henüz gönderi yok (POST)',
 'Нет связи с сервером': 'Sunucuyla bağlantı yok',
 'Ни шагу в воду: считаем по материкам': 'Suya tek adım yok: yalnızca karadan',
 'Ни шагу на берег: морской путь': 'Karaya tek adım yok: deniz yolu',

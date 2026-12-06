@@ -315,7 +315,6 @@ CW.словарь('de', {
 'Не указано, кому звоним': 'Niemand zum Anrufen angegeben',
 'Не указано, с кем переписка': 'Kein Gesprächspartner angegeben',
 'Нет видео (SHORT)': 'Noch keine Videos (SHORT)',
-'Нет постов (POST)': 'Noch keine Beiträge (POST)',
 'Нет связи с сервером': 'Keine Verbindung zum Server',
 'Ни шагу в воду: считаем по материкам': 'Kein Schritt ins Wasser: nur über Land',
 'Ни шагу на берег: морской путь': 'Kein Schritt an Land: der Seeweg',

@@ -308,7 +308,6 @@ CW.словарь('sv', {
 'Не указано, кому звоним': 'Det är inte angivet vem vi ringer',
 'Не указано, с кем переписка': 'Det är inte angivet med vem konversationen är',
 'Нет видео (SHORT)': 'Inga videor än (SHORT)',
-'Нет постов (POST)': 'Inga inlägg än (POST)',
 'Нет связи с сервером': 'Ingen kontakt med servern',
 'Ни шагу в воду: считаем по материкам': 'Inte ett steg i vattnet: vi räknar på land',
 'Ни шагу на берег: морской путь': 'Inte ett steg i land: sjövägen',

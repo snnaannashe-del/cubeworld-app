@@ -308,7 +308,6 @@ CW.словарь('hu', {
 'Не указано, кому звоним': 'Nincs megadva, kit hívunk',
 'Не указано, с кем переписка': 'Nincs megadva, kivel a beszélgetés',
 'Нет видео (SHORT)': 'Még nincs videó (SHORT)',
-'Нет постов (POST)': 'Még nincs bejegyzés (POST)',
 'Нет связи с сервером': 'Nincs kapcsolat a szerverrel',
 'Ни шагу в воду: считаем по материкам': 'Egy lépést sem a vízbe: szárazföldön számolunk',
 'Ни шагу на берег: морской путь': 'Egy lépést sem a partra: tengeri út',

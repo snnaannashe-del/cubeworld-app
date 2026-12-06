@@ -308,7 +308,6 @@ CW.словарь('fi', {
 'Не указано, кому звоним': 'Ei ole määritetty, kenelle soitetaan',
 'Не указано, с кем переписка': 'Ei ole määritetty, kenen kanssa keskustelu on',
 'Нет видео (SHORT)': 'Ei vielä videoita (SHORT)',
-'Нет постов (POST)': 'Ei vielä julkaisuja (POST)',
 'Нет связи с сервером': 'Ei yhteyttä palvelimeen',
 'Ни шагу в воду: считаем по материкам': 'Ei askeltakaan veteen: lasketaan maalla',
 'Ни шагу на берег: морской путь': 'Ei askeltakaan rannalle: meritie',

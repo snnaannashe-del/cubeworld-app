@@ -308,7 +308,6 @@ CW.словарь('cs', {
 'Не указано, кому звоним': 'Není uvedeno, komu voláme',
 'Не указано, с кем переписка': 'Není uvedeno, s kým je konverzace',
 'Нет видео (SHORT)': 'Zatím žádná videa (SHORT)',
-'Нет постов (POST)': 'Zatím žádné příspěvky (POST)',
 'Нет связи с сервером': 'Není spojení se serverem',
 'Ни шагу в воду: считаем по материкам': 'Ani krok do vody: počítáme po souši',
 'Ни шагу на берег: морской путь': 'Ani krok na břeh: námořní cesta',

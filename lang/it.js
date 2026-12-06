@@ -308,7 +308,6 @@ CW.словарь('it', {
 'Не указано, кому звоним': 'Non è indicato chi chiamare',
 'Не указано, с кем переписка': 'Non è indicato con chi è la conversazione',
 'Нет видео (SHORT)': 'Ancora nessun video (SHORT)',
-'Нет постов (POST)': 'Ancora nessun post (POST)',
 'Нет связи с сервером': 'Nessuna connessione al server',
 'Ни шагу в воду: считаем по материкам': 'Neanche un passo in acqua: solo via terra',
 'Ни шагу на берег: морской путь': 'Neanche un passo a terra: la via marittima',
