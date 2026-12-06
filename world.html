@@ -23,12 +23,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261206-800">
+<link rel="icon" href="icons/favicon.svg?v=20261206-801">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261206-800">
-<link rel="stylesheet" href="shared/window.css?v=20261206-800">
-<link rel="stylesheet" href="shared/account.css?v=20261206-800">
-<script src="shared/theme.js?v=20261206-800"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261206-801">
+<link rel="stylesheet" href="shared/window.css?v=20261206-801">
+<link rel="stylesheet" href="shared/account.css?v=20261206-801">
+<script src="shared/theme.js?v=20261206-801"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -531,22 +531,22 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261206-800"></script>
-<script src="shared/ui.js?v=20261206-800"></script>
-<script src="shared/смайлы.js?v=20261206-800"></script>
-<script src="shared/лица.js?v=20261206-800"></script>
-<script src="shared/эфир.js?v=20261206-800"></script>
-<script src="shared/icons.js?v=20261206-800"></script>
-<script src="shared/window.js?v=20261206-800"></script>
-<script src="shared/без-копий.js?v=20261206-800"></script>
-<script src="shared/time.js?v=20261206-800"></script>
-<script src="shared/auth.js?v=20261206-800"></script>
-<script src="shared/lang.js?v=20261206-800"></script>
-<script src="shared/account.js?v=20261206-800"></script>
-<script src="shared/формы.js?v=20261206-800"></script>
-<script src="shared/мир3д.js?v=20261206-800"></script>
-<script src="shared/игра.js?v=20261206-800"></script>
-<script src="shared/персонаж.js?v=20261206-800"></script>
+<script src="shared/api.js?v=20261206-801"></script>
+<script src="shared/ui.js?v=20261206-801"></script>
+<script src="shared/смайлы.js?v=20261206-801"></script>
+<script src="shared/лица.js?v=20261206-801"></script>
+<script src="shared/эфир.js?v=20261206-801"></script>
+<script src="shared/icons.js?v=20261206-801"></script>
+<script src="shared/window.js?v=20261206-801"></script>
+<script src="shared/без-копий.js?v=20261206-801"></script>
+<script src="shared/time.js?v=20261206-801"></script>
+<script src="shared/auth.js?v=20261206-801"></script>
+<script src="shared/lang.js?v=20261206-801"></script>
+<script src="shared/account.js?v=20261206-801"></script>
+<script src="shared/формы.js?v=20261206-801"></script>
+<script src="shared/мир3д.js?v=20261206-801"></script>
+<script src="shared/игра.js?v=20261206-801"></script>
+<script src="shared/персонаж.js?v=20261206-801"></script>
 <script>
 'use strict';
 
@@ -644,6 +644,8 @@ function хотим3Д() {
 }
 
 var РЕЖИМ3Д = false;          /* рисует ли сейчас видеокарта */
+var ЖДЁМ3Д = false;           /* объёмный выбран, но ещё поднимается */
+var ПОЛЕБЫЛО = '';            /* каким был «Цвет поля» на прошлом кадре */
 
 function включить3Д(надо) {
   try { localStorage.setItem(КЛЮЧ3Д, надо ? '1' : '0'); } catch (е) {}
@@ -1392,6 +1394,18 @@ function круг() {
      остаётся только подсказка - и она работает, потому что экранные
      сx, сy, сr кладёт в тела сам рисовальщик. */
   if (РЕЖИМ3Д && CW.мир3д && CW.мир3д.живой()) {
+    /* ── ЦВЕТ ПОЛЯ ПОМЕНЯЛИ ──
+       v=801. Плоский мир читает цвет каждый кадр и потому менялся
+       сразу; объёмный собирал небо один раз. Окликов из оформления
+       нет, заводить их ради одного читателя не стоит - сверяем сами
+       одной строкой на кадр и перекрашиваем, только когда правда
+       поменялось. */
+    var полеСейчас = CW.полеМира
+          ? (CW.полеМира.тройка + '|' + CW.полеМира.альфа) : '';
+    if (полеСейчас !== ПОЛЕБЫЛО) {
+      ПОЛЕБЫЛО = полеСейчас;
+      if (CW.мир3д.перекрасить) CW.мир3д.перекрасить();
+    }
     М.подНосом = CW.мир3д.подНосом(М, М.мышьX, М.мышьY);
     CW.мир3д.кадр(М, время);
     /* ── ЛИЦО ПЕРСОНАЖА ──
@@ -1405,6 +1419,14 @@ function круг() {
       if (он && !он.скрыт) CW.персонаж.лицо(К, он);
     }
     показатьПодсказку();
+    if (МЕРКА) меркаКадр(меркаНачало, performance.now());
+    return;
+  }
+
+  /* Объёмный мир выбран и вот-вот поднимется: плоский не рисуем, иначе
+     человек видит вспышку старой картинки. v=801. */
+  if (ЖДЁМ3Д) {
+    К.clearRect(0, 0, М.Ш, М.В);
     if (МЕРКА) меркаКадр(меркаНачало, performance.now());
     return;
   }
@@ -2570,7 +2592,18 @@ for (var i = 0; i < 220; i++) {
    холста, а он известен только после померить(). Не вышло - остаёмся
    в плоском мире, и человек этого даже не заметит. v=797. */
 if (хотим3Д()) {
-  setTimeout(function () { включить3Д(true); }, 0);
+  /* ── БЕЗ ВСПЫШКИ ПЛОСКОГО МИРА ──
+     v=801. Анна: возвращаешься в мир из ленты - и сперва видишь
+     плоский мир, а уже потом объёмный. Так и было: библиотека
+     видеокарты поднимается полсекунды, и всё это время рисовал
+     плоский мир. Теперь, если объёмный выбран, плоский в эти полсекунды
+     НЕ рисуется вовсе - холст остаётся пустым, под ним фон страницы.
+     Не поднялось - метка снимается, и плоский мир рисует как всегда. */
+  ЖДЁМ3Д = true;
+  setTimeout(function () {
+    включить3Д(true).then(function () { ЖДЁМ3Д = false; })
+                    .catch(function () { ЖДЁМ3Д = false; });
+  }, 0);
 }
 
 window.addEventListener('resize', перемерить);
