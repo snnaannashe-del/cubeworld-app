@@ -687,6 +687,8 @@ CW.словарь('da', {
 'Мой куб': 'Min kube',
 'Мой эфир': 'Min udsendelse',
 'Мой': 'Min',
+'Чистая сцена': 'Ren scene',
+'Вернуться': 'Tilbage',
 'Монетизация': 'Indtægter',
 'Названия': 'Stednavne',
 'Наклейка': 'Sticker',

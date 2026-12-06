@@ -687,6 +687,8 @@ CW.словарь('nl', {
 'Мой куб': 'Mijn kubus',
 'Мой эфир': 'Mijn stream',
 'Мой': 'Mijn',
+'Чистая сцена': 'Leeg scherm',
+'Вернуться': 'Terug',
 'Монетизация': 'Inkomsten',
 'Названия': 'Plaatsnamen',
 'Наклейка': 'Sticker',

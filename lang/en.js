@@ -718,6 +718,8 @@ CW.словарь('en', {
   'Мой аккаунт': 'My account',
   'Мой эфир': 'My stream',
   'Мой': 'My',
+  'Чистая сцена': 'Clean stage',
+  'Вернуться': 'Back',
   'Монет нет': 'No coins',
   'Монета': 'Coin',
   'Монтажный стол не приехал': 'The editing table did not load',

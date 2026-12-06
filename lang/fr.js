@@ -690,6 +690,8 @@ CW.словарь('fr', {
 'Мой куб': 'Mon cube',
 'Мой эфир': 'Mon direct',
 'Мой': 'Mon',
+'Чистая сцена': 'Scène vide',
+'Вернуться': 'Retour',
 'Монетизация': 'Revenus',
 'Названия': 'Noms de lieux',
 'Наклейка': 'Autocollant',

@@ -687,6 +687,8 @@ CW.словарь('it', {
 'Мой куб': 'Il mio cubo',
 'Мой эфир': 'La mia diretta',
 'Мой': 'Mia',
+'Чистая сцена': 'Scena pulita',
+'Вернуться': 'Indietro',
 'Монетизация': 'Guadagni',
 'Названия': 'Nomi dei luoghi',
 'Наклейка': 'Sticker',

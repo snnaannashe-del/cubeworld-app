@@ -687,6 +687,8 @@ CW.словарь('id', {
 'Мой куб': 'Kubus saya',
 'Мой эфир': 'Siaran saya',
 'Мой': 'Saya',
+'Чистая сцена': 'Panggung kosong',
+'Вернуться': 'Kembali',
 'Монетизация': 'Penghasilan',
 'Названия': 'Nama tempat',
 'Наклейка': 'Stiker',

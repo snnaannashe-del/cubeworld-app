@@ -694,6 +694,8 @@ CW.словарь('de', {
 'Мой куб': 'Mein Würfel',
 'Мой эфир': 'Mein Stream',
 'Мой': 'Mein',
+'Чистая сцена': 'Freie Bühne',
+'Вернуться': 'Zurück',
 'Монетизация': 'Einnahmen',
 'Названия': 'Ortsnamen',
 'Наклейка': 'Sticker',
