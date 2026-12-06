@@ -23,12 +23,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261206-807">
+<link rel="icon" href="icons/favicon.svg?v=20261206-808">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261206-807">
-<link rel="stylesheet" href="shared/window.css?v=20261206-807">
-<link rel="stylesheet" href="shared/account.css?v=20261206-807">
-<script src="shared/theme.js?v=20261206-807"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261206-808">
+<link rel="stylesheet" href="shared/window.css?v=20261206-808">
+<link rel="stylesheet" href="shared/account.css?v=20261206-808">
+<script src="shared/theme.js?v=20261206-808"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -537,22 +537,22 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261206-807"></script>
-<script src="shared/ui.js?v=20261206-807"></script>
-<script src="shared/смайлы.js?v=20261206-807"></script>
-<script src="shared/лица.js?v=20261206-807"></script>
-<script src="shared/эфир.js?v=20261206-807"></script>
-<script src="shared/icons.js?v=20261206-807"></script>
-<script src="shared/window.js?v=20261206-807"></script>
-<script src="shared/без-копий.js?v=20261206-807"></script>
-<script src="shared/time.js?v=20261206-807"></script>
-<script src="shared/auth.js?v=20261206-807"></script>
-<script src="shared/lang.js?v=20261206-807"></script>
-<script src="shared/account.js?v=20261206-807"></script>
-<script src="shared/формы.js?v=20261206-807"></script>
-<script src="shared/мир3д.js?v=20261206-807"></script>
-<script src="shared/игра.js?v=20261206-807"></script>
-<script src="shared/персонаж.js?v=20261206-807"></script>
+<script src="shared/api.js?v=20261206-808"></script>
+<script src="shared/ui.js?v=20261206-808"></script>
+<script src="shared/смайлы.js?v=20261206-808"></script>
+<script src="shared/лица.js?v=20261206-808"></script>
+<script src="shared/эфир.js?v=20261206-808"></script>
+<script src="shared/icons.js?v=20261206-808"></script>
+<script src="shared/window.js?v=20261206-808"></script>
+<script src="shared/без-копий.js?v=20261206-808"></script>
+<script src="shared/time.js?v=20261206-808"></script>
+<script src="shared/auth.js?v=20261206-808"></script>
+<script src="shared/lang.js?v=20261206-808"></script>
+<script src="shared/account.js?v=20261206-808"></script>
+<script src="shared/формы.js?v=20261206-808"></script>
+<script src="shared/мир3д.js?v=20261206-808"></script>
+<script src="shared/игра.js?v=20261206-808"></script>
+<script src="shared/персонаж.js?v=20261206-808"></script>
 <script>
 'use strict';
 
@@ -736,35 +736,57 @@ if (CW.персонаж && CW.персонаж.следить) CW.персона
    своём кадре, и если четыре секунды никто не позвал - перестаём.
    Нет эфира - нет и лишней работы.
    ═══════════════════════════════════════════════════════════════════════ */
-var СНИМОК = null, СНИМОКК = null, СНИМОККОГДА = 0;
+var СНИМОК = null, СНИМОКК = null, СНИМОККОГДА = 0, СНИМОКСНЯТ = 0;
+/* ── СКОЛЬКО СТОИТ СНИМОК ────────────────────────────────────────────
+   v=808. Анна прислала запись: «всё начало тормозить на телефоне», в
+   мерке эфира «шлю @6, круг 71 мс». Это моя работа из v=804.
+
+   Я снимал мир для эфира КАЖДЫЙ кадр и в полный размер холста. На
+   телефоне это 880 на 1800 точек шестьдесят раз в секунду - копия
+   целого экрана, и ещё одна поверх неё. Телефон такого не держит, и
+   платили за это все: и кадры эфира, и жесты, и сам мир.
+
+   А нужен снимок куда реже и куда мельче: эфир сводит кадр пятнадцать
+   раз в секунду и кладёт его в холст шириной 720. Значит снимаем
+   столько же раз и ровно в такой ширине - работы остаётся
+   двадцатая часть.
+
+   Числа рядом: 15 снимков в секунду против 60, и 720 точек в ширину
+   против 880-1300. */
+var СНИМОК_ЧАСТО = 66;        /* не чаще, чем раз в 66 мс (15 в секунду) */
+var СНИМОК_ШИРЕ = 720;        /* шире эфиру всё равно не нужно */
 
 CW.мирХолст = function () {
   if (!(РЕЖИМ3Д && CW.мир3д && CW.мир3д.живой())) return ХОЛСТ;
   СНИМОККОГДА = Date.now();
   if (!СНИМОК) {
     СНИМОК = document.createElement('canvas');
-    СНИМОК.width = Math.max(2, ХОЛСТ3Д.width || 2);
-    СНИМОК.height = Math.max(2, ХОЛСТ3Д.height || 2);
+    СНИМОК.width = 2; СНИМОК.height = 2;
     СНИМОКК = СНИМОК.getContext('2d');
-    снятьМир();
+    снятьМир(true);
   }
   return СНИМОК;
 };
 
-function снятьМир() {
+function снятьМир(сразу) {
   if (!СНИМОК || !СНИМОКК || !ХОЛСТ3Д.width) return;
-  if (СНИМОК.width !== ХОЛСТ3Д.width || СНИМОК.height !== ХОЛСТ3Д.height) {
-    СНИМОК.width = ХОЛСТ3Д.width;
-    СНИМОК.height = ХОЛСТ3Д.height;
+  var теперь = Date.now();
+  if (!сразу && теперь - СНИМОКСНЯТ < СНИМОК_ЧАСТО) return;
+  СНИМОКСНЯТ = теперь;
+  /* Мельче исходного холста, но тех же пропорций: эфир всё равно
+     ужмёт до своих 720 на 1280. */
+  var доля = Math.min(1, СНИМОК_ШИРЕ / ХОЛСТ3Д.width);
+  var ш = Math.max(2, Math.round(ХОЛСТ3Д.width * доля));
+  var в = Math.max(2, Math.round(ХОЛСТ3Д.height * доля));
+  if (СНИМОК.width !== ш || СНИМОК.height !== в) {
+    СНИМОК.width = ш; СНИМОК.height = в;
   }
   try {
-    СНИМОКК.clearRect(0, 0, СНИМОК.width, СНИМОК.height);
-    СНИМОКК.drawImage(ХОЛСТ3Д, 0, 0, СНИМОК.width, СНИМОК.height);
+    СНИМОКК.clearRect(0, 0, ш, в);
+    СНИМОКК.drawImage(ХОЛСТ3Д, 0, 0, ш, в);
     /* Поверх - плоский холст: в объёмном режиме на нём лицо
        персонажа, и в эфире кот должен быть тоже. */
-    if (ХОЛСТ.width) {
-      СНИМОКК.drawImage(ХОЛСТ, 0, 0, СНИМОК.width, СНИМОК.height);
-    }
+    if (ХОЛСТ.width) СНИМОКК.drawImage(ХОЛСТ, 0, 0, ш, в);
   } catch (е) {}
 }
 
