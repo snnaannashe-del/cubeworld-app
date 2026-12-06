@@ -23,12 +23,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261206-833">
-<link rel="stylesheet" href="shared/style.css?v=20261206-833">
-<link rel="stylesheet" href="shared/window.css?v=20261206-833">
-<link rel="stylesheet" href="shared/account.css?v=20261206-833">
-<script src="shared/theme.js?v=20261206-833"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261206-833">
+<link rel="icon" href="icons/favicon.svg?v=20261206-834">
+<link rel="stylesheet" href="shared/style.css?v=20261206-834">
+<link rel="stylesheet" href="shared/window.css?v=20261206-834">
+<link rel="stylesheet" href="shared/account.css?v=20261206-834">
+<script src="shared/theme.js?v=20261206-834"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261206-834">
 <!--
   ЛЕНТА.
 
@@ -266,6 +266,16 @@
 .вк-кнопка:hover,.вк-кнопка.горит{ color:#fff; }
 .вк-кнопка svg{ width:15px; height:15px; }
 .вк-лупа{ margin-inline-start:auto; }
+/* Кнопка обновления стоит перед лупой, и это она отодвигает ряд
+   вправо, когда видна: иначе при её появлении лупа прыгала бы. v=834. */
+.вк-обновить{ margin-inline-start:auto; }
+/* Встроенное [hidden] слабее класса с display:flex, и спрятанная
+   кнопка всё равно оставалась на виду. Прячем явно. v=834. */
+.вк-обновить[hidden]{ display:none !important; }
+.вк-обновить:not([hidden]) ~ .вк-лупа{ margin-inline-start:0; }
+.вк-обновить.крутится svg{ animation:вк-оборот .7s linear; }
+@keyframes вк-оборот{ to{ transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce){ .вк-обновить.крутится svg{ animation:none; } }
 .вк-свернуть svg{ width:16px; height:16px; }
 
 /* Обводки у этой птички нет нарочно: кружок с рамкой поверх кадра
@@ -729,20 +739,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261206-833"></script>
-<script src="shared/ui.js?v=20261206-833"></script>
-<script src="shared/смайлы.js?v=20261206-833"></script>
-<script src="shared/лица.js?v=20261206-833"></script>
-<script src="shared/эфир.js?v=20261206-833"></script>
-<script src="shared/icons.js?v=20261206-833"></script>
-<script src="shared/window.js?v=20261206-833"></script>
-<script src="shared/без-копий.js?v=20261206-833"></script>
-<script src="shared/time.js?v=20261206-833"></script>
-<script src="shared/auth.js?v=20261206-833"></script>
-<script src="shared/lang.js?v=20261206-833"></script>
-<script src="shared/account.js?v=20261206-833"></script>
-<script src="shared/shell.js?v=20261206-833"></script>
-<script src="shared/shelf.js?v=20261206-833"></script>
+<script src="shared/api.js?v=20261206-834"></script>
+<script src="shared/ui.js?v=20261206-834"></script>
+<script src="shared/смайлы.js?v=20261206-834"></script>
+<script src="shared/лица.js?v=20261206-834"></script>
+<script src="shared/эфир.js?v=20261206-834"></script>
+<script src="shared/icons.js?v=20261206-834"></script>
+<script src="shared/window.js?v=20261206-834"></script>
+<script src="shared/без-копий.js?v=20261206-834"></script>
+<script src="shared/time.js?v=20261206-834"></script>
+<script src="shared/auth.js?v=20261206-834"></script>
+<script src="shared/lang.js?v=20261206-834"></script>
+<script src="shared/account.js?v=20261206-834"></script>
+<script src="shared/shell.js?v=20261206-834"></script>
+<script src="shared/shelf.js?v=20261206-834"></script>
 <script>
 'use strict';
 
@@ -831,6 +841,28 @@ var рядВкладок = сделать('div', 'ряд');
   б.onclick = function () { сменитьВкладку(в.имя); };
   рядВкладок.appendChild(б);
 });
+
+/* ── ОБНОВИТЬ СПИСОК ЭФИРОВ. v=834 ────────────────────────────────
+   Анна: «если мы смотрели стримы как зритель, листали ленту и
+   закрыли, мы попадаем в пустое окно, и чтобы снова открыть, надо
+   зайти на любую страницу и обратно. Предлагаю тут сделать кнопку
+   небольшую перезагрузка, которая с этой же страницы запускает ленту
+   стримов».
+
+   Кнопка стоит в том же ряду, что лупа, и видна только на вкладке
+   «Стримы»: на остальных вкладках лента догружается сама при
+   прокрутке, а эфиры живут своей ручкой и своими часами, и после
+   закрытия окна список остаётся пустым до следующего захода. */
+var кнОбновить = сделать('button', 'вк-кнопка вк-обновить');
+кнОбновить.innerHTML = CW.значок('повтор');
+кнОбновить.title = Т('Обновить');
+кнОбновить.hidden = С.вкладка !== 'live';
+кнОбновить.onclick = function () {
+  кнОбновить.classList.add('крутится');
+  setTimeout(function () { кнОбновить.classList.remove('крутится'); }, 700);
+  эфирыТянуть(true);
+};
+рядВкладок.appendChild(кнОбновить);
 
 var кнЛупа = сделать('button', 'вк-кнопка вк-лупа');
 кнЛупа.innerHTML = CW.значок('лупа');
@@ -1787,6 +1819,8 @@ function сменитьВкладку(имя) {
   else взятьПервое();
   /* Подписки нужны только «Для тебя». Если лента не перезагружалась,
      спросить их всё равно надо — внутри стоит защита от повтора. */
+  /* Кнопка обновления нужна только «Стримам». v=834. */
+  try { кнОбновить.hidden = (имя !== 'live'); } catch (е) {}
   /* Стримы живут своей ручкой и своими часами. */
   if (имя === 'live') эфирыТянуть(true);
   else { эфирыЧасыСтоп(); эфирВКадреСнять(); }
