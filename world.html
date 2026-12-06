@@ -23,12 +23,12 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261206-797">
+<link rel="icon" href="icons/favicon.svg?v=20261206-798">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261206-797">
-<link rel="stylesheet" href="shared/window.css?v=20261206-797">
-<link rel="stylesheet" href="shared/account.css?v=20261206-797">
-<script src="shared/theme.js?v=20261206-797"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261206-798">
+<link rel="stylesheet" href="shared/window.css?v=20261206-798">
+<link rel="stylesheet" href="shared/account.css?v=20261206-798">
+<script src="shared/theme.js?v=20261206-798"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -267,8 +267,12 @@ html[data-камера="да"] .состояние{ background:rgba(8,8,30,.34);
 }
 
 /* ── подсказка при наведении ─────────────────────────────────────── */
+/* Мерка встаёт ПОД шапку, а не на неё: на телефоне Анны первая строка
+   уехала под «CubeWorld» и не читалась. Высота шапки лежит в
+   --полоса-верх, плюс вырез экрана. v=798. */
 .мерка-мира{
-  position:absolute; top:6px; left:8px; z-index:40; pointer-events:none;
+  position:absolute; left:8px; z-index:40; pointer-events:none;
+  top:calc(var(--полоса-верх, 54px) + env(safe-area-inset-top, 0px) + 8px);
   font:11px/1.45 ui-monospace,Menlo,Consolas,monospace; color:#6f6;
   text-shadow:0 1px 2px #000; white-space:pre;
 }
@@ -518,22 +522,22 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261206-797"></script>
-<script src="shared/ui.js?v=20261206-797"></script>
-<script src="shared/смайлы.js?v=20261206-797"></script>
-<script src="shared/лица.js?v=20261206-797"></script>
-<script src="shared/эфир.js?v=20261206-797"></script>
-<script src="shared/icons.js?v=20261206-797"></script>
-<script src="shared/window.js?v=20261206-797"></script>
-<script src="shared/без-копий.js?v=20261206-797"></script>
-<script src="shared/time.js?v=20261206-797"></script>
-<script src="shared/auth.js?v=20261206-797"></script>
-<script src="shared/lang.js?v=20261206-797"></script>
-<script src="shared/account.js?v=20261206-797"></script>
-<script src="shared/формы.js?v=20261206-797"></script>
-<script src="shared/мир3д.js?v=20261206-797"></script>
-<script src="shared/игра.js?v=20261206-797"></script>
-<script src="shared/персонаж.js?v=20261206-797"></script>
+<script src="shared/api.js?v=20261206-798"></script>
+<script src="shared/ui.js?v=20261206-798"></script>
+<script src="shared/смайлы.js?v=20261206-798"></script>
+<script src="shared/лица.js?v=20261206-798"></script>
+<script src="shared/эфир.js?v=20261206-798"></script>
+<script src="shared/icons.js?v=20261206-798"></script>
+<script src="shared/window.js?v=20261206-798"></script>
+<script src="shared/без-копий.js?v=20261206-798"></script>
+<script src="shared/time.js?v=20261206-798"></script>
+<script src="shared/auth.js?v=20261206-798"></script>
+<script src="shared/lang.js?v=20261206-798"></script>
+<script src="shared/account.js?v=20261206-798"></script>
+<script src="shared/формы.js?v=20261206-798"></script>
+<script src="shared/мир3д.js?v=20261206-798"></script>
+<script src="shared/игра.js?v=20261206-798"></script>
+<script src="shared/персонаж.js?v=20261206-798"></script>
 <script>
 'use strict';
 
@@ -1275,6 +1279,11 @@ function меркаКадр(началось, кончилось) {
     + 'кубов ' + видных + ' из ' + М.тела.length + '   звёзд ' + М.звёзды.length + '\n'
     + 'холст ' + М.Ш + 'x' + М.В + ' точек, плотность ' + плотностьМира()
     + ' (предел ' + ПРЕДЕЛПЛОТНОСТИ + ')\n'
+    /* Какой движок сейчас рисует и светится ли он: без этой строки по
+       мерке нельзя было сказать, 2D перед тобой или 3D. v=798. */
+    + 'рисует ' + (CW.мир3д && CW.мир3д.живой() ? 'видеокарта (3D)' : 'процессор (2D)')
+    + (CW.мир3д && CW.мир3д.живой()
+         ? ('   свечение ' + (CW.мир3д.свечение() ? 'есть' : 'нет')) : '') + '\n'
     + 'экран ' + (window.devicePixelRatio || 1) + 'x   '
     + (document.documentElement.getAttribute('data-камера') === 'да' ? 'камера' : 'без камеры')
     + (CW.игра && CW.игра.идёт() ? '   игра идёт' : '');
