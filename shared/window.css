@@ -4630,6 +4630,18 @@ select.кб-строка{ cursor:pointer; }
 .му-плеер .закрыть svg{ width:14px; height:14px; }
 .му-плеер .закрыть:hover{ color:var(--текст); background:var(--поле2, rgba(255,255,255,.06)); }
 .му-плеер.спрятан{ display:none; }
+/* ── ФИРМЕННЫЙ ЗНАК НА КАРТОЧКЕ. v=842 ──
+   Маленький, в левом нижнем углу, рядом с рядом кнопок. Цвет слова
+   «World» - --синий, то есть основной цвет оформления: сменили его в
+   «Оформлении» - знак меняется вместе со всей программой, своего
+   цвета у него нет. Нажатий не ловит: это украшение, а не кнопка. */
+.му-плеер .му-знак{
+  position:absolute; left:15px; bottom:13px;
+  font-size:0.6667rem; font-weight:800; letter-spacing:-.02em;
+  line-height:1; color:var(--текст3); opacity:.8;
+  user-select:none; pointer-events:none;
+}
+.му-плеер .му-знак span{ color:var(--синий); }
 .му-плеер .имя{
   font-size:0.9333rem; font-weight:700; color:var(--текст); margin-bottom:13px;
   padding:0 26px;
