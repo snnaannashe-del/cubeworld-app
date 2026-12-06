@@ -1354,6 +1354,25 @@ CW.модаль('live', function (данные) {
              + (!рука && CW.жестыПочему
                   ? ('  почему ' + (CW.жестыПочему() || 'не пробовали')) : '');
       } catch (е) {}
+      /* ── ВСЕ ВИДЕОУЗЛЫ СТРАНИЦЫ, С КОРОБКАМИ. v=821 ──
+         Анна: «камера не во весь экран». Чтобы не спорить по снимку,
+         пусть телефон перечислит сам: кто на странице есть, какая у
+         него коробка и виден ли он. Строка короткая: имя, размер,
+         левый верхний угол. */
+      try {
+        var всеВ = document.querySelectorAll('video');
+        for (var вв2 = 0; вв2 < всеВ.length; вв2++) {
+          var ув = всеВ[вв2];
+          var рв = ув.getBoundingClientRect();
+          if (рв.width < 20 || рв.height < 20) continue;
+          var имяВ = ув.id || (String(ув.className).split(' ')[0] || 'video');
+          вид += '\n      ' + имяВ + ' ' + Math.round(рв.width) + 'x'
+               + Math.round(рв.height) + ' в ' + Math.round(рв.left) + ','
+               + Math.round(рв.top)
+               + (ув.srcObject ? '' : ' БЕЗ ПОТОКА')
+               + (getComputedStyle(ув).display === 'none' ? ' скрыт' : '');
+        }
+      } catch (е) {}
       вид += '\n      видео написано ' + РАМКАПИСАНА
            + '  вышло ' + (в ? Math.round(в.clientWidth) + 'x'
                                 + Math.round(в.clientHeight) : '-')
