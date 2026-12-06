@@ -24,13 +24,36 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261206-843">
+<link rel="icon" href="icons/favicon.svg?v=20261206-844" type="image/svg+xml">
+<!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
+     айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
+     из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
+<link rel="icon" href="icons/favicon-96.png?v=20261206-844" sizes="96x96" type="image/png">
+<link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261206-844">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261206-843">
-<link rel="stylesheet" href="shared/window.css?v=20261206-843">
-<link rel="stylesheet" href="shared/lang.css?v=20261206-843">
-<link rel="stylesheet" href="shared/ключ-окно.css?v=20261206-843">
-<script src="shared/theme.js?v=20261206-843"></script>
+<!-- ── КАК ССЫЛКА ВЫГЛЯДИТ У ДРУГИХ. v=844 ──
+     Телеграм, ватсап, фейсбук и поисковые карточки берут картинку и
+     подпись отсюда. Без них в переписке ехала голая строка адреса, а
+     иногда первый попавшийся кусок страницы. Адреса здесь полные: в
+     чужом окне относительный путь не от чего считать. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CubeWorld">
+<meta property="og:url" content="https://cube-world.space/">
+<meta property="og:title" content="CubeWorld">
+<meta property="og:description" content="Временные зашифрованные пространства в трёхмерном мире. Без почты, без телефона, только ключ.">
+<meta property="og:image" content="https://cube-world.space/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CubeWorld">
+<meta name="twitter:description" content="Временные зашифрованные пространства в трёхмерном мире. Без почты, без телефона, только ключ.">
+<meta name="twitter:image" content="https://cube-world.space/icons/og.png">
+<link rel="stylesheet" href="shared/style.css?v=20261206-844">
+<link rel="stylesheet" href="shared/window.css?v=20261206-844">
+<link rel="stylesheet" href="shared/lang.css?v=20261206-844">
+<link rel="stylesheet" href="shared/ключ-окно.css?v=20261206-844">
+<script src="shared/theme.js?v=20261206-844"></script>
 <script>
 /* Завеса. Ставится до первой отрисовки, снимается в самом низу
    страницы, когда слова, цены и счётчики на местах.
@@ -604,20 +627,20 @@ html.наливается .экран{ opacity:0; }
 </div>
 </div>
 
-<script src="shared/api.js?v=20261206-843"></script>
-<script src="shared/ui.js?v=20261206-843"></script>
-<script src="shared/смайлы.js?v=20261206-843"></script>
-<script src="shared/лица.js?v=20261206-843"></script>
-<script src="shared/эфир.js?v=20261206-843"></script>
-<script src="shared/icons.js?v=20261206-843"></script>
-<script src="shared/window.js?v=20261206-843"></script>
-<script src="shared/без-копий.js?v=20261206-843"></script>
-<script src="shared/time.js?v=20261206-843"></script>
-<script src="shared/auth.js?v=20261206-843"></script>
-<script src="shared/words.js?v=20261206-843"></script>
-<script src="shared/небо.js?v=20261206-843"></script>
-<script src="shared/lang.js?v=20261206-843"></script>
-<script src="shared/ключ-окно.js?v=20261206-843"></script>
+<script src="shared/api.js?v=20261206-844"></script>
+<script src="shared/ui.js?v=20261206-844"></script>
+<script src="shared/смайлы.js?v=20261206-844"></script>
+<script src="shared/лица.js?v=20261206-844"></script>
+<script src="shared/эфир.js?v=20261206-844"></script>
+<script src="shared/icons.js?v=20261206-844"></script>
+<script src="shared/window.js?v=20261206-844"></script>
+<script src="shared/без-копий.js?v=20261206-844"></script>
+<script src="shared/time.js?v=20261206-844"></script>
+<script src="shared/auth.js?v=20261206-844"></script>
+<script src="shared/words.js?v=20261206-844"></script>
+<script src="shared/небо.js?v=20261206-844"></script>
+<script src="shared/lang.js?v=20261206-844"></script>
+<script src="shared/ключ-окно.js?v=20261206-844"></script>
 <script>
 'use strict';
 
