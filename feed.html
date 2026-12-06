@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261206-853" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261206-854" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261206-853" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261206-854" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261206-853">
-<link rel="stylesheet" href="shared/style.css?v=20261206-853">
-<link rel="stylesheet" href="shared/window.css?v=20261206-853">
-<link rel="stylesheet" href="shared/account.css?v=20261206-853">
-<script src="shared/theme.js?v=20261206-853"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261206-853">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261206-854">
+<link rel="stylesheet" href="shared/style.css?v=20261206-854">
+<link rel="stylesheet" href="shared/window.css?v=20261206-854">
+<link rel="stylesheet" href="shared/account.css?v=20261206-854">
+<script src="shared/theme.js?v=20261206-854"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261206-854">
 <!--
   ЛЕНТА.
 
@@ -748,20 +748,20 @@ html[data-движение="нет"] .кадр.ждёт-кадра::after{ anima
 </head>
 <body>
 
-<script src="shared/api.js?v=20261206-853"></script>
-<script src="shared/ui.js?v=20261206-853"></script>
-<script src="shared/смайлы.js?v=20261206-853"></script>
-<script src="shared/лица.js?v=20261206-853"></script>
-<script src="shared/эфир.js?v=20261206-853"></script>
-<script src="shared/icons.js?v=20261206-853"></script>
-<script src="shared/window.js?v=20261206-853"></script>
-<script src="shared/без-копий.js?v=20261206-853"></script>
-<script src="shared/time.js?v=20261206-853"></script>
-<script src="shared/auth.js?v=20261206-853"></script>
-<script src="shared/lang.js?v=20261206-853"></script>
-<script src="shared/account.js?v=20261206-853"></script>
-<script src="shared/shell.js?v=20261206-853"></script>
-<script src="shared/shelf.js?v=20261206-853"></script>
+<script src="shared/api.js?v=20261206-854"></script>
+<script src="shared/ui.js?v=20261206-854"></script>
+<script src="shared/смайлы.js?v=20261206-854"></script>
+<script src="shared/лица.js?v=20261206-854"></script>
+<script src="shared/эфир.js?v=20261206-854"></script>
+<script src="shared/icons.js?v=20261206-854"></script>
+<script src="shared/window.js?v=20261206-854"></script>
+<script src="shared/без-копий.js?v=20261206-854"></script>
+<script src="shared/time.js?v=20261206-854"></script>
+<script src="shared/auth.js?v=20261206-854"></script>
+<script src="shared/lang.js?v=20261206-854"></script>
+<script src="shared/account.js?v=20261206-854"></script>
+<script src="shared/shell.js?v=20261206-854"></script>
+<script src="shared/shelf.js?v=20261206-854"></script>
 <script>
 'use strict';
 
@@ -2395,8 +2395,12 @@ function встал(кадр) {
     кадр.querySelector('.пауза').classList.remove('видно');
     приложитьПлейлист(ролик).then(function () {
       ролик.play().catch(function () {
-        /* браузер не дал играть со звуком — включаем без звука и играем */
+        /* браузер не дал играть со звуком — включаем без звука и играем.
+           v=854: и запоминаем, что звук человек хотел. Первое же его
+           касание экрана включит звук само: к тому мигу касание
+           есть, и браузер больше не возражает. */
         ролик.muted = true;
+        ЗВУКЖДЁТ = !С.тихо;
         нарисоватьЗвук();
         ролик.play().catch(function () {});
       });
@@ -2457,6 +2461,8 @@ function щёлкнуть(кадр, ролик) {
 var ЖДЁМ_ВТОРОГО = null;
 
 function нажали(кадр, ролик) {
+  /* v=854 · Звук ждал касания - это оно. Пуск-паузу не трогаем. */
+  if (звукРазбудить(кадр)) return;
   if (ЖДЁМ_ВТОРОГО) {
     clearTimeout(ЖДЁМ_ВТОРОГО.часы);
     var было = ЖДЁМ_ВТОРОГО;
@@ -2603,6 +2609,38 @@ function переключитьЗвук() {
 /* Подсказка на самом ролике: нажатие одно и нажатие двойное. Кнопки
    нет, и сказать об этом больше негде - на мониторе это видно при
    наведении, на телефоне остаётся знак после двойного нажатия. */
+/* ── ЗВУК, КОТОРЫЙ БРАУЗЕР ОТЛОЖИЛ. v=854 ──
+   Анна: «звук не включается сам».
+
+   Ни один браузер не даёт запустить звук, пока человек на странице
+   ничего не трогал: переход со страницы кубов для него не касание.
+   Поэтому ролик стартует тихо, а мы помним, что звук был нужен, и
+   включаем его при первом же касании - неважно, листание это,
+   нажатие или прокрутка.
+
+   Чтобы это касание не сработало заодно как «пауза», нажатие по
+   кадру в этот миг тратится только на звук. */
+var ЗВУКЖДЁТ = false;
+
+function звукРазбудить(кадр) {
+  if (!ЗВУКЖДЁТ || С.тихо) return false;
+  ЗВУКЖДЁТ = false;
+  var к = кадр || полоса.querySelector('.кадр[data-номер="' + С.текущий + '"]');
+  var ролик = к && к.querySelector('video');
+  if (!ролик) return false;
+  ролик.muted = false;
+  if (ролик.paused) ролик.play().catch(function () {});
+  нарисоватьЗвук();
+  if (к) мигнутьЗвуком(к);
+  return true;
+}
+
+/* Любое первое касание страницы, даже не по кадру. */
+['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (с) {
+  document.addEventListener(с, function () { звукРазбудить(null); },
+                            { passive: true });
+});
+
 function нарисоватьЗвук() {
   [].slice.call(полоса.querySelectorAll('.кадр video')).forEach(function (в) {
     в.title = Т(С.тихо ? 'Два нажатия — включить звук'
@@ -2846,6 +2884,18 @@ function подписатьКадр(кадр, п) {
   });
   }
 })();
+
+/* ── РУЧКА ДЛЯ МЕРКИ. v=854 ──
+   Вся лента живёт внутри одного замыкания, и проверить её снаружи
+   иначе нельзя. Наружу торчит только чтение: состояние, полоса
+   кадров и признак «звук ждёт касания». Людям она ничего не делает. */
+CW.лентаДляПробы = {
+  состояние: function () { return С; },
+  полоса: function () { return полоса; },
+  звукЖдёт: function () { return ЗВУКЖДЁТ; },
+  звукЖдатьПоставить: function (да) { ЗВУКЖДЁТ = !!да; },
+  взятьТихо: взятьТихо
+};
 
 /* ── мелочь ─────────────────────────────────────────────────────────── */
 function сделать(тег, класс) {
