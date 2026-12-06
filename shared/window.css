@@ -3514,7 +3514,24 @@ html[data-камера="да"] .ок-подложка[data-окно="эфир"]:
    эфир её не трогает: там кубик у края, и полоса нужна. */
 body:has(.ок-подложка[data-окно="эфир"]:not(.свёрнут)) .об-верх,
 html.эфир-развёрнут .об-верх{
-  display:none !important;
+  /* v=827, поправка Анны: «не прятать, а красить в чёрный, а то
+     подвигается другой блок». Полоса остаётся на месте и держит
+     свою высоту, но становится сплошной чёрной: ни кнопок, ни
+     камеры под ней не видно, и ничего не съезжает. */
+  background:#000 !important;
+  backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
+  border-color:#000 !important; box-shadow:none !important;
+}
+body:has(.ок-подложка[data-окно="эфир"]:not(.свёрнут)) .об-верх *,
+html.эфир-развёрнут .об-верх *{
+  background:#000 !important; color:#000 !important;
+  border-color:#000 !important; box-shadow:none !important;
+}
+body:has(.ок-подложка[data-окно="эфир"]:not(.свёрнут)) .об-верх svg,
+body:has(.ок-подложка[data-окно="эфир"]:not(.свёрнут)) .об-верх img,
+html.эфир-развёрнут .об-верх svg,
+html.эфир-развёрнут .об-верх img{
+  opacity:0 !important;
 }
 
 html[data-камера="да"] .эф-полка{
