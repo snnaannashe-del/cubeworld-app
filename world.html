@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261206-845" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261206-846" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261206-845" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261206-846" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261206-845">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261206-846">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261206-845">
-<link rel="stylesheet" href="shared/window.css?v=20261206-845">
-<link rel="stylesheet" href="shared/account.css?v=20261206-845">
-<script src="shared/theme.js?v=20261206-845"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261206-846">
+<link rel="stylesheet" href="shared/window.css?v=20261206-846">
+<link rel="stylesheet" href="shared/account.css?v=20261206-846">
+<script src="shared/theme.js?v=20261206-846"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -288,15 +288,6 @@ html[data-камера="да"] .состояние{ background:rgba(8,8,30,.34);
 }
 
 /* ── подсказка при наведении ─────────────────────────────────────── */
-/* Мерка встаёт ПОД шапку, а не на неё: на телефоне Анны первая строка
-   уехала под «CubeWorld» и не читалась. Высота шапки лежит в
-   --полоса-верх, плюс вырез экрана. v=798. */
-.мерка-мира{
-  position:absolute; left:8px; z-index:40; pointer-events:none;
-  top:calc(var(--полоса-верх, 54px) + env(safe-area-inset-top, 0px) + 8px);
-  font:11px/1.45 ui-monospace,Menlo,Consolas,monospace; color:#6f6;
-  text-shadow:0 1px 2px #000; white-space:pre;
-}
 .подсказка{
   position:fixed; z-index:45; display:none; pointer-events:none;
   background:rgba(8,8,30,.95); border:1px solid var(--край2);
@@ -516,17 +507,6 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
   <div class="водяной тёмное-пятно">Cube<i>World</i></div>
 </div>
 
-<!-- ── МЕРКА МИРА ──
-     v=796. Та же зелёная простыня, что стоит в эфире, только про мир.
-     На поддельном телефоне в песочнице причину рывков не найти: там
-     нет ни настоящей видеокарты, ни настоящего процессора. Поэтому
-     мерим на живом устройстве и показываем числа прямо на экране.
-
-     Включается через «?мерка=да» в адресе и выключается без неё.
-     Людям она не видна и ничего не стоит: выключенная мерка не
-     считает вовсе. -->
-<div class="мерка-мира" id="мерка-мира" hidden></div>
-
 <div class="подсказка" id="подсказка">
   <div class="имя" id="п-имя"></div>
   <div class="опис" id="п-опис"></div>
@@ -543,22 +523,22 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261206-845"></script>
-<script src="shared/ui.js?v=20261206-845"></script>
-<script src="shared/смайлы.js?v=20261206-845"></script>
-<script src="shared/лица.js?v=20261206-845"></script>
-<script src="shared/эфир.js?v=20261206-845"></script>
-<script src="shared/icons.js?v=20261206-845"></script>
-<script src="shared/window.js?v=20261206-845"></script>
-<script src="shared/без-копий.js?v=20261206-845"></script>
-<script src="shared/time.js?v=20261206-845"></script>
-<script src="shared/auth.js?v=20261206-845"></script>
-<script src="shared/lang.js?v=20261206-845"></script>
-<script src="shared/account.js?v=20261206-845"></script>
-<script src="shared/формы.js?v=20261206-845"></script>
-<script src="shared/мир3д.js?v=20261206-845"></script>
-<script src="shared/игра.js?v=20261206-845"></script>
-<script src="shared/персонаж.js?v=20261206-845"></script>
+<script src="shared/api.js?v=20261206-846"></script>
+<script src="shared/ui.js?v=20261206-846"></script>
+<script src="shared/смайлы.js?v=20261206-846"></script>
+<script src="shared/лица.js?v=20261206-846"></script>
+<script src="shared/эфир.js?v=20261206-846"></script>
+<script src="shared/icons.js?v=20261206-846"></script>
+<script src="shared/window.js?v=20261206-846"></script>
+<script src="shared/без-копий.js?v=20261206-846"></script>
+<script src="shared/time.js?v=20261206-846"></script>
+<script src="shared/auth.js?v=20261206-846"></script>
+<script src="shared/lang.js?v=20261206-846"></script>
+<script src="shared/account.js?v=20261206-846"></script>
+<script src="shared/формы.js?v=20261206-846"></script>
+<script src="shared/мир3д.js?v=20261206-846"></script>
+<script src="shared/игра.js?v=20261206-846"></script>
+<script src="shared/персонаж.js?v=20261206-846"></script>
 <script>
 'use strict';
 
@@ -1379,66 +1359,15 @@ function вПокое() {
 /* ═══════════════════════════════════════════════════════════════════════
    КРУГ ОТРИСОВКИ. Единственный. Другого в файле нет.
    ═══════════════════════════════════════════════════════════════════════ */
-/* ── МЕРКА МИРА ──
-   v=796. Считает три вещи, которых со стороны не видно: сколько
-   кадров в секунду выходит на самом деле, сколько миллисекунд
-   занимает НАША работа внутри кадра и сколько всего рисуется.
-
-   «Наша работа» и «кадр» это разные числа, и в этом вся соль. Если
-   наша работа занимает три миллисекунды, а кадров всего тридцать -
-   виноваты не мы, а браузер, экран или чужая вкладка. Если наша
-   работа двадцать миллисекунд - виноваты мы, и видно, где именно.
-
-   Включается «?мерка=да» в адресе. Без неё не считает ничего. */
-var МЕРКА = (function () {
-  try { return new URLSearchParams(location.search).get('мерка') === 'да'; }
-  catch (е) { return false; }
-})();
-var МЕРКАУЗЕЛ = null;
-var МЕР = { окно: 0, кадров: 0, сумма: 0, худший: 0, всек: 0, срок: 0, пик: 0 };
-
-function меркаКадр(началось, кончилось) {
-  if (!МЕРКА) return;
-  var наше = кончилось - началось;
-  МЕР.кадров++;
-  МЕР.сумма += наше;
-  if (наше > МЕР.худший) МЕР.худший = наше;
-  if (!МЕР.окно) { МЕР.окно = кончилось; return; }
-  var прошло = кончилось - МЕР.окно;
-  if (прошло < 1000) return;
-  МЕР.всек = Math.round(МЕР.кадров / (прошло / 1000) * 10) / 10;
-  МЕР.срок = Math.round(МЕР.сумма / МЕР.кадров * 100) / 100;
-  МЕР.пик  = Math.round(МЕР.худший * 10) / 10;
-  МЕР.окно = кончилось; МЕР.кадров = 0; МЕР.сумма = 0; МЕР.худший = 0;
-
-  if (!МЕРКАУЗЕЛ) {
-    МЕРКАУЗЕЛ = $('мерка-мира');
-    if (МЕРКАУЗЕЛ) МЕРКАУЗЕЛ.hidden = false;
-  }
-  if (!МЕРКАУЗЕЛ) return;
-  var видных = 0;
-  for (var и = 0; и < М.тела.length; и++) {
-    if (М.тела[и].куб.life > 0 && !М.тела[и].скрыт) видных++;
-  }
-  МЕРКАУЗЕЛ.textContent =
-      'кадров/с ' + МЕР.всек + '   наша работа ' + МЕР.срок + ' мс   пик ' + МЕР.пик + ' мс\n'
-    + 'кубов ' + видных + ' из ' + М.тела.length + '   звёзд ' + М.звёзды.length + '\n'
-    + 'холст ' + М.Ш + 'x' + М.В + ' точек, плотность ' + плотностьМира()
-    + ' (предел ' + ПРЕДЕЛПЛОТНОСТИ + ')\n'
-    /* Какой движок сейчас рисует и светится ли он: без этой строки по
-       мерке нельзя было сказать, 2D перед тобой или 3D. v=798. */
-    + 'рисует ' + (CW.мир3д && CW.мир3д.живой() ? 'видеокарта (3D)' : 'процессор (2D)')
-    + (CW.мир3д && CW.мир3д.живой()
-         ? ('   свечение ' + (CW.мир3д.свечение() ? 'есть' : 'нет')) : '') + '\n'
-    + 'экран ' + (window.devicePixelRatio || 1) + 'x   '
-    + (document.documentElement.getAttribute('data-камера') === 'да' ? 'камера' : 'без камеры')
-    + (CW.игра && CW.игра.идёт() ? '   игра идёт' : '');
-}
+/* ── МЕРКА МИРА УБРАНА. v=846 ──
+   Анна: «удали её». Зелёная простыня с числами (кадры, наша работа,
+   плотность холста) жила здесь с v=796 и выходила только по
+   «?мерка=да» в адресе. Числа теперь снимаются на стенде кодом, и
+   держать их показ на живой странице незачем. */
 
 function круг() {
   М.кадр = requestAnimationFrame(круг);
   if (!К || М.Ш < 4 || М.В < 4) return;
-  var меркаНачало = МЕРКА ? performance.now() : 0;
 
   /* Подстраховка на случай, когда события об изменении размера не
      пришло вовсе: раз в тридцать кадров (полсекунды) сверяем настоящий
@@ -1516,7 +1445,6 @@ function круг() {
        до конца этого захода, дальше он очищается. v=804. */
     if (СНИМОК && Date.now() - СНИМОККОГДА < 4000) снятьМир();
     показатьПодсказку();
-    if (МЕРКА) меркаКадр(меркаНачало, performance.now());
     return;
   }
 
@@ -1524,7 +1452,6 @@ function круг() {
      человек видит вспышку старой картинки. v=801. */
   if (ЖДЁМ3Д) {
     К.clearRect(0, 0, М.Ш, М.В);
-    if (МЕРКА) меркаКадр(меркаНачало, performance.now());
     return;
   }
 
@@ -1622,7 +1549,6 @@ function круг() {
   }
 
   показатьПодсказку();
-  if (МЕРКА) меркаКадр(меркаНачало, performance.now());
 }
 
 function показатьПодсказку() {
