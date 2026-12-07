@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261207-876" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261207-877" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261207-876" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261207-877" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261207-876">
-<link rel="stylesheet" href="shared/style.css?v=20261207-876">
-<link rel="stylesheet" href="shared/window.css?v=20261207-876">
-<link rel="stylesheet" href="shared/account.css?v=20261207-876">
-<script src="shared/theme.js?v=20261207-876"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261207-876">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261207-877">
+<link rel="stylesheet" href="shared/style.css?v=20261207-877">
+<link rel="stylesheet" href="shared/window.css?v=20261207-877">
+<link rel="stylesheet" href="shared/account.css?v=20261207-877">
+<script src="shared/theme.js?v=20261207-877"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261207-877">
 <!--
   ЛЕНТА.
 
@@ -740,20 +740,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261207-876"></script>
-<script src="shared/ui.js?v=20261207-876"></script>
-<script src="shared/смайлы.js?v=20261207-876"></script>
-<script src="shared/лица.js?v=20261207-876"></script>
-<script src="shared/эфир.js?v=20261207-876"></script>
-<script src="shared/icons.js?v=20261207-876"></script>
-<script src="shared/window.js?v=20261207-876"></script>
-<script src="shared/без-копий.js?v=20261207-876"></script>
-<script src="shared/time.js?v=20261207-876"></script>
-<script src="shared/auth.js?v=20261207-876"></script>
-<script src="shared/lang.js?v=20261207-876"></script>
-<script src="shared/account.js?v=20261207-876"></script>
-<script src="shared/shell.js?v=20261207-876"></script>
-<script src="shared/shelf.js?v=20261207-876"></script>
+<script src="shared/api.js?v=20261207-877"></script>
+<script src="shared/ui.js?v=20261207-877"></script>
+<script src="shared/смайлы.js?v=20261207-877"></script>
+<script src="shared/лица.js?v=20261207-877"></script>
+<script src="shared/эфир.js?v=20261207-877"></script>
+<script src="shared/icons.js?v=20261207-877"></script>
+<script src="shared/window.js?v=20261207-877"></script>
+<script src="shared/без-копий.js?v=20261207-877"></script>
+<script src="shared/time.js?v=20261207-877"></script>
+<script src="shared/auth.js?v=20261207-877"></script>
+<script src="shared/lang.js?v=20261207-877"></script>
+<script src="shared/account.js?v=20261207-877"></script>
+<script src="shared/shell.js?v=20261207-877"></script>
+<script src="shared/shelf.js?v=20261207-877"></script>
 <script>
 'use strict';
 
@@ -1610,7 +1610,13 @@ function эфирВКадреПоправить() {
   var узел = эфирПодРукой();
   if (!узел) { эфирВКадреСнять(); return; }
   var ид = Number(узел.dataset.ид);
-  if (ЭФИРВКАДРЕ && ЭФИРВКАДРЕ.ид === ид && узел.classList.contains('занят')) return;
+  /* ── ПУСТАЯ «ЗАНЯТАЯ» КАРТОЧКА ЛЕЧИТСЯ САМА. v=877 ──
+     Окно эфира могло пропасть не только по крестику: упало, закрылось
+     изнутри, не собралось. Метка «занят» при этом оставалась, и лента
+     больше не ставила туда эфир никогда. Поэтому метке верим, только
+     если окно и правда стоит внутри. */
+  var стоитЛи = !!узел.querySelector('.ок-подложка');
+  if (ЭФИРВКАДРЕ && ЭФИРВКАДРЕ.ид === ид && узел.classList.contains('занят') && стоитЛи) return;
   эфирВКадреСнять();
   var ч = ЭФИРКАРТЫ[String(ид)];
   ЭФИРВКАДРЕ = { ид: ид, узел: узел };
@@ -1618,6 +1624,23 @@ function эфирВКадреПоправить() {
   CW.открыть('live', {
     ид: ид,
     вКадре: узел,
+    /* ── КРЕСТИК УВОДИТ ИЗ ВКЛАДКИ. v=877 ──
+       Анна: «закрыл стрим и три-четыре раза попадал в пустоту, где
+       лента в стримах, пропал сам слайдер?».
+
+       Так и было. Крестик снимал окно эфира, а карточка под ним
+       оставалась помеченной «занят»: лента считала, что эфир в ней
+       живёт, и второй раз его туда не ставила. На экране - чёрный
+       кадр без эфира, и выйти из него можно было только кнопкой
+       обновления.
+
+       Теперь по крестику уходим туда, откуда пришли в «Стримы»:
+       ровно то, о чём была просьба в v=720 («крестик закрывается и
+       выкидывает в подменю Шортс/Пост/Топ»). */
+    выйти: function () {
+      эфирВКадреСнять();
+      сменитьВкладку(ВКЛАДКАДОЭФИРА || 'all');
+    },
     /* Свежий снимок ведущего отдаём с собой: он уже на руках у ленты, и
        эфир встанет картинкой сразу, а не чёрным прямоугольником. */
     кадр: (ч && ч.кадр && !ч.кадр.hidden) ? (ч.кадр.src || '') : ''
@@ -1835,8 +1858,12 @@ function пустое(знак, слово, грузим, сбой) {
   return у;
 }
 
+var ВКЛАДКАДОЭФИРА = '';
+
 function сменитьВкладку(имя) {
   if (имя === С.вкладка) return;
+  /* Откуда пришли в «Стримы» - туда и вернём по крестику. v=877. */
+  if (имя === 'live' && С.вкладка !== 'live') ВКЛАДКАДОЭФИРА = С.вкладка;
   var былоИсточник = источник(С.вкладка);
   С.вкладка = имя;
   try { localStorage.setItem('cw_feed_tab', имя); } catch (е) {}
