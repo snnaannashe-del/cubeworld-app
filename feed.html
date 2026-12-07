@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261207-887" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261207-888" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261207-887" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261207-888" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261207-887">
-<link rel="stylesheet" href="shared/style.css?v=20261207-887">
-<link rel="stylesheet" href="shared/window.css?v=20261207-887">
-<link rel="stylesheet" href="shared/account.css?v=20261207-887">
-<script src="shared/theme.js?v=20261207-887"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261207-887">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261207-888">
+<link rel="stylesheet" href="shared/style.css?v=20261207-888">
+<link rel="stylesheet" href="shared/window.css?v=20261207-888">
+<link rel="stylesheet" href="shared/account.css?v=20261207-888">
+<script src="shared/theme.js?v=20261207-888"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261207-888">
 <!--
   ЛЕНТА.
 
@@ -740,20 +740,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261207-887"></script>
-<script src="shared/ui.js?v=20261207-887"></script>
-<script src="shared/смайлы.js?v=20261207-887"></script>
-<script src="shared/лица.js?v=20261207-887"></script>
-<script src="shared/эфир.js?v=20261207-887"></script>
-<script src="shared/icons.js?v=20261207-887"></script>
-<script src="shared/window.js?v=20261207-887"></script>
-<script src="shared/без-копий.js?v=20261207-887"></script>
-<script src="shared/time.js?v=20261207-887"></script>
-<script src="shared/auth.js?v=20261207-887"></script>
-<script src="shared/lang.js?v=20261207-887"></script>
-<script src="shared/account.js?v=20261207-887"></script>
-<script src="shared/shell.js?v=20261207-887"></script>
-<script src="shared/shelf.js?v=20261207-887"></script>
+<script src="shared/api.js?v=20261207-888"></script>
+<script src="shared/ui.js?v=20261207-888"></script>
+<script src="shared/смайлы.js?v=20261207-888"></script>
+<script src="shared/лица.js?v=20261207-888"></script>
+<script src="shared/эфир.js?v=20261207-888"></script>
+<script src="shared/icons.js?v=20261207-888"></script>
+<script src="shared/window.js?v=20261207-888"></script>
+<script src="shared/без-копий.js?v=20261207-888"></script>
+<script src="shared/time.js?v=20261207-888"></script>
+<script src="shared/auth.js?v=20261207-888"></script>
+<script src="shared/lang.js?v=20261207-888"></script>
+<script src="shared/account.js?v=20261207-888"></script>
+<script src="shared/shell.js?v=20261207-888"></script>
+<script src="shared/shelf.js?v=20261207-888"></script>
 <script>
 'use strict';
 
@@ -861,6 +861,9 @@ var кнОбновить = сделать('button', 'вк-кнопка вк-об
 кнОбновить.onclick = function () {
   кнОбновить.classList.add('крутится');
   setTimeout(function () { кнОбновить.classList.remove('крутится'); }, 700);
+  /* Кнопка обновления это и есть «запусти ленту стримов заново»:
+     снимаем запрет, поставленный крестиком. v=888. */
+  ЭФИРНЕСАМ = false;
   эфирыТянуть(true);
 };
 рядВкладок.appendChild(кнОбновить);
@@ -1565,6 +1568,10 @@ function эфирыПоказать() {
    только место, где оно стоит (вКадре в modals/live.js). */
 var ЭФИРВКАДРЕ = null;        /* {ид, узел} - чей эфир сейчас въехал */
 var ЭФИРСМОТРЧАСЫ = null;
+/* Закрыли эфир крестиком - сама лента его больше не открывает, пока
+   человек не позовёт: прокруткой к другой карточке или кнопкой
+   обновления. v=888. */
+var ЭФИРНЕСАМ = false;
 
 /* Какой кадр человек сейчас видит. Меряем по середине полосы: кадр
    прилипает по экрану, значит середина всегда внутри одного из них. */
@@ -1606,7 +1613,8 @@ function эфирВКадреВести() {
 }
 
 function эфирВКадреПоправить() {
-  if (С.вкладка !== 'live') { эфирВКадреСнять(); return; }
+  if (С.вкладка !== 'live') { эфирВКадреСнять(); ЭФИРНЕСАМ = false; return; }
+  if (ЭФИРНЕСАМ) return;        /* закрыт крестиком - ждём человека. v=888 */
   var узел = эфирПодРукой();
   if (!узел) { эфирВКадреСнять(); return; }
   var ид = Number(узел.dataset.ид);
@@ -1623,14 +1631,7 @@ function эфирВКадреПоправить() {
   узел.classList.add('занят');
   /* Пока эфир стоит во вкладке, ряд вкладок прячется: иначе он и шапка
      эфира лежат друг на друге. v=886. */
-  try {
-    document.documentElement.classList.add('эфир-в-кадре');
-    /* Высоту ряда вкладок меряем на месте: окно эфира опустится ровно
-       под него, и две шапки больше не лягут друг на друга. v=887. */
-    var рядВ = document.querySelector('.вкладки');
-    var высВ = рядВ ? Math.round(рядВ.getBoundingClientRect().height) : 0;
-    document.documentElement.style.setProperty('--вкладки-высота', высВ + 'px');
-  } catch (е) {}
+
   CW.открыть('live', {
     ид: ид,
     вКадре: узел,
@@ -1649,7 +1650,14 @@ function эфирВКадреПоправить() {
        выкидывает в подменю Шортс/Пост/Топ»). */
     выйти: function () {
       эфирВКадреСнять();
-      сменитьВкладку(ВКЛАДКАДОЭФИРА || 'all');
+      /* ── КРЕСТИК ВОЗВРАЩАЕТ В «СТРИМЫ». v=888 ──
+         Анна: «если я закрыл страницу на крест, я попадаю на страницу
+         стримы, никак не в шортс. И я там уже могу нажать кнопку
+         рефреш и снова запустить ленту стримов».
+         Здесь уводило туда, откуда человек пришёл во вкладку, а при
+         прямом заходе - в «Шортс». Теперь остаёмся в «Стримах»: эфир
+         закрыт, список на месте, рядом кнопка обновления. */
+      сменитьВкладку('live');
     },
     /* Свежий снимок ведущего отдаём с собой: он уже на руках у ленты, и
        эфир встанет картинкой сразу, а не чёрным прямоугольником. */
@@ -1658,10 +1666,7 @@ function эфирВКадреПоправить() {
 }
 
 function эфирВКадреСнять() {
-  try {
-    document.documentElement.classList.remove('эфир-в-кадре');
-    document.documentElement.style.removeProperty('--вкладки-высота');
-  } catch (е) {}
+
   if (!ЭФИРВКАДРЕ) return;
   var у = ЭФИРВКАДРЕ.узел;
   ЭФИРВКАДРЕ = null;
