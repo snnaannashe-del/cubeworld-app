@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261207-869" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261207-870" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261207-869" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261207-870" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261207-869">
-<link rel="stylesheet" href="shared/style.css?v=20261207-869">
-<link rel="stylesheet" href="shared/window.css?v=20261207-869">
-<link rel="stylesheet" href="shared/account.css?v=20261207-869">
-<script src="shared/theme.js?v=20261207-869"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261207-869">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261207-870">
+<link rel="stylesheet" href="shared/style.css?v=20261207-870">
+<link rel="stylesheet" href="shared/window.css?v=20261207-870">
+<link rel="stylesheet" href="shared/account.css?v=20261207-870">
+<script src="shared/theme.js?v=20261207-870"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261207-870">
 <!--
   СИГНАЛЫ КУБА.
 
@@ -146,6 +146,19 @@
 .бирка-сост.платный{ color:var(--жёлтый); }
 
 /* Когда опубликован — в верхнем ряду, мелким, слева от итога. */
+/* ── ЧАЕВЫЕ АВТОРУ. v=870 ──
+   Монетка в верхнем ряду карточки, сразу за итогом. Маленькая и
+   тихая: это не главное в сигнале, но без неё платить автору было
+   некуда - ручка на сервере есть, а нажать было нечего. */
+.кн-чай{
+  flex:0 0 auto; width:28px; height:28px; padding:0; border:none;
+  border-radius:var(--радиус-круг); cursor:pointer;
+  background:none; color:var(--текст3);
+  display:flex; align-items:center; justify-content:center;
+}
+.кн-чай svg{ width:17px; height:17px; }
+.кн-чай:hover{ color:var(--жёлтый, var(--синий)); background:var(--поле); }
+
 .процент{ margin-inline-start:auto; text-align:end; flex:0 0 auto; }
 .процент .знач{
   font-family:ui-monospace,Menlo,monospace; font-size:1rem; font-weight:700;
@@ -302,19 +315,19 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261207-869"></script>
-<script src="shared/ui.js?v=20261207-869"></script>
-<script src="shared/смайлы.js?v=20261207-869"></script>
-<script src="shared/лица.js?v=20261207-869"></script>
-<script src="shared/эфир.js?v=20261207-869"></script>
-<script src="shared/icons.js?v=20261207-869"></script>
-<script src="shared/window.js?v=20261207-869"></script>
-<script src="shared/без-копий.js?v=20261207-869"></script>
-<script src="shared/time.js?v=20261207-869"></script>
-<script src="shared/auth.js?v=20261207-869"></script>
-<script src="shared/lang.js?v=20261207-869"></script>
-<script src="shared/account.js?v=20261207-869"></script>
-<script src="shared/shell.js?v=20261207-869"></script>
+<script src="shared/api.js?v=20261207-870"></script>
+<script src="shared/ui.js?v=20261207-870"></script>
+<script src="shared/смайлы.js?v=20261207-870"></script>
+<script src="shared/лица.js?v=20261207-870"></script>
+<script src="shared/эфир.js?v=20261207-870"></script>
+<script src="shared/icons.js?v=20261207-870"></script>
+<script src="shared/window.js?v=20261207-870"></script>
+<script src="shared/без-копий.js?v=20261207-870"></script>
+<script src="shared/time.js?v=20261207-870"></script>
+<script src="shared/auth.js?v=20261207-870"></script>
+<script src="shared/lang.js?v=20261207-870"></script>
+<script src="shared/account.js?v=20261207-870"></script>
+<script src="shared/shell.js?v=20261207-870"></script>
 <script>
 'use strict';
 
@@ -567,6 +580,21 @@ function карточка(с) {
       +   '<div class="когда">' + CW.безопасно(когда) + CW.безопасно(срок) + '</div>'
       + '</span>';
   }
+  /* Монетка «чаевые автору» стоит у каждого сигнала, платного и
+     бесплатного: платят за труд, а не за замок. Своему сигналу её
+     нет - себе чаевые не отправишь, сервер такой перевод и не
+     примет. */
+  if (!с.mine && Number(с.author_id || 0)) {
+    var чай = document.createElement('button');
+    чай.className = 'кн-чай';
+    чай.type = 'button';
+    чай.title = Т('Чаевые автору');
+    чай.setAttribute('aria-label', Т('Чаевые автору'));
+    чай.innerHTML = CW.значок('монета');
+    чай.onclick = function (е) { е.stopPropagation(); чаевые(с); };
+    верх.appendChild(чай);
+  }
+
   у.appendChild(верх);
 
   /* Нажатие на автора открывает его окно. Вешаем после вставки: ряд
@@ -624,6 +652,77 @@ function карточка(с) {
   }
 
   return у;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   ЧАЕВЫЕ АВТОРУ СИГНАЛА
+
+   Лист тот же, что у историй (modals/story.js): быстрые круглые суммы
+   над полем, в котором можно написать своё. Слово одно на всю
+   программу - «чаевые», и окно выглядит одинаково везде, где платят
+   человеку за труд.
+   ═══════════════════════════════════════════════════════════════════════ */
+function чаевые(с) {
+  var Ф = null, ЛИСТ = null;
+
+  ЛИСТ = CW.модалка({
+    имя: 'чаевые-сигнал',
+    знак: 'монета',
+    заголовок: Т('Чаевые автору'),
+    подзаголовок: с.author || '',
+    поРосту: true,
+    главная: { зн: 'монета', подсказка: Т('Отправить'), делать: отправить }
+  });
+  ЛИСТ.открыть();
+
+  ЛИСТ.тело.innerHTML = '';
+  var быстро = CW.кусок('мн-быстро');
+  [1, 5, 10, 25, 100].forEach(function (сумма) {
+    var б = CW.эл('button', 'кнопка');
+    б.type = 'button';
+    б.textContent = сумма + ' CUBE';
+    б.onclick = function () {
+      if (!Ф) return;
+      /* Поле помнит своё значение отдельно от разметки: само по себе
+         присваивание в value его не меняет, и «Отправить» увидело бы
+         пустоту. Поэтому толкаем событие ввода, как будто число
+         набрали руками. */
+      var у = Ф.узлы['сколько'];
+      у.value = сумма;
+      у.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    быстро.appendChild(б);
+  });
+  ЛИСТ.тело.appendChild(быстро);
+  Ф = CW.поля(ЛИСТ.тело, [
+    { имя: 'сколько', подпись: Т('Сколько CUBE'), вид: 'число', обяз: true,
+      шаг: '1', наим: 1, намёк: '5' }
+  ]);
+  /* Сколько у меня на счету — тем же числом, что и в шапке программы. */
+  CW.спросить('/me', { тихо: true }).then(function (я) {
+    if (я && я.cube_balance !== undefined) {
+      ЛИСТ.имя(Т('Чаевые автору'),
+               Т.с('на счету {сколько} CUBE',
+                   { сколько: Math.round(Number(я.cube_balance) * 100) / 100 }));
+    }
+  }).catch(function () {});
+
+  function отправить() {
+    var сумма = Number(Ф && Ф.взять('сколько'));
+    if (!(сумма > 0)) { CW.сказать(Т('Сумма должна быть больше нуля')); return; }
+    ЛИСТ.занят(true);
+    CW.спросить('/signals/' + с.id + '/tip',
+                { способ: 'POST', тело: { amount: сумма }, сроком: 20000 })
+      .then(function () {
+        ЛИСТ.занят(false);
+        CW.сказать(Т.с('Отправлено {н} CUBE', { н: сумма }), 3000);
+        ЛИСТ.убрать();
+      })
+      .catch(function (е) {
+        ЛИСТ.занят(false);
+        CW.сказать((е && е.message) || Т('Перевод не прошёл'), 6000);
+      });
+  }
 }
 
 /* Полная фраза об авторе — та же, что в работающей программе. Висит
