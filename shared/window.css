@@ -1672,6 +1672,17 @@ textarea.нп-строка{ resize:vertical; min-height:92px; line-height:1.5; }
 .подп-итог b{ color:var(--текст); }
 /* Кнопка оплаты переливом, как в боевой, и тоже в теле — подвала у
    окна нет. */
+/* Вторая кнопка в окне оплаты тарифа - «Проверить оплату». v=866.
+   Она не главная: тариф включается сам, а эта нужна, когда звонок
+   провайдера не дошёл. Поэтому тише, без заливки. */
+.подп-проверить{
+  background:none !important; box-shadow:none !important;
+  color:var(--текст2) !important; border:1px solid var(--край) !important;
+  margin-top:8px !important;
+}
+.подп-проверить:hover{ color:var(--текст) !important; border-color:var(--синий) !important; }
+.подп-проверить:disabled{ opacity:.5; cursor:default; }
+
 .подп-оплатить{
   display:block; width:100%; margin-top:14px; padding:12px;
   border:none; border-radius:11px; cursor:pointer;
