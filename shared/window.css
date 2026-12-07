@@ -1503,6 +1503,18 @@ textarea.нп-строка{ resize:vertical; min-height:92px; line-height:1.5; }
 .св-ряд-и{ font-size:0.8667rem; font-weight:600; color:var(--текст); }
 .св-мелко{ font-size:0.7333rem; color:var(--текст3); margin-top:2px; }
 
+/* Кнопка «Проверить» у заявки свайпа. v=865: зачисление приходит
+   звонком провайдера, а звонок может не дойти - этой кнопкой человек
+   спрашивает сам. Стоит слева от метки состояния, мелкая и тихая. */
+.св-проверить{
+  flex:0 0 auto; margin-inline-end:8px; cursor:pointer;
+  font-size:0.6667rem; font-weight:700; padding:4px 10px;
+  border-radius:8px; border:1px solid var(--край);
+  background:var(--поле); color:var(--текст2);
+}
+.св-проверить:hover{ color:var(--текст); border-color:var(--синий); }
+.св-проверить:disabled{ opacity:.5; cursor:default; }
+
 .св-метко{
   flex:0 0 auto; font-size:0.6667rem; font-weight:700;
   padding:3px 8px; border-radius:8px;
