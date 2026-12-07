@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261207-886" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261207-887" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261207-886" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261207-887" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261207-886">
-<link rel="stylesheet" href="shared/style.css?v=20261207-886">
-<link rel="stylesheet" href="shared/window.css?v=20261207-886">
-<link rel="stylesheet" href="shared/account.css?v=20261207-886">
-<script src="shared/theme.js?v=20261207-886"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261207-886">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261207-887">
+<link rel="stylesheet" href="shared/style.css?v=20261207-887">
+<link rel="stylesheet" href="shared/window.css?v=20261207-887">
+<link rel="stylesheet" href="shared/account.css?v=20261207-887">
+<script src="shared/theme.js?v=20261207-887"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261207-887">
 <!--
   ЛЕНТА.
 
@@ -740,20 +740,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261207-886"></script>
-<script src="shared/ui.js?v=20261207-886"></script>
-<script src="shared/смайлы.js?v=20261207-886"></script>
-<script src="shared/лица.js?v=20261207-886"></script>
-<script src="shared/эфир.js?v=20261207-886"></script>
-<script src="shared/icons.js?v=20261207-886"></script>
-<script src="shared/window.js?v=20261207-886"></script>
-<script src="shared/без-копий.js?v=20261207-886"></script>
-<script src="shared/time.js?v=20261207-886"></script>
-<script src="shared/auth.js?v=20261207-886"></script>
-<script src="shared/lang.js?v=20261207-886"></script>
-<script src="shared/account.js?v=20261207-886"></script>
-<script src="shared/shell.js?v=20261207-886"></script>
-<script src="shared/shelf.js?v=20261207-886"></script>
+<script src="shared/api.js?v=20261207-887"></script>
+<script src="shared/ui.js?v=20261207-887"></script>
+<script src="shared/смайлы.js?v=20261207-887"></script>
+<script src="shared/лица.js?v=20261207-887"></script>
+<script src="shared/эфир.js?v=20261207-887"></script>
+<script src="shared/icons.js?v=20261207-887"></script>
+<script src="shared/window.js?v=20261207-887"></script>
+<script src="shared/без-копий.js?v=20261207-887"></script>
+<script src="shared/time.js?v=20261207-887"></script>
+<script src="shared/auth.js?v=20261207-887"></script>
+<script src="shared/lang.js?v=20261207-887"></script>
+<script src="shared/account.js?v=20261207-887"></script>
+<script src="shared/shell.js?v=20261207-887"></script>
+<script src="shared/shelf.js?v=20261207-887"></script>
 <script>
 'use strict';
 
@@ -1623,7 +1623,14 @@ function эфирВКадреПоправить() {
   узел.classList.add('занят');
   /* Пока эфир стоит во вкладке, ряд вкладок прячется: иначе он и шапка
      эфира лежат друг на друге. v=886. */
-  try { document.documentElement.classList.add('эфир-в-кадре'); } catch (е) {}
+  try {
+    document.documentElement.classList.add('эфир-в-кадре');
+    /* Высоту ряда вкладок меряем на месте: окно эфира опустится ровно
+       под него, и две шапки больше не лягут друг на друга. v=887. */
+    var рядВ = document.querySelector('.вкладки');
+    var высВ = рядВ ? Math.round(рядВ.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty('--вкладки-высота', высВ + 'px');
+  } catch (е) {}
   CW.открыть('live', {
     ид: ид,
     вКадре: узел,
@@ -1651,7 +1658,10 @@ function эфирВКадреПоправить() {
 }
 
 function эфирВКадреСнять() {
-  try { document.documentElement.classList.remove('эфир-в-кадре'); } catch (е) {}
+  try {
+    document.documentElement.classList.remove('эфир-в-кадре');
+    document.documentElement.style.removeProperty('--вкладки-высота');
+  } catch (е) {}
   if (!ЭФИРВКАДРЕ) return;
   var у = ЭФИРВКАДРЕ.узел;
   ЭФИРВКАДРЕ = null;
