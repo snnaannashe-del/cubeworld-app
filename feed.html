@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261207-874" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261207-875" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261207-874" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261207-875" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261207-874">
-<link rel="stylesheet" href="shared/style.css?v=20261207-874">
-<link rel="stylesheet" href="shared/window.css?v=20261207-874">
-<link rel="stylesheet" href="shared/account.css?v=20261207-874">
-<script src="shared/theme.js?v=20261207-874"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261207-874">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261207-875">
+<link rel="stylesheet" href="shared/style.css?v=20261207-875">
+<link rel="stylesheet" href="shared/window.css?v=20261207-875">
+<link rel="stylesheet" href="shared/account.css?v=20261207-875">
+<script src="shared/theme.js?v=20261207-875"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261207-875">
 <!--
   ЛЕНТА.
 
@@ -740,20 +740,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261207-874"></script>
-<script src="shared/ui.js?v=20261207-874"></script>
-<script src="shared/смайлы.js?v=20261207-874"></script>
-<script src="shared/лица.js?v=20261207-874"></script>
-<script src="shared/эфир.js?v=20261207-874"></script>
-<script src="shared/icons.js?v=20261207-874"></script>
-<script src="shared/window.js?v=20261207-874"></script>
-<script src="shared/без-копий.js?v=20261207-874"></script>
-<script src="shared/time.js?v=20261207-874"></script>
-<script src="shared/auth.js?v=20261207-874"></script>
-<script src="shared/lang.js?v=20261207-874"></script>
-<script src="shared/account.js?v=20261207-874"></script>
-<script src="shared/shell.js?v=20261207-874"></script>
-<script src="shared/shelf.js?v=20261207-874"></script>
+<script src="shared/api.js?v=20261207-875"></script>
+<script src="shared/ui.js?v=20261207-875"></script>
+<script src="shared/смайлы.js?v=20261207-875"></script>
+<script src="shared/лица.js?v=20261207-875"></script>
+<script src="shared/эфир.js?v=20261207-875"></script>
+<script src="shared/icons.js?v=20261207-875"></script>
+<script src="shared/window.js?v=20261207-875"></script>
+<script src="shared/без-копий.js?v=20261207-875"></script>
+<script src="shared/time.js?v=20261207-875"></script>
+<script src="shared/auth.js?v=20261207-875"></script>
+<script src="shared/lang.js?v=20261207-875"></script>
+<script src="shared/account.js?v=20261207-875"></script>
+<script src="shared/shell.js?v=20261207-875"></script>
+<script src="shared/shelf.js?v=20261207-875"></script>
 <script>
 'use strict';
 
@@ -1442,10 +1442,29 @@ function эфирыТянуть(первый) {
    пока живёт эфир. */
 var ЭФИРКАРТЫ = {};        /* ид эфира → части карточки */
 var ЭФИРКАДРЧАСЫ = null;
+/* ── ПОРЯДОК КАДРОВ В ЛЕНТЕ НЕ МЕНЯЕТСЯ. v=875 ──
+   Анна: «со зрителем всё так же, его выкидывает постоянно между
+   двумя», а у ведущего в разговоре дюжина строк «такой-то теперь в
+   эфире» подряд.
+
+   Вот откуда. Сервер отдаёт эфиры в порядке «кто популярнее»:
+   ORDER BY viewers DESC, id DESC. Зритель один, и он-то и решает,
+   у кого зрителей больше. Пришёл в первый - первый наверху. Список
+   перетягивается раз в десять секунд, кадры в полосе меняются
+   местами, под пальцем уезжает прокрутка, и середина полосы
+   попадает уже на СОСЕДНИЙ эфир. Лента честно уводит зрителя туда,
+   у того прибавляется зритель, порядок переворачивается обратно - и
+   так по кругу. Отсюда и «выкидывает между двумя», и дюжина входов.
+
+   Порядок держим свой: как увидели в первый раз, так и стоит.
+   Новые эфиры встают в конец, ушедшие пропадают, а те, что идут,
+   не двигаются никогда. */
+var ЭФИРПОРЯД = [];
 
 function эфирыПоказать() {
   if (!ЭФИРЫ.length) {
     ЭФИРКАРТЫ = {};
+    ЭФИРПОРЯД = [];
     кадрыЭфировСтоп();
     эфирВКадреСнять();
     полоса.innerHTML = '';
@@ -1457,13 +1476,26 @@ function эфирыПоказать() {
      Признак того, что полоса уже наша, это первый же кадр эфира. */
   if (!полоса.querySelector('.эф-слайд')) {
     ЭФИРКАРТЫ = {};
+    ЭФИРПОРЯД = [];
     полоса.innerHTML = '';
   }
   var сетка = полоса;
 
   var живые = {};
   var живыхПоряд = 0;
+
+  /* Свой порядок: сперва те, что уже стояли, в прежнем ряду, затем
+     новые - в том порядке, в каком их прислал сервер. */
+  var есть = {};
+  ЭФИРЫ.forEach(function (э) { есть[String(э.id)] = э; });
+  ЭФИРПОРЯД = ЭФИРПОРЯД.filter(function (ид) { return !!есть[ид]; });
   ЭФИРЫ.forEach(function (э) {
+    var ид = String(э.id);
+    if (ЭФИРПОРЯД.indexOf(ид) < 0) ЭФИРПОРЯД.push(ид);
+  });
+  var поПорядку = ЭФИРПОРЯД.map(function (ид) { return есть[ид]; });
+
+  поПорядку.forEach(function (э) {
     var ид = String(э.id);
     живые[ид] = true;
     var ч = ЭФИРКАРТЫ[ид];
