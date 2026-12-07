@@ -6902,3 +6902,13 @@ canvas.фл-клетка{
     flex:0 1 auto; max-height:26vh; padding:10px 12px 4px;
   }
 }
+
+
+/* ── СТРОКА «ГДЕ ВСТАЛО ВИДЕО». v=891 ──
+   Мелкая, серая, у глазика. Видна только зрителю и только пока видео
+   не пошло. */
+.эф-почему{
+  font-size:0.72rem; color:rgba(255,255,255,.62);
+  margin-inline-start:6px; white-space:nowrap;
+}
+.эф-почему[hidden]{ display:none; }
