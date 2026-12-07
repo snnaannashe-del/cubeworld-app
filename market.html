@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261207-868" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261207-869" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261207-868" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261207-869" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261207-868">
-<link rel="stylesheet" href="shared/style.css?v=20261207-868">
-<link rel="stylesheet" href="shared/window.css?v=20261207-868">
-<link rel="stylesheet" href="shared/account.css?v=20261207-868">
-<script src="shared/theme.js?v=20261207-868"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261207-868">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261207-869">
+<link rel="stylesheet" href="shared/style.css?v=20261207-869">
+<link rel="stylesheet" href="shared/window.css?v=20261207-869">
+<link rel="stylesheet" href="shared/account.css?v=20261207-869">
+<script src="shared/theme.js?v=20261207-869"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261207-869">
 <!--
   МАРКЕТПЛЕЙС.
 
@@ -451,21 +451,21 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261207-868"></script>
-<script src="shared/ui.js?v=20261207-868"></script>
-<script src="shared/смайлы.js?v=20261207-868"></script>
-<script src="shared/лица.js?v=20261207-868"></script>
-<script src="shared/эфир.js?v=20261207-868"></script>
-<script src="shared/icons.js?v=20261207-868"></script>
-<script src="shared/window.js?v=20261207-868"></script>
-<script src="shared/продавец.js?v=20261207-868"></script>
-<script src="shared/корзина.js?v=20261207-868"></script>
-<script src="shared/без-копий.js?v=20261207-868"></script>
-<script src="shared/time.js?v=20261207-868"></script>
-<script src="shared/auth.js?v=20261207-868"></script>
-<script src="shared/lang.js?v=20261207-868"></script>
-<script src="shared/account.js?v=20261207-868"></script>
-<script src="shared/shell.js?v=20261207-868"></script>
+<script src="shared/api.js?v=20261207-869"></script>
+<script src="shared/ui.js?v=20261207-869"></script>
+<script src="shared/смайлы.js?v=20261207-869"></script>
+<script src="shared/лица.js?v=20261207-869"></script>
+<script src="shared/эфир.js?v=20261207-869"></script>
+<script src="shared/icons.js?v=20261207-869"></script>
+<script src="shared/window.js?v=20261207-869"></script>
+<script src="shared/продавец.js?v=20261207-869"></script>
+<script src="shared/корзина.js?v=20261207-869"></script>
+<script src="shared/без-копий.js?v=20261207-869"></script>
+<script src="shared/time.js?v=20261207-869"></script>
+<script src="shared/auth.js?v=20261207-869"></script>
+<script src="shared/lang.js?v=20261207-869"></script>
+<script src="shared/account.js?v=20261207-869"></script>
+<script src="shared/shell.js?v=20261207-869"></script>
 <script>
 'use strict';
 
@@ -1159,11 +1159,72 @@ function нарисоватьСнимки(куда, т) {
 
   if (С.режим !== 'digital') {
     var медиа = т.media || [];
-    var ш = медиа[С.снимок] || медиа[0];
-    if (ш) {
-      большой.innerHTML = ш.kind === 'video'
-        ? '<video src="' + CW.адрес + ш.url + '" controls playsinline></video>'
-        : '<img alt="" src="' + CW.адрес + ш.url + '">';
+    /* ── ЛИСТАЛКА СНИМКОВ. v=869 ──
+       Прежде щелчок по снимочку перерисовывал ВСЁ место целиком:
+       и большой снимок, и ленту под ним. Два следствия, оба видны на
+       телефоне. Первое: лента прыгала в начало, и до шестого снимка
+       приходилось доскребаться заново каждый раз. Второе: большой
+       снимок создавался новой картинкой - то есть моргал, даже когда
+       лежал в памяти браузера.
+       Теперь лента рисуется ОДИН раз, а смена снимка меняет только
+       адрес у большого и рамку у выбранного. */
+    var кадр = null;          /* картинка или ролик в большом месте */
+    var лента = null;
+
+    function поставить(и) {
+      var м = медиа[и];
+      if (!м) return;
+      С.снимок = и;
+      var ролик = м.kind === 'video';
+      var адрес = CW.адрес + м.url;
+      /* Тот же вид - меняем только адрес: узел остаётся прежним, и
+         браузер не создаёт картинку заново. Вид другой (был снимок,
+         стал ролик) - тогда узел всё же меняем, иначе некуда. */
+      if (!кадр || (кадр.tagName === 'VIDEO') !== ролик) {
+        var новый = document.createElement(ролик ? 'video' : 'img');
+        if (ролик) { новый.controls = true; новый.playsInline = true; }
+        else { новый.alt = ''; }
+        новый.src = адрес;
+        if (кадр && кадр.parentNode) кадр.parentNode.replaceChild(новый, кадр);
+        else большой.insertBefore(новый, большой.firstChild);
+        кадр = новый;
+        смахивание(кадр);
+      } else if (кадр.getAttribute('src') !== адрес) {
+        кадр.setAttribute('src', адрес);
+      }
+      if (лента) {
+        [].slice.call(лента.children).forEach(function (б, н) {
+          б.classList.toggle('тут', н === и);
+        });
+        var выбран = лента.children[и];
+        /* Выбранный снимочек должен быть виден, но ленту не крутим в
+           начало: только подтягиваем, если он уехал за край. */
+        if (выбран && выбран.scrollIntoView) {
+          try { выбран.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+          catch (е) {}
+        }
+      }
+    }
+
+    /* Смахивание влево и вправо по большому снимку: на телефоне это
+       первое, что человек делает с фотографией товара. */
+    function смахивание(узел) {
+      var откуда = 0, когда = 0;
+      узел.addEventListener('touchstart', function (с) {
+        откуда = с.touches[0].clientX; когда = Date.now();
+      }, { passive: true });
+      узел.addEventListener('touchend', function (с) {
+        if (медиа.length < 2) return;
+        var путь = (с.changedTouches[0].clientX - откуда);
+        if (Math.abs(путь) < 40 || Date.now() - когда > 800) return;
+        var шаг = путь < 0 ? 1 : -1;
+        var куда2 = (С.снимок + шаг + медиа.length) % медиа.length;
+        поставить(куда2);
+      }, { passive: true });
+    }
+
+    if (медиа.length) {
+      if (С.снимок >= медиа.length) С.снимок = 0;
     } else {
       большой.innerHTML = '<span class="зн" style="color:'
         + (ЦВЕТА[т.category] || 'currentColor') + '">'
@@ -1177,17 +1238,18 @@ function нарисоватьСнимки(куда, т) {
     куда.appendChild(большой);
 
     if (медиа.length > 1) {
-      var лента = ок('div', 'лента-снимков');
+      лента = ок('div', 'лента-снимков');
       медиа.forEach(function (м, и) {
         var б = ок('button', 'снимочек' + (и === С.снимок ? ' тут' : ''));
         б.innerHTML = м.kind === 'video'
           ? '<video src="' + CW.адрес + м.url + '" muted></video>'
           : '<img alt="" loading="lazy" src="' + CW.адрес + м.url + '">';
-        б.onclick = function () { С.снимок = и; нарисоватьСнимки(куда, т); };
+        б.onclick = function () { поставить(и); };
         лента.appendChild(б);
       });
       куда.appendChild(лента);
     }
+    if (медиа.length) поставить(С.снимок);
     return;
   }
 
