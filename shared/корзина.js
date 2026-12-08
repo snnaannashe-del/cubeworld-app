@@ -144,8 +144,10 @@
         валюта: String(товар.currency || 'CUBE').toUpperCase(),
         сколько: род === 'shop' ? Math.max(1, Number(сколько) || 1) : 1,
         вналичии: Number(товар.qty || 0) || null,
-        снимок: (товар.photos && товар.photos[0]) || товар.cover || товар.image || '',
-        продавец: товар.seller_name || товар.author || '',
+        /* v=912 · Вещь приходит с media[] и seller: без них в корзине не было снимка и продавца. */
+        снимок: (товар.photos && товар.photos[0]) || товар.cover || товар.image
+             || ((товар.media || [])[0] && товар.media[0].kind !== 'video' ? товар.media[0].url : '') || '',
+        продавец: товар.seller_name || товар.author || товар.seller || '',
         когда: Date.now()
       };
       сп.push(строка);
