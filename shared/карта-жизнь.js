@@ -1147,11 +1147,20 @@
       window.cwMapRedraw();
       return;
     }
+    /* v=914 · метка куба — только к своему живому кубу (117). Прежде
+       номер брался из app.currentCubeId, которого на сайте нет, и метка
+       уходила ни к чему не привязанной. Куб выбираем ДО вопроса о месте. */
+    var куб = null;
+    if(вид === 'cube'){
+      куб = await выбратьКуб();
+      if(!куб) return;
+    }
     место(async function(т){
       var тело = {kind:вид, lat:т.ш, lon:т.д};
       if(вид === 'cube'){
-        try{ тело.ref_id = Number(app.currentCubeId) || null; }catch(_){}
-        тело.title = (prompt(cwСлово0('Как назвать куб на карте?')) || 'Мой куб').slice(0, 60);
+        тело.ref_id = Number(куб.id);
+        var имяКуба = String(куб.name || '') || 'Мой куб';
+        тело.title = (prompt(cwСлово0('Как назвать куб на карте?'), имяКуба) || имяКуба).slice(0, 60);
       }
       if(вид === 'stream'){
         /* v=913 · window.cwStreamSid никто не ставил, и метка эфира
@@ -1171,6 +1180,31 @@
         ? Т('Ты на карте. Полчаса: и метка уйдёт сама')
         : Т('Метка поставлена'), 3000);
       window.cwMapRedraw();
+    });
+  }
+
+  /* v=914 · Свой живой куб для метки (117): сервер берёт только такой.
+     Один — он и есть; открыт сейчас один из своих — он; иначе спрашиваем
+     списком. Нет живых — говорим, и метки нет. */
+  async function выбратьКуб(){
+    var все = await apiCall('/me/cubes');
+    var живые = (Array.isArray(все) ? все : ((все && все.items) || [])).filter(function(к){
+      return к && к.id && Number(к.is_active || 0) && Number(к.life_left_seconds || 1) > 0;
+    });
+    if(!живые.length){
+      window.cwMapSay(Т('Сначала заведи свой куб'), 3000); return null;
+    }
+    if(живые.length === 1) return живые[0];
+    var сейчас = null;
+    try{ сейчас = CW.какойКуб ? CW.какойКуб() : null; }catch(_){}
+    var свой = живые.filter(function(к){ return Number(к.id) === Number(сейчас); })[0];
+    if(свой) return свой;
+    if(!CW.лист) return живые[0];
+    return new Promise(function(готово){
+      CW.лист([{ заголовок: Т('Какой куб поставить на карту?') }].concat(живые.map(function(к){
+        return { подпись: String(к.name || ('#' + к.id)),
+                 делать: function(){ готово(к); } };
+      })).concat(['-', { подпись: Т('Передумать'), делать: function(){ готово(null); } }]));
     });
   }
 
