@@ -6745,6 +6745,27 @@ canvas.фл-клетка{
   padding:4px 12px; border-radius:999px;
 }
 
+/* ── ЗНАК «ЗАГРУЗКА ИДЁТ» НА КАДРЕ. v=903 ──
+   Стоит посередине видоискателя, поверх картинки: после остановки
+   записи сразу видно, что ролик ещё едет, а камера просто осталась
+   включённой. */
+.кам-везём{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  display:flex; align-items:center; gap:9px;
+  background:rgba(3,4,10,.78); color:#fff;
+  font-size:0.9rem; font-weight:600;
+  padding:10px 16px; border-radius:999px;
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+}
+.кам-везём[hidden]{ display:none; }
+.кам-кружок{
+  width:16px; height:16px; border-radius:50%;
+  border:2px solid rgba(255,255,255,.35); border-top-color:#fff;
+  animation:кам-оборот .8s linear infinite;
+}
+@keyframes кам-оборот{ to{ transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce){ .кам-кружок{ animation:none; } }
+
 /* Нижний ряд и переключатель стоят над полосой жестов телефона. */
 .кам-низ{
   position:absolute; left:0; right:0;
