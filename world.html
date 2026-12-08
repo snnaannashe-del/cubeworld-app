@@ -2723,7 +2723,19 @@ if (window.visualViewport) {
 круг();
 собрать();
 курсы();
-setInterval(курсы, 30000);
+/* v=917 · (аудит 914, №42) Скрытая вкладка цен не видит — и сервер
+   зря не будим. Вернулись — спрашиваем сразу, если прошло полминуты. */
+var КУРСЫ_БЫЛИ = Date.now();
+setInterval(function () {
+  if (document.hidden) return;
+  КУРСЫ_БЫЛИ = Date.now();
+  курсы();
+}, 30000);
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden || Date.now() - КУРСЫ_БЫЛИ < 30000) return;
+  КУРСЫ_БЫЛИ = Date.now();
+  курсы();
+});
 
 window.М = М;      /* чтобы состояние мира можно было посмотреть снаружи */
 
