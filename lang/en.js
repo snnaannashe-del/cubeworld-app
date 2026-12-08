@@ -3638,4 +3638,5 @@ CW.словарь('en', {
   'Подписка оформлена: сигналы автора открыты': 'Subscribed: the author’s signals are open',
   'Тебя убрали из куба «{имя}»': 'You were removed from the cube «{имя}»',
   'Ничего не отмечено: в мире будут кубы площадки': 'Nothing selected: the world will show the platform cubes',
+  'Вход истёк или был завершён. Введи ключ, чтобы войти снова.': 'Your session has expired or was ended. Enter your key to sign in again.',
 });
