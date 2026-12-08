@@ -2471,8 +2471,12 @@ function дальниеОсвободить(кадр) {
   все.forEach(function (к, и) {
     if (Math.abs(и - сейчас) <= 1) return;
     var в = к.querySelector('video');
-    if (!в || !в.getAttribute('src')) return;
+    if (!в || (!в.getAttribute('src') && !в._hls)) return;
     try { в.pause(); } catch (е) {}
+    /* v=912 · hls.js снимаем целиком, а метку сбрасываем на самом ролике:
+       иначе приложитьПлейлист при возврате думал, что всё готово, и кадр был чёрным. */
+    if (в._hls) { try { в._hls.destroy(); } catch (е) {} в._hls = null; }
+    в._готов = false;
     try {
       в.removeAttribute('src');
       в.load();            /* без этого буфер остаётся занятым */
@@ -2531,7 +2535,14 @@ function сторожСнять() {
 function оживить(в) {
   var где = в.currentTime || 0;
   var адрес = в.getAttribute('src') || '';
-  if (!адрес) return;
+  /* v=912 · Под hls.js адрес - blob: от MediaSource, переподать его нельзя:
+     просим сам hls.js восстановить декодер. */
+  if (в._hls) {
+    в.dataset.оживили = String(Number(в.dataset.оживили || 0) + 1);
+    try { в._hls.recoverMediaError(); } catch (е) {}
+    return;
+  }
+  if (!адрес || адрес.indexOf('blob:') === 0) return;
   var было = Number(в.dataset.оживили || 0) + 1;
   в.dataset.оживили = String(было);
   try {
