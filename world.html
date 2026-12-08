@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261209-912" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-913" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261209-912" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-913" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-912">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-913">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261209-912">
-<link rel="stylesheet" href="shared/window.css?v=20261209-912">
-<link rel="stylesheet" href="shared/account.css?v=20261209-912">
-<script src="shared/theme.js?v=20261209-912"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261209-913">
+<link rel="stylesheet" href="shared/window.css?v=20261209-913">
+<link rel="stylesheet" href="shared/account.css?v=20261209-913">
+<script src="shared/theme.js?v=20261209-913"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -523,22 +523,22 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261209-912"></script>
-<script src="shared/ui.js?v=20261209-912"></script>
-<script src="shared/смайлы.js?v=20261209-912"></script>
-<script src="shared/лица.js?v=20261209-912"></script>
-<script src="shared/эфир.js?v=20261209-912"></script>
-<script src="shared/icons.js?v=20261209-912"></script>
-<script src="shared/window.js?v=20261209-912"></script>
-<script src="shared/без-копий.js?v=20261209-912"></script>
-<script src="shared/time.js?v=20261209-912"></script>
-<script src="shared/auth.js?v=20261209-912"></script>
-<script src="shared/lang.js?v=20261209-912"></script>
-<script src="shared/account.js?v=20261209-912"></script>
-<script src="shared/формы.js?v=20261209-912"></script>
-<script src="shared/мир3д.js?v=20261209-912"></script>
-<script src="shared/игра.js?v=20261209-912"></script>
-<script src="shared/персонаж.js?v=20261209-912"></script>
+<script src="shared/api.js?v=20261209-913"></script>
+<script src="shared/ui.js?v=20261209-913"></script>
+<script src="shared/смайлы.js?v=20261209-913"></script>
+<script src="shared/лица.js?v=20261209-913"></script>
+<script src="shared/эфир.js?v=20261209-913"></script>
+<script src="shared/icons.js?v=20261209-913"></script>
+<script src="shared/window.js?v=20261209-913"></script>
+<script src="shared/без-копий.js?v=20261209-913"></script>
+<script src="shared/time.js?v=20261209-913"></script>
+<script src="shared/auth.js?v=20261209-913"></script>
+<script src="shared/lang.js?v=20261209-913"></script>
+<script src="shared/account.js?v=20261209-913"></script>
+<script src="shared/формы.js?v=20261209-913"></script>
+<script src="shared/мир3д.js?v=20261209-913"></script>
+<script src="shared/игра.js?v=20261209-913"></script>
+<script src="shared/персонаж.js?v=20261209-913"></script>
 <script>
 'use strict';
 
@@ -639,7 +639,13 @@ var РЕЖИМ3Д = false;          /* рисует ли сейчас видео
 var ЖДЁМ3Д = false;           /* объёмный выбран, но ещё поднимается */
 var ПОЛЕБЫЛО = '';            /* каким был «Цвет поля» на прошлом кадре */
 
+/* v=913 · Номер последнего «включить/выключить». Выключили, пока 3D
+   ещё поднималось, - поднявшись, оно смотрит на номер и гаснет, а не
+   включается поверх выбора человека. */
+var ЗАХОД3Д = 0, ХОТИМ3Д = false;
 function включить3Д(надо) {
+  var мой = ++ЗАХОД3Д;
+  ХОТИМ3Д = !!надо;
   try { localStorage.setItem(КЛЮЧ3Д, надо ? '1' : '0'); } catch (е) {}
   if (!надо) {
     РЕЖИМ3Д = false;
@@ -653,12 +659,18 @@ function включить3Д(надо) {
     return Promise.resolve(false);
   }
   return CW.мир3д.завести(ХОЛСТ3Д).then(function () {
+    if (мой !== ЗАХОД3Д) {
+      /* пока заводилось, человек передумал: последнее слово за ним */
+      if (!ХОТИМ3Д && CW.мир3д.живой()) CW.мир3д.погасить();
+      return РЕЖИМ3Д;
+    }
     РЕЖИМ3Д = true;
     ХОЛСТ3Д.hidden = false;
     ХОЛСТ.classList.add('поверх');
     CW.мир3д.пересобрать(М);
     return true;
   }).catch(function (е) {
+    if (мой !== ЗАХОД3Д) return РЕЖИМ3Д;   /* v=913 · уже не наш заход */
     РЕЖИМ3Д = false;
     ХОЛСТ3Д.hidden = true;
     ХОЛСТ.classList.remove('поверх');
@@ -2123,8 +2135,26 @@ function войтиВКуб() {
 
    Раздел «Игры» в верхней полосе — другое: это зал игр, восемь штук,
    от тетриса до башни. Одно окно на две разные вещи не делим. */
-$('кн-рука').onclick    = function () { CW.открыть('cube-play'); };
-$('кн-рука').ondblclick = function () { CW.игра.выключить(); };
+/* v=913 · Двойное нажатие — это два нажатия, и первое уже открывало
+   окно игры. Теперь окно ждёт треть секунды: пришло второе нажатие -
+   окна не будет, только «выключить». */
+var ЧАСЫРУКИ = null, ВЫКЛЮЧИЛИРУКОЙ = 0;
+function рукаВыключить() {
+  clearTimeout(ЧАСЫРУКИ); ЧАСЫРУКИ = null;
+  if (Date.now() - ВЫКЛЮЧИЛИРУКОЙ < 600) return;   /* и click, и dblclick */
+  ВЫКЛЮЧИЛИРУКОЙ = Date.now();
+  CW.игра.выключить();
+}
+$('кн-рука').onclick    = function (е) {
+  clearTimeout(ЧАСЫРУКИ); ЧАСЫРУКИ = null;
+  /* второе нажатие подряд: на телефоне dblclick бывает не всегда */
+  if (е && е.detail >= 2) { рукаВыключить(); return; }
+  ЧАСЫРУКИ = setTimeout(function () {
+    ЧАСЫРУКИ = null;
+    CW.открыть('cube-play');
+  }, 300);
+};
+$('кн-рука').ondblclick = рукаВыключить;
 /* ── ДОМОЙ ──
    Кнопка возвращает ВСЁ, что человек мог сдвинуть: поворот, наклон,
    даль (её двигает колесо мыши) и сами кубы. Прежде она правила один
@@ -2278,7 +2308,9 @@ function собрать() {
     моиК.forEach(function (к) { М.мои[к.id] = true; });
 
     var видели = {}, итог = [];
-    моиК.concat(всеК).forEach(function (к) {
+    /* v=913 · созданные только что, если сервер их ещё не отдал */
+    var свежие = Object.keys(СВЕЖИЕ).map(function (и) { return СВЕЖИЕ[и]; });
+    моиК.concat(всеК, свежие).forEach(function (к) {
       if (!к || к.id == null || видели[к.id]) return;
       видели[к.id] = true;
       к.life = (к.life_left_seconds != null) ? к.life_left_seconds : 999999999;
@@ -2286,6 +2318,7 @@ function собрать() {
     });
 
     М.кубы = итог;
+    свежие.forEach(function (к) { М.мои[к.id] = true; вОтборДобавить(к.id); });
     пересобрать();
   }).catch(function (е) {
     состояние(е && е.сеть ? Т('Нет связи с сервером') : Т('Не вышло собрать мир'));
@@ -2300,19 +2333,67 @@ function собрать() {
    Второй: перечитываем мир целиком — у нового куба могут быть поля,
    которых в ответе создания нет (срок жизни, счётчики), и правда про
    них у сервера. */
+/* v=913 · Куб мелькал и пропадал. Причин три: (1) он свой, а не куб
+   площадки, и при пустом отборе Юниверса вОтборе() его прятал; (2)
+   собрать() брал /cubes и /me/universe из запаса - вчерашних, без
+   нового куба; (3) окно создания кладёт куб в Юниверс асинхронно, и
+   собрать() успевал прочитать старый отбор. Теперь куб сразу встаёт в
+   отбор и здесь, пересборку ждём до записи Юниверса, запас забываем,
+   а свежесозданные кубы собрать() досыпает, если сервер их ещё не
+   отдал. */
+var СВЕЖИЕ = {};
+function вОтборДобавить(ид) {
+  ид = String(ид);
+  if (!М.отбор.length) {
+    М.отбор = М.кубы.filter(площадкин).map(function (к) { return String(к.id); });
+  }
+  if (М.отбор.indexOf(ид) < 0) М.отбор.push(ид);
+}
 window.addEventListener('cw-куб-создан', function (е) {
   var к = е && е.detail;
+  var ждём = Promise.resolve();
   if (к && к.id != null) {
+    к.life = (к.life_left_seconds != null) ? к.life_left_seconds : 999999999;
+    СВЕЖИЕ[к.id] = к;
     var есть = М.кубы.some(function (с) { return String(с.id) === String(к.id); });
-    if (!есть) {
-      к.life = (к.life_left_seconds != null) ? к.life_left_seconds : 999999999;
-      М.мои[к.id] = true;
-      М.кубы = М.кубы.concat([к]);
-      пересобрать();
-    }
+    М.мои[к.id] = true;
+    if (!есть) М.кубы = М.кубы.concat([к]);
+    вОтборДобавить(к.id);
+    пересобрать();
+    if (CW.вЮниверс) ждём = CW.вЮниверс(к.id).catch(function () {});
   }
-  собрать();
+  ждём.then(function () {
+    if (CW.запасЗабыть) ['/cubes', '/me/cubes', '/me/universe'].forEach(CW.запасЗабыть);
+    собрать();
+  });
 });
+
+/* ── УДАЛЁННЫЙ КУБ И КУБ, ОТКУДА УБРАЛИ, УХОДЯТ ИЗ МИРА ──
+   v=913 · Сервер шлёт по живой связи «cube_deleted» (хозяин удалил
+   куб) и «cube_removed» (тебя убрали из куба), а мир их не слушал:
+   куб стоял до перезагрузки, а то и дольше - из запаса. */
+function убратьКубИзМира(п) {
+  var ид = п && п.cube_id;
+  if (ид == null) return;
+  ид = String(ид);
+  delete СВЕЖИЕ[ид];
+  delete М.мои[ид];
+  М.кубы = М.кубы.filter(function (к) { return String(к.id) !== ид; });
+  if (CW.запасЗабыть) ['/cubes', '/me/cubes'].forEach(CW.запасЗабыть);
+  пересобрать();
+  if (п.cube_name) {
+    CW.сказать(Т.с(п.type === 'cube_removed' ? 'Тебя убрали из куба «{имя}»'
+                                              : 'Куб «{имя}» удалён', { имя: п.cube_name }), 4000);
+  }
+}
+if (CW.нужен && CW.токен && CW.токен()) {
+  CW.нужен('shared/сокет.js').then(function () {
+    if (!CW.сокет || !CW.сокет.слушать) return;
+    CW.сокет.завести();
+    CW.сокет.слушать('cube_deleted', убратьКубИзМира);
+    CW.сокет.слушать('cube_removed', убратьКубИзМира);
+  }).catch(function () {});
+}
 
 function список(о) {
   if (!о) return [];

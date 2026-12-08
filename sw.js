@@ -188,7 +188,17 @@ async function сперваСеть(запрос) {
     catch (е) {
       var любая = await caches.match(ключ, { ignoreVary: true });
       if (любая) return любая;
-      throw е;
+      /* v=913 · Копии нет, сеть оборвалась - браузер показывал пустую
+         «ошибку сети», и человек не понимал, что делать. Пробуем ещё
+         раз через секунду (на мобильной связи обрыв часто мгновенный),
+         а не вышло - отдаём свою короткую страницу с «Повторить». */
+      if (запрос.mode !== 'navigate') throw е;
+      try {
+        await new Promise(function (готово) { setTimeout(готово, 1000); });
+        var ещё = await fetch(запрос);
+        if (ещё) return безПереадресации(запрос, ещё);
+      } catch (ж) {}
+      return страницаБезСети();
     }
   }
 
@@ -222,6 +232,27 @@ async function сперваСеть(запрос) {
   }).catch(function () {});
 
   return было;
+}
+
+/* v=913 · Своя страница «нет связи» вместо пустой ошибки браузера.
+   Сама повторяет, когда связь вернулась (событие online). */
+function страницаБезСети() {
+  var html = '<!DOCTYPE html><html><head><meta charset="utf-8">'
+    + '<meta name="viewport" content="width=device-width,initial-scale=1">'
+    + '<title>CubeWorld</title><style>'
+    + 'body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;'
+    + 'background:#05070c;color:#e8ecf4;font:16px/1.45 system-ui,-apple-system,sans-serif;text-align:center}'
+    + 'div{padding:24px;max-width:340px}b{display:block;font-size:1.15rem;margin-bottom:8px}'
+    + 'p{color:#9aa4b8;margin:0 0 18px}button{font:inherit;padding:10px 22px;border-radius:12px;'
+    + 'border:0;background:#3b82f6;color:#fff;cursor:pointer}</style></head><body><div>'
+    + '<b>Нет связи · No connection</b>'
+    + '<p>Страница не загрузилась. Проверь интернет и повтори.<br>'
+    + 'The page did not load. Check your connection and try again.</p>'
+    + '<button onclick="location.reload()">Повторить · Retry</button>'
+    + '</div><script>addEventListener("online",function(){location.reload()})</script>'
+    + '</body></html>';
+  return new Response(html, { status: 503,
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
 }
 
 /* Номер сборки прямо из текста страницы: он стоит в адресах всех её

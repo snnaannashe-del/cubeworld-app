@@ -979,17 +979,41 @@
     if (!CW.медиа) return Promise.resolve(false);
     return CW.медиа('голос', { звук: true }).then(function (поток) {
       var тип = какойФормат();
-      try {
-        ПИШЕМ = тип ? new окно.MediaRecorder(поток, { mimeType: тип })
-                    : new окно.MediaRecorder(поток);
-      } catch (е) { return false; }
-      ПИШЕМ.ondataavailable = function (с) {
-        if (!СЕРВЕРОМ) return;
-        кусокНаСервер(с.data, (ПИШЕМ && ПИШЕМ.mimeType) || тип || 'audio/webm');
-      };
-      ПИШЕМ.onerror = function () { серверомСнять(); };
-      try { ПИШЕМ.start(ПИШЕМКУСОК); } catch (е) { return false; }
+      /* v=913 · Прежде писали одной записью с нарезкой start(4000). Но
+         заголовок файла (webm/mp4) есть только в ПЕРВОМ куске такой
+         нарезки, остальные - голые обрывки, и сервер их не разбирал:
+         слышались только первые четыре секунды. Теперь каждый кусок -
+         своя запись целиком: пишем 4 секунды, останавливаем, шлём
+         готовый файл и сразу начинаем следующий. */
+      function кусокЗаписи() {
+        if (!СЕРВЕРОМ) return false;
+        var з;
+        try {
+          з = тип ? new окно.MediaRecorder(поток, { mimeType: тип })
+                  : new окно.MediaRecorder(поток);
+        } catch (е) { return false; }
+        var части = [];
+        з.ondataavailable = function (с) { if (с.data && с.data.size) части.push(с.data); };
+        з.onstop = function () {
+          if (!СЕРВЕРОМ || ПИШЕМ !== з) return;
+          var вид = з.mimeType || тип || 'audio/webm';
+          if (части.length) кусокНаСервер(new окно.Blob(части, { type: вид }), вид);
+          if (!кусокЗаписи()) серверомСнять();
+        };
+        з.onerror = function () { серверомСнять(); };
+        try { з.start(); } catch (е) { return false; }
+        ПИШЕМ = з;
+        setTimeout(function () {
+          try { if (ПИШЕМ === з && з.state !== 'inactive') з.stop(); } catch (е) {}
+        }, ПИШЕМКУСОК);
+        return true;
+      }
       СЕРВЕРОМ = true;
+      if (!кусокЗаписи()) {
+        СЕРВЕРОМ = false;
+        try { if (CW.медиаОтдать) CW.медиаОтдать('голос'); } catch (е) {}
+        return false;
+      }
       слушает = true; поднимаем = false;
       музыке(true);
       слышалиКогда = Date.now();
@@ -1000,7 +1024,7 @@
 
   function серверомСнять() {
     if (ПИШЕМ) {
-      try { ПИШЕМ.ondataavailable = null; ПИШЕМ.onerror = null; } catch (е) {}
+      try { ПИШЕМ.ondataavailable = null; ПИШЕМ.onerror = null; ПИШЕМ.onstop = null; } catch (е) {}
       try { if (ПИШЕМ.state !== 'inactive') ПИШЕМ.stop(); } catch (е) {}
       ПИШЕМ = null;
     }

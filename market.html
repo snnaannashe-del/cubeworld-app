@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261209-912" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-913" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261209-912" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-913" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-912">
-<link rel="stylesheet" href="shared/style.css?v=20261209-912">
-<link rel="stylesheet" href="shared/window.css?v=20261209-912">
-<link rel="stylesheet" href="shared/account.css?v=20261209-912">
-<script src="shared/theme.js?v=20261209-912"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261209-912">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-913">
+<link rel="stylesheet" href="shared/style.css?v=20261209-913">
+<link rel="stylesheet" href="shared/window.css?v=20261209-913">
+<link rel="stylesheet" href="shared/account.css?v=20261209-913">
+<script src="shared/theme.js?v=20261209-913"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261209-913">
 <!--
   МАРКЕТПЛЕЙС.
 
@@ -451,21 +451,21 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261209-912"></script>
-<script src="shared/ui.js?v=20261209-912"></script>
-<script src="shared/смайлы.js?v=20261209-912"></script>
-<script src="shared/лица.js?v=20261209-912"></script>
-<script src="shared/эфир.js?v=20261209-912"></script>
-<script src="shared/icons.js?v=20261209-912"></script>
-<script src="shared/window.js?v=20261209-912"></script>
-<script src="shared/продавец.js?v=20261209-912"></script>
-<script src="shared/корзина.js?v=20261209-912"></script>
-<script src="shared/без-копий.js?v=20261209-912"></script>
-<script src="shared/time.js?v=20261209-912"></script>
-<script src="shared/auth.js?v=20261209-912"></script>
-<script src="shared/lang.js?v=20261209-912"></script>
-<script src="shared/account.js?v=20261209-912"></script>
-<script src="shared/shell.js?v=20261209-912"></script>
+<script src="shared/api.js?v=20261209-913"></script>
+<script src="shared/ui.js?v=20261209-913"></script>
+<script src="shared/смайлы.js?v=20261209-913"></script>
+<script src="shared/лица.js?v=20261209-913"></script>
+<script src="shared/эфир.js?v=20261209-913"></script>
+<script src="shared/icons.js?v=20261209-913"></script>
+<script src="shared/window.js?v=20261209-913"></script>
+<script src="shared/продавец.js?v=20261209-913"></script>
+<script src="shared/корзина.js?v=20261209-913"></script>
+<script src="shared/без-копий.js?v=20261209-913"></script>
+<script src="shared/time.js?v=20261209-913"></script>
+<script src="shared/auth.js?v=20261209-913"></script>
+<script src="shared/lang.js?v=20261209-913"></script>
+<script src="shared/account.js?v=20261209-913"></script>
+<script src="shared/shell.js?v=20261209-913"></script>
 <script>
 'use strict';
 
@@ -1559,7 +1559,7 @@ function поднять(т) {
                  : Т('Поднято') + '. ' + Т.с('Осталось поднятий: {н}', { н: осталось }));
       загрузить();
     })
-    .catch(function (е) { CW.сказать(е.message || 'Не вышло'); });
+    .catch(function (е) { CW.сказать(е.message || Т('Не вышло')); });
 }
 
 function переключитьПродажу(т) {
@@ -1569,7 +1569,7 @@ function переключитьПродажу(т) {
   }).then(function () {
     CW.сказать(куда === 'active' ? Т('Товар снова на витрине') : Т('Снят с витрины'));
     открыть(т.id);
-  }).catch(function (е) { CW.сказать(е.message || 'Не вышло'); });
+  }).catch(function (е) { CW.сказать(е.message || Т('Не вышло')); });
 }
 
 function удалить(т) {
@@ -1777,6 +1777,12 @@ function заказ(з) {
     кнопки.appendChild(кнопка(Т('Отменить заказ'), 'опасная', function () { двинуть(з, 'cancelled'); }));
   } else if (!продавец && з.status === 'sent') {
     кнопки.appendChild(кнопка('Получил', 'главная', function () { двинуть(з, 'done'); }));
+    /* v=913 · не дошло — спор: решит продавец или площадка (107). */
+    кнопки.appendChild(кнопка(Т('Не дошло'), 'опасная', function () { двинуть(з, 'dispute'); }));
+  } else if (!продавец && з.status === 'dispute') {
+    кнопки.appendChild(кнопка('Получил', 'главная', function () { двинуть(з, 'done'); }));
+  } else if (продавец && з.status === 'dispute') {
+    кнопки.appendChild(кнопка('Отменить', 'опасная', function () { двинуть(з, 'cancelled'); }));
   }
   if (кнопки.children.length) у.appendChild(кнопки);
   return у;
@@ -1784,6 +1790,7 @@ function заказ(з) {
 
 function шагЗаказа(с) {
   return { paid: 'оплачен, ждёт отправки', sent: 'в пути',
+           dispute: 'спор: не дошло',
            done: 'получен', cancelled: 'отменён' }[с] || с;
 }
 
@@ -1793,12 +1800,13 @@ function двинуть(з, куда) {
       способ: 'POST', тело: { status: куда }
     }).then(function () {
       CW.сказать({ sent: Т('Отмечено: отправлено'), done: Т('Готово, деньги у продавца'),
+                   dispute: Т('Спор открыт: деньги у площадки, пока он не решён'),
                    cancelled: Т('Заказ отменён, деньги вернулись') }[куда]);
       /* Деньги шевельнулись — спрашиваем, сколько их теперь, и правим
          верхнюю полосу: своего счёта ответ о заказе не содержит. */
       CW.кто(true).then(function (я) { CW.обновитьБаланс(я && я.cube_balance); });
       загрузить();
-    }).catch(function (е) { CW.сказать(е.message || 'Не вышло'); });
+    }).catch(function (е) { CW.сказать(е.message || Т('Не вышло')); });
   };
 
   if (куда === 'done') {
@@ -1911,7 +1919,7 @@ function послатьФайл(путь, ф, т) {
   CW.спросить(путь, { способ: 'POST', тело: пачка, сроком: 120000 })
     .then(function () { CW.сказать(Т('Готово')); открыть(т.id); })
     .catch(function (е) {
-      CW.сказать(е.сеть ? 'Нет связи с сервером' : (е.message || 'Не загрузилось'));
+      CW.сказать(е.сеть ? Т('Нет связи с сервером') : (е.message || Т('Не загрузилось')));
     });
 }
 

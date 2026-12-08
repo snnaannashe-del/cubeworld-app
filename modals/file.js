@@ -349,7 +349,7 @@ CW.модаль('file', function (данные) {
       })
       .catch(function (е) {
         кн.disabled = false;
-        CW.сказать((е && е.message) || 'Не сохранилось', 6000);
+        CW.сказать((е && е.message) || Т('Не сохранилось'), 6000);
       });
   }
 
@@ -413,9 +413,12 @@ CW.модаль('file', function (данные) {
      сообщение с адресом — тем же путём, каким уходит вложение из
      переписки. */
   function отправить() {
-    CW.спросить('/groups', { тихо: true }).then(function (о) {
+    /* v=913 · /groups - это витрина ОТКРЫТЫХ групп, первые 50: приватных
+       там нет вовсе, а свои дальше 50-й не попадали. Свои группы -
+       /groups/my (и приватные тоже, свежие сверху). */
+    CW.спросить('/groups/my', { тихо: true }).then(function (о) {
       var группы = (Array.isArray(о) ? о : ((о && (о.groups || о.items)) || []))
-        .filter(function (г) { return г && (г.is_member || г.member || г.joined); });
+        .filter(function (г) { return г && г.id != null; });
       return CW.спросить('/dm/inbox', { тихо: true }).then(function (д) {
         куда((Array.isArray(д) ? д : ((д && д.items) || [])), группы);
       }).catch(function () { куда([], группы); });
@@ -471,7 +474,7 @@ CW.модаль('file', function (данные) {
     }).then(function () {
       CW.сказать(Т('Файл отправлен'), 2500);
     }).catch(function (е) {
-      CW.сказать((е && е.message) || 'Не отправилось', 6000);
+      CW.сказать((е && е.message) || Т('Не отправилось'), 6000);
     });
   }
 

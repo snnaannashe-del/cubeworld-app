@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261209-912" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-913" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261209-912" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-913" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-912">
-<link rel="stylesheet" href="shared/style.css?v=20261209-912">
-<link rel="stylesheet" href="shared/window.css?v=20261209-912">
-<link rel="stylesheet" href="shared/account.css?v=20261209-912">
-<script src="shared/theme.js?v=20261209-912"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261209-912">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-913">
+<link rel="stylesheet" href="shared/style.css?v=20261209-913">
+<link rel="stylesheet" href="shared/window.css?v=20261209-913">
+<link rel="stylesheet" href="shared/account.css?v=20261209-913">
+<script src="shared/theme.js?v=20261209-913"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261209-913">
 <!--
   ЧАТЫ.
 
@@ -246,25 +246,25 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261209-912"></script>
-<script src="shared/ui.js?v=20261209-912"></script>
-<script src="shared/смайлы.js?v=20261209-912"></script>
-<script src="shared/лица.js?v=20261209-912"></script>
-<script src="shared/эфир.js?v=20261209-912"></script>
-<script src="shared/icons.js?v=20261209-912"></script>
-<script src="shared/window.js?v=20261209-912"></script>
-<script src="shared/без-копий.js?v=20261209-912"></script>
-<script src="shared/time.js?v=20261209-912"></script>
-<script src="shared/auth.js?v=20261209-912"></script>
-<script src="shared/lang.js?v=20261209-912"></script>
-<script src="shared/account.js?v=20261209-912"></script>
-<script src="shared/shell.js?v=20261209-912"></script>
-<script src="shared/вложения.js?v=20261209-912"></script>
-<script src="shared/запись-голоса.js?v=20261209-912"></script>
-<script src="shared/кнопки-сообщения.js?v=20261209-912"></script>
-<script src="shared/chat.js?v=20261209-912"></script>
-<script src="shared/shelf.js?v=20261209-912"></script>
-<script src="shared/архив.js?v=20261209-912"></script>
+<script src="shared/api.js?v=20261209-913"></script>
+<script src="shared/ui.js?v=20261209-913"></script>
+<script src="shared/смайлы.js?v=20261209-913"></script>
+<script src="shared/лица.js?v=20261209-913"></script>
+<script src="shared/эфир.js?v=20261209-913"></script>
+<script src="shared/icons.js?v=20261209-913"></script>
+<script src="shared/window.js?v=20261209-913"></script>
+<script src="shared/без-копий.js?v=20261209-913"></script>
+<script src="shared/time.js?v=20261209-913"></script>
+<script src="shared/auth.js?v=20261209-913"></script>
+<script src="shared/lang.js?v=20261209-913"></script>
+<script src="shared/account.js?v=20261209-913"></script>
+<script src="shared/shell.js?v=20261209-913"></script>
+<script src="shared/вложения.js?v=20261209-913"></script>
+<script src="shared/запись-голоса.js?v=20261209-913"></script>
+<script src="shared/кнопки-сообщения.js?v=20261209-913"></script>
+<script src="shared/chat.js?v=20261209-913"></script>
+<script src="shared/shelf.js?v=20261209-913"></script>
+<script src="shared/архив.js?v=20261209-913"></script>
 <script>
 'use strict';
 
@@ -519,6 +519,7 @@ function показатьСписок() {
        «пет» не находило «Пётр» — и переписка с ним исчезала из списка,
        хотя в окне поиска тот же запрос его находил. */
     var что = CW.ровно(С.ищем);
+    достатьОжившие();
     var ряды = С.входящие.filter(function (п) {
       /* Убранное в архив не показываем — в том и смысл архива. При
          поиске тоже: человек ищет среди того, что у него в списке. */
@@ -618,7 +619,8 @@ function убратьПоДолгому(узел, п) {
       .catch(function () {})
       .then(function () {
         CW.архив.положить(ключСтроки(п), CW.имяЧеловека(п)
-                          + (п.e2e ? ' · ' + Т('Чат E2E') : ''));
+                          + (п.e2e ? ' · ' + Т('Чат E2E') : ''),
+                          п.last_time_iso || '');
         CW.сказать(Т('Убрано в архив'));
         показатьСписок();
       });
@@ -908,6 +910,25 @@ function открыть(кто, имя, шифр) {
    v=637. Обычная переписка и шифрованная стоят в списке отдельно, как
    в других программах: это разные разговоры, и убирать в архив их надо
    по отдельности. Поэтому у шифрованной свой ключ: «12:e2e». */
+/* v=913 · Собеседник написал в убранную переписку - она возвращается
+   в список, как в любой почте. Новое = последнее сообщение не моё и
+   позже того, что было последним в миг, когда убрали (часы сервера).
+   У старых записей архива этой отметки нет: сравниваем с мигом уборки
+   по часам браузера, с запасом в пять минут на расхождение часов. */
+function достатьОжившие() {
+  if (!CW.архив || !CW.архив.запись) return;
+  (С.входящие || []).forEach(function (п) {
+    if (!п || п.last_from_me || !п.last_time_iso) return;
+    var з = CW.архив.запись(ключСтроки(п));
+    if (!з) return;
+    var сейчас = CW.миг ? CW.миг(п.last_time_iso) : Date.parse(п.last_time_iso);
+    if (!сейчас) return;
+    var было = з.п ? (CW.миг ? CW.миг(з.п) : Date.parse(з.п)) : 0;
+    var ожила = было ? (сейчас > было) : (сейчас > Number(з.t || 0) + 5 * 60 * 1000);
+    if (ожила) CW.архив.вернуть(ключСтроки(п));
+  });
+}
+
 function ключСтроки(п) {
   return п && п.e2e ? (п.peer_id + ':e2e') : (п && п.peer_id);
 }

@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261209-912" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon.svg?v=20261209-913" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="../icons/favicon-96.png?v=20261209-912" sizes="96x96" type="image/png">
+<link rel="icon" href="../icons/favicon-96.png?v=20261209-913" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=20261209-912">
-<link rel="stylesheet" href="../shared/style.css?v=20261209-912">
-<link rel="stylesheet" href="../shared/window.css?v=20261209-912">
-<link rel="stylesheet" href="../shared/account.css?v=20261209-912">
-<script src="../shared/theme.js?v=20261209-912"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261209-912">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=20261209-913">
+<link rel="stylesheet" href="../shared/style.css?v=20261209-913">
+<link rel="stylesheet" href="../shared/window.css?v=20261209-913">
+<link rel="stylesheet" href="../shared/account.css?v=20261209-913">
+<script src="../shared/theme.js?v=20261209-913"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261209-913">
 <!--
   ПРОФИЛЬ: два окна.
 
@@ -354,20 +354,20 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261209-912"></script>
-<script src="../shared/ui.js?v=20261209-912"></script>
-<script src="../shared/смайлы.js?v=20261209-912"></script>
-<script src="../shared/лица.js?v=20261209-912"></script>
-<script src="../shared/эфир.js?v=20261209-912"></script>
-<script src="../shared/icons.js?v=20261209-912"></script>
-<script src="../shared/window.js?v=20261209-912"></script>
-<script src="../shared/продавец.js?v=20261209-912"></script>
-<script src="../shared/без-копий.js?v=20261209-912"></script>
-<script src="../shared/time.js?v=20261209-912"></script>
-<script src="../shared/auth.js?v=20261209-912"></script>
-<script src="../shared/lang.js?v=20261209-912"></script>
-<script src="../shared/account.js?v=20261209-912"></script>
-<script src="../shared/shell.js?v=20261209-912"></script>
+<script src="../shared/api.js?v=20261209-913"></script>
+<script src="../shared/ui.js?v=20261209-913"></script>
+<script src="../shared/смайлы.js?v=20261209-913"></script>
+<script src="../shared/лица.js?v=20261209-913"></script>
+<script src="../shared/эфир.js?v=20261209-913"></script>
+<script src="../shared/icons.js?v=20261209-913"></script>
+<script src="../shared/window.js?v=20261209-913"></script>
+<script src="../shared/продавец.js?v=20261209-913"></script>
+<script src="../shared/без-копий.js?v=20261209-913"></script>
+<script src="../shared/time.js?v=20261209-913"></script>
+<script src="../shared/auth.js?v=20261209-913"></script>
+<script src="../shared/lang.js?v=20261209-913"></script>
+<script src="../shared/account.js?v=20261209-913"></script>
+<script src="../shared/shell.js?v=20261209-913"></script>
 <script>
 'use strict';
 
@@ -550,7 +550,10 @@ function собрать() {
        уже есть. */
     Я.подписан = !!счёт.following;
 
-    разобратьХранилище((о[2] && о[2].prefs) || {});
+    /* v=913 · у чужого — то, что он выставил на люди: сервер отдаёт это
+       вместе с профилем (38). */
+    разобратьХранилище((о[2] && о[2].prefs)
+                     || (ЧУЖОЙ && о[0] && о[0].public_prefs) || {});
 
     Я.записи = Array.isArray(о[3]) ? о[3] : [];
 
@@ -680,6 +683,9 @@ function переключитьПодписку() {
   var было = !!Я.подписан;
   CW.спросить('/follow/' + Я.id, { способ: было ? 'DELETE' : 'POST' })
     .then(function (о) {
+      /* v=913 · Счётчики профиля лежат в запасе три минуты: без этого
+         после подписки и у него, и у меня ещё 3 минуты были старые числа. */
+      забытьПодписки(Я.id);
       Я.подписан = о && о.following != null ? !!о.following : !было;
       if (о && о.followers_count != null) Я.подписчики = о.followers_count;
       if (о && о.following_count != null) Я.подписки = о.following_count;
@@ -687,6 +693,13 @@ function переключитьПодписку() {
       портфолио();
     })
     .catch(function (е) { CW.сказать((е && е.message) || Т('Не вышло'), 5000); });
+}
+
+/* v=913 · Забыть запасные копии счётчиков подписок: его и мои. */
+function забытьПодписки(кого) {
+  if (!CW.запасЗабыть) return;
+  var мой = ((CW.ясныйЯ && CW.ясныйЯ()) || {}).id;
+  ['/follow/' + кого, мой ? '/follow/' + мой : ''].forEach(function (а) { if (а) CW.запасЗабыть(а); });
 }
 
 /* Уведомления по человеку: сервер помнит, о ком сообщать, а события

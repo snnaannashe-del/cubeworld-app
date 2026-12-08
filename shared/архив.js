@@ -122,15 +122,30 @@
 
       список: function () { return СПИСОК.slice(); },
 
+      /* v=913 · Запись архива целиком (или null): нужна, чтобы сравнить
+         её «п» и «t» со свежим сообщением. */
+      запись: function (uid) {
+        uid = String(uid);
+        for (var i = 0; i < СПИСОК.length; i++) {
+          if (String(СПИСОК[i].uid) === uid) return СПИСОК[i];
+        }
+        return null;
+      },
+
       внутри: function (uid) {
         uid = String(uid);
         return СПИСОК.some(function (з) { return String(з.uid) === uid; });
       },
 
-      положить: function (uid, имя) {
+      /* v=913 · «последнее» - время последнего сообщения по часам
+         сервера (last_time_iso) в миг, когда убрали. По нему чаты видят,
+         что собеседник написал снова, и достают переписку обратно. */
+      положить: function (uid, имя, последнее) {
         uid = String(uid);
         if (склад.внутри(uid)) return;
-        СПИСОК.unshift({ uid: uid, имя: имя || Т('Пользователь'), t: Date.now() });
+        var з = { uid: uid, имя: имя || Т('Пользователь'), t: Date.now() };
+        if (последнее) з.п = String(последнее);
+        СПИСОК.unshift(з);
         if (СПИСОК.length > ПРЕДЕЛ) СПИСОК = СПИСОК.slice(0, ПРЕДЕЛ);
         вБраузер(); наСервер(); сказать();
       },

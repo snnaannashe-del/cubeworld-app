@@ -174,6 +174,13 @@ CW.модаль('people', function (данные) {
       б.disabled = true;
       CW.спросить('/follow/' + ч.id, { способ: было ? 'DELETE' : 'POST' })
         .then(function () {
+          /* v=913 · счётчики профиля (его и мои) не должны жить старой копией */
+          if (CW.запасЗабыть) {
+            var мой = ((CW.ясныйЯ && CW.ясныйЯ()) || {}).id;
+            ['/follow/' + ч.id, мой ? '/follow/' + мой : ''].forEach(function (а) {
+              if (а) CW.запасЗабыть(а);
+            });
+          }
           ч.i_follow = !было;
           б.disabled = false;
           нарисоватьКнопку();

@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261209-912" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-913" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261209-912" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-913" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-912">
-<link rel="stylesheet" href="shared/style.css?v=20261209-912">
-<link rel="stylesheet" href="shared/window.css?v=20261209-912">
-<link rel="stylesheet" href="shared/account.css?v=20261209-912">
-<script src="shared/theme.js?v=20261209-912"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261209-912">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-913">
+<link rel="stylesheet" href="shared/style.css?v=20261209-913">
+<link rel="stylesheet" href="shared/window.css?v=20261209-913">
+<link rel="stylesheet" href="shared/account.css?v=20261209-913">
+<script src="shared/theme.js?v=20261209-913"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261209-913">
 <!--
   ПРИГЛАШЕНИЯ.
 
@@ -158,19 +158,19 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261209-912"></script>
-<script src="shared/ui.js?v=20261209-912"></script>
-<script src="shared/смайлы.js?v=20261209-912"></script>
-<script src="shared/лица.js?v=20261209-912"></script>
-<script src="shared/эфир.js?v=20261209-912"></script>
-<script src="shared/icons.js?v=20261209-912"></script>
-<script src="shared/window.js?v=20261209-912"></script>
-<script src="shared/без-копий.js?v=20261209-912"></script>
-<script src="shared/time.js?v=20261209-912"></script>
-<script src="shared/auth.js?v=20261209-912"></script>
-<script src="shared/lang.js?v=20261209-912"></script>
-<script src="shared/account.js?v=20261209-912"></script>
-<script src="shared/shell.js?v=20261209-912"></script>
+<script src="shared/api.js?v=20261209-913"></script>
+<script src="shared/ui.js?v=20261209-913"></script>
+<script src="shared/смайлы.js?v=20261209-913"></script>
+<script src="shared/лица.js?v=20261209-913"></script>
+<script src="shared/эфир.js?v=20261209-913"></script>
+<script src="shared/icons.js?v=20261209-913"></script>
+<script src="shared/window.js?v=20261209-913"></script>
+<script src="shared/без-копий.js?v=20261209-913"></script>
+<script src="shared/time.js?v=20261209-913"></script>
+<script src="shared/auth.js?v=20261209-913"></script>
+<script src="shared/lang.js?v=20261209-913"></script>
+<script src="shared/account.js?v=20261209-913"></script>
+<script src="shared/shell.js?v=20261209-913"></script>
 <script>
 'use strict';
 
@@ -222,9 +222,14 @@ function показать(д) {
 
   тело.innerHTML = '';
 
-  /* ── сколько платят ── */
+  /* ── сколько платят ──
+     v=913 · bonus_inviter - старая награда «за первое действие», её
+     сервер больше не платит (на рабочем сервере она 0, и страница писала
+     «0 CUBE»). Платит он REF_PAID_CUBE (database.py) = 0,10 за друга,
+     оплатившего подписку; отдаёт его - берём его число, нет - 0,10. */
+  var заДруга = (д.paid_cube != null) ? Number(д.paid_cube) : 0.10;
   тело.appendChild(кусок('про-награду',
-      '<b>' + cube(д.bonus_inviter) + '</b> '
+      '<b>' + cube(заДруга) + '</b> '
     + CW.безопасно(Т('CUBE приходят, когда приглашённый оплатит подписку.'))
     + (д.bonus_friend ? ' ' + CW.безопасно(Т('Другу:')) + ' <b>' + cube(д.bonus_friend) + '</b> CUBE.' : '')));
 

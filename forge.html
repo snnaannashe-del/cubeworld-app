@@ -10,15 +10,15 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261209-912" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-913" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261209-912" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-913" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-912">
-<link rel="stylesheet" href="shared/style.css?v=20261209-912">
-<script src="shared/theme.js?v=20261209-912"></script>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-913">
+<link rel="stylesheet" href="shared/style.css?v=20261209-913">
+<script src="shared/theme.js?v=20261209-913"></script>
 <!--
   КУЗНИЦА — служебная страница хозяина. Для всех остальных это просто
   окошко с полем «Код», и так задумано.
@@ -144,8 +144,8 @@ th{ color:var(--текст3); font-weight:600; }
 <body>
 <div class="об" id="об"></div>
 
-<script src="shared/api.js?v=20261209-912"></script>
-<script src="shared/lang.js?v=20261209-912"></script>
+<script src="shared/api.js?v=20261209-913"></script>
+<script src="shared/lang.js?v=20261209-913"></script>
 <script>
 'use strict';
 (function () {
@@ -977,7 +977,7 @@ th{ color:var(--текст3); font-weight:600; }
             + 'виден в обзоре, в списке пришедших.</div>'
             + '<div class="сетка" style="margin-top:10px">'
             + '<div><label>Номер человека</label><input id="кч-ид" inputmode="numeric"></div>'
-            + '<div><label>Тариф</label><input id="кч-тариф" placeholder="premium"></div>'
+            + '<div><label>Тариф</label><input id="кч-тариф" placeholder="silver / gold"></div>'
             + '</div>'
             + '<div class="ряд" style="margin-top:12px">'
             + '<button id="кч-оживить">Оживить ключ</button>'
@@ -1003,7 +1003,10 @@ th{ color:var(--текст3); font-weight:600; }
           ключИтог('работаю…', 'тихо');
           спрос('/admin/upgrade', { способ: 'POST',
                                     тело: { user_id: Number(ид), to_type: т } })
-            .then(function () { ключИтог('тариф поднят: ' + т, 'добро'); })
+            // v=913 · пишем то, что сервер реально включил, и до какого числа (136)
+            .then(function (о) { ключИтог(о && о.plan
+                ? 'тариф ' + о.plan + ' до ' + String(о.expires_at || '').slice(0, 10)
+                : 'ключ: ' + ((о && о.key_type) || т), 'добро'); })
             .catch(function (е) { ключИтог((е && е.message) || 'не вышло', 'беда'); });
         };
       })
