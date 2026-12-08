@@ -342,7 +342,9 @@ function положить(о) {
   С.стат    = о[0] || {};
   С.сегодня = о[1] || {};
   С.оценка  = о[2] || {};
-  С.история = Array.isArray(о[3]) ? о[3] : ((о[3] && о[3].items) || []);
+  /* v=912 · Начисления по дням отдаёт /rewards/days ({days:[{amount,text,at}]}),
+     а /rewards/history - старые месячные заявки (reward_claims), там пусто. */
+  С.история = Array.isArray(о[3]) ? о[3] : ((о[3] && (о[3].days || о[3].items)) || []);
   С.планы   = (о[4] && о[4].plans) || null;
   показать();
 }
@@ -351,7 +353,7 @@ function свежее() {
     CW.спросить('/activity/stats',    { тихо: true }),
     CW.спросить('/rewards/today',     { тихо: true }),
     CW.спросить('/rewards/estimate',  { тихо: true }),
-    CW.спросить('/rewards/history',   { тихо: true }),
+    CW.спросить('/rewards/days',      { тихо: true }),
     CW.спросить('/plans',             { тихо: true })
   ]).then(положить).catch(function () {});
 }
@@ -359,7 +361,7 @@ Promise.all([
   CW.спросить('/activity/stats',    { сроком: 20000, запас: 120 }),
   CW.спросить('/rewards/today',     { тихо: true, запас: 120 }),
   CW.спросить('/rewards/estimate',  { тихо: true, запас: 120 }),
-  CW.спросить('/rewards/history',   { тихо: true, запас: 600 }),
+  CW.спросить('/rewards/days',      { тихо: true, запас: 600 }),
   CW.спросить('/plans',             { тихо: true, запас: 86400 })
 ]).then(function (о) {
   положить(о);
@@ -730,8 +732,8 @@ function кускомНачисления() {
   С.история.forEach(function (н) {
     где.appendChild(кусок('начисление',
         '<span>'
-      +   '<div class="день">' + CW.безопасно(н.day || н.month || '') + '</div>'
-      +   '<div class="за-что">' + CW.безопасно(н.reason || н.note || Т('Награда')) + '</div>'
+      +   '<div class="день">' + CW.безопасно(н.day || н.month || String(н.at || '').slice(0, 10)) + '</div>'
+      +   '<div class="за-что">' + CW.безопасно(н.reason || н.note || н.text || Т('Награда')) + '</div>'
       + '</span>'
       + '<span class="сумма">+' + cube(н.cube || н.amount) + ' CUBE</span>'));
   });
