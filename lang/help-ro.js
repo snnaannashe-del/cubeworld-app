@@ -563,6 +563,25 @@ CW.словарь('ro', {
 
   /* ── ответа нет ── */
   'Про «{что}» у меня ответа нет. Я знаю площадку: CUBE и начисления, лимиты, свайп, кошелёк, ключи, сигналы, кубы и группы, игру с кубами, эфиры, оформление и голосовые команды.':
-    'Despre «{что}» nu am un răspuns. Ce cunosc este platforma: CUBE și recompensele, limitele, swapul, portofelul, cheile, semnalele, cuburile și grupurile, jocul cu cuburi, transmisiunile, aspectul și comenzile vocale.'
+    'Despre «{что}» nu am un răspuns. Ce cunosc este platforma: CUBE și recompensele, limitele, swapul, portofelul, cheile, semnalele, cuburile și grupurile, jocul cu cuburi, transmisiunile, aspectul și comenzile vocale.',
 
+  /* ── v=919 · исправленные ответы ── */
+  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки — в «Заработать».":
+    "Recompensele vin în CUBE o dată pe zi cu Silver și Gold; cu VIP sunt doar de exercițiu: o zi activă online, postările și comentariile tale de la 10 000 de vizualizări, invitații care au plătit abonament și bonusuri pentru o săptămână, o lună și un an la rând. Ratele exacte sunt în „Câștigă”.",
+  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: упёрся — действие просто не засчитывается, наказания за это нет.":
+    "Conversații noi 20, postări 50, comentarii 50, aprecieri 500, urmăriri 500. Vizualizările nu pot fi umflate deloc. Numărătoarea merge pe zile UTC: ai atins limita, acțiunea pur și simplu nu se numără, fără pedeapsă.",
+  "Через свайп: меняешь заработанные CUBE на крипту и указываешь свой адрес. Заявка от $5, до $2000 в сутки, комиссию сети платит получатель. Проверяем вручную и отправляем, обычно в течение рабочего дня. Выплат в долларах на карту нет.":
+    "Prin swap: schimbi CUBE câștigați pe cripto și indici adresa ta. Cerere de la 5 $, până la 2000 $ pe zi; comisionul rețelei îl plătește destinatarul. Verificăm manual și trimitem, de obicei într-o zi lucrătoare. Plăți în dolari pe card nu există.",
+  "Вип — бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер — 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд — 30 CUBE в месяц: 33 куба и всё сразу.":
+    "VIP e gratuit: 3 cuburi, flux, jocuri, chaturi și grupuri. Silver costă 14 CUBE pe lună: 11 cuburi, semnale, piață, transmisiuni și recompense CUBE. Gold costă 30 CUBE pe lună: 33 de cuburi și totul deodată.",
+  "Что даёт подписка?":
+    "Ce oferă un abonament?",
+  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер — когда Голд закончится.":
+    "Silver și Gold deschid recompense CUBE reale (cu VIP sunt de exercițiu), semnale, piața, transmisiuni și mai multe cuburi. De la Silver la Gold poți trece imediat: restul de Silver se transformă în zile de Gold. De la Gold la Silver doar când se termină Gold.",
+  "Реакции показывают автору, что пост понравился. CUBE за них не начисляются: платятся посты и комментарии от 10 тысяч просмотров. Лайков в сутки можно поставить до 500.":
+    "Reacțiile îi arată autorului că ți-a plăcut postarea. Nu aduc CUBE: se plătesc postările și comentariile de la 10 000 de vizualizări. Poți da până la 500 de aprecieri pe zi.",
+  "Тридцать подарков от Розы за 1 CUBE до Куба-легенды за 1000. Половина стоимости подарка уходит ведущему, половина остаётся площадке.":
+    "Treizeci de cadouri, de la Trandafirul de 1 CUBE la Cubul legendă de 1000. Jumătate din preț merge la gazdă, jumătate rămâne platformei.",
+  "Нет. Игры дают очки и личный рекорд, он хранится в твоём браузере. CUBE начисляет сервер за активность и просмотры: рисовать монеты в браузере значило бы врать.":
+    "Nu. Jocurile dau puncte și un record personal, păstrat în browserul tău. CUBE îi creditează serverul pentru activitate și vizualizări: să desenăm monede în browser ar fi o minciună.",
 });

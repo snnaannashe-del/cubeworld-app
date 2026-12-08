@@ -90,6 +90,7 @@
      его. И ключ не заводится, пока не известно, чей он: прежде при
      пустом «я» он ложился под именем «cw_е2е:» и подменял настоящий. */
   var ЗАВОДИМ = null;
+  var ПРЕЖНИЕ = [];      /* v=919 · [{личный: CryptoKey, открытый}] — старые ключи аккаунта */
   function завести() {
     if (!КРИПТО) return Promise.reject(new Error(Т('Этот браузер не умеет шифровать')));
     if (МОЙ) return Promise.resolve(МОЙ);
@@ -104,44 +105,160 @@
     return ЗАВОДИМ;
   }
 
-  function заводить() {
-    if (МОЙ) return Promise.resolve(МОЙ);
-    var лежит = null;
-    try { лежит = окно.localStorage.getItem(имяПамяти()); } catch (е) {}
+  /* ── КЛЮЧИ ХОДЯТ С АККАУНТОМ ── v=919
+     Анни: «если я отправляю сообщение в E2E, второй сразу ничего не
+     видит, а со временем и у меня ничего не видно». Причина: тайный ключ
+     жил только в памяти браузера, а смена аккаунта на телефоне стирала
+     его (CW.забытьЛичное). Новый вход — новый ключ, и вся прежняя
+     переписка запиралась ключом, которого больше нет ни у кого.
 
-    if (лежит) {
-      var п;
-      try { п = JSON.parse(лежит); } catch (е) { п = null; }
-      if (п && п.личный && п.открытый) {
-        return КРИПТО.importKey('jwk', п.личный, { name: 'ECDH', namedCurve: 'P-256' },
-                                true, ['deriveKey'])
-          .then(function (личный) {
-            МОЙ = { личный: личный, открытый: п.открытый };
-            return объявить().then(function () { return МОЙ; });
-          })
-          .catch(function () { return новый(); });
-      }
-    }
-    return новый();
+     Теперь у аккаунта одна «связка»: нынешний ключ и все прежние. Её
+     копия лежит на сервере, ЗАПЕРТАЯ ключом входа (CUBE-…) прямо здесь,
+     на устройстве: PBKDF2 → AES-GCM. Сервер ключ входа хранит только
+     отпечатком, поэтому открыть копию не может. Любое устройство, где
+     вошли этим ключом, достаёт ту же связку и читает всю переписку. */
+  var СОЛЬ_ПРОХОДОВ = 150000;
+
+  function ключВхода() {
+    try { return String(CW.взять(CW.КЛЮЧИ.ключ) || '').trim().toUpperCase(); }
+    catch (е) { return ''; }
   }
 
-  function новый() {
+  function замокИзКлюча(ключ, соль) {
+    return КРИПТО.importKey('raw', вБайты(ключ), 'PBKDF2', false, ['deriveKey'])
+      .then(function (база) {
+        return КРИПТО.deriveKey({ name: 'PBKDF2', salt: соль, iterations: СОЛЬ_ПРОХОДОВ,
+                                  hash: 'SHA-256' }, база,
+                                { name: 'AES-GCM', length: 256 }, false,
+                                ['encrypt', 'decrypt']);
+      });
+  }
+
+  function запереть(связка, ключ) {
+    var соль = окно.crypto.getRandomValues(new Uint8Array(16));
+    var iv = окно.crypto.getRandomValues(new Uint8Array(12));
+    return замокИзКлюча(ключ, соль).then(function (замок) {
+      return КРИПТО.encrypt({ name: 'AES-GCM', iv: iv }, замок,
+                            вБайты(JSON.stringify(связка)));
+    }).then(function (шифр) {
+      return 'e2eb1:' + окно.btoa(JSON.stringify({ s: в64(соль), i: в64(iv), t: в64(шифр) }));   /* латиница: btoa кириллицу не берёт */
+    });
+  }
+
+  function отпереть(строка, ключ) {
+    строка = String(строка || '');
+    if (строка.indexOf('e2eb1:') !== 0 || !ключ) return Promise.resolve(null);
+    var п;
+    try { п = JSON.parse(окно.atob(строка.slice(6))); } catch (е) { return Promise.resolve(null); }
+    return замокИзКлюча(ключ, из64(п.s)).then(function (замок) {
+      return КРИПТО.decrypt({ name: 'AES-GCM', iv: из64(п.i) }, замок, из64(п.t));
+    }).then(function (б) {
+      var с = JSON.parse(изБайт(б));
+      return (с && с.личный && с.открытый) ? с : null;
+    }).catch(function () { return null; });
+  }
+
+  /* Связка: {личный: jwk, открытый: строка, прежние: [{личный, открытый}]} */
+  function слить(главная, добавка) {
+    var итог = { личный: главная.личный, открытый: главная.открытый, прежние: [] };
+    var было = {}; было[главная.открытый] = 1;
+    function взять(к) {
+      if (!к || !к.личный || !к.открытый || было[к.открытый]) return;
+      было[к.открытый] = 1;
+      итог.прежние.push({ личный: к.личный, открытый: к.открытый });
+    }
+    (главная.прежние || []).forEach(взять);
+    if (добавка) { взять(добавка); (добавка.прежние || []).forEach(взять); }
+    итог.прежние = итог.прежние.slice(-40);
+    return итог;
+  }
+
+  function одинаковые(а, б) {
+    if (!а || !б || а.открытый !== б.открытый) return false;
+    var ка = (а.прежние || []).map(function (к) { return к.открытый; }).sort().join('|');
+    var кб = (б.прежние || []).map(function (к) { return к.открытый; }).sort().join('|');
+    return ка === кб;
+  }
+
+  function новаяСвязка() {
     return КРИПТО.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveKey'])
       .then(function (пара) {
-        return Promise.all([
-          КРИПТО.exportKey('jwk', пара.privateKey),
-          КРИПТО.exportKey('jwk', пара.publicKey)
-        ]).then(function (обе) {
-          var открытый = JSON.stringify({ kty: обе[1].kty, crv: обе[1].crv,
-                                          x: обе[1].x, y: обе[1].y });
-          try {
-            окно.localStorage.setItem(имяПамяти(),
-              JSON.stringify({ личный: обе[0], открытый: открытый }));
-          } catch (е) {}
-          МОЙ = { личный: пара.privateKey, открытый: открытый };
-          return объявить().then(function () { return МОЙ; });
+        return Promise.all([КРИПТО.exportKey('jwk', пара.privateKey),
+                            КРИПТО.exportKey('jwk', пара.publicKey)]);
+      }).then(function (обе) {
+        return { личный: обе[0], прежние: [],
+                 открытый: JSON.stringify({ kty: обе[1].kty, crv: обе[1].crv,
+                                            x: обе[1].x, y: обе[1].y }) };
+      });
+  }
+
+  function вПамять(связка) {
+    try { окно.localStorage.setItem(имяПамяти(), JSON.stringify(связка)); } catch (е) {}
+  }
+
+  function поднять(связка) {
+    function одну(к) {
+      return КРИПТО.importKey('jwk', к.личный, { name: 'ECDH', namedCurve: 'P-256' },
+                              true, ['deriveKey'])
+        .then(function (л) { return { личный: л, открытый: к.открытый }; },
+              function () { return null; });
+    }
+    return Promise.all([одну(связка)].concat((связка.прежние || []).map(одну)))
+      .then(function (все) {
+        if (!все[0]) throw new Error('ключ');
+        МОЙ = все[0];
+        ПРЕЖНИЕ = все.slice(1).filter(Boolean);
+        return МОЙ;
+      });
+  }
+
+  function заводить() {
+    if (МОЙ) return Promise.resolve(МОЙ);
+    var местная = null;
+    try { местная = JSON.parse(окно.localStorage.getItem(имяПамяти()) || 'null'); } catch (е) {}
+    if (местная && !(местная.личный && местная.открытый)) местная = null;
+    var ключ = ключВхода();
+
+    var сервер = CW.спросить('/me/e2e-backup', { тихо: true, сроком: 15000 })
+      .then(function (д) { return { ок: true, blob: д && д.blob }; },
+            function () { return { ок: false }; });
+
+    return сервер.then(function (з) {
+      return отпереть(з.blob, ключ).then(function (снаружи) {
+        var шаг;
+        if (снаружи) шаг = Promise.resolve(слить(снаружи, местная));
+        else if (местная) шаг = Promise.resolve(слить(местная, null));
+        else шаг = новаяСвязка();
+        return шаг.then(function (связка) {
+          вПамять(связка);
+          /* Копию на сервер — только когда сервер ответил (иначе можно
+             затереть чужую, более полную связку) и когда есть чем
+             запереть. Запись, которую не открыть этим ключом входа (ключ
+             сменили, а копию не перезаперли), заменяем своей. */
+          if (з.ок && ключ && !одинаковые(связка, снаружи)) {
+            запереть(связка, ключ).then(function (blob) {
+              return CW.спросить('/me/e2e-backup', { способ: 'PUT', тихо: true,
+                                                     тело: { blob: blob } });
+            }).catch(function () {});
+          }
+          return поднять(связка);
         });
       });
+    }).then(function () {
+      return объявить().then(function () { return МОЙ; });
+    });
+  }
+
+  /* После «Сменить ключ» копию надо перезапереть новым ключом входа,
+     иначе следующее устройство её не откроет. */
+  function перезапереть(новыйКлюч) {
+    var связка = null;
+    try { связка = JSON.parse(окно.localStorage.getItem(имяПамяти()) || 'null'); } catch (е) {}
+    новыйКлюч = String(новыйКлюч || '').trim().toUpperCase();
+    if (!КРИПТО || !связка || !связка.личный || !новыйКлюч) return Promise.resolve(false);
+    return запереть(связка, новыйКлюч).then(function (blob) {
+      return CW.спросить('/me/e2e-backup', { способ: 'PUT', тихо: true, тело: { blob: blob } });
+    }).then(function () { return true; }, function () { return false; });
   }
 
   /* Открытый ключ кладём на сервер под меткой устройства: по ней
@@ -159,7 +276,7 @@
 
   function забыть() {
     try { окно.localStorage.removeItem(имяПамяти()); } catch (е) {}
-    МОЙ = null;
+    МОЙ = null; ПРЕЖНИЕ = [];
     return CW.спросить('/me/e2e-key', { способ: 'DELETE', тихо: true })
       .catch(function () {});
   }
@@ -181,12 +298,12 @@
   }
 
   /* ── общий секрет с одним устройством ───────────────────────────── */
-  function общийКлюч(чужойJwk) {
+  function общийКлюч(чужойJwk, свойЛичный) {
     var jwk;
     try { jwk = JSON.parse(чужойJwk); } catch (е) { return Promise.reject(new Error('ключ')); }
     return КРИПТО.importKey('jwk', jwk, { name: 'ECDH', namedCurve: 'P-256' }, false, [])
       .then(function (чужой) {
-        return КРИПТО.deriveKey({ name: 'ECDH', public: чужой }, МОЙ.личный,
+        return КРИПТО.deriveKey({ name: 'ECDH', public: чужой }, свойЛичный || МОЙ.личный,
                                 { name: 'AES-GCM', length: 256 }, false,
                                 ['encrypt', 'decrypt']);
       });
@@ -262,6 +379,26 @@
      Перебираем замки: какой-то из них наш. Не нашлось — значит писали
      не этому устройству (человек завёл ключ позже), и честно говорим
      об этом, а не делаем вид, что сообщения нет. */
+  function перебрать(пакет, общий) {
+    var шаг = Promise.resolve(null);
+    пакет.з.forEach(function (з) {
+      шаг = шаг.then(function (уже) {
+        if (уже !== null) return уже;
+        return КРИПТО.decrypt({ name: 'AES-GCM', iv: из64(з.с) }, общий, из64(з.к))
+          .then(function (ключСообщения) {
+            return КРИПТО.importKey('raw', ключСообщения, { name: 'AES-GCM' },
+                                    false, ['decrypt']);
+          })
+          .then(function (к) {
+            return КРИПТО.decrypt({ name: 'AES-GCM', iv: из64(пакет.с) }, к, из64(пакет.т));
+          })
+          .then(function (текст) { return изБайт(текст); })
+          .catch(function () { return null; });
+      });
+    });
+    return шаг;
+  }
+
   function распечатать(строка) {
     строка = String(строка || '');
     if (строка.indexOf('e2e1:') !== 0) return Promise.resolve(null);
@@ -273,23 +410,15 @@
     } catch (е) { return Promise.resolve(null); }
     if (!пакет || !пакет.з || !пакет.от) return Promise.resolve(null);
 
+    /* v=919 · пробуем нынешний ключ и все прежние ключи аккаунта. */
     return завести().then(function () {
-      return общийКлюч(пакет.от);
-    }).then(function (общий) {
       var шаг = Promise.resolve(null);
-      пакет.з.forEach(function (з) {
+      [МОЙ].concat(ПРЕЖНИЕ).forEach(function (мой) {
         шаг = шаг.then(function (уже) {
-          if (уже) return уже;
-          return КРИПТО.decrypt({ name: 'AES-GCM', iv: из64(з.с) }, общий, из64(з.к))
-            .then(function (ключСообщения) {
-              return КРИПТО.importKey('raw', ключСообщения, { name: 'AES-GCM' },
-                                      false, ['decrypt']);
-            })
-            .then(function (к) {
-              return КРИПТО.decrypt({ name: 'AES-GCM', iv: из64(пакет.с) }, к, из64(пакет.т));
-            })
-            .then(function (текст) { return изБайт(текст); })
-            .catch(function () { return null; });
+          if (уже !== null) return уже;
+          return общийКлюч(пакет.от, мой.личный).then(function (общий) {
+            return перебрать(пакет, общий);
+          }).catch(function () { return null; });
         });
       });
       return шаг;
@@ -302,6 +431,7 @@
     распечатать: распечатать,
     моё: моё,
     забыть: забыть,
+    перезапереть: перезапереть,
     умеет: !!КРИПТО
   };
 

@@ -563,6 +563,25 @@ CW.словарь('hu', {
 
   /* ── ответа нет ── */
   'Про «{что}» у меня ответа нет. Я знаю площадку: CUBE и начисления, лимиты, свайп, кошелёк, ключи, сигналы, кубы и группы, игру с кубами, эфиры, оформление и голосовые команды.':
-    '«{что}» kérdésre nincs válaszom. Amit ismerek, az a platform: CUBE és jutalmak, korlátok, swap, tárca, kulcsok, jelzések, kockák és csoportok, a kockajáték, az adások, a megjelenés és a hangparancsok.'
+    '«{что}» kérdésre nincs válaszom. Amit ismerek, az a platform: CUBE és jutalmak, korlátok, swap, tárca, kulcsok, jelzések, kockák és csoportok, a kockajáték, az adások, a megjelenés és a hangparancsok.',
 
+  /* ── v=919 · исправленные ответы ── */
+  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки — в «Заработать».":
+    "A jutalmak CUBE-ban jönnek naponta egyszer Silver és Gold esetén; VIP-nél csak gyakorlásként: aktív nap online, saját posztok és hozzászólások 10 000 megtekintéstől, meghívottak, akik fizettek előfizetést, és bónuszok egy hét, egy hónap és egy év folyamatosságért. A pontos díjak a „Keress” részben vannak.",
+  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: упёрся — действие просто не засчитывается, наказания за это нет.":
+    "Új beszélgetés 20, poszt 50, hozzászólás 50, kedvelés 500, követés 500. A megtekintéseket nem lehet felfújni. A számlálás UTC-napok szerint megy: ha eléred a korlátot, a művelet egyszerűen nem számít, büntetés nincs.",
+  "Через свайп: меняешь заработанные CUBE на крипту и указываешь свой адрес. Заявка от $5, до $2000 в сутки, комиссию сети платит получатель. Проверяем вручную и отправляем, обычно в течение рабочего дня. Выплат в долларах на карту нет.":
+    "A swapon keresztül: a megkeresett CUBE-ot kriptóra váltod, és megadod a címedet. Igénylés 5 $-tól, napi 2000 $-ig; a hálózati díjat a címzett fizeti. Kézzel ellenőrizzük és küldjük, általában egy munkanapon belül. Dollárkifizetés kártyára nincs.",
+  "Вип — бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер — 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд — 30 CUBE в месяц: 33 куба и всё сразу.":
+    "A VIP ingyenes: 3 kocka, hírfolyam, játékok, csevegések és csoportok. A Silver havi 14 CUBE: 11 kocka, jelzések, piac, élő adások és CUBE-jutalmak. A Gold havi 30 CUBE: 33 kocka és minden egyszerre.",
+  "Что даёт подписка?":
+    "Mit ad az előfizetés?",
+  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер — когда Голд закончится.":
+    "A Silver és a Gold valódi CUBE-jutalmakat nyit meg (VIP-nél ezek gyakorlásként mennek), jelzéseket, a piacot, élő adásokat és több kockát. Silverről Goldra azonnal lehet váltani: a Silver maradéka Gold-napokra számolódik át. Goldról Silverre csak a Gold lejárta után.",
+  "Реакции показывают автору, что пост понравился. CUBE за них не начисляются: платятся посты и комментарии от 10 тысяч просмотров. Лайков в сутки можно поставить до 500.":
+    "A reakciók megmutatják a szerzőnek, hogy tetszett a poszt. CUBE nem jár értük: a posztokat és hozzászólásokat 10 000 megtekintéstől fizetjük. Naponta legfeljebb 500 kedvelés adható.",
+  "Тридцать подарков от Розы за 1 CUBE до Куба-легенды за 1000. Половина стоимости подарка уходит ведущему, половина остаётся площадке.":
+    "Harminc ajándék, az 1 CUBE-os Rózsától az 1000-es Legendás kockáig. Az ár fele a műsorvezetőé, fele a platformnál marad.",
+  "Нет. Игры дают очки и личный рекорд, он хранится в твоём браузере. CUBE начисляет сервер за активность и просмотры: рисовать монеты в браузере значило бы врать.":
+    "Nem. A játékok pontot és személyes rekordot adnak, amit a böngésződ tárol. CUBE-ot a szerver ír jóvá aktivitásért és megtekintésekért: érméket rajzolni a böngészőben hazugság lenne.",
 });

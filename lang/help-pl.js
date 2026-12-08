@@ -563,6 +563,25 @@ CW.словарь('pl', {
 
   /* ── ответа нет ── */
   'Про «{что}» у меня ответа нет. Я знаю площадку: CUBE и начисления, лимиты, свайп, кошелёк, ключи, сигналы, кубы и группы, игру с кубами, эфиры, оформление и голосовые команды.':
-    'O «{что}» nie mam odpowiedzi. Znam platformę: CUBE i naliczenia, limity, swap, portfel, klucze, sygnały, kostki i grupy, grę z kostkami, transmisje, wygląd i komendy głosowe.'
+    'O «{что}» nie mam odpowiedzi. Znam platformę: CUBE i naliczenia, limity, swap, portfel, klucze, sygnały, kostki i grupy, grę z kostkami, transmisje, wygląd i komendy głosowe.',
 
+  /* ── v=919 · исправленные ответы ── */
+  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки — в «Заработать».":
+    "Nagrody przychodzą w CUBE raz na dobę w Silver i Gold; w VIP są tylko treningowe: aktywny dzień w sieci, własne posty i komentarze od 10 000 wyświetleń, zaproszeni, którzy opłacili subskrypcję, i premie za tydzień, miesiąc i rok z rzędu. Dokładne stawki są w „Zarabiaj”.",
+  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: упёрся — действие просто не засчитывается, наказания за это нет.":
+    "Nowe rozmowy 20, posty 50, komentarze 50, polubienia 500, obserwacje 500. Wyświetleń nie da się nabić. Licznik idzie według dób UTC: limit osiągnięty — akcja po prostu się nie liczy, kary nie ma.",
+  "Через свайп: меняешь заработанные CUBE на крипту и указываешь свой адрес. Заявка от $5, до $2000 в сутки, комиссию сети платит получатель. Проверяем вручную и отправляем, обычно в течение рабочего дня. Выплат в долларах на карту нет.":
+    "Przez swap: wymieniasz zarobione CUBE na kryptowalutę i podajesz swój adres. Od 5 $ za wniosek, do 2000 $ na dobę; opłatę sieci płaci odbiorca. Sprawdzamy ręcznie i wysyłamy, zwykle w ciągu dnia roboczego. Wypłat w dolarach na kartę nie ma.",
+  "Вип — бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер — 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд — 30 CUBE в месяц: 33 куба и всё сразу.":
+    "VIP jest darmowy: 3 kostki, feed, gry, czaty i grupy. Silver to 14 CUBE miesięcznie: 11 kostek, sygnały, rynek, transmisje i nagrody CUBE. Gold to 30 CUBE miesięcznie: 33 kostki i wszystko naraz.",
+  "Что даёт подписка?":
+    "Co daje subskrypcja?",
+  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер — когда Голд закончится.":
+    "Silver i Gold otwierają prawdziwe nagrody CUBE (w VIP są treningowe), sygnały, rynek, transmisje i więcej kostek. Z Silver na Gold można przejść od razu: reszta Silver zamieni się w dni Gold. Z Gold na Silver dopiero, gdy Gold się skończy.",
+  "Реакции показывают автору, что пост понравился. CUBE за них не начисляются: платятся посты и комментарии от 10 тысяч просмотров. Лайков в сутки можно поставить до 500.":
+    "Reakcje pokazują autorowi, że post ci się spodobał. Nie dają CUBE: płatne są posty i komentarze od 10 000 wyświetleń. Dziennie możesz dać do 500 polubień.",
+  "Тридцать подарков от Розы за 1 CUBE до Куба-легенды за 1000. Половина стоимости подарка уходит ведущему, половина остаётся площадке.":
+    "Trzydzieści prezentów, od Róży za 1 CUBE do Legendarnej kostki za 1000. Połowa ceny trafia do prowadzącego, połowa zostaje platformie.",
+  "Нет. Игры дают очки и личный рекорд, он хранится в твоём браузере. CUBE начисляет сервер за активность и просмотры: рисовать монеты в браузере значило бы врать.":
+    "Nie. Gry dają punkty i osobisty rekord, przechowywany w twojej przeglądarce. CUBE nalicza serwer za aktywność i wyświetlenia: rysowanie monet w przeglądarce byłoby kłamstwem.",
 });

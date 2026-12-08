@@ -563,6 +563,25 @@ CW.словарь('de', {
 
   /* ── ответа нет ── */
   'Про «{что}» у меня ответа нет. Я знаю площадку: CUBE и начисления, лимиты, свайп, кошелёк, ключи, сигналы, кубы и группы, игру с кубами, эфиры, оформление и голосовые команды.':
-    'Zu «{что}» habe ich keine Antwort. Was ich kenne, ist die Plattform: CUBE und Gutschriften, Grenzen, den Swap, die Wallet, Schlüssel, Signale, Würfel und Gruppen, das Würfelspiel, Livestreams, die Darstellung und die Sprachbefehle.'
+    'Zu «{что}» habe ich keine Antwort. Was ich kenne, ist die Plattform: CUBE und Gutschriften, Grenzen, den Swap, die Wallet, Schlüssel, Signale, Würfel und Gruppen, das Würfelspiel, Livestreams, die Darstellung und die Sprachbefehle.',
 
+  /* ── v=919 · исправленные ответы ── */
+  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки — в «Заработать».":
+    "Belohnungen kommen einmal täglich in CUBE, bei Silver und Gold; bei VIP sind sie nur zum Üben: ein aktiver Tag online, eigene Posts und Kommentare ab 10.000 Aufrufen, eingeladene Freunde mit bezahltem Abo und Boni für eine Woche, einen Monat und ein Jahr am Stück. Genaue Sätze stehen unter „Verdienen“.",
+  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: упёрся — действие просто не засчитывается, наказания за это нет.":
+    "Neue Chats 20, Beiträge 50, Kommentare 50, Likes 500, Abos 500. Aufrufe lassen sich gar nicht künstlich steigern. Gezählt wird nach UTC-Tagen: Ist das Limit erreicht, zählt die Aktion einfach nicht, eine Strafe gibt es nicht.",
+  "Через свайп: меняешь заработанные CUBE на крипту и указываешь свой адрес. Заявка от $5, до $2000 в сутки, комиссию сети платит получатель. Проверяем вручную и отправляем, обычно в течение рабочего дня. Выплат в долларах на карту нет.":
+    "Über den Swap: Du tauschst verdiente CUBE in Krypto und gibst deine Adresse an. Ab 5 $ pro Antrag, bis 2000 $ pro Tag; die Netzwerkgebühr zahlt der Empfänger. Wir prüfen von Hand und senden, meist innerhalb eines Arbeitstags. Dollar-Auszahlungen auf eine Karte gibt es nicht.",
+  "Вип — бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер — 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд — 30 CUBE в месяц: 33 куба и всё сразу.":
+    "VIP ist kostenlos: 3 Würfel, Feed, Spiele, Chats und Gruppen. Silver kostet 14 CUBE im Monat: 11 Würfel, Signale, Markt, Livestreams und CUBE-Belohnungen. Gold kostet 30 CUBE im Monat: 33 Würfel und alles auf einmal.",
+  "Что даёт подписка?":
+    "Was bringt ein Abo?",
+  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер — когда Голд закончится.":
+    "Silver und Gold schalten echte CUBE-Belohnungen frei (bei VIP nur zum Üben), Signale, den Markt, Livestreams und mehr Würfel. Von Silver zu Gold geht es sofort: Der Rest von Silver wird in Gold-Tage umgerechnet. Von Gold zu Silver erst, wenn Gold endet.",
+  "Реакции показывают автору, что пост понравился. CUBE за них не начисляются: платятся посты и комментарии от 10 тысяч просмотров. Лайков в сутки можно поставить до 500.":
+    "Reaktionen zeigen dem Autor, dass dir der Beitrag gefällt. CUBE gibt es dafür nicht: Bezahlt werden Beiträge und Kommentare ab 10.000 Aufrufen. Pro Tag sind bis zu 500 Likes möglich.",
+  "Тридцать подарков от Розы за 1 CUBE до Куба-легенды за 1000. Половина стоимости подарка уходит ведущему, половина остаётся площадке.":
+    "Dreißig Geschenke, von der Rose für 1 CUBE bis zum Legenden-Würfel für 1000. Die Hälfte des Preises geht an den Streamer, die Hälfte bleibt der Plattform.",
+  "Нет. Игры дают очки и личный рекорд, он хранится в твоём браузере. CUBE начисляет сервер за активность и просмотры: рисовать монеты в браузере значило бы врать.":
+    "Nein. Spiele geben Punkte und einen persönlichen Rekord, gespeichert in deinem Browser. CUBE schreibt der Server für Aktivität und Aufrufe gut: Münzen im Browser zu malen wäre gelogen.",
 });
