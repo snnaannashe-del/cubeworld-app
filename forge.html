@@ -966,7 +966,8 @@ th{ color:var(--текст3); font-weight:600; }
                        + '<td class="тихо">' + безопасно(з['user_id']) + '</td>'
                        + '<td>' + деньги(з['cube_amount']) + '</td>'
                        + '<td>' + безопасно((з['coin'] || '') + ' ' + (з['network'] || з['net'] || ''))
-                       + '<br><span class="тихо">' + безопасно(з['address'] || '') + '</span></td>'
+                       /* v=912 · Адрес выплаты в заявке лежит в payout_address, поля address нет. */
+                       + '<br><span class="тихо">' + безопасно(з['payout_address'] || з['address'] || '') + '</span></td>'
                        + '<td><button class="мелкая" data-ушло="' + з['id'] + '">Отправлено</button> '
                        + '<button class="мелкая опасная" data-назад="' + з['id'] + '">Вернуть</button>'
                        + '</td></tr>';
