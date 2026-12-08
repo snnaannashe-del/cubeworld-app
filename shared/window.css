@@ -2942,6 +2942,9 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
   position:absolute; inset:0; width:100%; height:100%;
   object-fit:cover; display:block; z-index:1; background:#05070c;
 }
+/* v=913 · display:block сильнее встроенного [hidden]: спрятанная
+   обложка оставалась поверх видео. */
+.эф-живой[hidden]{ display:none; }
 
 /* ── ОДИН УЧАСТНИК КРУПНО (v=691) ──
    Поверх кадра, но под плитками: плитки остаются доступны, чтобы можно
