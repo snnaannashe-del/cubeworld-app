@@ -563,6 +563,25 @@ CW.словарь('vi', {
 
   /* ── ответа нет ── */
   'Про «{что}» у меня ответа нет. Я знаю площадку: CUBE и начисления, лимиты, свайп, кошелёк, ключи, сигналы, кубы и группы, игру с кубами, эфиры, оформление и голосовые команды.':
-    'Về «{что}» thì tôi không có câu trả lời. Thứ tôi biết là nền tảng này: CUBE và phần thưởng, hạn mức, swap, ví, chìa khóa, tín hiệu, khối và nhóm, trò chơi với khối, buổi phát, giao diện và lệnh thoại.'
+    'Về «{что}» thì tôi không có câu trả lời. Thứ tôi biết là nền tảng này: CUBE và phần thưởng, hạn mức, swap, ví, chìa khóa, tín hiệu, khối và nhóm, trò chơi với khối, buổi phát, giao diện và lệnh thoại.',
 
+  /* ── v=919 · исправленные ответы ── */
+  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки — в «Заработать».":
+    "Phần thưởng đến bằng CUBE mỗi ngày một lần với Silver và Gold; với VIP chỉ là luyện tập: một ngày hoạt động trực tuyến, bài đăng và bình luận của bạn từ 10.000 lượt xem, người được mời đã trả gói, và thưởng cho một tuần, một tháng và một năm liên tục. Mức chính xác có trong «Kiếm tiền».",
+  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: упёрся — действие просто не засчитывается, наказания за это нет.":
+    "Cuộc trò chuyện mới 20, bài đăng 50, bình luận 50, lượt thích 500, lượt theo dõi 500. Lượt xem hoàn toàn không thể thổi phồng. Đếm theo ngày UTC: chạm giới hạn thì hành động đơn giản không được tính, không bị phạt.",
+  "Через свайп: меняешь заработанные CUBE на крипту и указываешь свой адрес. Заявка от $5, до $2000 в сутки, комиссию сети платит получатель. Проверяем вручную и отправляем, обычно в течение рабочего дня. Выплат в долларах на карту нет.":
+    "Qua swap: bạn đổi CUBE kiếm được sang tiền mã hóa và nhập địa chỉ của mình. Yêu cầu từ 5 $, tối đa 2000 $ mỗi ngày; phí mạng do người nhận trả. Chúng tôi kiểm tra thủ công rồi gửi, thường trong một ngày làm việc. Không có chi trả bằng đô la vào thẻ.",
+  "Вип — бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер — 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд — 30 CUBE в месяц: 33 куба и всё сразу.":
+    "VIP miễn phí: 3 khối, bảng tin, trò chơi, trò chuyện và nhóm. Silver 14 CUBE mỗi tháng: 11 khối, tín hiệu, chợ, phát trực tiếp và thưởng CUBE. Gold 30 CUBE mỗi tháng: 33 khối và mọi thứ cùng lúc.",
+  "Что даёт подписка?":
+    "Gói đăng ký mang lại gì?",
+  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер — когда Голд закончится.":
+    "Silver và Gold mở thưởng CUBE thật (với VIP chỉ là luyện tập), tín hiệu, chợ, phát trực tiếp và nhiều khối hơn. Từ Silver lên Gold có thể chuyển ngay: phần Silver còn lại được quy đổi thành ngày Gold. Từ Gold xuống Silver chỉ khi Gold hết hạn.",
+  "Реакции показывают автору, что пост понравился. CUBE за них не начисляются: платятся посты и комментарии от 10 тысяч просмотров. Лайков в сутки можно поставить до 500.":
+    "Cảm xúc cho tác giả biết bạn thích bài đăng. Chúng không mang lại CUBE: bài đăng và bình luận được trả từ 10.000 lượt xem. Mỗi ngày bạn có thể thích tối đa 500 lần.",
+  "Тридцать подарков от Розы за 1 CUBE до Куба-легенды за 1000. Половина стоимости подарка уходит ведущему, половина остаётся площадке.":
+    "Ba mươi món quà, từ Hoa hồng giá 1 CUBE đến Khối huyền thoại giá 1000. Một nửa giá quà thuộc về người phát, một nửa ở lại với nền tảng.",
+  "Нет. Игры дают очки и личный рекорд, он хранится в твоём браузере. CUBE начисляет сервер за активность и просмотры: рисовать монеты в браузере значило бы врать.":
+    "Không. Trò chơi cho điểm và kỷ lục cá nhân, lưu trong trình duyệt của bạn. CUBE do máy chủ cộng cho hoạt động và lượt xem: vẽ đồng xu trong trình duyệt sẽ là nói dối.",
 });

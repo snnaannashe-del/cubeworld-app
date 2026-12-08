@@ -71,7 +71,7 @@
 
      На localhost число берём живое: там правки идут поминутно, и ждать
      выкладки, чтобы увидеть свою же правку, незачем. */
-  CW.сборка = '20261209-918';
+  CW.сборка = '20261209-919';
 
   CW.версия = (function () {
     var х = окно.location.hostname || '';
@@ -370,7 +370,7 @@
       // v=915 · Cloudflare отдаёт страницы и без .html: /tariff, /index
       if (/(^|\/)(index(\.html)?)?$/.test(путь)
           || /(tariff|privacy|terms|clean)(\.html)?$/.test(путь)) return false;
-      окно.location.href = CW.раздел ? CW.раздел('index') : 'index.html';
+      окно.location.replace(CW.раздел ? CW.раздел('index') : 'index.html');   // v=919 · без следа в истории
       return true;   /* v=915 · увели сами — второй переход съел бы пометку */
     });
   }

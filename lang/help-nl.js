@@ -563,6 +563,25 @@ CW.словарь('nl', {
 
   /* ── ответа нет ── */
   'Про «{что}» у меня ответа нет. Я знаю площадку: CUBE и начисления, лимиты, свайп, кошелёк, ключи, сигналы, кубы и группы, игру с кубами, эфиры, оформление и голосовые команды.':
-    'Over «{что}» heb ik geen antwoord. Wat ik ken is het platform: CUBE en beloningen, limieten, de swap, de wallet, sleutels, signalen, kubussen en groepen, het kubusspel, uitzendingen, de vormgeving en de spraakopdrachten.'
+    'Over «{что}» heb ik geen antwoord. Wat ik ken is het platform: CUBE en beloningen, limieten, de swap, de wallet, sleutels, signalen, kubussen en groepen, het kubusspel, uitzendingen, de vormgeving en de spraakopdrachten.',
 
+  /* ── v=919 · исправленные ответы ── */
+  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки — в «Заработать».":
+    "Beloningen komen eens per dag in CUBE bij Silver en Gold; bij VIP zijn ze alleen om te oefenen: een actieve dag online, je eigen posts en reacties vanaf 10.000 weergaven, uitgenodigden die een abonnement betaalden en bonussen voor een week, een maand en een jaar op rij. De precieze tarieven staan bij ‘Verdienen’.",
+  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: упёрся — действие просто не засчитывается, наказания за это нет.":
+    "Nieuwe chats 20, posts 50, reacties 50, likes 500, volgers 500. Weergaven kun je niet opblazen. Er wordt geteld per UTC-dag: limiet bereikt, dan telt de actie gewoon niet, zonder straf.",
+  "Через свайп: меняешь заработанные CUBE на крипту и указываешь свой адрес. Заявка от $5, до $2000 в сутки, комиссию сети платит получатель. Проверяем вручную и отправляем, обычно в течение рабочего дня. Выплат в долларах на карту нет.":
+    "Via de swap: je wisselt verdiende CUBE in voor crypto en geeft je adres op. Vanaf $5 per aanvraag, tot $2000 per dag; de netwerkkosten betaalt de ontvanger. We controleren met de hand en versturen, meestal binnen een werkdag. Uitbetalingen in dollars naar een kaart zijn er niet.",
+  "Вип — бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер — 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд — 30 CUBE в месяц: 33 куба и всё сразу.":
+    "VIP is gratis: 3 kubussen, feed, games, chats en groepen. Silver kost 14 CUBE per maand: 11 kubussen, signalen, markt, livestreams en CUBE-beloningen. Gold kost 30 CUBE per maand: 33 kubussen en alles tegelijk.",
+  "Что даёт подписка?":
+    "Wat geeft een abonnement?",
+  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер — когда Голд закончится.":
+    "Silver en Gold openen echte CUBE-beloningen (bij VIP zijn die om te oefenen), signalen, de markt, livestreams en meer kubussen. Van Silver naar Gold kan meteen: de rest van Silver wordt omgerekend naar Gold-dagen. Van Gold naar Silver pas als Gold afloopt.",
+  "Реакции показывают автору, что пост понравился. CUBE за них не начисляются: платятся посты и комментарии от 10 тысяч просмотров. Лайков в сутки можно поставить до 500.":
+    "Reacties laten de maker zien dat je de post leuk vond. Ze leveren geen CUBE op: posts en reacties worden betaald vanaf 10.000 weergaven. Je kunt tot 500 likes per dag geven.",
+  "Тридцать подарков от Розы за 1 CUBE до Куба-легенды за 1000. Половина стоимости подарка уходит ведущему, половина остаётся площадке.":
+    "Dertig cadeaus, van de Roos voor 1 CUBE tot de Legendekubus voor 1000. De helft van de prijs gaat naar de streamer, de helft blijft bij het platform.",
+  "Нет. Игры дают очки и личный рекорд, он хранится в твоём браузере. CUBE начисляет сервер за активность и просмотры: рисовать монеты в браузере значило бы врать.":
+    "Nee. Games geven punten en een persoonlijk record, bewaard in je browser. CUBE wordt door de server bijgeschreven voor activiteit en weergaven: munten in de browser tekenen zou liegen zijn.",
 });

@@ -563,6 +563,25 @@ CW.словарь('fi', {
 
   /* ── ответа нет ── */
   'Про «{что}» у меня ответа нет. Я знаю площадку: CUBE и начисления, лимиты, свайп, кошелёк, ключи, сигналы, кубы и группы, игру с кубами, эфиры, оформление и голосовые команды.':
-    'Aiheesta «{что}» minulla ei ole vastausta. Se, minkä osaan, on alusta: CUBE ja palkkiot, rajat, swap, lompakko, avaimet, signaalit, kuutiot ja ryhmät, peli kuutioilla, lähetykset, ulkoasu ja äänikomennot.'
+    'Aiheesta «{что}» minulla ei ole vastausta. Se, minkä osaan, on alusta: CUBE ja palkkiot, rajat, swap, lompakko, avaimet, signaalit, kuutiot ja ryhmät, peli kuutioilla, lähetykset, ulkoasu ja äänikomennot.',
 
+  /* ── v=919 · исправленные ответы ── */
+  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки — в «Заработать».":
+    "Palkkiot tulevat CUBEina kerran vuorokaudessa Silverissä ja Goldissa; VIP:ssä ne ovat vain harjoitusta: aktiivinen päivä verkossa, omat julkaisut ja kommentit 10 000 katselusta alkaen, kutsutut, jotka maksoivat tilauksen, ja bonukset viikon, kuukauden ja vuoden putkesta. Tarkat summat ovat kohdassa ”Ansaitse”.",
+  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: упёрся — действие просто не засчитывается, наказания за это нет.":
+    "Uusia keskusteluja 20, julkaisuja 50, kommentteja 50, tykkäyksiä 500, seurauksia 500. Katseluja ei voi paisuttaa. Laskenta menee UTC-vuorokausittain: kun raja tulee vastaan, toimintoa ei vain lasketa, rangaistusta ei ole.",
+  "Через свайп: меняешь заработанные CUBE на крипту и указываешь свой адрес. Заявка от $5, до $2000 в сутки, комиссию сети платит получатель. Проверяем вручную и отправляем, обычно в течение рабочего дня. Выплат в долларах на карту нет.":
+    "Swapin kautta: vaihdat ansaitut CUBEt kryptoon ja annat osoitteesi. Pyyntö alkaen 5 $, enintään 2000 $ vuorokaudessa; verkkomaksun maksaa vastaanottaja. Tarkistamme käsin ja lähetämme, yleensä työpäivän sisällä. Dollarimaksuja kortille ei ole.",
+  "Вип — бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер — 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд — 30 CUBE в месяц: 33 куба и всё сразу.":
+    "VIP on ilmainen: 3 kuutiota, syöte, pelit, chatit ja ryhmät. Silver maksaa 14 CUBE kuussa: 11 kuutiota, signaalit, kauppa, lähetykset ja CUBE-palkkiot. Gold maksaa 30 CUBE kuussa: 33 kuutiota ja kaikki kerralla.",
+  "Что даёт подписка?":
+    "Mitä tilaus antaa?",
+  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер — когда Голд закончится.":
+    "Silver ja Gold avaavat oikeat CUBE-palkkiot (VIP:ssä ne ovat harjoitusta), signaalit, kaupan, lähetykset ja lisää kuutioita. Silveristä Goldiin voi siirtyä heti: Silverin loppuosa muutetaan Gold-päiviksi. Goldista Silveriin vasta, kun Gold päättyy.",
+  "Реакции показывают автору, что пост понравился. CUBE за них не начисляются: платятся посты и комментарии от 10 тысяч просмотров. Лайков в сутки можно поставить до 500.":
+    "Reaktiot kertovat tekijälle, että pidit julkaisusta. Niistä ei saa CUBEja: maksetaan julkaisuista ja kommenteista 10 000 katselusta alkaen. Päivässä voi antaa enintään 500 tykkäystä.",
+  "Тридцать подарков от Розы за 1 CUBE до Куба-легенды за 1000. Половина стоимости подарка уходит ведущему, половина остаётся площадке.":
+    "Kolmekymmentä lahjaa, Ruususta 1 CUBEen Legendakuutioon 1000. Puolet lahjan hinnasta menee juontajalle, puolet jää alustalle.",
+  "Нет. Игры дают очки и личный рекорд, он хранится в твоём браузере. CUBE начисляет сервер за активность и просмотры: рисовать монеты в браузере значило бы врать.":
+    "Ei. Pelit antavat pisteitä ja oman ennätyksen, joka tallentuu selaimeesi. CUBEt hyvittää palvelin aktiivisuudesta ja katseluista: kolikoiden piirtäminen selaimeen olisi valehtelua.",
 });

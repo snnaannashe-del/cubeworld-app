@@ -563,6 +563,25 @@ CW.словарь('da', {
 
   /* ── ответа нет ── */
   'Про «{что}» у меня ответа нет. Я знаю площадку: CUBE и начисления, лимиты, свайп, кошелёк, ключи, сигналы, кубы и группы, игру с кубами, эфиры, оформление и голосовые команды.':
-    'Om «{что}» har jeg ikke noget svar. Det, jeg kan, er platformen: CUBE og belønninger, grænser, swappen, tegnebogen, nøglerne, signalerne, kuberne og grupperne, spillet med kuberne, udsendelserne, udseendet og stemmekommandoerne.'
+    'Om «{что}» har jeg ikke noget svar. Det, jeg kan, er platformen: CUBE og belønninger, grænser, swappen, tegnebogen, nøglerne, signalerne, kuberne og grupperne, spillet med kuberne, udsendelserne, udseendet og stemmekommandoerne.',
 
+  /* ── v=919 · исправленные ответы ── */
+  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки — в «Заработать».":
+    "Belønninger kommer i CUBE én gang i døgnet med Silver og Gold; med VIP er de kun til øvelse: en aktiv dag online, dine opslag og kommentarer fra 10.000 visninger, inviterede, der har betalt abonnement, og bonusser for en uge, en måned og et år i træk. De præcise satser står under »Tjen«.",
+  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: упёрся — действие просто не засчитывается, наказания за это нет.":
+    "Nye chats 20, opslag 50, kommentarer 50, likes 500, følg 500. Visninger kan slet ikke pustes op. Der tælles i UTC-døgn: rammer du grænsen, tæller handlingen bare ikke, der er ingen straf.",
+  "Через свайп: меняешь заработанные CUBE на крипту и указываешь свой адрес. Заявка от $5, до $2000 в сутки, комиссию сети платит получатель. Проверяем вручную и отправляем, обычно в течение рабочего дня. Выплат в долларах на карту нет.":
+    "Via swappen: du bytter optjente CUBE til krypto og angiver din adresse. Fra 5 $ pr. anmodning, op til 2000 $ i døgnet; netværksgebyret betales af modtageren. Vi tjekker manuelt og sender, som regel inden for en arbejdsdag. Der er ingen dollarudbetalinger til kort.",
+  "Вип — бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер — 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд — 30 CUBE в месяц: 33 куба и всё сразу.":
+    "VIP er gratis: 3 terninger, feed, spil, chats og grupper. Silver koster 14 CUBE om måneden: 11 terninger, signaler, marked, livestreams og CUBE-belønninger. Gold koster 30 CUBE om måneden: 33 terninger og det hele på én gang.",
+  "Что даёт подписка?":
+    "Hvad giver et abonnement?",
+  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер — когда Голд закончится.":
+    "Silver og Gold åbner for rigtige CUBE-belønninger (med VIP er de til øvelse), signaler, markedet, livestreams og flere terninger. Fra Silver til Gold kan du skifte med det samme: resten af Silver regnes om til Gold-dage. Fra Gold til Silver først når Gold udløber.",
+  "Реакции показывают автору, что пост понравился. CUBE за них не начисляются: платятся посты и комментарии от 10 тысяч просмотров. Лайков в сутки можно поставить до 500.":
+    "Reaktioner viser forfatteren, at du kunne lide opslaget. De giver ikke CUBE: opslag og kommentarer betales fra 10.000 visninger. Du kan give op til 500 likes om dagen.",
+  "Тридцать подарков от Розы за 1 CUBE до Куба-легенды за 1000. Половина стоимости подарка уходит ведущему, половина остаётся площадке.":
+    "Tredive gaver, fra Rosen til 1 CUBE til Legende-terningen til 1000. Halvdelen af prisen går til værten, halvdelen bliver hos platformen.",
+  "Нет. Игры дают очки и личный рекорд, он хранится в твоём браузере. CUBE начисляет сервер за активность и просмотры: рисовать монеты в браузере значило бы врать.":
+    "Nej. Spil giver point og en personlig rekord, gemt i din browser. CUBE krediteres af serveren for aktivitet og visninger: at tegne mønter i browseren ville være løgn.",
 });

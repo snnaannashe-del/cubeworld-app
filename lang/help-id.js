@@ -563,6 +563,25 @@ CW.словарь('id', {
 
   /* ── ответа нет ── */
   'Про «{что}» у меня ответа нет. Я знаю площадку: CUBE и начисления, лимиты, свайп, кошелёк, ключи, сигналы, кубы и группы, игру с кубами, эфиры, оформление и голосовые команды.':
-    'Soal «{что}» aku tidak punya jawaban. Yang kutahu adalah platform ini: CUBE dan imbalan, batas, swap, dompet, kunci, sinyal, kubus dan grup, permainan kubus, siaran, tampilan, dan perintah suara.'
+    'Soal «{что}» aku tidak punya jawaban. Yang kutahu adalah platform ini: CUBE dan imbalan, batas, swap, dompet, kunci, sinyal, kubus dan grup, permainan kubus, siaran, tampilan, dan perintah suara.',
 
+  /* ── v=919 · исправленные ответы ── */
+  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки — в «Заработать».":
+    "Hadiah datang dalam CUBE sekali sehari di Silver dan Gold; di VIP hanya untuk latihan: hari aktif online, postingan dan komentarmu sejak 10.000 tayangan, undangan yang membayar langganan, dan bonus untuk seminggu, sebulan, dan setahun berturut-turut. Tarif pastinya ada di «Hasilkan».",
+  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: упёрся — действие просто не засчитывается, наказания за это нет.":
+    "Obrolan baru 20, postingan 50, komentar 50, suka 500, ikuti 500. Tayangan sama sekali tidak bisa digelembungkan. Hitungan per hari UTC: kalau mentok batas, tindakan hanya tidak dihitung, tanpa hukuman.",
+  "Через свайп: меняешь заработанные CUBE на крипту и указываешь свой адрес. Заявка от $5, до $2000 в сутки, комиссию сети платит получатель. Проверяем вручную и отправляем, обычно в течение рабочего дня. Выплат в долларах на карту нет.":
+    "Lewat swap: tukar CUBE hasil kerjamu ke kripto dan isi alamatmu. Permintaan mulai $5, hingga $2000 per hari; biaya jaringan dibayar penerima. Kami periksa manual lalu kirim, biasanya dalam satu hari kerja. Tidak ada pembayaran dolar ke kartu.",
+  "Вип — бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер — 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд — 30 CUBE в месяц: 33 куба и всё сразу.":
+    "VIP gratis: 3 kubus, feed, game, obrolan, dan grup. Silver 14 CUBE per bulan: 11 kubus, sinyal, pasar, siaran langsung, dan hadiah CUBE. Gold 30 CUBE per bulan: 33 kubus dan semuanya sekaligus.",
+  "Что даёт подписка?":
+    "Apa yang diberikan langganan?",
+  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер — когда Голд закончится.":
+    "Silver dan Gold membuka hadiah CUBE sungguhan (di VIP hanya latihan), sinyal, pasar, siaran langsung, dan lebih banyak kubus. Dari Silver ke Gold bisa langsung: sisa Silver diubah menjadi hari Gold. Dari Gold ke Silver hanya setelah Gold berakhir.",
+  "Реакции показывают автору, что пост понравился. CUBE за них не начисляются: платятся посты и комментарии от 10 тысяч просмотров. Лайков в сутки можно поставить до 500.":
+    "Reaksi menunjukkan ke pembuat bahwa kamu suka postingannya. Reaksi tidak memberi CUBE: yang dibayar adalah postingan dan komentar sejak 10.000 tayangan. Kamu bisa memberi hingga 500 suka per hari.",
+  "Тридцать подарков от Розы за 1 CUBE до Куба-легенды за 1000. Половина стоимости подарка уходит ведущему, половина остаётся площадке.":
+    "Tiga puluh hadiah, dari Mawar seharga 1 CUBE sampai Kubus Legenda seharga 1000. Separuh harga hadiah untuk pembawa siaran, separuhnya tetap untuk platform.",
+  "Нет. Игры дают очки и личный рекорд, он хранится в твоём браузере. CUBE начисляет сервер за активность и просмотры: рисовать монеты в браузере значило бы врать.":
+    "Tidak. Game memberi poin dan rekor pribadi yang disimpan di browsermu. CUBE dikreditkan server untuk aktivitas dan tayangan: menggambar koin di browser berarti berbohong.",
 });

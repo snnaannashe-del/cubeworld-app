@@ -190,6 +190,10 @@ CW.модаль('qr', function (данные) {
     var в = document.createElement('video');
     в.setAttribute('playsinline', '');
     в.muted = true;
+    в.addEventListener('playing', function () {
+      /* ещё кадр — и размер уже квадратный */
+      window.requestAnimationFrame(function () { в.classList.add('идёт'); });
+    });
     окошко.appendChild(в);
     окошко.appendChild(CW.эл('div', 'кр-рамка'));
     куда.appendChild(окошко);
