@@ -3075,7 +3075,13 @@ function менюЗаписи(п, кадр) {
           делать: function () {
             return CW.спросить('/feed/' + п.id, { способ: 'DELETE' });
           },
-          потом: function () { взятьПервое(); }
+          потом: function () {
+            /* v=912 · Без этого лента рисовалась из сохранённой копии, и удалённая запись возвращалась. */
+            ['/feed?limit=' + ЗА_РАЗ + '&offset=0', '/feed?limit=100&offset=0',
+             '/feed/user/' + п.user_id, С.автор ? '/feed/user/' + encodeURIComponent(С.автор) : '']
+              .forEach(function (а) { if (а && CW.запасЗабыть) CW.запасЗабыть(а); });
+            взятьПервое();
+          }
         });
       } });
   } else {
