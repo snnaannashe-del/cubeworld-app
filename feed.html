@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261208-904" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261208-905" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261208-904" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261208-905" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261208-904">
-<link rel="stylesheet" href="shared/style.css?v=20261208-904">
-<link rel="stylesheet" href="shared/window.css?v=20261208-904">
-<link rel="stylesheet" href="shared/account.css?v=20261208-904">
-<script src="shared/theme.js?v=20261208-904"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261208-904">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261208-905">
+<link rel="stylesheet" href="shared/style.css?v=20261208-905">
+<link rel="stylesheet" href="shared/window.css?v=20261208-905">
+<link rel="stylesheet" href="shared/account.css?v=20261208-905">
+<script src="shared/theme.js?v=20261208-905"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261208-905">
 <!--
   ЛЕНТА.
 
@@ -740,20 +740,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261208-904"></script>
-<script src="shared/ui.js?v=20261208-904"></script>
-<script src="shared/смайлы.js?v=20261208-904"></script>
-<script src="shared/лица.js?v=20261208-904"></script>
-<script src="shared/эфир.js?v=20261208-904"></script>
-<script src="shared/icons.js?v=20261208-904"></script>
-<script src="shared/window.js?v=20261208-904"></script>
-<script src="shared/без-копий.js?v=20261208-904"></script>
-<script src="shared/time.js?v=20261208-904"></script>
-<script src="shared/auth.js?v=20261208-904"></script>
-<script src="shared/lang.js?v=20261208-904"></script>
-<script src="shared/account.js?v=20261208-904"></script>
-<script src="shared/shell.js?v=20261208-904"></script>
-<script src="shared/shelf.js?v=20261208-904"></script>
+<script src="shared/api.js?v=20261208-905"></script>
+<script src="shared/ui.js?v=20261208-905"></script>
+<script src="shared/смайлы.js?v=20261208-905"></script>
+<script src="shared/лица.js?v=20261208-905"></script>
+<script src="shared/эфир.js?v=20261208-905"></script>
+<script src="shared/icons.js?v=20261208-905"></script>
+<script src="shared/window.js?v=20261208-905"></script>
+<script src="shared/без-копий.js?v=20261208-905"></script>
+<script src="shared/time.js?v=20261208-905"></script>
+<script src="shared/auth.js?v=20261208-905"></script>
+<script src="shared/lang.js?v=20261208-905"></script>
+<script src="shared/account.js?v=20261208-905"></script>
+<script src="shared/shell.js?v=20261208-905"></script>
+<script src="shared/shelf.js?v=20261208-905"></script>
 <script>
 'use strict';
 
@@ -2481,6 +2481,70 @@ function дальниеОсвободить(кадр) {
   });
 }
 
+/* ── СТОРОЖ: ВРЕМЯ ИДЁТ, А КАРТИНКА СТОИТ. v=905 ─────────────────────
+   Анна, запись экрана: «второе видео сразу ставит картинку и только
+   звук». Это застывший раскодированный кадр: звук идёт, время бежит,
+   а новых кадров проигрыватель не отдаёт.
+
+   Телефон про это молчит: ошибки нет, событий нет, ролик считается
+   исправным. Поэтому спрашиваем сами, раз в семьсот миллисекунд:
+   сдвинулось ли время и прибавилось ли НАРИСОВАННЫХ кадров. Если
+   время идёт, а кадров нет полторы секунды подряд - переподаём
+   источник и возвращаемся на то же место. Это то же самое, что
+   человек делает руками, когда листает назад и вперёд.
+
+   Число оживлений держим на узле (data-оживили): по нему видно, было
+   ли лечение, и его же читает мерка. */
+var СТОРОЖЧАСЫ = null;
+function сторожЗавести(кадр) {
+  сторожСнять();
+  var в = кадр && кадр.querySelector('video');
+  if (!в) return;
+  var прошлоеВремя = -1, прошлоКадров = -1, стоим = 0;
+  СТОРОЖЧАСЫ = setInterval(function () {
+    if (!в.isConnected || в.paused || в.ended) { стоим = 0; return; }
+    var т = в.currentTime || 0;
+    var к = 0;
+    try {
+      var м = в.getVideoPlaybackQuality ? в.getVideoPlaybackQuality() : null;
+      к = м ? (м.totalVideoFrames || 0) : (в.webkitDecodedFrameCount || 0);
+    } catch (е) { к = 0; }
+    /* Браузер, который счётчик кадров не ведёт вовсе, отдаёт ноль
+       всегда. Такой ответ за «застыло» не считаем, иначе сторож
+       оживлял бы исправный ролик без конца. */
+    var счётЕсть = (к > 0) || (прошлоКадров > 0);
+    var времяИдёт = прошлоеВремя >= 0 && (т - прошлоеВремя) > 0.2;
+    var кадровНет = счётЕсть && прошлоКадров >= 0 && к === прошлоКадров;
+    стоим = (времяИдёт && кадровНет) ? (стоим + 1) : 0;
+    прошлоеВремя = т; прошлоКадров = к;
+    if (стоим < 2) return;                 /* две проверки подряд = 1,4 с */
+    стоим = 0;
+    /* Больше трёх раз на один кадр не лечим: если не помогло трижды,
+       беда не в проигрывателе, и дёргать его дальше только хуже. */
+    if (Number(в.dataset.оживили || 0) >= 3) { сторожСнять(); return; }
+    оживить(в);
+  }, 700);
+}
+function сторожСнять() {
+  if (СТОРОЖЧАСЫ) { clearInterval(СТОРОЖЧАСЫ); СТОРОЖЧАСЫ = null; }
+}
+function оживить(в) {
+  var где = в.currentTime || 0;
+  var адрес = в.getAttribute('src') || '';
+  if (!адрес) return;
+  var было = Number(в.dataset.оживили || 0) + 1;
+  в.dataset.оживили = String(было);
+  try {
+    в.pause();
+    в.removeAttribute('src');
+    в.load();
+    в.src = адрес;
+    в.currentTime = где;
+    var п = в.play();
+    if (п && п.catch) п.catch(function () {});
+  } catch (е) {}
+}
+
 function встал(кадр) {
   var номер = кадр.dataset.номер;
   С.текущий = номер;
@@ -2488,6 +2552,7 @@ function встал(кадр) {
 
   готовить(кадр);
   дальниеОсвободить(кадр);
+  сторожЗавести(кадр);
   погретьРазговор(номер);
   var ролик = кадр.querySelector('video');
   if (ролик) {
