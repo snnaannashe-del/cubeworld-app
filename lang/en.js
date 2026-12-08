@@ -3713,4 +3713,6 @@ CW.словарь('en', {
   'у товара нет цены — покупка закрыта': 'the item has no price, so it cannot be bought',
   'Подарочный ключ нельзя активировать на свой аккаунт — отдай его другу': 'A gift key cannot be activated on your own account. Give it to a friend',
   'У одного продавца за сутки можно купить на {предел} CUBE. Сегодня осталось {осталось}': 'You can spend up to {предел} CUBE with one seller per day. Left today: {осталось}',
+  'Комиссия внутри площадки = 0': 'Commission inside the platform = 0',
+  'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'Your Gold plan is active for {дней} more days. You can switch to Silver when it ends.',
 });
