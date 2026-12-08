@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261208-907" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261208-909" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261208-907" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261208-909" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261208-907">
-<link rel="stylesheet" href="shared/style.css?v=20261208-907">
-<link rel="stylesheet" href="shared/window.css?v=20261208-907">
-<link rel="stylesheet" href="shared/account.css?v=20261208-907">
-<script src="shared/theme.js?v=20261208-907"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261208-907">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261208-909">
+<link rel="stylesheet" href="shared/style.css?v=20261208-909">
+<link rel="stylesheet" href="shared/window.css?v=20261208-909">
+<link rel="stylesheet" href="shared/account.css?v=20261208-909">
+<script src="shared/theme.js?v=20261208-909"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261208-909">
 <!--
   ЛЕНТА.
 
@@ -740,20 +740,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261208-907"></script>
-<script src="shared/ui.js?v=20261208-907"></script>
-<script src="shared/смайлы.js?v=20261208-907"></script>
-<script src="shared/лица.js?v=20261208-907"></script>
-<script src="shared/эфир.js?v=20261208-907"></script>
-<script src="shared/icons.js?v=20261208-907"></script>
-<script src="shared/window.js?v=20261208-907"></script>
-<script src="shared/без-копий.js?v=20261208-907"></script>
-<script src="shared/time.js?v=20261208-907"></script>
-<script src="shared/auth.js?v=20261208-907"></script>
-<script src="shared/lang.js?v=20261208-907"></script>
-<script src="shared/account.js?v=20261208-907"></script>
-<script src="shared/shell.js?v=20261208-907"></script>
-<script src="shared/shelf.js?v=20261208-907"></script>
+<script src="shared/api.js?v=20261208-909"></script>
+<script src="shared/ui.js?v=20261208-909"></script>
+<script src="shared/смайлы.js?v=20261208-909"></script>
+<script src="shared/лица.js?v=20261208-909"></script>
+<script src="shared/эфир.js?v=20261208-909"></script>
+<script src="shared/icons.js?v=20261208-909"></script>
+<script src="shared/window.js?v=20261208-909"></script>
+<script src="shared/без-копий.js?v=20261208-909"></script>
+<script src="shared/time.js?v=20261208-909"></script>
+<script src="shared/auth.js?v=20261208-909"></script>
+<script src="shared/lang.js?v=20261208-909"></script>
+<script src="shared/account.js?v=20261208-909"></script>
+<script src="shared/shell.js?v=20261208-909"></script>
+<script src="shared/shelf.js?v=20261208-909"></script>
 <script>
 'use strict';
 
@@ -1134,6 +1134,19 @@ function нажать(что) {
    ЗАГРУЗКА
    ═══════════════════════════════════════════════════════════════════════ */
 взятьПервое();
+
+/* Забыть сохранённые копии первой страницы ленты: всех вкладок и
+   страницы автора. После удаления записи старая копия врёт. v=909 */
+function лентуЗабыть() {
+  if (!CW.запасЗабыть) return;
+  try {
+    CW.запасЗабыть('/feed?limit=' + ЗА_РАЗ + '&offset=0');
+    CW.запасЗабыть('/feed?limit=100&offset=0');
+    if (С.автор) CW.запасЗабыть('/feed/user/' + encodeURIComponent(С.автор));
+    var я = CW.ясныйЯ && CW.ясныйЯ();
+    if (я && я.id) CW.запасЗабыть('/feed/user/' + я.id);   /* своё портфолио */
+  } catch (е) {}
+}
 
 function взятьПервое() {
   /* Стримы это не лента: у них своя ручка, свой вид и свои часы.
@@ -3090,7 +3103,15 @@ function менюЗаписи(п, кадр) {
           делать: function () {
             return CW.спросить('/feed/' + п.id, { способ: 'DELETE' });
           },
-          потом: function () { взятьПервое(); }
+          /* v=909 · Анна: «удаляется не с первого раза, заходит обратно
+             в ленту; закрываю приложение - тогда его нет». На сервере
+             запись удалялась сразу, а лента после удаления рисовалась
+             из ЗАПАСА (shared/api.js, копия ответа в памяти телефона),
+             где запись ещё была. Свежий ответ дописывает только новые
+             записи и пропавших не убирает - вот она и висела до
+             перезапуска. Забываем запас ленты перед тем, как спросить
+             её заново. */
+          потом: function () { лентуЗабыть(); взятьПервое(); }
         });
       } });
   } else {
