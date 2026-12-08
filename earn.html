@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261208-905" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-912" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261208-905" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-912" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261208-905">
-<link rel="stylesheet" href="shared/style.css?v=20261208-905">
-<link rel="stylesheet" href="shared/window.css?v=20261208-905">
-<link rel="stylesheet" href="shared/account.css?v=20261208-905">
-<script src="shared/theme.js?v=20261208-905"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261208-905">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-912">
+<link rel="stylesheet" href="shared/style.css?v=20261209-912">
+<link rel="stylesheet" href="shared/window.css?v=20261209-912">
+<link rel="stylesheet" href="shared/account.css?v=20261209-912">
+<script src="shared/theme.js?v=20261209-912"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261209-912">
 <!--
   ЗАРАБОТАТЬ.
 
@@ -307,20 +307,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261208-905"></script>
-<script src="shared/ui.js?v=20261208-905"></script>
-<script src="shared/смайлы.js?v=20261208-905"></script>
-<script src="shared/лица.js?v=20261208-905"></script>
-<script src="shared/эфир.js?v=20261208-905"></script>
-<script src="shared/icons.js?v=20261208-905"></script>
-<script src="shared/window.js?v=20261208-905"></script>
-<script src="shared/без-копий.js?v=20261208-905"></script>
-<script src="shared/time.js?v=20261208-905"></script>
-<script src="shared/auth.js?v=20261208-905"></script>
-<script src="shared/lang.js?v=20261208-905"></script>
-<script src="shared/account.js?v=20261208-905"></script>
-<script src="shared/shell.js?v=20261208-905"></script>
-<script src="shared/wallets.js?v=20261208-905"></script>
+<script src="shared/api.js?v=20261209-912"></script>
+<script src="shared/ui.js?v=20261209-912"></script>
+<script src="shared/смайлы.js?v=20261209-912"></script>
+<script src="shared/лица.js?v=20261209-912"></script>
+<script src="shared/эфир.js?v=20261209-912"></script>
+<script src="shared/icons.js?v=20261209-912"></script>
+<script src="shared/window.js?v=20261209-912"></script>
+<script src="shared/без-копий.js?v=20261209-912"></script>
+<script src="shared/time.js?v=20261209-912"></script>
+<script src="shared/auth.js?v=20261209-912"></script>
+<script src="shared/lang.js?v=20261209-912"></script>
+<script src="shared/account.js?v=20261209-912"></script>
+<script src="shared/shell.js?v=20261209-912"></script>
+<script src="shared/wallets.js?v=20261209-912"></script>
 <script>
 'use strict';
 
@@ -342,7 +342,9 @@ function положить(о) {
   С.стат    = о[0] || {};
   С.сегодня = о[1] || {};
   С.оценка  = о[2] || {};
-  С.история = Array.isArray(о[3]) ? о[3] : ((о[3] && о[3].items) || []);
+  /* v=912 · Начисления по дням отдаёт /rewards/days ({days:[{amount,text,at}]}),
+     а /rewards/history - старые месячные заявки (reward_claims), там пусто. */
+  С.история = Array.isArray(о[3]) ? о[3] : ((о[3] && (о[3].days || о[3].items)) || []);
   С.планы   = (о[4] && о[4].plans) || null;
   показать();
 }
@@ -351,7 +353,7 @@ function свежее() {
     CW.спросить('/activity/stats',    { тихо: true }),
     CW.спросить('/rewards/today',     { тихо: true }),
     CW.спросить('/rewards/estimate',  { тихо: true }),
-    CW.спросить('/rewards/history',   { тихо: true }),
+    CW.спросить('/rewards/days',      { тихо: true }),
     CW.спросить('/plans',             { тихо: true })
   ]).then(положить).catch(function () {});
 }
@@ -359,7 +361,7 @@ Promise.all([
   CW.спросить('/activity/stats',    { сроком: 20000, запас: 120 }),
   CW.спросить('/rewards/today',     { тихо: true, запас: 120 }),
   CW.спросить('/rewards/estimate',  { тихо: true, запас: 120 }),
-  CW.спросить('/rewards/history',   { тихо: true, запас: 600 }),
+  CW.спросить('/rewards/days',      { тихо: true, запас: 600 }),
   CW.спросить('/plans',             { тихо: true, запас: 86400 })
 ]).then(function (о) {
   положить(о);
@@ -491,7 +493,7 @@ function кускомКварц() {
       .catch(function (е) {
         кн.disabled = false;
         if (окно2) окно2.close();
-        CW.сказать(е && е.сеть ? 'Нет связи с сервером'
+        CW.сказать(е && е.сеть ? Т('Нет связи с сервером')
                                : ((е && е.message) || Т('Кварц пока не подключён')));
       });
   };
@@ -730,8 +732,8 @@ function кускомНачисления() {
   С.история.forEach(function (н) {
     где.appendChild(кусок('начисление',
         '<span>'
-      +   '<div class="день">' + CW.безопасно(н.day || н.month || '') + '</div>'
-      +   '<div class="за-что">' + CW.безопасно(н.reason || н.note || Т('Награда')) + '</div>'
+      +   '<div class="день">' + CW.безопасно(н.day || н.month || String(н.at || '').slice(0, 10)) + '</div>'
+      +   '<div class="за-что">' + CW.безопасно(н.reason || н.note || н.text || Т('Награда')) + '</div>'
       + '</span>'
       + '<span class="сумма">+' + cube(н.cube || н.amount) + ' CUBE</span>'));
   });

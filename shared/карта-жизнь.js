@@ -1071,8 +1071,10 @@
         отметитьТочки();
         window.cwMapSay('Конец пути: ' + (м.title || вид), 2200);
       }
-      if(д === 'эфир' && м.ref_id && typeof cwStreamWatch === 'function'){
-        window.cwCloseMap(); cwStreamWatch(Number(м.ref_id));
+      /* v=912 · cwStreamWatch нигде нет: открываем окно эфира так же, как лента
+         (CW.открыть('live')). Карту не гасим - она остаётся под окном. */
+      if(д === 'эфир' && м.ref_id && window.CW && CW.открыть){
+        CW.открыть('live', { ид: Number(м.ref_id) });
       }
       к.classList.remove('on');
     };

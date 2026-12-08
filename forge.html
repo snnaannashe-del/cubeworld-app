@@ -10,15 +10,15 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261208-905" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-912" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261208-905" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-912" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261208-905">
-<link rel="stylesheet" href="shared/style.css?v=20261208-905">
-<script src="shared/theme.js?v=20261208-905"></script>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-912">
+<link rel="stylesheet" href="shared/style.css?v=20261209-912">
+<script src="shared/theme.js?v=20261209-912"></script>
 <!--
   КУЗНИЦА — служебная страница хозяина. Для всех остальных это просто
   окошко с полем «Код», и так задумано.
@@ -144,8 +144,8 @@ th{ color:var(--текст3); font-weight:600; }
 <body>
 <div class="об" id="об"></div>
 
-<script src="shared/api.js?v=20261208-905"></script>
-<script src="shared/lang.js?v=20261208-905"></script>
+<script src="shared/api.js?v=20261209-912"></script>
+<script src="shared/lang.js?v=20261209-912"></script>
 <script>
 'use strict';
 (function () {
@@ -966,7 +966,8 @@ th{ color:var(--текст3); font-weight:600; }
                        + '<td class="тихо">' + безопасно(з['user_id']) + '</td>'
                        + '<td>' + деньги(з['cube_amount']) + '</td>'
                        + '<td>' + безопасно((з['coin'] || '') + ' ' + (з['network'] || з['net'] || ''))
-                       + '<br><span class="тихо">' + безопасно(з['address'] || '') + '</span></td>'
+                       /* v=912 · Адрес выплаты в заявке лежит в payout_address, поля address нет. */
+                       + '<br><span class="тихо">' + безопасно(з['payout_address'] || з['address'] || '') + '</span></td>'
                        + '<td><button class="мелкая" data-ушло="' + з['id'] + '">Отправлено</button> '
                        + '<button class="мелкая опасная" data-назад="' + з['id'] + '">Вернуть</button>'
                        + '</td></tr>';

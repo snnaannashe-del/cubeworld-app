@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261208-905" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-912" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261208-905" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-912" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261208-905">
-<link rel="stylesheet" href="shared/style.css?v=20261208-905">
-<link rel="stylesheet" href="shared/window.css?v=20261208-905">
-<link rel="stylesheet" href="shared/account.css?v=20261208-905">
-<script src="shared/theme.js?v=20261208-905"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261208-905">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-912">
+<link rel="stylesheet" href="shared/style.css?v=20261209-912">
+<link rel="stylesheet" href="shared/window.css?v=20261209-912">
+<link rel="stylesheet" href="shared/account.css?v=20261209-912">
+<script src="shared/theme.js?v=20261209-912"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261209-912">
 <!--
   ЛЕНТА.
 
@@ -740,20 +740,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261208-905"></script>
-<script src="shared/ui.js?v=20261208-905"></script>
-<script src="shared/смайлы.js?v=20261208-905"></script>
-<script src="shared/лица.js?v=20261208-905"></script>
-<script src="shared/эфир.js?v=20261208-905"></script>
-<script src="shared/icons.js?v=20261208-905"></script>
-<script src="shared/window.js?v=20261208-905"></script>
-<script src="shared/без-копий.js?v=20261208-905"></script>
-<script src="shared/time.js?v=20261208-905"></script>
-<script src="shared/auth.js?v=20261208-905"></script>
-<script src="shared/lang.js?v=20261208-905"></script>
-<script src="shared/account.js?v=20261208-905"></script>
-<script src="shared/shell.js?v=20261208-905"></script>
-<script src="shared/shelf.js?v=20261208-905"></script>
+<script src="shared/api.js?v=20261209-912"></script>
+<script src="shared/ui.js?v=20261209-912"></script>
+<script src="shared/смайлы.js?v=20261209-912"></script>
+<script src="shared/лица.js?v=20261209-912"></script>
+<script src="shared/эфир.js?v=20261209-912"></script>
+<script src="shared/icons.js?v=20261209-912"></script>
+<script src="shared/window.js?v=20261209-912"></script>
+<script src="shared/без-копий.js?v=20261209-912"></script>
+<script src="shared/time.js?v=20261209-912"></script>
+<script src="shared/auth.js?v=20261209-912"></script>
+<script src="shared/lang.js?v=20261209-912"></script>
+<script src="shared/account.js?v=20261209-912"></script>
+<script src="shared/shell.js?v=20261209-912"></script>
+<script src="shared/shelf.js?v=20261209-912"></script>
 <script>
 'use strict';
 
@@ -2471,8 +2471,12 @@ function дальниеОсвободить(кадр) {
   все.forEach(function (к, и) {
     if (Math.abs(и - сейчас) <= 1) return;
     var в = к.querySelector('video');
-    if (!в || !в.getAttribute('src')) return;
+    if (!в || (!в.getAttribute('src') && !в._hls)) return;
     try { в.pause(); } catch (е) {}
+    /* v=912 · hls.js снимаем целиком, а метку сбрасываем на самом ролике:
+       иначе приложитьПлейлист при возврате думал, что всё готово, и кадр был чёрным. */
+    if (в._hls) { try { в._hls.destroy(); } catch (е) {} в._hls = null; }
+    в._готов = false;
     try {
       в.removeAttribute('src');
       в.load();            /* без этого буфер остаётся занятым */
@@ -2531,7 +2535,14 @@ function сторожСнять() {
 function оживить(в) {
   var где = в.currentTime || 0;
   var адрес = в.getAttribute('src') || '';
-  if (!адрес) return;
+  /* v=912 · Под hls.js адрес - blob: от MediaSource, переподать его нельзя:
+     просим сам hls.js восстановить декодер. */
+  if (в._hls) {
+    в.dataset.оживили = String(Number(в.dataset.оживили || 0) + 1);
+    try { в._hls.recoverMediaError(); } catch (е) {}
+    return;
+  }
+  if (!адрес || адрес.indexOf('blob:') === 0) return;
   var было = Number(в.dataset.оживили || 0) + 1;
   в.dataset.оживили = String(было);
   try {
@@ -3064,7 +3075,13 @@ function менюЗаписи(п, кадр) {
           делать: function () {
             return CW.спросить('/feed/' + п.id, { способ: 'DELETE' });
           },
-          потом: function () { взятьПервое(); }
+          потом: function () {
+            /* v=912 · Без этого лента рисовалась из сохранённой копии, и удалённая запись возвращалась. */
+            ['/feed?limit=' + ЗА_РАЗ + '&offset=0', '/feed?limit=100&offset=0',
+             '/feed/user/' + п.user_id, С.автор ? '/feed/user/' + encodeURIComponent(С.автор) : '']
+              .forEach(function (а) { if (а && CW.запасЗабыть) CW.запасЗабыть(а); });
+            взятьПервое();
+          }
         });
       } });
   } else {
