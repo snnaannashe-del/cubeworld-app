@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261208-893" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261208-894" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261208-893" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261208-894" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261208-893">
-<link rel="stylesheet" href="shared/style.css?v=20261208-893">
-<link rel="stylesheet" href="shared/window.css?v=20261208-893">
-<link rel="stylesheet" href="shared/account.css?v=20261208-893">
-<script src="shared/theme.js?v=20261208-893"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261208-893">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261208-894">
+<link rel="stylesheet" href="shared/style.css?v=20261208-894">
+<link rel="stylesheet" href="shared/window.css?v=20261208-894">
+<link rel="stylesheet" href="shared/account.css?v=20261208-894">
+<script src="shared/theme.js?v=20261208-894"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261208-894">
 <!--
   ЛЕНТА.
 
@@ -740,20 +740,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261208-893"></script>
-<script src="shared/ui.js?v=20261208-893"></script>
-<script src="shared/смайлы.js?v=20261208-893"></script>
-<script src="shared/лица.js?v=20261208-893"></script>
-<script src="shared/эфир.js?v=20261208-893"></script>
-<script src="shared/icons.js?v=20261208-893"></script>
-<script src="shared/window.js?v=20261208-893"></script>
-<script src="shared/без-копий.js?v=20261208-893"></script>
-<script src="shared/time.js?v=20261208-893"></script>
-<script src="shared/auth.js?v=20261208-893"></script>
-<script src="shared/lang.js?v=20261208-893"></script>
-<script src="shared/account.js?v=20261208-893"></script>
-<script src="shared/shell.js?v=20261208-893"></script>
-<script src="shared/shelf.js?v=20261208-893"></script>
+<script src="shared/api.js?v=20261208-894"></script>
+<script src="shared/ui.js?v=20261208-894"></script>
+<script src="shared/смайлы.js?v=20261208-894"></script>
+<script src="shared/лица.js?v=20261208-894"></script>
+<script src="shared/эфир.js?v=20261208-894"></script>
+<script src="shared/icons.js?v=20261208-894"></script>
+<script src="shared/window.js?v=20261208-894"></script>
+<script src="shared/без-копий.js?v=20261208-894"></script>
+<script src="shared/time.js?v=20261208-894"></script>
+<script src="shared/auth.js?v=20261208-894"></script>
+<script src="shared/lang.js?v=20261208-894"></script>
+<script src="shared/account.js?v=20261208-894"></script>
+<script src="shared/shell.js?v=20261208-894"></script>
+<script src="shared/shelf.js?v=20261208-894"></script>
 <script>
 'use strict';
 
@@ -2163,12 +2163,47 @@ function готовить(кадр) {
        Теперь обложку снимаем руками, как только пришли первые данные
        (loadeddata) или пошло время (timeupdate). Дальше видно живое
        видео, а не картинку. */
+    /* ── ОБЛОЖКА УХОДИТ ПО НАРИСОВАННОМУ КАДРУ, А НЕ ПО СОБЫТИЮ. v=894 ──
+       Анна: «лента не должна дёргаться на первом кадре или показывать
+       чёрный, серый или часть резаного экрана».
+
+       Здесь обложку снимали по loadeddata и timeupdate. Оба говорят
+       «данные пришли», но НЕ говорят «картинка нарисована»: между ними
+       браузер ещё набирает буфер и раскодирует, и всё это время под
+       снятой обложкой стоит чёрный прямоугольник - фон кадра. Отсюда
+       и чернота на первом кадре, и рывок.
+
+       Теперь спрашиваем прямо: requestVideoFrameCallback срабатывает
+       на ПЕРВОМ нарисованном кадре. Где его нет (старый Safari),
+       смотрим счётчик нарисованных кадров, а запас в полторы секунды
+       оставляет прежнее поведение на самый плохой случай. */
     var обложкуСнять = function () {
       if (ролик.poster) ролик.removeAttribute('poster');
     };
-    ролик.addEventListener('loadeddata', обложкуСнять, { once: true });
-    ролик.addEventListener('timeupdate', обложкуСнять, { once: true });
-    ролик.addEventListener('playing', обложкуСнять, { once: true });
+    var кадрПошёл = function () {
+      var было = 0;
+      try {
+        var к = ролик.getVideoPlaybackQuality ? ролик.getVideoPlaybackQuality() : null;
+        было = к ? (к.totalVideoFrames || 0) : 0;
+      } catch (е) {}
+      return было > 0;
+    };
+    var ждатьКадр = function () {
+      try {
+        if (ролик.requestVideoFrameCallback) {
+          ролик.requestVideoFrameCallback(function () { обложкуСнять(); });
+          return;
+        }
+      } catch (е) {}
+      var шагов = 0;
+      var часы = setInterval(function () {
+        шагов++;
+        if (кадрПошёл() || шагов > 30) { clearInterval(часы); обложкуСнять(); }
+      }, 50);
+    };
+    ролик.addEventListener('loadeddata', ждатьКадр, { once: true });
+    ролик.addEventListener('playing', ждатьКадр, { once: true });
+    setTimeout(обложкуСнять, 1500);
     if (ролик.dataset.ссылка) ролик.src = CW.файл(ролик.dataset.ссылка) + '#t=0.001';
     /* v=853 · Качаем заранее, а не по требованию. Анна: «кадр стоит,
        видео не идёт, шкала идёт, доходит до конца и потом оживает».
