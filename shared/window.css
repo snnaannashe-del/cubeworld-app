@@ -1620,6 +1620,7 @@ textarea.нп-строка{ resize:vertical; min-height:92px; line-height:1.5; }
 }
 .подп-записка b{ display:block; color:var(--текст); font-weight:700; }
 .подп-записка span{ display:block; margin-top:3px; color:var(--текст2); }
+.подп-записка .подп-ноль{ color:var(--зелёный); font-weight:700; }
 .подп-витрина{
   display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:2px 0 0;
 }
