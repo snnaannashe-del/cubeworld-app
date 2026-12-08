@@ -1055,6 +1055,7 @@ CW.словарь('en', {
   'Ссылка-приглашение': 'Invite link',
   'Ставлю…': 'Installing…',
   'Старый ключ больше не работает, и все входы погашены, ': 'The old key no longer works and every session is revoked, ',
+  'на этом устройстве тоже. Сохрани новый: восстановить его нельзя.': 'on this device too. Save the new one: it cannot be recovered.',
   'Статус': 'Status',
   'Стереть': 'Erase',
   'Стоп-кадр на 2 секунды': 'Freeze frame for 2 seconds',

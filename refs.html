@@ -193,7 +193,7 @@ CW.спросить('/me/referral', { сроком: 20000, запас: 600, св
     тело.innerHTML = '';
     var б = document.createElement('div');
     б.className = 'беда';
-    б.textContent = е.сеть ? 'Нет связи с сервером'
+    б.textContent = е.сеть ? Т('Нет связи с сервером')
                            : (е.message || Т('Не вышло получить приглашения'));
     тело.appendChild(б);
   });

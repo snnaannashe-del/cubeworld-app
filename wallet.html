@@ -232,7 +232,7 @@ Promise.all([
   тело.innerHTML = '';
   var б = document.createElement('div');
   б.className = 'беда';
-  б.textContent = е.сеть ? 'Нет связи с сервером' : (е.message || Т('Не вышло открыть кошелёк'));
+  б.textContent = е.сеть ? Т('Нет связи с сервером') : (е.message || Т('Не вышло открыть кошелёк'));
   тело.appendChild(б);
 });
 
