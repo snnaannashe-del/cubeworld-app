@@ -2235,4 +2235,79 @@
     else документ.addEventListener('DOMContentLoaded', завести, { once: true });
   })();
 
+  /* ── РОЛИК, КОТОРЫЙ БРАУЗЕР НЕ ТЯНЕТ ──
+     v=914 · Один слушатель на всю страницу (события роликов не всплывают,
+     поэтому ловим на перехвате) — без правки каждого места, где рисуется
+     <video>. Живые потоки (srcObject, blob:) не трогаем.
+
+     27. Ролик с айфона (HEVC) в Chrome без поддержки кодека играет звук
+     на чёрном кадре: картинки браузер не получил, videoWidth = 0. Вместо
+     немого чёрного прямоугольника говорим словами, в чём дело.
+
+     28. Записанный в браузере webm приходит без длины (duration =
+     Infinity), и перемотка в нём спотыкается. Известное средство: один
+     раз уйти в самый конец — браузер узнаёт настоящую длину — и вернуться.
+     Только у проигрывателя с кнопками и без повтора (пузырь переписки,
+     окно просмотра): в ленте и у кружков это лишний прыжок. */
+  (function роликиБезБеды() {
+    function свойАдрес(в) {
+      if (в.srcObject) return '';
+      var а = String(в.currentSrc || в.src || '');
+      return /^https?:/i.test(а) ? а : '';
+    }
+
+    function сказатьНеТянет(в) {
+      if (в.cwНеТянет) return;
+      в.cwНеТянет = true;
+      var с = документ.createElement('div');
+      с.className = 'ролик-не-тянет';
+      с.textContent = (typeof Т === 'function' ? Т : String)(
+        'Этот браузер не показывает видео в таком формате (так бывает с роликами '
+        + 'с iPhone). Открой в Safari или в другом браузере.');
+      var род = в.parentNode;
+      if (!род) return;
+      var поверх = (окно.getComputedStyle(род).position || 'static') !== 'static';
+      с.style.cssText = 'font-size:12px;line-height:1.4;padding:6px 10px;'
+        + 'color:#fff;background:rgba(0,0,0,.72);pointer-events:none;'
+        + (поверх ? 'position:absolute;left:0;right:0;bottom:0;z-index:3;' : 'margin-top:4px;border-radius:8px;');
+      род.insertBefore(с, в.nextSibling);
+    }
+
+    function проверитьКартинку(е) {
+      var в = е.target;
+      if (!в || в.tagName !== 'VIDEO' || в.cwНеТянет || !свойАдрес(в)) return;
+      окно.setTimeout(function () {
+        if (в.readyState >= 2 && !в.videoWidth && !в.videoHeight && !в.error) сказатьНеТянет(в);
+      }, 400);
+    }
+
+    function узнатьДлину(е) {
+      var в = е.target;
+      if (!в || в.tagName !== 'VIDEO' || в.cwДлина) return;
+      if (в.duration !== Infinity || !в.controls || в.loop) return;
+      var а = свойАдрес(в);
+      if (!а || !/\.webm(\?|#|$)/i.test(а)) return;
+      в.cwДлина = true;
+      var было = в.currentTime || 0;
+      var сам = в.autoplay;
+      var готово = false;
+      function вернуть() {
+        if (готово) return;
+        готово = true;
+        в.removeEventListener('timeupdate', вернуть);
+        try { в.currentTime = было; } catch (_) {}
+        /* Окно просмотра включает ролик само: прыжок в конец мог его
+           «доиграть» — запускаем снова. */
+        if (сам && в.paused) { try { в.play().catch(function () {}); } catch (_) {} }
+      }
+      в.addEventListener('timeupdate', вернуть);
+      окно.setTimeout(вернуть, 4000);
+      try { в.currentTime = 1e101; } catch (_) { вернуть(); }
+    }
+
+    документ.addEventListener('loadedmetadata', узнатьДлину, true);
+    документ.addEventListener('loadeddata', проверитьКартинку, true);
+    документ.addEventListener('playing', проверитьКартинку, true);
+  })();
+
 })(window, document);

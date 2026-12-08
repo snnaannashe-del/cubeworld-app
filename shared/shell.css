@@ -1426,6 +1426,17 @@ html[data-тема="светлая"] .пузырь.чужое:not(.медиа){
 .лента-вниз:active{ transform:scale(.92); }
 .лента-вниз svg{ width:18px; height:18px; }
 
+/* v=914 · «Показать раньше» — первая строка ленты, пока сервер ещё
+   хранит старшие сообщения (54). Ставит CW.перепискаОкно(). */
+.лента-раньше{ display:flex; justify-content:center; padding:8px 0 4px; }
+.лента-раньше button{
+  border:1px solid var(--край2); border-radius:999px; cursor:pointer;
+  background:var(--окно); color:var(--текст2); font:inherit;
+  font-size:0.82rem; padding:6px 14px;
+}
+.лента-раньше button:hover{ background:var(--поле); color:var(--текст); }
+.лента-раньше button:disabled{ opacity:.6; cursor:default; }
+
 /* ── СТРОКА ПОИСКА ПО ПЕРЕПИСКЕ ───────────────────────────────────────
    Одна на личную переписку и на группы: собирается в shared/chat.js. */
 /* ── ПАНЕЛЬ ПОИСКА ПО ПЕРЕПИСКЕ ─────────────────────────────────────

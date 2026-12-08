@@ -10,15 +10,15 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261209-913" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-914" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261209-913" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-914" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-913">
-<link rel="stylesheet" href="shared/style.css?v=20261209-913">
-<script src="shared/theme.js?v=20261209-913"></script>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-914">
+<link rel="stylesheet" href="shared/style.css?v=20261209-914">
+<script src="shared/theme.js?v=20261209-914"></script>
 <!--
   КУЗНИЦА — служебная страница хозяина. Для всех остальных это просто
   окошко с полем «Код», и так задумано.
@@ -144,8 +144,8 @@ th{ color:var(--текст3); font-weight:600; }
 <body>
 <div class="об" id="об"></div>
 
-<script src="shared/api.js?v=20261209-913"></script>
-<script src="shared/lang.js?v=20261209-913"></script>
+<script src="shared/api.js?v=20261209-914"></script>
+<script src="shared/lang.js?v=20261209-914"></script>
 <script>
 'use strict';
 (function () {
@@ -512,6 +512,8 @@ th{ color:var(--текст3); font-weight:600; }
       кнопки(п, 'удалить',  function (ид, б) { подтвердить(б, function () {
         решить(ид, 'удалено', б);
       }); });
+      споры(п);
+      жалобыЗаписей(п);
       свежее(п);
       люди(п);
     }).catch(function (е) { сорвалось(п, е); });
@@ -549,6 +551,97 @@ th{ color:var(--текст3); font-weight:600; }
         открыть('присмотр');
       })
       .catch(function (е) { alert((е && е.message) || 'Не вышло'); открыть('присмотр'); });
+  }
+
+  /* ── СПОРЫ ПО ЗАКАЗАМ ──
+     v=914 · покупатель сказал «не дошло» (107): деньги лежат у площадки,
+     и решить, кому их отдать, может только хозяин. «Продавцу» — заказ
+     выполнен, «Вернуть» — отменён, деньги покупателю. Нажатие двойное:
+     деньги уходят сразу и обратно не возвращаются. */
+  function споры(п) {
+    var место = document.createElement('div');
+    п.appendChild(место);
+    место.innerHTML = карта('<b>Споры по заказам</b>'
+      + '<div class="тихо" style="margin-top:8px">смотрю…</div>', 'споры');
+    спрос('/admin/shop/disputes').then(function (д) {
+      var з = д['orders'] || [];
+      var у = document.getElementById('споры');
+      if (!у) return;
+      у.innerHTML = '<b>Споры по заказам</b>'
+        + '<div class="тихо">Покупатель сказал «не дошло». «Продавцу» — деньги '
+        + 'продавцу, «Вернуть» — покупателю.</div>'
+        + (!з.length ? '<div class="тихо" style="margin-top:8px">Споров нет.</div>'
+          : '<table style="margin-top:8px"><tr><th>№</th><th>Что</th><th>Кто</th>'
+          + '<th>Сумма</th><th>Адрес и записка</th><th>Когда</th><th></th></tr>'
+          + з.map(function (о) {
+              return '<tr><td>' + безопасно(о['id']) + '</td>'
+                + '<td>' + безопасно(о['title'] || '') + '<br><span class="тихо">товар '
+                + безопасно(о['item_id']) + ' · ' + безопасно(о['qty'] || 1) + ' шт.</span></td>'
+                + '<td>' + безопасно('покупатель ' + (о['buyer'] || '') + ' (' + о['buyer_id'] + ')')
+                + '<br><span class="тихо">' + безопасно('продавец ' + (о['seller'] || '')
+                + ' (' + о['seller_id'] + ')') + '</span></td>'
+                + '<td>' + безопасно(деньги(о['total'])) + ' ' + безопасно(о['currency'] || 'CUBE') + '</td>'
+                + '<td class="тихо">' + безопасно(String(о['address'] || '').slice(0, 160))
+                + (о['note'] ? '<br>' + безопасно(String(о['note']).slice(0, 160)) : '') + '</td>'
+                + '<td class="тихо">' + когда(о['created_at']) + '</td>'
+                + '<td><button class="мелкая" data-спор-продавцу="' + безопасно(о['id']) + '">Продавцу</button> '
+                + '<button class="мелкая опасная" data-спор-вернуть="' + безопасно(о['id']) + '">Вернуть</button></td></tr>';
+            }).join('') + '</table>');
+      кнопки(у, 'спор-продавцу', function (ид, б) {
+        подтвердить(б, function () { решитьСпор(ид, 'done', б); }, 'Точно продавцу?');
+      });
+      кнопки(у, 'спор-вернуть', function (ид, б) {
+        подтвердить(б, function () { решитьСпор(ид, 'cancelled', б); }, 'Точно вернуть?');
+      });
+    }).catch(function (е) {
+      var у = document.getElementById('споры');
+      if (у) у.innerHTML = '<b>Споры по заказам</b><div class="беда">'
+        + безопасно((е && е.message) || 'Не прочиталось.') + '</div>';
+    });
+  }
+
+  function решитьСпор(ид, куда, б) {
+    if (б) { б.disabled = true; б.textContent = 'минуту…'; }
+    спрос('/admin/shop/orders/' + encodeURIComponent(ид) + '/resolve?to=' + куда,
+          { способ: 'POST' })
+      .then(function () { открыть('присмотр'); })
+      .catch(function (е) { alert((е && е.message) || 'Не вышло'); открыть('присмотр'); });
+  }
+
+  /* ── ЖАЛОБЫ НА ЗАПИСИ ──
+     v=914 · все жалобы, включая поданные до того, как они стали попадать
+     в присмотр (43). Только список: решают их там же, где остальное, —
+     «Убрать по номеру» ниже (вид «запись»). */
+  function жалобыЗаписей(п) {
+    var место = document.createElement('div');
+    п.appendChild(место);
+    место.innerHTML = карта('<b>Жалобы на записи</b>'
+      + '<div class="тихо" style="margin-top:8px">смотрю…</div>', 'жалобы');
+    спрос('/admin/reports?limit=50').then(function (д) {
+      var ж = д['items'] || [];
+      var у = document.getElementById('жалобы');
+      if (!у) return;
+      у.innerHTML = '<b>Жалобы на записи</b>'
+        + '<div class="тихо">Последние 50, свежие сверху.</div>'
+        + (!ж.length ? '<div class="тихо" style="margin-top:8px">Жалоб нет.</div>'
+          : '<table style="margin-top:8px"><tr><th>№</th><th>Запись</th><th>Кто</th>'
+          + '<th>Почему</th><th>Когда</th></tr>'
+          + ж.map(function (р) {
+              var что = р['title'] || р['description'] || '';
+              return '<tr><td>' + безопасно(р['id']) + '</td>'
+                + '<td>' + безопасно('запись ' + р['post_id'])
+                + (р['post_exists'] ? '' : ' <span class="тихо">(уже нет)</span>')
+                + '<br><span class="тихо">' + безопасно(String(что).slice(0, 120)) + '</span></td>'
+                + '<td class="тихо">' + безопасно('пожаловался ' + (р['user_id'] == null ? '?' : р['user_id']))
+                + '<br>' + безопасно('автор ' + (р['author_id'] == null ? '?' : р['author_id'])) + '</td>'
+                + '<td>' + безопасно(р['reason'] || '') + '</td>'
+                + '<td class="тихо">' + когда(р['created_at']) + '</td></tr>';
+            }).join('') + '</table>');
+    }).catch(function (е) {
+      var у = document.getElementById('жалобы');
+      if (у) у.innerHTML = '<b>Жалобы на записи</b><div class="беда">'
+        + безопасно((е && е.message) || 'Не прочиталось.') + '</div>';
+    });
   }
 
   /* ── СВЕЖЕЕ И РУЧНАЯ УБОРКА ──

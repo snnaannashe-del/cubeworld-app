@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261209-913" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon.svg?v=20261209-914" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="../icons/favicon-96.png?v=20261209-913" sizes="96x96" type="image/png">
+<link rel="icon" href="../icons/favicon-96.png?v=20261209-914" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=20261209-913">
-<link rel="stylesheet" href="../shared/style.css?v=20261209-913">
-<link rel="stylesheet" href="../shared/window.css?v=20261209-913">
-<link rel="stylesheet" href="../shared/account.css?v=20261209-913">
-<script src="../shared/theme.js?v=20261209-913"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261209-913">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=20261209-914">
+<link rel="stylesheet" href="../shared/style.css?v=20261209-914">
+<link rel="stylesheet" href="../shared/window.css?v=20261209-914">
+<link rel="stylesheet" href="../shared/account.css?v=20261209-914">
+<script src="../shared/theme.js?v=20261209-914"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261209-914">
 <!--
   ЛИЧНАЯ ПЕРЕПИСКА — окно поверх программы, со своим адресом.
 
@@ -55,24 +55,24 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261209-913"></script>
-<script src="../shared/ui.js?v=20261209-913"></script>
-<script src="../shared/смайлы.js?v=20261209-913"></script>
-<script src="../shared/лица.js?v=20261209-913"></script>
-<script src="../shared/эфир.js?v=20261209-913"></script>
-<script src="../shared/icons.js?v=20261209-913"></script>
-<script src="../shared/window.js?v=20261209-913"></script>
-<script src="../shared/без-копий.js?v=20261209-913"></script>
-<script src="../shared/time.js?v=20261209-913"></script>
-<script src="../shared/auth.js?v=20261209-913"></script>
-<script src="../shared/lang.js?v=20261209-913"></script>
-<script src="../shared/account.js?v=20261209-913"></script>
-<script src="../shared/shell.js?v=20261209-913"></script>
-<script src="../shared/вложения.js?v=20261209-913"></script>
-<script src="../shared/запись-голоса.js?v=20261209-913"></script>
-<script src="../shared/кнопки-сообщения.js?v=20261209-913"></script>
-<script src="../shared/кадр-ролика.js?v=20261209-913"></script>
-<script src="../shared/chat.js?v=20261209-913"></script>
+<script src="../shared/api.js?v=20261209-914"></script>
+<script src="../shared/ui.js?v=20261209-914"></script>
+<script src="../shared/смайлы.js?v=20261209-914"></script>
+<script src="../shared/лица.js?v=20261209-914"></script>
+<script src="../shared/эфир.js?v=20261209-914"></script>
+<script src="../shared/icons.js?v=20261209-914"></script>
+<script src="../shared/window.js?v=20261209-914"></script>
+<script src="../shared/без-копий.js?v=20261209-914"></script>
+<script src="../shared/time.js?v=20261209-914"></script>
+<script src="../shared/auth.js?v=20261209-914"></script>
+<script src="../shared/lang.js?v=20261209-914"></script>
+<script src="../shared/account.js?v=20261209-914"></script>
+<script src="../shared/shell.js?v=20261209-914"></script>
+<script src="../shared/вложения.js?v=20261209-914"></script>
+<script src="../shared/запись-голоса.js?v=20261209-914"></script>
+<script src="../shared/кнопки-сообщения.js?v=20261209-914"></script>
+<script src="../shared/кадр-ролика.js?v=20261209-914"></script>
+<script src="../shared/chat.js?v=20261209-914"></script>
 <script>
 'use strict';
 
@@ -133,6 +133,36 @@ if (E2E) {
   });
 }
 
+/* ── ЛИСТАТЬ НАЗАД ──
+   v=914 · Сервер отдаёт последние 50; старше — по before_id (54).
+   НАКОПЛЕНО_ДМ — всё, что на экране, с тех пор как человек нажал
+   «Показать раньше» (до того — null, и всё идёт как прежде). Свежий
+   ответ заменяет свою часть целиком, из накопленного остаётся только
+   то, что старше самого старого в нём: так между ними нет дыры, даже
+   когда пришли новые сообщения. */
+var ДМ_СТРАНИЦА = 50;
+var ВИД_ДМ = E2E ? 'e2e' : 'plain';
+var ЕСТЬ_РАНЬШЕ_ДМ = false;
+var НАКОПЛЕНО_ДМ = null;
+function склеитьДМ(свежие) {
+  if (!НАКОПЛЕНО_ДМ) return свежие;
+  if (!свежие.length) {
+    /* Переписку очистили: старое на экране держать нельзя. */
+    НАКОПЛЕНО_ДМ = null;
+    ЕСТЬ_РАНЬШЕ_ДМ = false;
+    return свежие;
+  }
+  var мин = 0;
+  свежие.forEach(function (м) {
+    var и = Number(м.id) || 0;
+    if (и && (!мин || и < мин)) мин = и;
+  });
+  НАКОПЛЕНО_ДМ = НАКОПЛЕНО_ДМ.filter(function (м) {
+    return мин && Number(м.id) < мин;
+  }).concat(свежие);
+  return НАКОПЛЕНО_ДМ;
+}
+
 var П = CW.перепискаОкно({
   имя: 'переписка',
   память: { кто: КТО },
@@ -181,19 +211,28 @@ var П = CW.перепискаОкно({
 
   /* Адрес переписки для запаса: по нему окно решает, рисовать ли
      полоски ожидания. v=740. */
-  путь: '/dm/' + КТО,
+  путь: '/dm/' + КТО + '?kind=' + ВИД_ДМ,
 
   читать: function () {
     /* Прошлые сообщения показываем сразу, свежие приезжают следом и
        перерисовывают ленту. Подпись в ленте сравнивается с прежней,
        поэтому лишней перерисовки не будет. v=740. */
-    return CW.спросить('/dm/' + КТО, { сроком: 20000, запас: 120,
+    /* v=914 · Своя переписка — своим видом (kind=e2e|plain): иначе чат
+       E2E был пуст, если последние 50 обычные, а открытие обычного
+       чата гасило счётчик E2E (63). Когда человек уже листал назад,
+       спрашиваем столько, сколько на экране (до 200): правки и удаления
+       в этой части видны сразу, а старше неё лента держит своё (54). */
+    var сколько = НАКОПЛЕНО_ДМ ? Math.min(200, Math.max(ДМ_СТРАНИЦА, НАКОПЛЕНО_ДМ.length)) : 0;
+    var адрес = '/dm/' + КТО + '?kind=' + ВИД_ДМ + (сколько ? '&limit=' + сколько : '');
+    return CW.спросить(адрес, сколько ? { сроком: 20000 } : { сроком: 20000, запас: 120,
       свежее: function () { try { П.обновить(); } catch (е) {} } })
       .then(function (д) {
       /* Держим последний ответ при себе: выбор нескольких ищет в нём
          сообщение по номеру, а второй раз спрашивать сервер ради
          этого незачем. */
       var ряды = Array.isArray(д) ? д : ((д && (д.messages || д.items)) || []);
+      if (!НАКОПЛЕНО_ДМ) ЕСТЬ_РАНЬШЕ_ДМ = ряды.length >= ДМ_СТРАНИЦА;
+      else if (ряды.length < сколько) ЕСТЬ_РАНЬШЕ_ДМ = false;
 
       /* ── ДВЕ ПЕРЕПИСКИ В ОДНОЙ ТРУБЕ ──
          Шифрованные сообщения едут тем же путём, что обычные, и
@@ -205,14 +244,42 @@ var П = CW.перепискаОкно({
       });
 
       if (!E2E) {
-        ПОСЛЕДНИЕ_ДМ = ряды;
-        return ряды;
+        ПОСЛЕДНИЕ_ДМ = склеитьДМ(ряды);
+        return ПОСЛЕДНИЕ_ДМ;
       }
       return расшифроватьВсе(ряды).then(function (готовые) {
-        ПОСЛЕДНИЕ_ДМ = готовые;
-        return готовые;
+        ПОСЛЕДНИЕ_ДМ = склеитьДМ(готовые);
+        return ПОСЛЕДНИЕ_ДМ;
       });
     });
+  },
+
+  /* v=914 · «Показать раньше» (54): страница старше самого старого на
+     экране. Прочитанным сервер её не помечает. Шифровки расшифровываем
+     тем же расшифроватьВсе(), что и свежие. */
+  естьРаньше: function () { return ЕСТЬ_РАНЬШЕ_ДМ && (ПОСЛЕДНИЕ_ДМ || []).length > 0; },
+  раньше: function () {
+    var мин = 0;
+    ПОСЛЕДНИЕ_ДМ.forEach(function (м) {
+      var и = Number(м.id) || 0;
+      if (и && (!мин || и < мин)) мин = и;
+    });
+    if (!мин) { ЕСТЬ_РАНЬШЕ_ДМ = false; return Promise.resolve(false); }
+    return CW.спросить('/dm/' + КТО + '?kind=' + ВИД_ДМ + '&limit=' + ДМ_СТРАНИЦА
+                       + '&before_id=' + мин, { сроком: 20000 })
+      .then(function (д) {
+        var ряды = Array.isArray(д) ? д : ((д && (д.messages || д.items)) || []);
+        ЕСТЬ_РАНЬШЕ_ДМ = ряды.length >= ДМ_СТРАНИЦА;
+        ряды = ряды.filter(function (м) {
+          var шифр = String(м.msg_type || '') === 'e2e';
+          return (E2E ? шифр : !шифр) && Number(м.id) < мин;
+        });
+        return E2E ? расшифроватьВсе(ряды) : ряды;
+      }).then(function (готовые) {
+        НАКОПЛЕНО_ДМ = готовые.concat(ПОСЛЕДНИЕ_ДМ);
+        ПОСЛЕДНИЕ_ДМ = НАКОПЛЕНО_ДМ;
+        return ЕСТЬ_РАНЬШЕ_ДМ;
+      });
   },
 
   /* Сообщения собеседника появляются сами: сервер шлёт их в общий
