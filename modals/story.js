@@ -130,6 +130,7 @@ CW.модаль('story', function (данные) {
   /* Глазок — только у своей истории: чужие зрители не наше дело. */
   КНОПКИ.глаз.style.display = СВОЯ ? '' : 'none';
 
+  var СО_ЗВУКОМ = false;   /* v=913 · касались ли экрана: звук уже можно */
   показать(СЕЙЧАС);
 
   /* ── Показ кадра ──────────────────────────────────────────────── */
@@ -151,6 +152,10 @@ CW.модаль('story', function (данные) {
       показ.playsInline = true;
       показ.controls = false;
       показ.onended = function () { шагнуть(1); };
+      /* v=913 · Браузер не пускает ролик со звуком без нажатия: autoplay
+         молча не срабатывал, и история стояла на первом кадре. Пускаем
+         сами (ниже, когда задан адрес); отказали - пускаем без звука,
+         звук вернёт первое касание. */
     } else {
       показ = document.createElement('img');
       показ.alt = '';
@@ -162,6 +167,7 @@ CW.модаль('story', function (данные) {
                      + '' + CW.безопасно(Т('возможно, сутки вышли')) + '</div>';
     };
     кадр.appendChild(показ);
+    if (видео) пустить(показ);
 
     подпись.textContent = шт.caption || '';
     подпись.style.display = шт.caption ? '' : 'none';
@@ -233,8 +239,27 @@ CW.модаль('story', function (данные) {
     держим = !!как;
     var в = кадр.querySelector('video');
     if (!в) return;
-    try { if (как) в.pause(); else в.play(); } catch (е) {}
+    try { if (как) в.pause(); else пустить(в); } catch (е) {}
   }
+
+  /* v=913 · Пустить ролик; отказ со звуком - без звука. Касание экрана
+     (оно и так листает) снимает немоту у этого и следующих роликов. */
+  function пустить(в) {
+    var п;
+    try { п = в.play(); } catch (е) { п = null; }
+    if (п && п.catch) п.catch(function (е) {
+      /* AbortError - это наша же пауза при листании, не запрет звука */
+      if (в.muted || !е || е.name !== 'NotAllowedError' || !в.isConnected) return;
+      в.muted = true;
+      try { var п2 = в.play(); if (п2 && п2.catch) п2.catch(function () {}); } catch (е) {}
+    });
+  }
+  экран.addEventListener('pointerdown', function () {
+    if (СО_ЗВУКОМ) return;
+    СО_ЗВУКОМ = true;
+    var в = кадр.querySelector('video');
+    if (в && в.muted) { в.muted = false; if (в.paused && !держим) пустить(в); }
+  }, true);
 
   /* ── Счётчики ─────────────────────────────────────────────────── */
   var ПОСЛЕДНИЕ = null;
