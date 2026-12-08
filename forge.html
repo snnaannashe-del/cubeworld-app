@@ -10,15 +10,15 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261209-914" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-915" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261209-914" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-915" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-914">
-<link rel="stylesheet" href="shared/style.css?v=20261209-914">
-<script src="shared/theme.js?v=20261209-914"></script>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-915">
+<link rel="stylesheet" href="shared/style.css?v=20261209-915">
+<script src="shared/theme.js?v=20261209-915"></script>
 <!--
   КУЗНИЦА — служебная страница хозяина. Для всех остальных это просто
   окошко с полем «Код», и так задумано.
@@ -144,8 +144,8 @@ th{ color:var(--текст3); font-weight:600; }
 <body>
 <div class="об" id="об"></div>
 
-<script src="shared/api.js?v=20261209-914"></script>
-<script src="shared/lang.js?v=20261209-914"></script>
+<script src="shared/api.js?v=20261209-915"></script>
+<script src="shared/lang.js?v=20261209-915"></script>
 <script>
 'use strict';
 (function () {
@@ -1027,7 +1027,7 @@ th{ color:var(--текст3); font-weight:600; }
      Эта вкладка существует, чтобы эту разницу было видно глазами.
      ══════════════════════════════════════════════════════════════ */
   function вкладкаКазна(п) {
-    Promise.all([спрос('/admin/treasury'), спрос('/admin/payouts?status=queued')])
+    Promise.all([спрос('/admin/treasury'), спрос('/admin/payouts?status=open')])
       .then(function (оба) {
         var к = (оба[0] || {})['treasury'] || {};
         var очередь = (оба[1] || {})['payouts'] || [];
@@ -1061,7 +1061,12 @@ th{ color:var(--текст3); font-weight:600; }
                        + '<td>' + безопасно((з['coin'] || '') + ' ' + (з['network'] || з['net'] || ''))
                        /* v=912 · Адрес выплаты в заявке лежит в payout_address, поля address нет. */
                        + '<br><span class="тихо">' + безопасно(з['payout_address'] || з['address'] || '') + '</span></td>'
-                       + '<td><button class="мелкая" data-ушло="' + з['id'] + '">Отправлено</button> '
+                       /* v=915 · «Беру в работу» перед отправкой: после него человек
+                          уже не отменит заявку и не получит CUBE обратно. */
+                       + '<td>' + (з['status'] === 'paying'
+                           ? '<span class="тихо">отправляется</span> '
+                           : '<button class="мелкая" data-беру="' + з['id'] + '">Беру в работу</button> ')
+                       + '<button class="мелкая" data-ушло="' + з['id'] + '">Отправлено</button> '
                        + '<button class="мелкая опасная" data-назад="' + з['id'] + '">Вернуть</button>'
                        + '</td></tr>';
                    }).join('') + '</table>'))
@@ -1077,6 +1082,7 @@ th{ color:var(--текст3); font-weight:600; }
             + '<button id="кч-поднять">Поднять тариф</button>'
             + '<span class="тихо" id="кч-итог"></span></div>');
 
+        кнопки(п, 'беру',  function (ид) { выплата(ид, 'take'); });
         кнопки(п, 'ушло',  function (ид) { выплата(ид, 'sent'); });
         кнопки(п, 'назад', function (ид) { выплата(ид, 'refund'); });
 

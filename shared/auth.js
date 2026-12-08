@@ -218,8 +218,8 @@
     if (е.key !== null && е.key !== ключ) return;
     if (CW.вошли && CW.вошли()) return;          /* ключ сменился, а не пропал */
     var путь = String(окно.location.pathname || '');
-    if (/(^|\/)(index\.html)?$/.test(путь)
-        || /(tariff|privacy|terms|clean)\.html$/.test(путь)) return;
+    if (/(^|\/)(index(\.html)?)?$/.test(путь)
+        || /(tariff|privacy|terms|clean)(\.html)?$/.test(путь)) return;   // v=915 · и без .html
     я = null;
     CW.уйти ? CW.уйти(CW.раздел('index')) : (окно.location.href = 'index.html');
   });
