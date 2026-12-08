@@ -147,7 +147,7 @@ CW.модаль('people', function (данные) {
     т.innerHTML = '<b>' + CW.безопасно(CW.имяЧеловека(ч)) + '</b>'
                 + '<span>' + CW.безопасно(
                     ч.username ? ('@' + ч.username)
-                               : (ч.follows_me ? 'подписан на тебя' : '#' + ч.id))
+                               : (ч.follows_me ? Т('подписан на тебя') : '#' + ч.id))   /* v=917 · №41 */
                 + '</span>';
     if (CW.лица) CW.лица.подписать(т.querySelector('b'), ч.id, CW.имяЧеловека(ч));
     с.appendChild(т);
