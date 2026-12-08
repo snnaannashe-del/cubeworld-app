@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261208-905" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261208-906" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261208-905" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261208-906" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261208-905">
-<link rel="stylesheet" href="shared/style.css?v=20261208-905">
-<link rel="stylesheet" href="shared/window.css?v=20261208-905">
-<link rel="stylesheet" href="shared/account.css?v=20261208-905">
-<script src="shared/theme.js?v=20261208-905"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261208-905">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261208-906">
+<link rel="stylesheet" href="shared/style.css?v=20261208-906">
+<link rel="stylesheet" href="shared/window.css?v=20261208-906">
+<link rel="stylesheet" href="shared/account.css?v=20261208-906">
+<script src="shared/theme.js?v=20261208-906"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261208-906">
 <!--
   ЛЕНТА.
 
@@ -740,20 +740,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261208-905"></script>
-<script src="shared/ui.js?v=20261208-905"></script>
-<script src="shared/смайлы.js?v=20261208-905"></script>
-<script src="shared/лица.js?v=20261208-905"></script>
-<script src="shared/эфир.js?v=20261208-905"></script>
-<script src="shared/icons.js?v=20261208-905"></script>
-<script src="shared/window.js?v=20261208-905"></script>
-<script src="shared/без-копий.js?v=20261208-905"></script>
-<script src="shared/time.js?v=20261208-905"></script>
-<script src="shared/auth.js?v=20261208-905"></script>
-<script src="shared/lang.js?v=20261208-905"></script>
-<script src="shared/account.js?v=20261208-905"></script>
-<script src="shared/shell.js?v=20261208-905"></script>
-<script src="shared/shelf.js?v=20261208-905"></script>
+<script src="shared/api.js?v=20261208-906"></script>
+<script src="shared/ui.js?v=20261208-906"></script>
+<script src="shared/смайлы.js?v=20261208-906"></script>
+<script src="shared/лица.js?v=20261208-906"></script>
+<script src="shared/эфир.js?v=20261208-906"></script>
+<script src="shared/icons.js?v=20261208-906"></script>
+<script src="shared/window.js?v=20261208-906"></script>
+<script src="shared/без-копий.js?v=20261208-906"></script>
+<script src="shared/time.js?v=20261208-906"></script>
+<script src="shared/auth.js?v=20261208-906"></script>
+<script src="shared/lang.js?v=20261208-906"></script>
+<script src="shared/account.js?v=20261208-906"></script>
+<script src="shared/shell.js?v=20261208-906"></script>
+<script src="shared/shelf.js?v=20261208-906"></script>
 <script>
 'use strict';
 
@@ -2471,13 +2471,25 @@ function дальниеОсвободить(кадр) {
   все.forEach(function (к, и) {
     if (Math.abs(и - сейчас) <= 1) return;
     var в = к.querySelector('video');
-    if (!в || !в.getAttribute('src')) return;
+    if (!в || (!в.getAttribute('src') && !в._hls)) return;
     try { в.pause(); } catch (е) {}
+    /* v=906 · Ролик с плейлистом (hls) держит свой проигрыватель
+       hls.js. Его надо закрыть, иначе он остаётся жить, а узел помнит
+       «я готов» (в._готов) - и когда до кадра долистают обратно,
+       приложитьПлейлист ничего не подаёт: ролик без источника, чёрный
+       кадр, только ползунок. На айфоне то же самое без hls.js: адрес
+       плейлиста сняли, а заново его никто не ставил. */
+    if (в._hls) { try { в._hls.destroy(); } catch (е) {} в._hls = null; }
     try {
       в.removeAttribute('src');
       в.load();            /* без этого буфер остаётся занятым */
     } catch (е) {}
+    в._готов = false;      /* плейлист подадим заново */
     к._готов = false;      /* долистают обратно - соберём заново */
+    /* Готовщик отпустил кадр после первой подготовки. Возвращаем его
+       под наблюдение, чтобы при обратном листании адрес и обложка
+       встали заранее, а не в тот миг, когда кадр уже на экране. */
+    try { готовщик().observe(к); } catch (е) {}
   });
 }
 
@@ -2530,6 +2542,20 @@ function сторожСнять() {
 }
 function оживить(в) {
   var где = в.currentTime || 0;
+  /* v=906 · У ролика с hls.js адрес это blob:, одноразовый. Поставить
+     его заново нельзя - ролик умрёт совсем. Переподключаем сам hls. */
+  if (в._hls) {
+    в.dataset.оживили = String(Number(в.dataset.оживили || 0) + 1);
+    try {
+      в.pause();
+      в._hls.detachMedia();
+      в._hls.attachMedia(в);
+      в.currentTime = где;
+      var пх = в.play();
+      if (пх && пх.catch) пх.catch(function () {});
+    } catch (е) {}
+    return;
+  }
   var адрес = в.getAttribute('src') || '';
   if (!адрес) return;
   var было = Number(в.dataset.оживили || 0) + 1;
