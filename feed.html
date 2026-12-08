@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261208-903" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261208-904" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261208-903" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261208-904" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261208-903">
-<link rel="stylesheet" href="shared/style.css?v=20261208-903">
-<link rel="stylesheet" href="shared/window.css?v=20261208-903">
-<link rel="stylesheet" href="shared/account.css?v=20261208-903">
-<script src="shared/theme.js?v=20261208-903"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261208-903">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261208-904">
+<link rel="stylesheet" href="shared/style.css?v=20261208-904">
+<link rel="stylesheet" href="shared/window.css?v=20261208-904">
+<link rel="stylesheet" href="shared/account.css?v=20261208-904">
+<script src="shared/theme.js?v=20261208-904"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261208-904">
 <!--
   ЛЕНТА.
 
@@ -740,20 +740,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261208-903"></script>
-<script src="shared/ui.js?v=20261208-903"></script>
-<script src="shared/смайлы.js?v=20261208-903"></script>
-<script src="shared/лица.js?v=20261208-903"></script>
-<script src="shared/эфир.js?v=20261208-903"></script>
-<script src="shared/icons.js?v=20261208-903"></script>
-<script src="shared/window.js?v=20261208-903"></script>
-<script src="shared/без-копий.js?v=20261208-903"></script>
-<script src="shared/time.js?v=20261208-903"></script>
-<script src="shared/auth.js?v=20261208-903"></script>
-<script src="shared/lang.js?v=20261208-903"></script>
-<script src="shared/account.js?v=20261208-903"></script>
-<script src="shared/shell.js?v=20261208-903"></script>
-<script src="shared/shelf.js?v=20261208-903"></script>
+<script src="shared/api.js?v=20261208-904"></script>
+<script src="shared/ui.js?v=20261208-904"></script>
+<script src="shared/смайлы.js?v=20261208-904"></script>
+<script src="shared/лица.js?v=20261208-904"></script>
+<script src="shared/эфир.js?v=20261208-904"></script>
+<script src="shared/icons.js?v=20261208-904"></script>
+<script src="shared/window.js?v=20261208-904"></script>
+<script src="shared/без-копий.js?v=20261208-904"></script>
+<script src="shared/time.js?v=20261208-904"></script>
+<script src="shared/auth.js?v=20261208-904"></script>
+<script src="shared/lang.js?v=20261208-904"></script>
+<script src="shared/account.js?v=20261208-904"></script>
+<script src="shared/shell.js?v=20261208-904"></script>
+<script src="shared/shelf.js?v=20261208-904"></script>
 <script>
 'use strict';
 
@@ -2448,12 +2448,46 @@ function окноИстории() {
   return !!(window.history && history.replaceState && window.URLSearchParams);
 }
 
+/* ── ДАЛЬНИЕ РОЛИКИ ОСВОБОЖДАЮТ ПРОИГРЫВАТЕЛЬ. v=904 ─────────────────
+   Анна: «видео в какой-то момент зависает, идёт только ползунок,
+   иногда со второго, иногда с третьего, иногда с пятого».
+
+   Так и выглядит нехватка проигрывателей. Телефон держит ограниченное
+   число живых <video> разом (на айфоне их единицы), а мы готовили
+   кадры по ходу листания и НИКОГДА их не отпускали: у каждого
+   оставался адрес и буфер. Как только счёт упирается в предел,
+   очередной ролик уже не получает раскодированных кадров - время
+   идёт, ползунок ползёт, картинка стоит. Отсюда и «иногда на втором,
+   иногда на пятом»: предел разный на разных телефонах.
+
+   Держим живыми только три кадра: нынешний, предыдущий и следующий.
+   У остальных снимаем адрес и просим браузер забыть буфер. Кадр при
+   этом остаётся на месте, и когда до него долистают, он готовится
+   заново - та же дорога, что и в первый раз. */
+function дальниеОсвободить(кадр) {
+  var все = [].slice.call(полоса.querySelectorAll('.кадр'));
+  var сейчас = все.indexOf(кадр);
+  if (сейчас < 0) return;
+  все.forEach(function (к, и) {
+    if (Math.abs(и - сейчас) <= 1) return;
+    var в = к.querySelector('video');
+    if (!в || !в.getAttribute('src')) return;
+    try { в.pause(); } catch (е) {}
+    try {
+      в.removeAttribute('src');
+      в.load();            /* без этого буфер остаётся занятым */
+    } catch (е) {}
+    к._готов = false;      /* долистают обратно - соберём заново */
+  });
+}
+
 function встал(кадр) {
   var номер = кадр.dataset.номер;
   С.текущий = номер;
   номерВАдрес(номер);
 
   готовить(кадр);
+  дальниеОсвободить(кадр);
   погретьРазговор(номер);
   var ролик = кадр.querySelector('video');
   if (ролик) {
