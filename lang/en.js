@@ -3636,4 +3636,5 @@ CW.словарь('en', {
   'Продлить подписку · {н} CUBE за 30 дней': 'Extend subscription · {н} CUBE for 30 days',
   'Оплатить подписку: {н} CUBE?': 'Pay for the subscription: {н} CUBE?',
   'Подписка оформлена: сигналы автора открыты': 'Subscribed: the author’s signals are open',
+  'Тебя убрали из куба «{имя}»': 'You were removed from the cube «{имя}»',
 });
