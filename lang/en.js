@@ -3632,4 +3632,8 @@ CW.словарь('en', {
   '{н} активных дней за год': '{н} active days in a year',
   'фонд урезал на {н}%': 'the fund cut it by {н}%',
   'новая публикация': 'new post',
+  'Подписаться · {н} CUBE за 30 дней': 'Subscribe · {н} CUBE for 30 days',
+  'Продлить подписку · {н} CUBE за 30 дней': 'Extend subscription · {н} CUBE for 30 days',
+  'Оплатить подписку: {н} CUBE?': 'Pay for the subscription: {н} CUBE?',
+  'Подписка оформлена: сигналы автора открыты': 'Subscribed: the author’s signals are open',
 });

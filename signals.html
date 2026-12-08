@@ -602,7 +602,8 @@ function карточка(с) {
   var узелКто = верх.querySelector('.кто');
   if (узелКто && Number(с.author_id || 0)) {
     узелКто.onclick = function () {
-      CW.открыть('author-signals', { кто: Number(с.author_id), имя: с.author || '' });
+      CW.открыть('author-signals', { кто: Number(с.author_id), имя: с.author || '',
+                                     потом: загрузить });   /* v=913 · подписался - сигналы открылись */
     };
   } else if (узелКто) {
     узелКто.classList.add('нежмётся');
@@ -628,6 +629,16 @@ function карточка(с) {
         CW.значок('замок')
       + '<span>' + CW.безопасно(Т('Платный сигнал. Цены откроются')) + ' ' + когдаОткроется(с.reveal_at)
       + ' ' + CW.безопасно(Т('или сразу по подписке на автора.')) + '</span>'));
+    /* v=913 · Строка обещает подписку - пусть по ней и ведёт: окно
+       автора, где кнопка «Подписаться». */
+    if (Number(с.author_id || 0)) {
+      var замок = у.lastChild;
+      замок.style.cursor = 'pointer';
+      замок.onclick = function () {
+        CW.открыть('author-signals', { кто: Number(с.author_id), имя: с.author || '',
+                                       потом: загрузить });
+      };
+    }
     return у;
   }
 
