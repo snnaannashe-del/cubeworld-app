@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261209-916" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon.svg?v=20261209-917" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="../icons/favicon-96.png?v=20261209-916" sizes="96x96" type="image/png">
+<link rel="icon" href="../icons/favicon-96.png?v=20261209-917" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=20261209-916">
-<link rel="stylesheet" href="../shared/style.css?v=20261209-916">
-<link rel="stylesheet" href="../shared/window.css?v=20261209-916">
-<link rel="stylesheet" href="../shared/account.css?v=20261209-916">
-<script src="../shared/theme.js?v=20261209-916"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261209-916">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=20261209-917">
+<link rel="stylesheet" href="../shared/style.css?v=20261209-917">
+<link rel="stylesheet" href="../shared/window.css?v=20261209-917">
+<link rel="stylesheet" href="../shared/account.css?v=20261209-917">
+<script src="../shared/theme.js?v=20261209-917"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261209-917">
 <!--
   ПЕРЕПИСКА ГРУППЫ — окно поверх программы, со своим адресом.
 
@@ -56,25 +56,25 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261209-916"></script>
-<script src="../shared/ui.js?v=20261209-916"></script>
-<script src="../shared/смайлы.js?v=20261209-916"></script>
-<script src="../shared/лица.js?v=20261209-916"></script>
-<script src="../shared/эфир.js?v=20261209-916"></script>
-<script src="../shared/icons.js?v=20261209-916"></script>
-<script src="../shared/window.js?v=20261209-916"></script>
-<script src="../shared/без-копий.js?v=20261209-916"></script>
-<script src="../shared/time.js?v=20261209-916"></script>
-<script src="../shared/auth.js?v=20261209-916"></script>
-<script src="../shared/lang.js?v=20261209-916"></script>
-<script src="../shared/account.js?v=20261209-916"></script>
-<script src="../shared/shell.js?v=20261209-916"></script>
-<script src="../shared/вложения.js?v=20261209-916"></script>
-<script src="../shared/запись-голоса.js?v=20261209-916"></script>
-<script src="../shared/кнопки-сообщения.js?v=20261209-916"></script>
-<script src="../shared/кадр-ролика.js?v=20261209-916"></script>
-<script src="../shared/chat.js?v=20261209-916"></script>
-<script src="../shared/спрятанное.js?v=20261209-916"></script>
+<script src="../shared/api.js?v=20261209-917"></script>
+<script src="../shared/ui.js?v=20261209-917"></script>
+<script src="../shared/смайлы.js?v=20261209-917"></script>
+<script src="../shared/лица.js?v=20261209-917"></script>
+<script src="../shared/эфир.js?v=20261209-917"></script>
+<script src="../shared/icons.js?v=20261209-917"></script>
+<script src="../shared/window.js?v=20261209-917"></script>
+<script src="../shared/без-копий.js?v=20261209-917"></script>
+<script src="../shared/time.js?v=20261209-917"></script>
+<script src="../shared/auth.js?v=20261209-917"></script>
+<script src="../shared/lang.js?v=20261209-917"></script>
+<script src="../shared/account.js?v=20261209-917"></script>
+<script src="../shared/shell.js?v=20261209-917"></script>
+<script src="../shared/вложения.js?v=20261209-917"></script>
+<script src="../shared/запись-голоса.js?v=20261209-917"></script>
+<script src="../shared/кнопки-сообщения.js?v=20261209-917"></script>
+<script src="../shared/кадр-ролика.js?v=20261209-917"></script>
+<script src="../shared/chat.js?v=20261209-917"></script>
+<script src="../shared/спрятанное.js?v=20261209-917"></script>
 <script>
 'use strict';
 
@@ -664,23 +664,59 @@ function узнатьГруппу() {
    прямо: войти? В приватную группу сервер не пустит, и это он скажет
    сам — выдумывать за него причину мы не станем. */
 var СПРАШИВАЛИ = false;
+
+/* v=917 · «Только посмотреть» (аудит 914, №33). Открытую группу сервер
+   теперь отдаёт читать и не участнику, а писать — по-прежнему только
+   участникам. Поэтому вместо поля ввода, которое ответило бы отказом,
+   внизу полоса «Вступить». Вступил — полоса уходит, поле возвращается. */
+var ПОЛОСА_ВСТУПИТЬ = null;
+function войти() {
+  return CW.спросить('/groups/' + ИД + '/join', { способ: 'POST', сроком: 20000 })
+    .then(function () {
+      CW.сказать(Т('Ты в группе'));
+      if (ГРУППА) ГРУППА.is_member = 1;
+      полосаВступить(false);
+      П.обновить();
+      узнатьГруппу();
+    })
+    .catch(function (е) {
+      CW.сказать((е && е.message) || Т('Не вышло войти'));
+    });
+}
+function полосаВступить(надо) {
+  try {
+    if (П && П.ввод && П.ввод.style) П.ввод.style.display = надо ? 'none' : '';
+    if (!надо) {
+      if (ПОЛОСА_ВСТУПИТЬ && ПОЛОСА_ВСТУПИТЬ.parentNode) {
+        ПОЛОСА_ВСТУПИТЬ.parentNode.removeChild(ПОЛОСА_ВСТУПИТЬ);
+      }
+      ПОЛОСА_ВСТУПИТЬ = null;
+      return;
+    }
+    if (ПОЛОСА_ВСТУПИТЬ || !П || !П.окно || !П.окно.снизу) return;
+    var полоса = ок('div', 'ввод-обёртка гр-вступить');
+    полоса.style.cssText = 'display:flex;align-items:center;gap:10px;padding:11px 13px;';
+    var слова = ок('div', '', Т('Писать могут только участники группы'));
+    слова.style.cssText = 'flex:1;opacity:.75;font-size:14px;';
+    var кн = ок('button', 'кнопка главная', Т('Вступить'));
+    кн.type = 'button';
+    кн.onclick = function () {
+      кн.disabled = true;
+      войти().then(function () { кн.disabled = false; });
+    };
+    полоса.appendChild(слова);
+    полоса.appendChild(кн);
+    ПОЛОСА_ВСТУПИТЬ = П.окно.снизу(полоса);
+  } catch (е) { /* полоса — удобство; без неё работает как раньше */ }
+}
+
 function если_не_участник(г) {
+  полосаВступить(!г.is_member);
   if (г.is_member || СПРАШИВАЛИ) return;
   СПРАШИВАЛИ = true;
   CW.лист([
     { заголовок: Т.с('Войти в «{имя}»?', { имя: г.name || Т('группу') }) },
-    { зн: CW.значок('люди', 16), подпись: Т('Войти'), делать: function () {
-        CW.спросить('/groups/' + ИД + '/join', { способ: 'POST', сроком: 20000 })
-          .then(function () {
-            CW.сказать(Т('Ты в группе'));
-            ГРУППА.is_member = 1;
-            П.обновить();
-            узнатьГруппу();
-          })
-          .catch(function (е) {
-            CW.сказать((е && е.message) || Т('Не вышло войти'));
-          });
-      } },
+    { зн: CW.значок('люди', 16), подпись: Т('Войти'), делать: войти },
     { зн: CW.значок('назад', 16), подпись: Т('Только посмотреть') }
   ]);
 }

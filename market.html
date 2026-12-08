@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261209-916" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-917" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261209-916" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-917" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-916">
-<link rel="stylesheet" href="shared/style.css?v=20261209-916">
-<link rel="stylesheet" href="shared/window.css?v=20261209-916">
-<link rel="stylesheet" href="shared/account.css?v=20261209-916">
-<script src="shared/theme.js?v=20261209-916"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261209-916">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-917">
+<link rel="stylesheet" href="shared/style.css?v=20261209-917">
+<link rel="stylesheet" href="shared/window.css?v=20261209-917">
+<link rel="stylesheet" href="shared/account.css?v=20261209-917">
+<script src="shared/theme.js?v=20261209-917"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261209-917">
 <!--
   МАРКЕТПЛЕЙС.
 
@@ -451,21 +451,21 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261209-916"></script>
-<script src="shared/ui.js?v=20261209-916"></script>
-<script src="shared/смайлы.js?v=20261209-916"></script>
-<script src="shared/лица.js?v=20261209-916"></script>
-<script src="shared/эфир.js?v=20261209-916"></script>
-<script src="shared/icons.js?v=20261209-916"></script>
-<script src="shared/window.js?v=20261209-916"></script>
-<script src="shared/продавец.js?v=20261209-916"></script>
-<script src="shared/корзина.js?v=20261209-916"></script>
-<script src="shared/без-копий.js?v=20261209-916"></script>
-<script src="shared/time.js?v=20261209-916"></script>
-<script src="shared/auth.js?v=20261209-916"></script>
-<script src="shared/lang.js?v=20261209-916"></script>
-<script src="shared/account.js?v=20261209-916"></script>
-<script src="shared/shell.js?v=20261209-916"></script>
+<script src="shared/api.js?v=20261209-917"></script>
+<script src="shared/ui.js?v=20261209-917"></script>
+<script src="shared/смайлы.js?v=20261209-917"></script>
+<script src="shared/лица.js?v=20261209-917"></script>
+<script src="shared/эфир.js?v=20261209-917"></script>
+<script src="shared/icons.js?v=20261209-917"></script>
+<script src="shared/window.js?v=20261209-917"></script>
+<script src="shared/продавец.js?v=20261209-917"></script>
+<script src="shared/корзина.js?v=20261209-917"></script>
+<script src="shared/без-копий.js?v=20261209-917"></script>
+<script src="shared/time.js?v=20261209-917"></script>
+<script src="shared/auth.js?v=20261209-917"></script>
+<script src="shared/lang.js?v=20261209-917"></script>
+<script src="shared/account.js?v=20261209-917"></script>
+<script src="shared/shell.js?v=20261209-917"></script>
 <script>
 'use strict';
 
@@ -1759,41 +1759,46 @@ function заказ(з) {
 
   у.innerHTML =
       '<div class="строка">'
-    +   '<div class="имя">' + CW.безопасно(з.title || 'Товар') + '</div>'
+    +   '<div class="имя">' + CW.безопасно(з.title || Т('Товар')) + '</div>'
     +   '<span class="шаг ' + CW.безопасно(з.status) + '">' + шагЗаказа(з.status) + '</span>'
     + '</div>'
-    + '<div class="когда">' + деньги(з.total) + ' CUBE · ' + (з.qty || 1) + ' шт · '
+    /* v=917 · (аудит 914, №41) слова карточки заказа — через словарь */
+    + '<div class="когда">' + деньги(з.total) + ' CUBE · '
+    +   CW.безопасно(Т.с('{н} шт', { н: (з.qty || 1) })) + ' · '
     +   CW.безопасно(CW.подпись(з.created_at)) + ' · '
-    +   (продавец ? 'покупатель ' + CW.безопасно(з.buyer)
-                  : 'продавец ' + CW.безопасно(з.seller)) + '</div>'
+    +   CW.безопасно(продавец ? Т.с('покупатель {имя}', { имя: з.buyer || '' })
+                              : Т.с('продавец {имя}', { имя: з.seller || '' })) + '</div>'
     + (з.address ? '<div class="адрес">' + CW.безопасно(Т('Куда:')) + ' ' + CW.безопасно(з.address) + '</div>' : '')
     + (з.note ? '<div class="адрес">' + CW.безопасно(Т('Записка:')) + ' ' + CW.безопасно(з.note) + '</div>' : '');
 
   var кнопки = ок('div', 'кнопки');
   if (продавец && з.status === 'paid') {
-    кнопки.appendChild(кнопка('Отправил', 'главная', function () { двинуть(з, 'sent'); }));
-    кнопки.appendChild(кнопка('Отменить', 'опасная', function () { двинуть(з, 'cancelled'); }));
+    кнопки.appendChild(кнопка(Т('Отправил'), 'главная', function () { двинуть(з, 'sent'); }));
+    кнопки.appendChild(кнопка(Т('Отменить'), 'опасная', function () { двинуть(з, 'cancelled'); }));
   } else if (продавец && з.status === 'sent') {
-    кнопки.appendChild(кнопка('Отменить', 'опасная', function () { двинуть(з, 'cancelled'); }));
+    кнопки.appendChild(кнопка(Т('Отменить'), 'опасная', function () { двинуть(з, 'cancelled'); }));
   } else if (!продавец && з.status === 'paid') {
     кнопки.appendChild(кнопка(Т('Отменить заказ'), 'опасная', function () { двинуть(з, 'cancelled'); }));
   } else if (!продавец && з.status === 'sent') {
-    кнопки.appendChild(кнопка('Получил', 'главная', function () { двинуть(з, 'done'); }));
+    кнопки.appendChild(кнопка(Т('Получил'), 'главная', function () { двинуть(з, 'done'); }));
     /* v=913 · не дошло — спор: решит продавец или площадка (107). */
     кнопки.appendChild(кнопка(Т('Не дошло'), 'опасная', function () { двинуть(з, 'dispute'); }));
   } else if (!продавец && з.status === 'dispute') {
-    кнопки.appendChild(кнопка('Получил', 'главная', function () { двинуть(з, 'done'); }));
+    кнопки.appendChild(кнопка(Т('Получил'), 'главная', function () { двинуть(з, 'done'); }));
   } else if (продавец && з.status === 'dispute') {
-    кнопки.appendChild(кнопка('Отменить', 'опасная', function () { двинуть(з, 'cancelled'); }));
+    кнопки.appendChild(кнопка(Т('Отменить'), 'опасная', function () { двинуть(з, 'cancelled'); }));
   }
   if (кнопки.children.length) у.appendChild(кнопки);
   return у;
 }
 
 function шагЗаказа(с) {
-  return { paid: 'оплачен, ждёт отправки', sent: 'в пути',
-           dispute: 'спор: не дошло',
-           done: 'получен', cancelled: 'отменён' }[с] || с;
+  var слово = { paid: 'оплачен, ждёт отправки', sent: 'в пути',
+                dispute: 'спор: не дошло',
+                done: 'получен', cancelled: 'отменён' }[с];
+  /* v=917 · состояние заказа — через словарь (аудит 914, №41); оно
+     вставляется в разметку, поэтому и обезвреживаем. */
+  return CW.безопасно(слово ? Т(слово) : String(с || ''));
 }
 
 function двинуть(з, куда) {

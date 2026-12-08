@@ -125,6 +125,9 @@
       if (снимки.length) тело.images = снимки.slice(0, 15);
     }
     if (!тело.description) тело.description = тело.title || '-';
+    /* v=917 · метка записи: сервер не создаст второй пост с той же
+       меткой в течение 10 минут (аудит 914, №34). */
+    if (ч.ид) тело.client_id = String(ч.ид);
     return тело;
   }
 
@@ -150,6 +153,65 @@
   var ИДЁТ = false;
   var ЧАСЫ = null;
 
+  /* ── ЗАМОК МЕЖДУ ВКЛАДКАМИ ── v=917 (аудит 914, №34)
+     Часовой живёт в КАЖДОЙ открытой вкладке, а черновики у них общие
+     (localStorage). Две вкладки видели одну и ту же «пору» и обе
+     отправляли запись — пост выходил дважды.
+
+     Теперь проверка идёт под замком: navigator.locks, где он есть, и
+     замок в localStorage со сроком там, где его нет. Внутри замка
+     запись перечитывается и помечается «отправляется» (поле идёт), и
+     другая вкладка такую не трогает, пока метка свежая. Сервер вдобавок
+     не создаёт второй пост с той же client_id. */
+  var ЗАМОК = 'cw_черновики_замок';
+  var ЗАМОК_ЖИВЁТ = 90000;       /* дольше одной отправки с запасом */
+  var МЕТКА_ИДЁТ = 120000;       /* «отправляется» старше этого — сорвалось */
+  var Я = 'в' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+  function подЗамком(дело) {
+    try {
+      if (окно.navigator && окно.navigator.locks && окно.navigator.locks.request) {
+        return окно.navigator.locks.request(ЗАМОК, { ifAvailable: true }, function (з) {
+          if (!з) return null;           /* держит другая вкладка */
+          return дело();
+        });
+      }
+    } catch (е) { /* нет — ниже запасной путь */ }
+    var хс = окно.localStorage;
+    function прочесть() {
+      try { return JSON.parse(хс.getItem(ЗАМОК) || 'null'); } catch (е) { return null; }
+    }
+    var был = прочесть();
+    if (был && был.кто !== Я && был.до > Date.now()) return Promise.resolve(null);
+    try { хс.setItem(ЗАМОК, JSON.stringify({ кто: Я, до: Date.now() + ЗАМОК_ЖИВЁТ })); }
+    catch (е) { return Promise.resolve(null); }
+    /* Две вкладки могли записать почти одновременно: ждём мгновение и
+       смотрим, чья запись осталась. Чья осталась — та и работает. */
+    return new Promise(function (готово) { окно.setTimeout(готово, 60 + Math.random() * 120); })
+      .then(function () {
+        var есть = прочесть();
+        if (!есть || есть.кто !== Я) return null;
+        return Promise.resolve(дело()).then(function (р) {
+          отпустить(); return р;
+        }, function (е) { отпустить(); throw е; });
+      });
+    function отпустить() {
+      try {
+        var есть = прочесть();
+        if (есть && есть.кто === Я) хс.removeItem(ЗАМОК);
+      } catch (е) {}
+    }
+  }
+
+  function пометитьИдёт(ид, когда) {
+    var сп = взять(), нашлась = false;
+    сп.forEach(function (ч) {
+      if (ч.ид === ид) { нашлась = true; if (когда) ч.идёт = когда; else delete ч.идёт; }
+    });
+    if (нашлась) положить(сп);
+    return нашлась;
+  }
+
   function часовой() {
     if (ЧАСЫ) return;
     проверить();
@@ -161,18 +223,34 @@
     });
   }
 
+  function пораСейчас() {
+    var сейчас = Date.now();
+    return ждут().filter(function (ч) {
+      return !ч.беда && ч.когда <= сейчас
+        && !(ч.идёт && сейчас - ч.идёт < МЕТКА_ИДЁТ);
+    });
+  }
+
   function проверить() {
     if (ИДЁТ) return;
     if (!CW.спросить || !окно.localStorage.getItem('cw_access_token')) return;
-    var пора = ждут().filter(function (ч) {
-      return !ч.беда && ч.когда <= Date.now();
-    });
-    if (!пора.length) return;
+    if (!пораСейчас().length) return;
 
     ИДЁТ = true;
+    Promise.resolve(подЗамком(отправитьПору))
+      .then(function () { ИДЁТ = false; }, function () { ИДЁТ = false; });
+  }
+
+  function отправитьПору() {
+    /* Под замком перечитываем: соседняя вкладка могла уже отправить. */
+    var пора = пораСейчас();
     var шаг = Promise.resolve();
-    пора.forEach(function (ч) {
+    пора.forEach(function (п) {
       шаг = шаг.then(function () {
+        var ч = null;
+        взять().forEach(function (х) { if (х.ид === п.ид) ч = х; });
+        if (!ч || ч.беда || (ч.идёт && Date.now() - ч.идёт < МЕТКА_ИДЁТ)) return;
+        if (!пометитьИдёт(ч.ид, Date.now())) return;
         return опубликовать(ч).then(function () {
           if (CW.сказать) {
             CW.сказать(Т('Отложенная запись опубликована: ')
@@ -187,12 +265,12 @@
         });
       });
     });
-    шаг.then(function () { ИДЁТ = false; }, function () { ИДЁТ = false; });
+    return шаг;
   }
 
   function пометить(ид, беда) {
     var сп = взять();
-    сп.forEach(function (ч) { if (ч.ид === ид) ч.беда = беда; });
+    сп.forEach(function (ч) { if (ч.ид === ид) { ч.беда = беда; delete ч.идёт; } });
     положить(сп);
   }
 

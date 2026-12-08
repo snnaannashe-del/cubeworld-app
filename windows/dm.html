@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261209-916" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon.svg?v=20261209-917" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="../icons/favicon-96.png?v=20261209-916" sizes="96x96" type="image/png">
+<link rel="icon" href="../icons/favicon-96.png?v=20261209-917" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=20261209-916">
-<link rel="stylesheet" href="../shared/style.css?v=20261209-916">
-<link rel="stylesheet" href="../shared/window.css?v=20261209-916">
-<link rel="stylesheet" href="../shared/account.css?v=20261209-916">
-<script src="../shared/theme.js?v=20261209-916"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261209-916">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=20261209-917">
+<link rel="stylesheet" href="../shared/style.css?v=20261209-917">
+<link rel="stylesheet" href="../shared/window.css?v=20261209-917">
+<link rel="stylesheet" href="../shared/account.css?v=20261209-917">
+<script src="../shared/theme.js?v=20261209-917"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261209-917">
 <!--
   ЛИЧНАЯ ПЕРЕПИСКА — окно поверх программы, со своим адресом.
 
@@ -55,24 +55,24 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261209-916"></script>
-<script src="../shared/ui.js?v=20261209-916"></script>
-<script src="../shared/смайлы.js?v=20261209-916"></script>
-<script src="../shared/лица.js?v=20261209-916"></script>
-<script src="../shared/эфир.js?v=20261209-916"></script>
-<script src="../shared/icons.js?v=20261209-916"></script>
-<script src="../shared/window.js?v=20261209-916"></script>
-<script src="../shared/без-копий.js?v=20261209-916"></script>
-<script src="../shared/time.js?v=20261209-916"></script>
-<script src="../shared/auth.js?v=20261209-916"></script>
-<script src="../shared/lang.js?v=20261209-916"></script>
-<script src="../shared/account.js?v=20261209-916"></script>
-<script src="../shared/shell.js?v=20261209-916"></script>
-<script src="../shared/вложения.js?v=20261209-916"></script>
-<script src="../shared/запись-голоса.js?v=20261209-916"></script>
-<script src="../shared/кнопки-сообщения.js?v=20261209-916"></script>
-<script src="../shared/кадр-ролика.js?v=20261209-916"></script>
-<script src="../shared/chat.js?v=20261209-916"></script>
+<script src="../shared/api.js?v=20261209-917"></script>
+<script src="../shared/ui.js?v=20261209-917"></script>
+<script src="../shared/смайлы.js?v=20261209-917"></script>
+<script src="../shared/лица.js?v=20261209-917"></script>
+<script src="../shared/эфир.js?v=20261209-917"></script>
+<script src="../shared/icons.js?v=20261209-917"></script>
+<script src="../shared/window.js?v=20261209-917"></script>
+<script src="../shared/без-копий.js?v=20261209-917"></script>
+<script src="../shared/time.js?v=20261209-917"></script>
+<script src="../shared/auth.js?v=20261209-917"></script>
+<script src="../shared/lang.js?v=20261209-917"></script>
+<script src="../shared/account.js?v=20261209-917"></script>
+<script src="../shared/shell.js?v=20261209-917"></script>
+<script src="../shared/вложения.js?v=20261209-917"></script>
+<script src="../shared/запись-голоса.js?v=20261209-917"></script>
+<script src="../shared/кнопки-сообщения.js?v=20261209-917"></script>
+<script src="../shared/кадр-ролика.js?v=20261209-917"></script>
+<script src="../shared/chat.js?v=20261209-917"></script>
 <script>
 'use strict';
 
@@ -141,6 +141,12 @@ if (E2E) {
    то, что старше самого старого в нём: так между ними нет дыры, даже
    когда пришли новые сообщения. */
 var ДМ_СТРАНИЦА = 50;
+var ЧИТАЛИ_СПРЯТАННО = false;   /* v=917 · №50 */
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden || !ЧИТАЛИ_СПРЯТАННО) return;
+  ЧИТАЛИ_СПРЯТАННО = false;
+  try { П.обновить(); } catch (е) {}
+});
 var ВИД_ДМ = E2E ? 'e2e' : 'plain';
 var ЕСТЬ_РАНЬШЕ_ДМ = false;
 var НАКОПЛЕНО_ДМ = null;
@@ -224,6 +230,10 @@ var П = CW.перепискаОкно({
        в этой части видны сразу, а старше неё лента держит своё (54). */
     var сколько = НАКОПЛЕНО_ДМ ? Math.min(200, Math.max(ДМ_СТРАНИЦА, НАКОПЛЕНО_ДМ.length)) : 0;
     var адрес = '/dm/' + КТО + '?kind=' + ВИД_ДМ + (сколько ? '&limit=' + сколько : '');
+    /* v=917 · Вкладку никто не видит — читаем, не помечая прочитанным
+       (read=0), а станет видна — перечитаем уже с пометкой (аудит 914,
+       №50). Сервер до 917 параметра не знает и помечает, как прежде. */
+    if (document.hidden) { адрес += '&read=0'; ЧИТАЛИ_СПРЯТАННО = true; }
     return CW.спросить(адрес, сколько ? { сроком: 20000 } : { сроком: 20000, запас: 120,
       свежее: function () { try { П.обновить(); } catch (е) {} } })
       .then(function (д) {

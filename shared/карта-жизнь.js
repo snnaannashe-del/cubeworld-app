@@ -1519,30 +1519,19 @@
     var ж = setInterval(function(){ if(подвязать()) clearInterval(ж); }, 1000);
   }
 
-  /* ── 12. ВХОД В КАБИНЕТЕ ───────────────────────────────────────── */
-  function строкаВКабинете(){
-    var м = document.getElementById('wb-acct-menu');
-    if(!м || document.getElementById('cw-map-row')) return;
-    var р = document.createElement('div');
-    р.className = 'wb-acct-row'; р.id = 'cw-map-row';
-    р.innerHTML = '<i class="ti ti-world"></i> ' + CW.безопасно(Т('Карта')) + '';
-    р.onclick = function(e){
-      e.stopPropagation(); м.classList.remove('open'); window.cwOpenMap();
-    };
-    var голос = document.getElementById('cw-vcmd-row');
-    if(голос) м.insertBefore(р, голос);
-    else{
-      var выход = м.querySelector('.wb-acct-row.red');
-      if(выход) м.insertBefore(р, выход); else м.appendChild(р);
-    }
-  }
-  setInterval(строкаВКабинете, 1200);
-  строкаВКабинете();
+  /* ── 12. ВХОД В КАБИНЕТЕ ─────────────────────────────────────────
+     v=917 · (аудит 914, №42) Здесь раз в 1,2 секунды искали меню
+     #wb-acct-menu старого кабинета, чтобы вставить в него строку
+     «Карта». Такого меню на страницах больше нет — поиск крутился
+     впустую всё время, пока открыт мир. Убран. */
 
   /* ── 13. ЖИЗНЬ ОКНА ────────────────────────────────────────────── */
   window.cwMapOnOpen = function(){
     обновитьМетки();
-    if(!обновлениеМеток) обновлениеМеток = setInterval(обновитьМетки, 15000);
+    /* v=917 · скрытая вкладка метки не спрашивает (аудит 914, №42) */
+    if(!обновлениеМеток) обновлениеМеток = setInterval(function(){
+      if(!document.hidden) обновитьМетки();
+    }, 15000);
   };
   window.cwMapOnClose = function(){
     if(обновлениеМеток){ clearInterval(обновлениеМеток); обновлениеМеток = null; }
