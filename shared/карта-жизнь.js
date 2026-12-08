@@ -940,7 +940,11 @@
     if(el('mp-ask')) el('mp-ask').addEventListener('keydown',
       function(e){ if(e.key === 'Enter') спросить(); });
     if(el('mp-mic')) el('mp-mic').onclick = function(){
-      try{ if(typeof cwVoiceToggle === 'function') cwVoiceToggle(); }catch(_){}
+      /* v=913 · cwVoiceToggle нигде нет: микрофон - общий голос CW.голос. */
+      if(window.CW && CW.нужен) CW.нужен('shared/голос.js').then(function(){
+        if(CW.голос && CW.голос.переключить) CW.голос.переключить();
+        подвязать();
+      }).catch(function(){});
       el('mp-mic').classList.toggle('on');
       window.cwMapSay(Т('Скажи: «покажи космос», «найди Токио», «что рядом»'), 3200);
     };
@@ -1200,10 +1204,15 @@
     с.className = 'стр'; с.innerHTML = текст;
     h.appendChild(с);
     setTimeout(function(){ try{ h.removeChild(с); }catch(_){} }, 9000);
+    /* v=913 · cwSaysAloud нигде нет, и ответ вслух не звучал никогда.
+       «Отвечать вслух» и язык речи - те же, что у общего голоса. */
     try{
-      if(window.cwSaysAloud && window.cwSaysAloud() && window.speechSynthesis){
+      var Г = window.CW && CW.голос;
+      if(Г && Г.вслух && Г.вслух() && window.speechSynthesis){
         var г = new SpeechSynthesisUtterance(с.textContent);
-        г.lang = 'ru-RU'; window.speechSynthesis.speak(г);
+        г.lang = (Г.язык && Г.язык()) || 'ru-RU';
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(г);
       }
     }catch(_){}
   }
@@ -1409,7 +1418,8 @@
     if(!рядом.length) return 'В середине экрана ничего нашего нет. ' + город;
     return 'Рядом с серединой экрана: ' + рядом.map(function(р){
       return (ЗНАЧКИ[р.м.kind] || '📍') + ' ' +
-             (р.м.title || р.м.display_name || р.м.kind) + ': ' + Math.round(р.d) + ' км';
+             /* v=913 · ответ() кладёт строку как разметку, а имя метки пишет кто угодно */
+             эк(р.м.title || р.м.display_name || р.м.kind) + ': ' + Math.round(р.d) + ' км';
     }).join('; ') + '. ' + город;
   }
   function ближайшийГород(ш, д){
@@ -1425,42 +1435,54 @@
   }
 
   /* ── 11. ГОЛОС ─────────────────────────────────────────────────── */
-  var ГОЛОС = {
-    mapOpen:  {с:['карта','живая карта','открой карту','покажи карту'],
-               к:function(){ window.cwOpenMap(); return Т('Открываю карту'); }},
-    mapSpace: {с:['из космоса','покажи космос','вид из космоса'],
-               к:function(){ window.cwOpenMap(); поставитьВид('космос'); return Т('Вид из космоса'); }},
-    mapNight: {с:['ночь земли','где ночь','день и ночь'],
-               к:function(){ window.cwOpenMap(); поставитьВид('день'); return 'День и ночь'; }},
-    mapStreet:{с:['улицы','покажи улицы'],
-               к:function(){ window.cwOpenMap(); поставитьВид('улицы'); return 'Улицы'; }},
-    mapLive:  {с:['эфиры на карте','кто в эфире'],
-               к:function(){ window.cwOpenMap(); поставитьВид('эфиры'); return Т('Эфиры на карте'); }},
-    mapNear:  {с:['что рядом','кто рядом'],
-               к:function(){ window.cwOpenMap(); ответ(чтоРядом()); return Т('Смотрю, что рядом'); }},
-    mapMe:    {с:['я здесь','покажи меня на карте'],
-               к:function(){ window.cwOpenMap(); метка('me'); return Т('Ставлю тебя на карту'); }},
-    mapHide:  {с:['убери меня с карты','спрячь меня'],
-               к:function(){ метка('нет'); return Т('Убираю с карты'); }},
-    mapLand:  {с:['путь по суше','по суше'],
-               к:function(){ построить('суша'); return Т('Считаю путь по суше'); }},
-    mapWater: {с:['путь по воде','морской путь'],
-               к:function(){ построить('вода'); return Т('Считаю морской путь'); }}
-  };
+  /* v=913 · Команды карты прежде вешались на cwVoiceWords и
+     cwVoiceActions, которых нет: ни одна не срабатывала. Общий голос
+     (shared/голос.js) принимает свои команды через CW.голос.добавить()
+     в своём виде: {к, раздел, имя, слова:{ru,en}, делать}. «Открыть
+     карту» здесь нет: это уже умеет общая команда «map». */
+  var ГОЛОС = [
+    {к:'mapSpace', имя:'Карта: из космоса',
+     слова:{ru:['из космоса','покажи космос','вид из космоса'], en:['from space','show space']},
+     делать:function(){ поставитьВид('космос'); return 'Вид из космоса'; }},
+    {к:'mapNight', имя:'Карта: день и ночь',
+     слова:{ru:['ночь земли','где ночь','день и ночь'], en:['day and night','where is night']},
+     делать:function(){ поставитьВид('день'); return 'День и ночь'; }},
+    {к:'mapStreet', имя:'Карта: улицы',
+     слова:{ru:['улицы','покажи улицы'], en:['streets','show streets']},
+     делать:function(){ поставитьВид('улицы'); return 'Улицы'; }},
+    {к:'mapLive', имя:'Карта: эфиры',
+     слова:{ru:['эфиры на карте','кто в эфире'], en:['streams on the map','who is live']},
+     делать:function(){ поставитьВид('эфиры'); return 'Эфиры на карте'; }},
+    {к:'mapNear', имя:'Карта: что рядом',
+     слова:{ru:['что рядом','кто рядом'], en:["what's nearby",'what is nearby','nearby']},
+     делать:function(){ ответ(чтоРядом()); return 'Смотрю, что рядом'; }},
+    {к:'mapMe', имя:'Карта: я здесь',
+     слова:{ru:['я здесь','покажи меня на карте'], en:["i'm here",'i am here','show me on the map']},
+     делать:function(){ метка('me'); return 'Ставлю тебя на карту'; }},
+    {к:'mapHide', имя:'Карта: убрать меня',
+     слова:{ru:['убери меня с карты','спрячь меня'], en:['remove me from the map','hide me']},
+     делать:function(){ метка('нет'); return 'Убираю с карты'; }},
+    {к:'mapLand', имя:'Карта: путь по суше',
+     слова:{ru:['путь по суше','по суше'], en:['by land','route by land']},
+     делать:function(){ построить('суша'); return 'Считаю путь по суше'; }},
+    {к:'mapWater', имя:'Карта: путь по воде',
+     слова:{ru:['путь по воде','морской путь'], en:['by sea','sea route']},
+     делать:function(){ построить('вода'); return 'Считаю морской путь'; }}
+  ];
+  var подвязано = false;
   function подвязать(){
-    if(!window.cwVoiceWords || !window.cwVoiceActions) return false;
-    Object.keys(ГОЛОС).forEach(function(к){
-      ['ru','en'].forEach(function(я){
-        if(window.cwVoiceWords[я] && !window.cwVoiceWords[я][к])
-          window.cwVoiceWords[я][к] = ГОЛОС[к].с;
-      });
-      if(!window.cwVoiceActions[к]) window.cwVoiceActions[к] = ГОЛОС[к].к;
+    if(подвязано) return true;
+    if(!window.CW || !CW.голос || !CW.голос.добавить) return false;
+    ГОЛОС.forEach(function(к){
+      CW.голос.добавить({к:к.к, раздел:'Карта', имя:к.имя, слова:к.слова, делать:к.делать});
     });
+    подвязано = true;
     return true;
   }
+  /* Голос приезжает по нажатию микрофона в шапке, и когда - не знаем:
+     ждём его, пока открыта карта. Проверка - одно сравнение. */
   if(!подвязать()){
-    var ж = setInterval(function(){ if(подвязать()) clearInterval(ж); }, 700);
-    setTimeout(function(){ clearInterval(ж); }, 25000);
+    var ж = setInterval(function(){ if(подвязать()) clearInterval(ж); }, 1000);
   }
 
   /* ── 12. ВХОД В КАБИНЕТЕ ───────────────────────────────────────── */
