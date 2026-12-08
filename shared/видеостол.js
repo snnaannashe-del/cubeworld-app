@@ -1701,9 +1701,7 @@
   }
 
   function подходящийЗвук() {
-    /* mp4 первым по той же причине, что и у видео. v=899. */
-    var список = ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4',
-                  'audio/webm;codecs=opus', 'audio/webm'];
+    var список = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'];
     for (var i = 0; i < список.length; i++) {
       try {
         if (окно.MediaRecorder.isTypeSupported(список[i])) return список[i];
@@ -1713,13 +1711,11 @@
   }
 
   function подходящийВид() {
-    /* mp4 первым: его играют все, webm айфон не играет вовсе. v=899. */
     var список = [
-      'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
-      'video/mp4',
       'video/webm;codecs=vp9,opus',
       'video/webm;codecs=vp8,opus',
-      'video/webm'
+      'video/webm',
+      'video/mp4'
     ];
     for (var i = 0; i < список.length; i++) {
       try {

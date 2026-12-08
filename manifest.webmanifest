@@ -2,6 +2,7 @@
   "name": "CubeWorld",
   "short_name": "CubeWorld",
   "id": "/",
+  "description": "Анонимная соцсеть в кубах: чаты, группы, эфиры, свои файлы и CUBE.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

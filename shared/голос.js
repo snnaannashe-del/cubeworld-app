@@ -940,10 +940,8 @@
   }
 
   function какойФормат() {
-    /* v=899: mp4 первым. Распознаванию всё равно, а вот записи,
-       которые где-то потом слушают, в webm на айфоне не играют. */
-    var виды = ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4',
-                'audio/webm;codecs=opus', 'audio/webm', ''];
+    var виды = ['audio/webm;codecs=opus', 'audio/webm',
+                'audio/mp4;codecs=mp4a.40.2', 'audio/mp4', ''];
     for (var i = 0; i < виды.length; i++) {
       try {
         if (!виды[i]) return '';
