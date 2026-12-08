@@ -3637,4 +3637,5 @@ CW.словарь('en', {
   'Оплатить подписку: {н} CUBE?': 'Pay for the subscription: {н} CUBE?',
   'Подписка оформлена: сигналы автора открыты': 'Subscribed: the author’s signals are open',
   'Тебя убрали из куба «{имя}»': 'You were removed from the cube «{имя}»',
+  'Ничего не отмечено: в мире будут кубы площадки': 'Nothing selected: the world will show the platform cubes',
 });
