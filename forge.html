@@ -1027,7 +1027,7 @@ th{ color:var(--текст3); font-weight:600; }
      Эта вкладка существует, чтобы эту разницу было видно глазами.
      ══════════════════════════════════════════════════════════════ */
   function вкладкаКазна(п) {
-    Promise.all([спрос('/admin/treasury'), спрос('/admin/payouts?status=queued')])
+    Promise.all([спрос('/admin/treasury'), спрос('/admin/payouts?status=open')])
       .then(function (оба) {
         var к = (оба[0] || {})['treasury'] || {};
         var очередь = (оба[1] || {})['payouts'] || [];
@@ -1061,7 +1061,12 @@ th{ color:var(--текст3); font-weight:600; }
                        + '<td>' + безопасно((з['coin'] || '') + ' ' + (з['network'] || з['net'] || ''))
                        /* v=912 · Адрес выплаты в заявке лежит в payout_address, поля address нет. */
                        + '<br><span class="тихо">' + безопасно(з['payout_address'] || з['address'] || '') + '</span></td>'
-                       + '<td><button class="мелкая" data-ушло="' + з['id'] + '">Отправлено</button> '
+                       /* v=915 · «Беру в работу» перед отправкой: после него человек
+                          уже не отменит заявку и не получит CUBE обратно. */
+                       + '<td>' + (з['status'] === 'paying'
+                           ? '<span class="тихо">отправляется</span> '
+                           : '<button class="мелкая" data-беру="' + з['id'] + '">Беру в работу</button> ')
+                       + '<button class="мелкая" data-ушло="' + з['id'] + '">Отправлено</button> '
                        + '<button class="мелкая опасная" data-назад="' + з['id'] + '">Вернуть</button>'
                        + '</td></tr>';
                    }).join('') + '</table>'))
@@ -1077,6 +1082,7 @@ th{ color:var(--текст3); font-weight:600; }
             + '<button id="кч-поднять">Поднять тариф</button>'
             + '<span class="тихо" id="кч-итог"></span></div>');
 
+        кнопки(п, 'беру',  function (ид) { выплата(ид, 'take'); });
         кнопки(п, 'ушло',  function (ид) { выплата(ид, 'sent'); });
         кнопки(п, 'назад', function (ид) { выплата(ид, 'refund'); });
 

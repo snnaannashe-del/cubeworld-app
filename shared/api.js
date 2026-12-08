@@ -360,8 +360,9 @@
       /* пометку - после «выйти»: оно чистит память вкладки целиком */
       try { окно.sessionStorage.setItem('cw_вход_протух', '1'); } catch (е) {}
       var путь = String(окно.location.pathname || '');
-      if (/(^|\/)(index\.html)?$/.test(путь)
-          || /(tariff|privacy|terms|clean)\.html$/.test(путь)) return false;
+      // v=915 · Cloudflare отдаёт страницы и без .html: /tariff, /index
+      if (/(^|\/)(index(\.html)?)?$/.test(путь)
+          || /(tariff|privacy|terms|clean)(\.html)?$/.test(путь)) return false;
       окно.location.href = CW.раздел ? CW.раздел('index') : 'index.html';
       return true;   /* v=915 · увели сами — второй переход съел бы пометку */
     });
