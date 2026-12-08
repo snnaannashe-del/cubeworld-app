@@ -1150,7 +1150,10 @@
         тело.title = (prompt(cwСлово0('Как назвать куб на карте?')) || 'Мой куб').slice(0, 60);
       }
       if(вид === 'stream'){
-        тело.ref_id = Number(window.cwStreamSid || 0) || null;
+        /* v=913 · window.cwStreamSid никто не ставил, и метка эфира
+           всегда отвечала «Эфир не идёт». Номер своего идущего эфира
+           берём у сервера: мойЭфир() ниже. */
+        тело.ref_id = await мойЭфир();
         тело.title = Т('Мой эфир');
         if(!тело.ref_id){
           window.cwMapSay(Т('Эфир не идёт: сначала начни его'), 3000); return;
@@ -1165,6 +1168,29 @@
         : Т('Метка поставлена'), 3000);
       window.cwMapRedraw();
     });
+  }
+
+  /* v=913 · Номер своего идущего эфира или null. Сперва память
+     вкладки (окно эфира пишет туда {ид, свой}), и сервер подтверждает,
+     что эфир идёт; нет памяти - ищем свой среди идущих. */
+  async function мойЭфир(){
+    try{
+      var з = JSON.parse(sessionStorage.getItem('cw_эфир') || 'null');
+      if(з && з.ид && з.свой){
+        var о = await apiCall('/streams/' + Number(з.ид));
+        var э = о && о.stream;
+        if(э && э.status === 'идёт') return Number(з.ид);
+      }
+    }catch(_){}
+    try{
+      var я = await apiCall('/me');
+      if(!я || !я.id) return null;
+      var все = await apiCall('/streams?limit=200');
+      var мой = ((все && все.streams) || []).filter(function(с){
+        return Number(с.user_id) === Number(я.id) && с.status === 'идёт';
+      })[0];
+      return мой ? Number(мой.id) : null;
+    }catch(_){ return null; }
   }
 
   /* ── 10. РАЗГОВОР С КАРТОЙ ─────────────────────────────────────── */
