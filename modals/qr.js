@@ -160,9 +160,16 @@ CW.модаль('qr', function (данные) {
     });
   }
 
+  /* v=917 · (аудит 914, №35) На боевом сайте адреса без «.html»
+     (/feed, /windows/qr), и прежняя замена по «.html» их не трогала:
+     код вёл на /feed?who=…, а титулку с «?who=» открывает только
+     index. Теперь берём папку площадки — всё до «/windows/» или до
+     последней косой черты — и код ведёт на её корень: «/?who=…». */
   function адресПлощадки() {
-    var а = window.location.origin + window.location.pathname;
-    return а.replace(/(index\.html|windows\/[^/]*\.html|[^/]*\.html)$/i, '');
+    var путь = window.location.pathname || '/';
+    var окна = путь.search(/\/windows\//i);
+    путь = окна >= 0 ? путь.slice(0, окна + 1) : путь.slice(0, путь.lastIndexOf('/') + 1);
+    return window.location.origin + (путь || '/');
   }
 
   function скопировать(текст) {
