@@ -977,7 +977,7 @@ th{ color:var(--текст3); font-weight:600; }
             + 'виден в обзоре, в списке пришедших.</div>'
             + '<div class="сетка" style="margin-top:10px">'
             + '<div><label>Номер человека</label><input id="кч-ид" inputmode="numeric"></div>'
-            + '<div><label>Тариф</label><input id="кч-тариф" placeholder="premium"></div>'
+            + '<div><label>Тариф</label><input id="кч-тариф" placeholder="silver / gold"></div>'
             + '</div>'
             + '<div class="ряд" style="margin-top:12px">'
             + '<button id="кч-оживить">Оживить ключ</button>'
@@ -1003,7 +1003,10 @@ th{ color:var(--текст3); font-weight:600; }
           ключИтог('работаю…', 'тихо');
           спрос('/admin/upgrade', { способ: 'POST',
                                     тело: { user_id: Number(ид), to_type: т } })
-            .then(function () { ключИтог('тариф поднят: ' + т, 'добро'); })
+            // v=913 · пишем то, что сервер реально включил, и до какого числа (136)
+            .then(function (о) { ключИтог(о && о.plan
+                ? 'тариф ' + о.plan + ' до ' + String(о.expires_at || '').slice(0, 10)
+                : 'ключ: ' + ((о && о.key_type) || т), 'добро'); })
             .catch(function (е) { ключИтог((е && е.message) || 'не вышло', 'беда'); });
         };
       })
