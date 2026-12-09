@@ -6683,7 +6683,8 @@ canvas.фл-клетка{
    Сафари первые кадры рисует по родному размеру видео, не слушая
    object-fit. Видео прибито ко всем краям квадрата и невидимо, пока не
    пошли настоящие кадры (класс «идёт» ставит modals/qr.js). */
-.кр-камера video{ position:absolute; inset:0; width:100%; height:100%;
+.кр-камера video{ position:absolute; left:50%; top:50%; width:100%; height:100%;
+  max-width:none; max-height:none; transform:translate(-50%,-50%);
   object-fit:cover; display:block; opacity:0; transition:opacity .15s ease; }
 .кр-камера video.идёт{ opacity:1; }
 /* Рамка-прицел: человеку надо понять, куда ловить код. */

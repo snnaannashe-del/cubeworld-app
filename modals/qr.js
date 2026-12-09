@@ -190,9 +190,23 @@ CW.модаль('qr', function (данные) {
     var в = document.createElement('video');
     в.setAttribute('playsinline', '');
     в.muted = true;
+    /* v=921 · Анни: «камера всё так же 9:16 на финале». Айфон не слушает
+       object-fit у живой камеры и рисует её узкой полосой. Поэтому не
+       просим браузер, а сами растягиваем видео так, чтобы короткая
+       сторона легла по стороне квадрата, а лишнее ушло за края. */
+    function накрыть() {
+      var ш = в.videoWidth, вы = в.videoHeight;
+      if (!ш || !вы) return;
+      var стоя = вы >= ш;
+      в.style.width = стоя ? '100%' : (ш / вы * 100) + '%';
+      в.style.height = стоя ? (вы / ш * 100) + '%' : '100%';
+    }
+    в.addEventListener('loadedmetadata', накрыть);
+    в.addEventListener('resize', накрыть);
     в.addEventListener('playing', function () {
+      накрыть();
       /* ещё кадр — и размер уже квадратный */
-      window.requestAnimationFrame(function () { в.classList.add('идёт'); });
+      window.requestAnimationFrame(function () { накрыть(); в.classList.add('идёт'); });
     });
     окошко.appendChild(в);
     окошко.appendChild(CW.эл('div', 'кр-рамка'));
