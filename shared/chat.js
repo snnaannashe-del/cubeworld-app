@@ -562,6 +562,12 @@
        снятие со страницы и возврат, а снятый ролик замолкает и качается
        заново. */
     function поставить(узлы) {
+      /* v=984 · Черновики своих снимков (ещё грузятся) живут в самом
+         низу и в счёт не входят: снимаем, расставляем, ставим обратно. */
+      var черновики = [].filter.call(лента.children, function (у) {
+        return у.classList && у.classList.contains('черновик');
+      });
+      черновики.forEach(function (у) { лента.removeChild(у); });
       узлы.forEach(function (у, и) {
         if (лента.children[и] === у) return;
         лента.insertBefore(у, лента.children[и] || null);
@@ -569,6 +575,7 @@
       while (лента.children.length > узлы.length) {
         лента.removeChild(лента.lastChild);
       }
+      черновики.forEach(function (у) { лента.appendChild(у); });
     }
 
     return {
@@ -2551,8 +2558,11 @@
         узел: е && е.currentTarget,
         слать: function (о) {
           о.срок = срокСейчас();
-          return вложением(о).then(function () { П.обновить(); });
+          /* v=984 · Ждём и перерисовку: черновик уходит, только когда
+             настоящий пузырь уже стоит на его месте. */
+          return вложением(о).then(function () { return П.обновить(); });
         },
+        заранее: черновикСнимка,
         гео: function (м) {
           var тело = { content: CW.вложения.строкойГео(м), msg_type: 'geo' };
           if (срокСейчас()) тело.expires_secs = срокСейчас();
@@ -2560,6 +2570,50 @@
             .then(function () { ушло(); П.обновить(); });
         }
       });
+    }
+
+    /* ── v=984 · СВОЙ СНИМОК В ПЕРЕПИСКЕ СРАЗУ ──
+       Анна: одна картинка уходила семь секунд, и всё это время в
+       переписке не было ничего. Теперь снимок встаёт внизу в ту же
+       секунду, из памяти телефона, с кружком загрузки. Пришло настоящее
+       сообщение - черновик убираем, а настоящий пузырь показывает тот
+       же снимок из памяти (CW.местный), без новой загрузки. */
+    function черновикСнимка(ф) {
+      var У = окно.URL || окно.webkitURL;
+      if (!У || !У.createObjectURL || !CW.пузырь) return null;
+      var адрес;
+      try { адрес = У.createObjectURL(ф); } catch (е) { return null; }
+      var п = CW.пузырь({ вид: 'image', адрес: адрес, своё: true });
+      if (!п) return null;
+      п.classList.add('черновик');
+      var гнездо = п.querySelector('.вл-снимок');
+      if (гнездо) {
+        var к = документ.createElement('span');
+        к.className = 'черновик-круг';
+        гнездо.appendChild(к);
+      }
+      лента.appendChild(п);
+      var вниз = function () {
+        try { лента.scrollTop = лента.scrollHeight; } catch (е) {}
+        try { п.scrollIntoView({ block: 'end' }); } catch (е) {}
+      };
+      вниз();
+      /* Форму черновику ставим сразу по самому снимку: он внизу, и
+         подрасти ему можно - а настоящий пузырь встанет той же формы. */
+      var сн = п.querySelector('.вл-снимок img');
+      if (сн && гнездо) {
+        var форма = function () {
+          if (сн.naturalWidth) поставитьФорму(гнездо, сн.naturalWidth, сн.naturalHeight);
+          вниз();
+        };
+        if (сн.complete) форма(); else сн.addEventListener('load', форма);
+      }
+      return {
+        убрать: function () {
+          if (п.parentNode) п.parentNode.removeChild(п);
+          окно.setTimeout(function () { try { У.revokeObjectURL(адрес); } catch (е) {} }, 60000);
+        }
+      };
     }
 
     function кружком() {

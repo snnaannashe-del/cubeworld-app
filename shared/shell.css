@@ -2180,3 +2180,15 @@ html[data-движение="нет"] ::view-transition-group(*){ animation-durat
 .пузырь .вл-ролик.пошёл .знак-пуска,
 .пузырь .вл-кружок.пошёл .обложка-ролика{ display:none; }
 .пузырь .вл-кружок .пуск{ z-index:2; }
+
+/* ── v=984 · ЧЕРНОВИК СВОЕГО СНИМКА ──
+   Снимок встаёт в переписку сразу, из памяти телефона, и пока он
+   грузится, поверх него крутится кружок. */
+.пузырь.черновик .вл-снимок{ position:relative; }
+.пузырь.черновик .вл-снимок img{ opacity:.82 !important; }
+.пузырь .черновик-круг{
+  position:absolute; left:50%; top:50%; width:34px; height:34px; margin:-17px 0 0 -17px;
+  border-radius:50%; border:3px solid rgba(255,255,255,.35); border-top-color:#fff;
+  background:rgba(0,0,0,.35); animation:cw-черновик-круг .9s linear infinite; z-index:2;
+}
+@keyframes cw-черновик-круг{ to{ transform:rotate(360deg); } }
