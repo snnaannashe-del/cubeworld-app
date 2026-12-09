@@ -6675,6 +6675,9 @@ canvas.фл-клетка{
 .кр-кнопки{ display:flex; gap:8px; margin-top:12px; }
 .кр-кнопки .уст-кнопка{ flex:1; margin:0; }
 
+.кр-имя{ text-align:center; font-weight:800; font-size:1.25rem; letter-spacing:.01em;
+  margin:10px 0 2px; color:#fff; }
+.кр-имя b{ color:#3B9DFF; font-weight:800; }
 .кр-камера{
   position:relative; border-radius:16px; overflow:hidden; background:#000;
   aspect-ratio:1; margin-bottom:10px;
