@@ -405,15 +405,86 @@
           b: фон, ш: окно.innerWidth, т: документ.documentElement.getAttribute('data-тема') || ''
         }));
       } catch (е) {}
+      запомнитьОкно();
+    }
+    /* ── v=943 · СНИМОК ВСЕГО ОКНА, А НЕ ОДНОЙ ШАПКИ ──
+       Анни прислала запись перехода в портфолио: чаты, потом шапка с
+       пустым телом, потом одна шапка с крестиком, и только потом
+       готовое окно. «Есть две лишние страницы по дороге, их надо
+       убрать». Поэтому запоминаем окно целиком, вместе с подложкой, и
+       строчка в начале страницы рисует его сразу, до скриптов. Снимок
+       уходит, когда настоящее окно наполнилось. Из снимка вынуто всё,
+       что может что-то сделать: скрипты, обработчики, номера узлов,
+       самозапуск видео. Слишком большое окно (больше 200 тысяч знаков)
+       не запоминаем: на нём останется прежний снимок шапки. */
+    var КЛЮЧ_ОКНА = 'cw_окно-снимок:' + окно.location.pathname + окно.location.search;
+    function чистыйСнимок(узел) {
+      var к = узел.cloneNode(true);
+      var все = [к].concat([].slice.call(к.querySelectorAll('*')));
+      все.forEach(function (э) {
+        var имя = (э.tagName || '').toLowerCase();
+        if (имя === 'script' || имя === 'iframe' || имя === 'object' || имя === 'embed') {
+          if (э.parentNode) э.parentNode.removeChild(э);
+          return;
+        }
+        [].slice.call(э.attributes || []).forEach(function (а) {
+          var н = а.name.toLowerCase();
+          if (н.indexOf('on') === 0 || н === 'id' || н === 'autoplay' || н === 'autofocus' ||
+              н === 'contenteditable' || (н === 'href' && /^\s*javascript:/i.test(а.value))) {
+            э.removeAttribute(а.name);
+          }
+        });
+      });
+      return к;
+    }
+    function запомнитьОкно() {
+      try {
+        if (!первоеОкно || !открыто) return;
+        var р = окноУзел.getBoundingClientRect();
+        if (!р.width || !р.height) return;
+        var снимок = чистыйСнимок(окноУзел).innerHTML;
+        if (снимок.length > 200000) { окно.localStorage.removeItem(КЛЮЧ_ОКНА); return; }
+        окно.localStorage.setItem(КЛЮЧ_ОКНА, JSON.stringify({
+          o: снимок, c: окноУзел.className, п: подложка.className.replace(/\bмерим\b/g, ''),
+          l: р.left, t: р.top, w: р.width, v: р.height,
+          n: тело.querySelectorAll('*').length,
+          /* Снимок кладётся вне <body>, и шрифт тела ему не достаётся:
+             на стенде он выходил с засечками. Пишем шрифт с собой. */
+          f: (function () { var с = окно.getComputedStyle(документ.body);
+               return 'font-family:' + с.fontFamily.replace(/'/g, '"') + ';font-size:' + с.fontSize +
+                      ';line-height:' + с.lineHeight + ';color:' + с.color +
+                      ';letter-spacing:' + с.letterSpacing + ';-webkit-font-smoothing:antialiased'; })(),
+          ш: окно.innerWidth, т: документ.documentElement.getAttribute('data-тема') || ''
+        }));
+      } catch (е) {
+        try { окно.localStorage.removeItem(КЛЮЧ_ОКНА); } catch (о) {}
+      }
     }
     /* v=938 · снимок убираем через два кадра после показа окна, чтобы
        между ними не было ни одного кадра без шапки. */
     function убратьСнимокШапки() {
       var кадр = окно.requestAnimationFrame || function (ф) { return окно.setTimeout(ф, 16); };
-      кадр(function () { кадр(function () {
-        var заранее = документ.getElementById('cw-шапка-заранее');
-        if (заранее && заранее.parentNode) заранее.parentNode.removeChild(заранее);
-      }); });
+      var начало = Date.now();
+      function снять() {
+        ['cw-шапка-заранее', 'cw-окно-заранее'].forEach(function (ид) {
+          var з = документ.getElementById(ид);
+          if (з && з.parentNode) з.parentNode.removeChild(з);
+        });
+      }
+      /* v=943 · Снимок всего окна держим, пока настоящее не наполнилось
+         хотя бы на две трети (по числу узлов в теле), но не дольше
+         полутора секунд: дальше лучше живое, пусть и неполное. */
+      function ждать() {
+        var весь = документ.getElementById('cw-окно-заранее');
+        var надо = весь ? Number(весь.getAttribute('data-узлов')) || 0 : 0;
+        var есть = тело.querySelectorAll('*').length;
+        if (!весь || есть >= надо * 0.66 || Date.now() - начало > 1500) {
+          кадр(function () { кадр(снять); });
+          return;
+        }
+        кадр(ждать);
+      }
+      кадр(ждать);
     }
     function запомнитьПотом() {
       if (!первоеОкно) return;
