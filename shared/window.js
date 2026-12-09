@@ -465,7 +465,12 @@
              на стенде он выходил с засечками. Пишем шрифт с собой. */
           f: (function () { var с = окно.getComputedStyle(документ.body);
                return 'font-family:' + с.fontFamily.replace(/'/g, '"') + ';font-size:' + с.fontSize +
-                      ';line-height:' + с.lineHeight + ';color:' + с.color +
+                      ';line-height:' + (function () {
+                        /* v=945 · межстрочное числом, а не в пикселях: в
+                           пикселях оно наследовалось крупным строкам как
+                           есть, и картинка выходила плотнее окна. */
+                        var л = parseFloat(с.lineHeight), р = parseFloat(с.fontSize);
+                        return (л && р) ? (л / р).toFixed(3) : 'normal'; })() + ';color:' + с.color +
                       ';letter-spacing:' + с.letterSpacing + ';-webkit-font-smoothing:antialiased'; })(),
           ш: окно.innerWidth, т: документ.documentElement.getAttribute('data-тема') || ''
         }));
