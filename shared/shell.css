@@ -2157,3 +2157,26 @@ html[data-движение="нет"] ::view-transition-group(*){ animation-durat
    новой странице быть не должно, запрещает показываться сама эта
    страница: лента, и только она (feed.html). */
 
+
+/* ── v=975 · ПРИВЬЮ РОЛИКА В ПЕРЕПИСКЕ - КАРТИНКОЙ ПОВЕРХ ──
+   poster на айфоне ненадёжен: ролик на паузе рисовал чёрное. Теперь
+   привью - обычная картинка на всё гнездо, гнездо своей формы задано
+   заранее. Уходит, только когда ролик правда пошёл (класс «пошёл»). */
+.пузырь .вл-ролик, .пузырь .вл-кружок{ position:relative; }
+.пузырь .вл-ролик .обложка-ролика,
+.пузырь .вл-кружок .обложка-ролика{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  z-index:1; cursor:pointer; background:#0b0b13;
+}
+.пузырь .вл-ролик .обложка-ролика{ border-radius:14px; }
+.пузырь .вл-кружок .обложка-ролика{ border-radius:50%; pointer-events:none; }
+.пузырь .вл-ролик .знак-пуска{
+  position:absolute; left:50%; top:50%; z-index:2; width:44px; height:44px;
+  margin:-22px 0 0 -22px; border-radius:50%; display:flex; align-items:center;
+  justify-content:center; background:rgba(0,0,0,.45); color:#fff; cursor:pointer;
+}
+.пузырь .вл-ролик .знак-пуска svg{ width:20px; height:20px; }
+.пузырь .вл-ролик.пошёл .обложка-ролика,
+.пузырь .вл-ролик.пошёл .знак-пуска,
+.пузырь .вл-кружок.пошёл .обложка-ролика{ display:none; }
+.пузырь .вл-кружок .пуск{ z-index:2; }
