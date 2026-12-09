@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261209-931" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-932" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261209-931" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-932" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-931">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-932">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261209-931">
-<link rel="stylesheet" href="shared/window.css?v=20261209-931">
-<link rel="stylesheet" href="shared/account.css?v=20261209-931">
-<script src="shared/theme.js?v=20261209-931"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261209-932">
+<link rel="stylesheet" href="shared/window.css?v=20261209-932">
+<link rel="stylesheet" href="shared/account.css?v=20261209-932">
+<script src="shared/theme.js?v=20261209-932"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -232,8 +232,9 @@ html[data-камера="да"] .состояние{ background:rgba(8,8,30,.34);
    своём цвете читается как картинка раздела, а не как часть надписи. */
 .пилюля.игры svg{ color:#a78bfa; }
 .пилюля.игры:hover{ background:rgba(74,158,255,.22); border-color:rgba(74,158,255,.6); }
-.пилюля.кубы{ color:var(--жёлтый); border-color:rgba(251,191,36,.3); background:rgba(251,191,36,.1); }
-.пилюля.кубы:hover{ background:rgba(251,191,36,.2); border-color:rgba(251,191,36,.55); }
+/* v=932 · монета идёт за цветом из Оформления. */
+.пилюля.кубы{ color:var(--синий); border-color:rgba(var(--синий-ргб,74,158,255),.3); background:rgba(var(--синий-ргб,74,158,255),.1); }
+.пилюля.кубы:hover{ background:rgba(var(--синий-ргб,74,158,255),.2); border-color:rgba(var(--синий-ргб,74,158,255),.55); }
 /* Монета крупнее прочих значков: у неё есть тело, и в 15 точках куб
    внутри сливается в пятно. */
 .пилюля.кубы svg{ width:16px; height:16px; }
@@ -523,22 +524,22 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261209-931"></script>
-<script src="shared/ui.js?v=20261209-931"></script>
-<script src="shared/смайлы.js?v=20261209-931"></script>
-<script src="shared/лица.js?v=20261209-931"></script>
-<script src="shared/эфир.js?v=20261209-931"></script>
-<script src="shared/icons.js?v=20261209-931"></script>
-<script src="shared/window.js?v=20261209-931"></script>
-<script src="shared/без-копий.js?v=20261209-931"></script>
-<script src="shared/time.js?v=20261209-931"></script>
-<script src="shared/auth.js?v=20261209-931"></script>
-<script src="shared/lang.js?v=20261209-931"></script>
-<script src="shared/account.js?v=20261209-931"></script>
-<script src="shared/формы.js?v=20261209-931"></script>
-<script src="shared/мир3д.js?v=20261209-931"></script>
-<script src="shared/игра.js?v=20261209-931"></script>
-<script src="shared/персонаж.js?v=20261209-931"></script>
+<script src="shared/api.js?v=20261209-932"></script>
+<script src="shared/ui.js?v=20261209-932"></script>
+<script src="shared/смайлы.js?v=20261209-932"></script>
+<script src="shared/лица.js?v=20261209-932"></script>
+<script src="shared/эфир.js?v=20261209-932"></script>
+<script src="shared/icons.js?v=20261209-932"></script>
+<script src="shared/window.js?v=20261209-932"></script>
+<script src="shared/без-копий.js?v=20261209-932"></script>
+<script src="shared/time.js?v=20261209-932"></script>
+<script src="shared/auth.js?v=20261209-932"></script>
+<script src="shared/lang.js?v=20261209-932"></script>
+<script src="shared/account.js?v=20261209-932"></script>
+<script src="shared/формы.js?v=20261209-932"></script>
+<script src="shared/мир3д.js?v=20261209-932"></script>
+<script src="shared/игра.js?v=20261209-932"></script>
+<script src="shared/персонаж.js?v=20261209-932"></script>
 <script>
 'use strict';
 

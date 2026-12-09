@@ -183,8 +183,10 @@ body{ background:var(--вне-рамы); }
 
 .об-cube{
   display:flex; align-items:center; gap:8px; white-space:nowrap;
-  border:1px solid rgba(251,191,36,.45); background:rgba(251,191,36,.08);
-  color:var(--жёлтый); border-radius:var(--радиус-круг);
+  /* v=932 · Анни: монета и обводка всегда жёлтые, а должны идти за
+     цветом из Оформления, как остальные кнопки. */
+  border:1px solid rgba(var(--синий-ргб,74,158,255),.45); background:rgba(var(--синий-ргб,74,158,255),.08);
+  color:var(--синий); border-radius:var(--радиус-круг);
   padding:6px 13px; font-size:0.8667rem; font-weight:600; cursor:pointer;
 }
 /* Монета крупнее прочих значков: у неё есть тело, и в 13 точках куб
