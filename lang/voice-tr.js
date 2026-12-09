@@ -342,5 +342,5 @@ CW.словарь('tr', {
     '{кто} burada',
   'Выставить услугу': 'Hizmet koy',
   'Выставляем услугу': 'Hizmeti koyuyoruz',
-
+  'Отвечаю вслух': 'Sesli yanıtlıyorum',   // v=920
 });

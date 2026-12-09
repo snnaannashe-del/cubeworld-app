@@ -342,5 +342,5 @@ CW.словарь('id', {
     '{кто} ada di sini',
   'Выставить услугу': 'Pasang jasa',
   'Выставляем услугу': 'Memasang jasa',
-
+  'Отвечаю вслух': 'Menjawab dengan suara',   // v=920
 });

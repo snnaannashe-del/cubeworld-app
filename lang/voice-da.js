@@ -342,5 +342,5 @@ CW.словарь('da', {
     '{кто} er her',
   'Выставить услугу': 'Læg en tjeneste op',
   'Выставляем услугу': 'Vi lægger tjenesten op',
-
+  'Отвечаю вслух': 'Jeg svarer højt',   // v=920
 });

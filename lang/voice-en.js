@@ -226,5 +226,5 @@ CW.словарь('en', {
     '{кто} is here',
   'Выставить услугу': 'List a service',
   'Выставляем услугу': 'Listing the service',
-
+  'Отвечаю вслух': 'Answering out loud',   // v=920
 });

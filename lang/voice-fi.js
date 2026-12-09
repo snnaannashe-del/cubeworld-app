@@ -342,5 +342,5 @@ CW.словарь('fi', {
     '{кто} on täällä',
   'Выставить услугу': 'Laita palvelu esille',
   'Выставляем услугу': 'Laitetaan palvelu esille',
-
+  'Отвечаю вслух': 'Vastaan ääneen',   // v=920
 });

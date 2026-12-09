@@ -342,5 +342,5 @@ CW.словарь('nl', {
     '{кто} is er',
   'Выставить услугу': 'Dienst aanbieden',
   'Выставляем услугу': 'We bieden de dienst aan',
-
+  'Отвечаю вслух': 'Ik antwoord hardop',   // v=920
 });
