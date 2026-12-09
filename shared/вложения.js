@@ -319,7 +319,10 @@
     try {
       var д = поток.getVideoTracks ? поток.getVideoTracks()[0] : null;
       var н = (д && д.getSettings) ? д.getSettings() : null;
-      if (!н || !н.width || !н.height) return 0;
+      /* v=968 · Дорожка с полотна размера не называет - тогда писарь
+         брал свой поток по умолчанию, очень низкий, и ролик выходил
+         мутным. Берём поток под 1080p. */
+      if (!н || !н.width || !н.height) return 8000000;
       var вСек = Number(н.frameRate) || 30;
       var бит = Math.round(н.width * н.height * вСек * 0.12);
       return Math.max(1500000, Math.min(12000000, бит));
