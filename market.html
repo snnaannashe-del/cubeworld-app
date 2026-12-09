@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261209-971" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-972" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261209-971" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-972" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-971">
-<link rel="stylesheet" href="shared/style.css?v=20261209-971">
-<link rel="stylesheet" href="shared/window.css?v=20261209-971">
-<link rel="stylesheet" href="shared/account.css?v=20261209-971">
-<script src="shared/theme.js?v=20261209-971"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261209-971">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-972">
+<link rel="stylesheet" href="shared/style.css?v=20261209-972">
+<link rel="stylesheet" href="shared/window.css?v=20261209-972">
+<link rel="stylesheet" href="shared/account.css?v=20261209-972">
+<script src="shared/theme.js?v=20261209-972"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261209-972">
 <!--
   МАРКЕТПЛЕЙС.
 
@@ -451,21 +451,21 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261209-971"></script>
-<script src="shared/ui.js?v=20261209-971"></script>
-<script src="shared/смайлы.js?v=20261209-971"></script>
-<script src="shared/лица.js?v=20261209-971"></script>
-<script src="shared/эфир.js?v=20261209-971"></script>
-<script src="shared/icons.js?v=20261209-971"></script>
-<script src="shared/window.js?v=20261209-971"></script>
-<script src="shared/продавец.js?v=20261209-971"></script>
-<script src="shared/корзина.js?v=20261209-971"></script>
-<script src="shared/без-копий.js?v=20261209-971"></script>
-<script src="shared/time.js?v=20261209-971"></script>
-<script src="shared/auth.js?v=20261209-971"></script>
-<script src="shared/lang.js?v=20261209-971"></script>
-<script src="shared/account.js?v=20261209-971"></script>
-<script src="shared/shell.js?v=20261209-971"></script>
+<script src="shared/api.js?v=20261209-972"></script>
+<script src="shared/ui.js?v=20261209-972"></script>
+<script src="shared/смайлы.js?v=20261209-972"></script>
+<script src="shared/лица.js?v=20261209-972"></script>
+<script src="shared/эфир.js?v=20261209-972"></script>
+<script src="shared/icons.js?v=20261209-972"></script>
+<script src="shared/window.js?v=20261209-972"></script>
+<script src="shared/продавец.js?v=20261209-972"></script>
+<script src="shared/корзина.js?v=20261209-972"></script>
+<script src="shared/без-копий.js?v=20261209-972"></script>
+<script src="shared/time.js?v=20261209-972"></script>
+<script src="shared/auth.js?v=20261209-972"></script>
+<script src="shared/lang.js?v=20261209-972"></script>
+<script src="shared/account.js?v=20261209-972"></script>
+<script src="shared/shell.js?v=20261209-972"></script>
 <script>
 'use strict';
 
@@ -1019,24 +1019,53 @@ function значокФигуры(т) {
   if (!т.shape) return '';
   var подпись = String(т.shape_text || '').trim();
   return '<span class="метка-фигура' + (подпись ? '' : ' без-слова') + '">'
-       + '<canvas width="68" height="68" data-ф="' + CW.безопасно(т.shape) + '"'
+       + '<canvas width="68" height="68"' + снимокФигуры(т.id) + ' data-ф="' + CW.безопасно(т.shape) + '"'
        + ' data-к="' + CW.безопасно(т.shape_color || '') + '"></canvas>'
        + (подпись ? '<span class="слово">' + CW.безопасно(подпись) + '</span>' : '')
        + '</span>';
+}
+
+/* ── v=972 · ФИГУРА С КАРТИНКОЙ ВСТАЁТ СРАЗУ ──
+   Анна: маленький кадр на карточке должен быть моментально. Готовую
+   фигуру с натянутой картинкой запоминаем маленьким снимком (68 точек,
+   пара килобайт) и со следующего показа ставим его фоном холста сразу,
+   ещё до движка форм и до сети. Движок потом рисует то же самое. */
+var ФИГ_СНИМОК = 'cw_фигура:';
+function снимокФигуры(ид) {
+  var д = '';
+  try { д = localStorage.getItem(ФИГ_СНИМОК + ид) || ''; } catch (е) {}
+  if (!/^data:image\//.test(д)) return '';
+  return ' data-снимок="1" style="background:url(' + д + ') center/100% 100% no-repeat"';
+}
+function запомнитьФигуру(ид, холст) {
+  try {
+    var д = холст.toDataURL('image/png');
+    if (д && д.length < 40000) localStorage.setItem(ФИГ_СНИМОК + ид, д);
+  } catch (е) { /* холст с чужим роликом не читается - и ладно */ }
 }
 
 function нарисоватьФигуру(где, т) {
   if (!т.shape) return;
   var холст = где.querySelector('.метка-фигура canvas');
   if (!холст) return;
+  var естьСнимок = !!холст.getAttribute('data-снимок');
   CW.нужен('shared/формы.js').then(function () {
     /* Сперва рисуем фигуру краской — она видна сразу. Если на неё
        натянута картинка, та приедет следом и перерисует. Ждать
        картинку, чтобы показать хоть что-то, нельзя: на витрине их
        столько же, сколько вещей. */
-    CW.формы.образец(холст, холст.dataset['ф'], холст.dataset['к']);
+    /* Снимок уже стоит - не перекрашиваем его голой краской. */
+    if (!естьСнимок) CW.формы.образец(холст, холст.dataset['ф'], холст.dataset['к']);
     картинкаФигуры(т.id).then(function (кадр) {
-      if (кадр) CW.формы.образец(холст, холст.dataset['ф'], холст.dataset['к'], кадр);
+      if (кадр) {
+        CW.формы.образец(холст, холст.dataset['ф'], холст.dataset['к'], кадр);
+        холст.style.background = '';
+        запомнитьФигуру(т.id, холст);
+      } else if (естьСнимок) {
+        холст.style.background = '';
+        CW.формы.образец(холст, холст.dataset['ф'], холст.dataset['к']);
+        try { localStorage.removeItem(ФИГ_СНИМОК + т.id); } catch (е) {}
+      }
     });
   }).catch(function () {
     /* Движок форм не приехал — значок просто не появится. Ломать из-за
@@ -1058,10 +1087,28 @@ var ФИГ = {};
 function картинкаФигуры(ид) {
   if (!ид) return Promise.resolve(null);
   if (ФИГ[ид]) return ФИГ[ид];
-  ФИГ[ид] = CW.спросить('/shop/' + ид + '/shape-media', { тихо: true })
+  /* v=972 · Ответ про картинку помним у себя: она не меняется, и
+     спрашивать сервер при каждом заходе незачем. Картинку берём
+     уменьшенной (холст 68 точек), у ролика - готовый кадр. */
+  var ключ = 'cw_фигурам:' + ид, был = null;
+  try { был = JSON.parse(localStorage.getItem(ключ) || 'null'); } catch (е) {}
+  var ответ = был ? Promise.resolve(был)
+    : CW.спросить('/shop/' + ид + '/shape-media', { тихо: true }).then(function (д) {
+        try { if (д && д.url) localStorage.setItem(ключ, JSON.stringify({ url: д.url, mime: д.mime || '' })); } catch (е) {}
+        return д;
+      });
+  ФИГ[ид] = ответ
     .then(function (д) {
       if (!д || !д.url) return null;
-      return загрузитьКадр(CW.адрес + д.url, /^video\//.test(д.mime || ''));
+      var адрес = CW.файл ? CW.файл(д.url) : CW.адрес + д.url;
+      var ролик = /^video\//.test(д.mime || '');
+      var кадрР = ролик && CW.кадрИзРолика ? CW.кадрИзРолика(адрес, 80) : '';
+      if (кадрР) return загрузитьКадр(кадрР, false).then(function (к) { return к || загрузитьКадр(адрес, true); });
+      if (!ролик && CW.миниатюра) {
+        var мал = CW.миниатюра(адрес, 80);
+        if (мал !== адрес) return загрузитьКадр(мал, false).then(function (к) { return к || загрузитьКадр(адрес, false); });
+      }
+      return загрузитьКадр(адрес, ролик);
     })
     .catch(function () { return null; });
   return ФИГ[ид];
