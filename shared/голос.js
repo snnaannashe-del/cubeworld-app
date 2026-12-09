@@ -74,7 +74,7 @@
     ['cs-CZ', 'Čeština',              'cs',  '🇨🇿', 'cs'],
     ['hu-HU', 'Magyar',               'hu',  '🇭🇺', 'hu'],
     ['ro-RO', 'Română',               'ro',  '🇷🇴', 'ro'],
-    ['bg-BG', 'Български',            'bg',  '🇧🇬', 'bg'],
+    ['bg-BG', 'Болгарский',           'bg',  '🇧🇬', 'bg'],
     ['el-GR', 'Ελληνικά',             'el',  '🇬🇷', 'el'],
     ['sv-SE', 'Svenska',              'sv',  '🇸🇪', 'sv'],
     ['nb-NO', 'Norsk',                'nb',  '🇳🇴', 'nb'],
