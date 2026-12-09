@@ -989,24 +989,49 @@ CW.модаль('live', function (данные) {
       var р = узелОкна.getBoundingClientRect();
       сдвигX = е.clientX - р.left; сдвигY = е.clientY - р.top;
       взялиX = е.clientX; взялиY = е.clientY; ехало = false;
+      начX = р.left; начY = р.top; ш = р.width; в = р.height;
       тащим = true;
       узелОкна.classList.add('тащим');
       try { У.шапка.setPointerCapture(е.pointerId); } catch (ошб) {}
     });
+
+    /* ── НА АНДРОИДЕ КУБИК ЕЛЕ ПОЛЗ. v=937 ──
+       Анна: «моя любимая кнопка плохо двигается, только на андроиде,
+       медленная, еле передвигается».
+
+       Причин было две. Первая: кубику не было сказано, что палец на нём
+       ничего не прокручивает (touch-action), и Хром на андроиде сперва
+       решал, не прокрутка ли это, придерживая события пальца. Это
+       правило теперь в window.css. Вторая: на каждое движение пальца
+       кубику переставляли left и top, а это пересчёт раскладки всей
+       страницы, и под ним на «Мире» крутится трёхмерная сцена. Теперь
+       во время движения кубик едет сдвигом (transform), не трогая
+       раскладку, и не чаще одного раза за кадр экрана. Где он встал,
+       записываем в left и top один раз, когда палец отпустили. */
+    var начX = 0, начY = 0, ш = 0, в = 0, кудаX = 0, кудаY = 0, кадр = 0;
+    function сдвинуть() {
+      кадр = 0;
+      if (!узелОкна) return;
+      узелОкна.style.transform = 'translate3d(' + (кудаX - начX) + 'px,' + (кудаY - начY) + 'px,0)';
+    }
 
     document.addEventListener('pointermove', function (е) {
       if (!тащим || !узелОкна) return;
       /* Пока палец не ушёл дальше четырёх точек, это не перетаскивание,
          а нажатие: на телефоне палец всегда чуть дрожит. */
       if (!ехало && Math.abs(е.clientX - взялиX) + Math.abs(е.clientY - взялиY) < 4) return;
-      ехало = true;
-      var ш = узелОкна.offsetWidth, в = узелОкна.offsetHeight;
-      var x = Math.min(Math.max(6, е.clientX - сдвигX), innerWidth - ш - 6);
-      var y = Math.min(Math.max(6, е.clientY - сдвигY), innerHeight - в - 6);
-      поставитьТуда(x, y);
+      if (!ехало) {
+        ехало = true;
+        /* Ставим кубик туда, где он сейчас, один раз - дальше только сдвиг. */
+        поставитьТуда(начX, начY);
+        узелОкна.style.willChange = 'transform';
+      }
+      кудаX = Math.min(Math.max(6, е.clientX - сдвигX), innerWidth - ш - 6);
+      кудаY = Math.min(Math.max(6, е.clientY - сдвигY), innerHeight - в - 6);
+      if (!кадр) кадр = requestAnimationFrame(сдвинуть);
     });
 
-    document.addEventListener('pointerup', function () {
+    function отпустили() {
       if (!тащим) return;
       тащим = false;
       if (узелОкна) узелОкна.classList.remove('тащим');
@@ -1017,8 +1042,21 @@ CW.модаль('live', function (данные) {
          утаскивает кубик. Поэтому разворачивает всё нажатие целиком,
          если кубик при этом не поехал. */
       if (!ехало) { свернуть(false); return; }
+      if (кадр) { cancelAnimationFrame(кадр); кадр = 0; }
+      if (узелОкна) {
+        узелОкна.style.transform = ''; узелОкна.style.willChange = '';
+        поставитьТуда(кудаX, кудаY);
+      }
       var р = узелОкна ? узелОкна.getBoundingClientRect() : null;
       if (р) запомнитьЭфир({ x: Math.round(р.left), y: Math.round(р.top) });
+    }
+    document.addEventListener('pointerup', отпустили);
+    /* Андроид может оборвать касание сам. Если кубик уже ехал, ставим
+       его, где остался; если нет — это не нажатие, эфир не разворачиваем. */
+    document.addEventListener('pointercancel', function () {
+      if (!тащим) return;
+      if (!ехало) { тащим = false; if (узелОкна) узелОкна.classList.remove('тащим'); return; }
+      отпустили();
     });
   })();
 
