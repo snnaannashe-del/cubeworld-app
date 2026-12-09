@@ -23,13 +23,13 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261209-926" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-927" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261209-926" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-927" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-926">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-927">
 <!-- ── ЭКРАН ЗАПУСКА НА АЙФОНЕ. v=848 ──
      Анна: «на андроиде при запуске виден синий куб, почему его нет на
      айфоне, можешь добавить?».
@@ -88,11 +88,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CubeWorld">
 <meta name="twitter:image" content="https://cube-world.space/icons/og.png">
-<link rel="stylesheet" href="shared/style.css?v=20261209-926">
-<link rel="stylesheet" href="shared/window.css?v=20261209-926">
-<link rel="stylesheet" href="shared/lang.css?v=20261209-926">
-<link rel="stylesheet" href="shared/ключ-окно.css?v=20261209-926">
-<script src="shared/theme.js?v=20261209-926"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261209-927">
+<link rel="stylesheet" href="shared/window.css?v=20261209-927">
+<link rel="stylesheet" href="shared/lang.css?v=20261209-927">
+<link rel="stylesheet" href="shared/ключ-окно.css?v=20261209-927">
+<script src="shared/theme.js?v=20261209-927"></script>
 <script>
 /* Завеса. Ставится до первой отрисовки, снимается в самом низу
    страницы, когда слова, цены и счётчики на местах.
@@ -445,10 +445,8 @@
    Место под содержимое при этом занято (opacity, а не display), и
    ничего не прыгает, когда оно появляется. */
 html.наливается .экран{ opacity:0; }
-/* v=919 · пока слова не проставлены, в шапке стояло «RU», а через миг
-   — язык человека: верх страницы мигал вторым обновлением. Код языка
-   прячем под ту же завесу. */
-html.наливается .язык{ opacity:0; }
+/* v=926 · код языка больше не прячем: он с первой картинки верный
+   (его вписывает строчка прямо в кнопке), и верх стоит неподвижно. */
 .язык{ transition:opacity .18s ease; }
 .экран{ transition:opacity .18s ease; }
 /* Вид окна ключа — в shared/ключ-окно.css, он общий с тарифом. */
@@ -527,6 +525,7 @@ html.наливается .язык{ opacity:0; }
   .тариф .ещё{ font-size:0.9333rem; padding:6px 0 2px; }
 }
 </style>
+<script src="shared/небо.js?v=20261209-927"></script>
 </head>
 <body class="в-раме">
 <div class="рама">
@@ -541,12 +540,13 @@ html.наливается .язык{ opacity:0; }
 <div class="шапка">
   <div class="знак">
     <canvas id="знак-куб" width="36" height="36"></canvas>
+    <script>/* v=926 · куб рисуется сразу, ещё до первой картинки страницы */CW.кубНадписи(document.getElementById('знак-куб'));</script>
     <div class="слово">Cube<span>World</span></div>
   </div>
 
   <div class="язык">
     <button class="язык-кнопка" id="язык-кнопка">
-      <span id="язык-код">RU</span>
+      <span id="язык-код"><script>/* v=926 · код языка сразу верный: прежде стояло RU и через миг менялось */(function(){var к='';try{к=localStorage.getItem('cw_ui_lang')||localStorage.getItem('cw_lang')||'';}catch(е){}document.write(((к||'en').split('-')[0]).toUpperCase().replace(/[^A-Z]/g,'').slice(0,3)||'EN');var с=document.currentScript;if(с)с.parentNode.removeChild(с);})();</script></span>
       <span class="уголок зн" data-знак="стрелка" data-размер="12"></span>
     </button>
     <div class="язык-список" id="язык-список"></div>
@@ -674,20 +674,19 @@ html.наливается .язык{ opacity:0; }
 </div>
 </div>
 
-<script src="shared/api.js?v=20261209-926"></script>
-<script src="shared/ui.js?v=20261209-926"></script>
-<script src="shared/смайлы.js?v=20261209-926"></script>
-<script src="shared/лица.js?v=20261209-926"></script>
-<script src="shared/эфир.js?v=20261209-926"></script>
-<script src="shared/icons.js?v=20261209-926"></script>
-<script src="shared/window.js?v=20261209-926"></script>
-<script src="shared/без-копий.js?v=20261209-926"></script>
-<script src="shared/time.js?v=20261209-926"></script>
-<script src="shared/auth.js?v=20261209-926"></script>
-<script src="shared/words.js?v=20261209-926"></script>
-<script src="shared/небо.js?v=20261209-926"></script>
-<script src="shared/lang.js?v=20261209-926"></script>
-<script src="shared/ключ-окно.js?v=20261209-926"></script>
+<script src="shared/api.js?v=20261209-927"></script>
+<script src="shared/ui.js?v=20261209-927"></script>
+<script src="shared/смайлы.js?v=20261209-927"></script>
+<script src="shared/лица.js?v=20261209-927"></script>
+<script src="shared/эфир.js?v=20261209-927"></script>
+<script src="shared/icons.js?v=20261209-927"></script>
+<script src="shared/window.js?v=20261209-927"></script>
+<script src="shared/без-копий.js?v=20261209-927"></script>
+<script src="shared/time.js?v=20261209-927"></script>
+<script src="shared/auth.js?v=20261209-927"></script>
+<script src="shared/words.js?v=20261209-927"></script>
+<script src="shared/lang.js?v=20261209-927"></script>
+<script src="shared/ключ-окно.js?v=20261209-927"></script>
 <script>
 'use strict';
 
