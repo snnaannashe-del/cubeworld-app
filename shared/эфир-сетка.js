@@ -64,6 +64,20 @@
                        kind: вид, data: что || null });
   }
 
+  /* ── v=963 · СВЯЗЬ МЕЖДУ ВЕДУЩИМИ ДОГОВАРИВАЕТСЯ ЗАНОВО САМА ──
+     Было три беды, и все три давали одно: «второго ведущего не видно».
+
+     1. Соединение заводилось раньше, чем приезжали адреса
+        ретранслятора (/webrtc/ice), то есть на одних STUN. Между двумя
+        телефонами на мобильной связи так почти никогда не сходится.
+        Теперь связь заводится только после ответа об адресах.
+     2. Камеру часто включают ПОСЛЕ того, как связь заведена. Дорожка
+        добавлялась в живое соединение, но нового договора никто не
+        делал, и картинка не уходила вовсе. Теперь любая смена дорожек
+        сама зовёт переговоры (negotiationneeded), а встречные
+        предложения разводит правило «вежливой стороны».
+     3. Адреса, пришедшие раньше предложения, выбрасывались. Теперь
+        они ждут в очереди. */
   function связьС(ид, имя) {
     ид = String(ид);
     if (!С) return null;
@@ -74,7 +88,21 @@
     catch (е) { return null; }
 
     var с = С.связи[ид] = { пс: пс, имя: имя || '', поток: new окно.MediaStream(),
-                            дорожки: {} };
+                            дорожки: {}, предлагаем: false, мимо: false,
+                            ждут: [], вежлив: Number(С.я) > Number(ид) };
+    var мой = С;
+
+    пс.onnegotiationneeded = function () {
+      if (С !== мой || С.связи[ид] !== с) return;
+      с.предлагаем = true;
+      пс.createOffer().then(function (о) {
+        if (пс.signalingState !== 'stable') return;
+        return пс.setLocalDescription(о).then(function () {
+          письмо(ид, 'эфс-offer', { sdp: пс.localDescription.sdp,
+                                    type: пс.localDescription.type });
+        });
+      }).catch(function () {}).then(function () { с.предлагаем = false; });
+    };
 
     if (С.поток) {
       С.поток.getTracks().forEach(function (д) {
@@ -102,15 +130,28 @@
     return с;
   }
 
+  function адресаВОчередь(с) {
+    var ряд = с.ждут; с.ждут = [];
+    ряд.forEach(function (д) {
+      try { с.пс.addIceCandidate(new окно.RTCIceCandidate(д)).catch(function () {}); }
+      catch (е) {}
+    });
+  }
+
+  /* Предлагать больше не нужно руками: связь сама зовёт переговоры,
+     как только в ней есть что отдавать. Оставлено для «привета» от
+     стороны без камеры: пустое предложение с приёмом, чтобы она
+     получила нашу картинку, даже если своей у неё нет. */
   function предложить(ид) {
     var с = связьС(ид);
-    if (!с) return;
-    с.пс.createOffer().then(function (о) {
-      return с.пс.setLocalDescription(о).then(function () {
-        письмо(ид, 'эфс-offer', { sdp: с.пс.localDescription.sdp,
-                                  type: с.пс.localDescription.type });
-      });
-    }).catch(function () {});
+    if (!с || с.пс.signalingState !== 'stable' || с.предлагаем) return;
+    try {
+      if (!с.пс.getTransceivers || !с.пс.getTransceivers().length) {
+        с.пс.addTransceiver('video', { direction: 'recvonly' });
+        с.пс.addTransceiver('audio', { direction: 'recvonly' });
+        return;                    /* дальше сработает negotiationneeded */
+      }
+    } catch (е) {}
   }
 
   function убрать(ид) {
@@ -121,7 +162,14 @@
     if (С.ушёл) С.ушёл(ид);
   }
 
+  /* Весть могла прийти раньше адресов ретранслятора: ждём их, порядок
+     вестей при этом сохраняется (все ждут одно и то же обещание). */
   function пришло(п) {
+    if (!С || !п || п.type !== 'stream_sig') return;
+    адресаЛьда().then(function () { разобрать(п); });
+  }
+
+  function разобрать(п) {
     if (!С || !п || п.type !== 'stream_sig') return;
     if (String(п.sid || '') !== 'эфир-' + С.эфир) return;   /* чужой эфир */
     var вид = String(п.kind || '');
@@ -130,10 +178,12 @@
     var д = п.data || {};
 
     if (вид === 'эфс-привет') {
-      /* «Я в кадре». Предлагает тот, у кого номер меньше, — иначе оба
-         предложат разом и соединение сломается. */
+      /* «Я в кадре». Если у нас осталась мёртвая связь с ним (он
+         перезашёл, сеть сменилась) - заводим новую. */
+      var было = С.связи[от];
+      if (было && /^(failed|closed|disconnected)$/.test(было.пс.connectionState)) убрать(от);
+      связьС(от, п.from_name || '');
       if (Number(С.я) < Number(от)) предложить(от);
-      else связьС(от, п.from_name || '');
       return;
     }
 
@@ -142,24 +192,33 @@
     var с = связьС(от, п.from_name || '');
     if (!с) return;
 
-    if (вид === 'эфс-offer') {
-      с.пс.setRemoteDescription(new окно.RTCSessionDescription(д))
-        .then(function () { return с.пс.createAnswer(); })
-        .then(function (о) { return с.пс.setLocalDescription(о); })
+    if (вид === 'эфс-offer' || вид === 'эфс-answer') {
+      var пс = с.пс;
+      var встреча = вид === 'эфс-offer'
+                    && (с.предлагаем || пс.signalingState !== 'stable');
+      с.мимо = !с.вежлив && встреча;
+      if (с.мимо) return;                      /* наше предложение главнее */
+      if (вид === 'эфс-answer' && пс.signalingState !== 'have-local-offer') return;
+      var откат = (встреча && с.вежлив)
+        ? пс.setLocalDescription({ type: 'rollback' }).catch(function () {})
+        : Promise.resolve();
+      откат
+        .then(function () { return пс.setRemoteDescription(new окно.RTCSessionDescription(д)); })
         .then(function () {
-          письмо(от, 'эфс-answer', { sdp: с.пс.localDescription.sdp,
-                                     type: с.пс.localDescription.type });
+          адресаВОчередь(с);
+          if (вид !== 'эфс-offer') return;
+          return пс.createAnswer()
+            .then(function (о) { return пс.setLocalDescription(о); })
+            .then(function () {
+              письмо(от, 'эфс-answer', { sdp: пс.localDescription.sdp,
+                                         type: пс.localDescription.type });
+            });
         }).catch(function () {});
       return;
     }
 
-    if (вид === 'эфс-answer') {
-      с.пс.setRemoteDescription(new окно.RTCSessionDescription(д))
-        .catch(function () {});
-      return;
-    }
-
     if (вид === 'эфс-ice') {
+      if (!с.пс.remoteDescription) { if (!с.мимо) с.ждут.push(д); return; }
       try { с.пс.addIceCandidate(new окно.RTCIceCandidate(д)).catch(function () {}); }
       catch (е) {}
     }
@@ -186,20 +245,25 @@
        с собой не соединяются. */
     участники: function (ряд) {
       if (!С) return;
-      var есть = {};
-      (ряд || []).forEach(function (у) {
-        var ид = String((у && (у.user_id || у.id)) || '');
-        if (!ид || Number(ид) === Number(С.я)) return;
-        if (String(у.state || 'в эфире') !== 'в эфире') return;
-        есть[ид] = true;
-        if (С.связи[ид]) { С.связи[ид].имя = у.display_name || С.связи[ид].имя; return; }
-        /* Новый. Здороваемся — дальше решит правило номеров. */
-        связьС(ид, у.display_name || '');
-        письмо(ид, 'эфс-привет', null);
-        if (Number(С.я) < Number(ид)) предложить(ид);
-      });
-      Object.keys(С.связи).forEach(function (ид) {
-        if (!есть[ид]) убрать(ид);
+      var мой = С;
+      /* Связи заводим только с адресами ретранслятора на руках. v=963 */
+      адресаЛьда().then(function () {
+        if (С !== мой) return;
+        var есть = {};
+        (ряд || []).forEach(function (у) {
+          var ид = String((у && (у.user_id || у.id)) || '');
+          if (!ид || Number(ид) === Number(С.я)) return;
+          if (String(у.state || 'в эфире') !== 'в эфире') return;
+          есть[ид] = true;
+          if (С.связи[ид]) { С.связи[ид].имя = у.display_name || С.связи[ид].имя; return; }
+          /* Новый. Здороваемся — дальше договорятся сами. */
+          связьС(ид, у.display_name || '');
+          письмо(ид, 'эфс-привет', null);
+          if (Number(С.я) < Number(ид)) предложить(ид);
+        });
+        Object.keys(С.связи).forEach(function (ид) {
+          if (!есть[ид]) убрать(ид);
+        });
       });
     },
 
