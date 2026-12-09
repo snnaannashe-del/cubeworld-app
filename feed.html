@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-api-sg.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-api-sg.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261209-985" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-986" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261209-985" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-986" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-985">
-<link rel="stylesheet" href="shared/style.css?v=20261209-985">
-<link rel="stylesheet" href="shared/window.css?v=20261209-985">
-<link rel="stylesheet" href="shared/account.css?v=20261209-985">
-<script src="shared/theme.js?v=20261209-985"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261209-985">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-986">
+<link rel="stylesheet" href="shared/style.css?v=20261209-986">
+<link rel="stylesheet" href="shared/window.css?v=20261209-986">
+<link rel="stylesheet" href="shared/account.css?v=20261209-986">
+<script src="shared/theme.js?v=20261209-986"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261209-986">
 <!--
   ЛЕНТА.
 
@@ -755,20 +755,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261209-985"></script>
-<script src="shared/ui.js?v=20261209-985"></script>
-<script src="shared/смайлы.js?v=20261209-985"></script>
-<script src="shared/лица.js?v=20261209-985"></script>
-<script src="shared/эфир.js?v=20261209-985"></script>
-<script src="shared/icons.js?v=20261209-985"></script>
-<script src="shared/window.js?v=20261209-985"></script>
-<script src="shared/без-копий.js?v=20261209-985"></script>
-<script src="shared/time.js?v=20261209-985"></script>
-<script src="shared/auth.js?v=20261209-985"></script>
-<script src="shared/lang.js?v=20261209-985"></script>
-<script src="shared/account.js?v=20261209-985"></script>
-<script src="shared/shell.js?v=20261209-985"></script>
-<script src="shared/shelf.js?v=20261209-985"></script>
+<script src="shared/api.js?v=20261209-986"></script>
+<script src="shared/ui.js?v=20261209-986"></script>
+<script src="shared/смайлы.js?v=20261209-986"></script>
+<script src="shared/лица.js?v=20261209-986"></script>
+<script src="shared/эфир.js?v=20261209-986"></script>
+<script src="shared/icons.js?v=20261209-986"></script>
+<script src="shared/window.js?v=20261209-986"></script>
+<script src="shared/без-копий.js?v=20261209-986"></script>
+<script src="shared/time.js?v=20261209-986"></script>
+<script src="shared/auth.js?v=20261209-986"></script>
+<script src="shared/lang.js?v=20261209-986"></script>
+<script src="shared/account.js?v=20261209-986"></script>
+<script src="shared/shell.js?v=20261209-986"></script>
+<script src="shared/shelf.js?v=20261209-986"></script>
 <script>
 'use strict';
 
@@ -822,6 +822,7 @@ var С = {
   автор: АВТОР,
   всё: [],               /* всё, что принесли с сервера */
   сдвиг: 0,
+  курсор: 0,          /* v=981 · номер последней записи общей ленты, от неё следующая страница */
   ещёЕсть: true,
   грузим: false,
   сбой: false,
@@ -1068,7 +1069,7 @@ function шагПоиска(мой, осталось) {
 
   CW.спросить(адресЛенты(), { тихо: true }).then(function (д) {
     if (мой !== поискНомер || !Array.isArray(д)) return;
-    С.сдвиг += ЗА_РАЗ;
+    страницаПришла(д);
     С.ещёЕсть = д.length >= ЗА_РАЗ;
     var было = {};
     С.всё.forEach(function (п) { было[п.id] = 1; });
@@ -1211,7 +1212,7 @@ function взятьПервое() {
   /* Стримы это не лента: у них своя ручка, свой вид и свои часы.
      Спрашивать ради них /feed незачем. v=689. */
   if (С.вкладка === 'live') { эфирыТянуть(true); return; }
-  С.всё = []; С.сдвиг = 0; С.ещёЕсть = true; С.сбой = false;
+  С.всё = []; С.сдвиг = 0; С.курсор = 0; С.ещёЕсть = true; С.сбой = false;
   /* Счёт попыток обнуляется ЗДЕСЬ, а не в самой подгрузке: подгрузка
      зовёт себя же с тем же «первый», и обнуление внутри неё означало
      бы, что попытки не кончаются никогда - лента так и висела бы на
@@ -1236,7 +1237,22 @@ function адресЛенты() {
      тысячи. v=792. */
   if (С.автор) return '/feed/user/' + encodeURIComponent(С.автор);
   if (С.вкладка === 'top') return '/feed?limit=100&offset=0';
-  return '/feed?limit=' + ЗА_РАЗ + '&offset=' + С.сдвиг;
+  /* v=981 · Дальше листаем «после последней пришедшей записи»
+     (before_id), а не «пропусти N»: новые ролики, вышедшие пока
+     человек листает, больше не сдвигают страницы — не будет ни
+     повторов, ни пропусков, а глубокая прокрутка не тормозит сервер.
+     offset едет рядом: сервер до 981 before_id не знает и листает
+     по нему, как прежде. */
+  return '/feed?limit=' + ЗА_РАЗ + '&offset=' + С.сдвиг
+       + (С.курсор ? '&before_id=' + encodeURIComponent(С.курсор) : '');
+}
+
+/* Страница общей ленты приехала: сдвигаемся на неё и запоминаем её
+   последнюю запись — от неё пойдёт следующая страница. v=981. */
+function страницаПришла(д) {
+  С.сдвиг += ЗА_РАЗ;
+  var последняя = д.length ? д[д.length - 1] : null;
+  if (последняя && последняя.id != null) С.курсор = последняя.id;
 }
 
 /* ── ПЕРВЫЙ ЗАПРОС К СПЯЩЕМУ СЕРВЕРУ ────────────────────────────────
@@ -1299,7 +1315,7 @@ function подгрузить(первый) {
       попытка = 0;
       if (С.вкладка === 'top' || С.автор) С.ещёЕсть = false;
       else {
-        С.сдвиг += ЗА_РАЗ;
+        страницаПришла(д);
         С.ещёЕсть = д.length >= ЗА_РАЗ;
       }
 
@@ -1338,7 +1354,7 @@ function добрать(осталосьПопыток) {
   if (отобранные().length >= 3) return;
   CW.спросить(адресЛенты(), { тихо: true }).then(function (д) {
     if (!Array.isArray(д)) return;
-    С.сдвиг += ЗА_РАЗ;
+    страницаПришла(д);
     С.ещёЕсть = д.length >= ЗА_РАЗ;
     var было = {};
     С.всё.forEach(function (п) { было[п.id] = 1; });
@@ -3407,6 +3423,7 @@ function подписатьКадр(кадр, п) {
     var было = {};
     С.всё.forEach(function (п) { было[п.id] = 1; });
     д.forEach(function (п) { if (!было[п.id]) С.всё.push(п); });
+    if (д.length > С.сдвиг && д[д.length - 1].id != null) С.курсор = д[д.length - 1].id;   /* v=981 */
     С.сдвиг = Math.max(С.сдвиг, д.length);
     /* v=913 · не нашлась в сотне (старая запись, репост) — просим её
        саму по номеру (37). */
