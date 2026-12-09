@@ -342,5 +342,5 @@ CW.словарь('nb', {
     '{кто} er her',
   'Выставить услугу': 'Legg ut en tjeneste',
   'Выставляем услугу': 'Vi legger ut tjenesten',
-
+  'Отвечаю вслух': 'Jeg svarer høyt',   // v=920
 });

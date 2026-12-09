@@ -342,5 +342,5 @@ CW.словарь('hu', {
     '{кто} itt van',
   'Выставить услугу': 'Szolgáltatás kitétele',
   'Выставляем услугу': 'Kitesszük a szolgáltatást',
-
+  'Отвечаю вслух': 'Hangosan válaszolok',   // v=920
 });

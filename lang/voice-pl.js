@@ -342,5 +342,5 @@ CW.словарь('pl', {
     '{кто} jest tutaj',
   'Выставить услугу': 'Wystawić usługę',
   'Выставляем услугу': 'Wystawiamy usługę',
-
+  'Отвечаю вслух': 'Odpowiadam na głos',   // v=920
 });

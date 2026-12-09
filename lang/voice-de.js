@@ -342,5 +342,5 @@ CW.словарь('de', {
     '{кто} ist da',
   'Выставить услугу': 'Dienst einstellen',
   'Выставляем услугу': 'Wir stellen den Dienst ein',
-
+  'Отвечаю вслух': 'Ich antworte laut',   // v=920
 });

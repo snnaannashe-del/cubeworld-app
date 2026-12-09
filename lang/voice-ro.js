@@ -342,5 +342,5 @@ CW.словарь('ro', {
     '{кто} e aici',
   'Выставить услугу': 'Pune un serviciu',
   'Выставляем услугу': 'Punem serviciul',
-
+  'Отвечаю вслух': 'Răspund cu voce tare',   // v=920
 });
