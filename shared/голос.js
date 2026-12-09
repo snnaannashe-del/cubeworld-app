@@ -733,6 +733,8 @@
   function глухо() { return ГОВОРИМ || Date.now() < ТИХО_ДО; }
 
   CW.голос.разбудитьРечь = function () {
+    /* v=930 · одна будилка на всю программу живёт в shared/api.js. */
+    if (CW.разбудитьРечь) { CW.разбудитьРечь(); return; }
     try {
       if (!окно.speechSynthesis) return;
       var у = new окно.SpeechSynthesisUtterance(' ');
