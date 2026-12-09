@@ -5525,7 +5525,12 @@ canvas.фл-клетка{
 .пд-дар .имя{ font-size:0.7333rem; color:var(--текст2); text-align:center; }
 .пд-дар .цена{ font-size:0.7333rem; font-weight:700; color:var(--жёлтый); }
 
-.мн-быстро{ display:flex; gap:7px; margin-bottom:10px; }
+/* v=944 · Анна: «раздвинь немного между ячейками место». Шире зазор
+   и отступ от поля суммы, буквы чуть мельче, чтобы «100 CUBE» не
+   упиралась в края. */
+.мн-быстро{ display:flex; gap:10px; margin:10px 0 12px; }
+.мн-быстро .кнопка{ font-size:0.8667rem; }
+@media (max-width:360px){ .мн-быстро{ gap:7px; } .мн-быстро .кнопка{ font-size:0.7667rem; } }
 /* Пять кнопок в один ряд: «100 CUBE» не должна уезжать на свою
    строку и выглядеть главной. */
 .мн-быстро .кнопка{ flex:1 1 0; min-width:0; padding-inline-start:0; padding-inline-end:0; }
