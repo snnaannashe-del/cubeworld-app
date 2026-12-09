@@ -71,7 +71,7 @@
 
      На localhost число берём живое: там правки идут поминутно, и ждать
      выкладки, чтобы увидеть свою же правку, незачем. */
-  CW.сборка = '20261209-969';
+  CW.сборка = '20261209-970';
 
   CW.версия = (function () {
     var х = окно.location.hostname || '';
@@ -1300,6 +1300,41 @@
       return '/cdn-cgi/media/mode=frame,time=0.1s,width=' + ш + ',fit=scale-down/' + а;
     };
 
+    /* ── v=970 · КАДР РОЛИКА В ПАМЯТИ ТЕЛЕФОНА ──
+       Даже лёгкий кадр едет по сети, и на каждом входе в чат ролик
+       сперва стоял чёрным (запись Анны). Как только кадр показан, кладём
+       его маленькую копию (240 точек, ~10 КБ) в память браузера. Со
+       второго входа ролик встаёт сразу с картинкой и своей формой. */
+    var КАДРЫ_КЛЮЧ = 'cw_кадры', КАДРОВ = 40, кадрыП = null;
+    function кадры() {
+      if (кадрыП) return кадрыП;
+      try { кадрыП = JSON.parse(окно.localStorage.getItem(КАДРЫ_КЛЮЧ) || '{}') || {}; } catch (е) { кадрыП = {}; }
+      return кадрыП;
+    }
+    CW.кадрМестный = function (адрес) {
+      var к = ключ(адрес);
+      var з = к && кадры()[к];
+      return (з && з.д) || '';
+    };
+    CW.запомнитьКадр = function (адрес, картинка) {
+      var к = ключ(адрес);
+      if (!к || !картинка || !картинка.naturalWidth || кадры()[к]) return;
+      try {
+        var ш = Math.min(240, картинка.naturalWidth);
+        var в = Math.round(картинка.naturalHeight * ш / картинка.naturalWidth);
+        var х = документ.createElement('canvas');
+        х.width = ш; х.height = в;
+        х.getContext('2d').drawImage(картинка, 0, 0, ш, в);
+        var д = х.toDataURL('image/jpeg', 0.72);
+        if (!д || д.length > 60000) return;
+        var п = кадры();
+        п[к] = { д: д, т: Date.now() };
+        var ключи = Object.keys(п).sort(function (а, б) { return п[а].т - п[б].т; });
+        while (ключи.length > КАДРОВ) delete п[ключи.shift()];
+        окно.localStorage.setItem(КАДРЫ_КЛЮЧ, JSON.stringify(п));
+      } catch (е) {}
+    };
+
     /* Подлинник по адресу уменьшалки - для слушателя ошибок и для тех,
        кто грузит картинку в стороне (лица). */
     CW.подлинник = function (адрес) { return изУменьшалки(адрес); };
@@ -1361,7 +1396,8 @@
       for (var i = 0; i < список.length; i++) {
         var и = список[i];
         if (и.classList.contains('cw-есть')) continue;
-        if ((и.complete && и.naturalWidth) || ГОТОВЫЕ[и.src]) и.classList.add('cw-есть');
+        if ((и.complete && и.naturalWidth) || ГОТОВЫЕ[и.src]
+            || /^(blob|data):/i.test(и.getAttribute('src') || '')) и.classList.add('cw-есть');
       }
     }
     if (окно.MutationObserver) {
