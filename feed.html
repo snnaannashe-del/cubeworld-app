@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-api-sg.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-api-sg.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261209-979" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-980" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261209-979" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-980" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-979">
-<link rel="stylesheet" href="shared/style.css?v=20261209-979">
-<link rel="stylesheet" href="shared/window.css?v=20261209-979">
-<link rel="stylesheet" href="shared/account.css?v=20261209-979">
-<script src="shared/theme.js?v=20261209-979"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261209-979">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-980">
+<link rel="stylesheet" href="shared/style.css?v=20261209-980">
+<link rel="stylesheet" href="shared/window.css?v=20261209-980">
+<link rel="stylesheet" href="shared/account.css?v=20261209-980">
+<script src="shared/theme.js?v=20261209-980"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261209-980">
 <!--
   ЛЕНТА.
 
@@ -755,20 +755,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261209-979"></script>
-<script src="shared/ui.js?v=20261209-979"></script>
-<script src="shared/смайлы.js?v=20261209-979"></script>
-<script src="shared/лица.js?v=20261209-979"></script>
-<script src="shared/эфир.js?v=20261209-979"></script>
-<script src="shared/icons.js?v=20261209-979"></script>
-<script src="shared/window.js?v=20261209-979"></script>
-<script src="shared/без-копий.js?v=20261209-979"></script>
-<script src="shared/time.js?v=20261209-979"></script>
-<script src="shared/auth.js?v=20261209-979"></script>
-<script src="shared/lang.js?v=20261209-979"></script>
-<script src="shared/account.js?v=20261209-979"></script>
-<script src="shared/shell.js?v=20261209-979"></script>
-<script src="shared/shelf.js?v=20261209-979"></script>
+<script src="shared/api.js?v=20261209-980"></script>
+<script src="shared/ui.js?v=20261209-980"></script>
+<script src="shared/смайлы.js?v=20261209-980"></script>
+<script src="shared/лица.js?v=20261209-980"></script>
+<script src="shared/эфир.js?v=20261209-980"></script>
+<script src="shared/icons.js?v=20261209-980"></script>
+<script src="shared/window.js?v=20261209-980"></script>
+<script src="shared/без-копий.js?v=20261209-980"></script>
+<script src="shared/time.js?v=20261209-980"></script>
+<script src="shared/auth.js?v=20261209-980"></script>
+<script src="shared/lang.js?v=20261209-980"></script>
+<script src="shared/account.js?v=20261209-980"></script>
+<script src="shared/shell.js?v=20261209-980"></script>
+<script src="shared/shelf.js?v=20261209-980"></script>
 <script>
 'use strict';
 
@@ -1123,7 +1123,7 @@ function шагнуть(куда) {
    включается: там палец и щелчок по кадрам работают сами. */
 (function () {
   if (!window.matchMedia || !matchMedia('(pointer:fine)').matches) return;
-  var копим = 0, последнее = 0, ждём = false;
+  var копим = 0, последнее = 0, ждём = false, шагБыл = 0;
   function своёЛистание(узел) {
     for (var у = узел; у && у !== полоса && у.nodeType === 1; у = у.parentNode) {
       if (у.scrollHeight > у.clientHeight + 2) {
@@ -1141,14 +1141,21 @@ function шагнуть(куда) {
     var тишина = сейчас - последнее;
     последнее = сейчас;
     if (ждём) {
-      if (тишина < 220) return;     /* ещё катится инерция прошлого жеста */
+      /* v=980 · Анна: «на компе лента зависает при скроллинге». Колесо
+         мыши, которое крутят не переставая, шлёт щелчки чаще 220 мс -
+         и все они считались хвостом прошлого жеста: лента вставала,
+         пока не отпустишь колесо. Хвост тачпада - это мелкие сдвиги, а
+         щелчок колеса крупный. Крупный щелчок через полсекунды после
+         шага - это новый жест. */
+      var крупный = Math.abs(е.deltaY) * (е.deltaMode ? 40 : 1) >= 50;
+      if (тишина < 220 && !(крупный && сейчас - шагБыл > 500)) return;
       ждём = false;
     }
     if (тишина > 300) копим = 0;
     копим += е.deltaY * (е.deltaMode === 1 ? 40 : (е.deltaMode === 2 ? 800 : 1));
     if (Math.abs(копим) < 35) return;
     var куда = копим > 0 ? 1 : -1;
-    копим = 0; ждём = true;
+    копим = 0; ждём = true; шагБыл = сейчас;
     var кадры = [].slice.call(полоса.querySelectorAll('.кадр:not(.спрятан)'));
     if (!кадры.length) return;
     var верх = полоса.scrollTop, где = 0, лучше = Infinity;
@@ -2266,8 +2273,10 @@ function готовить(кадр) {
   }
   if (ролик) {
     /* v=961 · обложка ролика шириной в экран, а не подлинник 3024x4032 */
-    if (ролик.dataset.заставка) ролик.poster = CW.миниатюра
-        ? CW.миниатюра(ролик.dataset.заставка, Math.max(360, окно_ширина())) : CW.файл(ролик.dataset.заставка);
+    /* v=980 · poster больше не ставим: превью - картинка поверх
+       (обложка-ролика). Айфон держал poster поверх уже идущего ролика:
+       второй ролик стоял картинкой, хотя время шло. */
+    if (ролик.poster && кадр.querySelector('img.обложка-ролика')) ролик.removeAttribute('poster');
     /* ── ОБЛОЖКА УХОДИТ, КАК ТОЛЬКО ЕСТЬ ПЕРВЫЙ КАДР. v=855 ──
        Анна: «кадр стоит, видео не идёт, шкала идёт, доходит до конца
        и потом оживает».
@@ -3099,6 +3108,13 @@ function звукРазбудить(кадр) {
 /* Любое первое касание страницы, даже не по кадру. */
 ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (с) {
   document.addEventListener(с, function () {
+    /* v=980 · Колесо шлёт десятки событий в секунду; будить ролики на
+       каждое незачем и тяжело. Не чаще раза в 0,6 с. */
+    if (с === 'wheel') {
+      var т = Date.now();
+      if (т - (window.__cwКолесо || 0) < 600) return;
+      window.__cwКолесо = т;
+    }
     ТРОГАЛИ = true;              /* касание было - запрета больше нет */
     звукРазбудить(null);
     роликиРазрешить();
