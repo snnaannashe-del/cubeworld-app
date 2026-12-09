@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261209-920" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon.svg?v=20261209-921" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="../icons/favicon-96.png?v=20261209-920" sizes="96x96" type="image/png">
+<link rel="icon" href="../icons/favicon-96.png?v=20261209-921" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=20261209-920">
-<link rel="stylesheet" href="../shared/style.css?v=20261209-920">
-<link rel="stylesheet" href="../shared/window.css?v=20261209-920">
-<link rel="stylesheet" href="../shared/account.css?v=20261209-920">
-<script src="../shared/theme.js?v=20261209-920"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261209-920">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=20261209-921">
+<link rel="stylesheet" href="../shared/style.css?v=20261209-921">
+<link rel="stylesheet" href="../shared/window.css?v=20261209-921">
+<link rel="stylesheet" href="../shared/account.css?v=20261209-921">
+<script src="../shared/theme.js?v=20261209-921"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261209-921">
 <!--
   ЛИЧНАЯ ПЕРЕПИСКА — окно поверх программы, со своим адресом.
 
@@ -55,24 +55,24 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261209-920"></script>
-<script src="../shared/ui.js?v=20261209-920"></script>
-<script src="../shared/смайлы.js?v=20261209-920"></script>
-<script src="../shared/лица.js?v=20261209-920"></script>
-<script src="../shared/эфир.js?v=20261209-920"></script>
-<script src="../shared/icons.js?v=20261209-920"></script>
-<script src="../shared/window.js?v=20261209-920"></script>
-<script src="../shared/без-копий.js?v=20261209-920"></script>
-<script src="../shared/time.js?v=20261209-920"></script>
-<script src="../shared/auth.js?v=20261209-920"></script>
-<script src="../shared/lang.js?v=20261209-920"></script>
-<script src="../shared/account.js?v=20261209-920"></script>
-<script src="../shared/shell.js?v=20261209-920"></script>
-<script src="../shared/вложения.js?v=20261209-920"></script>
-<script src="../shared/запись-голоса.js?v=20261209-920"></script>
-<script src="../shared/кнопки-сообщения.js?v=20261209-920"></script>
-<script src="../shared/кадр-ролика.js?v=20261209-920"></script>
-<script src="../shared/chat.js?v=20261209-920"></script>
+<script src="../shared/api.js?v=20261209-921"></script>
+<script src="../shared/ui.js?v=20261209-921"></script>
+<script src="../shared/смайлы.js?v=20261209-921"></script>
+<script src="../shared/лица.js?v=20261209-921"></script>
+<script src="../shared/эфир.js?v=20261209-921"></script>
+<script src="../shared/icons.js?v=20261209-921"></script>
+<script src="../shared/window.js?v=20261209-921"></script>
+<script src="../shared/без-копий.js?v=20261209-921"></script>
+<script src="../shared/time.js?v=20261209-921"></script>
+<script src="../shared/auth.js?v=20261209-921"></script>
+<script src="../shared/lang.js?v=20261209-921"></script>
+<script src="../shared/account.js?v=20261209-921"></script>
+<script src="../shared/shell.js?v=20261209-921"></script>
+<script src="../shared/вложения.js?v=20261209-921"></script>
+<script src="../shared/запись-голоса.js?v=20261209-921"></script>
+<script src="../shared/кнопки-сообщения.js?v=20261209-921"></script>
+<script src="../shared/кадр-ролика.js?v=20261209-921"></script>
+<script src="../shared/chat.js?v=20261209-921"></script>
 <script>
 'use strict';
 
@@ -546,19 +546,23 @@ function меню(е, кнопка) {
 }
 
 /* Сервер умеет очистить переписку у себя (both=0) и у обоих (both=1).
-   Берём «у себя»: стирать написанное у другого человека — не наше
-   право, и в боевой этот пункт делает то же самое. */
+   v=921 · Анни: «почистила, а у того, кто получил, остался весь старый
+   диалог». Прежде здесь было только «у себя». Теперь выбор, как у
+   одного сообщения: «Удалить у себя» и «Удалить у обоих». У обоих
+   собеседник видит пустую переписку сразу (сервер шлёт ему весточку). */
 function спроситьОчистку() {
+  function очистить(оба) {
+    CW.спросить('/dm/conversation/' + КТО + '?kind=' + (E2E ? 'e2e' : 'plain') +
+                (оба ? '&both=1' : ''), { способ: 'DELETE' })
+      .then(function () { CW.сказать(Т('Переписка очищена')); П.обновить(); })
+      .catch(function (е) { CW.сказать((е && е.message) || Т('Не вышло очистить')); });
+  }
   CW.лист([
-    { заголовок: E2E ? Т('Очистить переписку E2E у себя?')
-                     : Т('Очистить переписку у себя?') },
-    { зн: CW.значок('урна', 16), подпись: Т('Очистить'), опасная: true,
-      делать: function () {
-        CW.спросить('/dm/conversation/' + КТО + '?kind=' + (E2E ? 'e2e' : 'plain'),
-                    { способ: 'DELETE' })
-          .then(function () { CW.сказать(Т('Переписка очищена')); П.обновить(); })
-          .catch(function (е) { CW.сказать((е && е.message) || Т('Не вышло очистить')); });
-      } },
+    { заголовок: Т('Очистить переписку') + '?' },
+    { зн: CW.значок('урна', 16), подпись: Т('Удалить у себя'), опасная: true,
+      делать: function () { очистить(false); } },
+    { зн: CW.значок('урна', 16), подпись: Т('Удалить у обоих'), опасная: true,
+      делать: function () { очистить(true); } },
     { зн: CW.значок('назад', 16), подпись: Т('Оставить') }
   ]);
 }

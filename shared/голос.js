@@ -363,7 +363,14 @@
       делать: function () { закрытьВерхнее(); return 'Закрыла'; } },
     { к: 'back', раздел: 'Управление', имя: 'Назад',
       слова: { ru:['назад'], en:['back'], uk:['назад'], de:['zurück'], fr:['retour'], es:['atrás'], it:['indietro'], pt:['voltar'], pl:['wstecz','cofnij'], tr:['geri'], ar:['رجوع'], vi:['quay lại'], zh:['返回'], ja:['戻る'], ko:['뒤로'], hi:['वापस'] },
-      делать: function () { окно.history.back(); return 'Иду назад'; } },
+      делать: function () {
+        /* v=921 · истории у программы больше нет (переходы заменяют
+           страницу), поэтому «назад» — туда, откуда пришли. */
+        var было = '';
+        try { было = документ.referrer || ''; } catch (е) {}
+        if (было && было.indexOf(окно.location.origin + '/') === 0 && было !== окно.location.href) CW.уйти(было);
+        else окно.history.back();
+        return 'Иду назад'; } },
     { к: 'top', раздел: 'Управление', имя: 'Наверх',
       слова: { ru:['наверх','в начало','к началу'], en:['scroll to top','to the top'], uk:['вгору','на початок'], de:['nach oben','zum anfang'], fr:['en haut','au début'], es:['arriba','al principio'], it:['in alto','inizio'], pt:['para cima','ao início'], pl:['do góry','na początek'], tr:['yukarı','başa'], ar:['إلى الأعلى','للبداية'], vi:['lên đầu','về đầu'], zh:['回到顶部'], ja:['一番上','先頭へ'], ko:['맨 위로','처음으로'], hi:['ऊपर','शुरू में'] },
       делать: function () { наверх(); return 'Наверх'; } },
