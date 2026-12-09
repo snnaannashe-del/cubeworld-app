@@ -183,7 +183,7 @@ CW.модаль('group-info', function (данные) {
       снимки.forEach(function (м, и) {
         var п = CW.кусок('гр-снимок');
         var и_ = document.createElement('img');
-        и_.src = CW.адрес + м.url;
+        и_.src = CW.миниатюра ? CW.миниатюра(м.url, 120) : CW.адрес + м.url;   /* v=962 */
         и_.alt = '';
         п.appendChild(и_);
         /* Главный — тот, которым группа и правда показывается: первый
