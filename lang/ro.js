@@ -3516,6 +3516,6 @@ CW.словарь('ro', {
   '{н} активных дней за месяц': '{н} zile active pe lună',
   '{н} активных дней за год': '{н} zile active pe an',
   'фонд урезал на {н}%': 'fondul a tăiat {н}%',
-  'Комиссия внутри площадки = 0': 'Comision în interiorul platformei = 0',
+  'Комиссия на переводы = 0': 'Comision la transferuri = 0',
   'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'Gold este activ încă {дней} zile. Poți trece la Silver când se termină.',
 });

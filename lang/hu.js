@@ -3516,6 +3516,6 @@ CW.словарь('hu', {
   '{н} активных дней за месяц': '{н} aktív nap egy hónapban',
   '{н} активных дней за год': '{н} aktív nap egy évben',
   'фонд урезал на {н}%': 'az alap {н}%-kal csökkentette',
-  'Комиссия внутри площадки = 0': 'Jutalék a platformon belül = 0',
+  'Комиссия на переводы = 0': 'Átutalási jutalék = 0',
   'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'A Gold még {дней} napig érvényes. Ha lejár, átválthat Silverre.',
 });

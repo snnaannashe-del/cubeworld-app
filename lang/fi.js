@@ -3516,6 +3516,6 @@ CW.словарь('fi', {
   '{н} активных дней за месяц': '{н} aktiivista päivää kuukaudessa',
   '{н} активных дней за год': '{н} aktiivista päivää vuodessa',
   'фонд урезал на {н}%': 'rahasto leikkasi {н}%',
-  'Комиссия внутри площадки = 0': 'Palkkio alustan sisällä = 0',
+  'Комиссия на переводы = 0': 'Siirtojen palkkio = 0',
   'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'Gold on voimassa vielä {дней} päivää. Voit vaihtaa Silveriin, kun se päättyy.',
 });

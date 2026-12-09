@@ -3516,6 +3516,6 @@ CW.словарь('pl', {
   '{н} активных дней за месяц': '{н} aktywnych dni w miesiącu',
   '{н} активных дней за год': '{н} aktywnych dni w roku',
   'фонд урезал на {н}%': 'fundusz obciął o {н}%',
-  'Комиссия внутри площадки = 0': 'Prowizja wewnątrz platformy = 0',
+  'Комиссия на переводы = 0': 'Prowizja od przelewów = 0',
   'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'Twój Gold jest aktywny jeszcze {дней} dni. Na Silver przejdziesz, gdy się skończy.',
 });
