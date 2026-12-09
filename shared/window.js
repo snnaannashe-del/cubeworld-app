@@ -420,6 +420,22 @@
     var КЛЮЧ_ОКНА = 'cw_окно-снимок:' + окно.location.pathname + окно.location.search;
     function чистыйСнимок(узел) {
       var к = узел.cloneNode(true);
+      /* v=946 · Анни: в диалоге сначала мелькала старая часть ленты
+         (картинка сверху), потом лента прыгала вниз. Копия не помнит
+         прокрутку, и снимок показывал ленту с самого верха. Помечаем
+         прокрученные места: «низ», если лента стояла внизу (так у
+         чатов), иначе число. Строчка в начале страницы ставит их. */
+      try {
+        var свои = [узел].concat([].slice.call(узел.querySelectorAll('*')));
+        var копии = [к].concat([].slice.call(к.querySelectorAll('*')));
+        свои.forEach(function (э, и) {
+          if (!копии[и] || э.scrollHeight <= э.clientHeight + 2) return;
+          var внизу = э.scrollHeight - э.scrollTop - э.clientHeight < 6;
+          if (э.scrollTop > 0 || внизу) {
+            копии[и].setAttribute('data-cw-скролл', внизу && э.scrollTop > 0 ? 'низ' : String(Math.round(э.scrollTop)));
+          }
+        });
+      } catch (е) {}
       var все = [к].concat([].slice.call(к.querySelectorAll('*')));
       все.forEach(function (э) {
         var имя = (э.tagName || '').toLowerCase();
