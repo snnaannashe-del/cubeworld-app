@@ -6692,10 +6692,12 @@ html[data-движение="нет"] .кр-квадрат .кр-куб{ animatio
    Сафари первые кадры рисует по родному размеру видео, не слушая
    object-fit. Видео прибито ко всем краям квадрата и невидимо, пока не
    пошли настоящие кадры (класс «идёт» ставит modals/qr.js). */
-.кр-камера video{ position:absolute; left:50%; top:50%; width:100%; height:100%;
-  max-width:none; max-height:none; transform:translate(-50%,-50%);
-  object-fit:contain; display:block; opacity:0; transition:opacity .15s ease; }
-.кр-камера video.идёт{ opacity:1; }
+.кр-камера video{ position:absolute; inset:0; width:100%; height:100%;
+  opacity:0; pointer-events:none; }
+/* v=926 · картинку камеры рисуем сами в холст — айфон его не перекраивает. */
+.кр-холст{ position:absolute; inset:0; width:100%; height:100%; display:block;
+  opacity:0; transition:opacity .15s ease; }
+.кр-холст.идёт{ opacity:1; }
 /* Рамка-прицел: человеку надо понять, куда ловить код. */
 .кр-рамка{
   position:absolute; inset:16%; border:2px solid rgba(255,255,255,.75);
