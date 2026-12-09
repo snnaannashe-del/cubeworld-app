@@ -35,8 +35,21 @@
 # ── ПО УМОЛЧАНИЮ: СПРОСИ ИСТОЧНИК ──
 # Сюда попадают все страницы: и /world, и /feed, и /windows/voice, и
 # любое окно, которое мы заведём завтра. Заводить его здесь не нужно.
+# v=995 · Заголовки защиты для всех страниц. Раньше их не было вовсе:
+#   X-Frame-Options и frame-ancestors - чужой сайт не может вставить нас
+#     в рамку и подсунуть кнопку «перевести CUBE» под чужую мышь;
+#   nosniff - браузер не угадывает вид файла сам;
+#   Referrer-Policy - чужим сайтам уходит только домен, без адреса окна;
+#   HSTS - только https, без поддоменов и preload, чтобы не запереть себя;
+#   Permissions-Policy - камера, микрофон, место и показ экрана только нам.
 /*
   Cache-Control: public, max-age=0, must-revalidate
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=(self), display-capture=(self), payment=(), usb=()
 
 # ── ДОЛГИЙ ЗАПАС: У КОГО В АДРЕСЕ ЕДЕТ НОМЕР СБОРКИ ──
 # shared, modals, windows, games - всё это подключается через
