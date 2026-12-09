@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261209-948" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-950" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261209-948" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-950" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-948">
-<link rel="stylesheet" href="shared/style.css?v=20261209-948">
-<link rel="stylesheet" href="shared/window.css?v=20261209-948">
-<link rel="stylesheet" href="shared/account.css?v=20261209-948">
-<script src="shared/theme.js?v=20261209-948"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261209-948">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-950">
+<link rel="stylesheet" href="shared/style.css?v=20261209-950">
+<link rel="stylesheet" href="shared/window.css?v=20261209-950">
+<link rel="stylesheet" href="shared/account.css?v=20261209-950">
+<script src="shared/theme.js?v=20261209-950"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261209-950">
 <!--
   ЛЕНТА.
 
@@ -740,20 +740,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261209-948"></script>
-<script src="shared/ui.js?v=20261209-948"></script>
-<script src="shared/смайлы.js?v=20261209-948"></script>
-<script src="shared/лица.js?v=20261209-948"></script>
-<script src="shared/эфир.js?v=20261209-948"></script>
-<script src="shared/icons.js?v=20261209-948"></script>
-<script src="shared/window.js?v=20261209-948"></script>
-<script src="shared/без-копий.js?v=20261209-948"></script>
-<script src="shared/time.js?v=20261209-948"></script>
-<script src="shared/auth.js?v=20261209-948"></script>
-<script src="shared/lang.js?v=20261209-948"></script>
-<script src="shared/account.js?v=20261209-948"></script>
-<script src="shared/shell.js?v=20261209-948"></script>
-<script src="shared/shelf.js?v=20261209-948"></script>
+<script src="shared/api.js?v=20261209-950"></script>
+<script src="shared/ui.js?v=20261209-950"></script>
+<script src="shared/смайлы.js?v=20261209-950"></script>
+<script src="shared/лица.js?v=20261209-950"></script>
+<script src="shared/эфир.js?v=20261209-950"></script>
+<script src="shared/icons.js?v=20261209-950"></script>
+<script src="shared/window.js?v=20261209-950"></script>
+<script src="shared/без-копий.js?v=20261209-950"></script>
+<script src="shared/time.js?v=20261209-950"></script>
+<script src="shared/auth.js?v=20261209-950"></script>
+<script src="shared/lang.js?v=20261209-950"></script>
+<script src="shared/account.js?v=20261209-950"></script>
+<script src="shared/shell.js?v=20261209-950"></script>
+<script src="shared/shelf.js?v=20261209-950"></script>
 <script>
 'use strict';
 
@@ -1096,6 +1096,56 @@ function шагнуть(куда) {
   var надо = Math.max(0, Math.min(кадры.length - 1, (где < 0 ? 0 : где) + куда));
   if (кадры[надо]) полоса.scrollTop = кадры[надо].offsetTop;
 }
+
+/* ── КОЛЕСО И ТАЧПАД НА КОМПЬЮТЕРЕ: ОДИН ЖЕСТ = ОДИН РОЛИК. v=950 ──
+   Анна: «на компе при перелистывании дёргается немного лента». Тачпад
+   и колесо шлют десятки мелких сдвигов, а полоса со щелчком по кадрам
+   (scroll-snap) тянула ленту то к одному кадру, то к другому — отсюда
+   рывки. Теперь как в TikTok: жест накапливаем, и лента плавно едет
+   ровно на один ролик. Хвост инерции тачпада гасим: следующий жест
+   принимаем только после паузы. Внутри полки комментариев и других
+   прокручиваемых мест колесо работает как обычно. На телефоне это не
+   включается: там палец и щелчок по кадрам работают сами. */
+(function () {
+  if (!window.matchMedia || !matchMedia('(pointer:fine)').matches) return;
+  var копим = 0, последнее = 0, ждём = false;
+  function своёЛистание(узел) {
+    for (var у = узел; у && у !== полоса && у.nodeType === 1; у = у.parentNode) {
+      if (у.scrollHeight > у.clientHeight + 2) {
+        var о = getComputedStyle(у).overflowY;
+        if (о === 'auto' || о === 'scroll') return true;
+      }
+    }
+    return false;
+  }
+  полоса.addEventListener('wheel', function (е) {
+    if (е.ctrlKey || Math.abs(е.deltaX) > Math.abs(е.deltaY)) return;
+    if (своёЛистание(е.target)) return;
+    е.preventDefault();
+    var сейчас = Date.now();
+    var тишина = сейчас - последнее;
+    последнее = сейчас;
+    if (ждём) {
+      if (тишина < 220) return;     /* ещё катится инерция прошлого жеста */
+      ждём = false;
+    }
+    if (тишина > 300) копим = 0;
+    копим += е.deltaY * (е.deltaMode === 1 ? 40 : (е.deltaMode === 2 ? 800 : 1));
+    if (Math.abs(копим) < 35) return;
+    var куда = копим > 0 ? 1 : -1;
+    копим = 0; ждём = true;
+    var кадры = [].slice.call(полоса.querySelectorAll('.кадр:not(.спрятан)'));
+    if (!кадры.length) return;
+    var верх = полоса.scrollTop, где = 0, лучше = Infinity;
+    кадры.forEach(function (к, и) {
+      var д = Math.abs(к.offsetTop - верх);
+      if (д < лучше) { лучше = д; где = и; }
+    });
+    var надо = Math.max(0, Math.min(кадры.length - 1, где + куда));
+    if (надо === где) return;
+    полоса.scrollTo({ top: кадры[надо].offsetTop, behavior: 'smooth' });
+  }, { passive: false });
+})();
 
 /* ═══════════════════════════════════════════════════════════════════════
    ЧТО ЛЕНТА УМЕЕТ СНАРУЖИ
