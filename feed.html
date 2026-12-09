@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261209-973" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-974" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261209-973" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-974" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-973">
-<link rel="stylesheet" href="shared/style.css?v=20261209-973">
-<link rel="stylesheet" href="shared/window.css?v=20261209-973">
-<link rel="stylesheet" href="shared/account.css?v=20261209-973">
-<script src="shared/theme.js?v=20261209-973"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261209-973">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-974">
+<link rel="stylesheet" href="shared/style.css?v=20261209-974">
+<link rel="stylesheet" href="shared/window.css?v=20261209-974">
+<link rel="stylesheet" href="shared/account.css?v=20261209-974">
+<script src="shared/theme.js?v=20261209-974"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261209-974">
 <!--
   ЛЕНТА.
 
@@ -409,7 +409,7 @@
    квадратом) - показываем целиком, с размытой подложкой. Кто считает
    разницу, смотри подогнать() ниже. */
 .кадр.заполнить video{ object-fit:cover; }
-/* ── ОБЛОЖКА РОЛИКА - КАРТИНКА ПОВЕРХ, А НЕ poster. v=973 ──
+/* ── ОБЛОЖКА РОЛИКА - КАРТИНКА ПОВЕРХ, А НЕ poster. v=974 ──
    Анна: «первое видео начинается с чёрного кадра, а превью есть -
    надо его использовать; и при листании убрать чёрный кадр».
    poster у айфона ненадёжен: под плейлистом (Bunny) ролик на паузе
@@ -755,20 +755,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261209-973"></script>
-<script src="shared/ui.js?v=20261209-973"></script>
-<script src="shared/смайлы.js?v=20261209-973"></script>
-<script src="shared/лица.js?v=20261209-973"></script>
-<script src="shared/эфир.js?v=20261209-973"></script>
-<script src="shared/icons.js?v=20261209-973"></script>
-<script src="shared/window.js?v=20261209-973"></script>
-<script src="shared/без-копий.js?v=20261209-973"></script>
-<script src="shared/time.js?v=20261209-973"></script>
-<script src="shared/auth.js?v=20261209-973"></script>
-<script src="shared/lang.js?v=20261209-973"></script>
-<script src="shared/account.js?v=20261209-973"></script>
-<script src="shared/shell.js?v=20261209-973"></script>
-<script src="shared/shelf.js?v=20261209-973"></script>
+<script src="shared/api.js?v=20261209-974"></script>
+<script src="shared/ui.js?v=20261209-974"></script>
+<script src="shared/смайлы.js?v=20261209-974"></script>
+<script src="shared/лица.js?v=20261209-974"></script>
+<script src="shared/эфир.js?v=20261209-974"></script>
+<script src="shared/icons.js?v=20261209-974"></script>
+<script src="shared/window.js?v=20261209-974"></script>
+<script src="shared/без-копий.js?v=20261209-974"></script>
+<script src="shared/time.js?v=20261209-974"></script>
+<script src="shared/auth.js?v=20261209-974"></script>
+<script src="shared/lang.js?v=20261209-974"></script>
+<script src="shared/account.js?v=20261209-974"></script>
+<script src="shared/shell.js?v=20261209-974"></script>
+<script src="shared/shelf.js?v=20261209-974"></script>
 <script>
 'use strict';
 
@@ -2340,7 +2340,7 @@ function медиа(п) {
 
   var плейлист = п.hls_url || '';
   var ссылка = п.video_url || '';
-  /* v=973 · Своё превью (первый кадр, image_url) раньше кадра Bunny:
+  /* v=974 · Своё превью (первый кадр, image_url) раньше кадра Bunny:
      оно идёт через уменьшалку Cloudflare и это ровно первый кадр. */
   var заставка = п.image_url || п.poster_url || '';
   /* Проверки «а есть ли вообще видео» тут больше нет: сюда попадают
@@ -2582,7 +2582,7 @@ function дальниеОсвободить(кадр) {
       в.load();            /* без этого буфер остаётся занятым */
     } catch (е) {}
     к._готов = false;      /* долистают обратно - соберём заново */
-    к.classList.remove('идёт');   /* v=973 · пока ролик снят, видно превью */
+    к.classList.remove('идёт');   /* v=974 · пока ролик снят, видно превью */
   });
 }
 
@@ -2798,7 +2798,7 @@ function встал(кадр) {
 function ушёл(кадр) {
   var ролик = кадр.querySelector('video');
   if (ролик) { ролик.pause(); ролик.currentTime = 0; }
-  кадр.classList.remove('идёт');     /* v=973 · вернулись - сначала превью */
+  кадр.classList.remove('идёт');     /* v=974 · вернулись - сначала превью */
   var ж = кадр.querySelector('.жила i');
   if (ж) ж.style.width = '0';
   var н = кадр.dataset.номер;
