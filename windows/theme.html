@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="../icons/favicon.svg?v=20261209-935" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon.svg?v=20261209-936" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="../icons/favicon-96.png?v=20261209-935" sizes="96x96" type="image/png">
+<link rel="icon" href="../icons/favicon-96.png?v=20261209-936" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=20261209-935">
-<link rel="stylesheet" href="../shared/style.css?v=20261209-935">
-<link rel="stylesheet" href="../shared/window.css?v=20261209-935">
-<link rel="stylesheet" href="../shared/account.css?v=20261209-935">
-<script src="../shared/theme.js?v=20261209-935"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261209-935">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=20261209-936">
+<link rel="stylesheet" href="../shared/style.css?v=20261209-936">
+<link rel="stylesheet" href="../shared/window.css?v=20261209-936">
+<link rel="stylesheet" href="../shared/account.css?v=20261209-936">
+<script src="../shared/theme.js?v=20261209-936"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261209-936">
 <!--
   ОФОРМЛЕНИЕ — окно поверх программы.
   /home/claude/новое/cubeworld-app/windows/theme.html
@@ -458,22 +458,26 @@ html[data-цена-цвет="свой"] .оф-курс .цена{ color:var(--ц
 </style>
 </head>
 <body>
+<!-- v=936 · шапка окна с первого кадра: снимок прошлого раза, его
+     кладёт и убирает shared/window.js. Снимка нет или экран другой -
+     ничего не рисуем. -->
+<script>(function(){try{var з=JSON.parse(localStorage.getItem('cw_шапка-окна:'+location.pathname+location.search)||'null');if(!з||з.ш!==innerWidth||з.т!==(document.documentElement.getAttribute('data-тема')||''))return;var д=document.createElement('div');д.id='cw-шапка-заранее';д.className='ок-шапка';д.innerHTML=з.h;д.style.cssText='position:fixed;z-index:9000;pointer-events:none;box-sizing:border-box;margin:0;left:'+з.l+'px;top:'+з.t+'px;width:'+з.w+'px;height:'+з.v+'px;background:'+з.b;document.body.appendChild(д);setTimeout(function(){if(д.parentNode)д.parentNode.removeChild(д);},2500);}catch(е){}})();</script>
 
-<script src="../shared/api.js?v=20261209-935"></script>
-<script src="../shared/ui.js?v=20261209-935"></script>
-<script src="../shared/смайлы.js?v=20261209-935"></script>
-<script src="../shared/лица.js?v=20261209-935"></script>
-<script src="../shared/эфир.js?v=20261209-935"></script>
-<script src="../shared/icons.js?v=20261209-935"></script>
-<script src="../shared/window.js?v=20261209-935"></script>
-<script src="../shared/без-копий.js?v=20261209-935"></script>
-<script src="../shared/time.js?v=20261209-935"></script>
-<script src="../shared/auth.js?v=20261209-935"></script>
-<script src="../shared/lang.js?v=20261209-935"></script>
-<script src="../shared/account.js?v=20261209-935"></script>
-<script src="../shared/shell.js?v=20261209-935"></script>
-<script src="../shared/words.js?v=20261209-935"></script>
-<script src="../shared/голос.js?v=20261209-935"></script>
+<script src="../shared/api.js?v=20261209-936"></script>
+<script src="../shared/ui.js?v=20261209-936"></script>
+<script src="../shared/смайлы.js?v=20261209-936"></script>
+<script src="../shared/лица.js?v=20261209-936"></script>
+<script src="../shared/эфир.js?v=20261209-936"></script>
+<script src="../shared/icons.js?v=20261209-936"></script>
+<script src="../shared/window.js?v=20261209-936"></script>
+<script src="../shared/без-копий.js?v=20261209-936"></script>
+<script src="../shared/time.js?v=20261209-936"></script>
+<script src="../shared/auth.js?v=20261209-936"></script>
+<script src="../shared/lang.js?v=20261209-936"></script>
+<script src="../shared/account.js?v=20261209-936"></script>
+<script src="../shared/shell.js?v=20261209-936"></script>
+<script src="../shared/words.js?v=20261209-936"></script>
+<script src="../shared/голос.js?v=20261209-936"></script>
 <script>
 'use strict';
 
