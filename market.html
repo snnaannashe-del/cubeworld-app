@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261209-965" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-966" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261209-965" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-966" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-965">
-<link rel="stylesheet" href="shared/style.css?v=20261209-965">
-<link rel="stylesheet" href="shared/window.css?v=20261209-965">
-<link rel="stylesheet" href="shared/account.css?v=20261209-965">
-<script src="shared/theme.js?v=20261209-965"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261209-965">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-966">
+<link rel="stylesheet" href="shared/style.css?v=20261209-966">
+<link rel="stylesheet" href="shared/window.css?v=20261209-966">
+<link rel="stylesheet" href="shared/account.css?v=20261209-966">
+<script src="shared/theme.js?v=20261209-966"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261209-966">
 <!--
   МАРКЕТПЛЕЙС.
 
@@ -451,21 +451,21 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261209-965"></script>
-<script src="shared/ui.js?v=20261209-965"></script>
-<script src="shared/смайлы.js?v=20261209-965"></script>
-<script src="shared/лица.js?v=20261209-965"></script>
-<script src="shared/эфир.js?v=20261209-965"></script>
-<script src="shared/icons.js?v=20261209-965"></script>
-<script src="shared/window.js?v=20261209-965"></script>
-<script src="shared/продавец.js?v=20261209-965"></script>
-<script src="shared/корзина.js?v=20261209-965"></script>
-<script src="shared/без-копий.js?v=20261209-965"></script>
-<script src="shared/time.js?v=20261209-965"></script>
-<script src="shared/auth.js?v=20261209-965"></script>
-<script src="shared/lang.js?v=20261209-965"></script>
-<script src="shared/account.js?v=20261209-965"></script>
-<script src="shared/shell.js?v=20261209-965"></script>
+<script src="shared/api.js?v=20261209-966"></script>
+<script src="shared/ui.js?v=20261209-966"></script>
+<script src="shared/смайлы.js?v=20261209-966"></script>
+<script src="shared/лица.js?v=20261209-966"></script>
+<script src="shared/эфир.js?v=20261209-966"></script>
+<script src="shared/icons.js?v=20261209-966"></script>
+<script src="shared/window.js?v=20261209-966"></script>
+<script src="shared/продавец.js?v=20261209-966"></script>
+<script src="shared/корзина.js?v=20261209-966"></script>
+<script src="shared/без-копий.js?v=20261209-966"></script>
+<script src="shared/time.js?v=20261209-966"></script>
+<script src="shared/auth.js?v=20261209-966"></script>
+<script src="shared/lang.js?v=20261209-966"></script>
+<script src="shared/account.js?v=20261209-966"></script>
+<script src="shared/shell.js?v=20261209-966"></script>
 <script>
 'use strict';
 
@@ -811,8 +811,12 @@ function загрузить() {
     нарисоватьСписок();
   }
 
-  CW.спросить(путь, { сроком: 25000, запас: 180, свежее: положить })
-    .then(положить)
+  /* v=966 · Копия витрины годна сутки: показываем её сразу, а свежая
+     приезжает следом и меняет только то, что поменялось. Прежде через
+     три минуты копия считалась старой, и при переходе между вкладками
+     человек ждал сервер и видел «Загрузка…». */
+  CW.спросить(путь, { сроком: 25000, запас: 86400, свежее: положить })
+    .then(function (д) { положить(д); заранееСоседей(); })
     .catch(function (е) {
       if (мой !== С.шаг) return;
       списком.innerHTML = '';
@@ -821,6 +825,23 @@ function загрузить() {
                              : (е.message || Т('Маркетплейс не ответил'));
       списком.appendChild(б);
     });
+}
+
+/* v=966 · Соседние вкладки (Цифровой, Шопинг, Услуги) спрашиваем
+   заранее, один раз за заход и чуть погодя: тогда первое же нажатие
+   на вкладку показывает товары сразу, без «Загрузка…». */
+var СОСЕДИ_СПРОШЕНЫ = false;
+function заранееСоседей() {
+  if (СОСЕДИ_СПРОШЕНЫ || С.кат || С.ищем || С.вид !== 'all') return;
+  СОСЕДИ_СПРОШЕНЫ = true;
+  setTimeout(function () {
+    ['/market?limit=60', '/shop?limit=60', '/services?limit=60'].forEach(function (п) {
+      if (CW.взапасе(п)) return;
+      CW.спросить(п, { тихо: true }).then(function (о) {
+        if (о && CW.запасПоложить) CW.запасПоложить(п, о);
+      }).catch(function () {});
+    });
+  }, 1500);
 }
 
 function собратьПуть() {
@@ -850,7 +871,20 @@ function запомнитьРазделы(д) {
 /* ═══════════════════════════════════════════════════════════════════════
    СПИСОК
    ═══════════════════════════════════════════════════════════════════════ */
+/* v=966 · Сначала витрина встаёт из запаса, через миг приезжает свежий
+   ответ - и прежде она рисовалась заново целиком, даже когда в ответе
+   ровно то же самое. Все плитки рождались второй раз, и картинки на
+   записи Анны пропадали и появлялись. Тот же самый список не трогаем. */
+var НАРИСОВАНО = '';
 function нарисоватьСписок() {
+  var слепок = '';
+  try {
+    слепок = JSON.stringify([С.режим, С.вид, С.под, С.ищем, С.кат,
+      С.вид === 'cart' ? null : (С.вид === 'sold' || (С.вид === 'bought' && С.режим !== 'digital')) ? С.заказы : С.товары]);
+  } catch (е) { слепок = ''; }
+  if (С.вид !== 'cart' && слепок && слепок === НАРИСОВАНО && списком.firstChild
+      && !списком.querySelector('.cw-ждём, .беда')) return;
+  НАРИСОВАНО = С.вид === 'cart' ? '' : слепок;
   CW.гдеБыл(null);
   списком.innerHTML = '';
 
