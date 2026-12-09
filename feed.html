@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261209-975" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-976" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261209-975" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-976" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-975">
-<link rel="stylesheet" href="shared/style.css?v=20261209-975">
-<link rel="stylesheet" href="shared/window.css?v=20261209-975">
-<link rel="stylesheet" href="shared/account.css?v=20261209-975">
-<script src="shared/theme.js?v=20261209-975"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261209-975">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-976">
+<link rel="stylesheet" href="shared/style.css?v=20261209-976">
+<link rel="stylesheet" href="shared/window.css?v=20261209-976">
+<link rel="stylesheet" href="shared/account.css?v=20261209-976">
+<script src="shared/theme.js?v=20261209-976"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261209-976">
 <!--
   ЛЕНТА.
 
@@ -419,7 +419,7 @@
    Так на месте ролика всегда либо его превью, либо живое видео. */
 .кадр .обложка-ролика{ position:absolute; inset:0; width:100%; height:100%;
   object-fit:cover; z-index:1; pointer-events:none; opacity:1;
-  transition:opacity .12s linear; background:#000; }
+  background:#000; }
 .кадр.идёт .обложка-ролика{ opacity:0; }
 /* Подложка не нужна вовсе: ролик закрывает кадр целиком. v=861. */
 .кадр .снимок-фон{ display:none; }
@@ -755,20 +755,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261209-975"></script>
-<script src="shared/ui.js?v=20261209-975"></script>
-<script src="shared/смайлы.js?v=20261209-975"></script>
-<script src="shared/лица.js?v=20261209-975"></script>
-<script src="shared/эфир.js?v=20261209-975"></script>
-<script src="shared/icons.js?v=20261209-975"></script>
-<script src="shared/window.js?v=20261209-975"></script>
-<script src="shared/без-копий.js?v=20261209-975"></script>
-<script src="shared/time.js?v=20261209-975"></script>
-<script src="shared/auth.js?v=20261209-975"></script>
-<script src="shared/lang.js?v=20261209-975"></script>
-<script src="shared/account.js?v=20261209-975"></script>
-<script src="shared/shell.js?v=20261209-975"></script>
-<script src="shared/shelf.js?v=20261209-975"></script>
+<script src="shared/api.js?v=20261209-976"></script>
+<script src="shared/ui.js?v=20261209-976"></script>
+<script src="shared/смайлы.js?v=20261209-976"></script>
+<script src="shared/лица.js?v=20261209-976"></script>
+<script src="shared/эфир.js?v=20261209-976"></script>
+<script src="shared/icons.js?v=20261209-976"></script>
+<script src="shared/window.js?v=20261209-976"></script>
+<script src="shared/без-копий.js?v=20261209-976"></script>
+<script src="shared/time.js?v=20261209-976"></script>
+<script src="shared/auth.js?v=20261209-976"></script>
+<script src="shared/lang.js?v=20261209-976"></script>
+<script src="shared/account.js?v=20261209-976"></script>
+<script src="shared/shell.js?v=20261209-976"></script>
+<script src="shared/shelf.js?v=20261209-976"></script>
 <script>
 'use strict';
 
@@ -2228,12 +2228,18 @@ function готовить(кадр) {
     ролик._обложкаСлушает = true;
     /* Обложку снимаем, когда ролик правда показывает кадры: playing,
        и для точности - первый нарисованный кадр, где браузер это умеет. */
+    /* v=976 · Анна: «первый кадр отличный, но он застыл». Одного playing
+       мало: на айфоне оно приходит не всегда. Снимаем обложку и тогда,
+       когда время ролика правда пошло. */
+    ролик.addEventListener('timeupdate', function () {
+      if (!ролик.paused && ролик.currentTime > 0.15) кадр.classList.add('идёт');
+    });
     ролик.addEventListener('playing', function () {
       if (typeof ролик.requestVideoFrameCallback === 'function') {
         var снято = false;
         var снять = function () { if (снято) return; снято = true; кадр.classList.add('идёт'); };
         ролик.requestVideoFrameCallback(снять);
-        setTimeout(снять, 1500);    /* кадр так и не пришёл - всё равно не держим */
+        setTimeout(снять, 700);     /* кадр так и не пришёл - всё равно не держим */
       } else {
         кадр.classList.add('идёт');
       }
@@ -2609,6 +2615,7 @@ function сторожЗавести(кадр) {
   СТОРОЖЧАСЫ = setInterval(function () {
     if (!в.isConnected || в.paused || в.ended) { стоим = 0; return; }
     var т = в.currentTime || 0;
+    if (т > 0.3) кадр.classList.add('идёт');   /* v=976 · идёт - обложку прочь */
     var к = 0;
     try {
       var м = в.getVideoPlaybackQuality ? в.getVideoPlaybackQuality() : null;
