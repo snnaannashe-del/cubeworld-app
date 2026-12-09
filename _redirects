@@ -1,0 +1,8 @@
+# Старые страницы /terms и /privacy удалены 9 декабря 2026: в них были
+# выдуманные контакты (legal@/security@/privacy@cubeworld.app, «CubeWorld
+# LLC», «Estonia OÜ»). Настоящие документы живут в окне «Документы».
+# Адреса оставлены, чтобы старые ссылки не ломались. %D0%BD — это «н».
+/terms          /windows/docs?%D0%BD=0  301
+/terms.html     /windows/docs?%D0%BD=0  301
+/privacy        /windows/docs?%D0%BD=1  301
+/privacy.html   /windows/docs?%D0%BD=1  301
