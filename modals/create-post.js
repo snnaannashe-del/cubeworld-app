@@ -492,7 +492,9 @@ CW.модаль('create-post', function (данные) {
     беда('');
     М.занят(true);
 
-    return CW.залить(ф, о.вид, function (п) { полоса.style.width = п + '%'; })
+    /* v=985 · ролик ленты идёт прямо в Bunny Stream (см. CW.залить). */
+    return CW.залить(ф, о.вид, function (п) { полоса.style.width = п + '%'; },
+                     ключ === 'видео' ? { поток: true } : null)
       .then(function (ответ) {
         М.занят(false);
         слот.classList.remove('грузится');

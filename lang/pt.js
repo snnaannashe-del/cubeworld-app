@@ -3521,4 +3521,7 @@ CW.словарь('pt', {
   'фонд урезал на {н}%': 'o fundo cortou {н}%',
   'Комиссия внутри площадки = 0': 'Comissão dentro da plataforma = 0',
   'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'O seu Gold está ativo por mais {дней} dias. Pode mudar para Silver quando terminar.',
+  'Ролик загружен и обрабатывается, это займёт пару минут': 'Vídeo carregado e em processamento. Demora alguns minutos',
+  'Нет связи с хранилищем видео': 'Sem ligação ao armazenamento de vídeo',
+  'Не удалось обработать ролик': 'Não foi possível processar o vídeo',
 });

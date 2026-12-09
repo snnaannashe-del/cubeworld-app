@@ -3518,4 +3518,7 @@ CW.словарь('nb', {
   'фонд урезал на {н}%': 'fondet kuttet {н}%',
   'Комиссия внутри площадки = 0': 'Gebyr innenfor plattformen = 0',
   'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'Du har Gold i {дней} dager til. Du kan bytte til Silver når den går ut.',
+  'Ролик загружен и обрабатывается, это займёт пару минут': 'Videoen er lastet opp og behandles. Det tar et par minutter',
+  'Нет связи с хранилищем видео': 'Ingen forbindelse til videolagringen',
+  'Не удалось обработать ролик': 'Kunne ikke behandle videoen',
 });

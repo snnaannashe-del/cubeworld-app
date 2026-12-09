@@ -3518,4 +3518,7 @@ CW.словарь('tr', {
   'фонд урезал на {н}%': 'fon %{н} kesti',
   'Комиссия внутри площадки = 0': 'Platform içi komisyon = 0',
   'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'Gold planınız {дней} gün daha geçerli. Bittiğinde Silver’a geçebilirsiniz.',
+  'Ролик загружен и обрабатывается, это займёт пару минут': 'Video yüklendi ve işleniyor. Birkaç dakika sürer',
+  'Нет связи с хранилищем видео': 'Video deposuna bağlanılamıyor',
+  'Не удалось обработать ролик': 'Video işlenemedi',
 });

@@ -71,7 +71,7 @@
 
      На localhost число берём живое: там правки идут поминутно, и ждать
      выкладки, чтобы увидеть свою же правку, незачем. */
-  CW.сборка = '20261209-984';
+  CW.сборка = '20261209-985';
 
   CW.версия = (function () {
     var х = окно.location.hostname || '';
@@ -751,8 +751,16 @@
          CW.залить(ролик, 'movie', function (п) { … });   с процентами
 
      вид: image | audio | doc | clip | movie */
-  CW.залить = function (файл, вид, наПроцент) {
+  CW.залить = function (файл, вид, наПроцент, как) {
     вид = вид || 'doc';
+    /* v=985 · ролик ленты — прямо в Bunny Stream, см. залитьВПоток. */
+    if (как && как.поток && вид === 'clip' && файл && !файл.ужеЗалит
+        && окно.XMLHttpRequest) {
+      return залитьВПоток(файл, наПроцент).catch(function (е) {
+        if (е && е.доЗагрузки) return CW.залить(файл, вид, наПроцент);
+        throw е;
+      });
+    }
     /* ── ПОЧЕМУ НЕ ЗАГРУЗИЛОСЬ, ВИДНО В ЖУРНАЛЕ. v=774 ──
        Анна: «нигде не работает видеокамера». Беда при загрузке
        доходила до человека одним словом («не ушёл», «нет связи с
@@ -803,6 +811,174 @@
         return о;
       });
     });
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     РОЛИК ЛЕНТЫ — ПРЯМО В BUNNY STREAM. v=985
+     Анна: «сейчас ролик из телефона едет сначала на наш сервер, а уже
+     оттуда в Bunny — отправлять сразу в Bunny». И выбрала: ждать, пока
+     Bunny его обработает, и только потом выкладывать.
+
+     Сервер выдаёт подпись на одну запись в Stream (POST
+     /upload/clip_stream), ключ Stream при этом к нам не приезжает. Сам
+     файл идёт по протоколу TUS кусками по 8 МБ: обрыв связи стоит
+     одного куска, следующий кусок начинается с того места, которое
+     помнит Bunny. Потом ждём, пока Bunny перекодирует ролик: лента
+     берёт готовые play_*.mp4, а до перекодировки их нет.
+
+     Проценты: загрузка — до 80, обработка в Bunny — с 80 до 100.
+     Не выдал сервер подпись — едем старой дорогой, через сервер.
+     ══════════════════════════════════════════════════════════════════ */
+  var ПОТОК_КУСОК = 8 * 1024 * 1024;
+
+  function залитьВПоток(файл, наПроцент) {
+    var процент = typeof наПроцент === 'function' ? наПроцент : function () {};
+    var отменён = false, текущий = null;
+    if (typeof наПроцент === 'function') {
+      наПроцент.отменить = function () {
+        отменён = true;
+        try { текущий && текущий.abort(); } catch (е) {}
+      };
+    }
+    function б64(т) {
+      try { return окно.btoa(unescape(encodeURIComponent(т))); } catch (е) { return ''; }
+    }
+    function запрос(способ, адрес, заголовки, тело, наХод) {
+      return new Promise(function (да, нет) {
+        if (отменён) { нет(Беда(0, Т('Загрузка отменена'))); return; }
+        var х = new окно.XMLHttpRequest();
+        текущий = х;
+        х.open(способ, адрес, true);
+        Object.keys(заголовки).forEach(function (к) { х.setRequestHeader(к, заголовки[к]); });
+        if (наХод && х.upload) х.upload.onprogress = наХод;
+        х.onload = function () { да(х); };
+        х.onerror = function () { нет(Беда(0, Т('Нет связи с хранилищем видео'))); };
+        х.onabort = function () { нет(Беда(0, Т('Загрузка отменена'))); };
+        х.timeout = 300000;
+        х.ontimeout = function () { нет(Беда(0, Т('Нет связи с хранилищем видео'))); };
+        х.send(тело == null ? null : тело);
+      });
+    }
+
+    return CW.спросить('/upload/clip_stream', {
+      способ: 'POST',
+      тело: { filename: файл.name || 'clip.mp4', size: файл.size || 0 }
+    }).catch(function (е) {
+      /* 413 и отказ проверки — это ответ человеку, а не повод ехать
+         другой дорогой. Остальное (Stream не настроен, старый сервер) -
+         едем через сервер. */
+      if (е && (е.код === 413 || е.код === 400 || е.код === 422)) throw е;
+      var б = Беда((е && е.код) || 0, (е && е.message) || '');
+      б.доЗагрузки = true;
+      throw б;
+    }).then(function (б) {
+      if (!б || !б.video_id || !б.signature) {
+        var н = Беда(0, Т('Сервер не выдал разрешение на загрузку'));
+        н.доЗагрузки = true;
+        throw н;
+      }
+      var подпись = {
+        'AuthorizationSignature': б.signature,
+        'AuthorizationExpire': String(б.expire),
+        'VideoId': б.video_id,
+        'LibraryId': String(б.library_id),
+        'Tus-Resumable': '1.0.0'
+      };
+      var всего = файл.size || 0;
+      var заводим = Object.assign({}, подпись, {
+        'Upload-Length': String(всего),
+        'Upload-Metadata': 'filetype ' + б64(файл.type || 'video/mp4') + ',title ' + б64(б.title || 'clip')
+      });
+      return запрос('POST', б.endpoint, заводим, null).then(function (х) {
+        if (х.status !== 201) {
+          var н = Беда(х.status, Т('Нет связи с хранилищем видео'));
+          н.доЗагрузки = true;
+          throw н;
+        }
+        var куда = х.getResponseHeader('Location') || '';
+        if (!куда) {
+          var н2 = Беда(0, Т('Нет связи с хранилищем видео'));
+          н2.доЗагрузки = true;
+          throw н2;
+        }
+        куда = new окно.URL(куда, б.endpoint).href;
+
+        /* куски по очереди; обрыв — спрашиваем у Bunny, сколько дошло */
+        var место = 0, попыток = 0;
+        function кусок() {
+          if (место >= всего) return Promise.resolve();
+          var конец = Math.min(всего, место + ПОТОК_КУСОК);
+          var з = Object.assign({}, подпись, {
+            'Upload-Offset': String(место),
+            'Content-Type': 'application/offset+octet-stream'
+          });
+          return запрос('PATCH', куда, з, файл.slice(место, конец), function (ход) {
+            процент(Math.min(80, Math.round((место + (ход.loaded || 0)) / всего * 80)),
+                    место + (ход.loaded || 0), всего);
+          }).then(function (х) {
+            if (х.status >= 200 && х.status < 300) {
+              место = parseInt(х.getResponseHeader('Upload-Offset') || конец, 10) || конец;
+              попыток = 0;
+              процент(Math.round(место / всего * 80), место, всего);
+              return кусок();
+            }
+            throw Беда(х.status, Т('Нет связи с хранилищем видео'));
+          }).catch(function (е) {
+            if (отменён || ++попыток > 4) throw е;
+            return new Promise(function (r) { setTimeout(r, 1500 * попыток); })
+              .then(function () { return запрос('HEAD', куда, подпись, null); })
+              .then(function (х) {
+                var есть = parseInt(х.getResponseHeader('Upload-Offset') || '', 10);
+                if (!isNaN(есть)) место = есть;
+                return кусок();
+              }, function () { return кусок(); });
+          });
+        }
+        return кусок();
+      }).then(function () {
+        процент(80, всего, всего);
+        /* Анна: «можно писать об этом маленькое объявление, когда
+           выкладываем». Загрузка кончилась, дальше ждём Bunny. */
+        try {
+          if (CW.сказать) CW.сказать(Т('Ролик загружен и обрабатывается, это займёт пару минут'), 7000);
+        } catch (е) {}
+        return ждатьПоток(б, всего);
+      });
+    });
+
+    function ждатьПоток(б, всего) {
+      var начало = Date.now();
+      return new Promise(function (да, нет) {
+        function глянуть() {
+          if (отменён) { нет(Беда(0, Т('Загрузка отменена'))); return; }
+          CW.спросить('/video/clip/' + encodeURIComponent(б.video_id), { тихо: true })
+            .then(function (и) {
+              и = и || {};
+              if (и.failed) { нет(Беда(0, Т('Не удалось обработать ролик'))); return; }
+              if (и.ready) {
+                процент(100, всего, всего);
+                var шир = Math.min(+и.width || 0, +и.height || 0);
+                var кач = шир >= 720 ? '720p' : шир >= 480 ? '480p' : шир >= 360 ? '360p' : '240p';
+                var основа = String(б.hls || '').replace(/playlist\.m3u8$/, '');
+                да({ адрес: основа + 'play_' + кач + '.mp4', размер: всего,
+                     обложка: '', поток: б.video_id });
+                return;
+              }
+              var п = +и.progress || 0;
+              процент(80 + Math.round(Math.min(99, п) / 5), всего, всего);
+              дальше();
+            }, дальше);
+        }
+        function дальше() {
+          if (Date.now() - начало > 20 * 60 * 1000) {
+            нет(Беда(0, Т('Не удалось обработать ролик')));
+            return;
+          }
+          setTimeout(глянуть, 4000);
+        }
+        setTimeout(глянуть, 3000);
+      });
+    }
   }
 
   function залитьКакЕсть(файл, вид, наПроцент) {

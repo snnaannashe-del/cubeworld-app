@@ -3518,4 +3518,7 @@ CW.словарь('pl', {
   'фонд урезал на {н}%': 'fundusz obciął o {н}%',
   'Комиссия внутри площадки = 0': 'Prowizja wewnątrz platformy = 0',
   'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'Twój Gold jest aktywny jeszcze {дней} dni. Na Silver przejdziesz, gdy się skończy.',
+  'Ролик загружен и обрабатывается, это займёт пару минут': 'Film przesłany i jest przetwarzany. To potrwa kilka minut',
+  'Нет связи с хранилищем видео': 'Brak połączenia z magazynem wideo',
+  'Не удалось обработать ролик': 'Nie udało się przetworzyć filmu',
 });

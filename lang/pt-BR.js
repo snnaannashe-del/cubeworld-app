@@ -175,4 +175,7 @@ CW.словарь('pt-BR', {
   'Вернулись в плоский мир': 'Voltamos ao mundo plano',
   'Этот браузер не умеет трёхмерный мир': 'Este navegador não dá conta do mundo em 3D',
   'Трёхмерный мир не завёлся, остаёмся в плоском': 'O mundo em 3D não iniciou, seguimos no plano',
+  'Ролик загружен и обрабатывается, это займёт пару минут': 'Vídeo enviado e em processamento. Leva alguns minutos',
+  'Нет связи с хранилищем видео': 'Sem conexão com o armazenamento de vídeo',
+  'Не удалось обработать ролик': 'Não foi possível processar o vídeo',
 });
