@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261209-977" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-978" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261209-977" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-978" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-977">
-<link rel="stylesheet" href="shared/style.css?v=20261209-977">
-<link rel="stylesheet" href="shared/window.css?v=20261209-977">
-<link rel="stylesheet" href="shared/account.css?v=20261209-977">
-<script src="shared/theme.js?v=20261209-977"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261209-977">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-978">
+<link rel="stylesheet" href="shared/style.css?v=20261209-978">
+<link rel="stylesheet" href="shared/window.css?v=20261209-978">
+<link rel="stylesheet" href="shared/account.css?v=20261209-978">
+<script src="shared/theme.js?v=20261209-978"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261209-978">
 <!--
   ЛЕНТА.
 
@@ -755,20 +755,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261209-977"></script>
-<script src="shared/ui.js?v=20261209-977"></script>
-<script src="shared/смайлы.js?v=20261209-977"></script>
-<script src="shared/лица.js?v=20261209-977"></script>
-<script src="shared/эфир.js?v=20261209-977"></script>
-<script src="shared/icons.js?v=20261209-977"></script>
-<script src="shared/window.js?v=20261209-977"></script>
-<script src="shared/без-копий.js?v=20261209-977"></script>
-<script src="shared/time.js?v=20261209-977"></script>
-<script src="shared/auth.js?v=20261209-977"></script>
-<script src="shared/lang.js?v=20261209-977"></script>
-<script src="shared/account.js?v=20261209-977"></script>
-<script src="shared/shell.js?v=20261209-977"></script>
-<script src="shared/shelf.js?v=20261209-977"></script>
+<script src="shared/api.js?v=20261209-978"></script>
+<script src="shared/ui.js?v=20261209-978"></script>
+<script src="shared/смайлы.js?v=20261209-978"></script>
+<script src="shared/лица.js?v=20261209-978"></script>
+<script src="shared/эфир.js?v=20261209-978"></script>
+<script src="shared/icons.js?v=20261209-978"></script>
+<script src="shared/window.js?v=20261209-978"></script>
+<script src="shared/без-копий.js?v=20261209-978"></script>
+<script src="shared/time.js?v=20261209-978"></script>
+<script src="shared/auth.js?v=20261209-978"></script>
+<script src="shared/lang.js?v=20261209-978"></script>
+<script src="shared/account.js?v=20261209-978"></script>
+<script src="shared/shell.js?v=20261209-978"></script>
+<script src="shared/shelf.js?v=20261209-978"></script>
 <script>
 'use strict';
 
@@ -2091,6 +2091,25 @@ function сделатьКадр(п) {
    это — значит ссылка правда мёртвая, и тогда говорим прямо. Для
    mp4 ничего не меняется: ошибки нет — нет и запасного пути. */
 function запасныйПуть(кадр, ролик) {
+  /* v=978 · Файл Bunny не открылся: сперва 720p, потом плейлист. */
+  var сейчас = ролик.getAttribute('src') || '';
+  if (/play_1080p\.mp4/.test(сейчас)) {
+    ролик.src = сейчас.replace('play_1080p.mp4', 'play_720p.mp4').split('#')[0] + '#t=0.001';
+    ролик.load();
+    return;
+  }
+  var пл = ролик.getAttribute('data-запас-плейлист');
+  if (пл && /play_\d+p\.mp4/.test(сейчас)) {
+    ролик.removeAttribute('data-запас-плейлист');
+    ролик.setAttribute('data-плейлист', пл);
+    ролик.removeAttribute('data-ссылка');
+    ролик._готов = false;
+    try { ролик.removeAttribute('src'); ролик.load(); } catch (е) {}
+    приложитьПлейлист(ролик).then(function () {
+      if (String(С.текущий) === String(кадр.dataset.номер) && ТРОГАЛИ) ролик.play().catch(function () {});
+    });
+    return;
+  }
   var свой = CW.свойПуть ? CW.свойПуть(ролик.currentSrc || ролик.src) : '';
   if (!свой || ролик.dataset.запас === 'да') { роликНеОткрылся(кадр, ролик); return; }
   ролик.dataset.запас = 'да';
@@ -2346,6 +2365,20 @@ function медиа(п) {
 
   var плейлист = п.hls_url || '';
   var ссылка = п.video_url || '';
+  /* ── ГОТОВЫЙ ФАЙЛ 1080p ВМЕСТО ПЛЕЙЛИСТА. v=978 ──
+     Анна: «что случилось с качеством всех видео?». Плейлист Bunny
+     начинает с самой слабой дорожки (198x352) и поднимается не сразу -
+     первые секунды каша. Короткие ролики TikTok отдаёт целым файлом.
+     Bunny держит такие же: play_1080p.mp4 и play_720p.mp4, H.264,
+     начало файла сразу готово к показу. Берём их; не открылся - 720p,
+     потом уже плейлист. */
+  var запас = '';
+  var бани = плейлист.match(/^(https:\/\/[^\/]+\.b-cdn\.net\/[0-9a-f-]{36}\/)playlist\.m3u8$/i);
+  if (бани) {
+    запас = плейлист;
+    ссылка = бани[1] + 'play_' + качествоРолика() + '.mp4';
+    плейлист = '';
+  }
   /* v=974 · Своё превью (первый кадр, image_url) раньше кадра Bunny:
      оно идёт через уменьшалку Cloudflare и это ровно первый кадр. */
   var заставка = п.image_url || п.poster_url || '';
@@ -2368,10 +2401,22 @@ function медиа(п) {
        + '<video playsinline webkit-playsinline loop preload="none"'
        + (плейлист ? ' data-плейлист="' + CW.безопасно(плейлист) + '"'
                    : ' data-ссылка="' + CW.безопасно(ссылка) + '"')
+       + (запас ? ' data-запас-плейлист="' + CW.безопасно(запас) + '"' : '')
        + (заставка ? ' data-заставка="' + CW.безопасно(заставка) + '"' : '')
        + '></video>'
        + (заставка ? '<img class="обложка-ролика" alt="" decoding="async" data-обложка="'
                      + CW.безопасно(заставка) + '">' : '');
+}
+
+/* 1080p там, где экран это покажет и связь не медленная; иначе 720p. */
+function качествоРолика() {
+  try {
+    var с = navigator.connection && navigator.connection.effectiveType;
+    if (с && /(^|-)(2g|3g)$/.test(с)) return '720p';
+    if (navigator.connection && navigator.connection.saveData) return '720p';
+    var точек = (window.innerWidth || 400) * Math.min(3, window.devicePixelRatio || 1);
+    return точек >= 900 ? '1080p' : '720p';
+  } catch (е) { return '720p'; }
 }
 
 function окно_ширина() {
@@ -2706,7 +2751,8 @@ function потокСпросить(кадр) {
   try {
     var в = кадр.querySelector('video');
     var н = кадр.dataset.номер;
-    if (!в || !н || ПОТОКСПРОСИЛИ[н] || в.getAttribute('data-плейлист')) return;
+    if (!в || !н || ПОТОКСПРОСИЛИ[н] || в.getAttribute('data-плейлист')
+        || в.getAttribute('data-запас-плейлист')) return;
     if (!в.getAttribute('data-ссылка')) return;
     ПОТОКСПРОСИЛИ[н] = 1;
     setTimeout(function () {
