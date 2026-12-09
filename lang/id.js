@@ -3518,4 +3518,7 @@ CW.словарь('id', {
   'фонд урезал на {н}%': 'dana dipangkas {н}%',
   'Комиссия внутри площадки = 0': 'Komisi di dalam platform = 0',
   'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'Gold Anda masih aktif {дней} hari lagi. Anda bisa pindah ke Silver setelah berakhir.',
+  'Ролик загружен и обрабатывается, это займёт пару минут': 'Video terunggah dan sedang diproses. Ini butuh beberapa menit',
+  'Нет связи с хранилищем видео': 'Tidak bisa terhubung ke penyimpanan video',
+  'Не удалось обработать ролик': 'Video tidak dapat diproses',
 });

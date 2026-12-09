@@ -3518,4 +3518,7 @@ CW.словарь('fi', {
   'фонд урезал на {н}%': 'rahasto leikkasi {н}%',
   'Комиссия внутри площадки = 0': 'Palkkio alustan sisällä = 0',
   'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'Gold on voimassa vielä {дней} päivää. Voit vaihtaa Silveriin, kun se päättyy.',
+  'Ролик загружен и обрабатывается, это займёт пару минут': 'Video ladattu ja käsitellään. Tämä kestää pari minuuttia',
+  'Нет связи с хранилищем видео': 'Ei yhteyttä videotallennukseen',
+  'Не удалось обработать ролик': 'Videon käsittely epäonnistui',
 });

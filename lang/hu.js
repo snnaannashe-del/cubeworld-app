@@ -3518,4 +3518,7 @@ CW.словарь('hu', {
   'фонд урезал на {н}%': 'az alap {н}%-kal csökkentette',
   'Комиссия внутри площадки = 0': 'Jutalék a platformon belül = 0',
   'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'A Gold még {дней} napig érvényes. Ha lejár, átválthat Silverre.',
+  'Ролик загружен и обрабатывается, это займёт пару минут': 'A videó feltöltve, feldolgozás alatt. Ez pár percig tart',
+  'Нет связи с хранилищем видео': 'Nincs kapcsolat a videótárhellyel',
+  'Не удалось обработать ролик': 'Nem sikerült feldolgozni a videót',
 });

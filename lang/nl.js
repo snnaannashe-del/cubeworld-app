@@ -3518,4 +3518,7 @@ CW.словарь('nl', {
   'фонд урезал на {н}%': 'het fonds kortte {н}% af',
   'Комиссия внутри площадки = 0': 'Commissie binnen het platform = 0',
   'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'Je Gold loopt nog {дней} dagen. Je kunt naar Silver overstappen als het afloopt.',
+  'Ролик загружен и обрабатывается, это займёт пару минут': 'Video geüpload en wordt verwerkt. Dit duurt een paar minuten',
+  'Нет связи с хранилищем видео': 'Geen verbinding met de videoopslag',
+  'Не удалось обработать ролик': 'Video kon niet worden verwerkt',
 });

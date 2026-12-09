@@ -3715,4 +3715,7 @@ CW.словарь('en', {
   'У одного продавца за сутки можно купить на {предел} CUBE. Сегодня осталось {осталось}': 'You can spend up to {предел} CUBE with one seller per day. Left today: {осталось}',
   'Комиссия внутри площадки = 0': 'Commission inside the platform = 0',
   'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'Your Gold plan is active for {дней} more days. You can switch to Silver when it ends.',
+  'Ролик загружен и обрабатывается, это займёт пару минут': 'Video uploaded and processing. This takes a couple of minutes',
+  'Нет связи с хранилищем видео': 'Can\'t reach the video storage',
+  'Не удалось обработать ролик': 'Couldn\'t process the video',
 });
