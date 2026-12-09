@@ -30,8 +30,9 @@
 
    ── Слова отдельно от действий ─────────────────────────────────────
    Добавить язык — значит добавить набор слов, а не трогать действия.
-   Сейчас слов шестнадцать языков; местные выговоры (Канада, Мексика,
-   залив, Индия) берут слова своего основного языка.
+   Сейчас слова есть у всех 33 языков программы; местные выговоры
+   (Британия, Канада, Австралия, Мексика, Бразилия) берут слова своего
+   основного языка.
    ═══════════════════════════════════════════════════════════════════════ */
 (function (окно, документ) {
   'use strict';
@@ -45,30 +46,53 @@
      «Español (Latinoamérica)» для него разные языки — в Мексике по
      испанскому из Испании слова узнаются заметно хуже.
      ═════════════════════════════════════════════════════════════════════ */
+  /* v=964 · Анни: «везде ли по 33 языка». Список речи теперь тот же,
+     что выбор языка программы (shared/lang.js), строка в строку и в том
+     же порядке: [код речи, имя, слова, флаг, код программы]. Было
+     двадцать строк, и у одиннадцати языков программы своей строки речи
+     не было вовсе — их слушали по-английски.
+
+     Индийский английский, канадский французский и арабский залива
+     выбыли вместе с прежним списком; у кого они были выбраны, тот
+     переезжает на соседний язык (СТАРЫЕ_РЕЧИ ниже), а не на русский. */
   var ЯЗЫКИ = [
-    ['ru-RU', 'Русский', 'ru'],
-    ['en-US', 'English', 'en'],
-    ['en-IN', 'English (India)', 'en'],
-    ['uk-UA', 'Українська', 'uk'],
-    ['de-DE', 'Deutsch', 'de'],
-    ['fr-FR', 'Français', 'fr'],
-    ['fr-CA', 'Français (Canada)', 'fr'],
-    ['es-ES', 'Español', 'es'],
-    ['es-MX', 'Español (Latinoamérica)', 'es'],
-    ['it-IT', 'Italiano', 'it'],
-    ['pt-PT', 'Português', 'pt'],
-    ['pl-PL', 'Polski', 'pl'],
-    ['tr-TR', 'Türkçe', 'tr'],
-    ['ar-SA', 'العربية', 'ar'],
-    ['ar-AE', 'العربية (الخليج)', 'ar'],
-    ['vi-VN', 'Tiếng Việt', 'vi'],
-    ['zh-CN', '中文', 'zh'],
-    ['ja-JP', '日本語', 'ja'],
-    ['ko-KR', '한국어', 'ko'],
-    ['hi-IN', 'हिन्दी', 'hi']
+    ['en-US', 'English (US)',         'en',  '🇺🇸', 'en-US'],
+    ['en-GB', 'English (UK)',         'en',  '🇬🇧', 'en-GB'],
+    ['en-CA', 'English (Canada)',     'en',  '🇨🇦', 'en-CA'],
+    ['en-AU', 'English (Australia)',  'en',  '🇦🇺', 'en-AU'],
+    ['ru-RU', 'Русский',              'ru',  '🇷🇺', 'ru'],
+    ['uk-UA', 'Українська',           'uk',  '🇺🇦', 'uk'],
+    ['de-DE', 'Deutsch',              'de',  '🇩🇪', 'de'],
+    ['fr-FR', 'Français',             'fr',  '🇫🇷', 'fr'],
+    ['es-ES', 'Español (España)',     'es',  '🇪🇸', 'es'],
+    ['es-MX', 'Español (México)',     'es',  '🇲🇽', 'es-MX'],
+    ['pt-PT', 'Português (Portugal)', 'pt',  '🇵🇹', 'pt'],
+    ['pt-BR', 'Português (Brasil)',   'pt',  '🇧🇷', 'pt-BR'],
+    ['it-IT', 'Italiano',             'it',  '🇮🇹', 'it'],
+    ['nl-NL', 'Nederlands',           'nl',  '🇳🇱', 'nl'],
+    ['pl-PL', 'Polski',               'pl',  '🇵🇱', 'pl'],
+    ['cs-CZ', 'Čeština',              'cs',  '🇨🇿', 'cs'],
+    ['hu-HU', 'Magyar',               'hu',  '🇭🇺', 'hu'],
+    ['ro-RO', 'Română',               'ro',  '🇷🇴', 'ro'],
+    ['bg-BG', 'Български',            'bg',  '🇧🇬', 'bg'],
+    ['el-GR', 'Ελληνικά',             'el',  '🇬🇷', 'el'],
+    ['sv-SE', 'Svenska',              'sv',  '🇸🇪', 'sv'],
+    ['nb-NO', 'Norsk',                'nb',  '🇳🇴', 'nb'],
+    ['da-DK', 'Dansk',                'da',  '🇩🇰', 'da'],
+    ['fi-FI', 'Suomi',                'fi',  '🇫🇮', 'fi'],
+    ['tr-TR', 'Türkçe',               'tr',  '🇹🇷', 'tr'],
+    ['ar-SA', 'العربية',               'ar',  '🇸🇦', 'ar'],
+    ['hi-IN', 'हिन्दी',                  'hi',  '🇮🇳', 'hi'],
+    ['vi-VN', 'Tiếng Việt',           'vi',  '🇻🇳', 'vi'],
+    ['id-ID', 'Bahasa Indonesia',     'id',  '🇮🇩', 'id'],
+    ['zh-CN', '中文（简体）',           'zh',  '🇨🇳', 'zh-Hans'],
+    ['zh-TW', '中文（繁體）',           'zht', '🇹🇼', 'zh-Hant'],
+    ['ko-KR', '한국어',                 'ko',  '🇰🇷', 'ko'],
+    ['ja-JP', '日本語',                 'ja',  '🇯🇵', 'ja']
   ];
+  var СТАРЫЕ_РЕЧИ = { 'en-IN': 'en-US', 'fr-CA': 'fr-FR', 'ar-AE': 'ar-SA' };
   CW.голос = {};
-  CW.голос.ЯЗЫКИ = ЯЗЫКИ.map(function (я) { return { код: я[0], имя: я[1] }; });
+  CW.голос.ЯЗЫКИ = ЯЗЫКИ.map(function (я) { return { код: я[0], имя: я[1], флаг: я[3] }; });
 
   function известен(код) {
     for (var i = 0; i < ЯЗЫКИ.length; i++) if (ЯЗЫКИ[i][0] === код) return true;
@@ -136,22 +160,16 @@
      en-US → en-US, de → de-DE, zh-Hans → zh-CN. Выбрал человек сам —
      его выбор сильнее, он лежит в своём ключе и ничем не перетирается.
 
-     Слова команд написаны на шестнадцати языках из тридцати трёх. У
-     остальных одиннадцати (чешский, шведский, норвежский, датский,
-     финский, индонезийский, греческий, болгарский, румынский,
-     венгерский, нидерландский) пары нет, и слушаем английский, а не
-     русский: чех прочтёт английскую команду и произнесёт её, русскую
-     кириллицу он не прочтёт вовсе. Русский остаётся только у русского
-     языка программы. */
+     v=964: слова основных команд есть у всех тридцати трёх языков
+     (у двенадцати последних — в таблице ЕЩЁ ниже), а у каждого языка
+     программы есть своя строка речи. Поэтому язык речи равен языку
+     программы строка в строку, без подмены английским. */
   function отЯзыкаПрограммы() {
-    var я = (CW.язык && CW.язык()) || 'ru';
-    if (я === 'ru') return 'ru-RU';
-    if (известен(я)) return я;                       /* en-US, es-MX, fr-CA */
+    var я = (CW.язык && CW.язык()) || 'en-US';
+    var i;
+    for (i = 0; i < ЯЗЫКИ.length; i++) if (ЯЗЫКИ[i][4] === я) return ЯЗЫКИ[i][0];
     var корень = String(я).split('-')[0];
-    if (корень === 'zh') return 'zh-CN';
-    for (var i = 0; i < ЯЗЫКИ.length; i++) {
-      if (ЯЗЫКИ[i][2] === корень) return ЯЗЫКИ[i][0];
-    }
+    for (i = 0; i < ЯЗЫКИ.length; i++) if (ЯЗЫКИ[i][2] === корень) return ЯЗЫКИ[i][0];
     return 'en-US';
   }
 
@@ -159,6 +177,7 @@
     if (код === undefined) {
       var свой = null;
       try { свой = CW.взять(ПАМЯТЬ); } catch (е) {}
+      if (свой && СТАРЫЕ_РЕЧИ[свой]) свой = СТАРЫЕ_РЕЧИ[свой];
       return (свой && известен(свой)) ? свой : отЯзыкаПрограммы();
     }
     if (!известен(код)) return;
@@ -366,10 +385,10 @@
       слова: { ru:['мой баланс','сколько у меня','сколько куб','баланс'], en:['my balance','how much do i have','balance'], uk:['баланс','скільки в мене'], de:['guthaben','kontostand'], fr:['solde','mon solde'], es:['saldo','mi saldo'], it:['saldo','il mio saldo'], pt:['saldo','meu saldo'], pl:['saldo','mój stan'], tr:['bakiye','bakiyem'], ar:['الرصيد','رصيدي'], vi:['số dư'], zh:['余额'], ja:['残高'], ko:['잔액'], hi:['बैलेंस'] },
       делать: function () { сказатьСчёт(); return ''; } },
     { к: 'themeDark', раздел: 'Управление', имя: 'Тёмная тема',
-      слова: { ru:['тёмн','темн','чёрн','черн','ночн'], en:['dark'], uk:['темн','чорн','нічн'], de:['dunkel','schwarz','nacht'], fr:['sombre','noir','nuit'], es:['oscuro','negro','noche'], it:['scuro','nero','notte'], pt:['escuro','preto','noite'], pl:['ciemn','czarn','noc'], tr:['koyu','siyah','gece'], ar:['داكن','أسود','ليلي'], vi:['tối','đen','ban đêm'], zh:['深色','黑色','夜间'], ja:['ダーク','黒','夜'], ko:['다크','검정','야간'], hi:['डार्क','काला','रात'] },
+      слова: { ru:['тёмн','темн','чёрн','черн','ночн'], en:['dark'], uk:['темн','чорн','нічн'], de:['dunkel','dunkl','schwarz','nacht','dunkles design'], fr:['sombre','noir','nuit'], es:['oscuro','negro','noche'], it:['scuro','nero','notte'], pt:['escuro','preto','noite'], pl:['ciemn','czarn','noc'], tr:['koyu','siyah','gece'], ar:['داكن','أسود','ليلي'], vi:['tối','đen','ban đêm'], zh:['深色','黑色','夜间'], ja:['ダーク','黒','夜'], ko:['다크','검정','야간'], hi:['डार्क','काला','रात'] },
       делать: function () { тема('тёмная'); return 'Тёмная тема'; } },
     { к: 'themeLight', раздел: 'Управление', имя: 'Светлая тема',
-      слова: { ru:['светл','бел','дневн'], en:['light'], uk:['світл','біл','денн'], de:['hell','weiß','tag'], fr:['clair','blanc','jour'], es:['claro','blanco','día'], it:['chiaro','bianco','giorno'], pt:['claro','branco','dia'], pl:['jasn','biał','dzień'], tr:['açık','beyaz','gündüz'], ar:['فاتح','أبيض','نهاري'], vi:['sáng','trắng','ban ngày'], zh:['浅色','白色','日间'], ja:['ライト','白','昼'], ko:['라이트','흰색','주간'], hi:['लाइट','सफेद','दिन'] },
+      слова: { ru:['светл','бел','дневн'], en:['light'], uk:['світл','біл','денн'], de:['hell','weiß','tag','helles design'], fr:['clair','blanc','jour'], es:['claro','blanco','día'], it:['chiaro','bianco','giorno'], pt:['claro','branco','dia'], pl:['jasn','biał','dzień'], tr:['açık','beyaz','gündüz'], ar:['فاتح','أبيض','نهاري'], vi:['sáng','trắng','ban ngày'], zh:['浅色','白色','日间'], ja:['ライト','白','昼'], ko:['라이트','흰색','주간'], hi:['लाइट','सफेद','दिन'] },
       делать: function () { тема('светлая'); return 'Светлая тема'; } },
     { к: 'close', раздел: 'Управление', имя: 'Закрыть окно',
       слова: { ru:['закрой','закрыть','отмена'], en:['close','dismiss'], uk:['закрий','закрит','скасуват'], de:['schließen','abbrechen'], fr:['fermer','annuler'], es:['cerrar','cancelar'], it:['chiudi','annulla'], pt:['fechar','cancelar'], pl:['zamknij','anuluj'], tr:['kapat','iptal'], ar:['إغلاق','أغلق','إلغاء'], vi:['đóng','hủy'], zh:['关闭','取消'], ja:['閉じる','キャンセル'], ko:['닫기','취소'], hi:['बंद','रद्द'] },
@@ -537,6 +556,57 @@
       делать: function () { CW.открыть('wallet-link'); return 'Открываю кошельки'; } }
   ];
 
+  /* ── СЛОВА ЕЩЁ ДВЕНАДЦАТИ ЯЗЫКОВ ── v=964 · Анни: «в голосовых
+     командах везде ли по 33 языка». Было шестнадцать языков слов, и
+     нидерландец, чех, венгр, румын, болгарин, грек, швед, норвежец,
+     датчанин, финн, индонезиец и Тайвань слушались по-английски.
+     Здесь их слова для основных команд — лежат отдельно, чтобы не
+     растягивать строки таблицы выше ещё на треть. Ключ zht —
+     традиционные иероглифы (Тайвань): там другие знаки, и упрощённые
+     распознавание zh-TW не вернёт. */
+  var ЕЩЁ = {
+    feed:      { nl:['feed','nieuws','startpagina'], cs:['feed','novinky','zprávy'], hu:['hírfolyam','hírek','főoldal'], ro:['flux','noutăți','știri'], bg:['поток','новини','начало'], el:['ροή','ειδήσεις','αρχική'], sv:['flöde','nyheter','startsida'], nb:['feed','nyheter','forside'], da:['feed','nyheder','forside'], fi:['syöte','uutiset','etusivu'], id:['beranda','berita','feed'], zht:['動態','資訊','首頁'] },
+    chat:      { nl:['chat','bericht'], cs:['chat','zpráv'], hu:['csevegés','üzenet','chat'], ro:['chat','mesaj','conversați'], bg:['чат','съобщени'], el:['συνομιλ','μηνύμα','chat'], sv:['chatt','meddelande'], nb:['chat','melding'], da:['chat','besked'], fi:['chat','viesti','keskustelu'], id:['obrolan','pesan','chat'], zht:['聊天','訊息'] },
+    groups:    { nl:['groep','community'], cs:['skupin','komunit'], hu:['csoport','közösség'], ro:['grup','comunitat'], bg:['груп','общност'], el:['ομάδ','κοινότητ'], sv:['grupp','gemenskap'], nb:['grupp','fellesskap'], da:['grupp','fællesskab'], fi:['ryhm','yhteisö'], id:['grup','komunitas'], zht:['群組','社群'] },
+    signals:   { nl:['signaal','signalen'], cs:['signál'], hu:['jelzés','szignál'], ro:['semnal'], bg:['сигнал'], el:['σήμα','σήματα'], sv:['signal'], nb:['signal'], da:['signal'], fi:['signaali'], id:['sinyal'], zht:['訊號','信號'] },
+    market:    { nl:['markt','winkel','product'], cs:['trh','obchod','zboží'], hu:['piac','bolt','termék'], ro:['piață','magazin','produs'], bg:['пазар','магазин','стока'], el:['αγορά','κατάστημα','προϊόν'], sv:['marknad','butik','vara'], nb:['marked','butikk','vare'], da:['marked','butik','vare'], fi:['kauppa','markkina','tuote'], id:['pasar','toko','produk'], zht:['市場','商店','商品'] },
+    earn:      { nl:['verdien','beloning','inkomen'], cs:['vydělat','odměn','příjem'], hu:['pénzkeres','kereset','jutalom','bevétel'], ro:['câștig','recompens','venit'], bg:['печел','награ','доход'], el:['κέρδ','ανταμοιβ','έσοδα'], sv:['tjäna','belöning','inkomst'], nb:['tjen','belønning','inntekt'], da:['tjen','belønning','indkomst'], fi:['ansaitse','palkkio','tulot'], id:['hasilkan','hadiah','pendapatan'], zht:['賺錢','獎勵','收入'] },
+    wallet:    { nl:['portemonnee','wallet','rekening'], cs:['peněženk','účet'], hu:['pénztárca','tárca','számla'], ro:['portofel','cont'], bg:['портфейл','сметка'], el:['πορτοφόλι','λογαριασμ'], sv:['plånbok','konto'], nb:['lommebok','konto'], da:['tegnebog','pung','konto'], fi:['lompakko','tili'], id:['dompet','akun'], zht:['錢包','帳戶'] },
+    analytics: { nl:['analyse','statistiek'], cs:['analytik','statistik'], hu:['analitika','statisztik'], ro:['analiz','statistic'], bg:['анализ','статистик'], el:['ανάλυσ','στατιστικ'], sv:['analys','statistik'], nb:['analyse','statistikk'], da:['analyse','statistik'], fi:['analytiikka','tilasto'], id:['analitik','statistik'], zht:['分析','統計'] },
+    refs:      { nl:['uitnodig','doorverwijz'], cs:['pozvánk','doporučen'], hu:['meghívó','ajánl'], ro:['invitați','recomandăr'], bg:['покан','препоръ'], el:['πρόσκλησ','παραπομπ'], sv:['inbjudan','värvning'], nb:['invitasjon','verving'], da:['invitation','henvisning'], fi:['kutsu','suosittel'], id:['undangan','referal'], zht:['邀請','推薦'] },
+    exit:      { nl:['naar de wereld','kubus verlaten'], cs:['do světa','opustit kostku'], hu:['a világba','kilépés a kockából'], ro:['în lume','ieși din cub'], bg:['към света','излез от куба'], el:['στον κόσμο','βγες από τον κύβο'], sv:['till världen','lämna kuben'], nb:['til verden','forlat kuben'], da:['til verden','forlad kuben'], fi:['maailmaan','poistu kuutiosta'], id:['ke dunia','keluar kubus'], zht:['回到世界','離開方塊'] },
+    profile:   { nl:['mijn profiel','profiel'], cs:['můj profil','profil'], hu:['profilom','profil'], ro:['profilul meu','profil'], bg:['моят профил','профил'], el:['το προφίλ μου','προφίλ'], sv:['min profil','profil'], nb:['min profil','profil'], da:['min profil','profil'], fi:['oma profiili','profiili'], id:['profil saya','profil'], zht:['我的資料','個人資料'] },
+    favorites: { nl:['favoriet','opgeslagen'], cs:['oblíben','uložen'], hu:['kedvenc','mentett'], ro:['favorit','salvat'], bg:['любим','запазен'], el:['αγαπημέν','αποθηκευμέν'], sv:['favorit','sparad'], nb:['favoritt','lagret'], da:['favorit','gemt'], fi:['suosik','tallenne'], id:['favorit','tersimpan'], zht:['收藏','已儲存'] },
+    notifs:    { nl:['melding','notificatie','belletje'], cs:['oznámen','upozorněn','zvonek'], hu:['értesítés','csengő'], ro:['notificăr','clopoțel'], bg:['известия','звънче'], el:['ειδοποιήσ','καμπανάκι'], sv:['avisering','notis','klocka'], nb:['varsl','bjelle'], da:['notifikation','meddelelse','klokke'], fi:['ilmoitu','kello'], id:['notifikasi','lonceng'], zht:['通知','鈴鐺'] },
+    search:    { nl:['zoek','vind'], cs:['hledat','hledej','najdi'], hu:['keres','találd'], ro:['caut','căutare','găsește'], bg:['търс','намери'], el:['αναζήτησ','βρες','ψάξε'], sv:['sök','hitta'], nb:['søk','finn'], da:['søg','find'], fi:['hae','haku','etsi'], id:['cari','pencarian','temukan'], zht:['搜尋','查找'] },
+    look:      { nl:['uiterlijk','thema','weergave'], cs:['vzhled','motiv'], hu:['megjelenés','téma'], ro:['aspect','temă'], bg:['облик','тема','външен вид'], el:['εμφάνισ','θέμα'], sv:['utseende','tema'], nb:['utseende','tema'], da:['udseende','tema'], fi:['ulkoasu','teema'], id:['tampilan','tema'], zht:['外觀','主題'] },
+    universe:  { nl:['universum','mijn kubussen'], cs:['vesmír','moje kostky'], hu:['univerzum','kockáim'], ro:['univers','cuburile mele'], bg:['вселена','моите кубове'], el:['σύμπαν','οι κύβοι μου'], sv:['universum','mina kuber'], nb:['univers','mine kuber'], da:['univers','mine kuber'], fi:['universumi','kuutioni'], id:['alam semesta','kubus saya'], zht:['宇宙','我的方塊'] },
+    games:     { nl:['spel','game'], cs:['hra','hry'], hu:['játék'], ro:['joc','jocuri'], bg:['игр'], el:['παιχνίδ'], sv:['spel'], nb:['spill'], da:['spil'], fi:['peli','pelit'], id:['permainan','game'], zht:['遊戲'] },
+    keyshop:   { nl:['sleutel kopen','sleutelwinkel','sleutels'], cs:['koupit klíč','obchod s klíči','klíče'], hu:['kulcs vásárlás','kulcsbolt','kulcsok'], ro:['cumpără cheie','magazin de chei','chei'], bg:['купи ключ','магазин за ключове','ключове'], el:['αγορά κλειδιού','κλειδιά'], sv:['köp nyckel','nyckelbutik','nycklar'], nb:['kjøp nøkkel','nøkkelbutikk','nøkler'], da:['køb nøgle','nøglebutik','nøgler'], fi:['osta avain','avainkauppa','avaimet'], id:['beli kunci','toko kunci','kunci'], zht:['買鑰匙','鑰匙商店','鑰匙'] },
+    premium:   { nl:['premium'], cs:['premium'], hu:['prémium','premium'], ro:['premium'], bg:['премиум'], el:['premium','πρίμιουμ'], sv:['premium'], nb:['premium'], da:['premium'], fi:['premium'], id:['premium'], zht:['高級會員'] },
+    help:      { nl:['wat kun je','commando','help'], cs:['co umíš','příkaz','pomoc'], hu:['mit tudsz','parancs','segítség'], ro:['ce știi','comenzi','ajutor'], bg:['какво можеш','команди','помощ'], el:['τι μπορείς','εντολές','βοήθεια'], sv:['vad kan du','kommando','hjälp'], nb:['hva kan du','kommando','hjelp'], da:['hvad kan du','kommando','hjælp'], fi:['mitä osaat','komennot','apua','ohje'], id:['apa yang bisa','perintah','bantuan'], zht:['你會什麼','命令','幫助'] },
+    createCube:  { nl:['kubus maken','nieuwe kubus'], cs:['vytvořit kostk','nová kostk'], hu:['kocka létrehozása','új kocka'], ro:['creează cub','cub nou'], bg:['създай куб','нов куб'], el:['δημιούργησε κύβο','νέος κύβος'], sv:['skapa kub','ny kub'], nb:['lag kube','ny kube'], da:['opret kube','ny kube'], fi:['luo kuutio','uusi kuutio'], id:['buat kubus','kubus baru'], zht:['建立方塊','新方塊'] },
+    createGroup: { nl:['groep maken','nieuwe groep'], cs:['vytvořit skupin','nová skupin'], hu:['csoport létrehozása','új csoport'], ro:['creează grup','grup nou'], bg:['създай група','нова група'], el:['δημιούργησε ομάδα','νέα ομάδα'], sv:['skapa grupp','ny grupp'], nb:['lag gruppe','ny gruppe'], da:['opret gruppe','ny gruppe'], fi:['luo ryhmä','uusi ryhmä'], id:['buat grup','grup baru'], zht:['建立群組','新群組'] },
+    createPost:  { nl:['post maken','nieuw bericht','publiceren'], cs:['vytvořit příspěvek','nový příspěvek','publikovat'], hu:['bejegyzés létrehozása','új bejegyzés','közzététel'], ro:['creează postare','postare nouă','publică'], bg:['създай публикация','нова публикация','публикувай'], el:['νέα ανάρτηση','δημοσίευσ'], sv:['skapa inlägg','nytt inlägg','publicera'], nb:['nytt innlegg','lag innlegg','publiser'], da:['nyt opslag','opret opslag','udgiv'], fi:['uusi julkaisu','luo julkaisu','julkaise'], id:['buat postingan','postingan baru','terbitkan'], zht:['發文','新貼文','發佈'] },
+    newChat:     { nl:['nieuwe chat'], cs:['nový chat'], hu:['új csevegés','új chat'], ro:['chat nou','conversație nouă'], bg:['нов чат'], el:['νέα συνομιλία'], sv:['ny chatt'], nb:['ny chat'], da:['ny chat'], fi:['uusi chat','uusi keskustelu'], id:['obrolan baru','chat baru'], zht:['新聊天'] },
+    newSignal:   { nl:['nieuw signaal'], cs:['nový signál'], hu:['új jelzés'], ro:['semnal nou'], bg:['нов сигнал'], el:['νέο σήμα'], sv:['ny signal'], nb:['nytt signal'], da:['nyt signal'], fi:['uusi signaali'], id:['sinyal baru'], zht:['新訊號'] },
+    sell:        { nl:['verkopen','verkoop'], cs:['prodat','prodej'], hu:['eladás','elad'], ro:['vinde','vânzare'], bg:['продай','продажба'], el:['πούλα','πώληση'], sv:['sälj'], nb:['selg'], da:['sælg'], fi:['myy','myynti'], id:['jual'], zht:['出售','賣'] },
+    stream:      { nl:['live gaan','livestream','uitzend'], cs:['vysílání','živě','stream'], hu:['élő adás','közvetítés','stream'], ro:['live','transmisiun','stream'], bg:['излъчване','на живо','стрийм'], el:['ζωντανά','μετάδοσ','stream'], sv:['sänd','direkt','livestream'], nb:['direkte','sending','stream'], da:['live','udsendelse','stream'], fi:['lähetys','suora','striimi'], id:['siaran','langsung','live'], zht:['直播','開播'] },
+    balance:     { nl:['saldo','mijn saldo'], cs:['zůstatek','kolik mám'], hu:['egyenleg'], ro:['sold','soldul meu'], bg:['баланс','колко имам'], el:['υπόλοιπο'], sv:['saldo'], nb:['saldo'], da:['saldo'], fi:['saldo'], id:['saldo'], zht:['餘額'] },
+    themeDark:   { nl:['donker','zwart','nacht'], cs:['tmav','černý','noční','tmavý motiv'], hu:['sötét','fekete','éjszakai'], ro:['întunecat','negru','noapte','temă întunecată'], bg:['тъмн','тъмен','черн','нощ','тъмна тема'], el:['σκούρ','μαύρ','νυχτερ'], sv:['mörk','svart','natt','mörkt tema','mörk tema'], nb:['mørk','svart','natt','mørkt tema','mørk tema'], da:['mørk','sort','nat','mørkt tema','mørk tema'], fi:['tumma','musta','yö','tumma teema'], id:['gelap','hitam','malam'], zht:['深色','黑色','夜間'] },
+    themeLight:  { nl:['licht','wit','dag'], cs:['světl','bíl','denní','světlý motiv'], hu:['világos','fehér','nappali'], ro:['lumin','deschis','alb','temă luminoasă'], bg:['светл','бял','дневн','светла тема'], el:['ανοιχτ','λευκ','ημέρ','ανοιχτό θέμα'], sv:['ljus','vit','dag','ljust tema','ljus tema'], nb:['lys','hvit','dag','lyst tema','lys tema'], da:['lys','hvid','dag','lyst tema','lys tema'], fi:['vaalea','valkoinen','päivä','vaalea teema'], id:['terang','putih','siang'], zht:['淺色','白色','日間'] },
+    close:       { nl:['sluit','annuleer'], cs:['zavři','zavřít','zrušit'], hu:['bezár','mégse'], ro:['închide','anulează'], bg:['затвори','отказ'], el:['κλείσ','ακύρωσ'], sv:['stäng','avbryt'], nb:['lukk','avbryt'], da:['luk','annuller'], fi:['sulje','peruuta'], id:['tutup','batal'], zht:['關閉','取消'] },
+    back:        { nl:['terug'], cs:['zpět'], hu:['vissza'], ro:['înapoi'], bg:['назад'], el:['πίσω'], sv:['tillbaka'], nb:['tilbake'], da:['tilbage'], fi:['takaisin'], id:['kembali'], zht:['返回'] },
+    top:         { nl:['naar boven','naar het begin'], cs:['nahoru','na začátek'], hu:['felülre','az elejére','tetejére'], ro:['sus','la început'], bg:['нагоре','в началото'], el:['πάνω','στην αρχή'], sv:['till toppen','till början','högst upp'], nb:['til toppen','til starten'], da:['til toppen','til starten'], fi:['ylös','alkuun'], id:['ke atas','ke awal'], zht:['回到頂部'] },
+    logout:      { nl:['uitloggen','afmelden','sleutel wisselen'], cs:['odhlásit','změnit klíč'], hu:['kijelentkezés','kulcscsere'], ro:['deconectare','schimbă cheia'], bg:['излез от профила','смени ключа'], el:['αποσύνδεσ','αλλαγή κλειδιού'], sv:['logga ut','byt nyckel'], nb:['logg ut','bytt nøkkel'], da:['log ud','skift nøgle'], fi:['kirjaudu ulos','vaihda avain'], id:['keluar akun','ganti kunci'], zht:['登出','更換鑰匙'] },
+    stop:        { nl:['stop','genoeg','stil'], cs:['stop','dost','ticho'], hu:['állj','elég','csend'], ro:['stop','destul','taci'], bg:['стоп','стига','тихо'], el:['σταμάτα','αρκετά','σιωπή'], sv:['stopp','sluta','tyst'], nb:['stopp','nok','stille'], da:['stop','nok','stille'], fi:['seis','lopeta','hiljaa'], id:['berhenti','cukup','diam'], zht:['停','夠了','安靜'] }
+  };
+  КОМАНДЫ.forEach(function (к) {
+    var д = ЕЩЁ[к.к];
+    if (!д || !к.слова) return;
+    for (var я in д) if (Object.prototype.hasOwnProperty.call(д, я)) к.слова[я] = д[я];
+  });
+
   /* Другие куски добавляют свои команды сюда: игра, формы, персонаж.
      Слова у них русские и английские: своих слов для «вихря» и
      «хоровода» на тридцати трёх языках никто не писал. Но название
@@ -616,11 +686,17 @@
      КЛЮЧЕЙ, потому что в слове «вКЛЮЧИ» сидит «ключи». Начало слова
      команды должно совпасть с началом слова в сказанном; конец
      свободен, слова у нас записаны основами («лент», «оформлен»). */
+  var ИЕРОГЛИФ = /[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]/;
   function естьСловом(т, ф) {
     if (!ф) return false;
     var и = т.indexOf(ф);
     while (и >= 0) {
       if (и === 0 || т.charAt(и - 1) === ' ') return true;
+      /* v=964 · китайский и японский пишутся без пробелов: «打开钱包»
+         — это «открой» и «кошелёк» слитно, и «кошелёк» не стоял в
+         начале слова никогда. Перед иероглифом или каной граница слова
+         не нужна. */
+      if (ИЕРОГЛИФ.test(т.charAt(и - 1))) return true;
       и = т.indexOf(ф, и + 1);
     }
     return false;
