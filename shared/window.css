@@ -6675,6 +6675,12 @@ canvas.фл-клетка{
 .кр-кнопки{ display:flex; gap:8px; margin-top:12px; }
 .кр-кнопки .уст-кнопка{ flex:1; margin:0; }
 
+/* v=925 · Анни: «куб как у смайлов, немного увеличивается, как живой».
+   Дышит только куб на белой плашке: клетки кода стоят, скан не страдает. */
+.кр-квадрат .кр-куб{ transform-box:fill-box; transform-origin:center;
+  animation:смайл-пульс 1.8s ease-in-out infinite; }
+html[data-движение="нет"] .кр-квадрат .кр-куб{ animation:none; }
+@media (prefers-reduced-motion: reduce){ .кр-квадрат .кр-куб{ animation:none; } }
 .кр-имя{ text-align:center; font-weight:800; font-size:1.25rem; letter-spacing:.01em;
   margin:10px 0 2px; color:#fff; }
 .кр-имя b{ color:var(--синий, #3B9DFF); font-weight:800; }
