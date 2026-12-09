@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261209-961" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-962" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261209-961" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-962" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-961">
-<link rel="stylesheet" href="shared/style.css?v=20261209-961">
-<link rel="stylesheet" href="shared/window.css?v=20261209-961">
-<link rel="stylesheet" href="shared/account.css?v=20261209-961">
-<script src="shared/theme.js?v=20261209-961"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261209-961">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-962">
+<link rel="stylesheet" href="shared/style.css?v=20261209-962">
+<link rel="stylesheet" href="shared/window.css?v=20261209-962">
+<link rel="stylesheet" href="shared/account.css?v=20261209-962">
+<script src="shared/theme.js?v=20261209-962"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261209-962">
 <!--
   МАРКЕТПЛЕЙС.
 
@@ -451,21 +451,21 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261209-961"></script>
-<script src="shared/ui.js?v=20261209-961"></script>
-<script src="shared/смайлы.js?v=20261209-961"></script>
-<script src="shared/лица.js?v=20261209-961"></script>
-<script src="shared/эфир.js?v=20261209-961"></script>
-<script src="shared/icons.js?v=20261209-961"></script>
-<script src="shared/window.js?v=20261209-961"></script>
-<script src="shared/продавец.js?v=20261209-961"></script>
-<script src="shared/корзина.js?v=20261209-961"></script>
-<script src="shared/без-копий.js?v=20261209-961"></script>
-<script src="shared/time.js?v=20261209-961"></script>
-<script src="shared/auth.js?v=20261209-961"></script>
-<script src="shared/lang.js?v=20261209-961"></script>
-<script src="shared/account.js?v=20261209-961"></script>
-<script src="shared/shell.js?v=20261209-961"></script>
+<script src="shared/api.js?v=20261209-962"></script>
+<script src="shared/ui.js?v=20261209-962"></script>
+<script src="shared/смайлы.js?v=20261209-962"></script>
+<script src="shared/лица.js?v=20261209-962"></script>
+<script src="shared/эфир.js?v=20261209-962"></script>
+<script src="shared/icons.js?v=20261209-962"></script>
+<script src="shared/window.js?v=20261209-962"></script>
+<script src="shared/продавец.js?v=20261209-962"></script>
+<script src="shared/корзина.js?v=20261209-962"></script>
+<script src="shared/без-копий.js?v=20261209-962"></script>
+<script src="shared/time.js?v=20261209-962"></script>
+<script src="shared/auth.js?v=20261209-962"></script>
+<script src="shared/lang.js?v=20261209-962"></script>
+<script src="shared/account.js?v=20261209-962"></script>
+<script src="shared/shell.js?v=20261209-962"></script>
 <script>
 'use strict';
 
@@ -1023,7 +1023,9 @@ function покрышка(т, кот) {
   if (С.режим !== 'digital') {
     var первый = (т.media || [])[0];
     if (первый && первый.kind !== 'video') {
-      return '<img loading="lazy" alt="" src="' + CW.адрес + первый.url + '">';
+      /* v=962 · Карточка витрины - картинкой под карточку, не подлинником. */
+      return '<img loading="lazy" decoding="async" alt="" src="'
+           + CW.безопасно(CW.миниатюра ? CW.миниатюра(первый.url, 260) : CW.адрес + первый.url) + '">';
     }
   } else if (т.cover) {
     return '<img loading="lazy" alt="" src="' + CW.безопасно(CW.миниатюра ? CW.миниатюра(т.cover, 260) : CW.файл(т.cover)) + '">';
@@ -1186,7 +1188,7 @@ function нарисоватьСнимки(куда, т) {
       if (!м) return;
       С.снимок = и;
       var ролик = м.kind === 'video';
-      var адрес = CW.адрес + м.url;
+      var адрес = (!ролик && CW.миниатюра) ? CW.миниатюра(м.url, 560) : CW.адрес + м.url;
       /* Тот же вид - меняем только адрес: узел остаётся прежним, и
          браузер не создаёт картинку заново. Вид другой (был снимок,
          стал ролик) - тогда узел всё же меняем, иначе некуда. */
@@ -1200,6 +1202,8 @@ function нарисоватьСнимки(куда, т) {
         кадр = новый;
         смахивание(кадр);
       } else if (кадр.getAttribute('src') !== адрес) {
+        /* v=962 · Новый снимок тоже встаёт целиком, а не полосками. */
+        if (!ролик) кадр.classList.remove('cw-есть');
         кадр.setAttribute('src', адрес);
       }
       if (лента) {
@@ -1253,7 +1257,8 @@ function нарисоватьСнимки(куда, т) {
         var б = ок('button', 'снимочек' + (и === С.снимок ? ' тут' : ''));
         б.innerHTML = м.kind === 'video'
           ? '<video src="' + CW.адрес + м.url + '" muted></video>'
-          : '<img alt="" loading="lazy" src="' + CW.адрес + м.url + '">';
+          : '<img alt="" loading="lazy" decoding="async" src="'
+            + CW.безопасно(CW.миниатюра ? CW.миниатюра(м.url, 64) : CW.адрес + м.url) + '">';
         б.onclick = function () { поставить(и); };
         лента.appendChild(б);
       });

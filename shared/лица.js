@@ -278,16 +278,20 @@
 
   function ссылка(н, з) {
     if (!з) return '';
-    if (з.адрес && !смайлЛи(з.адрес)) return CW.файл ? CW.файл(з.адрес) : з.адрес;
+    /* v=962 · Лицу в кружке хватает картинки на 96 точек: через
+       уменьшалку она весит единицы килобайт, а Cloudflare держит её у
+       себя, и маленький сервер не отдаёт её каждому заново. */
+    var мал = function (а) { return CW.миниатюра ? CW.миниатюра(а, 96) : а; };
+    if (з.адрес && !смайлЛи(з.адрес)) return мал(CW.файл ? CW.файл(з.адрес) : з.адрес);
     var группа = н.charAt(0) === 'г' && н.charAt(1) === ':';
     var ид = группа ? н.slice(2) : н;
     if (группа) {
-      return (CW.адрес || '') + '/groups/' + encodeURIComponent(ид) + '/avatar'
-           + (з.вер ? '?v=' + encodeURIComponent(з.вер) : '');
+      return мал((CW.адрес || '') + '/groups/' + encodeURIComponent(ид) + '/avatar'
+           + (з.вер ? '?v=' + encodeURIComponent(з.вер) : ''));
     }
     if (з.вер) {
-      return (CW.адрес || '') + '/users/' + encodeURIComponent(ид)
-           + '/avatar?v=' + encodeURIComponent(з.вер);
+      return мал((CW.адрес || '') + '/users/' + encodeURIComponent(ид)
+           + '/avatar?v=' + encodeURIComponent(з.вер));
     }
     return '';
   }
@@ -618,7 +622,12 @@
       показать(прежнее(узел), false);
       узел.appendChild(и);
     };
-    и.onerror = function () { /* остаётся значок — законный вид */ };
+    и.onerror = function () {
+      /* v=962 · Не отдала уменьшалка - один раз берём подлинник. */
+      var п = CW.подлинник && !и.__подлинник ? CW.подлинник(и.src) : '';
+      if (п) { и.__подлинник = true; и.src = п; }
+      /* иначе остаётся значок — законный вид */
+    };
     и.src = куда;
     /* Картинка уже в памяти браузера — ставим её тем же кадром, без
        мигания значком. Это и есть «лицо не прыгает». */
@@ -641,7 +650,11 @@
       стояло.dataset.откуда = куда;
       стояло.removeAttribute('data-грузим');
     };
-    и.onerror = function () { стояло.removeAttribute('data-грузим'); };
+    и.onerror = function () {
+      var п = CW.подлинник && !и.__подлинник ? CW.подлинник(и.src) : '';
+      if (п) { и.__подлинник = true; и.src = п; return; }
+      стояло.removeAttribute('data-грузим');
+    };
     и.src = куда;
   }
 
