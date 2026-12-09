@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261209-967" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-968" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261209-967" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-968" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-967">
-<link rel="stylesheet" href="shared/style.css?v=20261209-967">
-<link rel="stylesheet" href="shared/window.css?v=20261209-967">
-<link rel="stylesheet" href="shared/account.css?v=20261209-967">
-<script src="shared/theme.js?v=20261209-967"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261209-967">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-968">
+<link rel="stylesheet" href="shared/style.css?v=20261209-968">
+<link rel="stylesheet" href="shared/window.css?v=20261209-968">
+<link rel="stylesheet" href="shared/account.css?v=20261209-968">
+<script src="shared/theme.js?v=20261209-968"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261209-968">
 <!--
   ЛЕНТА.
 
@@ -689,6 +689,9 @@
 .пусто-лента .слово{ font-size:1.0333rem; font-weight:600;
   color:rgba(255,255,255,.9); }
 .пусто-лента.грузим .слово{ visibility:hidden; }
+/* v=968 · Анна: «при первом входе мигает что-то перед стартом». Это был
+   значок камеры на полсекунды, пока лента грузится. Пока грузим - просто тьма. */
+.пусто-лента.грузим .знак{ visibility:hidden; }
 .пусто-лента.сбой .знак{ color:var(--красный); }
 /* Кнопка «Повторить» под красной карточкой. Вид взят у общей кнопки
    программы (.кнопка в shared/style.css), только заметнее: на чёрном
@@ -740,20 +743,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261209-967"></script>
-<script src="shared/ui.js?v=20261209-967"></script>
-<script src="shared/смайлы.js?v=20261209-967"></script>
-<script src="shared/лица.js?v=20261209-967"></script>
-<script src="shared/эфир.js?v=20261209-967"></script>
-<script src="shared/icons.js?v=20261209-967"></script>
-<script src="shared/window.js?v=20261209-967"></script>
-<script src="shared/без-копий.js?v=20261209-967"></script>
-<script src="shared/time.js?v=20261209-967"></script>
-<script src="shared/auth.js?v=20261209-967"></script>
-<script src="shared/lang.js?v=20261209-967"></script>
-<script src="shared/account.js?v=20261209-967"></script>
-<script src="shared/shell.js?v=20261209-967"></script>
-<script src="shared/shelf.js?v=20261209-967"></script>
+<script src="shared/api.js?v=20261209-968"></script>
+<script src="shared/ui.js?v=20261209-968"></script>
+<script src="shared/смайлы.js?v=20261209-968"></script>
+<script src="shared/лица.js?v=20261209-968"></script>
+<script src="shared/эфир.js?v=20261209-968"></script>
+<script src="shared/icons.js?v=20261209-968"></script>
+<script src="shared/window.js?v=20261209-968"></script>
+<script src="shared/без-копий.js?v=20261209-968"></script>
+<script src="shared/time.js?v=20261209-968"></script>
+<script src="shared/auth.js?v=20261209-968"></script>
+<script src="shared/lang.js?v=20261209-968"></script>
+<script src="shared/account.js?v=20261209-968"></script>
+<script src="shared/shell.js?v=20261209-968"></script>
+<script src="shared/shelf.js?v=20261209-968"></script>
 <script>
 'use strict';
 
@@ -2624,7 +2627,9 @@ function оживить(в) {
      его целиком - а перечитывание это всегда чёрный кадр.
      Теперь первые два раза только перематываем на то же место: декодер
      просыпается, а картинка не пропадает. Перечитываем лишь на третий. */
-  if (было <= 2) {
+  /* v=968 · Перечитывание больше не делаем вовсе: на айфоне это всегда
+     чёрный кадр и прыжок. Только толчок на месте, до трёх раз. */
+  if (true) {
     try { в.currentTime = Math.max(0, где - 0.001); } catch (е) {}
     var пп = в.play();
     if (пп && пп.catch) пп.catch(function () {});
@@ -2645,6 +2650,27 @@ function оживить(в) {
   } catch (е) {}
 }
 
+/* ── РОЛИК БЕЗ ПЛЕЙЛИСТА: СПРОСИТЬ, НЕ ГОТОВ ЛИ ОН В STREAM. v=968 ──
+   Bunny перекодирует ролик за несколько минут после загрузки. Если
+   за это время сервер перезапустился, запись так и оставалась без
+   плейлиста. Теперь, когда такой ролик открыли, сервер один раз
+   спрашивает Bunny и, если готово, ставит плейлист - со следующего
+   входа ролик идёт лёгкий. Один вопрос на запись за вход. */
+var ПОТОКСПРОСИЛИ = {};
+function потокСпросить(кадр) {
+  try {
+    var в = кадр.querySelector('video');
+    var н = кадр.dataset.номер;
+    if (!в || !н || ПОТОКСПРОСИЛИ[н] || в.getAttribute('data-плейлист')) return;
+    if (!в.getAttribute('data-ссылка')) return;
+    ПОТОКСПРОСИЛИ[н] = 1;
+    setTimeout(function () {
+      CW.спросить('/upload/stream_check?post_id=' + encodeURIComponent(н), { тихо: true })
+        .catch(function () {});
+    }, 1500);
+  } catch (е) {}
+}
+
 function встал(кадр) {
   var номер = кадр.dataset.номер;
   С.текущий = номер;
@@ -2653,6 +2679,7 @@ function встал(кадр) {
   готовить(кадр);
   дальниеОсвободить(кадр);
   сторожЗавести(кадр);
+  потокСпросить(кадр);
   погретьРазговор(номер);
   var ролик = кадр.querySelector('video');
   if (ролик) {
