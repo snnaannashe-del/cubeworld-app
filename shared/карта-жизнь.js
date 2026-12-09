@@ -941,6 +941,7 @@
       function(e){ if(e.key === 'Enter') спросить(); });
     if(el('mp-mic')) el('mp-mic').onclick = function(){
       /* v=913 · cwVoiceToggle нигде нет: микрофон - общий голос CW.голос. */
+      if(window.CW && CW.разбудитьРечь) CW.разбудитьРечь();   /* v=930 · в самом нажатии */
       if(window.CW && CW.нужен) CW.нужен('shared/голос.js').then(function(){
         if(CW.голос && CW.голос.переключить) CW.голос.переключить();
         подвязать();
