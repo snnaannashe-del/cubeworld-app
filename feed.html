@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261209-957" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-959" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261209-957" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-959" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-957">
-<link rel="stylesheet" href="shared/style.css?v=20261209-957">
-<link rel="stylesheet" href="shared/window.css?v=20261209-957">
-<link rel="stylesheet" href="shared/account.css?v=20261209-957">
-<script src="shared/theme.js?v=20261209-957"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261209-957">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-959">
+<link rel="stylesheet" href="shared/style.css?v=20261209-959">
+<link rel="stylesheet" href="shared/window.css?v=20261209-959">
+<link rel="stylesheet" href="shared/account.css?v=20261209-959">
+<script src="shared/theme.js?v=20261209-959"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261209-959">
 <!--
   ЛЕНТА.
 
@@ -740,20 +740,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261209-957"></script>
-<script src="shared/ui.js?v=20261209-957"></script>
-<script src="shared/смайлы.js?v=20261209-957"></script>
-<script src="shared/лица.js?v=20261209-957"></script>
-<script src="shared/эфир.js?v=20261209-957"></script>
-<script src="shared/icons.js?v=20261209-957"></script>
-<script src="shared/window.js?v=20261209-957"></script>
-<script src="shared/без-копий.js?v=20261209-957"></script>
-<script src="shared/time.js?v=20261209-957"></script>
-<script src="shared/auth.js?v=20261209-957"></script>
-<script src="shared/lang.js?v=20261209-957"></script>
-<script src="shared/account.js?v=20261209-957"></script>
-<script src="shared/shell.js?v=20261209-957"></script>
-<script src="shared/shelf.js?v=20261209-957"></script>
+<script src="shared/api.js?v=20261209-959"></script>
+<script src="shared/ui.js?v=20261209-959"></script>
+<script src="shared/смайлы.js?v=20261209-959"></script>
+<script src="shared/лица.js?v=20261209-959"></script>
+<script src="shared/эфир.js?v=20261209-959"></script>
+<script src="shared/icons.js?v=20261209-959"></script>
+<script src="shared/window.js?v=20261209-959"></script>
+<script src="shared/без-копий.js?v=20261209-959"></script>
+<script src="shared/time.js?v=20261209-959"></script>
+<script src="shared/auth.js?v=20261209-959"></script>
+<script src="shared/lang.js?v=20261209-959"></script>
+<script src="shared/account.js?v=20261209-959"></script>
+<script src="shared/shell.js?v=20261209-959"></script>
+<script src="shared/shelf.js?v=20261209-959"></script>
 <script>
 'use strict';
 
@@ -2190,12 +2190,16 @@ function готовить(кадр) {
   }
 
   var фон = кадр.querySelector('[data-фон]');
-  if (фон) фон.style.backgroundImage = 'url("' + CW.файл(фон.dataset.фон) + '")';
+  /* v=959 · Подложка всё равно размыта: ей хватает 64 точек, а не
+     подлинника в 4,7 МБ. Сам снимок - шириной в экран (CW.миниатюра). */
+  if (фон) фон.style.backgroundImage = 'url("' + (CW.миниатюра
+      ? CW.миниатюра(фон.dataset.фон, 32) : CW.файл(фон.dataset.фон)) + '")';
 
   /* Снимков в кадре может быть несколько — у поста с альбомом.
      Берём все: иначе листнул вбок, а там пусто. */
   [].slice.call(кадр.querySelectorAll('img[data-ссылка]')).forEach(function (с) {
-    с.src = CW.файл(с.dataset.ссылка);
+    с.src = CW.миниатюра ? CW.миниатюра(с.dataset.ссылка, Math.max(360, окно_ширина()))
+                         : CW.файл(с.dataset.ссылка);
   });
 
   var ролик = кадр.querySelector('video');
@@ -2320,6 +2324,10 @@ function медиа(п) {
                    : ' data-ссылка="' + CW.безопасно(ссылка) + '"')
        + (заставка ? ' data-заставка="' + CW.безопасно(заставка) + '"' : '')
        + '></video>';
+}
+
+function окно_ширина() {
+  return Math.min(1200, window.innerWidth || document.documentElement.clientWidth || 400);
 }
 
 function постМедиа(п) {
