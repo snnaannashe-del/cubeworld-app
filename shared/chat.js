@@ -747,11 +747,15 @@
          начало ролика, и так при каждом входе в чат. */
       if (!кадр && CW.кадрМестный) кадр = CW.кадрМестный(адрес);
       if (!кадр && CW.кадрИзРолика) кадр = CW.кадрИзРолика(адрес, 300);
+      /* v=975 · Привью - обычная картинка поверх ролика, а не poster:
+         айфон на паузе рисовал чёрное даже при poster (записи Анны).
+         Картинка уходит, только когда ролик правда пошёл. */
       части += '<div class="вл-ролик' + (кадр ? ' скадром' : '') + '"><video src="'
              + CW.безопасно(кадр ? адрес : меткойВремени(адрес))
-             + '" controls preload="metadata" playsinline'
-             + (кадр ? ' poster="' + CW.безопасно(кадр) + '"' : '')
-             + '></video></div>';
+             + '" controls preload="metadata" playsinline></video>'
+             + (кадр ? '<img class="обложка-ролика" alt="" src="' + CW.безопасно(кадр) + '">'
+                     + '<span class="знак-пуска">' + CW.значок('играть') + '</span>' : '')
+             + '</div>';
     } else if (вид === 'circle' && адрес) {
       if (!кадр && CW.кадрМестный) кадр = CW.кадрМестный(адрес);
       if (!кадр && CW.кадрИзРолика) кадр = CW.кадрИзРолика(адрес, 190);
@@ -760,9 +764,8 @@
          поперёк лица. */
       части += '<div class="вл-кружок"><video src="'
              + CW.безопасно(кадр ? адрес : меткойВремени(адрес))
-             + '" preload="metadata" playsinline loop'
-             + (кадр ? ' poster="' + CW.безопасно(кадр) + '"' : '')
-             + '></video>'
+             + '" preload="metadata" playsinline loop></video>'
+             + (кадр ? '<img class="обложка-ролика" alt="" src="' + CW.безопасно(кадр) + '">' : '')
              + '<button type="button" class="пуск" title="' + CW.безопасно(Т('Играть')) + '">'
              + CW.значок('играть') + '</button></div>';
     } else if ((вид === 'audio' || вид === 'voice') && адрес) {
@@ -1323,26 +1326,48 @@
          ролик так и осталось бы трёх к четырём, и привью шириной в
          экран лежало бы в нём полоской. У кадра же размеры свои, и
          приходят они картинкой. */
-      var привью = ролик.getAttribute('poster') || '';
-      /* v=970 · Кадр от Cloudflare, показанный однажды, запоминаем
-         маленькой копией: со следующего входа он встаёт сразу. */
-      var сети = /^\/cdn-cgi\/media\//.test(привью);
-      if (привью && (!зналиР || сети)) {
-        var кар = new окно.Image();
-        кар.onload = function () {
-          if (!зналиР && !ролик.videoWidth) уточнитьФорму(гнездоР, кар.naturalWidth, кар.naturalHeight, адресР);
-          if (сети && CW.запомнитьКадр) CW.запомнитьКадр(адресР, кар);
+      /* v=975 · Привью - картинка поверх ролика (см. разметку). Её же
+         размеры дают форму, а кадр от Cloudflare запоминаем маленькой
+         копией: со следующего входа он встаёт сразу. */
+      var обл = гнездоР.querySelector('img.обложка-ролика');
+      if (обл) {
+        var сети = /^\/cdn-cgi\/media\//.test(обл.getAttribute('src') || '');
+        var приехала = function () {
+          if (!зналиР && !ролик.videoWidth) уточнитьФорму(гнездоР, обл.naturalWidth, обл.naturalHeight, адресР);
+          if (сети && CW.запомнитьКадр) CW.запомнитьКадр(адресР, обл);
         };
-        кар.src = привью;
+        if (обл.complete && обл.naturalWidth) приехала();
+        else обл.addEventListener('load', приехала);
+        обл.addEventListener('error', function () { гнездоР.classList.add('пошёл'); });
+        обл.onclick = function () { ролик.play().catch(function () {}); };
+        var знак = гнездоР.querySelector('.знак-пуска');
+        if (знак) знак.onclick = обл.onclick;
       }
+      снятьОбложкуНаХоду(ролик, гнездоР);
     }
     var кружок = п.querySelector('.вл-кружок video');
-    var привьюК = кружок && кружок.getAttribute('poster') || '';
-    if (кружок && /^\/cdn-cgi\/media\//.test(привьюК) && CW.запомнитьКадр) {
-      var карК = new окно.Image();
-      карК.onload = function () { CW.запомнитьКадр(кружок.getAttribute('src') || '', карК); };
-      карК.src = привьюК;
+    var облК = кружок && кружок.parentNode.querySelector('img.обложка-ролика');
+    if (облК) {
+      if (/^\/cdn-cgi\/media\//.test(облК.getAttribute('src') || '') && CW.запомнитьКадр) {
+        var помнитьК = function () { CW.запомнитьКадр(кружок.getAttribute('src') || '', облК); };
+        if (облК.complete && облК.naturalWidth) помнитьК(); else облК.addEventListener('load', помнитьК);
+      }
+      облК.addEventListener('error', function () { кружок.parentNode.classList.add('пошёл'); });
+      снятьОбложкуНаХоду(кружок, кружок.parentNode);
     }
+  }
+
+  /* Обложку снимаем, когда ролик правда показывает кадры: playing и
+     первый нарисованный кадр, где браузер это умеет. */
+  function снятьОбложкуНаХоду(ролик, гнездо) {
+    ролик.addEventListener('playing', function () {
+      var снято = false;
+      var снять = function () { if (снято) return; снято = true; гнездо.classList.add('пошёл'); };
+      if (typeof ролик.requestVideoFrameCallback === 'function') {
+        ролик.requestVideoFrameCallback(снять);
+        setTimeout(снять, 1500);
+      } else снять();
+    });
   }
 
   /* Окно просмотра возим по требованию: нужно оно одному нажатию из
