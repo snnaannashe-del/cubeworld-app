@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://cubeworld-backend-1.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://cubeworld-backend-1.onrender.com">
-<link rel="icon" href="icons/favicon.svg?v=20261209-968" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261209-969" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261209-968" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261209-969" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-968">
-<link rel="stylesheet" href="shared/style.css?v=20261209-968">
-<link rel="stylesheet" href="shared/window.css?v=20261209-968">
-<link rel="stylesheet" href="shared/account.css?v=20261209-968">
-<script src="shared/theme.js?v=20261209-968"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261209-968">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-969">
+<link rel="stylesheet" href="shared/style.css?v=20261209-969">
+<link rel="stylesheet" href="shared/window.css?v=20261209-969">
+<link rel="stylesheet" href="shared/account.css?v=20261209-969">
+<script src="shared/theme.js?v=20261209-969"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261209-969">
 <!--
   МАРКЕТПЛЕЙС.
 
@@ -451,21 +451,21 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261209-968"></script>
-<script src="shared/ui.js?v=20261209-968"></script>
-<script src="shared/смайлы.js?v=20261209-968"></script>
-<script src="shared/лица.js?v=20261209-968"></script>
-<script src="shared/эфир.js?v=20261209-968"></script>
-<script src="shared/icons.js?v=20261209-968"></script>
-<script src="shared/window.js?v=20261209-968"></script>
-<script src="shared/продавец.js?v=20261209-968"></script>
-<script src="shared/корзина.js?v=20261209-968"></script>
-<script src="shared/без-копий.js?v=20261209-968"></script>
-<script src="shared/time.js?v=20261209-968"></script>
-<script src="shared/auth.js?v=20261209-968"></script>
-<script src="shared/lang.js?v=20261209-968"></script>
-<script src="shared/account.js?v=20261209-968"></script>
-<script src="shared/shell.js?v=20261209-968"></script>
+<script src="shared/api.js?v=20261209-969"></script>
+<script src="shared/ui.js?v=20261209-969"></script>
+<script src="shared/смайлы.js?v=20261209-969"></script>
+<script src="shared/лица.js?v=20261209-969"></script>
+<script src="shared/эфир.js?v=20261209-969"></script>
+<script src="shared/icons.js?v=20261209-969"></script>
+<script src="shared/window.js?v=20261209-969"></script>
+<script src="shared/продавец.js?v=20261209-969"></script>
+<script src="shared/корзина.js?v=20261209-969"></script>
+<script src="shared/без-копий.js?v=20261209-969"></script>
+<script src="shared/time.js?v=20261209-969"></script>
+<script src="shared/auth.js?v=20261209-969"></script>
+<script src="shared/lang.js?v=20261209-969"></script>
+<script src="shared/account.js?v=20261209-969"></script>
+<script src="shared/shell.js?v=20261209-969"></script>
 <script>
 'use strict';
 
@@ -841,7 +841,7 @@ function заранееСоседей() {
         if (о && CW.запасПоложить) CW.запасПоложить(п, о);
       }).catch(function () {});
     });
-  }, 1500);
+  }, 0);
 }
 
 function собратьПуть() {
@@ -875,16 +875,20 @@ function запомнитьРазделы(д) {
    ответ - и прежде она рисовалась заново целиком, даже когда в ответе
    ровно то же самое. Все плитки рождались второй раз, и картинки на
    записи Анны пропадали и появлялись. Тот же самый список не трогаем. */
-var НАРИСОВАНО = '';
+var НАРИСОВАНО = '', НАРИСОВАННЫЙ = null;
 function нарисоватьСписок() {
   var слепок = '';
   try {
     слепок = JSON.stringify([С.режим, С.вид, С.под, С.ищем, С.кат,
       С.вид === 'cart' ? null : (С.вид === 'sold' || (С.вид === 'bought' && С.режим !== 'digital')) ? С.заказы : С.товары]);
   } catch (е) { слепок = ''; }
-  if (С.вид !== 'cart' && слепок && слепок === НАРИСОВАНО && списком.firstChild
-      && !списком.querySelector('.cw-ждём, .беда')) return;
+  /* v=968 · Пропускаем, только если на экране и сейчас стоит тот самый
+     список. Открытая карточка товара его заменяет, и «К витрине» в 966
+     не возвращала назад: список считался уже нарисованным. */
+  if (С.вид !== 'cart' && слепок && слепок === НАРИСОВАНО && НАРИСОВАННЫЙ
+      && списком.firstChild === НАРИСОВАННЫЙ) return;
   НАРИСОВАНО = С.вид === 'cart' ? '' : слепок;
+  НАРИСОВАННЫЙ = null;
   CW.гдеБыл(null);
   списком.innerHTML = '';
 
@@ -905,6 +909,7 @@ function нарисоватьСписок() {
   var сетка = ок('div', 'сетка' + (С.режим === 'digital' ? ' цифра' : ''));
   ряды.forEach(function (т) { сетка.appendChild(карта(т)); });
   списком.appendChild(сетка);
+  НАРИСОВАННЫЙ = сетка;
 }
 
 /* ── ПУСТАЯ ПОЛКА ──
