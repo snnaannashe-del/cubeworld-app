@@ -137,6 +137,22 @@
     });
   }
 
+  /* v=1001 · потолок и порядок уступок ставим ещё раз после обмена:
+     часть браузеров (Сафари) забывает sendEncodings, пока не договорились. */
+  function качествоДержать(пВидео) {
+    try {
+      var отпр = пВидео && пВидео.sender;
+      if (!отпр || !отпр.getParameters || !отпр.setParameters) return;
+      var пр = отпр.getParameters();
+      if (!пр.encodings || !пр.encodings.length) пр.encodings = [{}];
+      пр.encodings[0].maxBitrate = 4000000;
+      пр.encodings[0].maxFramerate = 30;
+      пр.degradationPreference = 'maintain-resolution';
+      var п = отпр.setParameters(пр);
+      if (п && п.catch) п.catch(function () {});
+    } catch (е) {}
+  }
+
   /* ══════════════════════════════════════════════════════════════════
      ВЕДУЩИЙ ОТДАЁТ ПОТОК
      ══════════════════════════════════════════════════════════════════ */
@@ -155,8 +171,23 @@
       var звук = поток.getAudioTracks ? поток.getAudioTracks()[0] : null;
       if (!видео && !звук) return false;
 
-      var пВидео = видео
-        ? пс.addTransceiver(видео, { direction: 'sendonly' }) : null;
+      /* ── КАЧЕСТВО У ЗРИТЕЛЯ КАК У КАМЕРЫ ВЕДУЩЕГО. v=1001 ──
+         Анна: «эфир с хорошего андроида, смотрю на айфоне 17 про макс, и
+         на айфоне картинка хуже, чем на андроиде, такого не может быть».
+         Дорожку отдавали посреднику без настроек: браузер сам решал,
+         сколько ей дать, начинал с малого и при первой заминке в сети
+         прежде всего снижал разрешение. Теперь просим потолок 4 Мбит/с
+         и 30 кадров, и при нехватке сети пусть лучше реже кадры, чем
+         мыло: degradationPreference = maintain-resolution. */
+      var пВидео = null;
+      if (видео) {
+        try {
+          пВидео = пс.addTransceiver(видео, { direction: 'sendonly',
+            sendEncodings: [{ maxBitrate: 4000000, maxFramerate: 30 }] });
+        } catch (е) {
+          пВидео = пс.addTransceiver(видео, { direction: 'sendonly' });
+        }
+      }
       var пЗвук = звук
         ? пс.addTransceiver(звук, { direction: 'sendonly' }) : null;
 
@@ -196,6 +227,7 @@
           ВЕЩАНИЕ.сессия = о.session || '';
           return пс.setRemoteDescription({ type: 'answer', sdp: о.sdp });
         })
+        .then(function () { качествоДержать(пВидео); })
         .then(function () { return true; })
         .catch(function (е) {
           вещатьХватит(эфир);

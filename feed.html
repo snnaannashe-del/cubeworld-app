@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261210-1000" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261210-1001" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261210-1000" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261210-1001" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1000">
-<link rel="stylesheet" href="shared/style.css?v=20261210-1000">
-<link rel="stylesheet" href="shared/window.css?v=20261210-1000">
-<link rel="stylesheet" href="shared/account.css?v=20261210-1000">
-<script src="shared/theme.js?v=20261210-1000"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261210-1000">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1001">
+<link rel="stylesheet" href="shared/style.css?v=20261210-1001">
+<link rel="stylesheet" href="shared/window.css?v=20261210-1001">
+<link rel="stylesheet" href="shared/account.css?v=20261210-1001">
+<script src="shared/theme.js?v=20261210-1001"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261210-1001">
 <!--
   ЛЕНТА.
 
@@ -544,20 +544,30 @@
    сверху и говорит то же самое. */
 .полоса.под-эфиром .эф-слайд .эфк-верх{ display:none; }
 
-/* ── СТРОКА «В ЭФИРЕ · глаз · сердце» СТОИТ НА МЕСТЕ. v=1000 ──
-   Анна: «строчка уезжает, надо закрепить при свайпе вниз-вверх»
-   (выбрала: стоит на месте). Прежде у каждого кадра была своя строка,
-   и при смахивании она уезжала вместе с кадром. Теперь строка одна, в
-   столбе поверх полосы, и не листается; числа в ней — того эфира, что
-   сейчас на экране. В открытом эфире она поднимается над его чатом,
-   чтобы не лечь на строку ввода. */
+/* ── НИЖНЕЙ СТРОКИ «В ЭФИРЕ · глаз · сердце» НЕТ. v=1001 ──
+   Анна: «глаз дублируется, он есть вверху; сердца у нас нет, мы его
+   убрали; а где LIVE — просто поднять красную точку наверх, как у нас
+   везде». Строку убрали совсем (и её класс .эф-строка совпадал с
+   классом строки имени в шапке эфира — оттого шапка у зрителя и
+   разъехалась). Красная точка горит у имени: и на снимке, и в эфире. */
 .эф-слайд .эфк-низ{ display:none !important; }
-.эф-строка{
-  position:absolute; left:14px; bottom:calc(96px + var(--низ-край)); z-index:30;
-  display:flex; align-items:center; gap:10px; pointer-events:none;
-  text-shadow:0 1px 3px rgba(0,0,0,.75);
+.эф-слайд .эфк-имя-ряд{ display:flex; align-items:center; gap:6px; min-width:0; }
+.эф-слайд .эфк-точка{
+  flex:0 0 auto; width:8px; height:8px; border-radius:50%;
+  background:#e8264a; box-shadow:0 0 0 3px rgba(232,38,74,.25);
 }
-.эф-строка[hidden]{ display:none; }
+/* ── ПОСЛЕ КРЕСТИКА — ПУСТАЯ ЧЁРНАЯ СТРАНИЦА. v=1001 ──
+   Анна: «когда я вышел, в меню стрим тут просто чёрный экран должен
+   быть, как пустая страница, и при перезагрузке там иконка запускает
+   ленту стримов заново». */
+.полоса.закрыт{ background:#000; }
+.полоса.закрыт > *{ visibility:hidden; }
+/* ── ЛЕЖАЧЕЕ ВИДЕО НА СТОЯЧЕМ ЭКРАНЕ ВПИСЫВАЕМ. v=1001 ──
+   Ведущий с ноутбука шлёт кадр лёжа (16:9). «Заполнить» (cover) на
+   телефоне вырезало из него середину и растягивало: картинка крупная,
+   кубы огромные. Когда стороны кадра и экрана разные, показываем
+   кадр целиком (contain), с полями сверху и снизу. */
+.эф-слой .эф-кадр video.поперёк{ object-fit:contain !important; }
 .стрим{
   display:flex; flex-direction:column; gap:10px; width:100%;
   padding:12px; border-radius:16px; cursor:pointer; text-align:start;
@@ -807,20 +817,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261210-1000"></script>
-<script src="shared/ui.js?v=20261210-1000"></script>
-<script src="shared/смайлы.js?v=20261210-1000"></script>
-<script src="shared/лица.js?v=20261210-1000"></script>
-<script src="shared/эфир.js?v=20261210-1000"></script>
-<script src="shared/icons.js?v=20261210-1000"></script>
-<script src="shared/window.js?v=20261210-1000"></script>
-<script src="shared/без-копий.js?v=20261210-1000"></script>
-<script src="shared/time.js?v=20261210-1000"></script>
-<script src="shared/auth.js?v=20261210-1000"></script>
-<script src="shared/lang.js?v=20261210-1000"></script>
-<script src="shared/account.js?v=20261210-1000"></script>
-<script src="shared/shell.js?v=20261210-1000"></script>
-<script src="shared/shelf.js?v=20261210-1000"></script>
+<script src="shared/api.js?v=20261210-1001"></script>
+<script src="shared/ui.js?v=20261210-1001"></script>
+<script src="shared/смайлы.js?v=20261210-1001"></script>
+<script src="shared/лица.js?v=20261210-1001"></script>
+<script src="shared/эфир.js?v=20261210-1001"></script>
+<script src="shared/icons.js?v=20261210-1001"></script>
+<script src="shared/window.js?v=20261210-1001"></script>
+<script src="shared/без-копий.js?v=20261210-1001"></script>
+<script src="shared/time.js?v=20261210-1001"></script>
+<script src="shared/auth.js?v=20261210-1001"></script>
+<script src="shared/lang.js?v=20261210-1001"></script>
+<script src="shared/account.js?v=20261210-1001"></script>
+<script src="shared/shell.js?v=20261210-1001"></script>
+<script src="shared/shelf.js?v=20261210-1001"></script>
 <script>
 'use strict';
 
@@ -1151,15 +1161,7 @@ var полоса = сделать('div', 'полоса');
 var эфСлой = сделать('div', 'эф-слой');
 столб.appendChild(эфСлой);
 
-/* v=1000 · строка «В ЭФИРЕ · глаз · сердце» одна на всю вкладку «Стримы»
-   и не листается вместе с кадрами (см. .эф-строка в стилях). */
-var эфСтрока = сделать('div', 'эф-строка эфк-низ-общий');
-эфСтрока.hidden = true;
-эфСтрока.innerHTML = '<span class="эфк-метка"></span>'
-  + '<span class="эфк-счёт">' + CW.значок('глаз', 13) + '<span class="гл"></span></span>'
-  + '<span class="эфк-счёт">' + CW.значок('сердце', 13) + '<span class="ср"></span></span>';
-эфСтрока.querySelector('.эфк-метка').textContent = Т('В ЭФИРЕ');
-столб.appendChild(эфСтрока);
+
 
 /* Панель комментариев жила здесь и потому открывалась только из ленты.
    Теперь это общая модалка (modals/comments.js): те же комментарии
@@ -1544,31 +1546,8 @@ var ЭФИРЫ = [];
 var ЭФИРЫЧАСЫ = null;
 var ЭФИРЫТЯНЕМ = false;
 
-/* v=1000 · строка «В ЭФИРЕ» берёт числа того кадра, что на экране, и
-   в открытом эфире встаёт над его чатом (.эф-бок растёт с переписки). */
-var ЭФСТРОКАЧАСЫ = null;
-function эфирСтрокаОбновить() {
-  if (С.вкладка !== 'live') { эфСтрока.hidden = true; return; }
-  var узел = эфирПодРукой();
-  var ч = узел ? ЭФИРКАРТЫ[String(узел.dataset.ид)] : null;
-  if (!ч) { эфСтрока.hidden = true; return; }
-  эфСтрока.hidden = false;
-  эфСтрока.querySelector('.гл').textContent = ч.глазЧисло.textContent;
-  эфСтрока.querySelector('.ср').textContent = ч.сердЧисло.textContent;
-  var бок = эфСлой.querySelector('.эф-место:not(.ждёт) .эф-бок');
-  if (бок && бок.offsetHeight) {
-    var низСтолба = столб.getBoundingClientRect().bottom;
-    var верхБока = бок.getBoundingClientRect().top;
-    эфСтрока.style.bottom = Math.max(0, Math.round(низСтолба - верхБока + 8)) + 'px';
-  } else {
-    эфСтрока.style.bottom = '';
-  }
-}
-
 function эфирыЧасыСтоп() {
   if (ЭФИРЫЧАСЫ) { clearInterval(ЭФИРЫЧАСЫ); ЭФИРЫЧАСЫ = null; }
-  if (ЭФСТРОКАЧАСЫ) { clearInterval(ЭФСТРОКАЧАСЫ); ЭФСТРОКАЧАСЫ = null; }
-  try { эфСтрока.hidden = true; } catch (е) {}
   /* Кадры живут вместе со списком: ушли с вкладки - перестали их
      просить, и карточки забываем. Иначе по уходе остались бы часы,
      которые каждые три секунды тянут картинки для списка, которого
@@ -1582,12 +1561,12 @@ function эфирыТянуть(первый) {
   if (первый) {
     ЭФИРЫ = [];
     ЭФИРЗАКРЫТ = null;          /* v=1000 · «обновить» снимает запрет крестика */
+    полоса.classList.remove('закрыт');
     эфирВКадреСнять();
     полоса.innerHTML = '';
     полоса.appendChild(пустоеМесто(true));
     эфирыЧасыСтоп();
     ЭФИРЫЧАСЫ = setInterval(function () { эфирыТянуть(false); }, 10000);
-    ЭФСТРОКАЧАСЫ = setInterval(эфирСтрокаОбновить, 600);
   }
   if (ЭФИРЫТЯНЕМ) return;
   ЭФИРЫТЯНЕМ = true;
@@ -1648,7 +1627,6 @@ function эфирыПоказать() {
     эфирВКадреСнять();
     полоса.innerHTML = '';
     полоса.appendChild(пустоеМесто());
-    эфСтрока.hidden = true;
     return;
   }
 
@@ -1718,7 +1696,6 @@ function эфирыПоказать() {
 
   кадрыЭфировВести();
   эфирВКадреВести();
-  эфирСтрокаОбновить();
 }
 
 /* ══════════════════════════════════════════════════════════════════
@@ -1764,7 +1741,6 @@ function эфирПоказать(место) {
   место.classList.remove('ждёт');
   эфСлой.classList.add('есть');
   полоса.classList.add('под-эфиром');
-  эфирСтрокаОбновить();
 }
 
 function эфирМестоУбрать(м) {
@@ -1804,21 +1780,24 @@ function эфирВКадреВести() {
       эфСлой.classList.remove('листаем');
       эфирВКадреПоправить();
     }, 250);
-    эфирСтрокаОбновить();
-  }, { passive: true });
+    }, { passive: true });
   /* Видео в новом окне пошло — подменяем. playing не всплывает. */
   эфСлой.addEventListener('playing', function (е) {
     var м = е.target && е.target.closest ? е.target.closest('.эф-место') : null;
     if (м && ЭФИРВКАДРЕ && ЭФИРВКАДРЕ.место === м) эфирПоказать(м);
   }, true);
-  /* Нажатие на снимок закрытого эфира открывает его снова. */
-  полоса.addEventListener('click', function (е) {
-    if (С.вкладка !== 'live' || ЭФИРЗАКРЫТ == null) return;
-    var с = е.target && е.target.closest ? е.target.closest('.эф-слайд') : null;
-    if (!с) return;
-    ЭФИРЗАКРЫТ = null;
-    эфирВКадреПоправить();
-  });
+  /* v=1000 · лежачий кадр (ведущий с ноутбука) на стоячем экране
+     вписываем, а не режем. Размер видео известен после loadedmetadata и
+     меняется событием resize; оба не всплывают — ловим на погружении. */
+  function поперёк(е) {
+    var в = е.target;
+    if (!в || в.tagName !== 'VIDEO' || !в.videoWidth || !в.videoHeight) return;
+    var лёжа = в.videoWidth > в.videoHeight;
+    var экранСтоя = эфСлой.clientHeight > эфСлой.clientWidth;
+    в.classList.toggle('поперёк', лёжа === экранСтоя);
+  }
+  эфСлой.addEventListener('loadedmetadata', поперёк, true);
+  эфСлой.addEventListener('resize', поперёк, true);
   ЭФИРСМОТРЧАСЫ = true;
 }
 
@@ -1827,10 +1806,9 @@ function эфирВКадреПоправить() {
   var узел = эфирПодРукой();
   if (!узел) { эфирВКадреСнять(); return; }
   var ид = Number(узел.dataset.ид);
-  if (ЭФИРЗАКРЫТ != null) {
-    if (ЭФИРЗАКРЫТ === ид) { эфирВКадреСнять(); return; }
-    ЭФИРЗАКРЫТ = null;
-  }
+  /* v=1001 · после крестика вкладка пустая и чёрная, пока не нажмут
+     «обновить»: эфир не въезжает ни сам, ни от смахивания. */
+  if (ЭФИРЗАКРЫТ != null) { эфирВКадреСнять(); return; }
   /* Тот же эфир и его окно на месте — ничего не делаем. Окно могло
      пропасть само (упало, закрылось изнутри): тогда собираем заново. v=877. */
   if (ЭФИРВКАДРЕ && ЭФИРВКАДРЕ.ид === ид && ЭФИРВКАДРЕ.место
@@ -1858,6 +1836,7 @@ function эфирВКадреПоправить() {
     выйти: function () {
       ЭФИРЗАКРЫТ = ид;
       эфирВКадреСнять();
+      полоса.classList.add('закрыт');
     },
     кадр: (ч && ч.кадр && !ч.кадр.hidden) ? (ч.кадр.src || '') : ''
   });
@@ -1875,7 +1854,6 @@ function эфирВКадреСнять() {
   [].slice.call(полоса.querySelectorAll('.эф-слайд.занят')).forEach(function (с) {
     с.classList.remove('занят');
   });
-  try { эфирСтрокаОбновить(); } catch (е) {}
 }
 
 function эфирКарточку(э) {
@@ -1902,7 +1880,11 @@ function эфирКарточку(э) {
   var про = сделать('div', 'эфк-про');
   var имя = сделать('div', 'эфк-имя');
   var назв = сделать('div', 'эфк-назв');
-  про.appendChild(имя);
+  /* v=1001 · красная точка у имени, как в шапке эфира. */
+  var имяРяд = сделать('div', 'эфк-имя-ряд');
+  имяРяд.appendChild(имя);
+  имяРяд.appendChild(сделать('i', 'эфк-точка'));
+  про.appendChild(имяРяд);
   про.appendChild(назв);
   верх.appendChild(про);
   к.appendChild(верх);
@@ -2082,6 +2064,7 @@ function сменитьВкладку(имя) {
   var былоИсточник = источник(С.вкладка);
   С.вкладка = имя;
   try { localStorage.setItem('cw_feed_tab', имя); } catch (е) {}
+  полоса.classList.remove('закрыт');   /* v=1001 · пустота после крестика — только у «Стримов» */
   [].slice.call(рядВкладок.querySelectorAll('.вкладка')).forEach(function (б, и) {
     б.classList.toggle('тут', ВКЛАДКИ[и].имя === имя);
   });
