@@ -462,7 +462,10 @@
           var куча = document.createElement('div');
           куча.className = 'кучка своё черновики';
           узлы[0].parentNode.insertBefore(куча, узлы[0]);
-          узлы.forEach(function (у) { куча.appendChild(у); });
+          /* v=1053 · три и больше - слайдером, как настоящая кучка. */
+          var сл = CW.слайдерКучки ? CW.слайдерКучки(узлы) : null;
+          if (сл) { куча.classList.add('слайдером'); куча.appendChild(сл.узел); }
+          else узлы.forEach(function (у) { куча.appendChild(у); });
           try { куча.scrollIntoView({ block: 'end' }); } catch (е) {}
         } catch (е) {}
       }

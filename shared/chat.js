@@ -481,9 +481,43 @@
 
   /* Собрать узел кучки из готовых пузырей. Время у кучки одно, под
      всей пачкой: десять одинаковых «03:29» подряд - это шум. */
+  /* ── v=1053 · ТРИ И БОЛЬШЕ КАРТИНОК - ОДНОЙ ЛЕНТОЙ-СЛАЙДЕРОМ ──
+     Анна: «почему ты по два делаешь? ты не можешь делать слайдер из
+     таких квадратиков, если 5, 8 или 10?». Снимки и ролики пачки
+     встают в один ряд, который листается пальцем вбок, с отметкой
+     «2/8». Строки файлов, песни и места - под ним, как раньше. */
+  CW.слайдерКучки = function (узлы) {
+    var медиа = узлы.filter(function (у) {
+      return у && у.classList && !у.classList.contains('строкой');
+    });
+    if (медиа.length < 3) return null;
+    var с = э('div', 'кучка-слайдер');
+    var ряд = э('div', 'кучка-ряд');
+    медиа.forEach(function (у) { ряд.appendChild(у); });
+    var счёт = э('div', 'кучка-счёт');
+    var всего = медиа.length;
+    счёт.textContent = '1/' + всего;
+    ряд.addEventListener('scroll', function () {
+      var шаг = (медиа[0] && медиа[0].offsetWidth) ? медиа[0].offsetWidth + 4 : 164;
+      var н = Math.min(всего, Math.max(1, Math.round(ряд.scrollLeft / шаг) + 1));
+      if (ряд.scrollLeft + ряд.clientWidth >= ряд.scrollWidth - 2) н = всего;
+      счёт.textContent = н + '/' + всего;
+    }, { passive: true });
+    с.appendChild(ряд);
+    с.appendChild(счёт);
+    return { узел: с, медиа: медиа };
+  };
+
   CW.узелКучки = function (описания, узлы) {
     var к = э('div', 'кучка ' + (описания[0].своё ? 'своё' : 'чужое'));
-    узлы.forEach(function (у) { к.appendChild(у); });
+    var сл = CW.слайдерКучки(узлы);
+    if (сл) {
+      к.classList.add('слайдером');
+      к.appendChild(сл.узел);
+      узлы.forEach(function (у) { if (сл.медиа.indexOf(у) < 0) к.appendChild(у); });
+    } else {
+      узлы.forEach(function (у) { к.appendChild(у); });
+    }
     var час = э('div', 'кучка-время');
     час.textContent = описания[описания.length - 1].когда || '';
     к.appendChild(час);
@@ -827,7 +861,7 @@
       наОтмену: null,
       ход: function (текст) { if (надпись) надпись.textContent = текст || ''; },
       убрать: function () {
-        var куча = п.parentNode;
+        var куча = п.closest ? п.closest('.черновики') : п.parentNode;
         if (п.parentNode) п.parentNode.removeChild(п);
         /* Последний черновик ушёл из кучки - убираем и пустую кучку. */
         if (куча && куча.classList && куча.classList.contains('черновики')
