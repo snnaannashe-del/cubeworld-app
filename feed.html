@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261210-1011" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261210-1012" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261210-1011" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261210-1012" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1011">
-<link rel="stylesheet" href="shared/style.css?v=20261210-1011">
-<link rel="stylesheet" href="shared/window.css?v=20261210-1011">
-<link rel="stylesheet" href="shared/account.css?v=20261210-1011">
-<script src="shared/theme.js?v=20261210-1011"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261210-1011">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1012">
+<link rel="stylesheet" href="shared/style.css?v=20261210-1012">
+<link rel="stylesheet" href="shared/window.css?v=20261210-1012">
+<link rel="stylesheet" href="shared/account.css?v=20261210-1012">
+<script src="shared/theme.js?v=20261210-1012"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261210-1012">
 <!--
   ЛЕНТА.
 
@@ -596,9 +596,15 @@
 .эф-слайд .эфк-про{ flex:1 1 auto; display:flex; flex-direction:column; }
 .эф-слайд .эфк-имя{ font-size:12px; font-weight:600; }
 .эф-слайд .эфк-назв{ font-size:9.6px; }
-.эф-слайд .эфк-глаз{ display:inline-flex; align-items:center; gap:3px;
-  font-size:9px; color:#fff; margin-right:14px; }
-.эф-слайд .эфк-крест{ display:inline-flex; color:#fff; padding:4px; }
+.эф-слайд .эфк-глаз{ display:inline-flex; align-items:center; gap:4px;
+  font-size:9px; color:#fff; margin-right:0; }
+/* v=1012 · Анна: «от крестика отходит глаз по-разному». Глаз и крестик
+   кадра стоят точь-в-точь как в шапке окна: крестик 30 на 30 со
+   значком 20, глаз в пяти точках от него. Замерено на стенде. */
+.эф-слайд .эфк-крест{ display:inline-flex; align-items:center; justify-content:center;
+  color:#fff; padding:0; width:30px; height:30px; flex:0 0 30px; }
+.эф-слайд .эфк-крест svg{ width:20px; height:20px; }
+@media (min-width:901px){ .эф-слайд .эфк-верх{ gap:7px !important; } }
 .эф-слой.листаем .эф-шапка,
 .эф-слой .эф-место:not(:last-child) .эф-шапка,
 .эф-слой .эф-место.ждёт .эф-шапка{ visibility:hidden !important; }
@@ -635,7 +641,7 @@ html.эфир-в-ленте .вкладки{ visibility:hidden !important; }
    классом строки имени в шапке эфира — оттого шапка у зрителя и
    разъехалась). Красная точка горит у имени: и на снимке, и в эфире. */
 .эф-слайд .эфк-низ{ display:none !important; }
-.эф-слайд .эфк-имя-ряд{ display:flex; align-items:center; gap:6px; min-width:0; }
+.эф-слайд .эфк-имя-ряд{ display:flex; align-items:center; gap:7px; min-width:0; }
 .эф-слайд .эфк-точка{
   flex:0 0 auto; width:8px; height:8px; border-radius:50%;
   background:#e8264a; box-shadow:0 0 0 3px rgba(232,38,74,.25);
@@ -901,20 +907,20 @@ html.эфир-в-ленте .вкладки{ visibility:hidden !important; }
 </head>
 <body>
 
-<script src="shared/api.js?v=20261210-1011"></script>
-<script src="shared/ui.js?v=20261210-1011"></script>
-<script src="shared/смайлы.js?v=20261210-1011"></script>
-<script src="shared/лица.js?v=20261210-1011"></script>
-<script src="shared/эфир.js?v=20261210-1011"></script>
-<script src="shared/icons.js?v=20261210-1011"></script>
-<script src="shared/window.js?v=20261210-1011"></script>
-<script src="shared/без-копий.js?v=20261210-1011"></script>
-<script src="shared/time.js?v=20261210-1011"></script>
-<script src="shared/auth.js?v=20261210-1011"></script>
-<script src="shared/lang.js?v=20261210-1011"></script>
-<script src="shared/account.js?v=20261210-1011"></script>
-<script src="shared/shell.js?v=20261210-1011"></script>
-<script src="shared/shelf.js?v=20261210-1011"></script>
+<script src="shared/api.js?v=20261210-1012"></script>
+<script src="shared/ui.js?v=20261210-1012"></script>
+<script src="shared/смайлы.js?v=20261210-1012"></script>
+<script src="shared/лица.js?v=20261210-1012"></script>
+<script src="shared/эфир.js?v=20261210-1012"></script>
+<script src="shared/icons.js?v=20261210-1012"></script>
+<script src="shared/window.js?v=20261210-1012"></script>
+<script src="shared/без-копий.js?v=20261210-1012"></script>
+<script src="shared/time.js?v=20261210-1012"></script>
+<script src="shared/auth.js?v=20261210-1012"></script>
+<script src="shared/lang.js?v=20261210-1012"></script>
+<script src="shared/account.js?v=20261210-1012"></script>
+<script src="shared/shell.js?v=20261210-1012"></script>
+<script src="shared/shelf.js?v=20261210-1012"></script>
 <script>
 'use strict';
 
@@ -1918,9 +1924,69 @@ function эфирПодРукой() {
   return лучший;
 }
 
+/* ── СМАХНУТЬ МОЖНО С ЛЮБОГО МЕСТА ЭКРАНА. v=1012 ──
+   Анна: «лента может остаться на одном видео и больше не листается».
+
+   Окно эфира лежит над полосой отдельным слоем. Где у окна пусто,
+   палец проходит насквозь и листает полосу. А шапка, чат, поле,
+   смайлы, подарки и чаевые ловят касание сами, и полоса о нём не
+   знает: смахнул по нижней половине экрана — и ничего. С каждым
+   сообщением чат выше, и мёртвая зона растёт.
+
+   Теперь слой сам слушает смахивание. Если полоса за это касание не
+   сдвинулась (палец был на окне) и чат не прокрутился, листаем полосу
+   на соседний эфир сами. */
+function эфирСмахиваниеЗавести() {
+  var н = null;
+  function лента(т) { return т && т.closest ? т.closest('.эф-лента') : null; }
+  эфСлой.addEventListener('touchstart', function (е) {
+    н = null;
+    if (!е.touches || е.touches.length !== 1) return;
+    var т = е.target;
+    if (т && т.closest && т.closest('input, textarea, .эф-полка')) return;
+    var л = лента(т);
+    н = { x: е.touches[0].clientX, y: е.touches[0].clientY, когда: Date.now(),
+          полоса: полоса.scrollTop, лента: л, лентаБыло: л ? л.scrollTop : 0 };
+  }, { capture: true, passive: true });
+  эфСлой.addEventListener('touchcancel', function () { н = null; }, { capture: true, passive: true });
+  эфСлой.addEventListener('touchend', function (е) {
+    var было = н; н = null;
+    if (!было || !е.changedTouches || !е.changedTouches[0]) return;
+    var т = е.changedTouches[0];
+    var вверх = было.y - т.clientY, вбок = Math.abs(т.clientX - было.x);
+    if (Math.abs(вверх) < 50 || вбок > Math.abs(вверх) * 0.7) return;
+    if (Date.now() - было.когда > 900) return;
+    if (Math.abs(полоса.scrollTop - было.полоса) > 8) return;      /* полоса и так поехала */
+    if (было.лента && Math.abs(было.лента.scrollTop - было.лентаБыло) > 2) return;  /* листали чат */
+    эфирСоседний(вверх > 0 ? 1 : -1);
+  }, { capture: true, passive: true });
+}
+
+function эфирСоседний(куда) {
+  var слайды = [].slice.call(полоса.querySelectorAll('.эф-слайд'));
+  if (слайды.length < 2) return;
+  var сейчас = эфирПодРукой();
+  var i = слайды.indexOf(сейчас) + куда;
+  if (i < 0 || i >= слайды.length) return;
+  try { полоса.scrollTo({ top: слайды[i].offsetTop, behavior: 'smooth' }); }
+  catch (о) { полоса.scrollTop = слайды[i].offsetTop; }
+}
+
+/* Прокрутка встала между двумя кадрами (бывает на айфоне, если её
+   прервали) — доводим до ближайшего. */
+function эфирДовести() {
+  var сейчас = эфирПодРукой();
+  if (!сейчас) return;
+  if (Math.abs(полоса.scrollTop - сейчас.offsetTop) > 3) {
+    try { полоса.scrollTo({ top: сейчас.offsetTop, behavior: 'smooth' }); }
+    catch (о) { полоса.scrollTop = сейчас.offsetTop; }
+  }
+}
+
 function эфирВКадреВести() {
   эфирВКадреПоправить();
   if (ЭФИРСМОТРЧАСЫ) return;
+  эфирСмахиваниеЗавести();
   /* Решаем не на каждый шаг прокрутки, а после четверти секунды тишины:
      въезжать в каждый пролетающий кадр значило бы рвать соединения. */
   var ждём = null;
@@ -1929,6 +1995,7 @@ function эфирВКадреВести() {
     clearTimeout(ждём);
     ждём = setTimeout(function () {
       эфСлой.classList.remove('листаем');
+      эфирДовести();
       эфирВКадреПоправить();
     }, 200);
     }, { passive: true });
@@ -2005,8 +2072,27 @@ function эфирВКадреПоправить() {
     с.classList.remove('занят');
   });
 
+  /* v=1012 · Вернулись на эфир, чьё окно ещё стоит (смахнули к соседу
+     и сразу назад, пока сосед собирался). Прежде собиралось второе окно
+     того же эфира, а первое потом уходило и, уходя, закрывало общее
+     видео: картинка вставала на секунды, или лента «залипала». Теперь
+     то же окно просто остаётся. */
+  var стоит = [].slice.call(эфСлой.querySelectorAll('.эф-место:not(.ждёт)')).filter(function (м) {
+    return м.dataset.ид === String(ид) && м.querySelector('.ок-подложка');
+  })[0];
+  if (стоит) {
+    узел.classList.add('занят');
+    ЭФИРВКАДРЕ = { ид: ид, узел: узел, место: стоит };
+    [].slice.call(эфСлой.children).forEach(function (м) {
+      if (м !== стоит) эфирМестоУбрать(м);
+    });
+    эфирСоседиДержать(true);
+    return;
+  }
+
   var ч = ЭФИРКАРТЫ[String(ид)];
   var место = сделать('div', 'эф-место ждёт');
+  место.dataset.ид = String(ид);
   эфСлой.appendChild(место);
   узел.classList.add('занят');
   ЭФИРВКАДРЕ = { ид: ид, узел: узел, место: место };
