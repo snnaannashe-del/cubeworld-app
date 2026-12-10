@@ -174,6 +174,19 @@ CW.модаль('story', function (данные) {
       показ.alt = '';
     }
     показ.className = 'ст-показ';
+    /* v=1046 · Стоячий кадр заливает окно истории целиком, без чёрных
+       полос (Анна: «заливка должна быть 9:16 по всей»). Лежачий и
+       квадратный показываем целиком: обрезать их до 9:16 - потерять
+       половину снятого. */
+    var стоячий = function (ш, в) {
+      if (ш && в && в > ш) показ.classList.add('стоячий');
+    };
+    if (видео) показ.addEventListener('loadedmetadata', function () {
+      стоячий(показ.videoWidth, показ.videoHeight);
+    });
+    else показ.addEventListener('load', function () {
+      стоячий(показ.naturalWidth, показ.naturalHeight);
+    });
     показ.src = адрес;
     показ.onerror = function () {
       кадр.innerHTML = '<div class="ст-беда">' + CW.безопасно(Т('История не открылась:')) + ' '
