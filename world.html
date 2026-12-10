@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261210-1013" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261210-1014" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261210-1013" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261210-1014" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1013">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1014">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261210-1013">
-<link rel="stylesheet" href="shared/window.css?v=20261210-1013">
-<link rel="stylesheet" href="shared/account.css?v=20261210-1013">
-<script src="shared/theme.js?v=20261210-1013"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261210-1014">
+<link rel="stylesheet" href="shared/window.css?v=20261210-1014">
+<link rel="stylesheet" href="shared/account.css?v=20261210-1014">
+<script src="shared/theme.js?v=20261210-1014"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -523,22 +523,22 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261210-1013"></script>
-<script src="shared/ui.js?v=20261210-1013"></script>
-<script src="shared/смайлы.js?v=20261210-1013"></script>
-<script src="shared/лица.js?v=20261210-1013"></script>
-<script src="shared/эфир.js?v=20261210-1013"></script>
-<script src="shared/icons.js?v=20261210-1013"></script>
-<script src="shared/window.js?v=20261210-1013"></script>
-<script src="shared/без-копий.js?v=20261210-1013"></script>
-<script src="shared/time.js?v=20261210-1013"></script>
-<script src="shared/auth.js?v=20261210-1013"></script>
-<script src="shared/lang.js?v=20261210-1013"></script>
-<script src="shared/account.js?v=20261210-1013"></script>
-<script src="shared/формы.js?v=20261210-1013"></script>
-<script src="shared/мир3д.js?v=20261210-1013"></script>
-<script src="shared/игра.js?v=20261210-1013"></script>
-<script src="shared/персонаж.js?v=20261210-1013"></script>
+<script src="shared/api.js?v=20261210-1014"></script>
+<script src="shared/ui.js?v=20261210-1014"></script>
+<script src="shared/смайлы.js?v=20261210-1014"></script>
+<script src="shared/лица.js?v=20261210-1014"></script>
+<script src="shared/эфир.js?v=20261210-1014"></script>
+<script src="shared/icons.js?v=20261210-1014"></script>
+<script src="shared/window.js?v=20261210-1014"></script>
+<script src="shared/без-копий.js?v=20261210-1014"></script>
+<script src="shared/time.js?v=20261210-1014"></script>
+<script src="shared/auth.js?v=20261210-1014"></script>
+<script src="shared/lang.js?v=20261210-1014"></script>
+<script src="shared/account.js?v=20261210-1014"></script>
+<script src="shared/формы.js?v=20261210-1014"></script>
+<script src="shared/мир3д.js?v=20261210-1014"></script>
+<script src="shared/игра.js?v=20261210-1014"></script>
+<script src="shared/персонаж.js?v=20261210-1014"></script>
 <script>
 'use strict';
 
@@ -751,8 +751,8 @@ var СНИМОК = null, СНИМОКК = null, СНИМОККОГДА = 0, СН
 
    Числа рядом: 15 снимков в секунду против 60, и 720 точек в ширину
    против 880-1300. */
-var СНИМОК_ЧАСТО = 66;        /* не чаще, чем раз в 66 мс (15 в секунду) */
-var СНИМОК_ШИРЕ = 720;        /* шире эфиру всё равно не нужно */
+var СНИМОК_ЧАСТО = 33;        /* v=1014 · не реже кадров эфира (было 66) */
+var СНИМОК_ШИРЕ = 1080;       /* v=1014 · эфир с телефона теперь 1080 в ширину */
 
 CW.мирХолст = function () {
   if (!(РЕЖИМ3Д && CW.мир3д && CW.мир3д.живой())) return ХОЛСТ;
