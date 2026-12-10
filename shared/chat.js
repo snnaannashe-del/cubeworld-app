@@ -736,6 +736,9 @@
         е.preventDefault(); е.stopPropagation();
         итог.отменён = true;
         итог.убрать();
+        /* v=1049 · отмена срабатывает сразу, не дожидаясь, пока файл
+           доедет: следующий в пачке не ждёт отменённого. */
+        if (typeof итог.наОтмену === 'function') { try { итог.наОтмену(); } catch (ж) {} }
       });
       гнездо.appendChild(крест);
     }
@@ -772,9 +775,17 @@
     }
     var итог = {
       отменён: false,
+      узел: п,               /* v=1049 · пачку черновиков собираем в одну кучку */
+      наОтмену: null,
       ход: function (текст) { if (надпись) надпись.textContent = текст || ''; },
       убрать: function () {
+        var куча = п.parentNode;
         if (п.parentNode) п.parentNode.removeChild(п);
+        /* Последний черновик ушёл из кучки - убираем и пустую кучку. */
+        if (куча && куча.classList && куча.classList.contains('черновики')
+            && !куча.querySelector('.пузырь') && куча.parentNode) {
+          куча.parentNode.removeChild(куча);
+        }
         окно.setTimeout(function () { try { У.revokeObjectURL(адрес); } catch (е) {} }, 60000);
       }
     };

@@ -2209,3 +2209,5 @@ html[data-движение="нет"] ::view-transition-group(*){ animation-durat
   font:600 15px/34px system-ui,sans-serif; padding:0; cursor:pointer; pointer-events:auto;
 }
 .пузырь.черновик .вл-ролик .знак-пуска{ display:none; }
+/* v=1049 · пачка черновиков - одной кучкой, в клетках надпись мельче. */
+.кучка .пузырь .черновик-вес{ left:4px; top:4px; padding:1px 5px; font-size:9.5px; line-height:13px; }

@@ -1413,6 +1413,11 @@ textarea.вщ-строка{ resize:vertical; min-height:88px; line-height:1.5; }
   background:rgba(0,0,0,.55); color:#fff; font:500 11px/15px system-ui,sans-serif; white-space:nowrap;
 }
 .нп-ход .нп-вес:empty{ display:none; }
+/* v=1049 · окошко узкое: надпись мельче и по центру, чтобы влезала целиком. */
+.нп-ход .нп-вес{
+  left:50%; transform:translateX(-50%); padding:1px 4px;
+  font:600 8.5px/12px system-ui,sans-serif; letter-spacing:-.2px;
+}
 
 /* ── строки ввода ── */
 .нп-строка{
