@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261210-1014" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261210-1015" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261210-1014" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261210-1015" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1014">
-<link rel="stylesheet" href="shared/style.css?v=20261210-1014">
-<link rel="stylesheet" href="shared/window.css?v=20261210-1014">
-<link rel="stylesheet" href="shared/account.css?v=20261210-1014">
-<script src="shared/theme.js?v=20261210-1014"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261210-1014">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1015">
+<link rel="stylesheet" href="shared/style.css?v=20261210-1015">
+<link rel="stylesheet" href="shared/window.css?v=20261210-1015">
+<link rel="stylesheet" href="shared/account.css?v=20261210-1015">
+<script src="shared/theme.js?v=20261210-1015"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261210-1015">
 <!--
   ЛЕНТА.
 
@@ -907,20 +907,20 @@ html.эфир-в-ленте .вкладки{ visibility:hidden !important; }
 </head>
 <body>
 
-<script src="shared/api.js?v=20261210-1014"></script>
-<script src="shared/ui.js?v=20261210-1014"></script>
-<script src="shared/смайлы.js?v=20261210-1014"></script>
-<script src="shared/лица.js?v=20261210-1014"></script>
-<script src="shared/эфир.js?v=20261210-1014"></script>
-<script src="shared/icons.js?v=20261210-1014"></script>
-<script src="shared/window.js?v=20261210-1014"></script>
-<script src="shared/без-копий.js?v=20261210-1014"></script>
-<script src="shared/time.js?v=20261210-1014"></script>
-<script src="shared/auth.js?v=20261210-1014"></script>
-<script src="shared/lang.js?v=20261210-1014"></script>
-<script src="shared/account.js?v=20261210-1014"></script>
-<script src="shared/shell.js?v=20261210-1014"></script>
-<script src="shared/shelf.js?v=20261210-1014"></script>
+<script src="shared/api.js?v=20261210-1015"></script>
+<script src="shared/ui.js?v=20261210-1015"></script>
+<script src="shared/смайлы.js?v=20261210-1015"></script>
+<script src="shared/лица.js?v=20261210-1015"></script>
+<script src="shared/эфир.js?v=20261210-1015"></script>
+<script src="shared/icons.js?v=20261210-1015"></script>
+<script src="shared/window.js?v=20261210-1015"></script>
+<script src="shared/без-копий.js?v=20261210-1015"></script>
+<script src="shared/time.js?v=20261210-1015"></script>
+<script src="shared/auth.js?v=20261210-1015"></script>
+<script src="shared/lang.js?v=20261210-1015"></script>
+<script src="shared/account.js?v=20261210-1015"></script>
+<script src="shared/shell.js?v=20261210-1015"></script>
+<script src="shared/shelf.js?v=20261210-1015"></script>
 <script>
 'use strict';
 
@@ -1797,6 +1797,19 @@ function эфирыПоказать() {
     delete ЭФИРКАРТЫ[ид];
   });
 
+  /* v=1015 · Число эфиров поменялось — будим прокрутку полосы. Сафари
+     на айфоне не замечает, что полосе с одним кадром стало что листать,
+     пока её не перестроить; Анна: «после рефреша листается, сразу нет». */
+  var сколько = полоса.querySelectorAll('.эф-слайд').length;
+  if (эфирыПоказать.было !== сколько) {
+    эфирыПоказать.было = сколько;
+    var верх = полоса.scrollTop;
+    полоса.style.overflowY = 'hidden';
+    void полоса.offsetHeight;
+    полоса.style.overflowY = '';
+    полоса.scrollTop = верх;
+  }
+
   кадрыЭфировВести();
   эфирВКадреВести();
 }
@@ -1937,9 +1950,19 @@ function эфирПодРукой() {
    сдвинулась (палец был на окне) и чат не прокрутился, листаем полосу
    на соседний эфир сами. */
 function эфирСмахиваниеЗавести() {
+  /* v=1015 · Анна: «открываю второй эфир, он уже идёт, а лента не
+     листается». Пока эфир один, полосе листать нечего, и Сафари на
+     айфоне не заводит ей прокрутку. Пришёл второй — прокрутка у полосы
+     так и не просыпается, и палец по картинке ничего не делает. Поэтому
+     то же смахивание слушаем и на самой полосе: не сдвинулась она под
+     пальцем — листаем её сами. */
+  слушать(эфСлой);
+  слушать(полоса);
+}
+function слушать(где) {
   var н = null;
   function лента(т) { return т && т.closest ? т.closest('.эф-лента') : null; }
-  эфСлой.addEventListener('touchstart', function (е) {
+  где.addEventListener('touchstart', function (е) {
     н = null;
     if (!е.touches || е.touches.length !== 1) return;
     var т = е.target;
@@ -1948,8 +1971,8 @@ function эфирСмахиваниеЗавести() {
     н = { x: е.touches[0].clientX, y: е.touches[0].clientY, когда: Date.now(),
           полоса: полоса.scrollTop, лента: л, лентаБыло: л ? л.scrollTop : 0 };
   }, { capture: true, passive: true });
-  эфСлой.addEventListener('touchcancel', function () { н = null; }, { capture: true, passive: true });
-  эфСлой.addEventListener('touchend', function (е) {
+  где.addEventListener('touchcancel', function () { н = null; }, { capture: true, passive: true });
+  где.addEventListener('touchend', function (е) {
     var было = н; н = null;
     if (!было || !е.changedTouches || !е.changedTouches[0]) return;
     var т = е.changedTouches[0];
