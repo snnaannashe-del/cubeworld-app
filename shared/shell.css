@@ -2196,3 +2196,9 @@ html[data-движение="нет"] ::view-transition-group(*){ animation-durat
    пока не уехал. */
 .пузырь.черновик .вл-ролик{ position:relative; pointer-events:none; }
 .пузырь.черновик .вл-ролик video{ opacity:.82; }
+/* v=1040 · сколько уже ушло: «1.2 МБ / 3.4 МБ» */
+.пузырь .черновик-вес{
+  position:absolute; left:6px; top:6px; z-index:3; padding:2px 7px; border-radius:9px;
+  background:rgba(0,0,0,.55); color:#fff; font-size:11px; line-height:16px; white-space:nowrap;
+}
+.пузырь .черновик-вес:empty{ display:none; }

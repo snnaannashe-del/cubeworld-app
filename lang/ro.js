@@ -3520,6 +3520,7 @@ CW.словарь('ro', {
   'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'Gold este activ încă {дней} zile. Poți trece la Silver când se termină.',
   'Ролик загружен и обрабатывается, это займёт пару минут': 'Videoclip încărcat, se procesează. Durează câteva minute',
   'Публикуется…': 'Se publică…',
+  'Сжимаю…': 'Se comprimă…',
   'Ролик готовится, ещё несколько секунд…': 'Videoclipul se pregătește, încă câteva secunde…',
   'Ролик загружен, готовлю к показу…': 'Video încărcat, îl pregătesc…',
   'Ролик ещё дообрабатывается, в ленте заиграет через минуту': 'Videoclipul încă se procesează, va rula în flux într-un minut',

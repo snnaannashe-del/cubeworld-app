@@ -3520,6 +3520,7 @@ CW.словарь('tr', {
   'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'Gold planınız {дней} gün daha geçerli. Bittiğinde Silver’a geçebilirsiniz.',
   'Ролик загружен и обрабатывается, это займёт пару минут': 'Video yüklendi ve işleniyor. Birkaç dakika sürer',
   'Публикуется…': 'Yayınlanıyor…',
+  'Сжимаю…': 'Sıkıştırılıyor…',
   'Ролик готовится, ещё несколько секунд…': 'Video hazırlanıyor, birkaç saniye daha…',
   'Ролик загружен, готовлю к показу…': 'Video yüklendi, hazırlanıyor…',
   'Ролик ещё дообрабатывается, в ленте заиграет через минуту': 'Video hâlâ işleniyor, bir dakika içinde akışta oynayacak',

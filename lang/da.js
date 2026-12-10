@@ -3520,6 +3520,7 @@ CW.словарь('da', {
   'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'Du har Gold i {дней} dage endnu. Du kan skifte til Silver, når den udløber.',
   'Ролик загружен и обрабатывается, это займёт пару минут': 'Videoen er uploadet og behandles. Det tager et par minutter',
   'Публикуется…': 'Udgives…',
+  'Сжимаю…': 'Komprimerer…',
   'Ролик готовится, ещё несколько секунд…': 'Videoen gøres klar, et par sekunder mere…',
   'Ролик загружен, готовлю к показу…': 'Videoen er uploadet, gøres klar…',
   'Ролик ещё дообрабатывается, в ленте заиграет через минуту': 'Videoen behandles stadig, den afspilles i feedet om et minut',

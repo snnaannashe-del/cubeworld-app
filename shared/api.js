@@ -71,7 +71,7 @@
 
      На localhost число берём живое: там правки идут поминутно, и ждать
      выкладки, чтобы увидеть свою же правку, незачем. */
-  CW.сборка = '20261210-1039';
+  CW.сборка = '20261210-1040';
 
   CW.версия = (function () {
     var х = окно.location.hostname || '';
@@ -787,10 +787,205 @@
     });
   };
 
+  /* ══════════════════════════════════════════════════════════════════
+     РОЛИК УЖИМАЕМ НА ТЕЛЕФОНЕ, КАК TELEGRAM. v=1040
+     Анна (со снимками Telegram): там свежий ролик с камеры весит
+     полтора мегабайта и уходит сразу, а у нас десять секунд с айфона -
+     это 30-60 МБ 4K, и они едут минуты: сперва к серверу, потом
+     сервер везёт их в хранилище.
+
+     Что делаем. Ролик крутится в невидимом проигрывателе, кадры
+     рисуются на холст 720p, и холст вместе со звуком пишется заново
+     (MediaRecorder, mp4, ~2.5 Мбит/с). Идёт это вровень с самим
+     роликом: десять секунд ролика - десять секунд сжатия, а уходит
+     потом 3-4 МБ вместо 50.
+
+     Любая заминка - и уходит ПОДЛИННИК, как раньше: браузер не умеет
+     mp4, не дал звук, ролик длиннее полутора минут, телефон ушёл в
+     фон, сжатый вышел не легче. Ролик не должен пропасть из-за того,
+     что сжать не вышло.
+
+     Пока сжимаем, наПроцент(0, 0, 0, {сжатие: доля}) - окно пишет
+     «Сжимаю…», а потом обычные проценты загрузки. */
+  var РОЛИК_СЖИМАТЬ_ОТ = 6 * 1024 * 1024;
+  var РОЛИК_СТОРОНА = 1280;
+  var РОЛИК_ПОТОК = 2500000;
+  var РОЛИК_ДО_СЕК = 90;
+  function видРолика() {
+    var МР = окно.MediaRecorder;
+    if (!МР || !МР.isTypeSupported) return '';
+    var все = ['video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4;codecs=avc1', 'video/mp4'];
+    for (var i = 0; i < все.length; i++) if (МР.isTypeSupported(все[i])) return все[i];
+    return '';
+  }
+  /* Звук для сжатия. Айфон не даёт играть звук без нажатия, и ролик с
+     голосом нельзя было бы переписать. Поэтому один общий звуковой
+     узел будим ПЕРВЫМ ЖЕ касанием экрана, задолго до выбора ролика, а
+     сам звук берём из файла целиком (decodeAudioData) и ведём рядом с
+     беззвучным проигрывателем. */
+  var ЗВУК = null;
+  function звук() {
+    if (ЗВУК) return ЗВУК;
+    var АК = окно.AudioContext || окно.webkitAudioContext;
+    if (!АК) return null;
+    try { ЗВУК = new АК(); } catch (е) { ЗВУК = null; }
+    return ЗВУК;
+  }
+  (function () {
+    var разбудить = function () {
+      var а = звук();
+      if (а && а.state !== 'running' && а.resume) { try { а.resume(); } catch (е) {} }
+      if (а && а.state === 'running') {
+        ['touchend', 'click', 'keydown'].forEach(function (с) {
+          окно.removeEventListener(с, разбудить, true);
+        });
+      }
+    };
+    ['touchend', 'click', 'keydown'].forEach(function (с) {
+      окно.addEventListener(с, разбудить, true);
+    });
+  })();
+  function звукИзФайла(файл) {
+    var а = звук();
+    if (!а || !файл.arrayBuffer) return Promise.resolve(null);
+    return файл.arrayBuffer().then(function (байты) {
+      return new Promise(function (да) {
+        try {
+          var п = а.decodeAudioData(байты, function (б) { да(б); }, function () { да(null); });
+          if (п && п.then) п.then(да, function () { да(null); });
+        } catch (е) { да(null); }
+      });
+    }).catch(function () { return null; });
+  }
+
+  function лёгкийРолик(файл, наПроцент) {
+    var У = окно.URL || окно.webkitURL;
+    var вид = видРолика();
+    if (!файл || (файл.size || 0) < РОЛИК_СЖИМАТЬ_ОТ || !вид || !У
+        || !окно.HTMLCanvasElement || !HTMLCanvasElement.prototype.captureStream) {
+      return Promise.resolve(файл);
+    }
+    if (!звук()) return Promise.resolve(файл);
+    return звукИзФайла(файл).then(function (звукРолика) {
+      /* Звук не достали (нет дорожки, не разобрали, узел спит) - не
+         рискуем немым роликом: везём подлинник. */
+      if (!звукРолика || ЗВУК.state !== 'running') {
+        try { окно.console && окно.console.info('[ролик] как есть · звук: '
+          + (звукРолика ? 'узел спит' : 'не достали')); } catch (е) {}
+        return файл;
+      }
+      return сжать(файл, наПроцент, вид, звукРолика);
+    });
+  }
+
+  function сжать(файл, наПроцент, вид, звукРолика) {
+    var У = окно.URL || окно.webkitURL;
+    return new Promise(function (готово) {
+      var адрес, в, холст, кт, пис, голос = null, кусочки = [], всё = false, таймер = 0, шагИд = 0;
+      var начало = Date.now();
+      function конец(итог, почему) {
+        if (всё) return;
+        всё = true;
+        try { окно.clearTimeout(таймер); } catch (е) {}
+        try { if (шагИд) окно.cancelAnimationFrame(шагИд); } catch (е) {}
+        try { в.pause(); в.removeAttribute('src'); в.load(); в.remove(); } catch (е) {}
+        try { голос && голос.stop(); } catch (е) {}
+        try { У.revokeObjectURL(адрес); } catch (е) {}
+        try {
+          окно.console && окно.console.info('[ролик] ' + (итог === файл ? 'как есть' : 'ужат')
+            + ' · ' + Math.round(файл.size / 1024) + ' → ' + Math.round(итог.size / 1024) + ' КБ'
+            + ' · ' + Math.round((Date.now() - начало) / 100) / 10 + ' с' + (почему ? ' · ' + почему : ''));
+        } catch (е) {}
+        готово(итог);
+      }
+      function доля(д) {
+        if (typeof наПроцент !== 'function') return;
+        try { наПроцент(0, 0, 0, { сжатие: Math.max(0, Math.min(1, д)) }); } catch (е) {}
+      }
+      try {
+        адрес = У.createObjectURL(файл);
+        в = окно.document.createElement('video');
+        в.playsInline = true; в.setAttribute('playsinline', '');
+        в.preload = 'auto';
+        в.muted = true; в.setAttribute('muted', '');
+        в.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:-1';
+        окно.document.body.appendChild(в);
+      } catch (е) { return конец(файл, 'нет проигрывателя'); }
+      в.addEventListener('error', function () { конец(файл, 'ролик не открылся'); });
+      в.addEventListener('loadedmetadata', function () {
+        var сек = Number(в.duration), ш = в.videoWidth, вы = в.videoHeight;
+        if (!ш || !вы) return конец(файл, 'нет кадра');
+        if (!isFinite(сек) || сек <= 0 || сек > РОЛИК_ДО_СЕК) return конец(файл, 'длина ' + сек);
+        var к = Math.min(1, РОЛИК_СТОРОНА / Math.max(ш, вы));
+        /* Уже маленький и лёгкий - сжимать незачем. */
+        if (к === 1 && файл.size / сек < РОЛИК_ПОТОК / 8 * 1.6) return конец(файл, 'и так лёгкий');
+        холст = окно.document.createElement('canvas');
+        холст.width = Math.round(ш * к / 2) * 2;
+        холст.height = Math.round(вы * к / 2) * 2;
+        кт = холст.getContext('2d');
+        var поток;
+        try {
+          поток = холст.captureStream(30);
+          var куда = ЗВУК.createMediaStreamDestination();
+          голос = ЗВУК.createBufferSource();
+          голос.buffer = звукРолика;
+          голос.connect(куда);
+          куда.stream.getAudioTracks().forEach(function (д) { поток.addTrack(д); });
+          пис = new окно.MediaRecorder(поток, { mimeType: вид,
+            videoBitsPerSecond: РОЛИК_ПОТОК, audioBitsPerSecond: 128000 });
+        } catch (е) { return конец(файл, 'запись не завелась'); }
+        пис.ondataavailable = function (е) { if (е.data && е.data.size) кусочки.push(е.data); };
+        пис.onerror = function () { конец(файл, 'запись сломалась'); };
+        пис.onstop = function () {
+          if (всё) return;
+          var кусок = new Blob(кусочки, { type: 'video/mp4' });
+          if (!кусок.size || кусок.size > файл.size * 0.8) return конец(файл, 'не легче');
+          var имя = String(файл.name || 'ролик').replace(/\.[^.\/]*$/, '') + '.mp4';
+          var итог;
+          try { итог = new File([кусок], имя, { type: 'video/mp4' }); }
+          catch (е) { итог = кусок; итог.name = имя; }
+          конец(итог);
+        };
+        function рисовать() {
+          if (всё) return;
+          try { кт.drawImage(в, 0, 0, холст.width, холст.height); } catch (е) {}
+          доля(в.currentTime / сек);
+          шагИд = окно.requestAnimationFrame(рисовать);
+        }
+        в.addEventListener('ended', function () {
+          try { кт.drawImage(в, 0, 0, холст.width, холст.height); } catch (е) {}
+          окно.setTimeout(function () { try { пис.stop(); } catch (е) { конец(файл, 'стоп'); } }, 150);
+        });
+        /* Ролик встал (телефон ушёл в фон) - не ждём вечно: везём подлинник. */
+        таймер = окно.setTimeout(function () {
+          try { пис.onstop = null; пис.stop(); } catch (е) {}
+          конец(файл, 'не уложились');
+        }, сек * 1000 * 2 + 8000);
+        var пуск = в.play();
+        var пошли = function () {
+          try { пис.start(1000); } catch (е) { return конец(файл, 'запись не пошла'); }
+          try { голос.start(0, в.currentTime || 0); } catch (е) {}
+          рисовать();
+        };
+        if (пуск && пуск.then) пуск.then(пошли, function () { конец(файл, 'проигрыватель не пустили'); });
+        else пошли();
+      });
+      в.src = адрес;
+    });
+  }
+  CW.лёгкийРолик = лёгкийРолик;
+
   /* v=956 · Снимок перед загрузкой становится лёгким (CW.лёгкийСнимок
      ниже, в «КАРТИНКИ»), и его форма сразу запоминается под новым
      адресом: место под него в ленте и переписке верное с первой секунды. */
   function залитьВнутри(файл, вид, наПроцент) {
+    /* v=1040 · ролик в переписку и историю сперва ужимаем на телефоне,
+       как Telegram: см. CW.лёгкийРолик ниже. */
+    if (вид === 'clip' && файл && !файл.ужеЗалит && !файл.какЕсть) {
+      return лёгкийРолик(файл, наПроцент).then(function (ф) {
+        return залитьКакЕсть(ф, вид, наПроцент);
+      });
+    }
     if (вид !== 'image' || !CW.лёгкийСнимок) return залитьКакЕсть(файл, вид, наПроцент);
     /* v=984 · Разрешение на загрузку спрашиваем ПОКА телефон ужимает
        снимок, а не после: ответ сервера и сжатие идут одновременно.

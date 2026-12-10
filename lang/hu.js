@@ -3520,6 +3520,7 @@ CW.словарь('hu', {
   'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'A Gold még {дней} napig érvényes. Ha lejár, átválthat Silverre.',
   'Ролик загружен и обрабатывается, это займёт пару минут': 'A videó feltöltve, feldolgozás alatt. Ez pár percig tart',
   'Публикуется…': 'Közzététel…',
+  'Сжимаю…': 'Tömörítés…',
   'Ролик готовится, ещё несколько секунд…': 'A videó készül, még néhány másodperc…',
   'Ролик загружен, готовлю к показу…': 'A videó feltöltve, előkészítés…',
   'Ролик ещё дообрабатывается, в ленте заиграет через минуту': 'A videó még feldolgozás alatt áll, egy perc múlva lejátszható a hírfolyamban',
