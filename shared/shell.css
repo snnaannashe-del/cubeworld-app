@@ -2034,6 +2034,9 @@ html[data-движение="нет"] .кн-стрим .точка{ animation:non
 .кучка-ряд .вл-снимок,
 .кучка-ряд .вл-ролик{ width:160px; }
 .кучка-ряд .вл-кружок video{ width:160px; height:160px; }
+/* v=1055 · кнопки вложений пачки - под пачкой, во всю ширину */
+.кучка .пузырь .кн-сетка{ display:none; }
+.кучка > .кн-сетка.кучка-кнопки{ flex:1 1 100%; width:100%; margin-top:2px; }
 .кучка-счёт{
   position:absolute; right:6px; top:6px; z-index:5; pointer-events:none;
   padding:1px 7px; border-radius:9px; background:rgba(0,0,0,.55); color:#fff;
