@@ -58,6 +58,7 @@
   var СПРОШЕН = null;        /* обещание ответа «есть ли посредник» */
   var ВЕЩАНИЕ = null;        /* {пс, сессия, эфир} у ведущего */
   var ПРОСМОТР = null;       /* {пс, сессия, эфир, поток} у зрителя */
+  var ГОСТИ = {};            /* v=1056 · 'эфир:кто' → {пс, сессия, поток} */
 
   /* ── ЕСТЬ ЛИ ПОСРЕДНИК ──
      Спрашиваем один раз на страницу: ответ не меняется, пока не
@@ -687,6 +688,70 @@
     потокЭфира: потокЭфира,
     закрыть: всёЗакрыть,
     вещаем: function () { return !!(ВЕЩАНИЕ && ВЕЩАНИЕ.сессия); },
+
+    /* ── ВИДЕО ГОСТЕЙ У ЗРИТЕЛЯ. v=1056 ──
+       Анна: зрители видят гостей в кадре только лицом. Гость теперь
+       отдаёт своё видео посреднику, как ведущий, а зритель берёт его
+       отдельной подпиской в плитку гостя. Просмотр ведущего (ПРОСМОТР,
+       запас, освежение) этим не трогается вовсе: у гостей свой список
+       и свои соединения. */
+    гостя: function (эфир, кто, пришёл) {
+      var к = String(эфир) + ':' + String(кто);
+      if (ГОСТИ[к]) return;
+      var г = ГОСТИ[к] = { пс: null, сессия: '', поток: new окно.MediaStream() };
+      function бросить() {
+        if (ГОСТИ[к] !== г) return;
+        delete ГОСТИ[к];
+        try { if (г.пс) г.пс.close(); } catch (е) {}
+      }
+      есть().then(function (да) {
+        if (!да || ГОСТИ[к] !== г) { бросить(); return; }
+        var пс = связь();
+        if (!пс) { бросить(); return; }
+        г.пс = пс;
+        пс.addEventListener('track', function (с) {
+          try {
+            if (с.receiver && 'jitterBufferTarget' in с.receiver) с.receiver.jitterBufferTarget = 200;
+            if (с.track) г.поток.addTrack(с.track);
+            if (пришёл) пришёл(г.поток);
+          } catch (е) {}
+        });
+        пс.addEventListener('connectionstatechange', function () {
+          var с = пс.connectionState;
+          if (с === 'failed' || с === 'closed') { эфирЛог('гость ' + кто + ': связь ' + с); бросить(); }
+        });
+        return CW.спросить('/streams/' + эфир + '/rt/pull', {
+          способ: 'POST', тихо: true, тело: { who: Number(кто) }
+        }).then(function (о) {
+          if (!о || !о.sdp) throw new Error('нет предложения');
+          г.сессия = о.session || '';
+          return пс.setRemoteDescription({ type: о.type || 'offer', sdp: о.sdp });
+        }).then(function () { return пс.createAnswer(); })
+          .then(function (о) { return пс.setLocalDescription(о); })
+          .then(function () { return адресаСобраны(пс); })
+          .then(function () {
+            return CW.спросить('/rt/negotiate', { способ: 'POST', тихо: true,
+              тело: { session: г.сессия, sdp: пс.localDescription.sdp } });
+          }).then(function () { эфирЛог('гость ' + кто + ': подписались'); })
+          .catch(function () { эфирЛог('гость ' + кто + ': подписка не вышла'); бросить(); });
+      });
+    },
+    гостяХватит: function (эфир, кто) {
+      var к = String(эфир) + ':' + String(кто);
+      var г = ГОСТИ[к];
+      if (!г) return;
+      delete ГОСТИ[к];
+      try { if (г.пс) г.пс.close(); } catch (е) {}
+    },
+    гостейХватит: function (эфир) {
+      Object.keys(ГОСТИ).forEach(function (к) {
+        if (к.indexOf(String(эфир) + ':') === 0) CW.посредник.гостяХватит(эфир, к.split(':')[1]);
+      });
+    },
+    гостиЭфира: function (эфир) {
+      return Object.keys(ГОСТИ).filter(function (к) { return к.indexOf(String(эфир) + ':') === 0; })
+        .map(function (к) { return к.split(':')[1]; });
+    },
     /* v=963 · Связь с посредником умерла или молчит дольше десяти
        секунд (мигание мобильной сети проходит быстрее). */
     вещаниеМертво: function () {
