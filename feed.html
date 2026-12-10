@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261210-1020" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261210-1021" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261210-1020" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261210-1021" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1020">
-<link rel="stylesheet" href="shared/style.css?v=20261210-1020">
-<link rel="stylesheet" href="shared/window.css?v=20261210-1020">
-<link rel="stylesheet" href="shared/account.css?v=20261210-1020">
-<script src="shared/theme.js?v=20261210-1020"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261210-1020">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1021">
+<link rel="stylesheet" href="shared/style.css?v=20261210-1021">
+<link rel="stylesheet" href="shared/window.css?v=20261210-1021">
+<link rel="stylesheet" href="shared/account.css?v=20261210-1021">
+<script src="shared/theme.js?v=20261210-1021"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261210-1021">
 <!--
   ЛЕНТА.
 
@@ -481,20 +481,30 @@
   scroll-snap-align:start; scroll-snap-stop:always;
   /* v=1000 · не чёрный: пока снимка ведущего нет, видно тёмно-синюю
      подложку с именем, а не «сломанный» чёрный экран (скрины Анни 2, 5). */
-  background:linear-gradient(150deg,#131a3a,#1d1033); overflow:hidden;
+  /* v=1021 · Анна: «синий кадр не должно быть вообще в программе».
+     Подложка чёрная, а пока снимка и видео нет — по центру крутится
+     тонкое кольцо загрузки: видно, что эфир идёт, а не сломался. */
+  background:#000; overflow:hidden;
 }
+.эф-слайд::after{
+  content:''; position:absolute; left:50%; top:50%; z-index:0;
+  width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:50%;
+  border:3px solid rgba(255,255,255,.14); border-top-color:rgba(255,255,255,.7);
+  animation:эф-грузим 0.9s linear infinite; pointer-events:none;
+}
+@keyframes эф-грузим{ to{ transform:rotate(360deg); } }
 /* Кадр ведущего стоит подложкой, пока настоящее видео не пришло:
    чёрного прямоугольника человек видеть не должен. */
 .эф-слайд > .эфк-кадр{
   position:absolute; inset:0; width:100%; height:100%;
-  object-fit:cover; display:block;
+  object-fit:cover; display:block; z-index:1;
 }
 /* v=1003 · живое видео соседей лежит поверх снимка и видно, только
    когда пошло. */
 .эф-слайд > .эфк-живое{
   position:absolute; inset:0; width:100%; height:100%;
   object-fit:cover; display:block; opacity:0; pointer-events:none;
-  background:transparent;
+  background:transparent; z-index:1;
 }
 .эф-слайд > .эфк-живое.идёт{ opacity:1; }
 .эф-слайд > .эфк-живое.поперёк{ object-fit:contain; background:#000; }
@@ -652,6 +662,20 @@ html.эфир-в-ленте .вкладки{ visibility:hidden !important; }
    ленту стримов заново». */
 .полоса.закрыт{ background:#000; }
 .полоса.закрыт > *{ visibility:hidden; }
+.закрыт-подсказка{ display:none; }
+/* v=1021 · Анна: «после крестика добавить иконку и текст, как у "Нет
+   постов", как подсказку». Пустая чёрная страница осталась, а посреди
+   неё — значок обновления и слово «Обновить»; нажал — лента эфиров
+   заново, как кнопкой вверху. */
+.полоса.закрыт ~ .закрыт-подсказка{
+  display:flex; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  flex-direction:column; align-items:center; gap:14px; z-index:3;
+  background:none; border:0; color:#fff; cursor:pointer; padding:20px;
+  font:inherit;
+}
+.закрыт-подсказка .знак{ display:flex; color:var(--сирень); }
+.закрыт-подсказка .знак svg{ width:46px; height:46px; }
+.закрыт-подсказка .слово{ font-size:1.0333rem; font-weight:600; }
 /* ── ЛЕЖАЧЕЕ ВИДЕО НА СТОЯЧЕМ ЭКРАНЕ ВПИСЫВАЕМ. v=1001 ──
    Ведущий с ноутбука шлёт кадр лёжа (16:9). «Заполнить» (cover) на
    телефоне вырезало из него середину и растягивало: картинка крупная,
@@ -907,20 +931,20 @@ html.эфир-в-ленте .вкладки{ visibility:hidden !important; }
 </head>
 <body>
 
-<script src="shared/api.js?v=20261210-1020"></script>
-<script src="shared/ui.js?v=20261210-1020"></script>
-<script src="shared/смайлы.js?v=20261210-1020"></script>
-<script src="shared/лица.js?v=20261210-1020"></script>
-<script src="shared/эфир.js?v=20261210-1020"></script>
-<script src="shared/icons.js?v=20261210-1020"></script>
-<script src="shared/window.js?v=20261210-1020"></script>
-<script src="shared/без-копий.js?v=20261210-1020"></script>
-<script src="shared/time.js?v=20261210-1020"></script>
-<script src="shared/auth.js?v=20261210-1020"></script>
-<script src="shared/lang.js?v=20261210-1020"></script>
-<script src="shared/account.js?v=20261210-1020"></script>
-<script src="shared/shell.js?v=20261210-1020"></script>
-<script src="shared/shelf.js?v=20261210-1020"></script>
+<script src="shared/api.js?v=20261210-1021"></script>
+<script src="shared/ui.js?v=20261210-1021"></script>
+<script src="shared/смайлы.js?v=20261210-1021"></script>
+<script src="shared/лица.js?v=20261210-1021"></script>
+<script src="shared/эфир.js?v=20261210-1021"></script>
+<script src="shared/icons.js?v=20261210-1021"></script>
+<script src="shared/window.js?v=20261210-1021"></script>
+<script src="shared/без-копий.js?v=20261210-1021"></script>
+<script src="shared/time.js?v=20261210-1021"></script>
+<script src="shared/auth.js?v=20261210-1021"></script>
+<script src="shared/lang.js?v=20261210-1021"></script>
+<script src="shared/account.js?v=20261210-1021"></script>
+<script src="shared/shell.js?v=20261210-1021"></script>
+<script src="shared/shelf.js?v=20261210-1021"></script>
 <script>
 'use strict';
 
@@ -1250,6 +1274,11 @@ var полоса = сделать('div', 'полоса');
 /* v=1000 · слой окна эфира поверх полосы (см. «ЛИСТАЕТСЯ ТОЛЬКО ВИДЕО»). */
 var эфСлой = сделать('div', 'эф-слой');
 столб.appendChild(эфСлой);
+var закрытПодсказка = сделать('button', 'закрыт-подсказка');
+закрытПодсказка.innerHTML = '<div class="знак">' + CW.значок('повтор') + '</div>'
+  + '<div class="слово">' + CW.безопасно(Т('Обновить')) + '</div>';
+закрытПодсказка.onclick = function () { кнОбновить.onclick(); };
+столб.appendChild(закрытПодсказка);
 
 
 
@@ -1896,6 +1925,13 @@ function эфирЖивоеПришло(эфир) {
 function эфирЖивоеДать(ч, да) {
   var в = ч && ч.живое;
   if (!в) return;
+  /* v=1021 · Анна: «при перелистывании кадр зависает через секунду на
+     четыре». Окно эфира встало поверх кадра и само показывает это
+     видео. Второй показ того же потока под ним айфону вреден: два
+     узла на одну дорожку, и один из них застывает. Окно стоит — под
+     ним снимаем. */
+  if (да && ЭФИРВКАДРЕ && String(ЭФИРВКАДРЕ.ид) === String(ч.ид)
+      && ЭФИРВКАДРЕ.место && !ЭФИРВКАДРЕ.место.classList.contains('ждёт')) да = false;
   var поток = (да && CW.посредник && CW.посредник.потокЭфира)
     ? CW.посредник.потокЭфира(ч.ид) : null;
   if (поток) {
