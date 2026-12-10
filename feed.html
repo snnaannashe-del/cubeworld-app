@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261210-1008" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261210-1009" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261210-1008" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261210-1009" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1008">
-<link rel="stylesheet" href="shared/style.css?v=20261210-1008">
-<link rel="stylesheet" href="shared/window.css?v=20261210-1008">
-<link rel="stylesheet" href="shared/account.css?v=20261210-1008">
-<script src="shared/theme.js?v=20261210-1008"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261210-1008">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1009">
+<link rel="stylesheet" href="shared/style.css?v=20261210-1009">
+<link rel="stylesheet" href="shared/window.css?v=20261210-1009">
+<link rel="stylesheet" href="shared/account.css?v=20261210-1009">
+<script src="shared/theme.js?v=20261210-1009"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261210-1009">
 <!--
   ЛЕНТА.
 
@@ -548,8 +548,28 @@
    по экрану. Прежде весь бок ловил касания, и палец на сообщениях
    листал не ленту эфиров, а ничего. Теперь сообщения пропускают
    касание насквозь, ловят только смайлы, поле, кнопки и полка. */
-.эф-слой .эф-бок, .эф-слой .эф-лента, .эф-слой .эф-лента *{ pointer-events:none !important; }
-.эф-слой .эф-лента a, .эф-слой .эф-лента button{ pointer-events:auto !important; }
+/* v=1009 · Анна: «слайдер сообщений сделай, не видно остальные
+   сообщения». Чат снова листается пальцем, но занимает только низ
+   кадра (не выше четверти экрана): листать ленту эфиров можно по всей
+   картинке выше чата. Сам бок касания пропускает. */
+.эф-слой .эф-бок{ pointer-events:none !important; }
+.эф-слой .эф-лента{
+  pointer-events:auto !important;
+  max-height:24vh !important; overflow-y:auto !important;
+  overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+  -webkit-mask-image:linear-gradient(transparent, #000 18px);
+          mask-image:linear-gradient(transparent, #000 18px);
+}
+.эф-слой .эф-лента *{ pointer-events:auto; }
+/* v=1009 · «размер смайлов меньше»: сообщение из одних смайлов в чате
+   эфира — обычного роста, а не крупным жестом, как в переписке. */
+.эф-слой .эф-лента .смайл-зн.крупно{
+  font-size:1.25em !important; width:auto !important; height:auto !important;
+  line-height:1 !important;
+}
+.эф-слой .эф-лента .смайл-зн.крупно img,
+.эф-слой .эф-лента .смайл-зн.крупно svg{ width:1.25em !important; height:1.25em !important; }
 /* Кадр окна прозрачный: до первого кадра видео под ним виден снимок
    ведущего из полосы, а не чёрный прямоугольник. */
 .эф-слой .эф-кадр{ background:transparent !important; pointer-events:none; }
@@ -881,20 +901,20 @@ html.эфир-в-ленте .вкладки{ visibility:hidden !important; }
 </head>
 <body>
 
-<script src="shared/api.js?v=20261210-1008"></script>
-<script src="shared/ui.js?v=20261210-1008"></script>
-<script src="shared/смайлы.js?v=20261210-1008"></script>
-<script src="shared/лица.js?v=20261210-1008"></script>
-<script src="shared/эфир.js?v=20261210-1008"></script>
-<script src="shared/icons.js?v=20261210-1008"></script>
-<script src="shared/window.js?v=20261210-1008"></script>
-<script src="shared/без-копий.js?v=20261210-1008"></script>
-<script src="shared/time.js?v=20261210-1008"></script>
-<script src="shared/auth.js?v=20261210-1008"></script>
-<script src="shared/lang.js?v=20261210-1008"></script>
-<script src="shared/account.js?v=20261210-1008"></script>
-<script src="shared/shell.js?v=20261210-1008"></script>
-<script src="shared/shelf.js?v=20261210-1008"></script>
+<script src="shared/api.js?v=20261210-1009"></script>
+<script src="shared/ui.js?v=20261210-1009"></script>
+<script src="shared/смайлы.js?v=20261210-1009"></script>
+<script src="shared/лица.js?v=20261210-1009"></script>
+<script src="shared/эфир.js?v=20261210-1009"></script>
+<script src="shared/icons.js?v=20261210-1009"></script>
+<script src="shared/window.js?v=20261210-1009"></script>
+<script src="shared/без-копий.js?v=20261210-1009"></script>
+<script src="shared/time.js?v=20261210-1009"></script>
+<script src="shared/auth.js?v=20261210-1009"></script>
+<script src="shared/lang.js?v=20261210-1009"></script>
+<script src="shared/account.js?v=20261210-1009"></script>
+<script src="shared/shell.js?v=20261210-1009"></script>
+<script src="shared/shelf.js?v=20261210-1009"></script>
 <script>
 'use strict';
 
