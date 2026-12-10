@@ -2021,6 +2021,25 @@ html[data-движение="нет"] .кн-стрим .точка{ animation:non
 }
 .кучка .вл-кружок video{ width:110px; height:110px; }
 
+/* ── v=1053 · СЛАЙДЕР КУЧКИ: 3+ снимка и ролика одним рядом вбок ── */
+.кучка.слайдером{ width:76%; max-width:300px; }
+.кучка-слайдер{ position:relative; flex:1 1 100%; width:100%; min-width:0; }
+.кучка-ряд{
+  display:flex; flex-wrap:nowrap; gap:4px; overflow-x:auto; overflow-y:hidden;
+  scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
+  scrollbar-width:none; overscroll-behavior-x:contain; border-radius:12px;
+}
+.кучка-ряд::-webkit-scrollbar{ display:none; }
+.кучка-ряд > .пузырь{ flex:0 0 auto; scroll-snap-align:start; }
+.кучка-ряд .вл-снимок,
+.кучка-ряд .вл-ролик{ width:160px; }
+.кучка-ряд .вл-кружок video{ width:160px; height:160px; }
+.кучка-счёт{
+  position:absolute; right:6px; top:6px; z-index:5; pointer-events:none;
+  padding:1px 7px; border-radius:9px; background:rgba(0,0,0,.55); color:#fff;
+  font:600 11px/16px system-ui,sans-serif;
+}
+
 /* ── v=1049 · СНИМОК ДОЕХАЛ - ГНЕЗДО ПО НЕМУ, БЕЗ ПУСТОТЫ ──
    Анна: «картинка и её время - большое расстояние, надо сузить».
    Гнездо держит форму, заданную до загрузки (3:4 по умолчанию), и
