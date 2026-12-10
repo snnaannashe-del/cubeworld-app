@@ -2202,3 +2202,10 @@ html[data-движение="нет"] ::view-transition-group(*){ animation-durat
   background:rgba(0,0,0,.55); color:#fff; font-size:11px; line-height:16px; white-space:nowrap;
 }
 .пузырь .черновик-вес:empty{ display:none; }
+/* v=1044 · крест отмены посреди кружка загрузки */
+.пузырь .черновик-отмена{
+  position:absolute; left:50%; top:50%; width:34px; height:34px; margin:-17px 0 0 -17px;
+  z-index:4; border:0; border-radius:50%; background:transparent; color:#fff;
+  font:600 15px/34px system-ui,sans-serif; padding:0; cursor:pointer; pointer-events:auto;
+}
+.пузырь.черновик .вл-ролик .знак-пуска{ display:none; }
