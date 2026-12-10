@@ -2031,9 +2031,58 @@ html[data-движение="нет"] .кн-стрим .точка{ animation:non
 }
 .кучка-ряд::-webkit-scrollbar{ display:none; }
 .кучка-ряд > .пузырь{ flex:0 0 auto; scroll-snap-align:start; }
+/* v=1056 · все клетки слайдера - один квадрат 128 точек */
 .кучка-ряд .вл-снимок,
-.кучка-ряд .вл-ролик{ width:160px; }
-.кучка-ряд .вл-кружок video{ width:160px; height:160px; }
+.кучка-ряд .вл-ролик{ width:128px; }
+.кучка-ряд .вл-кружок video{ width:128px; height:128px; }
+.кучка-ряд > .пузырь.строкой{
+  flex:0 0 128px; width:128px; min-width:0; max-width:128px; height:128px; overflow:hidden;
+  border-radius:10px; background:rgba(127,127,127,.16);
+  display:flex; align-items:stretch;
+}
+.кучка-ряд > .пузырь.строкой > *:not(.время):not(.кн-сетка){ flex:1 1 auto; min-width:0; }
+/* файл: значок или кадрик сверху, имя и вес под ним */
+.кучка-ряд .пузырь.строкой .вложение{
+  flex-direction:column; justify-content:center; align-items:center; text-align:center;
+  gap:6px; padding:10px 8px; margin:0; height:100%; box-sizing:border-box;
+  background:none; border:none; width:100%;
+}
+.кучка-ряд .пузырь.строкой .вложение > svg{ width:30px; height:30px; flex:0 0 30px; }
+.кучка-ряд .пузырь.строкой .вложение .кадрик{ flex:0 0 64px; width:64px; height:64px; }
+.кучка-ряд .пузырь.строкой .вложение .нм{
+  flex:0 0 auto; width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  font-size:0.7333rem;
+}
+.кучка-ряд .пузырь.строкой .вложение .рз{ font-size:0.6667rem; }
+/* песня и голос: пуск посередине, имя и полоса под ним */
+.кучка-ряд .пузырь.строкой .вл-звук{
+  flex-direction:column; justify-content:center; gap:6px; margin:0; min-width:0;
+  width:100%; height:100%; box-sizing:border-box; padding:10px 8px;
+}
+.кучка-ряд .пузырь.строкой .вл-звук .пуск{ flex:0 0 40px; width:40px; height:40px; }
+.кучка-ряд .пузырь.строкой .вл-звук > *{ min-width:0; max-width:100%; }
+.кучка-ряд .пузырь.строкой .вл-звук .время{ font-size:0.6667rem; }
+.кучка-ряд .пузырь.строкой .вл-звук .зн{ display:none; }
+.кучка-ряд .пузырь.строкой .вл-звук .нм{
+  flex:0 0 auto; width:100%; text-align:center; font-size:0.7333rem;
+}
+.кучка-ряд .пузырь.строкой .вл-звук .полоса,
+.кучка-ряд .пузырь.строкой .вл-звук .нм + .полоса{ flex:0 0 4px; width:100%; min-width:0; }
+/* место: карточка целиком в квадрате */
+.кучка-ряд .пузырь.строкой .вл-место{ margin:0; width:100%; height:100%; overflow:hidden; }
+
+/* ── v=1056 · ПРОИГРЫВАТЕЛЬ ЗВУКА ЧИТАЕТСЯ ──
+   Анна: «аудио на светлом плохо видно - цвет поменять или залить».
+   Кнопка пуска залита нашим синим с белым знаком, полоса - синяя по
+   заметной дорожке, время и имя - полной яркости. В светлой теме
+   подложка и дорожка темнее, чтобы не сливались с белым. */
+.пузырь .вл-звук .пуск{ background:var(--синий, #3b82f6); color:#fff; }
+.пузырь .вл-звук .пуск:hover{ background:var(--синий, #3b82f6); filter:brightness(1.12); }
+.пузырь .вл-звук .полоса{ background:rgba(127,127,127,.35); }
+.пузырь .вл-звук .полоса i{ background:var(--синий, #3b82f6); opacity:1; }
+.пузырь .вл-звук .время{ opacity:.9; }
+[data-тема="светлая"] .пузырь .вл-звук{ background:rgba(0,0,0,.07); color:#111; }
+[data-тема="светлая"] .пузырь .вл-звук .полоса{ background:rgba(0,0,0,.18); }
 /* v=1055 · кнопки вложений пачки - под пачкой, во всю ширину */
 .кучка .пузырь .кн-сетка{ display:none; }
 .кучка > .кн-сетка.кучка-кнопки{ flex:1 1 100%; width:100%; margin-top:2px; }
