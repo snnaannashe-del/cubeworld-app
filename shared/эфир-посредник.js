@@ -374,6 +374,14 @@
       if (!чей()) { разобрать(з); return false; }   /* пока ждали, уже не нужен */
 
       пс.addEventListener('track', function (с) {
+        /* v=1005 · меньше запаздывание: просим браузер не копить кадры
+           в запасе дольше, чем нужно для гладкости. */
+        try {
+          if (с.receiver) {
+            if ('jitterBufferTarget' in с.receiver) с.receiver.jitterBufferTarget = 0;
+            else if ('playoutDelayHint' in с.receiver) с.receiver.playoutDelayHint = 0;
+          }
+        } catch (е) {}
         try {
           if (с.track) з.поток.addTrack(с.track);
           if (з.пришёл) з.пришёл(з.поток, с.track);
