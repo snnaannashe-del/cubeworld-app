@@ -2068,6 +2068,26 @@ html[data-движение="нет"] .кн-стрим .точка{ animation:non
 }
 .кучка-ряд .пузырь.строкой .вл-звук .полоса,
 .кучка-ряд .пузырь.строкой .вл-звук .нм + .полоса{ flex:0 0 4px; width:100%; min-width:0; }
+/* v=1058 · Анна: «большие, сделай меньше как иконка без обводки».
+   Файл, ролик-файлом и звук в слайдере - маленький значок 84 точки
+   без подложки и рамки: значок или кадрик, под ним короткое имя. */
+.кучка-ряд{ align-items:center; }
+.кучка-ряд > .пузырь.строкой{
+  flex:0 0 84px; width:84px; max-width:84px; height:auto; min-height:84px;
+  background:none !important; border:none !important; box-shadow:none !important; padding:0;
+}
+.кучка-ряд .пузырь.строкой .вложение,
+.кучка-ряд .пузырь.строкой .вл-звук{
+  background:none !important; border:none !important; box-shadow:none !important;
+  padding:2px 0; gap:3px;
+}
+.кучка-ряд .пузырь.строкой .вложение > svg{ width:34px; height:34px; flex:0 0 34px; }
+.кучка-ряд .пузырь.строкой .вложение .кадрик{ flex:0 0 56px; width:56px; height:56px; border-radius:8px; }
+.кучка-ряд .пузырь.строкой .вложение .нм,
+.кучка-ряд .пузырь.строкой .вл-звук .нм{ font-size:0.6667rem; }
+.кучка-ряд .пузырь.строкой .вложение .рз{ font-size:0.6rem; }
+.кучка-ряд .пузырь.строкой .вл-звук .пуск{ flex:0 0 38px; width:38px; height:38px; }
+[data-тема="светлая"] .кучка-ряд .пузырь.строкой .вл-звук{ background:none !important; }
 /* место: карточка целиком в квадрате */
 .кучка-ряд .пузырь.строкой .вл-место{ margin:0; width:100%; height:100%; overflow:hidden; }
 
