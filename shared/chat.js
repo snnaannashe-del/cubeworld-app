@@ -723,6 +723,21 @@
       надпись = документ.createElement('span');
       надпись.className = 'черновик-вес';
       гнездо.appendChild(надпись);
+      /* v=1044 · Анна: «крестик, а не плей при загрузке, чтобы можно
+         было отменить, если не то или передумал». Как у Telegram:
+         крест посреди кружка. Нажали - черновик уходит, и сообщение
+         не отправляется, даже если файл успел доехать. */
+      var крест = документ.createElement('button');
+      крест.type = 'button';
+      крест.className = 'черновик-отмена';
+      крест.title = Т('Отмена');
+      крест.textContent = '✕';
+      крест.addEventListener('click', function (е) {
+        е.preventDefault(); е.stopPropagation();
+        итог.отменён = true;
+        итог.убрать();
+      });
+      гнездо.appendChild(крест);
     }
     лента.appendChild(п);
     var вниз = function () {
@@ -736,7 +751,14 @@
       var в = п.querySelector('.вл-ролик video');
       if (в) {
         в.muted = true;
-        в.addEventListener('loadedmetadata', вниз, { once: true });
+        /* v=1044 · в черновике нет «плей»: родные кнопки проигрывателя
+           прячем, на их месте кружок с крестом. И форма - по самому
+           ролику (стоячий так и стоит), а не лежачая по умолчанию. */
+        в.controls = false; в.removeAttribute('controls');
+        в.addEventListener('loadedmetadata', function () {
+          if (в.videoWidth && гнездо) поставитьФорму(гнездо, в.videoWidth, в.videoHeight);
+          вниз();
+        }, { once: true });
       }
     } else {
       var сн = п.querySelector('.вл-снимок img');
@@ -748,13 +770,15 @@
         if (сн.complete) форма(); else сн.addEventListener('load', форма);
       }
     }
-    return {
+    var итог = {
+      отменён: false,
       ход: function (текст) { if (надпись) надпись.textContent = текст || ''; },
       убрать: function () {
         if (п.parentNode) п.parentNode.removeChild(п);
         окно.setTimeout(function () { try { У.revokeObjectURL(адрес); } catch (е) {} }, 60000);
       }
     };
+    return итог;
   };
 
   CW.пузырь = function (н) {
