@@ -2532,11 +2532,54 @@ CW.модаль('live', function (данные) {
     } else if (ушло < 8 && СВОД.шаг > шагМин()) {
       СВОД.шаг = Math.max(шагМин(), СВОД.шаг - 17);    /* отпустило - ускоряемся */
     }
-    СВОД.часы = setTimeout(function () {
-      if (!СВОД || СВОД.стоп) return;
-      if (window.requestAnimationFrame) window.requestAnimationFrame(сводВести);
-      else сводВести();
-    }, СВОД.шаг);
+    /* v=1012 · Эфир с компьютера замирал на секунды. Кадр сведения ждал
+       requestAnimationFrame, а браузер не зовёт его, когда окно закрыто
+       другим окном, свёрнуто или вкладка в фоне; часы в фоне он тоже
+       придерживает до раза в секунду. Теперь шаг отсчитывает отдельный
+       поток (его браузер не придерживает), и если кадра нет за 150 мс,
+       рисуем сами вместе с миром. */
+    var свод = СВОД;
+    послеПаузы(СВОД.шаг, function () {
+      if (!СВОД || СВОД !== свод || СВОД.стоп) return;
+      var было = false;
+      function сами() {
+        if (было) return; было = true;
+        if (СВОД !== свод || свод.стоп) return;
+        if (CW.мирКадрСейчас && режимЭфира() === 'куб') {
+          try { CW.мирКадрСейчас(); } catch (е) {}
+        }
+        сводВести();
+      }
+      if (document.hidden || !window.requestAnimationFrame) { сами(); return; }
+      var к = window.requestAnimationFrame(function () {
+        if (было) return; было = true;
+        сводВести();
+      });
+      СВОД.часы = setTimeout(function () {
+        if (было) return;
+        try { window.cancelAnimationFrame(к); } catch (е) {}
+        сами();
+      }, 150);
+    });
+  }
+
+  /* Часы в отдельном потоке: их браузер не придерживает в фоне. */
+  var ТИКАЛКА = null, ТИКЖДЁТ = null;
+  function послеПаузы(мс, что) {
+    if (ТИКАЛКА === null) {
+      try {
+        var код = 'var т=null;onmessage=function(е){clearTimeout(т);' +
+                  'т=setTimeout(function(){postMessage(1);},е.data);};';
+        ТИКАЛКА = new Worker(URL.createObjectURL(
+          new Blob([код], { type: 'text/javascript' })));
+        ТИКАЛКА.onmessage = function () {
+          var ф = ТИКЖДЁТ; ТИКЖДЁТ = null;
+          if (ф) ф();
+        };
+      } catch (е) { ТИКАЛКА = false; }
+    }
+    if (ТИКАЛКА) { ТИКЖДЁТ = что; ТИКАЛКА.postMessage(мс); return; }
+    setTimeout(что, мс);
   }
 
   function окноЧасы() {
@@ -2592,6 +2635,7 @@ CW.модаль('live', function (данные) {
     СВОД.стоп = true;
     clearTimeout(СВОД.часы);
     CW.мирВЭфире = false;
+    if (ТИКАЛКА) { try { ТИКАЛКА.terminate(); } catch (е) {} ТИКАЛКА = null; ТИКЖДЁТ = null; }
     try {
       СВОД.поток.getVideoTracks().forEach(function (д) { д.stop(); });
     } catch (е) {}

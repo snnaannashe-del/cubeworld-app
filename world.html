@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261210-1011" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261210-1012" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261210-1011" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261210-1012" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1011">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1012">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261210-1011">
-<link rel="stylesheet" href="shared/window.css?v=20261210-1011">
-<link rel="stylesheet" href="shared/account.css?v=20261210-1011">
-<script src="shared/theme.js?v=20261210-1011"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261210-1012">
+<link rel="stylesheet" href="shared/window.css?v=20261210-1012">
+<link rel="stylesheet" href="shared/account.css?v=20261210-1012">
+<script src="shared/theme.js?v=20261210-1012"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -523,22 +523,22 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261210-1011"></script>
-<script src="shared/ui.js?v=20261210-1011"></script>
-<script src="shared/смайлы.js?v=20261210-1011"></script>
-<script src="shared/лица.js?v=20261210-1011"></script>
-<script src="shared/эфир.js?v=20261210-1011"></script>
-<script src="shared/icons.js?v=20261210-1011"></script>
-<script src="shared/window.js?v=20261210-1011"></script>
-<script src="shared/без-копий.js?v=20261210-1011"></script>
-<script src="shared/time.js?v=20261210-1011"></script>
-<script src="shared/auth.js?v=20261210-1011"></script>
-<script src="shared/lang.js?v=20261210-1011"></script>
-<script src="shared/account.js?v=20261210-1011"></script>
-<script src="shared/формы.js?v=20261210-1011"></script>
-<script src="shared/мир3д.js?v=20261210-1011"></script>
-<script src="shared/игра.js?v=20261210-1011"></script>
-<script src="shared/персонаж.js?v=20261210-1011"></script>
+<script src="shared/api.js?v=20261210-1012"></script>
+<script src="shared/ui.js?v=20261210-1012"></script>
+<script src="shared/смайлы.js?v=20261210-1012"></script>
+<script src="shared/лица.js?v=20261210-1012"></script>
+<script src="shared/эфир.js?v=20261210-1012"></script>
+<script src="shared/icons.js?v=20261210-1012"></script>
+<script src="shared/window.js?v=20261210-1012"></script>
+<script src="shared/без-копий.js?v=20261210-1012"></script>
+<script src="shared/time.js?v=20261210-1012"></script>
+<script src="shared/auth.js?v=20261210-1012"></script>
+<script src="shared/lang.js?v=20261210-1012"></script>
+<script src="shared/account.js?v=20261210-1012"></script>
+<script src="shared/формы.js?v=20261210-1012"></script>
+<script src="shared/мир3д.js?v=20261210-1012"></script>
+<script src="shared/игра.js?v=20261210-1012"></script>
+<script src="shared/персонаж.js?v=20261210-1012"></script>
 <script>
 'use strict';
 
@@ -1392,6 +1392,10 @@ function тронули() {
 });
 
 function вПокое() {
+  /* v=1012 · Пока идёт эфир, покоя нет: зрители смотрят мир, даже если
+     ведущий минуту его не трогает. Прежде через минуту без касаний мир
+     рисовал каждый десятый кадр, и в эфире кубы шли рывками. */
+  if (CW.мирВЭфире) return false;
   if (CW.игра && CW.игра.идёт && CW.игра.идёт()) return false;
   if (М.тянем) return false;
   return (окноПерф() - ТРОНУЛИ) > ПОКОЙ_ЧЕРЕЗ;
@@ -1405,6 +1409,15 @@ function вПокое() {
    плотность холста) жила здесь с v=796 и выходила только по
    «?мерка=да» в адресе. Числа теперь снимаются на стенде кодом, и
    держать их показ на живой странице незачем. */
+
+/* v=1012 · Эфир с компьютера замирал, когда окно браузера закрыто
+   другим окном или свёрнуто: браузер перестаёт звать кадры, и мир не
+   рисуется. Окно эфира в таком случае зовёт кадр само. Прежний
+   ожидающий кадр снимаем, чтобы круг не раздвоился. */
+CW.мирКадрСейчас = function () {
+  try { cancelAnimationFrame(М.кадр); } catch (е) {}
+  круг();
+};
 
 function круг() {
   М.кадр = requestAnimationFrame(круг);
