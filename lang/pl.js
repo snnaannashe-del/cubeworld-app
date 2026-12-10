@@ -3603,4 +3603,7 @@ CW.словарь('pl', {
   'у товара нет цены — покупка закрыта': 'produkt nie ma ceny, zakup zamknięty',
   'Подарочный ключ нельзя активировать на свой аккаунт — отдай его другу': 'Klucza prezentowego nie można aktywować na własnym koncie. Podaruj go znajomemu',
   'У одного продавца за сутки можно купить на {предел} CUBE. Сегодня осталось {осталось}': 'U jednego sprzedawcy możesz dziennie kupić za {предел} CUBE. Zostało dziś: {осталось}',
+  'Перейти на Голд': 'Przejdź na Gold',
+  'Переход с Сильвера на Голд. Оставшиеся дни Сильвера не пропадут: они добавятся к Голду по цене.': 'Przejście z Silver na Gold. Pozostałe dni Silver nie przepadną: zostaną doliczone do Gold według ceny.',
+  'Голд включён': 'Gold włączony',
 });

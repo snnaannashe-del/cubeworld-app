@@ -3603,4 +3603,7 @@ CW.словарь('vi', {
   'у товара нет цены — покупка закрыта': 'sản phẩm chưa có giá, không thể mua',
   'Подарочный ключ нельзя активировать на свой аккаунт — отдай его другу': 'Không thể kích hoạt khóa quà tặng trên tài khoản của chính bạn. Hãy tặng cho bạn bè',
   'У одного продавца за сутки можно купить на {предел} CUBE. Сегодня осталось {осталось}': 'Từ một người bán, mỗi ngày bạn có thể mua {предел} CUBE. Hôm nay còn: {осталось}',
+  'Перейти на Голд': 'Nâng cấp lên Gold',
+  'Переход с Сильвера на Голд. Оставшиеся дни Сильвера не пропадут: они добавятся к Голду по цене.': 'Chuyển từ Silver sang Gold. Số ngày Silver còn lại không mất: được cộng vào Gold theo giá.',
+  'Голд включён': 'Đã bật Gold',
 });

@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261209-998" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261210-999" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261209-998" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261210-999" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-998">
-<link rel="stylesheet" href="shared/style.css?v=20261209-998">
-<link rel="stylesheet" href="shared/window.css?v=20261209-998">
-<link rel="stylesheet" href="shared/account.css?v=20261209-998">
-<script src="shared/theme.js?v=20261209-998"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261209-998">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-999">
+<link rel="stylesheet" href="shared/style.css?v=20261210-999">
+<link rel="stylesheet" href="shared/window.css?v=20261210-999">
+<link rel="stylesheet" href="shared/account.css?v=20261210-999">
+<script src="shared/theme.js?v=20261210-999"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261210-999">
 <!--
   ЗАРАБОТАТЬ.
 
@@ -90,6 +90,13 @@
   font-size:12px; font-weight:800;
 }
 .подписка .цена:hover{ background:rgba(var(--синий-ргб),.28); }
+.подписка .кнопки{ display:flex; flex-direction:column; gap:6px; flex:0 0 auto; }
+.подписка.есть .цена.выше,
+.подписка .цена.выше{
+  color:#fbbf24; border-color:rgba(251,191,36,.45);
+  background:rgba(251,191,36,.14); cursor:pointer;
+}
+.подписка .цена.выше:hover{ background:rgba(251,191,36,.26); }
 .подписка.есть .цена{
   color:var(--зелёный); border-color:rgba(52,211,153,.4);
   background:rgba(52,211,153,.14); cursor:default;
@@ -308,20 +315,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261209-998"></script>
-<script src="shared/ui.js?v=20261209-998"></script>
-<script src="shared/смайлы.js?v=20261209-998"></script>
-<script src="shared/лица.js?v=20261209-998"></script>
-<script src="shared/эфир.js?v=20261209-998"></script>
-<script src="shared/icons.js?v=20261209-998"></script>
-<script src="shared/window.js?v=20261209-998"></script>
-<script src="shared/без-копий.js?v=20261209-998"></script>
-<script src="shared/time.js?v=20261209-998"></script>
-<script src="shared/auth.js?v=20261209-998"></script>
-<script src="shared/lang.js?v=20261209-998"></script>
-<script src="shared/account.js?v=20261209-998"></script>
-<script src="shared/shell.js?v=20261209-998"></script>
-<script src="shared/wallets.js?v=20261209-998"></script>
+<script src="shared/api.js?v=20261210-999"></script>
+<script src="shared/ui.js?v=20261210-999"></script>
+<script src="shared/смайлы.js?v=20261210-999"></script>
+<script src="shared/лица.js?v=20261210-999"></script>
+<script src="shared/эфир.js?v=20261210-999"></script>
+<script src="shared/icons.js?v=20261210-999"></script>
+<script src="shared/window.js?v=20261210-999"></script>
+<script src="shared/без-копий.js?v=20261210-999"></script>
+<script src="shared/time.js?v=20261210-999"></script>
+<script src="shared/auth.js?v=20261210-999"></script>
+<script src="shared/lang.js?v=20261210-999"></script>
+<script src="shared/account.js?v=20261210-999"></script>
+<script src="shared/shell.js?v=20261210-999"></script>
+<script src="shared/wallets.js?v=20261210-999"></script>
 <script>
 'use strict';
 
@@ -335,7 +342,7 @@ var тело = document.createElement('div');
    лежат в запасе и встают сразу. v=745. */
 CW.ждём(тело, '/activity/stats');
 
-var С = { стат: null, сегодня: null, оценка: null, история: [], планы: null };
+var С = { стат: null, сегодня: null, оценка: null, история: [], планы: null, тариф: '' };
 
 /* v=613: всё пятеро — из запаса, страница рисуется сразу. Свежие
    числа приезжают следом и перерисовывают её, когда отличаются. */
@@ -351,6 +358,8 @@ function положить(о) {
     С.история = Array.isArray(о[3]) ? о[3] : ((о[3].days || о[3].items) || []);
   }
   if (о[4] != null) С.планы = о[4].plans || null;
+  /* v=999 · свой тариф: у Сильвера на карточке кнопка «Перейти на Голд». */
+  if (о[5] != null) С.тариф = String(о[5].plan || '').toLowerCase();
   показать();
 }
 function свежее() {
@@ -359,7 +368,8 @@ function свежее() {
     CW.спросить('/rewards/today',     { тихо: true }),
     CW.спросить('/rewards/estimate',  { тихо: true }),
     CW.спросить('/rewards/days',      { тихо: true }),
-    CW.спросить('/plans',             { тихо: true })
+    CW.спросить('/plans',             { тихо: true }),
+    CW.спросить('/plan',              { тихо: true }).catch(function () { return null; })
   ]).then(положить).catch(function () {});
 }
 Promise.all([
@@ -367,7 +377,8 @@ Promise.all([
   CW.спросить('/rewards/today',     { тихо: true, запас: 120 }),
   CW.спросить('/rewards/estimate',  { тихо: true, запас: 120 }),
   CW.спросить('/rewards/days',      { тихо: true, запас: 600 }),
-  CW.спросить('/plans',             { тихо: true, запас: 86400 })
+  CW.спросить('/plans',             { тихо: true, запас: 86400 }),
+  CW.спросить('/plan',              { тихо: true, запас: 120 }).catch(function () { return null; })
 ]).then(function (о) {
   положить(о);
   свежее();
@@ -423,6 +434,10 @@ function кускомПодписка() {
   /* Цена в CUBE: доллара на витрине больше нет. */
   var цена = (С.планы && С.планы.silver && С.планы.silver.month_cube) || null;
 
+  /* С подпиской Сильвер (или старой Premium, она считается Сильвером)
+     можно подняться на Голд. Тариф не пришёл — кнопку не рисуем. */
+  var можноВыше = есть && С.тариф === 'silver';
+
   var у = кусок('подписка' + (есть ? ' есть' : ''),
       '<div class="текст">'
     +   '<div class="имя"><b>' + CW.безопасно(Т('Подписка')) + '</b>'
@@ -436,8 +451,15 @@ function кускомПодписка() {
             + 'управляйте своим цифровым пространством.'))
     +   '</p>'
     + '</div>'
+    + '<div class="кнопки">'
     + '<button class="цена">' + CW.безопасно(есть ? Т('подключена')
-        : (цена ? Т.с('{цена} CUBE/мес', { цена: цена }) : Т('смотреть'))) + '</button>');
+        : (цена ? Т.с('{цена} CUBE/мес', { цена: цена }) : Т('смотреть'))) + '</button>'
+    /* v=999 · Анни: «если я хочу перейти на голд, где кнопка?» Её не было:
+       с подпиской кнопка становилась зелёной «подключена» и не нажималась.
+       Теперь у Сильвера под ней «Перейти на Голд» — окно покажет только
+       Голд, а остаток Сильвера сервер пересчитает в дни Голда (set_plan). */
+    + (можноВыше ? '<button class="цена выше">' + CW.безопасно(Т('Перейти на Голд')) + '</button>' : '')
+    + '</div>');
 
   /* Кнопка открывает окно подписки прямо здесь, а не уводит на
      страницу тарифов: в боевой нажатие на «$6.99/мес» показывает
@@ -446,6 +468,10 @@ function кускомПодписка() {
   у.querySelector('.цена').onclick = function () {
     if (есть) return;
     CW.открыть('premium', { потом: перечитать });
+  };
+  var выше = у.querySelector('.цена.выше');
+  if (выше) выше.onclick = function () {
+    CW.открыть('premium', { выше: true, потом: перечитать });
   };
   return у;
 }

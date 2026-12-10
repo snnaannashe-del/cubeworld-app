@@ -10,15 +10,15 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261209-998" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261210-999" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261209-998" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261210-999" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261209-998">
-<link rel="stylesheet" href="shared/style.css?v=20261209-998">
-<script src="shared/theme.js?v=20261209-998"></script>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-999">
+<link rel="stylesheet" href="shared/style.css?v=20261210-999">
+<script src="shared/theme.js?v=20261210-999"></script>
 <!--
   КУЗНИЦА — служебная страница хозяина. Для всех остальных это просто
   окошко с полем «Код», и так задумано.
@@ -144,8 +144,8 @@ th{ color:var(--текст3); font-weight:600; }
 <body>
 <div class="об" id="об"></div>
 
-<script src="shared/api.js?v=20261209-998"></script>
-<script src="shared/lang.js?v=20261209-998"></script>
+<script src="shared/api.js?v=20261210-999"></script>
+<script src="shared/lang.js?v=20261210-999"></script>
 <script>
 'use strict';
 (function () {
@@ -1027,11 +1027,36 @@ th{ color:var(--текст3); font-weight:600; }
      Эта вкладка существует, чтобы эту разницу было видно глазами.
      ══════════════════════════════════════════════════════════════ */
   function вкладкаКазна(п) {
-    Promise.all([спрос('/admin/treasury'), спрос('/admin/payouts?status=open')])
+    Promise.all([спрос('/admin/treasury'), спрос('/admin/payouts?status=open'),
+                 спрос('/rewards/pool').catch(function () { return {}; })])
       .then(function (оба) {
         var к = (оба[0] || {})['treasury'] || {};
         var очередь = (оба[1] || {})['payouts'] || [];
+        var ф = оба[2] || {};
         п.innerHTML =
+          /* v=999 · ФОНД НАГРАД. Ежедневные CUBE подписчикам платятся из фонда
+             месяца (database.reward_settle_day). Пока фонд 0, дни не
+             закрываются и ждут — у подписчика на экране «Фонд этого месяца
+             ещё не сформирован», а начислений нет. Ставить фонд было нечем,
+             кроме ручного запроса к /admin/reward-pool; теперь — здесь.
+             Ждущие дни сервер дотягивает только за последние 14 суток. */
+          карта('<b>Фонд наград</b>'
+            + '<div class="тихо">Из него каждый день платятся CUBE подписчикам. '
+            + 'Пока фонд месяца 0, начислений нет: дни ждут фонда (не дольше 14 суток).</div>'
+            + '<div class="сетка" style="margin-top:12px">'
+            + плитка('$' + деньги(ф['monthly_usd']), 'фонд на месяц')
+            + плитка('$' + деньги((ф['monthly_usd'] || 0) / 30), 'примерно в день')
+            + плитка('$' + деньги(ф['used_usd']), 'выдано всего')
+            + '</div>'
+            + '<div class="сетка" style="margin-top:10px">'
+            + '<div><label>Фонд на месяц, $</label><input id="фн-сумма" inputmode="decimal" '
+            + 'value="' + безопасно(ф['monthly_usd'] || '') + '"></div>'
+            + '</div>'
+            + '<div class="ряд" style="margin-top:12px">'
+            + '<button id="фн-задать">Задать фонд</button>'
+            + '<button id="фн-начислить">Начислить ждущие дни</button>'
+            + '<span class="тихо" id="фн-итог"></span></div>')
+        +
           карта('<b>Касса</b>'
             + '<div class="тихо">CUBE на счетах людей это обязательство площадки, '
             + 'а не её деньги. Забирать можно только то, что осталось сверх них.</div>'
@@ -1082,6 +1107,32 @@ th{ color:var(--текст3); font-weight:600; }
             + '<button id="кч-поднять">Поднять тариф</button>'
             + '<span class="тихо" id="кч-итог"></span></div>');
 
+        document.getElementById('фн-задать').onclick = function () {
+          var т = String(document.getElementById('фн-сумма').value || '').replace(',', '.').trim();
+          var сумма = Number(т);
+          if (!т || !isFinite(сумма) || сумма < 0) { фондИтог('нужна сумма в долларах', 'беда'); return; }
+          фондИтог('работаю…', 'тихо');
+          спрос('/admin/reward-pool', { способ: 'POST',
+                                        тело: { secret: КЛЮЧ, monthly_usd: сумма } })
+            .then(function (о) { фондИтог('фонд на месяц: $' + деньги(о && о.monthly_usd), 'добро'); })
+            .catch(function (е) { фондИтог((е && е.message) || 'не вышло', 'беда'); });
+        };
+        document.getElementById('фн-начислить').onclick = function () {
+          фондИтог('начисляю…', 'тихо');
+          спрос('/admin/rewards/settle', { способ: 'POST', тело: { secret: КЛЮЧ } })
+            .then(function (о) {
+              var дни = (о && о.settled) || [];
+              var выдано = 0, ждут = 0;
+              дни.forEach(function (д) {
+                выдано += Number(д.paid_cube || 0);
+                if (д.waiting_pool) ждут++;
+              });
+              фондИтог('дней разобрано: ' + дни.length + ', выдано ' + деньги(выдано) + ' CUBE'
+                       + (ждут ? ', ещё ждут фонда: ' + ждут : ''), ждут ? 'беда' : 'добро');
+            })
+            .catch(function (е) { фондИтог((е && е.message) || 'не вышло', 'беда'); });
+        };
+
         кнопки(п, 'беру',  function (ид) { выплата(ид, 'take'); });
         кнопки(п, 'ушло',  function (ид) { выплата(ид, 'sent'); });
         кнопки(п, 'назад', function (ид) { выплата(ид, 'refund'); });
@@ -1110,6 +1161,13 @@ th{ color:var(--текст3); font-weight:600; }
         };
       })
       .catch(function (е) { сорвалось(п, е); });
+  }
+
+  function фондИтог(текст, вид) {
+    var и = document.getElementById('фн-итог');
+    if (!и) return;
+    и.className = вид || 'тихо';
+    и.textContent = текст;
   }
 
   function ключИтог(текст, вид) {
