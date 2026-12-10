@@ -108,6 +108,8 @@ CW.словарь('es-MX', {
   'Этот браузер не умеет трёхмерный мир': 'Este navegador no puede con el mundo en 3D',
   'Трёхмерный мир не завёлся, остаёмся в плоском': 'El mundo en 3D no arrancó, seguimos en plano',
   'Ролик загружен и обрабатывается, это займёт пару минут': 'Video subido y en proceso. Tardará un par de minutos',
+  'Публикуется…': 'Publicando…',
+  'Ролик готовится, ещё несколько секунд…': 'El video se está preparando, unos segundos más…',
   'Ролик загружен, готовлю к показу…': 'Video subido, preparándolo…',
   'Ролик ещё дообрабатывается, в ленте заиграет через минуту': 'El video aún se está procesando, se reproducirá en el feed en un minuto',
   'Нет связи с хранилищем видео': 'No hay conexión con el almacenamiento de video',

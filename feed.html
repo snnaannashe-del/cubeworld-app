@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261210-1033" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261210-1034" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261210-1033" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261210-1034" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1033">
-<link rel="stylesheet" href="shared/style.css?v=20261210-1033">
-<link rel="stylesheet" href="shared/window.css?v=20261210-1033">
-<link rel="stylesheet" href="shared/account.css?v=20261210-1033">
-<script src="shared/theme.js?v=20261210-1033"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261210-1033">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1034">
+<link rel="stylesheet" href="shared/style.css?v=20261210-1034">
+<link rel="stylesheet" href="shared/window.css?v=20261210-1034">
+<link rel="stylesheet" href="shared/account.css?v=20261210-1034">
+<script src="shared/theme.js?v=20261210-1034"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261210-1034">
 <!--
   ЛЕНТА.
 
@@ -746,6 +746,13 @@ html.эфир-в-ленте .вкладки{ visibility:hidden !important; }
 .файл-кадр .что{ font-size:0.9333rem; color:rgba(255,255,255,.72); line-height:1.6;
   word-break:break-word; }
 .файл-кадр.сбой .знак{ color:var(--красный); }
+/* v=1034 · «Ролик готовится» поверх обложки, пока Bunny доделывает файл */
+.файл-кадр.готовится{ position:absolute; inset:0; z-index:3; background:rgba(0,0,0,.45);
+  pointer-events:none; }
+.файл-кадр.готовится .крутилка{ width:34px; height:34px; border-radius:50%;
+  border:3px solid rgba(255,255,255,.25); border-top-color:#fff;
+  animation:готовится-круг 0.9s linear infinite; }
+@keyframes готовится-круг{ to{ transform:rotate(360deg); } }
 .ютуб{ width:100%; height:100%; }
 
 /* ── ШКАЛА ПРОИГРЫВАНИЯ ──────────────────────────────────────────────
@@ -931,20 +938,20 @@ html.эфир-в-ленте .вкладки{ visibility:hidden !important; }
 </head>
 <body>
 
-<script src="shared/api.js?v=20261210-1033"></script>
-<script src="shared/ui.js?v=20261210-1033"></script>
-<script src="shared/смайлы.js?v=20261210-1033"></script>
-<script src="shared/лица.js?v=20261210-1033"></script>
-<script src="shared/эфир.js?v=20261210-1033"></script>
-<script src="shared/icons.js?v=20261210-1033"></script>
-<script src="shared/window.js?v=20261210-1033"></script>
-<script src="shared/без-копий.js?v=20261210-1033"></script>
-<script src="shared/time.js?v=20261210-1033"></script>
-<script src="shared/auth.js?v=20261210-1033"></script>
-<script src="shared/lang.js?v=20261210-1033"></script>
-<script src="shared/account.js?v=20261210-1033"></script>
-<script src="shared/shell.js?v=20261210-1033"></script>
-<script src="shared/shelf.js?v=20261210-1033"></script>
+<script src="shared/api.js?v=20261210-1034"></script>
+<script src="shared/ui.js?v=20261210-1034"></script>
+<script src="shared/смайлы.js?v=20261210-1034"></script>
+<script src="shared/лица.js?v=20261210-1034"></script>
+<script src="shared/эфир.js?v=20261210-1034"></script>
+<script src="shared/icons.js?v=20261210-1034"></script>
+<script src="shared/window.js?v=20261210-1034"></script>
+<script src="shared/без-копий.js?v=20261210-1034"></script>
+<script src="shared/time.js?v=20261210-1034"></script>
+<script src="shared/auth.js?v=20261210-1034"></script>
+<script src="shared/lang.js?v=20261210-1034"></script>
+<script src="shared/account.js?v=20261210-1034"></script>
+<script src="shared/shell.js?v=20261210-1034"></script>
+<script src="shared/shelf.js?v=20261210-1034"></script>
 <script>
 'use strict';
 
@@ -2699,6 +2706,8 @@ function сделатьКадр(п) {
    это — значит ссылка правда мёртвая, и тогда говорим прямо. Для
    mp4 ничего не меняется: ошибки нет — нет и запасного пути. */
 function запасныйПуть(кадр, ролик) {
+  /* v=1034 · Ролик Bunny ещё готовится — ждём его, а не пишем «не открылся». */
+  if (роликГотовится(кадр, ролик)) return;
   /* v=978 · Файл Bunny не открылся: сперва 720p, потом плейлист. */
   var сейчас = ролик.getAttribute('src') || '';
   if (/play_1080p\.mp4/.test(сейчас)) {
@@ -2723,6 +2732,75 @@ function запасныйПуть(кадр, ролик) {
   ролик.dataset.запас = 'да';
   ролик.src = свой + '#t=0.001';
   ролик.load();
+}
+
+/* ── РОЛИК ТОЛЬКО ЧТО ОПУБЛИКОВАН И ЕЩЁ ГОТОВИТСЯ. v=1034 ──
+   Анна: «сделай как в ТикТоке». Ролик публикуется, как только файл
+   дошёл до Bunny, а Bunny делает из него play_720p.mp4 ещё секунд
+   тридцать. Всё это время адрес отвечает 404, и лента писала
+   «Ролик не открылся». Теперь на первой же ошибке спрашиваем у CDN,
+   есть ли уже 720p. Нет — кладём поверх обложки «Ролик готовится»,
+   спрашиваем каждые 4 секунды и, как только файл появился, ставим его
+   и запускаем, если человек всё ещё на этом ролике. Есть — значит,
+   беда другая, и дальше идёт обычный запасной путь. */
+function роликГотовится(кадр, ролик) {
+  if (ролик.dataset.готовится === 'проверен') return false;
+  var сейчас = ролик.getAttribute('src') || '';
+  var м = сейчас.match(/^(https:\/\/[^\/]+\.b-cdn\.net\/[0-9a-f-]{36}\/)play_\d+p\.mp4/i);
+  if (!м || !window.fetch) return false;
+  if (ролик.dataset.готовится === 'ждём') return true;
+  ролик.dataset.готовится = 'ждём';
+  var файл = м[1] + 'play_720p.mp4';
+  var начало = Date.now();
+  var плашка = null;
+  function есть() {
+    return fetch(файл, { method: 'HEAD', cache: 'no-store' })
+      .then(function (о) { return о.ok; }, function () { return null; });
+  }
+  function показать() {
+    if (плашка || !кадр.isConnected) return;
+    плашка = сделать('div', 'файл-кадр готовится');
+    плашка.innerHTML = '<div class="крутилка"></div>'
+                     + '<div class="что">' + CW.безопасно(Т('Ролик готовится, ещё несколько секунд…')) + '</div>';
+    кадр.appendChild(плашка);
+  }
+  function убрать() {
+    if (плашка && плашка.parentNode) плашка.parentNode.removeChild(плашка);
+    плашка = null;
+  }
+  function дальше(готов) {
+    if (!кадр.isConnected) return;
+    if (готов === true) {
+      убрать();
+      ролик.dataset.готовится = 'проверен';
+      /* Мог прийти уже 1080p: ставим то качество, что просили сначала. */
+      ролик.src = сейчас.split('#')[0] + '#t=0.001';
+      ролик.load();
+      if (String(С.текущий) === String(кадр.dataset.номер) && ТРОГАЛИ) {
+        ролик.play().catch(function () {});
+      }
+      return;
+    }
+    if (готов === null || Date.now() - начало > 15 * 60 * 1000) {
+      /* сеть молчит или ждём слишком долго — обычный запасной путь */
+      убрать();
+      ролик.dataset.готовится = 'проверен';
+      запасныйПуть(кадр, ролик);
+      return;
+    }
+    показать();
+    setTimeout(function () { есть().then(дальше); }, 4000);
+  }
+  есть().then(function (готов) {
+    /* Файл есть, а не открылся — это не «готовится», а другая беда. */
+    if (готов === true && Date.now() - начало < 4000 && !плашка) {
+      ролик.dataset.готовится = 'проверен';
+      запасныйПуть(кадр, ролик);
+      return;
+    }
+    дальше(готов);
+  });
+  return true;
 }
 
 /* ── ПУСТЬ ЧЁРНЫЙ ПРЯМОУГОЛЬНИК САМ СКАЖЕТ, ПОЧЕМУ ──

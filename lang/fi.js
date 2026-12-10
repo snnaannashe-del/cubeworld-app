@@ -3519,6 +3519,8 @@ CW.словарь('fi', {
   'Комиссия внутри площадки = 0': 'Palkkio alustan sisällä = 0',
   'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'Gold on voimassa vielä {дней} päivää. Voit vaihtaa Silveriin, kun se päättyy.',
   'Ролик загружен и обрабатывается, это займёт пару минут': 'Video ladattu ja käsitellään. Tämä kestää pari minuuttia',
+  'Публикуется…': 'Julkaistaan…',
+  'Ролик готовится, ещё несколько секунд…': 'Videota valmistellaan, vielä muutama sekunti…',
   'Ролик загружен, готовлю к показу…': 'Video ladattu, valmistellaan…',
   'Ролик ещё дообрабатывается, в ленте заиграет через минуту': 'Videota käsitellään vielä, se toistuu syötteessä minuutin päästä',
   'Нет связи с хранилищем видео': 'Ei yhteyttä videotallennukseen',
