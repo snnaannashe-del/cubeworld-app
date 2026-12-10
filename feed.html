@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261210-1040" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261210-1041" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261210-1040" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261210-1041" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1040">
-<link rel="stylesheet" href="shared/style.css?v=20261210-1040">
-<link rel="stylesheet" href="shared/window.css?v=20261210-1040">
-<link rel="stylesheet" href="shared/account.css?v=20261210-1040">
-<script src="shared/theme.js?v=20261210-1040"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261210-1040">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1041">
+<link rel="stylesheet" href="shared/style.css?v=20261210-1041">
+<link rel="stylesheet" href="shared/window.css?v=20261210-1041">
+<link rel="stylesheet" href="shared/account.css?v=20261210-1041">
+<script src="shared/theme.js?v=20261210-1041"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261210-1041">
 <!--
   ЛЕНТА.
 
@@ -938,20 +938,20 @@ html.эфир-в-ленте .вкладки{ visibility:hidden !important; }
 </head>
 <body>
 
-<script src="shared/api.js?v=20261210-1040"></script>
-<script src="shared/ui.js?v=20261210-1040"></script>
-<script src="shared/смайлы.js?v=20261210-1040"></script>
-<script src="shared/лица.js?v=20261210-1040"></script>
-<script src="shared/эфир.js?v=20261210-1040"></script>
-<script src="shared/icons.js?v=20261210-1040"></script>
-<script src="shared/window.js?v=20261210-1040"></script>
-<script src="shared/без-копий.js?v=20261210-1040"></script>
-<script src="shared/time.js?v=20261210-1040"></script>
-<script src="shared/auth.js?v=20261210-1040"></script>
-<script src="shared/lang.js?v=20261210-1040"></script>
-<script src="shared/account.js?v=20261210-1040"></script>
-<script src="shared/shell.js?v=20261210-1040"></script>
-<script src="shared/shelf.js?v=20261210-1040"></script>
+<script src="shared/api.js?v=20261210-1041"></script>
+<script src="shared/ui.js?v=20261210-1041"></script>
+<script src="shared/смайлы.js?v=20261210-1041"></script>
+<script src="shared/лица.js?v=20261210-1041"></script>
+<script src="shared/эфир.js?v=20261210-1041"></script>
+<script src="shared/icons.js?v=20261210-1041"></script>
+<script src="shared/window.js?v=20261210-1041"></script>
+<script src="shared/без-копий.js?v=20261210-1041"></script>
+<script src="shared/time.js?v=20261210-1041"></script>
+<script src="shared/auth.js?v=20261210-1041"></script>
+<script src="shared/lang.js?v=20261210-1041"></script>
+<script src="shared/account.js?v=20261210-1041"></script>
+<script src="shared/shell.js?v=20261210-1041"></script>
+<script src="shared/shelf.js?v=20261210-1041"></script>
 <script>
 'use strict';
 
@@ -1400,6 +1400,39 @@ function нажать(что) {
 /* ═══════════════════════════════════════════════════════════════════════
    ЗАГРУЗКА
    ═══════════════════════════════════════════════════════════════════════ */
+/* ── v=1041 · ТОЛЬКО ЧТО ОПУБЛИКОВАННОЕ - ПЕРВЫМ ──
+   Окно публикации оставляет запись в sessionStorage и уводит сюда с
+   ?post=номер. Берём её один раз и не старше двух минут: первая порция
+   ленты ставит её на самый верх, а дальше идёт обычная лента. */
+var СВЕЖАЯ = (function () {
+  try {
+    var с = JSON.parse(sessionStorage.getItem('cw_свежая_запись') || 'null');
+    sessionStorage.removeItem('cw_свежая_запись');
+    if (!с || с.id == null || Date.now() - (с.когда || 0) > 120000) return null;
+    var вп = new URLSearchParams(location.search);
+    if (String(вп.get('post') || вп.get('пост') || '') !== String(с.id)) return null;
+    return с;
+  } catch (е) { return null; }
+})();
+function свежуюПервой() {
+  if (!СВЕЖАЯ) return;
+  var ид = String(СВЕЖАЯ.id), где = -1;
+  for (var и = 0; и < С.всё.length; и++) { if (String(С.всё[и].id) === ид) { где = и; break; } }
+  var з = где >= 0 ? С.всё.splice(где, 1)[0] : СВЕЖАЯ.запись;
+  if (з && з.id != null) С.всё.unshift(з);
+}
+if (СВЕЖАЯ) {
+  CW.сказать(Т('Опубликовано'), 2500);
+  /* Полную запись (с именем и лицом автора) просим сразу: успеет
+     раньше ленты - встанет она, не успеет - стоит ответ публикации. */
+  CW.спросить('/feed/post/' + encodeURIComponent(СВЕЖАЯ.id), { тихо: true })
+    .then(function (п) {
+      if (!п || п.id == null || String(п.id) !== String(СВЕЖАЯ.id)) return;
+      if (полоса.querySelector('.кадр[data-номер="' + п.id + '"]')) return;
+      СВЕЖАЯ.запись = п;
+    }).catch(function () {});
+}
+
 взятьПервое();
 
 function взятьПервое() {
@@ -1516,6 +1549,7 @@ function подгрузить(первый) {
       var было = {};
       С.всё.forEach(function (п) { было[п.id] = 1; });
       д.forEach(function (п) { if (!было[п.id]) С.всё.push(п); });
+      if (первый) свежуюПервой();   /* v=1041 */
 
       отобрать();
       добрать(первый ? ДОБОР : 0);
