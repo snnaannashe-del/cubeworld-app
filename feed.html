@@ -1966,7 +1966,12 @@ function слушать(где) {
     н = null;
     if (!е.touches || е.touches.length !== 1) return;
     var т = е.target;
-    if (т && т.closest && т.closest('input, textarea, .эф-полка')) return;
+    /* v=1017 · Поле чата внизу занимает полосу во всю ширину, и палец,
+       начавший с него, ленту не листал. Пропускаем поле только когда в
+       нём пишут (оно в фокусе): тогда палец двигает текст. */
+    if (т && т.closest && т.closest('.эф-полка')) return;
+    var поле = т && т.closest ? т.closest('input, textarea') : null;
+    if (поле && (поле === document.activeElement || поле.type === 'range')) return;
     var л = лента(т);
     н = { x: е.touches[0].clientX, y: е.touches[0].clientY, когда: Date.now(),
           полоса: полоса.scrollTop, лента: л, лентаБыло: л ? л.scrollTop : 0 };
