@@ -676,11 +676,13 @@
       }
       var пс = ВЕЩАНИЕ.пс;
       return пс.getStats().then(function (все) {
-        var и = null, пара = null;
+        var и = null, пара = null, кодеки = {};
         все.forEach(function (о) {
           if (о.type === 'outbound-rtp' && о.kind === 'video') и = о;
           if (о.type === 'candidate-pair' && о.state === 'succeeded') пара = о;
+          if (о.type === 'codec') кодеки[о.id] = о;
         });
+        var к = и && и.codecId && кодеки[и.codecId];
         return {
           связь: пс.connectionState || '?',
           лёд: пс.iceConnectionState || '?',
@@ -689,7 +691,12 @@
           вСек: и ? Number(и.framesPerSecond || 0) : 0,
           ширина: и ? Number(и.frameWidth || 0) : 0,
           высота: и ? Number(и.frameHeight || 0) : 0,
-          круг: пара ? Number(пара.currentRoundTripTime || 0) : 0
+          круг: пара ? Number(пара.currentRoundTripTime || 0) : 0,
+          /* v=1021 · чем жмёт, железом или процессором, и что его душит */
+          кодек: к ? String(к.mimeType || '').replace('video/', '') : '',
+          жмёт: и ? String(и.encoderImplementation || '') : '',
+          душит: и ? String(и.qualityLimitationReason || '') : '',
+          поток: пара ? Math.round(Number(пара.availableOutgoingBitrate || 0) / 1000) : 0
         };
       }).catch(function () { return null; });
     },
@@ -728,12 +735,15 @@
         return Promise.resolve(null);
       }
       return ПРОСМОТР.пс.getStats().then(function (все) {
-        var в = null, пара = null;
+        var в = null, пара = null, кодеки = {};
         все.forEach(function (о) {
           if (о.type === 'inbound-rtp' && о.kind === 'video') в = о;
           if (о.type === 'candidate-pair' && о.state === 'succeeded') пара = о;
+          if (о.type === 'codec') кодеки[о.id] = о;
         });
         if (!в) return null;
+        var к = в.codecId && кодеки[в.codecId];
+        var вышло = Number(в.jitterBufferEmittedCount || 0);
         return {
           кадров: Number(в.framesPerSecond || 0),
           ширина: Number(в.frameWidth || 0),
@@ -745,7 +755,12 @@
           замерло: Number(в.totalFreezesDuration || 0),
           дрожь: Number(в.jitter || 0),
           байт: Number(в.bytesReceived || 0),
-          круг: пара ? Number(пара.currentRoundTripTime || 0) : 0
+          круг: пара ? Number(пара.currentRoundTripTime || 0) : 0,
+          /* v=1021 */
+          кодек: к ? String(к.mimeType || '').replace('video/', '') : '',
+          разбор: String(в.decoderImplementation || ''),
+          запас: вышло ? Math.round(Number(в.jitterBufferDelay || 0) / вышло * 1000) : 0,
+          разборМс: Number(в.framesDecoded || 0) ? Math.round(Number(в.totalDecodeTime || 0) / Number(в.framesDecoded) * 1000) : 0
         };
       }).catch(function () { return null; });
     },
