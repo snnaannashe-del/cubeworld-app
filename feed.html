@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261210-1015" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261210-1016" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261210-1015" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261210-1016" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1015">
-<link rel="stylesheet" href="shared/style.css?v=20261210-1015">
-<link rel="stylesheet" href="shared/window.css?v=20261210-1015">
-<link rel="stylesheet" href="shared/account.css?v=20261210-1015">
-<script src="shared/theme.js?v=20261210-1015"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261210-1015">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1016">
+<link rel="stylesheet" href="shared/style.css?v=20261210-1016">
+<link rel="stylesheet" href="shared/window.css?v=20261210-1016">
+<link rel="stylesheet" href="shared/account.css?v=20261210-1016">
+<script src="shared/theme.js?v=20261210-1016"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261210-1016">
 <!--
   ЛЕНТА.
 
@@ -907,20 +907,20 @@ html.эфир-в-ленте .вкладки{ visibility:hidden !important; }
 </head>
 <body>
 
-<script src="shared/api.js?v=20261210-1015"></script>
-<script src="shared/ui.js?v=20261210-1015"></script>
-<script src="shared/смайлы.js?v=20261210-1015"></script>
-<script src="shared/лица.js?v=20261210-1015"></script>
-<script src="shared/эфир.js?v=20261210-1015"></script>
-<script src="shared/icons.js?v=20261210-1015"></script>
-<script src="shared/window.js?v=20261210-1015"></script>
-<script src="shared/без-копий.js?v=20261210-1015"></script>
-<script src="shared/time.js?v=20261210-1015"></script>
-<script src="shared/auth.js?v=20261210-1015"></script>
-<script src="shared/lang.js?v=20261210-1015"></script>
-<script src="shared/account.js?v=20261210-1015"></script>
-<script src="shared/shell.js?v=20261210-1015"></script>
-<script src="shared/shelf.js?v=20261210-1015"></script>
+<script src="shared/api.js?v=20261210-1016"></script>
+<script src="shared/ui.js?v=20261210-1016"></script>
+<script src="shared/смайлы.js?v=20261210-1016"></script>
+<script src="shared/лица.js?v=20261210-1016"></script>
+<script src="shared/эфир.js?v=20261210-1016"></script>
+<script src="shared/icons.js?v=20261210-1016"></script>
+<script src="shared/window.js?v=20261210-1016"></script>
+<script src="shared/без-копий.js?v=20261210-1016"></script>
+<script src="shared/time.js?v=20261210-1016"></script>
+<script src="shared/auth.js?v=20261210-1016"></script>
+<script src="shared/lang.js?v=20261210-1016"></script>
+<script src="shared/account.js?v=20261210-1016"></script>
+<script src="shared/shell.js?v=20261210-1016"></script>
+<script src="shared/shelf.js?v=20261210-1016"></script>
 <script>
 'use strict';
 
@@ -2052,21 +2052,47 @@ function эфирВКадреВести() {
      листается». Пока поле с клавиатурой, страница подводит его вверх и
      сдвигает внешние слои. Клавиатура ушла — сдвиг оставался, и слой
      эфира стоял не над своей полосой. Ушли из поля — всё на место. */
+  function пишут() {
+    var а = document.activeElement;
+    return !!(а && эфСлой.contains(а) && (/^(INPUT|TEXTAREA)$/.test(а.tagName) || а.isContentEditable));
+  }
+  function выровнять() {
+    if (пишут()) return;
+    for (var е = эфСлой.parentElement; е; е = е.parentElement) {
+      if (е.scrollTop) е.scrollTop = 0;
+      if (е.scrollLeft) е.scrollLeft = 0;
+    }
+    try { window.scrollTo(0, 0); } catch (о) {}
+    if (ЭФИРВКАДРЕ && ЭФИРВКАДРЕ.узел && ЭФИРВКАДРЕ.узел.parentNode === полоса) {
+      полоса.scrollTop = ЭФИРВКАДРЕ.узел.offsetTop;
+    }
+    эфСлой.classList.remove('листаем');
+  }
   эфСлой.addEventListener('focusout', function () {
-    setTimeout(function () {
-      var а = document.activeElement;
-      if (а && эфСлой.contains(а) && /^(INPUT|TEXTAREA)$/.test(а.tagName)) return;
-      for (var е = эфСлой.parentElement; е; е = е.parentElement) {
-        if (е.scrollTop) е.scrollTop = 0;
-        if (е.scrollLeft) е.scrollLeft = 0;
-      }
-      try { window.scrollTo(0, 0); } catch (о) {}
-      if (ЭФИРВКАДРЕ && ЭФИРВКАДРЕ.узел && ЭФИРВКАДРЕ.узел.parentNode === полоса) {
-        полоса.scrollTop = ЭФИРВКАДРЕ.узел.offsetTop;
-      }
-      эфСлой.classList.remove('листаем');
-    }, 300);
+    setTimeout(выровнять, 300);
+    setTimeout(выровнять, 800);     /* айфон докручивает страницу позже */
   }, true);
+  /* v=1016 · Анна: «написал сообщение в чат — лента перестала
+     свайпать». После отправки поле остаётся выбранным: клавиатура
+     стоит или прячется, а поле всё ещё «в работе», и страница так и
+     остаётся сдвинутой под клавиатуру. Касание по картинке на айфоне
+     поле не снимает. Теперь снимаем сами: тронули экран мимо строки
+     ввода — поле отпускаем, клавиатура уходит, всё встаёт на место.
+     И ещё раз выравниваем, когда клавиатура ушла (видимое выросло). */
+  document.addEventListener('touchstart', function (е) {
+    if (!пишут()) return;
+    var т = е.target;
+    if (т && т.closest && т.closest('.эф-ввод, .эф-полка, .смайлы-панель, .эф-реакции')) return;
+    try { document.activeElement.blur(); } catch (о) {}
+  }, { capture: true, passive: true });
+  if (window.visualViewport) {
+    var видБыл = window.visualViewport.height;
+    window.visualViewport.addEventListener('resize', function () {
+      var в = window.visualViewport.height;
+      if (в > видБыл + 80) { setTimeout(выровнять, 120); setTimeout(выровнять, 500); }
+      видБыл = в;
+    });
+  }
   эфСлой.addEventListener('loadedmetadata', поперёк, true);
   эфСлой.addEventListener('resize', поперёк, true);
   полоса.addEventListener('loadedmetadata', поперёк, true);
