@@ -139,22 +139,23 @@
 
   /* v=1001 · потолок и порядок уступок ставим ещё раз после обмена:
      часть браузеров (Сафари) забывает sendEncodings, пока не договорились. */
-  function телефон() {
-    try { return !(window.matchMedia('(pointer:fine)').matches && !('ontouchstart' in window)); }
-    catch (е) { return true; }
-  }
   function качествоДержать(пВидео) {
     try {
       var отпр = пВидео && пВидео.sender;
       if (!отпр || !отпр.getParameters || !отпр.setParameters) return;
       var пр = отпр.getParameters();
       if (!пр.encodings || !пр.encodings.length) пр.encodings = [{}];
-      пр.encodings[0].maxBitrate = 4000000;
+      /* v=1018 · Анна: «картинка норм, но можно лучше». Кубы в игре
+         летают, а быстрое движение съедает поток: 4 Мбит/с мало для
+         1080×1920. Потолок 6 Мбит/с. И 'balanced' теперь везде: с
+         компьютера кодировщик тоже выкидывал кадры, когда не успевал, и
+         зритель видел рывки при ровной картинке у ведущего. */
+      пр.encodings[0].maxBitrate = 6000000;
       пр.encodings[0].maxFramerate = 30;
       /* v=1017 · С телефона ведущего — 'balanced': когда телефону тяжко,
          кодировщик чуть сбавит чёткость, а не выкинет кадры. Выкинутые
          кадры зритель видел рывками и потом «ускорением». */
-      пр.degradationPreference = телефон() ? 'balanced' : 'maintain-resolution';
+      пр.degradationPreference = 'balanced';
       var п = отпр.setParameters(пр);
       if (п && п.catch) п.catch(function () {});
     } catch (е) {}
@@ -225,7 +226,7 @@
       if (видео) {
         try {
           пВидео = пс.addTransceiver(видео, { direction: 'sendonly',
-            sendEncodings: [{ maxBitrate: 4000000, maxFramerate: 30 }] });
+            sendEncodings: [{ maxBitrate: 6000000, maxFramerate: 30 }] });
         } catch (е) {
           пВидео = пс.addTransceiver(видео, { direction: 'sendonly' });
         }
