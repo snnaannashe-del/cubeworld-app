@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261210-1001" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261210-1003" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261210-1001" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261210-1003" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1001">
-<link rel="stylesheet" href="shared/style.css?v=20261210-1001">
-<link rel="stylesheet" href="shared/window.css?v=20261210-1001">
-<link rel="stylesheet" href="shared/account.css?v=20261210-1001">
-<script src="shared/theme.js?v=20261210-1001"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261210-1001">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1003">
+<link rel="stylesheet" href="shared/style.css?v=20261210-1003">
+<link rel="stylesheet" href="shared/window.css?v=20261210-1003">
+<link rel="stylesheet" href="shared/account.css?v=20261210-1003">
+<script src="shared/theme.js?v=20261210-1003"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261210-1003">
 <!--
   ЛЕНТА.
 
@@ -489,6 +489,15 @@
   position:absolute; inset:0; width:100%; height:100%;
   object-fit:cover; display:block;
 }
+/* v=1003 · живое видео соседей лежит поверх снимка и видно, только
+   когда пошло. */
+.эф-слайд > .эфк-живое{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; display:block; opacity:0; pointer-events:none;
+  background:transparent;
+}
+.эф-слайд > .эфк-живое.идёт{ opacity:1; }
+.эф-слайд > .эфк-живое.поперёк{ object-fit:contain; background:#000; }
 /* Пока эфир в этот кадр не въехал, по нему видно, кто там: имя и
    метка поверх картинки, как на прежней карточке. */
 .эф-слайд .эфк-верх{
@@ -544,6 +553,26 @@
    сверху и говорит то же самое. */
 .полоса.под-эфиром .эф-слайд .эфк-верх{ display:none; }
 
+/* ── ВХОД В СТРИМЫ БЕЗ ЛИШНИХ КАДРОВ. v=1003 ──
+   Анна: «включаю стрим - вижу кадр с именем, потом снимок, и только
+   потом эфир; убрать их». Пока первое видео не пошло, кадр под окном
+   просто чёрный: ни подложки с именем, ни снимка. Окно эфира с шапкой
+   и кнопками стоит сразу. */
+.полоса.эфир-вход .эф-слайд{ background:#000; }
+.полоса.эфир-вход .эф-слайд > .эфк-кадр,
+.полоса.эфир-вход .эф-слайд .эфк-верх{ visibility:hidden; }
+.полоса.эфир-вход ~ .эф-слой .эф-живой{ visibility:hidden; }
+
+/* ── ПОД ЭФИРОМ НЕТ НИЖНЕГО МЕНЮ ЛЕНТЫ. v=1003 ──
+   Анна: «кнопки внизу уехали, там другой блок меню, а должно быть как
+   у ведущего». У ведущего внизу «Подарки» и «Чаевые»; у зрителя на
+   них ложилась полоса разделов ленты. Пока эфир открыт, полосы нет и
+   место под неё не держим; крестик вернёт её. */
+html.эфир-в-ленте .об-низ{ display:none !important; }
+@media (max-width:980px){
+  html.эфир-в-ленте .столб{ padding-bottom:0 !important; }
+}
+
 /* ── НИЖНЕЙ СТРОКИ «В ЭФИРЕ · глаз · сердце» НЕТ. v=1001 ──
    Анна: «глаз дублируется, он есть вверху; сердца у нас нет, мы его
    убрали; а где LIVE — просто поднять красную точку наверх, как у нас
@@ -567,7 +596,7 @@
    телефоне вырезало из него середину и растягивало: картинка крупная,
    кубы огромные. Когда стороны кадра и экрана разные, показываем
    кадр целиком (contain), с полями сверху и снизу. */
-.эф-слой .эф-кадр video.поперёк{ object-fit:contain !important; }
+.эф-слой .эф-кадр video.поперёк{ object-fit:contain !important; background:#000; }
 .стрим{
   display:flex; flex-direction:column; gap:10px; width:100%;
   padding:12px; border-radius:16px; cursor:pointer; text-align:start;
@@ -817,20 +846,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261210-1001"></script>
-<script src="shared/ui.js?v=20261210-1001"></script>
-<script src="shared/смайлы.js?v=20261210-1001"></script>
-<script src="shared/лица.js?v=20261210-1001"></script>
-<script src="shared/эфир.js?v=20261210-1001"></script>
-<script src="shared/icons.js?v=20261210-1001"></script>
-<script src="shared/window.js?v=20261210-1001"></script>
-<script src="shared/без-копий.js?v=20261210-1001"></script>
-<script src="shared/time.js?v=20261210-1001"></script>
-<script src="shared/auth.js?v=20261210-1001"></script>
-<script src="shared/lang.js?v=20261210-1001"></script>
-<script src="shared/account.js?v=20261210-1001"></script>
-<script src="shared/shell.js?v=20261210-1001"></script>
-<script src="shared/shelf.js?v=20261210-1001"></script>
+<script src="shared/api.js?v=20261210-1003"></script>
+<script src="shared/ui.js?v=20261210-1003"></script>
+<script src="shared/смайлы.js?v=20261210-1003"></script>
+<script src="shared/лица.js?v=20261210-1003"></script>
+<script src="shared/эфир.js?v=20261210-1003"></script>
+<script src="shared/icons.js?v=20261210-1003"></script>
+<script src="shared/window.js?v=20261210-1003"></script>
+<script src="shared/без-копий.js?v=20261210-1003"></script>
+<script src="shared/time.js?v=20261210-1003"></script>
+<script src="shared/auth.js?v=20261210-1003"></script>
+<script src="shared/lang.js?v=20261210-1003"></script>
+<script src="shared/account.js?v=20261210-1003"></script>
+<script src="shared/shell.js?v=20261210-1003"></script>
+<script src="shared/shelf.js?v=20261210-1003"></script>
 <script>
 'use strict';
 
@@ -1731,7 +1760,7 @@ var ЭФИРЗАКРЫТ = null;
 
 /* эфСлой создаётся рядом с полосой, выше по файлу. */
 
-function эфирПоказать(место) {
+function эфирПоказать(место, безСоседей) {
   if (ЭФИРПОКАЗЧАСЫ) { clearTimeout(ЭФИРПОКАЗЧАСЫ); ЭФИРПОКАЗЧАСЫ = null; }
   if (!место || !место.parentNode || !место.classList.contains('ждёт')) return;
   /* Прежние окна, что ещё стоят, убираем в тот же миг. */
@@ -1741,6 +1770,60 @@ function эфирПоказать(место) {
   место.classList.remove('ждёт');
   эфСлой.classList.add('есть');
   полоса.classList.add('под-эфиром');
+  эфирМенюЛенты(true);
+  /* Окно стоит - теперь греем соседей. v=1003 */
+  if (!безСоседей) эфирСоседиДержать(true);
+}
+
+/* ── СОСЕДИ НАГОТОВЕ. v=1003 ──
+   Анна: «плавно и быстро прогружается следующий, и когда листаю
+   обратно, прежний не висит кадром». Видео эфира выше и ниже
+   подтягивается заранее (без звука и без отметки «смотрю»), а тот, с
+   которого ушли, не закрывается сразу. Перелистнул - видео уже идёт. */
+function эфирСоседиДержать(всех) {
+  if (!ЭФИРВКАДРЕ || !ЭФИРВКАДРЕ.узел) return;
+  var узел = ЭФИРВКАДРЕ.узел;
+  var список = [ЭФИРВКАДРЕ.ид];
+  if (всех) {
+    var выше = узел.previousElementSibling, ниже = узел.nextElementSibling;
+    if (ниже && ниже.classList.contains('эф-слайд')) список.push(Number(ниже.dataset.ид));
+    if (выше && выше.classList.contains('эф-слайд')) список.push(Number(выше.dataset.ид));
+  }
+  CW.нужен('shared/эфир-посредник.js').then(function () {
+    if (!CW.посредник || !CW.посредник.запас) return;
+    CW.посредник.запас(список, эфирЖивоеПришло);
+    эфирЖивыеРасставить(список);
+  }).catch(function () {});
+}
+
+function эфирЖивоеПришло(эфир) {
+  var ч = ЭФИРКАРТЫ[String(эфир)];
+  if (ч && ЭФИРВКАДРЕ) эфирЖивоеДать(ч, true);
+}
+
+function эфирЖивоеДать(ч, да) {
+  var в = ч && ч.живое;
+  if (!в) return;
+  var поток = (да && CW.посредник && CW.посредник.потокЭфира)
+    ? CW.посредник.потокЭфира(ч.ид) : null;
+  if (поток) {
+    if (в.srcObject !== поток) {
+      try { в.srcObject = поток; } catch (е) {}
+    }
+    var п = в.play(); if (п && п.catch) п.catch(function () {});
+  } else if (в.srcObject) {
+    в.classList.remove('идёт');
+    try { в.srcObject = null; } catch (е) {}
+  }
+}
+
+function эфирЖивыеРасставить(список) {
+  var нужны = {};
+  (список || []).forEach(function (ид) { нужны[String(ид)] = true; });
+  if (!ЭФИРКАРТЫ) return;
+  Object.keys(ЭФИРКАРТЫ).forEach(function (ид) {
+    эфирЖивоеДать(ЭФИРКАРТЫ[ид], !!нужны[ид]);
+  });
 }
 
 function эфирМестоУбрать(м) {
@@ -1779,12 +1862,23 @@ function эфирВКадреВести() {
     ждём = setTimeout(function () {
       эфСлой.classList.remove('листаем');
       эфирВКадреПоправить();
-    }, 250);
+    }, 200);
     }, { passive: true });
+  /* v=1003 · Где браузер умеет сказать «прокрутка встала» - не ждём
+     лишних долей секунды. */
+  полоса.addEventListener('scrollend', function () {
+    clearTimeout(ждём);
+    эфСлой.classList.remove('листаем');
+    эфирВКадреПоправить();
+  });
   /* Видео в новом окне пошло — подменяем. playing не всплывает. */
   эфСлой.addEventListener('playing', function (е) {
     var м = е.target && е.target.closest ? е.target.closest('.эф-место') : null;
-    if (м && ЭФИРВКАДРЕ && ЭФИРВКАДРЕ.место === м) эфирПоказать(м);
+    if (м && ЭФИРВКАДРЕ && ЭФИРВКАДРЕ.место === м) {
+      эфирПоказать(м);
+      /* Первое видео пошло: чёрный вход больше не нужен, соседей греем. */
+      if (полоса.classList.contains('эфир-вход')) { эфирВходСнять(); эфирСоседиДержать(true); }
+    }
   }, true);
   /* v=1000 · лежачий кадр (ведущий с ноутбука) на стоячем экране
      вписываем, а не режем. Размер видео известен после loadedmetadata и
@@ -1798,6 +1892,8 @@ function эфирВКадреВести() {
   }
   эфСлой.addEventListener('loadedmetadata', поперёк, true);
   эфСлой.addEventListener('resize', поперёк, true);
+  полоса.addEventListener('loadedmetadata', поперёк, true);
+  полоса.addEventListener('resize', поперёк, true);
   ЭФИРСМОТРЧАСЫ = true;
 }
 
@@ -1827,7 +1923,20 @@ function эфирВКадреПоправить() {
   эфСлой.appendChild(место);
   узел.classList.add('занят');
   ЭФИРВКАДРЕ = { ид: ид, узел: узел, место: место };
-  ЭФИРПОКАЗЧАСЫ = setTimeout(function () { эфирПоказать(место); }, ЭФИРЖДЁМ);
+  /* Первый вход - только сам эфир; дальше и соседей, чтобы прежний,
+     с которого ушли, лёг в запас, а не закрылся. v=1003 */
+  var первый = !эфСлой.classList.contains('есть');
+  эфирСоседиДержать(!первый);
+  if (первый) {
+    /* Первый вход: окно с шапкой и кнопками стоит сразу, под ним
+       чёрный кадр, пока не пошло видео (не дольше четырёх секунд —
+       дальше уж лучше снимок, чем чернота). */
+    полоса.classList.add('эфир-вход');
+    clearTimeout(ЭФИРВХОДЧАСЫ);
+    ЭФИРВХОДЧАСЫ = setTimeout(эфирВходСнять, 4000);
+  } else {
+    ЭФИРПОКАЗЧАСЫ = setTimeout(function () { эфирПоказать(место); }, ЭФИРЖДЁМ);
+  }
   CW.открыть('live', {
     ид: ид,
     вКадре: место,
@@ -1838,8 +1947,27 @@ function эфирВКадреПоправить() {
       эфирВКадреСнять();
       полоса.classList.add('закрыт');
     },
-    кадр: (ч && ч.кадр && !ч.кадр.hidden) ? (ч.кадр.src || '') : ''
+    кадр: ''
   });
+  if (первый) эфирПоказать(место, true);
+}
+
+var ЭФИРВХОДЧАСЫ = null;
+function эфирВходСнять() {
+  clearTimeout(ЭФИРВХОДЧАСЫ); ЭФИРВХОДЧАСЫ = null;
+  полоса.classList.remove('эфир-вход');
+}
+
+/* Полоса разделов уходит и возвращается: кадр меняет высоту, и
+   прокрутку надо вернуть ровно на свой эфир. */
+function эфирМенюЛенты(спрятать) {
+  var корень = document.documentElement;
+  if (корень.classList.contains('эфир-в-ленте') === спрятать) return;
+  var узел = ЭФИРВКАДРЕ && ЭФИРВКАДРЕ.узел;
+  корень.classList.toggle('эфир-в-ленте', спрятать);
+  if (узел && узел.parentNode === полоса) {
+    try { полоса.scrollTop = узел.offsetTop; } catch (е) {}
+  }
 }
 
 function эфирВКадреСнять() {
@@ -1848,9 +1976,14 @@ function эфирВКадреСнять() {
   /* Выводим все окна слоя: при_закрытии каждого разберёт видео, часы,
      счётчик зрителей и скажет серверу, что мы ушли. */
   [].slice.call(эфСлой.children).forEach(эфирМестоУбрать);
+  /* И соседей наготове больше не держим. v=1003 */
+  if (CW.посредник && CW.посредник.запас) { try { CW.посредник.запас([]); } catch (е) {} }
+  эфирЖивыеРасставить([]);
   эфСлой.classList.remove('есть');
   эфСлой.classList.remove('листаем');
   полоса.classList.remove('под-эфиром');
+  эфирВходСнять();
+  эфирМенюЛенты(false);
   [].slice.call(полоса.querySelectorAll('.эф-слайд.занят')).forEach(function (с) {
     с.classList.remove('занят');
   });
@@ -1873,6 +2006,15 @@ function эфирКарточку(э) {
   кадр.alt = '';
   кадр.hidden = true;
   к.appendChild(кадр);
+  /* v=1003 · Живое видео прямо в кадре полосы (без звука): у соседей
+     оно подтягивается заранее, и при листании едет живая картинка, а
+     не снимок трёхсекундной давности. */
+  var живое = document.createElement('video');
+  живое.className = 'эфк-живое';
+  живое.muted = true; живое.autoplay = true;
+  живое.setAttribute('playsinline', ''); живое.setAttribute('muted', '');
+  живое.addEventListener('playing', function () { живое.classList.add('идёт'); });
+  к.appendChild(живое);
 
   var верх = сделать('div', 'эфк-верх');
   верх.appendChild(CW.кружок({ размер: 44, кто: э.user_id,
@@ -1903,7 +2045,7 @@ function эфирКарточку(э) {
 
   var ид = Number(э.id);
 
-  return { узел: к, имя: имя, назв: назв, кадр: кадр, ид: ид,
+  return { узел: к, имя: имя, назв: назв, кадр: кадр, ид: ид, живое: живое,
            глазЧисло: глаз.querySelector('span'),
            сердЧисло: серд.querySelector('span'),
            естьКадр: false, тянем: false };
