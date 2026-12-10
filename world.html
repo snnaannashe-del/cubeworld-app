@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261210-1017" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261210-1018" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261210-1017" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261210-1018" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1017">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1018">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261210-1017">
-<link rel="stylesheet" href="shared/window.css?v=20261210-1017">
-<link rel="stylesheet" href="shared/account.css?v=20261210-1017">
-<script src="shared/theme.js?v=20261210-1017"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261210-1018">
+<link rel="stylesheet" href="shared/window.css?v=20261210-1018">
+<link rel="stylesheet" href="shared/account.css?v=20261210-1018">
+<script src="shared/theme.js?v=20261210-1018"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -523,22 +523,22 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261210-1017"></script>
-<script src="shared/ui.js?v=20261210-1017"></script>
-<script src="shared/смайлы.js?v=20261210-1017"></script>
-<script src="shared/лица.js?v=20261210-1017"></script>
-<script src="shared/эфир.js?v=20261210-1017"></script>
-<script src="shared/icons.js?v=20261210-1017"></script>
-<script src="shared/window.js?v=20261210-1017"></script>
-<script src="shared/без-копий.js?v=20261210-1017"></script>
-<script src="shared/time.js?v=20261210-1017"></script>
-<script src="shared/auth.js?v=20261210-1017"></script>
-<script src="shared/lang.js?v=20261210-1017"></script>
-<script src="shared/account.js?v=20261210-1017"></script>
-<script src="shared/формы.js?v=20261210-1017"></script>
-<script src="shared/мир3д.js?v=20261210-1017"></script>
-<script src="shared/игра.js?v=20261210-1017"></script>
-<script src="shared/персонаж.js?v=20261210-1017"></script>
+<script src="shared/api.js?v=20261210-1018"></script>
+<script src="shared/ui.js?v=20261210-1018"></script>
+<script src="shared/смайлы.js?v=20261210-1018"></script>
+<script src="shared/лица.js?v=20261210-1018"></script>
+<script src="shared/эфир.js?v=20261210-1018"></script>
+<script src="shared/icons.js?v=20261210-1018"></script>
+<script src="shared/window.js?v=20261210-1018"></script>
+<script src="shared/без-копий.js?v=20261210-1018"></script>
+<script src="shared/time.js?v=20261210-1018"></script>
+<script src="shared/auth.js?v=20261210-1018"></script>
+<script src="shared/lang.js?v=20261210-1018"></script>
+<script src="shared/account.js?v=20261210-1018"></script>
+<script src="shared/формы.js?v=20261210-1018"></script>
+<script src="shared/мир3д.js?v=20261210-1018"></script>
+<script src="shared/игра.js?v=20261210-1018"></script>
+<script src="shared/персонаж.js?v=20261210-1018"></script>
 <script>
 'use strict';
 
@@ -1427,9 +1427,31 @@ CW.мирКадрСейчас = function () {
   круг();
 };
 
+/* ── ЭФИР С ТЕЛЕФОНА: СВЕЧЕНИЕ ВЫКЛЮЧАЕМ. v=1018 ──
+   Анна: «андроид ведущий, во время игры очень тормозит у обоих».
+   Телефону в эфире надо: нарисовать мир, снять его копию, свести с
+   камерой в кадр 1080×1920 и сжать в видео. Свечение — четыре прохода
+   видеокарты на каждый кадр, самое дорогое в мире, а в сжатом видео
+   его почти не видно. Пока телефон в эфире — без свечения; эфир
+   кончился — как было. На компьютере не трогаем. */
+var СВЕЧДОЭФИРА = null;
+function эфирЛегче() {
+  if (!(РЕЖИМ3Д && CW.мир3д && CW.мир3д.живой && CW.мир3д.живой() && CW.мир3д.свечение)) return;
+  var телефон = !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
+  if (CW.мирВЭфире && телефон) {
+    if (СВЕЧДОЭФИРА === null) {
+      try { СВЕЧДОЭФИРА = CW.мир3д.свечение(); CW.мир3д.свечение(false); } catch (е) { СВЕЧДОЭФИРА = false; }
+    }
+  } else if (СВЕЧДОЭФИРА !== null) {
+    try { if (СВЕЧДОЭФИРА) CW.мир3д.свечение(true); } catch (е) {}
+    СВЕЧДОЭФИРА = null;
+  }
+}
+
 function круг() {
   М.кадр = requestAnimationFrame(круг);
   if (!К || М.Ш < 4 || М.В < 4) return;
+  эфирЛегче();
 
   /* Подстраховка на случай, когда события об изменении размера не
      пришло вовсе: раз в тридцать кадров (полсекунды) сверяем настоящий
