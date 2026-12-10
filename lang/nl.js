@@ -3603,4 +3603,7 @@ CW.словарь('nl', {
   'у товара нет цены — покупка закрыта': 'het artikel heeft geen prijs, kopen is gesloten',
   'Подарочный ключ нельзя активировать на свой аккаунт — отдай его другу': 'Een cadeausleutel kan niet op je eigen account worden geactiveerd. Geef hem aan een vriend',
   'У одного продавца за сутки можно купить на {предел} CUBE. Сегодня осталось {осталось}': 'Bij één verkoper kun je per dag voor {предел} CUBE kopen. Vandaag over: {осталось}',
+  'Перейти на Голд': 'Upgraden naar Gold',
+  'Переход с Сильвера на Голд. Оставшиеся дни Сильвера не пропадут: они добавятся к Голду по цене.': 'Overstap van Silver naar Gold. Je resterende Silver-dagen gaan niet verloren: ze worden naar prijs bij Gold opgeteld.',
+  'Голд включён': 'Gold staat aan',
 });

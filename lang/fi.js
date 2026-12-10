@@ -3603,4 +3603,7 @@ CW.словарь('fi', {
   'у товара нет цены — покупка закрыта': 'tuotteella ei ole hintaa, osto suljettu',
   'Подарочный ключ нельзя активировать на свой аккаунт — отдай его другу': 'Lahja-avainta ei voi aktivoida omalle tilille. Anna se ystävälle',
   'У одного продавца за сутки можно купить на {предел} CUBE. Сегодня осталось {осталось}': 'Yhdeltä myyjältä voit ostaa {предел} CUBE:n edestä vuorokaudessa. Tänään jäljellä: {осталось}',
+  'Перейти на Голд': 'Vaihda Goldiin',
+  'Переход с Сильвера на Голд. Оставшиеся дни Сильвера не пропадут: они добавятся к Голду по цене.': 'Vaihto Silveristä Goldiin. Jäljellä olevat Silver-päivät eivät katoa: ne lisätään Goldiin hinnan mukaan.',
+  'Голд включён': 'Gold on käytössä',
 });

@@ -3603,4 +3603,7 @@ CW.словарь('tr', {
   'у товара нет цены — покупка закрыта': 'ürünün fiyatı yok, satın alma kapalı',
   'Подарочный ключ нельзя активировать на свой аккаунт — отдай его другу': 'Hediye anahtarı kendi hesabında etkinleştirilemez. Bir arkadaşına ver',
   'У одного продавца за сутки можно купить на {предел} CUBE. Сегодня осталось {осталось}': 'Tek bir satıcıdan günde {предел} CUBE\'lik alabilirsin. Bugün kalan: {осталось}',
+  'Перейти на Голд': 'Gold\'a geç',
+  'Переход с Сильвера на Голд. Оставшиеся дни Сильвера не пропадут: они добавятся к Голду по цене.': 'Silver\'dan Gold\'a geçiş. Kalan Silver günleriniz kaybolmaz: fiyata göre Gold\'a eklenir.',
+  'Голд включён': 'Gold açıldı',
 });

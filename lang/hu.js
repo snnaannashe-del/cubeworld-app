@@ -3603,4 +3603,7 @@ CW.словарь('hu', {
   'у товара нет цены — покупка закрыта': 'a terméknek nincs ára, a vásárlás zárva',
   'Подарочный ключ нельзя активировать на свой аккаунт — отдай его другу': 'Ajándékkulcsot nem lehet a saját fiókodon aktiválni. Add oda egy barátodnak',
   'У одного продавца за сутки можно купить на {предел} CUBE. Сегодня осталось {осталось}': 'Egy eladótól naponta {предел} CUBE értékben vásárolhatsz. Ma még: {осталось}',
+  'Перейти на Голд': 'Váltás Goldra',
+  'Переход с Сильвера на Голд. Оставшиеся дни Сильвера не пропадут: они добавятся к Голду по цене.': 'Váltás Silverről Goldra. A megmaradt Silver napok nem vesznek el: ár szerint hozzáadódnak a Goldhoz.',
+  'Голд включён': 'A Gold bekapcsolva',
 });

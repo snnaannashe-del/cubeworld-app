@@ -3603,4 +3603,7 @@ CW.словарь('ro', {
   'у товара нет цены — покупка закрыта': 'produsul nu are preț, cumpărarea e închisă',
   'Подарочный ключ нельзя активировать на свой аккаунт — отдай его другу': 'O cheie cadou nu poate fi activată pe propriul cont. Dă-o unui prieten',
   'У одного продавца за сутки можно купить на {предел} CUBE. Сегодня осталось {осталось}': 'De la un singur vânzător poți cumpăra de {предел} CUBE pe zi. Rămas azi: {осталось}',
+  'Перейти на Голд': 'Treci la Gold',
+  'Переход с Сильвера на Голд. Оставшиеся дни Сильвера не пропадут: они добавятся к Голду по цене.': 'Trecere de la Silver la Gold. Zilele rămase de Silver nu se pierd: se adaugă la Gold după preț.',
+  'Голд включён': 'Gold este activ',
 });

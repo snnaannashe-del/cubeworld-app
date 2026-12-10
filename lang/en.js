@@ -3718,4 +3718,7 @@ CW.словарь('en', {
   'Ролик загружен и обрабатывается, это займёт пару минут': 'Video uploaded and processing. This takes a couple of minutes',
   'Нет связи с хранилищем видео': 'Can\'t reach the video storage',
   'Не удалось обработать ролик': 'Couldn\'t process the video',
+  'Перейти на Голд': 'Upgrade to Gold',
+  'Переход с Сильвера на Голд. Оставшиеся дни Сильвера не пропадут: они добавятся к Голду по цене.': 'Switching from Silver to Gold. Your remaining Silver days won\'t be lost: they\'re added to Gold by price.',
+  'Голд включён': 'Gold is on',
 });
