@@ -713,10 +713,16 @@
     if (!п) return null;
     п.classList.add('черновик');
     var гнездо = п.querySelector(ролик ? '.вл-ролик' : '.вл-снимок');
+    var надпись = null;
     if (гнездо) {
       var к = документ.createElement('span');
       к.className = 'черновик-круг';
       гнездо.appendChild(к);
+      /* v=1040 · Анна: «добавь мегабайты или килобайты, чтобы было
+         видно». Как у Telegram: «42 КБ / 1.5 МБ» в углу. */
+      надпись = документ.createElement('span');
+      надпись.className = 'черновик-вес';
+      гнездо.appendChild(надпись);
     }
     лента.appendChild(п);
     var вниз = function () {
@@ -743,6 +749,7 @@
       }
     }
     return {
+      ход: function (текст) { if (надпись) надпись.textContent = текст || ''; },
       убрать: function () {
         if (п.parentNode) п.parentNode.removeChild(п);
         окно.setTimeout(function () { try { У.revokeObjectURL(адрес); } catch (е) {} }, 60000);

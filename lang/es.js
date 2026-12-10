@@ -3523,6 +3523,7 @@ CW.словарь('es', {
   'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'Tu plan Gold sigue activo {дней} días más. Podrás pasar a Silver cuando termine.',
   'Ролик загружен и обрабатывается, это займёт пару минут': 'Vídeo subido y en proceso. Tardará un par de minutos',
   'Публикуется…': 'Publicando…',
+  'Сжимаю…': 'Comprimiendo…',
   'Ролик готовится, ещё несколько секунд…': 'El video se está preparando, unos segundos más…',
   'Ролик загружен, готовлю к показу…': 'Video subido, preparándolo…',
   'Ролик ещё дообрабатывается, в ленте заиграет через минуту': 'El video aún se está procesando, se reproducirá en el feed en un minuto',

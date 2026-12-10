@@ -3520,6 +3520,7 @@ CW.словарь('nl', {
   'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'Je Gold loopt nog {дней} dagen. Je kunt naar Silver overstappen als het afloopt.',
   'Ролик загружен и обрабатывается, это займёт пару минут': 'Video geüpload en wordt verwerkt. Dit duurt een paar minuten',
   'Публикуется…': 'Wordt gepubliceerd…',
+  'Сжимаю…': 'Comprimeren…',
   'Ролик готовится, ещё несколько секунд…': 'Video wordt klaargezet, nog een paar seconden…',
   'Ролик загружен, готовлю к показу…': 'Video geüpload, wordt klaargezet…',
   'Ролик ещё дообрабатывается, в ленте заиграет через минуту': 'Video wordt nog verwerkt, over een minuut speelt hij in de feed',
