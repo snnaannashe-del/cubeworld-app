@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261210-1016" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261210-1017" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261210-1016" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261210-1017" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1016">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1017">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261210-1016">
-<link rel="stylesheet" href="shared/window.css?v=20261210-1016">
-<link rel="stylesheet" href="shared/account.css?v=20261210-1016">
-<script src="shared/theme.js?v=20261210-1016"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261210-1017">
+<link rel="stylesheet" href="shared/window.css?v=20261210-1017">
+<link rel="stylesheet" href="shared/account.css?v=20261210-1017">
+<script src="shared/theme.js?v=20261210-1017"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -523,22 +523,22 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261210-1016"></script>
-<script src="shared/ui.js?v=20261210-1016"></script>
-<script src="shared/смайлы.js?v=20261210-1016"></script>
-<script src="shared/лица.js?v=20261210-1016"></script>
-<script src="shared/эфир.js?v=20261210-1016"></script>
-<script src="shared/icons.js?v=20261210-1016"></script>
-<script src="shared/window.js?v=20261210-1016"></script>
-<script src="shared/без-копий.js?v=20261210-1016"></script>
-<script src="shared/time.js?v=20261210-1016"></script>
-<script src="shared/auth.js?v=20261210-1016"></script>
-<script src="shared/lang.js?v=20261210-1016"></script>
-<script src="shared/account.js?v=20261210-1016"></script>
-<script src="shared/формы.js?v=20261210-1016"></script>
-<script src="shared/мир3д.js?v=20261210-1016"></script>
-<script src="shared/игра.js?v=20261210-1016"></script>
-<script src="shared/персонаж.js?v=20261210-1016"></script>
+<script src="shared/api.js?v=20261210-1017"></script>
+<script src="shared/ui.js?v=20261210-1017"></script>
+<script src="shared/смайлы.js?v=20261210-1017"></script>
+<script src="shared/лица.js?v=20261210-1017"></script>
+<script src="shared/эфир.js?v=20261210-1017"></script>
+<script src="shared/icons.js?v=20261210-1017"></script>
+<script src="shared/window.js?v=20261210-1017"></script>
+<script src="shared/без-копий.js?v=20261210-1017"></script>
+<script src="shared/time.js?v=20261210-1017"></script>
+<script src="shared/auth.js?v=20261210-1017"></script>
+<script src="shared/lang.js?v=20261210-1017"></script>
+<script src="shared/account.js?v=20261210-1017"></script>
+<script src="shared/формы.js?v=20261210-1017"></script>
+<script src="shared/мир3д.js?v=20261210-1017"></script>
+<script src="shared/игра.js?v=20261210-1017"></script>
+<script src="shared/персонаж.js?v=20261210-1017"></script>
 <script>
 'use strict';
 
@@ -781,7 +781,7 @@ function снятьМир(сразу) {
   var иш = ХОЛСТ3Д.width, ив = ХОЛСТ3Д.height;
   var сх = 0, сш = иш, св = ив;
   if (иш > ив) { сш = Math.round(ив * 9 / 16); сх = Math.round((иш - сш) / 2); }
-  var доля = (иш > ив) ? Math.min(1, 1920 / св) : Math.min(1, СНИМОК_ШИРЕ / иш);
+  var доля = (иш > ив) ? Math.min(1, 1920 / св) : Math.min(1, (CW.эфирШире || СНИМОК_ШИРЕ) / иш);
   var ш = Math.max(2, Math.round(сш * доля));
   var в = Math.max(2, Math.round(св * доля));
   if (СНИМОК.width !== ш || СНИМОК.height !== в) {
@@ -1185,10 +1185,17 @@ CW.мирТабличка = function (К, куб, мой, центрX, верхY
      можно покрасить в выбранный цвет. Цветной смайл — картинка в
      шрифте, цветом текста ей не укажешь, поэтому красим фильтром, тем
      же, что в окне выбора значка. */
-  var наш = лицо.вид === 'линия' ? лицо.имя : '';
-  var смайл = наш ? '' : значок;
+  /* v=1017 · Анна: «оставь только название куба и его обводку, удали
+     иконки у названия и тайминги… просто закомментируй». Значок, часы
+     и «★ МОЙ ★» выключены здесь; код ниже оставлен как был. Вернуть —
+     раскомментировать эти строки и убрать пустые замены под ними. */
+  // var наш = лицо.вид === 'линия' ? лицо.имя : '';
+  // var смайл = наш ? '' : значок;
+  var наш = '', смайл = '';
+  мой = false;
   var имя = куб.name || ('Куб ' + куб.id);
-  var часы = часыЖизни(куб.life);
+  // var часы = часыЖизни(куб.life);
+  var часы = '';
 
   К.save();
   К.font = 'bold 11px sans-serif';
@@ -1201,7 +1208,8 @@ CW.мирТабличка = function (К, куб, мой, центрX, верхY
 
   /* Высота с запасом сверху: над рамкой стоит «★ МОЙ ★», и в объёмном
      мире ему надо место на холсте, иначе звёздочку срежет. */
-  var ш = Math.max(шИ, шЧ) + 18, в = 34;
+  // var ш = Math.max(шИ, шЧ) + 18, в = 34;
+  var ш = Math.max(шИ, шЧ) + 18, в = 22;      /* без строки часов ниже */
   var надо = мой ? 12 : 0;
   if (мерить) { К.restore(); return { ш: ш, в: в + надо, надо: надо }; }
 
@@ -1243,8 +1251,8 @@ CW.мирТабличка = function (К, куб, мой, центрX, верхY
   } else {
     К.fillText(имя, центрX, y + 15);
   }
-  К.fillStyle = цвет; К.font = '9px ui-monospace, monospace';
-  К.fillText(часы, центрX, y + 28);
+  // К.fillStyle = цвет; К.font = '9px ui-monospace, monospace';
+  // К.fillText(часы, центрX, y + 28);
 
   if (мой) {
     К.fillStyle = цвет; К.font = 'bold 8px sans-serif';

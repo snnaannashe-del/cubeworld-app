@@ -139,6 +139,10 @@
 
   /* v=1001 · потолок и порядок уступок ставим ещё раз после обмена:
      часть браузеров (Сафари) забывает sendEncodings, пока не договорились. */
+  function телефон() {
+    try { return !(window.matchMedia('(pointer:fine)').matches && !('ontouchstart' in window)); }
+    catch (е) { return true; }
+  }
   function качествоДержать(пВидео) {
     try {
       var отпр = пВидео && пВидео.sender;
@@ -147,7 +151,10 @@
       if (!пр.encodings || !пр.encodings.length) пр.encodings = [{}];
       пр.encodings[0].maxBitrate = 4000000;
       пр.encodings[0].maxFramerate = 30;
-      пр.degradationPreference = 'maintain-resolution';
+      /* v=1017 · С телефона ведущего — 'balanced': когда телефону тяжко,
+         кодировщик чуть сбавит чёткость, а не выкинет кадры. Выкинутые
+         кадры зритель видел рывками и потом «ускорением». */
+      пр.degradationPreference = телефон() ? 'balanced' : 'maintain-resolution';
       var п = отпр.setParameters(пр);
       if (п && п.catch) п.catch(function () {});
     } catch (е) {}
@@ -414,8 +421,12 @@
            в запасе дольше, чем нужно для гладкости. */
         try {
           if (с.receiver) {
-            if ('jitterBufferTarget' in с.receiver) с.receiver.jitterBufferTarget = 0;
-            else if ('playoutDelayHint' in с.receiver) с.receiver.playoutDelayHint = 0;
+            /* v=1017 · Анна: «у зрителя ускорялось». С нулевым запасом
+               кадры, пришедшие пачкой после заминки, показывались подряд —
+               видео «бежало». Держим запас 0,2 с: заминки сети и
+               телефона ведущего гасятся, а видео идёт ровно. */
+            if ('jitterBufferTarget' in с.receiver) с.receiver.jitterBufferTarget = 200;
+            else if ('playoutDelayHint' in с.receiver) с.receiver.playoutDelayHint = 0.2;
           }
         } catch (е) {}
         try {
