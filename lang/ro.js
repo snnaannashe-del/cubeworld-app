@@ -3519,6 +3519,8 @@ CW.словарь('ro', {
   'Комиссия внутри площадки = 0': 'Comision în interiorul platformei = 0',
   'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'Gold este activ încă {дней} zile. Poți trece la Silver când se termină.',
   'Ролик загружен и обрабатывается, это займёт пару минут': 'Videoclip încărcat, se procesează. Durează câteva minute',
+  'Ролик загружен, готовлю к показу…': 'Video încărcat, îl pregătesc…',
+  'Ролик ещё дообрабатывается, в ленте заиграет через минуту': 'Videoclipul încă se procesează, va rula în flux într-un minut',
   'Нет связи с хранилищем видео': 'Nu există conexiune cu stocarea video',
   'Не удалось обработать ролик': 'Videoclipul nu a putut fi procesat',
 
