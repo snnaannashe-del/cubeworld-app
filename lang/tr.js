@@ -3519,6 +3519,8 @@ CW.словарь('tr', {
   'Комиссия внутри площадки = 0': 'Platform içi komisyon = 0',
   'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'Gold planınız {дней} gün daha geçerli. Bittiğinde Silver’a geçebilirsiniz.',
   'Ролик загружен и обрабатывается, это займёт пару минут': 'Video yüklendi ve işleniyor. Birkaç dakika sürer',
+  'Публикуется…': 'Yayınlanıyor…',
+  'Ролик готовится, ещё несколько секунд…': 'Video hazırlanıyor, birkaç saniye daha…',
   'Ролик загружен, готовлю к показу…': 'Video yüklendi, hazırlanıyor…',
   'Ролик ещё дообрабатывается, в ленте заиграет через минуту': 'Video hâlâ işleniyor, bir dakika içinde akışta oynayacak',
   'Нет связи с хранилищем видео': 'Video deposuna bağlanılamıyor',

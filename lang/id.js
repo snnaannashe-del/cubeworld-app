@@ -3519,6 +3519,8 @@ CW.словарь('id', {
   'Комиссия внутри площадки = 0': 'Komisi di dalam platform = 0',
   'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'Gold Anda masih aktif {дней} hari lagi. Anda bisa pindah ke Silver setelah berakhir.',
   'Ролик загружен и обрабатывается, это займёт пару минут': 'Video terunggah dan sedang diproses. Ini butuh beberapa menit',
+  'Публикуется…': 'Memublikasikan…',
+  'Ролик готовится, ещё несколько секунд…': 'Video sedang disiapkan, beberapa detik lagi…',
   'Ролик загружен, готовлю к показу…': 'Video terunggah, sedang disiapkan…',
   'Ролик ещё дообрабатывается, в ленте заиграет через минуту': 'Video masih diproses, akan diputar di feed dalam satu menit',
   'Нет связи с хранилищем видео': 'Tidak bisa terhubung ke penyimpanan video',

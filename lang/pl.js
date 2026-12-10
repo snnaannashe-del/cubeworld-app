@@ -3519,6 +3519,8 @@ CW.словарь('pl', {
   'Комиссия внутри площадки = 0': 'Prowizja wewnątrz platformy = 0',
   'У вас действует Голд, ещё {дней} дн. Перейти на Сильвер можно, когда он закончится.': 'Twój Gold jest aktywny jeszcze {дней} dni. Na Silver przejdziesz, gdy się skończy.',
   'Ролик загружен и обрабатывается, это займёт пару минут': 'Film przesłany i jest przetwarzany. To potrwa kilka minut',
+  'Публикуется…': 'Publikowanie…',
+  'Ролик готовится, ещё несколько секунд…': 'Film się przygotowuje, jeszcze kilka sekund…',
   'Ролик загружен, готовлю к показу…': 'Film przesłany, przygotowuję…',
   'Ролик ещё дообрабатывается, в ленте заиграет через минуту': 'Film jest jeszcze przetwarzany, w kanale odtworzy się za minutę',
   'Нет связи с хранилищем видео': 'Brak połączenia z magazynem wideo',
