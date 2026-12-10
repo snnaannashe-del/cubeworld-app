@@ -3619,6 +3619,7 @@ html[data-камера="да"] .ок-подложка[data-окно="эфир"]:
     background:#000;
   }
 }
+@media (max-width:900px){
 .ок-подложка[data-окно="эфир"]:not(.свёрнут)::after{
   content:''; position:fixed; left:0; right:0; top:0;
   /* v=937: 54, как полоса разделов и полоса мира. Было 62, и шапка
@@ -3647,6 +3648,40 @@ body:has(.ок-подложка[data-окно="эфир"]:not(.свёрнут)) 
 html.эфир-развёрнут .об-верх svg,
 html.эфир-развёрнут .об-верх img{
   opacity:0 !important;
+}
+
+}
+/* v=1008 · Анна: «верхняя шапка на компе — куда делась? Мы её
+   скрываем на телефоне, но не на компе». На компьютере эфир в колонке
+   ленты (.эф-слой) не красит шапку сайта в чёрный и не кладёт чёрную
+   полосу поверх неё; отдельное окно эфира — как прежде. */
+@media (min-width:901px){
+.ок-подложка[data-окно="эфир"]:not(.свёрнут):not(.эф-слой *)::after{
+  content:''; position:fixed; left:0; right:0; top:0;
+  
+  height:calc(var(--полоса-верх, 54px) + env(safe-area-inset-top));
+  background:#000; z-index:5; pointer-events:none;
+}
+
+body:has(.ок-подложка[data-окно="эфир"]:not(.свёрнут):not(.эф-слой *)) .об-верх,
+html.эфир-развёрнут:not(.эфир-в-ленте) .об-верх{
+  
+  background:#000 !important;
+  backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
+  border-color:#000 !important; box-shadow:none !important;
+}
+body:has(.ок-подложка[data-окно="эфир"]:not(.свёрнут):not(.эф-слой *)) .об-верх *,
+html.эфир-развёрнут:not(.эфир-в-ленте) .об-верх *{
+  background:#000 !important; color:#000 !important;
+  border-color:#000 !important; box-shadow:none !important;
+}
+body:has(.ок-подложка[data-окно="эфир"]:not(.свёрнут):not(.эф-слой *)) .об-верх svg,
+body:has(.ок-подложка[data-окно="эфир"]:not(.свёрнут):not(.эф-слой *)) .об-верх img,
+html.эфир-развёрнут:not(.эфир-в-ленте) .об-верх svg,
+html.эфир-развёрнут:not(.эфир-в-ленте) .об-верх img{
+  opacity:0 !important;
+}
+
 }
 
 html[data-камера="да"] .эф-полка{
