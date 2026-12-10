@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261210-1009" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261210-1010" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261210-1009" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261210-1010" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1009">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1010">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261210-1009">
-<link rel="stylesheet" href="shared/window.css?v=20261210-1009">
-<link rel="stylesheet" href="shared/account.css?v=20261210-1009">
-<script src="shared/theme.js?v=20261210-1009"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261210-1010">
+<link rel="stylesheet" href="shared/window.css?v=20261210-1010">
+<link rel="stylesheet" href="shared/account.css?v=20261210-1010">
+<script src="shared/theme.js?v=20261210-1010"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -523,22 +523,22 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261210-1009"></script>
-<script src="shared/ui.js?v=20261210-1009"></script>
-<script src="shared/смайлы.js?v=20261210-1009"></script>
-<script src="shared/лица.js?v=20261210-1009"></script>
-<script src="shared/эфир.js?v=20261210-1009"></script>
-<script src="shared/icons.js?v=20261210-1009"></script>
-<script src="shared/window.js?v=20261210-1009"></script>
-<script src="shared/без-копий.js?v=20261210-1009"></script>
-<script src="shared/time.js?v=20261210-1009"></script>
-<script src="shared/auth.js?v=20261210-1009"></script>
-<script src="shared/lang.js?v=20261210-1009"></script>
-<script src="shared/account.js?v=20261210-1009"></script>
-<script src="shared/формы.js?v=20261210-1009"></script>
-<script src="shared/мир3д.js?v=20261210-1009"></script>
-<script src="shared/игра.js?v=20261210-1009"></script>
-<script src="shared/персонаж.js?v=20261210-1009"></script>
+<script src="shared/api.js?v=20261210-1010"></script>
+<script src="shared/ui.js?v=20261210-1010"></script>
+<script src="shared/смайлы.js?v=20261210-1010"></script>
+<script src="shared/лица.js?v=20261210-1010"></script>
+<script src="shared/эфир.js?v=20261210-1010"></script>
+<script src="shared/icons.js?v=20261210-1010"></script>
+<script src="shared/window.js?v=20261210-1010"></script>
+<script src="shared/без-копий.js?v=20261210-1010"></script>
+<script src="shared/time.js?v=20261210-1010"></script>
+<script src="shared/auth.js?v=20261210-1010"></script>
+<script src="shared/lang.js?v=20261210-1010"></script>
+<script src="shared/account.js?v=20261210-1010"></script>
+<script src="shared/формы.js?v=20261210-1010"></script>
+<script src="shared/мир3д.js?v=20261210-1010"></script>
+<script src="shared/игра.js?v=20261210-1010"></script>
+<script src="shared/персонаж.js?v=20261210-1010"></script>
 <script>
 'use strict';
 
@@ -814,6 +814,19 @@ CW.мирРежим = {
    Поворот вокруг вертикальной оси, потом вокруг горизонтальной, потом
    перспектива: чем дальше точка, тем сильнее делим.
    ═══════════════════════════════════════════════════════════════════════ */
+/* v=1010 · Анна: «подписи кубов налезают и обрезаются». Лежачий мир на
+   компьютере вписан по высоте, а эфир берёт из него только стоячую
+   середину 9:16: края роя срезались. Пока идёт эфир, мир вписываем в
+   эту середину, как на телефоне, и подписи кубов делаем мельче. */
+function вЭфире() { return !!CW.мирВЭфире; }
+function обзорМира() {
+  var ш = М.Ш;
+  if (вЭфире() && М.Ш > М.В) ш = Math.min(М.Ш, М.В * 9 / 16);
+  return Math.min(ш, М.В) * 1.1;
+}
+М.обзорМира = обзорМира;
+М.табМасштаб = function () { return вЭфире() ? 0.7 : 1; };
+
 function наЭкран(x, y, z) {
   var cт = Math.cos(М.угол), sт = Math.sin(М.угол);
   var x1 =  x * cт + z * sт;
@@ -823,7 +836,7 @@ function наЭкран(x, y, z) {
   var y1 = y * cф - z1 * sф;
   var z2 = y * sф + z1 * cф;
 
-  var обзор = Math.min(М.Ш, М.В) * 1.1;
+  var обзор = обзорМира();
   var д = обзор + z2 + М.даль;
   if (д <= 0) return null;
   var к = обзор / д;
@@ -1246,10 +1259,15 @@ function подписать(т, куб) {
   /* У персонажа подписи нет: табличка вставала ему ровно на глаза. */
   if (CW.персонаж && CW.персонаж.кто() && CW.персонаж.тело() === т) return;
   var мера = CW.мирТабличка(К, куб, !!М.мои[куб.id], 0, 0, true);
+  var м = М.табМасштаб();
   /* Табличка стоит вплотную над кубом: четыре точки зазора, не больше.
      Высоту берём именно вертикальную, а не общий радиус. */
-  CW.мирТабличка(К, куб, !!М.мои[куб.id],
-                 т.сx, т.сy - (т.сrY || т.сr) - мера.в - 4);
+  var верх = т.сy - (т.сrY || т.сr) - мера.в * м - 4;
+  if (м === 1) { CW.мирТабличка(К, куб, !!М.мои[куб.id], т.сx, верх); return; }
+  К.save();
+  К.translate(т.сx, верх); К.scale(м, м);
+  CW.мирТабличка(К, куб, !!М.мои[куб.id], 0, 0);
+  К.restore();
 }
 
 /* ── СТОРОЖ ПЛАВНОСТИ ──
@@ -1865,7 +1883,7 @@ function перемерить() {
      ближний куб ходит за пальцем точно, дальний — медленнее, как и
      должно быть при перспективе. */
   function вМир(dsx, dsy, т) {
-    var обзор = Math.min(М.Ш, М.В) * 1.1;
+    var обзор = обзорМира();
     var точка = наЭкран(т.x, т.y, т.z);
     var z2 = точка ? точка.z : 0;
     var k = обзор / Math.max(1, обзор + z2 + 300);
