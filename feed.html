@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261210-1025" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261210-1026" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261210-1025" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261210-1026" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1025">
-<link rel="stylesheet" href="shared/style.css?v=20261210-1025">
-<link rel="stylesheet" href="shared/window.css?v=20261210-1025">
-<link rel="stylesheet" href="shared/account.css?v=20261210-1025">
-<script src="shared/theme.js?v=20261210-1025"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261210-1025">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1026">
+<link rel="stylesheet" href="shared/style.css?v=20261210-1026">
+<link rel="stylesheet" href="shared/window.css?v=20261210-1026">
+<link rel="stylesheet" href="shared/account.css?v=20261210-1026">
+<script src="shared/theme.js?v=20261210-1026"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261210-1026">
 <!--
   ЛЕНТА.
 
@@ -931,20 +931,20 @@ html.эфир-в-ленте .вкладки{ visibility:hidden !important; }
 </head>
 <body>
 
-<script src="shared/api.js?v=20261210-1025"></script>
-<script src="shared/ui.js?v=20261210-1025"></script>
-<script src="shared/смайлы.js?v=20261210-1025"></script>
-<script src="shared/лица.js?v=20261210-1025"></script>
-<script src="shared/эфир.js?v=20261210-1025"></script>
-<script src="shared/icons.js?v=20261210-1025"></script>
-<script src="shared/window.js?v=20261210-1025"></script>
-<script src="shared/без-копий.js?v=20261210-1025"></script>
-<script src="shared/time.js?v=20261210-1025"></script>
-<script src="shared/auth.js?v=20261210-1025"></script>
-<script src="shared/lang.js?v=20261210-1025"></script>
-<script src="shared/account.js?v=20261210-1025"></script>
-<script src="shared/shell.js?v=20261210-1025"></script>
-<script src="shared/shelf.js?v=20261210-1025"></script>
+<script src="shared/api.js?v=20261210-1026"></script>
+<script src="shared/ui.js?v=20261210-1026"></script>
+<script src="shared/смайлы.js?v=20261210-1026"></script>
+<script src="shared/лица.js?v=20261210-1026"></script>
+<script src="shared/эфир.js?v=20261210-1026"></script>
+<script src="shared/icons.js?v=20261210-1026"></script>
+<script src="shared/window.js?v=20261210-1026"></script>
+<script src="shared/без-копий.js?v=20261210-1026"></script>
+<script src="shared/time.js?v=20261210-1026"></script>
+<script src="shared/auth.js?v=20261210-1026"></script>
+<script src="shared/lang.js?v=20261210-1026"></script>
+<script src="shared/account.js?v=20261210-1026"></script>
+<script src="shared/shell.js?v=20261210-1026"></script>
+<script src="shared/shelf.js?v=20261210-1026"></script>
 <script>
 'use strict';
 
@@ -1896,11 +1896,56 @@ function эфирПоказать(место, безСоседей) {
    обратно, прежний не висит кадром». Видео эфира выше и ниже
    подтягивается заранее (без звука и без отметки «смотрю»), а тот, с
    которого ушли, не закрывается сразу. Перелистнул - видео уже идёт. */
+/* ── НОВОГО СОСЕДА ГРЕЕМ НЕ СРАЗУ. v=1026 ──
+   Анни, видео: перелистнула - эфир сразу пошёл правильным кадром,
+   через две с половиной секунды встал и стоял секунд семь. Две с
+   половиной секунды это ровно столько, сколько собирается связь со
+   следующим соседом: окно встало, и тут же заводилась новая связь
+   с посредником, а за ней второе видео 1080 на 1920. Айфон в эту
+   минуту делил разбор на два видео, и показываемое застывало.
+
+   Теперь в первую минуту после перелистывания держим только то, что
+   уже тёплое (тот эфир, с которого пришли, если он сосед), а нового
+   соседа начинаем греть через пять секунд, когда видимый эфир уже
+   идёт ровно. */
+var ЭФИРСОСЕДЧАСЫ = null;
 function эфирСоседиДержать(всех) {
+  if (!ЭФИРВКАДРЕ || !ЭФИРВКАДРЕ.узел) return;
+  if (ЭФИРСОСЕДЧАСЫ) { clearTimeout(ЭФИРСОСЕДЧАСЫ); ЭФИРСОСЕДЧАСЫ = null; }
+  if (всех) {
+    var сейчас = ЭФИРВКАДРЕ;
+    var тёплый = эфирТёплыйСосед();
+    эфирСоседиДержатьСразу(тёплый ? [тёплый] : []);
+    ЭФИРСОСЕДЧАСЫ = setTimeout(function () {
+      ЭФИРСОСЕДЧАСЫ = null;
+      if (ЭФИРВКАДРЕ !== сейчас) return;
+      эфирСоседиДержатьСразу(null);
+    }, 5000);
+    return;
+  }
+  эфирСоседиДержатьСразу([]);
+}
+/* Сосед выше или ниже, чьё видео уже идёт у нас (с него и пришли). */
+function эфирТёплыйСосед() {
+  if (!ЭФИРВКАДРЕ || !ЭФИРВКАДРЕ.узел || !CW.посредник || !CW.посредник.потокЭфира) return 0;
+  var у = ЭФИРВКАДРЕ.узел;
+  var кто = [у.previousElementSibling, у.nextElementSibling];
+  for (var i = 0; i < кто.length; i++) {
+    var с = кто[i];
+    if (!с || !с.classList.contains('эф-слайд')) continue;
+    try { if (CW.посредник.потокЭфира(Number(с.dataset.ид))) return Number(с.dataset.ид); }
+    catch (е) {}
+  }
+  return 0;
+}
+/* соседи: null - выбрать как прежде (один сосед), массив - ровно эти. */
+function эфирСоседиДержатьСразу(соседи) {
   if (!ЭФИРВКАДРЕ || !ЭФИРВКАДРЕ.узел) return;
   var узел = ЭФИРВКАДРЕ.узел;
   var список = [ЭФИРВКАДРЕ.ид];
-  if (всех) {
+  if (соседи) {
+    соседи.forEach(function (н) { if (н && список.indexOf(н) < 0) список.push(н); });
+  } else {
     /* v=1018 · Анна: «стрим с компа — у ведущего ровно, у зрителя на
        айфоне тормозит». Три эфира в ленте, и айфон держал наготове все
        три: три видео 1080×1920 разбирались разом. Теперь наготове один
