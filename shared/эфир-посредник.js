@@ -153,6 +153,41 @@
     } catch (е) {}
   }
 
+  /* ── H.264 ВПЕРЁД. v=1013 ──
+     Анна: «одно видео зависает и лента не листается», «рывки 3–5
+     секунд». Видео шло кодеком VP8 — его браузер выбирает сам. Айфон
+     VP8 разбирает процессором, без видеочипа, а лента держит наготове
+     до трёх эфиров 1080 на 1920: процессор телефона забит целиком,
+     видео встаёт, страница не успевает отвечать на палец. H.264
+     айфон, андроид и мак разбирают и собирают видеочипом, почти
+     даром. Просим его первым; кто не умеет — браузер возьмёт другой. */
+  function кодекH264(пВидео) {
+    try {
+      if (!пВидео.setCodecPreferences) return;
+      [окно.RTCRtpSender, окно.RTCRtpReceiver].some(function (С) {
+        if (!С || !С.getCapabilities) return false;
+        try { return упорядочить(пВидео, (С.getCapabilities('video') || {}).codecs || []); }
+        catch (е) { return false; }
+      });
+    } catch (е) {}
+  }
+  function упорядочить(пВидео, все) {
+      function вес(к) {
+        var тип = String(к.mimeType || '').toLowerCase();
+        if (тип !== 'video/h264') return 9;
+        var ф = String(к.sdpFmtpLine || '');
+        var пакет = /packetization-mode=1/.test(ф);
+        var база = /profile-level-id=42e0/i.test(ф);
+        return пакет && база ? 0 : (пакет ? 1 : 2);
+      }
+      if (!все.some(function (к) { return вес(к) < 9; })) return false;
+      var по = все.map(function (к, i) { return { к: к, в: вес(к), i: i }; })
+        .sort(function (а, б) { return (а.в - б.в) || (а.i - б.i); })
+        .map(function (х) { return х.к; });
+      пВидео.setCodecPreferences(по);
+      return true;
+  }
+
   /* ══════════════════════════════════════════════════════════════════
      ВЕДУЩИЙ ОТДАЁТ ПОТОК
      ══════════════════════════════════════════════════════════════════ */
@@ -188,6 +223,7 @@
           пВидео = пс.addTransceiver(видео, { direction: 'sendonly' });
         }
       }
+      if (пВидео) кодекH264(пВидео);
       var пЗвук = звук
         ? пс.addTransceiver(звук, { direction: 'sendonly' }) : null;
 
