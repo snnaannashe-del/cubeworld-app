@@ -71,7 +71,7 @@
 
      На localhost число берём живое: там правки идут поминутно, и ждать
      выкладки, чтобы увидеть свою же правку, незачем. */
-  CW.сборка = '20261210-1030';
+  CW.сборка = '20261210-1031';
 
   CW.версия = (function () {
     var х = окно.location.hostname || '';
@@ -1829,8 +1829,40 @@
       л.push(с);
       if (л.length > 400) л.splice(0, л.length - 400);
       if (window.console && console.log) console.log('[эфир] ' + с);
+      эфирЛогОтправить(с);
     } catch (е) {}
   };
+
+  /* ── ЖУРНАЛ ЭФИРА УХОДИТ НА СЕРВЕР САМ. v=1031 ──
+     Анни: «я устал присылать одно и то же». Строки журнала копим и
+     раз в три секунды отправляем на сервер (/diag/stream). Там их
+     читает разбирающий. Только числа эфира, без личного. */
+  var ЛОГОЧЕРЕДЬ = [], ЛОГЧАСЫ = null, ЛОГКТО = '';
+  function эфирЛогКто() {
+    if (ЛОГКТО) return ЛОГКТО;
+    var уа = String((window.navigator && navigator.userAgent) || '');
+    var вид = /iPhone/.test(уа) ? 'iPhone' : /iPad/.test(уа) ? 'iPad'
+            : /Android/.test(уа) ? 'Android' : /Mac/.test(уа) ? 'Mac'
+            : /Windows/.test(уа) ? 'Win' : 'other';
+    ЛОГКТО = вид + '-' + Math.random().toString(36).slice(2, 6);
+    return ЛОГКТО;
+  }
+  function эфирЛогОтправить(строка) {
+    ЛОГОЧЕРЕДЬ.push(строка);
+    if (ЛОГОЧЕРЕДЬ.length > 200) ЛОГОЧЕРЕДЬ.splice(0, ЛОГОЧЕРЕДЬ.length - 200);
+    if (ЛОГЧАСЫ) return;
+    ЛОГЧАСЫ = setTimeout(function () {
+      ЛОГЧАСЫ = null;
+      var пачка = ЛОГОЧЕРЕДЬ.splice(0, 60);
+      if (!пачка.length || !CW.спросить) return;
+      try {
+        var п = CW.спросить('/diag/stream', { способ: 'POST', тихо: true,
+          тело: { device: эфирЛогКто(), lines: пачка } });
+        if (п && п.catch) п.catch(function () {});
+      } catch (е) {}
+      if (ЛОГОЧЕРЕДЬ.length) эфирЛогОтправить(ЛОГОЧЕРЕДЬ.pop());
+    }, 3000);
+  }
 
   CW.медиа = function (имя, запрос) {
     запрос = запрос || {};
