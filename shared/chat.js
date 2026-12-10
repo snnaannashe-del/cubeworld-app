@@ -1459,6 +1459,7 @@
       if (зналиС) поставитьФорму(гнездоС, зналиС[0], зналиС[1]);
       var готово = function () {
         уточнитьФорму(гнездоС, снимок.naturalWidth, снимок.naturalHeight, адресС);
+        if (снимок.naturalWidth) гнездоС.classList.add('по-снимку');   /* v=1051 */
       };
       if (снимок.complete && снимок.naturalWidth) готово();
       else снимок.addEventListener('load', готово);
