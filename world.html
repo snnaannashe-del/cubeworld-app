@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261210-1005" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261210-1006" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261210-1005" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261210-1006" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1005">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1006">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261210-1005">
-<link rel="stylesheet" href="shared/window.css?v=20261210-1005">
-<link rel="stylesheet" href="shared/account.css?v=20261210-1005">
-<script src="shared/theme.js?v=20261210-1005"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261210-1006">
+<link rel="stylesheet" href="shared/window.css?v=20261210-1006">
+<link rel="stylesheet" href="shared/account.css?v=20261210-1006">
+<script src="shared/theme.js?v=20261210-1006"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -523,22 +523,22 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261210-1005"></script>
-<script src="shared/ui.js?v=20261210-1005"></script>
-<script src="shared/смайлы.js?v=20261210-1005"></script>
-<script src="shared/лица.js?v=20261210-1005"></script>
-<script src="shared/эфир.js?v=20261210-1005"></script>
-<script src="shared/icons.js?v=20261210-1005"></script>
-<script src="shared/window.js?v=20261210-1005"></script>
-<script src="shared/без-копий.js?v=20261210-1005"></script>
-<script src="shared/time.js?v=20261210-1005"></script>
-<script src="shared/auth.js?v=20261210-1005"></script>
-<script src="shared/lang.js?v=20261210-1005"></script>
-<script src="shared/account.js?v=20261210-1005"></script>
-<script src="shared/формы.js?v=20261210-1005"></script>
-<script src="shared/мир3д.js?v=20261210-1005"></script>
-<script src="shared/игра.js?v=20261210-1005"></script>
-<script src="shared/персонаж.js?v=20261210-1005"></script>
+<script src="shared/api.js?v=20261210-1006"></script>
+<script src="shared/ui.js?v=20261210-1006"></script>
+<script src="shared/смайлы.js?v=20261210-1006"></script>
+<script src="shared/лица.js?v=20261210-1006"></script>
+<script src="shared/эфир.js?v=20261210-1006"></script>
+<script src="shared/icons.js?v=20261210-1006"></script>
+<script src="shared/window.js?v=20261210-1006"></script>
+<script src="shared/без-копий.js?v=20261210-1006"></script>
+<script src="shared/time.js?v=20261210-1006"></script>
+<script src="shared/auth.js?v=20261210-1006"></script>
+<script src="shared/lang.js?v=20261210-1006"></script>
+<script src="shared/account.js?v=20261210-1006"></script>
+<script src="shared/формы.js?v=20261210-1006"></script>
+<script src="shared/мир3д.js?v=20261210-1006"></script>
+<script src="shared/игра.js?v=20261210-1006"></script>
+<script src="shared/персонаж.js?v=20261210-1006"></script>
 <script>
 'use strict';
 
@@ -773,18 +773,29 @@ function снятьМир(сразу) {
   СНИМОКСНЯТ = теперь;
   /* Мельче исходного холста, но тех же пропорций: эфир всё равно
      ужмёт до своих 720 на 1280. */
-  var доля = Math.min(1, СНИМОК_ШИРЕ / ХОЛСТ3Д.width);
-  var ш = Math.max(2, Math.round(ХОЛСТ3Д.width * доля));
-  var в = Math.max(2, Math.round(ХОЛСТ3Д.height * доля));
+  /* v=1006 · Анна: «качество кубов ужасное». На компьютере мир
+     лежачий, а эфир стоячий: из снимка в 720 точек эфир брал середину
+     в 228 точек и растягивал втрое. Теперь лежачий мир снимаем сразу
+     стоячей серединой (9:16) в полную высоту, до 1920: растягивать
+     эфиру больше нечего, а места те же — середина в середину. */
+  var иш = ХОЛСТ3Д.width, ив = ХОЛСТ3Д.height;
+  var сх = 0, сш = иш, св = ив;
+  if (иш > ив) { сш = Math.round(ив * 9 / 16); сх = Math.round((иш - сш) / 2); }
+  var доля = (иш > ив) ? Math.min(1, 1920 / св) : Math.min(1, СНИМОК_ШИРЕ / иш);
+  var ш = Math.max(2, Math.round(сш * доля));
+  var в = Math.max(2, Math.round(св * доля));
   if (СНИМОК.width !== ш || СНИМОК.height !== в) {
     СНИМОК.width = ш; СНИМОК.height = в;
   }
   try {
     СНИМОКК.clearRect(0, 0, ш, в);
-    СНИМОКК.drawImage(ХОЛСТ3Д, 0, 0, ш, в);
+    СНИМОКК.drawImage(ХОЛСТ3Д, сх, 0, сш, св, 0, 0, ш, в);
     /* Поверх - плоский холст: в объёмном режиме на нём лицо
-       персонажа, и в эфире кот должен быть тоже. */
-    if (ХОЛСТ.width) СНИМОКК.drawImage(ХОЛСТ, 0, 0, ш, в);
+       персонажа, и в эфире кот должен быть тоже. Та же середина. */
+    if (ХОЛСТ.width) {
+      var кх = ХОЛСТ.width / иш, ку = ХОЛСТ.height / ив;
+      СНИМОКК.drawImage(ХОЛСТ, сх * кх, 0, сш * кх, св * ку, 0, 0, ш, в);
+    }
   } catch (е) {}
 }
 

@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261210-1005" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261210-1006" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261210-1005" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261210-1006" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1005">
-<link rel="stylesheet" href="shared/style.css?v=20261210-1005">
-<link rel="stylesheet" href="shared/window.css?v=20261210-1005">
-<link rel="stylesheet" href="shared/account.css?v=20261210-1005">
-<script src="shared/theme.js?v=20261210-1005"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261210-1005">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1006">
+<link rel="stylesheet" href="shared/style.css?v=20261210-1006">
+<link rel="stylesheet" href="shared/window.css?v=20261210-1006">
+<link rel="stylesheet" href="shared/account.css?v=20261210-1006">
+<script src="shared/theme.js?v=20261210-1006"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261210-1006">
 <!--
   ЛЕНТА.
 
@@ -535,11 +535,21 @@
 .эф-слой .эф-окно,
 .эф-слой .эф-тело{ pointer-events:none !important; background:transparent !important; }
 .эф-слой .эф-шапка, .эф-слой .эф-шапка *,
-.эф-слой .эф-бок, .эф-слой .эф-бок *,
+.эф-слой .эф-реакции, .эф-слой .эф-реакции *,
+.эф-слой .эф-ввод, .эф-слой .эф-ввод *,
+.эф-слой .эф-низ, .эф-слой .эф-низ *,
+.эф-слой .эф-полка, .эф-слой .эф-полка *,
 .эф-слой .эф-гости, .эф-слой .эф-гости *,
 .эф-слой .эф-табло, .эф-слой .эф-табло *,
 .эф-слой .ок-окно button, .эф-слой .ок-окно a,
 .эф-слой .ок-окно input, .эф-слой .ок-окно textarea{ pointer-events:auto; }
+/* v=1006 · Анна: «написал два коммента — и лента больше не листается».
+   Сообщения чата лежат в .эф-лента, и с каждым новым она растёт вверх
+   по экрану. Прежде весь бок ловил касания, и палец на сообщениях
+   листал не ленту эфиров, а ничего. Теперь сообщения пропускают
+   касание насквозь, ловят только смайлы, поле, кнопки и полка. */
+.эф-слой .эф-бок, .эф-слой .эф-лента, .эф-слой .эф-лента *{ pointer-events:none !important; }
+.эф-слой .эф-лента a, .эф-слой .эф-лента button{ pointer-events:auto !important; }
 /* Кадр окна прозрачный: до первого кадра видео под ним виден снимок
    ведущего из полосы, а не чёрный прямоугольник. */
 .эф-слой .эф-кадр{ background:transparent !important; pointer-events:none; }
@@ -867,20 +877,20 @@ html.эфир-в-ленте .об-низ{ display:none !important; }
 </head>
 <body>
 
-<script src="shared/api.js?v=20261210-1005"></script>
-<script src="shared/ui.js?v=20261210-1005"></script>
-<script src="shared/смайлы.js?v=20261210-1005"></script>
-<script src="shared/лица.js?v=20261210-1005"></script>
-<script src="shared/эфир.js?v=20261210-1005"></script>
-<script src="shared/icons.js?v=20261210-1005"></script>
-<script src="shared/window.js?v=20261210-1005"></script>
-<script src="shared/без-копий.js?v=20261210-1005"></script>
-<script src="shared/time.js?v=20261210-1005"></script>
-<script src="shared/auth.js?v=20261210-1005"></script>
-<script src="shared/lang.js?v=20261210-1005"></script>
-<script src="shared/account.js?v=20261210-1005"></script>
-<script src="shared/shell.js?v=20261210-1005"></script>
-<script src="shared/shelf.js?v=20261210-1005"></script>
+<script src="shared/api.js?v=20261210-1006"></script>
+<script src="shared/ui.js?v=20261210-1006"></script>
+<script src="shared/смайлы.js?v=20261210-1006"></script>
+<script src="shared/лица.js?v=20261210-1006"></script>
+<script src="shared/эфир.js?v=20261210-1006"></script>
+<script src="shared/icons.js?v=20261210-1006"></script>
+<script src="shared/window.js?v=20261210-1006"></script>
+<script src="shared/без-копий.js?v=20261210-1006"></script>
+<script src="shared/time.js?v=20261210-1006"></script>
+<script src="shared/auth.js?v=20261210-1006"></script>
+<script src="shared/lang.js?v=20261210-1006"></script>
+<script src="shared/account.js?v=20261210-1006"></script>
+<script src="shared/shell.js?v=20261210-1006"></script>
+<script src="shared/shelf.js?v=20261210-1006"></script>
 <script>
 'use strict';
 
@@ -1912,6 +1922,25 @@ function эфирВКадреВести() {
     var экранСтоя = эфСлой.clientHeight > эфСлой.clientWidth;
     в.classList.toggle('поперёк', лёжа === экранСтоя);
   }
+  /* v=1006 · Анна: «написал два коммента — и лента больше не
+     листается». Пока поле с клавиатурой, страница подводит его вверх и
+     сдвигает внешние слои. Клавиатура ушла — сдвиг оставался, и слой
+     эфира стоял не над своей полосой. Ушли из поля — всё на место. */
+  эфСлой.addEventListener('focusout', function () {
+    setTimeout(function () {
+      var а = document.activeElement;
+      if (а && эфСлой.contains(а) && /^(INPUT|TEXTAREA)$/.test(а.tagName)) return;
+      for (var е = эфСлой.parentElement; е; е = е.parentElement) {
+        if (е.scrollTop) е.scrollTop = 0;
+        if (е.scrollLeft) е.scrollLeft = 0;
+      }
+      try { window.scrollTo(0, 0); } catch (о) {}
+      if (ЭФИРВКАДРЕ && ЭФИРВКАДРЕ.узел && ЭФИРВКАДРЕ.узел.parentNode === полоса) {
+        полоса.scrollTop = ЭФИРВКАДРЕ.узел.offsetTop;
+      }
+      эфСлой.classList.remove('листаем');
+    }, 300);
+  }, true);
   эфСлой.addEventListener('loadedmetadata', поперёк, true);
   эфСлой.addEventListener('resize', поперёк, true);
   полоса.addEventListener('loadedmetadata', поперёк, true);
@@ -1948,14 +1977,19 @@ function эфирВКадреПоправить() {
   /* Первый вход - только сам эфир; дальше и соседей, чтобы прежний,
      с которого ушли, лёг в запас, а не закрылся. v=1003 */
   var первый = !эфСлой.classList.contains('есть');
+  эфирМенюЛенты(true);   /* меню ленты уходит сразу, а не со сменой окна */
   эфирСоседиДержать(!первый);
   if (первый) {
-    /* Первый вход: окно с шапкой и кнопками стоит сразу, под ним
-       чёрный кадр, пока не пошло видео (не дольше четырёх секунд —
-       дальше уж лучше снимок, чем чернота). */
+    /* Первый вход. v=1006 · Анна: «сколько раз по-разному чёрный кадр
+       попадает» — окно собиралось на глазах: шапка без имени, потом с
+       именем, потом смайлы. Теперь, как и при листании, окно собирается
+       невидимым, а на экране один кадр: шапка эфира на чёрном. Пошло
+       видео — окно встаёт целиком. Не пошло за четыре секунды — окно
+       всё равно встаёт, а под ним снимок. */
     полоса.classList.add('эфир-вход');
     clearTimeout(ЭФИРВХОДЧАСЫ);
     ЭФИРВХОДЧАСЫ = setTimeout(эфирВходСнять, 4000);
+    ЭФИРПОКАЗЧАСЫ = setTimeout(function () { эфирПоказать(место); }, 4000);
   } else {
     ЭФИРПОКАЗЧАСЫ = setTimeout(function () { эфирПоказать(место); }, ЭФИРЖДЁМ);
   }
@@ -1971,7 +2005,6 @@ function эфирВКадреПоправить() {
     },
     кадр: ''
   });
-  if (первый) эфирПоказать(место, true);
 }
 
 var ЭФИРВХОДЧАСЫ = null;
