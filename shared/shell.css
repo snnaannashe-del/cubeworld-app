@@ -2192,3 +2192,7 @@ html[data-движение="нет"] ::view-transition-group(*){ animation-durat
   background:rgba(0,0,0,.35); animation:cw-черновик-круг .9s linear infinite; z-index:2;
 }
 @keyframes cw-черновик-круг{ to{ transform:rotate(360deg); } }
+/* v=1037 · и черновик своего ролика: крутится кружок, нажать нельзя,
+   пока не уехал. */
+.пузырь.черновик .вл-ролик{ position:relative; pointer-events:none; }
+.пузырь.черновик .вл-ролик video{ opacity:.82; }

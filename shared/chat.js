@@ -696,6 +696,60 @@
     return (!а || а.indexOf('#') >= 0) ? а : а + '#t=0.1';
   }
 
+  /* ── v=984/1037 · СВОЁ ВЛОЖЕНИЕ В ПЕРЕПИСКЕ СРАЗУ ──
+     Снимок или ролик встаёт внизу ленты в ту же секунду, из памяти
+     телефона, с кружком загрузки - как у Telegram. Пришло настоящее
+     сообщение - черновик убираем. Одно на чаты, группы и избранное.
+     v=1037 · Анна: «сделай также для чата группы, чаты, избранное» -
+     теперь и ролик, не только снимок. */
+  CW.черновикВложения = function (лента, ф) {
+    var У = окно.URL || окно.webkitURL;
+    if (!лента || !ф || !У || !У.createObjectURL || !CW.пузырь) return null;
+    var ролик = /^video\//i.test(String(ф.type || ''))
+             || /\.(mp4|webm|mov|m4v)$/i.test(String(ф.name || ''));
+    var адрес;
+    try { адрес = У.createObjectURL(ф); } catch (е) { return null; }
+    var п = CW.пузырь({ вид: ролик ? 'video' : 'image', адрес: адрес, своё: true });
+    if (!п) return null;
+    п.classList.add('черновик');
+    var гнездо = п.querySelector(ролик ? '.вл-ролик' : '.вл-снимок');
+    if (гнездо) {
+      var к = документ.createElement('span');
+      к.className = 'черновик-круг';
+      гнездо.appendChild(к);
+    }
+    лента.appendChild(п);
+    var вниз = function () {
+      try { лента.scrollTop = лента.scrollHeight; } catch (е) {}
+      try { п.scrollIntoView({ block: 'end' }); } catch (е) {}
+    };
+    вниз();
+    /* Форму черновику ставим сразу по самому файлу: он внизу, и
+       подрасти ему можно - а настоящий пузырь встанет той же формы. */
+    if (ролик) {
+      var в = п.querySelector('.вл-ролик video');
+      if (в) {
+        в.muted = true;
+        в.addEventListener('loadedmetadata', вниз, { once: true });
+      }
+    } else {
+      var сн = п.querySelector('.вл-снимок img');
+      if (сн && гнездо) {
+        var форма = function () {
+          if (сн.naturalWidth) поставитьФорму(гнездо, сн.naturalWidth, сн.naturalHeight);
+          вниз();
+        };
+        if (сн.complete) форма(); else сн.addEventListener('load', форма);
+      }
+    }
+    return {
+      убрать: function () {
+        if (п.parentNode) п.parentNode.removeChild(п);
+        окно.setTimeout(function () { try { У.revokeObjectURL(адрес); } catch (е) {} }, 60000);
+      }
+    };
+  };
+
   CW.пузырь = function (н) {
     н = н || {};
     var п = э('div', 'пузырь ' + (н.своё ? 'своё' : 'чужое')
@@ -2578,43 +2632,7 @@
        секунду, из памяти телефона, с кружком загрузки. Пришло настоящее
        сообщение - черновик убираем, а настоящий пузырь показывает тот
        же снимок из памяти (CW.местный), без новой загрузки. */
-    function черновикСнимка(ф) {
-      var У = окно.URL || окно.webkitURL;
-      if (!У || !У.createObjectURL || !CW.пузырь) return null;
-      var адрес;
-      try { адрес = У.createObjectURL(ф); } catch (е) { return null; }
-      var п = CW.пузырь({ вид: 'image', адрес: адрес, своё: true });
-      if (!п) return null;
-      п.classList.add('черновик');
-      var гнездо = п.querySelector('.вл-снимок');
-      if (гнездо) {
-        var к = документ.createElement('span');
-        к.className = 'черновик-круг';
-        гнездо.appendChild(к);
-      }
-      лента.appendChild(п);
-      var вниз = function () {
-        try { лента.scrollTop = лента.scrollHeight; } catch (е) {}
-        try { п.scrollIntoView({ block: 'end' }); } catch (е) {}
-      };
-      вниз();
-      /* Форму черновику ставим сразу по самому снимку: он внизу, и
-         подрасти ему можно - а настоящий пузырь встанет той же формы. */
-      var сн = п.querySelector('.вл-снимок img');
-      if (сн && гнездо) {
-        var форма = function () {
-          if (сн.naturalWidth) поставитьФорму(гнездо, сн.naturalWidth, сн.naturalHeight);
-          вниз();
-        };
-        if (сн.complete) форма(); else сн.addEventListener('load', форма);
-      }
-      return {
-        убрать: function () {
-          if (п.parentNode) п.parentNode.removeChild(п);
-          окно.setTimeout(function () { try { У.revokeObjectURL(адрес); } catch (е) {} }, 60000);
-        }
-      };
-    }
+    function черновикСнимка(ф) { return CW.черновикВложения(лента, ф); }
 
     function кружком() {
       CW.вложения.кружок().then(function (ф) {
