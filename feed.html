@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261210-1044" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261210-1045" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261210-1044" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261210-1045" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1044">
-<link rel="stylesheet" href="shared/style.css?v=20261210-1044">
-<link rel="stylesheet" href="shared/window.css?v=20261210-1044">
-<link rel="stylesheet" href="shared/account.css?v=20261210-1044">
-<script src="shared/theme.js?v=20261210-1044"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261210-1044">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1045">
+<link rel="stylesheet" href="shared/style.css?v=20261210-1045">
+<link rel="stylesheet" href="shared/window.css?v=20261210-1045">
+<link rel="stylesheet" href="shared/account.css?v=20261210-1045">
+<script src="shared/theme.js?v=20261210-1045"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261210-1045">
 <!--
   ЛЕНТА.
 
@@ -938,20 +938,20 @@ html.эфир-в-ленте .вкладки{ visibility:hidden !important; }
 </head>
 <body>
 
-<script src="shared/api.js?v=20261210-1044"></script>
-<script src="shared/ui.js?v=20261210-1044"></script>
-<script src="shared/смайлы.js?v=20261210-1044"></script>
-<script src="shared/лица.js?v=20261210-1044"></script>
-<script src="shared/эфир.js?v=20261210-1044"></script>
-<script src="shared/icons.js?v=20261210-1044"></script>
-<script src="shared/window.js?v=20261210-1044"></script>
-<script src="shared/без-копий.js?v=20261210-1044"></script>
-<script src="shared/time.js?v=20261210-1044"></script>
-<script src="shared/auth.js?v=20261210-1044"></script>
-<script src="shared/lang.js?v=20261210-1044"></script>
-<script src="shared/account.js?v=20261210-1044"></script>
-<script src="shared/shell.js?v=20261210-1044"></script>
-<script src="shared/shelf.js?v=20261210-1044"></script>
+<script src="shared/api.js?v=20261210-1045"></script>
+<script src="shared/ui.js?v=20261210-1045"></script>
+<script src="shared/смайлы.js?v=20261210-1045"></script>
+<script src="shared/лица.js?v=20261210-1045"></script>
+<script src="shared/эфир.js?v=20261210-1045"></script>
+<script src="shared/icons.js?v=20261210-1045"></script>
+<script src="shared/window.js?v=20261210-1045"></script>
+<script src="shared/без-копий.js?v=20261210-1045"></script>
+<script src="shared/time.js?v=20261210-1045"></script>
+<script src="shared/auth.js?v=20261210-1045"></script>
+<script src="shared/lang.js?v=20261210-1045"></script>
+<script src="shared/account.js?v=20261210-1045"></script>
+<script src="shared/shell.js?v=20261210-1045"></script>
+<script src="shared/shelf.js?v=20261210-1045"></script>
 <script>
 'use strict';
 
@@ -2096,6 +2096,17 @@ function эфирСмахиваниеЗавести() {
   слушать(эфСлой);
   слушать(полоса);
 }
+function своёЛистается(т, где) {
+  for (var у = т; у && у !== где && у.nodeType === 1; у = у.parentNode) {
+    if (у.classList && у.classList.contains('эф-лента')) return false;
+    if (у.scrollHeight > у.clientHeight + 2) {
+      var о = '';
+      try { о = getComputedStyle(у).overflowY; } catch (е) {}
+      if (о === 'auto' || о === 'scroll') return true;
+    }
+  }
+  return false;
+}
 function слушать(где) {
   var н = null;
   function лента(т) { return т && т.closest ? т.closest('.эф-лента') : null; }
@@ -2107,6 +2118,13 @@ function слушать(где) {
        начавший с него, ленту не листал. Пропускаем поле только когда в
        нём пишут (оно в фокусе): тогда палец двигает текст. */
     if (т && т.closest && т.closest('.эф-полка')) return;
+    /* v=1045 · Анна: «открываю смайлы, листаю вниз — видео
+       проскальзывает на следующее». Смахивание слушало и панель
+       смайлов. Теперь палец, начавший в панели или в любом своём
+       прокручиваемом списке окна (кроме чата, у него своя проверка),
+       эфир не листает. */
+    if (т && т.closest && т.closest('.смайлы-панель, .эф-реакции, .лист, .ок-панель')) return;
+    if (своёЛистается(т, где)) return;
     var поле = т && т.closest ? т.closest('input, textarea') : null;
     if (поле && (поле === document.activeElement || поле.type === 'range')) return;
     var л = лента(т);
@@ -2188,7 +2206,11 @@ function эфирВКадреВести() {
     if (!в || в.tagName !== 'VIDEO' || !в.videoWidth || !в.videoHeight) return;
     var лёжа = в.videoWidth > в.videoHeight;
     var экранСтоя = эфСлой.clientHeight > эфСлой.clientWidth;
-    в.classList.toggle('поперёк', лёжа === экранСтоя);
+    /* v=1045 · Анна: «для всех использовать 9:16». Лежачий кадр
+       (камера с ноутбука) на телефоне больше не вписываем с полями, а
+       заполняем экран стоячей серединой, как у остальных эфиров.
+       Вписываем только стоячий кадр на лежачем экране (компьютер). */
+    в.classList.toggle('поперёк', !лёжа && !экранСтоя);
   }
   /* v=1006 · Анна: «написал два коммента — и лента больше не
      листается». Пока поле с клавиатурой, страница подводит его вверх и
