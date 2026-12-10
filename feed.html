@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261210-1003" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261210-1004" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261210-1003" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261210-1004" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1003">
-<link rel="stylesheet" href="shared/style.css?v=20261210-1003">
-<link rel="stylesheet" href="shared/window.css?v=20261210-1003">
-<link rel="stylesheet" href="shared/account.css?v=20261210-1003">
-<script src="shared/theme.js?v=20261210-1003"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261210-1003">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261210-1004">
+<link rel="stylesheet" href="shared/style.css?v=20261210-1004">
+<link rel="stylesheet" href="shared/window.css?v=20261210-1004">
+<link rel="stylesheet" href="shared/account.css?v=20261210-1004">
+<script src="shared/theme.js?v=20261210-1004"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261210-1004">
 <!--
   ЛЕНТА.
 
@@ -551,7 +551,29 @@
 .эф-слой .эф-место:not(:last-child) .эф-кадр{ visibility:hidden; }
 /* Под открытым эфиром имя на снимках не нужно: шапка эфира стоит
    сверху и говорит то же самое. */
-.полоса.под-эфиром .эф-слайд .эфк-верх{ display:none; }
+/* ── ШАПКА ЕДЕТ ВМЕСТЕ С КАДРОМ. v=1004 ──
+   Анна: «когда листаю стримы, верхний блок и кадр должны листаться
+   вместе». У каждого кадра полосы своя шапка — копия шапки окна эфира
+   (чёрная полоса 54 точки, лицо 30, имя, точка, глаз, крестик). Пока
+   стоим, её закрывает настоящая шапка окна; пока листаем, шапку окна
+   прячем — и едут шапки кадров, каждая со своим эфиром. */
+.эф-слайд .эфк-верх{
+  height:calc(54px + env(safe-area-inset-top)) !important;
+  padding:env(safe-area-inset-top) 10px 0 !important;
+  box-sizing:border-box; gap:5px !important;
+  background:#000 !important;
+}
+.эф-слайд .эфк-про{ flex:1 1 auto; display:flex; flex-direction:column; }
+.эф-слайд .эфк-имя{ font-size:12px; font-weight:600; }
+.эф-слайд .эфк-назв{ font-size:9.6px; }
+.эф-слайд .эфк-глаз{ display:inline-flex; align-items:center; gap:3px;
+  font-size:9px; color:#fff; margin-right:14px; }
+.эф-слайд .эфк-крест{ display:inline-flex; color:#fff; padding:4px; }
+.эф-слой.листаем .эф-шапка,
+.эф-слой .эф-место:not(:last-child) .эф-шапка,
+.эф-слой .эф-место.ждёт .эф-шапка{ visibility:hidden !important; }
+.эф-слой.листаем .ок-подложка::after,
+.эф-слой .эф-место:not(:last-child) .ок-подложка::after{ visibility:hidden !important; }
 
 /* ── ВХОД В СТРИМЫ БЕЗ ЛИШНИХ КАДРОВ. v=1003 ──
    Анна: «включаю стрим - вижу кадр с именем, потом снимок, и только
@@ -559,8 +581,7 @@
    просто чёрный: ни подложки с именем, ни снимка. Окно эфира с шапкой
    и кнопками стоит сразу. */
 .полоса.эфир-вход .эф-слайд{ background:#000; }
-.полоса.эфир-вход .эф-слайд > .эфк-кадр,
-.полоса.эфир-вход .эф-слайд .эфк-верх{ visibility:hidden; }
+.полоса.эфир-вход .эф-слайд > .эфк-кадр{ visibility:hidden; }
 .полоса.эфир-вход ~ .эф-слой .эф-живой{ visibility:hidden; }
 
 /* ── ПОД ЭФИРОМ НЕТ НИЖНЕГО МЕНЮ ЛЕНТЫ. v=1003 ──
@@ -846,20 +867,20 @@ html.эфир-в-ленте .об-низ{ display:none !important; }
 </head>
 <body>
 
-<script src="shared/api.js?v=20261210-1003"></script>
-<script src="shared/ui.js?v=20261210-1003"></script>
-<script src="shared/смайлы.js?v=20261210-1003"></script>
-<script src="shared/лица.js?v=20261210-1003"></script>
-<script src="shared/эфир.js?v=20261210-1003"></script>
-<script src="shared/icons.js?v=20261210-1003"></script>
-<script src="shared/window.js?v=20261210-1003"></script>
-<script src="shared/без-копий.js?v=20261210-1003"></script>
-<script src="shared/time.js?v=20261210-1003"></script>
-<script src="shared/auth.js?v=20261210-1003"></script>
-<script src="shared/lang.js?v=20261210-1003"></script>
-<script src="shared/account.js?v=20261210-1003"></script>
-<script src="shared/shell.js?v=20261210-1003"></script>
-<script src="shared/shelf.js?v=20261210-1003"></script>
+<script src="shared/api.js?v=20261210-1004"></script>
+<script src="shared/ui.js?v=20261210-1004"></script>
+<script src="shared/смайлы.js?v=20261210-1004"></script>
+<script src="shared/лица.js?v=20261210-1004"></script>
+<script src="shared/эфир.js?v=20261210-1004"></script>
+<script src="shared/icons.js?v=20261210-1004"></script>
+<script src="shared/window.js?v=20261210-1004"></script>
+<script src="shared/без-копий.js?v=20261210-1004"></script>
+<script src="shared/time.js?v=20261210-1004"></script>
+<script src="shared/auth.js?v=20261210-1004"></script>
+<script src="shared/lang.js?v=20261210-1004"></script>
+<script src="shared/account.js?v=20261210-1004"></script>
+<script src="shared/shell.js?v=20261210-1004"></script>
+<script src="shared/shelf.js?v=20261210-1004"></script>
 <script>
 'use strict';
 
@@ -1709,6 +1730,7 @@ function эфирыПоказать() {
     ч.имя.textContent = CW.имяЧеловека(э) || Т('Пользователь');
     ч.назв.textContent = э.title || '';
     ч.глазЧисло.textContent = String(Number(э.viewers || 0));
+    ч.глазВерх.textContent = String(Number(э.viewers || 0));
     ч.сердЧисло.textContent = String(Number(э.likes || 0));
     ч.естьКадр = !!э.has_frame;
     if (!ч.естьКадр) { ч.кадр.hidden = true; ч.кадр.removeAttribute('src'); }
@@ -2017,7 +2039,7 @@ function эфирКарточку(э) {
   к.appendChild(живое);
 
   var верх = сделать('div', 'эфк-верх');
-  верх.appendChild(CW.кружок({ размер: 44, кто: э.user_id,
+  верх.appendChild(CW.кружок({ размер: 30, кто: э.user_id,
                                снимок: э.avatar_url, версия: э.avatar_ver }));
   var про = сделать('div', 'эфк-про');
   var имя = сделать('div', 'эфк-имя');
@@ -2029,6 +2051,15 @@ function эфирКарточку(э) {
   про.appendChild(имяРяд);
   про.appendChild(назв);
   верх.appendChild(про);
+  /* v=1004 · справа, как в шапке эфира: глаз с числом и крестик. Шапка
+     кадра — точная копия шапки окна: при листании едет она, вместе со
+     своим кадром. */
+  var глазВерх = сделать('span', 'эфк-глаз');
+  глазВерх.innerHTML = CW.значок('глаз', 14) + '<span></span>';
+  верх.appendChild(глазВерх);
+  var крест = сделать('span', 'эфк-крест');
+  крест.innerHTML = CW.значок('крест', 18);
+  верх.appendChild(крест);
   к.appendChild(верх);
 
   var низ = сделать('div', 'эфк-низ');
@@ -2047,6 +2078,7 @@ function эфирКарточку(э) {
 
   return { узел: к, имя: имя, назв: назв, кадр: кадр, ид: ид, живое: живое,
            глазЧисло: глаз.querySelector('span'),
+           глазВерх: глазВерх.querySelector('span'),
            сердЧисло: серд.querySelector('span'),
            естьКадр: false, тянем: false };
 }
