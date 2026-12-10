@@ -3959,6 +3959,191 @@ html[data-камера="да"] .эф-полка{
   .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-полка{ z-index:7; max-height:70%; }
 }
 
+/* ── ЭФИР В КОЛОНКЕ ЛЕНТЫ НА КОМПЬЮТЕРЕ. v=1007 ──
+   Анна: «на компе меню внахлёст, этого не было». В ленте на большом
+   экране окно эфира раскладывалось по-настольному: узкий кадр слева
+   (93 точки) и чат справа. Колонка ленты на компьютере та же, что
+   телефон, поэтому в ленте окно эфира раскладываем по-телефонному:
+   это копия правил из блока (max-width:900px) выше, только для окна
+   в слое ленты (.эф-слой) и только на широком экране. */
+@media (min-width:901px){
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут){ padding:0; }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .ок-окно{
+    width:100%; max-width:none; height:100%; max-height:none;
+    margin:0; border:none; border-radius:0;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-окно{ height:100%; }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-тело{
+    display:block; position:relative; height:100%;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-кадр{
+    position:absolute; inset:0; flex:none;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-шапка{
+    position:absolute; left:0; right:0; top:0; z-index:6;
+    gap:7px; border-bottom:none; flex-wrap:nowrap;
+    box-sizing:border-box;
+    height:calc(var(--полоса-верх, 54px) + env(safe-area-inset-top));
+    padding:env(safe-area-inset-top) 10px 0;
+    background:none;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-шапка{
+    text-shadow:0 1px 3px rgba(0,0,0,.75);
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"][data-роль="зритель"]:not(.свёрнут) .эф-шапка{
+    background:#000; padding-bottom:0;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-про{
+    min-width:0; flex:0 1 50%; max-width:50%; margin-inline-end:0;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-лента-кнопок{
+    display:flex; align-items:center; gap:5px;
+    flex:0 1 auto; max-width:50%; min-width:0;
+    margin-inline-start:auto;
+    overflow-x:auto; overflow-y:hidden;
+    scrollbar-width:none; -ms-overflow-style:none;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-лента-кнопок::-webkit-scrollbar{
+    display:none; width:0; height:0;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-лента-кнопок > *{
+    flex:0 0 auto;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-кончить{ flex:0 0 auto; }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-про b,
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-назв{
+    color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-назв{ color:rgba(255,255,255,.7); }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-лицо{
+    width:30px; height:30px; flex:0 0 30px;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-счёт{
+    padding:0; gap:4px; font-size:0.7333rem;
+    background:none; color:#fff; flex:0 0 auto;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-жесты,
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-камера,
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-звать,
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-батл,
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-дела,
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-плеер,
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-сцена,
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-свернуть{
+    width:30px; height:30px; flex:0 0 30px; padding:0;
+    border-radius:50%; display:flex; align-items:center;
+    justify-content:center;
+    background:rgba(255,255,255,.14); color:#fff;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-жесты[hidden],
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-камера[hidden],
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-дела[hidden],
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-плеер[hidden],
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-сцена[hidden],
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-звать[hidden],
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-батл[hidden],
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-свернуть[hidden]{
+    display:none;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-батл.горит{
+    background:rgba(250,204,21,.28); color:#facc15;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-воВесь{ display:none; }
+  @media (max-width:390px){
+    .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-счёт.сердце{ display:none; }
+    .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-шапка{ gap:5px; }
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-табло{
+    top:calc(58px + env(safe-area-inset-top)); left:6px; right:6px;
+    padding:5px 8px; gap:6px;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-гости{
+    top:calc(92px + env(safe-area-inset-top)); bottom:auto;
+    padding:0 6px; gap:5px;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-гость{
+    flex:0 0 70px; padding:4px;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-гость .кадрик{ height:48px; }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-гости.толпа .эф-гость{
+    flex:0 0 58px;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-гости.толпа .эф-гость .кадрик{
+    height:40px;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-крупно{
+    padding:calc(152px + env(safe-area-inset-top)) 8px 34vh;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-кончить{
+    width:30px; height:30px; flex:0 0 30px; padding:0;
+    border-radius:50%; justify-content:center;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-кончить span{ display:none; }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-бок{
+    position:absolute !important; left:0 !important; right:0 !important;
+    top:auto !important; bottom:0 !important; z-index:5;
+    width:auto; flex:none; max-height:66%;
+    border-inline-start:none; border-top:none;
+    padding-bottom:var(--низ-край);
+    background:linear-gradient(rgba(3,4,10,0), rgba(3,4,10,.62) 22%, rgba(3,4,10,.93));
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-лента{
+    flex:0 1 auto; max-height:26vh; padding:10px 12px 4px;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-строка{ color:#fff; }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-строка b{
+    color:rgba(255,255,255,.72);
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-реакции{
+    flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; max-height:none;
+    border-top:none; padding:4px 10px; gap:7px;
+    scrollbar-width:none;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-реакции::-webkit-scrollbar{
+    display:none;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-реакция{
+    width:34px; height:34px; flex:0 0 34px;
+    background:rgba(255,255,255,.16);
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-сердце{
+    width:auto; flex:0 0 auto; min-width:34px; padding:0 9px;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-сердце .чс{ color:#fff; }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-ввод{ padding:2px 10px; }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-ввод textarea{
+    background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.18);
+    color:#fff;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-ввод textarea::placeholder{
+    color:rgba(255,255,255,.6);
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-низ{ padding:4px 10px 10px; }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-низ .кнопка{
+    background:rgba(255,255,255,.14); border-color:transparent; color:#fff;
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .смайлы-панель,
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .формат-панель{
+    background:rgba(6,8,16,.52); border-bottom:none; color:#fff;
+    backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .смайлы-разделы{
+    border-bottom:1px solid rgba(255,255,255,.14);
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .смайл:hover,
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .смайлы-раздел:hover{
+    background:rgba(255,255,255,.14);
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .смайлы-пусто,
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .формат-кн{
+    color:rgba(255,255,255,.8);
+  }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .смайл-зн.карта{ color:#fff; }
+  .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-полка{ z-index:7; max-height:70%; }
+}
+
 /* Кнопки «во весь экран» на телефоне нет вовсе: окно и так во весь
    экран, а место в шапке она занимала. Прячем по способу ввода, а не
    по ширине: мышь на узком окне - это всё-таки настольный браузер. */
