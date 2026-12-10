@@ -1039,6 +1039,10 @@ CW.модаль('live', function (данные) {
   [].slice.call(document.querySelectorAll('.ок-подложка[data-окно="эфир"]'))
     .forEach(function (п) {
       if (п !== (М.тело.closest && М.тело.closest('.ок-подложка'))) {
+        /* v=1000 · окна в слое вкладки «Стримы» убирает сама вкладка:
+           прежнее стоит, пока новое собирается невидимым, и снимается
+           своим М.убрать() (со всем нутром), а не вырезанием узла. */
+        if (п.closest && п.closest('.эф-слой')) return;
         if (п.parentNode) п.parentNode.removeChild(п);
       }
     });
