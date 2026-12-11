@@ -3701,4 +3701,8 @@ CW.словарь('pt', {
   "Ледяной космос": "Espaço gelado",
   "Золотая галактика": "Galáxia dourada",
   "Радужная туманность": "Nebulosa arco-íris",
+  /* v=1071 · ползунок 2D · 3D · 5D · 7D */
+  "Измерение мира": "Dimensão do mundo",
+  "Небо плывёт, звёзды мерцают, свечение ярче": "O céu flutua, as estrelas cintilam, brilho mais forte",
+  "Космическая пыль, падающие звёзды, кубы дышат светом": "Poeira cósmica, estrelas cadentes, os cubos respiram luz",
 });

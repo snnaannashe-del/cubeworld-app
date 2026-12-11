@@ -3813,4 +3813,8 @@ CW.словарь('en', {
   "Ледяной космос": "Icy space",
   "Золотая галактика": "Golden galaxy",
   "Радужная туманность": "Rainbow nebula",
+  /* v=1071 · ползунок 2D · 3D · 5D · 7D */
+  "Измерение мира": "World dimension",
+  "Небо плывёт, звёзды мерцают, свечение ярче": "The sky drifts, stars twinkle, brighter glow",
+  "Космическая пыль, падающие звёзды, кубы дышат светом": "Cosmic dust, shooting stars, cubes breathe with light",
 });

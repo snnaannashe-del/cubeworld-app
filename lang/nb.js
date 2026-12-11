@@ -3698,4 +3698,8 @@ CW.словарь('nb', {
   "Ледяной космос": "Iskaldt rom",
   "Золотая галактика": "Gyllen galakse",
   "Радужная туманность": "Regnbuetåke",
+  /* v=1071 · ползунок 2D · 3D · 5D · 7D */
+  "Измерение мира": "Verdens dimensjon",
+  "Небо плывёт, звёзды мерцают, свечение ярче": "Himmelen driver, stjernene blinker, sterkere glød",
+  "Космическая пыль, падающие звёзды, кубы дышат светом": "Kosmisk støv, stjerneskudd, kubene puster lys",
 });

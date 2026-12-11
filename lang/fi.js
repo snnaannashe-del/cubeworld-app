@@ -3698,4 +3698,8 @@ CW.словарь('fi', {
   "Ледяной космос": "Jäinen avaruus",
   "Золотая галактика": "Kultainen galaksi",
   "Радужная туманность": "Sateenkaarisumu",
+  /* v=1071 · ползунок 2D · 3D · 5D · 7D */
+  "Измерение мира": "Maailman ulottuvuus",
+  "Небо плывёт, звёзды мерцают, свечение ярче": "Taivas liikkuu, tähdet tuikkivat, kirkkaampi hehku",
+  "Космическая пыль, падающие звёзды, кубы дышат светом": "Kosmista pölyä, tähdenlentoja, kuutiot hengittävät valoa",
 });

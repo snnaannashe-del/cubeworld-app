@@ -3701,4 +3701,8 @@ CW.словарь('fr', {
   "Ледяной космос": "Espace glacé",
   "Золотая галактика": "Galaxie dorée",
   "Радужная туманность": "Nébuleuse arc-en-ciel",
+  /* v=1071 · ползунок 2D · 3D · 5D · 7D */
+  "Измерение мира": "Dimension du monde",
+  "Небо плывёт, звёзды мерцают, свечение ярче": "Le ciel dérive, les étoiles scintillent, lueur plus vive",
+  "Космическая пыль, падающие звёзды, кубы дышат светом": "Poussière cosmique, étoiles filantes, les cubes respirent la lumière",
 });

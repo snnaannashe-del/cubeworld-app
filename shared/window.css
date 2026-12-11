@@ -4573,6 +4573,13 @@ select.кб-строка{ cursor:pointer; }
 /* ── v=1070 · Вид космоса для объёмного мира ──────────────────────────
    Плитки той же породы, что у форм: на плитке само небо, уменьшенное.
    Видны только при включённом 3D. */
+/* ── v=1071 · ползунок 2D · 3D · 5D · 7D ── */
+.ур-текст .ур-что{ display:block; font-size:0.75rem; color:var(--текст3); margin-top:2px; }
+.ур-знач{ font-weight:700; font-size:1rem; color:var(--синий); flex:0 0 auto; }
+.ур-блок{ padding:4px 2px 0; }
+.ур-ползунок{ width:100%; accent-color:var(--синий); margin:6px 0 0; }
+.ур-метки{ display:flex; justify-content:space-between; padding:0 2px;
+  font-size:0.72rem; color:var(--текст2); }
 .кс-блок{ margin-top:12px; }
 .кс-блок[hidden]{ display:none; }
 .кс-сетка{ display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; }
