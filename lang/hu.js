@@ -3701,4 +3701,6 @@ CW.словарь('hu', {
   "Измерение мира": "A világ dimenziója",
   "Небо плывёт, звёзды мерцают, свечение ярче": "Az ég úszik, a csillagok pislákolnak, erősebb ragyogás",
   "Космическая пыль, падающие звёзды, кубы дышат светом": "Kozmikus por, hullócsillagok, a kockák fényt lélegeznek",
+  /* v=1083 · счёт игры с кубами */
+  "рекорд": "rekord",
 });

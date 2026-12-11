@@ -3701,4 +3701,6 @@ CW.словарь('id', {
   "Измерение мира": "Dimensi dunia",
   "Небо плывёт, звёзды мерцают, свечение ярче": "Langit bergerak, bintang berkelip, cahaya lebih terang",
   "Космическая пыль, падающие звёзды, кубы дышат светом": "Debu kosmik, bintang jatuh, kubus bernapas cahaya",
+  /* v=1083 · счёт игры с кубами */
+  "рекорд": "rekor",
 });
