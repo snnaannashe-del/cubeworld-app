@@ -1538,6 +1538,10 @@
       height: { ideal: 1080 },
       frameRate: { ideal: 30 }
     };
+    /* v=1078 · Камеру, выбранную руками (на компьютере «Переключить»
+       перебирает камеры), просим по её номеру, а не по стороне. */
+    var своя = выбраннаяКамера();
+    if (своя) { delete просьба.facingMode; просьба.deviceId = { exact: своя }; }
     /* ── «Я ПОШЛА ЗА КАМЕРОЙ» ──────────────────────────────────────
        v=820. Камеру в программе открывает одно место - вот это. Все
        остальные (эфир, жесты) берут дорожку уже идущей камеры через
@@ -1556,6 +1560,7 @@
            спрашиваем попроще, лишь бы картинка была. */
         return устройства.getUserMedia({ video: { facingMode: какая }, audio: false });
       })
+      .then(function (п) { return мимоВиртуальной(п, просьба, своя); })
       .then(function (п) {
         if (ЗАВОЖУ === какая) ЗАВОЖУ = '';
         try { if (окно.CW && CW.поток && CW.поток.фонЗавёл) CW.поток.фонЗавёл(п); }
@@ -1599,6 +1604,51 @@
       });
   }
   var ЗАВОЖУ = '';
+  /* ── ВИРТУАЛЬНЫЕ КАМЕРЫ ── v=1078
+     Анни на Windows: тема «Камера» чёрная. Строка разбора показала
+     «NZCAM Portrait (Windows Virtual Camera)», яркость 5. Приложение
+     (WebView2) на просьбу «передняя» отдало виртуальную камеру, а она
+     без своей программы шлёт чёрные кадры. Chrome на том же ноутбуке
+     случайно брал настоящую. Поэтому: пришла виртуальная, а человек её
+     сам не выбирал — ищем настоящую и берём её. */
+  var ВИРТУАЛЬНАЯ = /virtual|виртуальн|obs|nzcam|manycam|xsplit|snap camera|droidcam|iriun|epoccam|ndi|broadcast|vcam|camo\b/i;
+  function выбраннаяКамера() {
+    try {
+      var з = JSON.parse(окно.localStorage.getItem('cw_устройства') || '{}') || {};
+      return String(з.камера || '');
+    } catch (е) { return ''; }
+  }
+  function мимоВиртуальной(п, просьба, своя) {
+    var д = п && п.getVideoTracks()[0];
+    if (!д || !ВИРТУАЛЬНАЯ.test(д.label || '')) return п;
+    /* Виртуальную выбрали руками — значит, она и нужна. */
+    var н = {};
+    try { н = д.getSettings() || {}; } catch (е) {}
+    if (своя && н.deviceId === своя) return п;
+    var ж = окно.navigator.mediaDevices;
+    if (!ж.enumerateDevices) return п;
+    return ж.enumerateDevices().then(function (все) {
+      var живая = (все || []).filter(function (у) {
+        return у.kind === 'videoinput' && у.label && !ВИРТУАЛЬНАЯ.test(у.label);
+      })[0];
+      if (!живая) return п;
+      стоп(п);
+      var новая = {};
+      for (var к in просьба) if (просьба.hasOwnProperty(к) && к !== 'facingMode') новая[к] = просьба[к];
+      новая.deviceId = { exact: живая.deviceId };
+      return ж.getUserMedia({ video: новая, audio: false }).then(function (п2) {
+        /* Запоминаем настоящую камеру в общем выборе железа: по нему
+           камеру просят и эфир, и звонки, и запись — им тоже не надо
+           попадать в виртуальную. */
+        try {
+          var з = JSON.parse(окно.localStorage.getItem('cw_устройства') || '{}') || {};
+          з.камера = живая.deviceId;
+          окно.localStorage.setItem('cw_устройства', JSON.stringify(з));
+        } catch (е) {}
+        return п2;
+      });
+    }).catch(function () { return п; });
+  }
   var ОШИБКА = '';
   var ОШИБКА_ТЕКСТ = '';
   function живойПоток(п) {
@@ -1687,6 +1737,27 @@
        ещё не просили; иначе имя ошибки браузера (NotAllowedError,
        NotReadableError, NotFoundError…). v=1075. */
     ошибкаКамеры: function () { return ОШИБКА; },
+    /* Сменить камеру по номеру устройства ('' — снова по стороне).
+       На компьютере «Переключить» перебирает камеры. v=1078. */
+    камеруВыбрать: function (ид) {
+      try {
+        var з = JSON.parse(окно.localStorage.getItem('cw_устройства') || '{}') || {};
+        з.камера = String(ид || '');
+        окно.localStorage.setItem('cw_устройства', JSON.stringify(з));
+      } catch (е) {}
+      if (поток) { стоп(поток); поток = null; }
+      текущая = '';
+      ЗАВОЖУ = '';
+      камеру(взять());
+    },
+    /* Какая камера идёт сейчас: её номер и имя. */
+    камераСейчас: function () {
+      var д = поток && поток.getVideoTracks()[0];
+      if (!д) return null;
+      var н = {};
+      try { н = д.getSettings() || {}; } catch (е) {}
+      return { ид: н.deviceId || '', имя: д.label || '' };
+    },
     /* Для разбора: что именно ответил браузер. v=1075. */
     ошибкаКамерыТекст: function () { return ОШИБКА_ТЕКСТ; },
 
