@@ -116,7 +116,7 @@ CW.модаль('download', function (данные) {
     while (у && !(b = у.querySelector && у.querySelector('.ок-имя b'))) у = у.parentNode;
     if (!b || b.textContent.indexOf('CubeWorld') < 0) return;
     b.innerHTML = CW.безопасно(b.textContent).replace('CubeWorld',
-      '<bdi>Cube<span style="color:#0095F6">World</span></bdi>');
+      '<bdi>Cube<i style="font-style:normal;display:inline;color:#0095F6">World</i></bdi>');
   })();
 
   function строкой(текст, класс) {
