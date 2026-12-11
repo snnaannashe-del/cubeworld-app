@@ -217,6 +217,19 @@
     /* Спрашиваем номер сборки, когда страница уже на экране: раньше
        это значило бы соперничать за сеть с тем, что человек ждёт. */
     setTimeout(сборкуСверить, 3000);
+    /* v=1071 · Анна: «на компе вижу, на телефоне нет». Айфон держит
+       вкладку живой часами: страница загрузилась до выкладки, и сверка
+       через 3 секунды давно прошла - новая сборка не доходила, пока
+       страницу не перечитать руками. Теперь сверяем ещё и когда
+       страница снова на виду (вернулись в Safari, разблокировали
+       телефон, вернулись назад) и раз в пять минут. */
+    документ.addEventListener('visibilitychange', function () {
+      if (!документ.hidden) setTimeout(сборкуСверить, 600);
+    });
+    окно.addEventListener('pageshow', function (е) {
+      if (е && е.persisted) setTimeout(сборкуСверить, 600);
+    });
+    setInterval(сборкуСверить, 5 * 60 * 1000);
     /* v=921 · E2E-ключ готовим на любом экране, а не только в чате E2E.
        Анни переустановила программу на двух телефонах и написала с
        одного: второй ещё не открывал чат, его новый ключ сервер не знал,
@@ -256,7 +269,7 @@
       var где = документ.activeElement;
       if (где && /^(input|textarea|select)$/i.test(где.tagName)) return;
       if (где && где.isContentEditable) return;
-      if (документ.querySelector('.ок-подложка')) return;
+      if (окноНаЭкране()) return;
       if (окно.sessionStorage && окно.sessionStorage.getItem('cw_эфир')) return;
     } catch (е) {}
     ДОГНАЛИ = true;
@@ -293,6 +306,18 @@
      Номер не сошёлся - стираем весь склад, снимаем слой и
      перечитываем страницу один раз. Слой заведётся заново сам, уже
      со свежим штампом. */
+  /* Открыто ли сейчас окно. Закрытые окна остаются в разметке
+     спрятанными, поэтому смотрим только на те, что видны. v=1071 */
+  function окноНаЭкране() {
+    try {
+      var все = документ.querySelectorAll('.ок-подложка');
+      for (var i = 0; i < все.length; i++) {
+        if (все[i].getClientRects().length) return true;
+      }
+    } catch (е) {}
+    return false;
+  }
+
   function сборкуСверить() {
     try {
       if (!окно.fetch || !CW.сборка) return;
@@ -311,7 +336,7 @@
             var где = документ.activeElement;
             if (где && /^(input|textarea|select)$/i.test(где.tagName)) return;
             if (где && где.isContentEditable) return;
-            if (документ.querySelector('.ок-подложка')) return;
+            if (окноНаЭкране()) return;
             if (окно.sessionStorage && окно.sessionStorage.getItem('cw_эфир')) return;
             окно.sessionStorage.setItem(ключ, '1');
           } catch (е) {}
