@@ -761,7 +761,16 @@
     т.innerHTML = '<div class="иг-очки">0</div>' +
                   '<div class="иг-полоса"><i></i></div>' +
                   '<div class="иг-лучший"></div>';
-    документ.body.appendChild(т);
+    /* Анна показала место: в мире — внизу по центру, прямо над
+       надписью «CubeWorld». Есть надпись — встаём к ней в ту же рамку
+       мира; нет (другая страница) — висим сверху под шапкой. */
+    var знак = документ.querySelector('.водяной');
+    if (знак && знак.parentNode) {
+      т.classList.add('над-знаком');
+      знак.parentNode.appendChild(т);
+    } else {
+      документ.body.appendChild(т);
+    }
     return т;
   }
 
