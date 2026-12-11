@@ -3438,7 +3438,6 @@ CW.словарь('ro', {
   'Сканировать': 'Scanează',
   'Номер ещё не выдан': 'Numărul nu a fost încă emis',
   'Код не получился': 'Codul nu a ieșit',
-  'Покажи этот код, и по нему тебя найдут: откроется твоё портфолио, а оттуда и перевод CUBE.': 'Arată acest cod și te vor găsi după el: se deschide portofoliul tău, iar de acolo și transferul CUBE.',
   'Не скопировалось': 'Nu s-a copiat',
   'Не вышло узнать свой номер': 'Nu am aflat numărul tău',
   'Наведи камеру на код': 'Îndreaptă camera spre cod',

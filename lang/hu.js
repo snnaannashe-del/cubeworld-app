@@ -3438,7 +3438,6 @@ CW.словарь('hu', {
   'Сканировать': 'Beolvasás',
   'Номер ещё не выдан': 'A szám még nincs kiadva',
   'Код не получился': 'A kód nem sikerült',
-  'Покажи этот код, и по нему тебя найдут: откроется твоё портфолио, а оттуда и перевод CUBE.': 'Mutasd ezt a kódot, és megtalálnak róla: megnyílik a portfóliód, onnan pedig a CUBE átutalás.',
   'Не скопировалось': 'Nem másolódott',
   'Не вышло узнать свой номер': 'Nem sikerült megtudni a számodat',
   'Наведи камеру на код': 'Irányítsd a kamerát a kódra',

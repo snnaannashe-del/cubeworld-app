@@ -3438,7 +3438,6 @@ CW.словарь('pl', {
   'Сканировать': 'Skanuj',
   'Номер ещё не выдан': 'Numer nie został jeszcze nadany',
   'Код не получился': 'Kod się nie udał',
-  'Покажи этот код, и по нему тебя найдут: откроется твоё портфолио, а оттуда и перевод CUBE.': 'Pokaż ten kod, a znajdą cię po nim: otworzy się twoje portfolio, a stamtąd przelew CUBE.',
   'Не скопировалось': 'Nie skopiowało się',
   'Не вышло узнать свой номер': 'Nie udało się poznać twojego numeru',
   'Наведи камеру на код': 'Wyceluj kamerę w kod',

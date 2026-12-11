@@ -3438,7 +3438,6 @@ CW.словарь('cs', {
   'Сканировать': 'Naskenovat',
   'Номер ещё не выдан': 'Číslo zatím nebylo přiděleno',
   'Код не получился': 'Kód se nepovedl',
-  'Покажи этот код, и по нему тебя найдут: откроется твоё портфолио, а оттуда и перевод CUBE.': 'Ukaž tenhle kód a najdou tě podle něj: otevře se tvoje portfolio a odtud i převod CUBE.',
   'Не скопировалось': 'Nezkopírovalo se',
   'Не вышло узнать свой номер': 'Nepodařilo se zjistit tvoje číslo',
   'Наведи камеру на код': 'Namiř kameru na kód',

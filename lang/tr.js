@@ -3438,7 +3438,6 @@ CW.словарь('tr', {
   'Сканировать': 'Tara',
   'Номер ещё не выдан': 'Numara henüz verilmedi',
   'Код не получился': 'Kod oluşmadı',
-  'Покажи этот код, и по нему тебя найдут: откроется твоё портфолио, а оттуда и перевод CUBE.': 'Bu kodu göster, seni bununla bulurlar: portfolyon açılır, oradan da CUBE transferi.',
   'Не скопировалось': 'Kopyalanmadı',
   'Не вышло узнать свой номер': 'Numaran öğrenilemedi',
   'Наведи камеру на код': 'Kamerayı koda tut',
