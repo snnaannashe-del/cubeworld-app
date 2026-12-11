@@ -9,7 +9,7 @@ const config: CapacitorConfig = {
   appName: 'CubeWorld',
   webDir: 'www',
   server: {
-    url: 'https://cube-world.space/feed.html',
+    url: 'https://cube-world.space/',
     allowNavigation: ['cube-world.space', '*.cube-world.space', 'cubeworld-backend-1.onrender.com']
   },
   // По этой подписи сайт понимает, что открыт в приложении.

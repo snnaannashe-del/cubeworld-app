@@ -6,14 +6,8 @@
 // Окно с сайтом — это WebView2. Пока у окна не было своего ответа на
 // просьбу сайта о камере, WebView2 решал сам: показывал свой маленький
 // запрос, а один раз нажатое «Блокировать» запоминал навсегда. Теперь
-// окно само разрешает камеру и микрофон, но только нашему сайту. Чужим
-// страницам (если окно уйдёт по ссылке) — как решит WebView2.
+// окно само разрешает камеру и микрофон.
 use tauri::webview::{PermissionKind, PermissionResponse, WebviewWindowBuilder};
-
-fn наш_сайт(адрес: &str) -> bool {
-    адрес.starts_with("https://cube-world.space/")
-        || адрес.starts_with("https://www.cube-world.space/")
-}
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -29,14 +23,13 @@ pub fn run() {
                 .cloned()
                 .expect("в tauri.conf.json нет окна");
             WebviewWindowBuilder::from_config(app.handle(), &описание)?
-                .on_permission_request(|окно, что| match что {
+                // Камеру и микрофон разрешаем сразу. Адрес страницы здесь
+                // не спрашиваем: окно.url() из этого места идёт в главный
+                // поток, в котором мы уже стоим, и ответ WebView2 мог не
+                // дойти вовсе — тогда сайт вечно «ждёт картинку».
+                .on_permission_request(|_, что| match что {
                     PermissionKind::Camera | PermissionKind::Microphone => {
-                        let адрес = окно.url().map(|а| а.to_string()).unwrap_or_default();
-                        if наш_сайт(&адрес) {
-                            PermissionResponse::Allow
-                        } else {
-                            PermissionResponse::Default
-                        }
+                        PermissionResponse::Allow
                     }
                     _ => PermissionResponse::Default,
                 })

@@ -18,7 +18,7 @@ img{width:96px;height:96px;border-radius:22px}button{font:inherit;padding:12px 2
 </head><body>
 <img src="icon.png" alt="">
 <div>Нет связи с CubeWorld.<br>Проверь интернет и попробуй ещё раз.</div>
-<button onclick="location.href='https://cube-world.space/feed.html'">Повторить</button>
+<button onclick="location.href='https://cube-world.space/'">Повторить</button>
 </body></html>
 `);
 console.log('Запасная страница готова:', www);
