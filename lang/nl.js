@@ -1458,7 +1458,7 @@ CW.словарь('nl', {
   'Уйдёт ': 'Het duurt ',
   'Укажи цель и стоп': 'Geef het doel en de stop op',
   'Установить ': 'Installeren ',
-  'Установить Cube': 'Cube installeren',
+  'Установить CubeWorld': 'CubeWorld installeren',
   'Установка отменена': 'Installatie geannuleerd',
   'Учётная запись погашена': 'De account is uitgezet',
   'Файл в папке': 'Bestand in de map',

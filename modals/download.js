@@ -107,8 +107,17 @@ CW.модаль('download', function (данные) {
   var М = CW.модалка({
     имя: 'установить',
     знак: 'скачать',
-    заголовок: Т('Установить Cube')
+    заголовок: Т('Установить CubeWorld')
   });
+
+  /* Имя в заголовке — в цветах шапки: Cube белым, World синим. */
+  (function () {
+    var у = М.тело, b = null;
+    while (у && !(b = у.querySelector && у.querySelector('.ок-имя b'))) у = у.parentNode;
+    if (!b || b.textContent.indexOf('CubeWorld') < 0) return;
+    b.innerHTML = CW.безопасно(b.textContent).replace('CubeWorld',
+      '<bdi>Cube<i style="font-style:normal;display:inline;color:#0095F6">World</i></bdi>');
+  })();
 
   function строкой(текст, класс) {
     var э = document.createElement('div');
@@ -144,7 +153,6 @@ CW.модаль('download', function (данные) {
       + 'background:var(--акцент,#3b9dff);color:#fff;border-color:transparent;font-weight:600';
     качать.innerHTML = '<span>' + CW.безопасно(Т(ФАЙЛ.кнопка)) + '</span>';
     М.тело.appendChild(качать);
-    строкой(Т(ФАЙЛ.как)).style.marginTop = '12px';
     var все = document.createElement('a');
     все.href = корень + 'download';
     все.textContent = Т('Все устройства');

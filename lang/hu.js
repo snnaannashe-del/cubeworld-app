@@ -1458,7 +1458,7 @@ CW.словарь('hu', {
   'Уйдёт ': 'Eltart: ',
   'Укажи цель и стоп': 'Add meg a célt és a stopot',
   'Установить ': 'Telepítés ',
-  'Установить Cube': 'A Cube telepítése',
+  'Установить CubeWorld': 'A CubeWorld telepítése',
   'Установка отменена': 'A telepítés megszakítva',
   'Учётная запись погашена': 'A fiók kioltva',
   'Файл в папке': 'Fájl a mappában',

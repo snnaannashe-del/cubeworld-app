@@ -1458,7 +1458,7 @@ CW.словарь('ro', {
   'Уйдёт ': 'Va dura ',
   'Укажи цель и стоп': 'Indică ținta și stopul',
   'Установить ': 'Instalează ',
-  'Установить Cube': 'Instalează Cube',
+  'Установить CubeWorld': 'Instalează CubeWorld',
   'Установка отменена': 'Instalare anulată',
   'Учётная запись погашена': 'Contul a fost stins',
   'Файл в папке': 'Fișier în folder',

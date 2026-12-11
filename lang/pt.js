@@ -1461,7 +1461,7 @@ CW.словарь('pt', {
   'Уйдёт ': 'Vai demorar ',
   'Укажи цель и стоп': 'Indica o objetivo e o stop',
   'Установить ': 'Instalar ',
-  'Установить Cube': 'Instalar Cube',
+  'Установить CubeWorld': 'Instalar CubeWorld',
   'Установка отменена': 'Instalação cancelada',
   'Учётная запись погашена': 'A conta foi apagada',
   'Файл в папке': 'Ficheiro na pasta',
