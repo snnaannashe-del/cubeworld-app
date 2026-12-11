@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261211-1085" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261211-1086" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261211-1085" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261211-1086" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261211-1085">
-<link rel="stylesheet" href="shared/style.css?v=20261211-1085">
-<link rel="stylesheet" href="shared/window.css?v=20261211-1085">
-<link rel="stylesheet" href="shared/account.css?v=20261211-1085">
-<script src="shared/theme.js?v=20261211-1085"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261211-1085">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261211-1086">
+<link rel="stylesheet" href="shared/style.css?v=20261211-1086">
+<link rel="stylesheet" href="shared/window.css?v=20261211-1086">
+<link rel="stylesheet" href="shared/account.css?v=20261211-1086">
+<script src="shared/theme.js?v=20261211-1086"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261211-1086">
 <!--
   КОШЕЛЁК.
 
@@ -155,7 +155,16 @@
 
 /* ── история ─────────────────────────────────────────────────────── */
 .история{ border:1px solid var(--край); border-radius:12px;
-  overflow:hidden; background:var(--окно); }
+  overflow:hidden; background:var(--окно); position:relative; }
+/* Больше 10 движений — список листается внутри своей рамки, страница
+   не тянется вниз. Высоту ставит подрезатьИсторию() ровно по 10 строк.
+   Внизу лёгкое затухание — знак, что дальше ещё есть (на телефоне полос
+   прокрутки нет); у самого низа оно пропадает. */
+.история.листается{ overflow-y:auto; -webkit-overflow-scrolling:touch; }
+.история.листается:not(.в-конце){
+  -webkit-mask-image:linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+          mask-image:linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+}
 .движение{
   display:flex; align-items:center; gap:11px;
   padding:10px 14px; border-bottom:1px solid var(--край);
@@ -181,20 +190,20 @@
 </head>
 <body>
 
-<script src="shared/api.js?v=20261211-1085"></script>
-<script src="shared/ui.js?v=20261211-1085"></script>
-<script src="shared/смайлы.js?v=20261211-1085"></script>
-<script src="shared/лица.js?v=20261211-1085"></script>
-<script src="shared/эфир.js?v=20261211-1085"></script>
-<script src="shared/icons.js?v=20261211-1085"></script>
-<script src="shared/window.js?v=20261211-1085"></script>
-<script src="shared/без-копий.js?v=20261211-1085"></script>
-<script src="shared/time.js?v=20261211-1085"></script>
-<script src="shared/auth.js?v=20261211-1085"></script>
-<script src="shared/lang.js?v=20261211-1085"></script>
-<script src="shared/account.js?v=20261211-1085"></script>
-<script src="shared/shell.js?v=20261211-1085"></script>
-<script src="shared/wallets.js?v=20261211-1085"></script>
+<script src="shared/api.js?v=20261211-1086"></script>
+<script src="shared/ui.js?v=20261211-1086"></script>
+<script src="shared/смайлы.js?v=20261211-1086"></script>
+<script src="shared/лица.js?v=20261211-1086"></script>
+<script src="shared/эфир.js?v=20261211-1086"></script>
+<script src="shared/icons.js?v=20261211-1086"></script>
+<script src="shared/window.js?v=20261211-1086"></script>
+<script src="shared/без-копий.js?v=20261211-1086"></script>
+<script src="shared/time.js?v=20261211-1086"></script>
+<script src="shared/auth.js?v=20261211-1086"></script>
+<script src="shared/lang.js?v=20261211-1086"></script>
+<script src="shared/account.js?v=20261211-1086"></script>
+<script src="shared/shell.js?v=20261211-1086"></script>
+<script src="shared/wallets.js?v=20261211-1086"></script>
 <script>
 'use strict';
 
@@ -568,8 +577,37 @@ function кускомИстория() {
     });
   }
   где.appendChild(список);
+  if (С.движения.length > ВИДНО_ДВИЖЕНИЙ) {
+    список.classList.add('листается');
+    список.addEventListener('scroll', function () { концеИстории(список); }, { passive: true });
+    requestAnimationFrame(function () { подрезатьИсторию(список); });
+  }
   return где;
 }
+
+/* Сколько строк истории видно сразу; остальные — прокруткой внутри. */
+var ВИДНО_ДВИЖЕНИЙ = 10;
+
+/* Высота рамки = верх 11-й строки (+ рамка), то есть ровно 10 строк,
+   какой бы ни была высота строки (размер шрифта, перенос подписи). */
+function подрезатьИсторию(список) {
+  if (!список || !список.isConnected) return;
+  var р = список.children;
+  if (р.length <= ВИДНО_ДВИЖЕНИЙ) { список.style.maxHeight = ''; return; }
+  var рамка = список.offsetHeight - список.clientHeight;
+  список.style.maxHeight = (р[ВИДНО_ДВИЖЕНИЙ].offsetTop + рамка) + 'px';
+  концеИстории(список);
+}
+
+function концеИстории(список) {
+  список.classList.toggle('в-конце',
+    список.scrollTop + список.clientHeight >= список.scrollHeight - 2);
+}
+
+/* Поворот экрана / другой размер шрифта — пересчитать высоту. */
+window.addEventListener('resize', function () {
+  подрезатьИсторию(document.querySelector('.история.листается'));
+});
 
 
 });
