@@ -3686,4 +3686,16 @@ CW.словарь('ro', {
   "Стрела": "Săgeată",
   "Искра": "Scânteie",
   "Чирик": "Ciripit",
+  /* v=1070 · виды космоса для объёмного мира */
+  "Вид космоса": "Tip de cosmos",
+  "Фиолетовая туманность": "Nebuloasă violet",
+  "Глубокий космос": "Spațiu adânc",
+  "Млечный путь": "Calea Lactee",
+  "Изумрудная туманность": "Nebuloasă de smarald",
+  "Огненная туманность": "Nebuloasă de foc",
+  "Розовая туманность": "Nebuloasă roz",
+  "Северное сияние": "Aurora boreală",
+  "Ледяной космос": "Spațiu înghețat",
+  "Золотая галактика": "Galaxie aurie",
+  "Радужная туманность": "Nebuloasă curcubeu",
 });

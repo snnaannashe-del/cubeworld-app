@@ -3689,4 +3689,16 @@ CW.словарь('fr', {
   "Стрела": "Flèche",
   "Искра": "Étincelle",
   "Чирик": "Gazouillis",
+  /* v=1070 · виды космоса для объёмного мира */
+  "Вид космоса": "Style d'espace",
+  "Фиолетовая туманность": "Nébuleuse violette",
+  "Глубокий космос": "Espace profond",
+  "Млечный путь": "Voie lactée",
+  "Изумрудная туманность": "Nébuleuse émeraude",
+  "Огненная туманность": "Nébuleuse de feu",
+  "Розовая туманность": "Nébuleuse rose",
+  "Северное сияние": "Aurore boréale",
+  "Ледяной космос": "Espace glacé",
+  "Золотая галактика": "Galaxie dorée",
+  "Радужная туманность": "Nébuleuse arc-en-ciel",
 });

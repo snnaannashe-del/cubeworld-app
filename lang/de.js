@@ -3695,4 +3695,16 @@ CW.словарь('de', {
   "Стрела": "Pfeil",
   "Искра": "Funke",
   "Чирик": "Zwitschern",
+  /* v=1070 · виды космоса для объёмного мира */
+  "Вид космоса": "Weltraum-Stil",
+  "Фиолетовая туманность": "Violetter Nebel",
+  "Глубокий космос": "Tiefer Weltraum",
+  "Млечный путь": "Milchstraße",
+  "Изумрудная туманность": "Smaragdnebel",
+  "Огненная туманность": "Feuernebel",
+  "Розовая туманность": "Rosa Nebel",
+  "Северное сияние": "Nordlicht",
+  "Ледяной космос": "Eisiger Weltraum",
+  "Золотая галактика": "Goldene Galaxie",
+  "Радужная туманность": "Regenbogennebel",
 });

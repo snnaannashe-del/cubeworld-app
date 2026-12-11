@@ -3686,4 +3686,16 @@ CW.словарь('pl', {
   "Стрела": "Strzała",
   "Искра": "Iskra",
   "Чирик": "Ćwierk",
+  /* v=1070 · виды космоса для объёмного мира */
+  "Вид космоса": "Rodzaj kosmosu",
+  "Фиолетовая туманность": "Fioletowa mgławica",
+  "Глубокий космос": "Głęboki kosmos",
+  "Млечный путь": "Droga Mleczna",
+  "Изумрудная туманность": "Szmaragdowa mgławica",
+  "Огненная туманность": "Ognista mgławica",
+  "Розовая туманность": "Różowa mgławica",
+  "Северное сияние": "Zorza polarna",
+  "Ледяной космос": "Lodowy kosmos",
+  "Золотая галактика": "Złota galaktyka",
+  "Радужная туманность": "Tęczowa mgławica",
 });
