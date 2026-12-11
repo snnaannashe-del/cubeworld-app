@@ -3701,4 +3701,6 @@ CW.словарь('tr', {
   "Измерение мира": "Dünyanın boyutu",
   "Небо плывёт, звёзды мерцают, свечение ярче": "Gökyüzü süzülür, yıldızlar parıldar, daha parlak ışıltı",
   "Космическая пыль, падающие звёзды, кубы дышат светом": "Kozmik toz, kayan yıldızlar, küpler ışıkla nefes alır",
+  /* v=1083 · счёт игры с кубами */
+  "рекорд": "rekor",
 });

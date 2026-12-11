@@ -3710,4 +3710,6 @@ CW.словарь('de', {
   "Измерение мира": "Dimension der Welt",
   "Небо плывёт, звёзды мерцают, свечение ярче": "Der Himmel treibt, Sterne funkeln, stärkeres Leuchten",
   "Космическая пыль, падающие звёзды, кубы дышат светом": "Sternenstaub, Sternschnuppen, Würfel atmen Licht",
+  /* v=1083 · счёт игры с кубами */
+  "рекорд": "Rekord",
 });

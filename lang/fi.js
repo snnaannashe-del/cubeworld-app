@@ -3701,4 +3701,6 @@ CW.словарь('fi', {
   "Измерение мира": "Maailman ulottuvuus",
   "Небо плывёт, звёзды мерцают, свечение ярче": "Taivas liikkuu, tähdet tuikkivat, kirkkaampi hehku",
   "Космическая пыль, падающие звёзды, кубы дышат светом": "Kosmista pölyä, tähdenlentoja, kuutiot hengittävät valoa",
+  /* v=1083 · счёт игры с кубами */
+  "рекорд": "ennätys",
 });

@@ -3701,4 +3701,6 @@ CW.словарь('pl', {
   "Измерение мира": "Wymiar świata",
   "Небо плывёт, звёзды мерцают, свечение ярче": "Niebo płynie, gwiazdy migoczą, jaśniejszy blask",
   "Космическая пыль, падающие звёзды, кубы дышат светом": "Kosmiczny pył, spadające gwiazdy, kostki oddychają światłem",
+  /* v=1083 · счёт игры с кубами */
+  "рекорд": "rekord",
 });

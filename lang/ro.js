@@ -3701,4 +3701,6 @@ CW.словарь('ro', {
   "Измерение мира": "Dimensiunea lumii",
   "Небо плывёт, звёзды мерцают, свечение ярче": "Cerul plutește, stelele sclipesc, strălucire mai puternică",
   "Космическая пыль, падающие звёзды, кубы дышат светом": "Praf cosmic, stele căzătoare, cuburile respiră lumină",
+  /* v=1083 · счёт игры с кубами */
+  "рекорд": "record",
 });

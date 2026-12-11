@@ -3701,4 +3701,6 @@ CW.словарь('it', {
   "Измерение мира": "Dimensione del mondo",
   "Небо плывёт, звёзды мерцают, свечение ярче": "Il cielo scorre, le stelle brillano, bagliore più intenso",
   "Космическая пыль, падающие звёзды, кубы дышат светом": "Polvere cosmica, stelle cadenti, i cubi respirano luce",
+  /* v=1083 · счёт игры с кубами */
+  "рекорд": "record",
 });

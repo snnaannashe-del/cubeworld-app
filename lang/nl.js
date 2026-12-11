@@ -3701,4 +3701,6 @@ CW.словарь('nl', {
   "Измерение мира": "Dimensie van de wereld",
   "Небо плывёт, звёзды мерцают, свечение ярче": "De hemel drijft, sterren fonkelen, fellere gloed",
   "Космическая пыль, падающие звёзды, кубы дышат светом": "Kosmisch stof, vallende sterren, kubussen ademen licht",
+  /* v=1083 · счёт игры с кубами */
+  "рекорд": "record",
 });

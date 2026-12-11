@@ -3821,4 +3821,6 @@ CW.словарь('en', {
   "Измерение мира": "World dimension",
   "Небо плывёт, звёзды мерцают, свечение ярче": "The sky drifts, stars twinkle, brighter glow",
   "Космическая пыль, падающие звёзды, кубы дышат светом": "Cosmic dust, shooting stars, cubes breathe with light",
+  /* v=1083 · счёт игры с кубами */
+  "рекорд": "best",
 });

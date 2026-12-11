@@ -3701,4 +3701,6 @@ CW.словарь('sv', {
   "Измерение мира": "Världens dimension",
   "Небо плывёт, звёзды мерцают, свечение ярче": "Himlen driver, stjärnorna tindrar, starkare glöd",
   "Космическая пыль, падающие звёзды, кубы дышат светом": "Kosmiskt damm, stjärnfall, kuberna andas ljus",
+  /* v=1083 · счёт игры с кубами */
+  "рекорд": "rekord",
 });
