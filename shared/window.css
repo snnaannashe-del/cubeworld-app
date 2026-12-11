@@ -7397,3 +7397,75 @@ html[data-движение="нет"] .кр-квадрат .кр-куб{ animatio
 .иг-счёт .иг-лучший{ font-size:.68rem; opacity:.7; }
 .иг-счёт.конец{ opacity:.45; animation:none !important; }
 .иг-счёт.конец .иг-очки{ text-decoration:line-through; }
+
+/* ── ВСЕ В КАДРЕ РАВНОЙ СЕТКОЙ. v=1087 ───────────────────────────────
+   Анна: «выводить второго, третьего, четвёртого… все с видео картинкой,
+   как главный ведущий, чтобы ничего не было внахлёст». Когда в кадре
+   двое и больше, полоса маленьких плиток становится сеткой равных
+   клеток на весь кадр: 2 - рядом, 3-4 - два на два, 5-8 - по четыре
+   в ряд, два ряда (Анна: «8 красиво ложится по 4 в ряд»). Верх и низ сетки ставит окно (--дл-верх, --дл-низ):
+   от низа шапки до ряда реакций. */
+.ок-подложка[data-окно="эфир"] .эф-гости.делёж{
+  position:absolute !important; left:6px !important; right:6px !important;
+  top:var(--дл-верх, 6px) !important; bottom:var(--дл-низ, 6px) !important;
+  display:grid !important; gap:4px !important; padding:0 !important;
+  overflow:hidden !important; touch-action:auto !important;
+  grid-template-columns:1fr 1fr; grid-auto-rows:1fr;
+  z-index:3;
+}
+.ок-подложка[data-окно="эфир"] .эф-гости.делёж[data-n="2"]{ grid-template-rows:1fr; }
+.ок-подложка[data-окно="эфир"] .эф-гости.делёж[data-n="3"],
+.ок-подложка[data-окно="эфир"] .эф-гости.делёж[data-n="4"]{ grid-template-rows:1fr 1fr; }
+.ок-подложка[data-окно="эфир"] .эф-гости.делёж[data-n="5"],
+.ок-подложка[data-окно="эфир"] .эф-гости.делёж[data-n="6"],
+.ок-подложка[data-окно="эфир"] .эф-гости.делёж[data-n="7"],
+.ок-подложка[data-окно="эфир"] .эф-гости.делёж[data-n="8"]{
+  grid-template-columns:repeat(4, 1fr); grid-template-rows:1fr 1fr; gap:3px !important;
+}
+/* По четыре в ряд клетки узкие: подпись мельче, кнопка меньше. */
+.ок-подложка[data-окно="эфир"] .эф-гости.делёж[data-n="5"] .подпись,
+.ок-подложка[data-окно="эфир"] .эф-гости.делёж[data-n="6"] .подпись,
+.ок-подложка[data-окно="эфир"] .эф-гости.делёж[data-n="7"] .подпись,
+.ок-подложка[data-окно="эфир"] .эф-гости.делёж[data-n="8"] .подпись{ left:4px; right:4px; bottom:3px; }
+/* Кто сам в кадре: под сеткой мир и своя камера, их закрываем. */
+.эф-кадр.делёж-сам,
+.эф-кадр.делёж{ background:#05070c !important; }
+.ок-подложка[data-окно="эфир"] .эф-гости.делёж .эф-гость{
+  flex:none !important; width:auto !important; height:auto !important;
+  min-width:0; min-height:0; padding:0 !important; margin:0;
+  border-radius:12px; border:2px solid transparent;
+  background:#0b0f1a; position:relative; overflow:hidden;
+}
+.ок-подложка[data-окно="эфир"] .эф-гости.делёж .эф-гость.выбран{ border-color:var(--синий); }
+.ок-подложка[data-окно="эфир"] .эф-гости.делёж .эф-гость.сквозь{ background:transparent; }
+.ок-подложка[data-окно="эфир"] .эф-гости.делёж .эф-гость .кадрик{
+  position:absolute; inset:0; height:auto !important; border-radius:0;
+  background:none; display:flex; align-items:center; justify-content:center;
+}
+.ок-подложка[data-окно="эфир"] .эф-гости.делёж .эф-гость .кадрик video{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1;
+}
+.ок-подложка[data-окно="эфир"] .эф-гости.делёж .кадрик > :not(video){
+  position:relative; z-index:0 !important;
+}
+.ок-подложка[data-окно="эфир"] .эф-гости.делёж .подпись{
+  z-index:2; position:absolute; left:6px; right:30px; bottom:5px; text-align:start;
+  pointer-events:none;
+}
+.ок-подложка[data-окно="эфир"] .эф-гости.делёж .эф-шире{ top:5px; inset-inline-end:5px; }
+/* Зритель: большой кадр ведущего стоит ровно в его клетке. Стиль
+   сильнее размеров, которые окно пишет узлу само (кадрВоВесьЭкран). */
+.эф-кадр.делёж > video,
+.эф-кадр.делёж > .эф-живой{
+  position:absolute !important; inset:auto !important;
+  left:var(--дл-х, 0) !important; top:var(--дл-у, 0) !important;
+  width:var(--дл-ш, 100%) !important; height:var(--дл-в, 100%) !important;
+  object-fit:cover !important; border-radius:12px;
+}
+/* Развёрнутый участник - поверх сетки. */
+.эф-кадр .эф-гости.делёж ~ .эф-крупно{ z-index:4; }
+/* Зритель развернул ведущего: сетку прячем, его большой кадр снова во
+   весь кадр, а от крупной рамки остаются только имя и крестик. */
+.эф-кадр.крупно-ведущий > .эф-гости{ visibility:hidden; }
+.эф-кадр.крупно-ведущий > .эф-крупно{ background:transparent; justify-content:flex-end; }
+.эф-кадр.крупно-ведущий > .эф-крупно > .эф-крупно-место{ display:none; }
