@@ -7262,3 +7262,76 @@ html[data-движение="нет"] .кр-квадрат .кр-куб{ animatio
   display:flex; align-items:center; gap:4px; }
 .хр-пакет-usd{ font-size:0.6667rem; color:var(--текст3); margin-top:2px; }
 .хр-поле .уст-правило{ margin-top:10px; }
+
+/* ── СЧЁТ ИГРЫ ──
+   Анна: за каждый задетый куб очко, три секунды без касаний — с нуля.
+   Цифра крупно сверху по центру, под шапкой; полоска под ней тает за
+   три секунды. Нажатия сквозь табло проходят к кубам. */
+.иг-счёт{
+  position:fixed; left:50%;
+  top:calc(env(safe-area-inset-top) + var(--полоса-верх, 56px) + 14px);
+  transform:translateX(-50%) translateY(-8px) scale(.9);
+  z-index:8800; pointer-events:none; text-align:center;
+  min-width:78px; padding:6px 16px 7px; border-radius:var(--радиус-круг, 999px);
+  background:rgba(10,14,30,.55); border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  color:#fff; opacity:0; transition:opacity .25s, transform .25s;
+}
+.иг-счёт.видно{ opacity:1; transform:translateX(-50%) translateY(0) scale(1); }
+.иг-счёт .иг-очки{
+  font-size:1.9rem; line-height:1.05; font-weight:800;
+  font-variant-numeric:tabular-nums; text-shadow:0 0 14px rgba(120,190,255,.7);
+}
+.иг-счёт.щелчок .иг-очки{ animation:иг-щелчок .22s ease-out; }
+@keyframes иг-щелчок{ 0%{ transform:scale(1.35); } 100%{ transform:scale(1); } }
+.иг-счёт.рекорд .иг-лучший{ color:#ffd84a; opacity:1; }
+.иг-счёт.рекорд .иг-лучший::before{ content:'★ '; }
+
+/* Ступени: чем выше счёт, тем ярче. Цвет — у цифры, полоски и рамки. */
+.иг-счёт{ --иг-ц:#6fc3ff; border-color:color-mix(in srgb, var(--иг-ц) 45%, transparent); }
+.иг-счёт .иг-очки{ color:var(--иг-ц); text-shadow:0 0 14px var(--иг-ц); }
+.иг-счёт .иг-полоса i{ background:var(--иг-ц); }
+.иг-счёт[data-ур="1"] .иг-очки{ color:#fff; }
+.иг-счёт[data-ур="2"]{ --иг-ц:#4dff9a; }
+.иг-счёт[data-ур="3"]{ --иг-ц:#ffae3b; box-shadow:0 0 22px rgba(255,150,40,.45); }
+.иг-счёт[data-ур="4"]{ --иг-ц:#ff4fb4; box-shadow:0 0 28px rgba(255,60,170,.55); }
+.иг-счёт[data-ур="5"]{ --иг-ц:#ffe14d; box-shadow:0 0 34px rgba(255,220,80,.6); }
+.иг-счёт[data-ур="3"].видно,
+.иг-счёт[data-ур="4"].видно{ animation:иг-пульс 1s ease-in-out infinite; }
+.иг-счёт[data-ур="5"].видно{ animation:иг-пульс .6s ease-in-out infinite; }
+.иг-счёт[data-ур="5"] .иг-очки{
+  background:linear-gradient(90deg,#ff4f4f,#ffb83b,#fff04d,#4dff9a,#4dc3ff,#b84dff,#ff4f4f);
+  background-size:200% 100%; -webkit-background-clip:text; background-clip:text;
+  color:transparent; text-shadow:none; filter:drop-shadow(0 0 8px rgba(255,220,120,.8));
+  animation:иг-радуга 1.2s linear infinite;
+}
+.иг-счёт[data-ур="5"] .иг-полоса i{
+  background:linear-gradient(90deg,#ff4f4f,#fff04d,#4dff9a,#4dc3ff,#b84dff);
+}
+/* Переход на новую ступень: вспышка. */
+.иг-счёт.ступень::after{
+  content:''; position:absolute; inset:-6px; border-radius:inherit;
+  border:2px solid var(--иг-ц); animation:иг-вспышка .5s ease-out forwards;
+}
+@keyframes иг-пульс{
+  0%,100%{ transform:translateX(-50%) scale(1); }
+  50%{ transform:translateX(-50%) scale(1.07); }
+}
+@keyframes иг-радуга{ to{ background-position:-200% 0; } }
+@keyframes иг-вспышка{
+  0%{ opacity:1; transform:scale(1); }
+  100%{ opacity:0; transform:scale(1.35); }
+}
+@media (prefers-reduced-motion:reduce){
+  .иг-счёт.видно, .иг-счёт .иг-очки{ animation:none !important; }
+}
+.иг-счёт .иг-полоса{
+  height:3px; margin:4px auto 2px; border-radius:2px;
+  background:rgba(255,255,255,.15); overflow:hidden;
+}
+.иг-счёт .иг-полоса i{
+  display:block; height:100%; background:var(--иг-ц); transform-origin:left center;
+}
+.иг-счёт .иг-лучший{ font-size:.68rem; opacity:.7; }
+.иг-счёт.конец{ opacity:.45; animation:none !important; }
+.иг-счёт.конец .иг-очки{ text-decoration:line-through; }
