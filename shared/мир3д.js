@@ -1169,7 +1169,7 @@
   var ЧУДЕСАБЫЛИ = false;
 
   function пыльЗавести(слабый) {
-    var сколько = слабый ? 380 : 760, R = 950;
+    var сколько = слабый ? 300 : 600, R = 620;
     var точки = new Float32Array(сколько * 3);
     var краски = new Float32Array(сколько * 3);
     var р = КОСМОС[космосСейчас()] || КОСМОС[0];
@@ -1188,7 +1188,9 @@
     var ге = new THREE.BufferGeometry();
     ге.setAttribute('position', new THREE.Float32BufferAttribute(точки, 3));
     ге.setAttribute('color', new THREE.Float32BufferAttribute(краски, 3));
-    var мат = new THREE.PointsMaterial({ size: 11, sizeAttenuation: true,
+    /* Круглые мягкие пылинки: та же картинка, что у ореола, иначе
+       точки рисуются квадратами. */
+    var мат = new THREE.PointsMaterial({ size: 14, sizeAttenuation: true, map: ореолКарта(),
       vertexColors: true, transparent: true, opacity: 0.75, depthWrite: false,
       blending: THREE.AdditiveBlending, fog: false });
     return new THREE.Points(ге, мат);
