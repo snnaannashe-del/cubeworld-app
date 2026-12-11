@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CubeWorld</string>
+    <string name="title_activity_main">CubeWorld</string>
+    <string name="package_name">space.cubeworld.app</string>
+    <string name="custom_url_scheme">space.cubeworld.app</string>
+</resources>

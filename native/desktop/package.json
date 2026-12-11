@@ -1,0 +1,13 @@
+{
+  "name": "cubeworld-desktop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "CubeWorld для Windows и Mac (Tauri): полная версия, открывает cube-world.space",
+  "scripts": {
+    "icons": "tauri icon ../assets/icon-only.png",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}
