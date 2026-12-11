@@ -7194,3 +7194,39 @@ html[data-движение="нет"] .кр-квадрат .кр-куб{ animatio
 }
 .эф-лента .смайл-зн.крупно img,
 .эф-лента .смайл-зн.крупно svg{ width:1.25em !important; height:1.25em !important; }
+
+/* ══════════════════════════════════════════════════════════════════════
+   МОЁ ХРАНИЛИЩЕ (modals/storage.js), v=1060. Тот же вид, что у окна
+   «Устройства»: строки .уст-строка, заголовки .уст-раздел.
+   ══════════════════════════════════════════════════════════════════════ */
+.хр-верх{ display:flex; align-items:baseline; justify-content:space-between;
+  gap:10px; margin:14px 0 10px; flex-wrap:wrap; }
+.хр-число{ font-size:1.25rem; font-weight:700; color:var(--текст); }
+.хр-свободно{ font-size:0.7333rem; color:var(--текст3); }
+.хр-полоса{ display:flex; height:12px; border-radius:999px; overflow:hidden;
+  background:var(--поле); border:1px solid var(--край); gap:1px; }
+.хр-полоса.почти{ border-color:rgba(251,191,36,.6); }
+.хр-полоса.тревога{ border-color:rgba(248,113,113,.7); }
+.хр-кусок{ height:100%; }
+.хр-предупр{ font-size:0.7333rem; color:var(--жёлтый); margin-top:8px; }
+.хр-мини{ height:4px; border-radius:999px; background:rgba(255,255,255,.06);
+  margin-top:6px; overflow:hidden; }
+.хр-мини > div{ height:100%; border-radius:999px; }
+.хр-размер{ font-size:0.8rem; font-weight:600; color:var(--текст2);
+  font-variant-numeric:tabular-nums; }
+.хр-тарифы{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:4px; }
+.хр-тариф{ padding:9px 8px; border-radius:12px; border:1px solid var(--край);
+  background:var(--поле); text-align:center; }
+.хр-тариф.мой{ border-color:rgba(var(--синий-ргб),.55); background:rgba(var(--синий-ргб),.08); }
+.хр-тариф-имя{ font-size:0.7333rem; color:var(--текст3); }
+.хр-тариф-гб{ font-size:0.9333rem; font-weight:700; color:var(--текст); margin-top:2px; }
+.хр-пакеты{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+.хр-пакет{ padding:12px 10px; border-radius:14px; cursor:pointer; text-align:left;
+  border:1px solid var(--край); background:var(--поле); color:var(--текст);
+  font-family:var(--шрифт); transition:border-color .15s, background .15s; }
+.хр-пакет:hover{ border-color:rgba(var(--синий-ргб),.55); background:rgba(var(--синий-ргб),.08); }
+.хр-пакет-гб{ font-size:1.05rem; font-weight:700; }
+.хр-пакет-цена{ font-size:0.7667rem; color:var(--синий); margin-top:4px;
+  display:flex; align-items:center; gap:4px; }
+.хр-пакет-usd{ font-size:0.6667rem; color:var(--текст3); margin-top:2px; }
+.хр-поле .уст-правило{ margin-top:10px; }
