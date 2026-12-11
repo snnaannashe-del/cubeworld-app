@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261211-1067" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261211-1068" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261211-1067" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261211-1068" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261211-1067">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261211-1068">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261211-1067">
-<link rel="stylesheet" href="shared/window.css?v=20261211-1067">
-<link rel="stylesheet" href="shared/account.css?v=20261211-1067">
-<script src="shared/theme.js?v=20261211-1067"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261211-1068">
+<link rel="stylesheet" href="shared/window.css?v=20261211-1068">
+<link rel="stylesheet" href="shared/account.css?v=20261211-1068">
+<script src="shared/theme.js?v=20261211-1068"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -553,22 +553,22 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261211-1067"></script>
-<script src="shared/ui.js?v=20261211-1067"></script>
-<script src="shared/смайлы.js?v=20261211-1067"></script>
-<script src="shared/лица.js?v=20261211-1067"></script>
-<script src="shared/эфир.js?v=20261211-1067"></script>
-<script src="shared/icons.js?v=20261211-1067"></script>
-<script src="shared/window.js?v=20261211-1067"></script>
-<script src="shared/без-копий.js?v=20261211-1067"></script>
-<script src="shared/time.js?v=20261211-1067"></script>
-<script src="shared/auth.js?v=20261211-1067"></script>
-<script src="shared/lang.js?v=20261211-1067"></script>
-<script src="shared/account.js?v=20261211-1067"></script>
-<script src="shared/формы.js?v=20261211-1067"></script>
-<script src="shared/мир3д.js?v=20261211-1067"></script>
-<script src="shared/игра.js?v=20261211-1067"></script>
-<script src="shared/персонаж.js?v=20261211-1067"></script>
+<script src="shared/api.js?v=20261211-1068"></script>
+<script src="shared/ui.js?v=20261211-1068"></script>
+<script src="shared/смайлы.js?v=20261211-1068"></script>
+<script src="shared/лица.js?v=20261211-1068"></script>
+<script src="shared/эфир.js?v=20261211-1068"></script>
+<script src="shared/icons.js?v=20261211-1068"></script>
+<script src="shared/window.js?v=20261211-1068"></script>
+<script src="shared/без-копий.js?v=20261211-1068"></script>
+<script src="shared/time.js?v=20261211-1068"></script>
+<script src="shared/auth.js?v=20261211-1068"></script>
+<script src="shared/lang.js?v=20261211-1068"></script>
+<script src="shared/account.js?v=20261211-1068"></script>
+<script src="shared/формы.js?v=20261211-1068"></script>
+<script src="shared/мир3д.js?v=20261211-1068"></script>
+<script src="shared/игра.js?v=20261211-1068"></script>
+<script src="shared/персонаж.js?v=20261211-1068"></script>
 <script>
 'use strict';
 
@@ -1295,10 +1295,27 @@ CW.мирТабличка = function (К, куб, мой, центрX, верхY
   return { ш: ш, в: в + надо, надо: надо };
 };
 
+/* v=1068 · Насколько видны таблички: до дали 4000 целиком, к 9000
+   гаснут совсем - дальше весь мир это одна точка, без имён поверх. */
+CW.мирПодписиСила = function () {
+  var д = М.даль || 0;
+  return д <= 4000 ? 1 : Math.max(0, 1 - (д - 4000) / 5000);
+};
+
 /* Плоский мир зовёт рисовальщик на своём холсте, прямо над кубом. */
 function подписать(т, куб) {
   /* У персонажа подписи нет: табличка вставала ему ровно на глаза. */
   if (CW.персонаж && CW.персонаж.кто() && CW.персонаж.тело() === т) return;
+  var сила = CW.мирПодписиСила();
+  if (сила <= 0) return;
+  if (сила < 1) {
+    К.save(); К.globalAlpha *= сила;
+    try { подписатьКак(т, куб); } finally { К.restore(); }
+    return;
+  }
+  подписатьКак(т, куб);
+}
+function подписатьКак(т, куб) {
   var мера = CW.мирТабличка(К, куб, !!М.мои[куб.id], 0, 0, true);
   var м = М.табМасштаб();
   /* Табличка стоит вплотную над кубом: четыре точки зазора, не больше.
@@ -2126,8 +2143,15 @@ function перемерить() {
      мире, - она от дали не зависит).
 
      Шаг считаем от самой дали, а не постоянным: иначе вблизи каждый
-     щелчок колеса прыгал через полмира, а вдали почти ничего не менял. */
-  var БЛИЖЕ = 90, ДАЛЬШЕ = 4000;
+     щелчок колеса прыгал через полмира, а вдали почти ничего не менял.
+
+     ── ДО ОДНОЙ ТОЧКИ ──
+     v=1068. Анна: «сужаться можно как до одной точки, сделай ещё чуть
+     дальше, всё есть центр». Предел 4000 → 40000: весь рой сходится в
+     точку в середине экрана. Таблички после 4000 плавно гаснут (см.
+     CW.мирПодписиСила), иначе точку закрыла бы куча имён. Коробку игры
+     это не раздувает: игра сама держит её не шире шестикратной. */
+  var БЛИЖЕ = 90, ДАЛЬШЕ = 40000;
   var ДАЛЬ_ПО_УМОЛЧАНИЮ = 300;
 
   function придвинуть(шаг) {
