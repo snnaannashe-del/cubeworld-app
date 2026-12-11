@@ -69,8 +69,16 @@ CW.модаль('download', function (данные) {
   var мак = /Macintosh/.test(у) && !айфон;
   var андроид = /Android/i.test(у);
   var виндоус = /Windows/.test(у);
-  /* Наше приложение (Android) дописывает к подписи браузера CubeWorldApp. */
-  var вПриложении = /CubeWorldApp/.test(у);
+  /* Наше приложение (Android) дописывает к подписи браузера CubeWorldApp.
+     v=1064 · Программы для Windows и Mac своей подписи не дописывают,
+     узнаём их по окну: на Windows у встроенного окна (WebView2) есть
+     chrome.webview, которого нет в обычном Edge и Chrome; на Mac
+     встроенное окно (WKWebView) не пишет в подписи «Safari/», а Safari,
+     Chrome и Edge пишут. Firefox на Mac тоже без «Safari/», но он не
+     AppleWebKit. Так кнопка работает и у тех, кто уже поставил программу. */
+  var вПриложении = /CubeWorldApp/.test(у)
+    || !!(window.chrome && window.chrome.webview)
+    || (мак && /AppleWebKit/.test(у) && !/Safari\//.test(у));
 
   /* Шаги лежат русскими ключами, а переводятся ниже, когда их рисуют:
      одна дверь на все три ветки. Прежде Т() стояло только у третьей,
