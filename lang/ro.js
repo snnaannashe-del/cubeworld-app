@@ -3698,4 +3698,8 @@ CW.словарь('ro', {
   "Ледяной космос": "Spațiu înghețat",
   "Золотая галактика": "Galaxie aurie",
   "Радужная туманность": "Nebuloasă curcubeu",
+  /* v=1071 · ползунок 2D · 3D · 5D · 7D */
+  "Измерение мира": "Dimensiunea lumii",
+  "Небо плывёт, звёзды мерцают, свечение ярче": "Cerul plutește, stelele sclipesc, strălucire mai puternică",
+  "Космическая пыль, падающие звёзды, кубы дышат светом": "Praf cosmic, stele căzătoare, cuburile respiră lumină",
 });

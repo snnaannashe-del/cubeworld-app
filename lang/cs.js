@@ -3698,4 +3698,8 @@ CW.словарь('cs', {
   "Ледяной космос": "Ledový vesmír",
   "Золотая галактика": "Zlatá galaxie",
   "Радужная туманность": "Duhová mlhovina",
+  /* v=1071 · ползунок 2D · 3D · 5D · 7D */
+  "Измерение мира": "Rozměr světa",
+  "Небо плывёт, звёзды мерцают, свечение ярче": "Obloha pluje, hvězdy třpytí, jasnější záře",
+  "Космическая пыль, падающие звёзды, кубы дышат светом": "Kosmický prach, padající hvězdy, kostky dýchají světlem",
 });

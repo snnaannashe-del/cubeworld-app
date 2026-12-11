@@ -3698,4 +3698,8 @@ CW.словарь('it', {
   "Ледяной космос": "Spazio ghiacciato",
   "Золотая галактика": "Galassia dorata",
   "Радужная туманность": "Nebulosa arcobaleno",
+  /* v=1071 · ползунок 2D · 3D · 5D · 7D */
+  "Измерение мира": "Dimensione del mondo",
+  "Небо плывёт, звёзды мерцают, свечение ярче": "Il cielo scorre, le stelle brillano, bagliore più intenso",
+  "Космическая пыль, падающие звёзды, кубы дышат светом": "Polvere cosmica, stelle cadenti, i cubi respirano luce",
 });

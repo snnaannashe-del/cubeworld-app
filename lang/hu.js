@@ -3698,4 +3698,8 @@ CW.словарь('hu', {
   "Ледяной космос": "Jeges űr",
   "Золотая галактика": "Arany galaxis",
   "Радужная туманность": "Szivárványköd",
+  /* v=1071 · ползунок 2D · 3D · 5D · 7D */
+  "Измерение мира": "A világ dimenziója",
+  "Небо плывёт, звёзды мерцают, свечение ярче": "Az ég úszik, a csillagok pislákolnak, erősebb ragyogás",
+  "Космическая пыль, падающие звёзды, кубы дышат светом": "Kozmikus por, hullócsillagok, a kockák fényt lélegeznek",
 });

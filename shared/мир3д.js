@@ -1143,16 +1143,192 @@
     if (document.visibilityState === 'hidden') снятьСнимок();
   });
 
+  /* ── УРОВНИ 3D · 5D · 7D ─────────────────────────────────────────────
+     v=1071. Анна: «что было 2Д, 3Д, 5Д, 7Д - один ползунок на всех».
+     Это не настоящие измерения, а её задумка: каждый уровень - тот же
+     мир, только живее. Всё, что ниже, - украшения поверх готового
+     кадра: ни кубы, ни касания, ни игра, ни эфир про них не знают, и
+     поэтому на любом уровне работают ровно так же, как в 3D.
+
+       3D - как было.
+       5D - небо медленно плывёт, звёзды двумя слоями с параллаксом и
+            мерцают, свечение кубов ярче, ореолы шире.
+       7D - плюс космическая пыль вокруг роя, падающие звёзды, кубы
+            дышат светом, туманность переливается.
+
+     Пыль и падающие звёзды дешёвые (одно облако точек и три линии),
+     поэтому живут и там, где сторож плавности выключил свечение; на
+     таком устройстве пыли просто вдвое меньше. */
+  var КЛЮЧУРОВНЯ = 'cw_мир3д-уровень';
+  var УРОВЕНЬ = 3;
+  try {
+    var уз = parseInt(localStorage.getItem(КЛЮЧУРОВНЯ), 10);
+    if (уз === 5 || уз === 7) УРОВЕНЬ = уз;
+  } catch (е) {}
+  var ПЫЛЬ = null, ПАДАЮЩИЕ = [], ПАДЕНИЕСЛЕД = 0, ОРЕОЛМНОЖ = 1, ОРЕОЛЯРК = 0.3;
+  var ЧУДЕСАБЫЛИ = false;
+
+  function пыльЗавести(слабый) {
+    var сколько = слабый ? 300 : 600, R = 620;
+    var точки = new Float32Array(сколько * 3);
+    var краски = new Float32Array(сколько * 3);
+    var р = КОСМОС[космосСейчас()] || КОСМОС[0];
+    var цвет = new THREE.Color();
+    for (var i = 0; i < сколько; i++) {
+      var у = Math.random() * 2 - 1, ф = Math.random() * Math.PI * 2;
+      var рр = Math.sqrt(1 - у * у), д = R * Math.cbrt(Math.random());
+      точки[i * 3] = Math.cos(ф) * рр * д;
+      точки[i * 3 + 1] = у * д * 0.7;
+      точки[i * 3 + 2] = Math.sin(ф) * рр * д;
+      var ст = р.пятна[i % р.пятна.length].replace('rgba(', 'rgb(').replace(/,$/, ')');
+      цвет.setStyle(ст);
+      цвет.lerp(new THREE.Color(0xffffff), 0.35);
+      краски[i * 3] = цвет.r; краски[i * 3 + 1] = цвет.g; краски[i * 3 + 2] = цвет.b;
+    }
+    var ге = new THREE.BufferGeometry();
+    ге.setAttribute('position', new THREE.Float32BufferAttribute(точки, 3));
+    ге.setAttribute('color', new THREE.Float32BufferAttribute(краски, 3));
+    /* Круглые мягкие пылинки: та же картинка, что у ореола, иначе
+       точки рисуются квадратами. */
+    var мат = new THREE.PointsMaterial({ size: 14, sizeAttenuation: true, map: ореолКарта(),
+      vertexColors: true, transparent: true, opacity: 0.75, depthWrite: false,
+      blending: THREE.AdditiveBlending, fog: false });
+    return new THREE.Points(ге, мат);
+  }
+
+  function паданиеЗавести() {
+    var ге = new THREE.BufferGeometry();
+    ге.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(6), 3));
+    var мат = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true,
+      opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+    var л = new THREE.Line(ге, мат);
+    л.frustumCulled = false;
+    л.userData = { жив: false };
+    return л;
+  }
+
+  function чудесаУбрать() {
+    if (ПЫЛЬ) { сцена.remove(ПЫЛЬ); ПЫЛЬ.geometry.dispose(); ПЫЛЬ.material.dispose(); ПЫЛЬ = null; }
+    ПАДАЮЩИЕ.forEach(function (л) { сцена.remove(л); л.geometry.dispose(); л.material.dispose(); });
+    ПАДАЮЩИЕ = [];
+  }
+
+  /* Всё, что делает уровень, - за один проход перед рисованием кадра. */
+  function чудесаКадр(время) {
+    var пять = УРОВЕНЬ >= 5, семь = УРОВЕНЬ >= 7;
+    var слабый = СТОРОЖСДАЛСЯ;
+
+    /* ── НЕБО ПЛЫВЁТ ── */
+    if (КУПОЛ) КУПОЛ.rotation.y = пять ? время * 0.006 : 0;
+
+    /* ── ЗВЁЗДЫ СЛОЯМИ ──
+       Слои стоят не ровно в глазу, а чуть позади него по лучу к рою:
+       поворачиваешь мир - ближний слой едет заметнее дальнего. */
+    [[звёздыУзел, 0.10, 0.010, 2.3, 0.30], [ЗВЁЗДЫМЕЛКИЕ, 0.22, -0.006, 3.1, 0.38]]
+      .forEach(function (с) {
+        var узел = с[0];
+        if (!узел) return;
+        if (узел.userData.база == null) узел.userData.база = узел.material.opacity;
+        if (пять && КНАМ) {
+          var сдвиг = Math.min(камера.position.length() * с[1], 600);
+          узел.position.copy(камера.position).addScaledVector(КНАМ, -сдвиг);
+          узел.rotation.y = время * с[2];
+          узел.material.opacity = узел.userData.база
+            * (1 - с[4] + с[4] * (0.5 + 0.5 * Math.sin(время * с[3] + с[1] * 40)));
+        } else {
+          узел.rotation.y = 0;
+          узел.material.opacity = узел.userData.база;
+        }
+      });
+
+    /* ── СВЕЧЕНИЕ И ОРЕОЛЫ ── */
+    if (СВЕЧ) {
+      СВЕЧ.мИтог.uniforms.uPower.value = семь ? 2.0 : (пять ? 1.7 : 1.2);
+      СВЕЧ.мЯрк.uniforms.uCut.value = пять ? 0.62 : 0.72;
+    }
+    ОРЕОЛМНОЖ = семь ? 1.45 : (пять ? 1.25 : 1);
+    ОРЕОЛЯРК = семь ? 0.5 : (пять ? 0.42 : 0.3);
+
+    /* ── КУБЫ ДЫШАТ СВЕТОМ ── */
+    Object.keys(КРАСКИ).forEach(function (к, н) {
+      var м = КРАСКИ[к];
+      if (!м.emissive) return;
+      if (!м.userData.свет) м.userData.свет = м.emissive.clone();
+      м.emissive.copy(м.userData.свет);
+      if (семь) м.emissive.multiplyScalar(1 + 1.6 * (0.5 + 0.5 * Math.sin(время * 1.8 + н * 1.3)));
+    });
+
+    /* ── ТУМАННОСТЬ ПЕРЕЛИВАЕТСЯ ── */
+    var туман = КУПОЛ && КУПОЛ.userData.туман;
+    if (туман) {
+      if (семь) {
+        туман.material.color.setHSL((время * 0.015) % 1, 0.55, 0.62);
+        туман.material.color.lerp(new THREE.Color(0xffffff), 0.55);
+      } else {
+        туман.material.color.setHex(0xffffff);
+      }
+    }
+
+    /* ── ПЫЛЬ И ПАДАЮЩИЕ ЗВЁЗДЫ ── */
+    if (!семь) {
+      if (ПЫЛЬ || ПАДАЮЩИЕ.length) чудесаУбрать();
+      return;
+    }
+    if (!ПЫЛЬ) { ПЫЛЬ = пыльЗавести(слабый); сцена.add(ПЫЛЬ); }
+    ПЫЛЬ.rotation.y = время * 0.03;
+    ПЫЛЬ.rotation.x = Math.sin(время * 0.11) * 0.12;
+    ПЫЛЬ.material.opacity = 0.55 + 0.2 * Math.sin(время * 0.9);
+
+    while (ПАДАЮЩИЕ.length < 3) { var л0 = паданиеЗавести(); ПАДАЮЩИЕ.push(л0); сцена.add(л0); }
+    if (время > ПАДЕНИЕСЛЕД) {
+      var свободная = ПАДАЮЩИЕ.filter(function (л) { return !л.userData.жив; })[0];
+      if (свободная) {
+        /* Откуда-то с неба, мимо взгляда, вбок и вниз. */
+        var напр = new THREE.Vector3(Math.random() * 2 - 1, Math.random() * 0.8 + 0.1,
+                                     Math.random() * 2 - 1).normalize();
+        var бок = new THREE.Vector3().crossVectors(напр, камера.up).normalize();
+        if (Math.random() < 0.5) бок.negate();
+        бок.addScaledVector(камера.up, -0.45).normalize();
+        свободная.userData = { жив: true, начало: время, жизнь: 0.7 + Math.random() * 0.5,
+          от: напр.multiplyScalar(1700), скор: бок.multiplyScalar(1500 + Math.random() * 900) };
+      }
+      ПАДЕНИЕСЛЕД = время + 1.6 + Math.random() * 3.2;
+    }
+    ПАДАЮЩИЕ.forEach(function (л) {
+      var д = л.userData;
+      if (!д.жив) { л.visible = false; return; }
+      var т = время - д.начало;
+      if (т > д.жизнь) { д.жив = false; л.visible = false; return; }
+      var голова = д.от.clone().addScaledVector(д.скор, т).add(камера.position);
+      var хвост = голова.clone().addScaledVector(д.скор, -0.16);
+      var п = л.geometry.attributes.position;
+      п.setXYZ(0, голова.x, голова.y, голова.z);
+      п.setXYZ(1, хвост.x, хвост.y, хвост.z);
+      п.needsUpdate = true;
+      л.material.opacity = Math.sin(Math.PI * т / д.жизнь);
+      л.visible = true;
+    });
+  }
+
   /* ── ПОДЪЁМ ──────────────────────────────────────────────────────── */
   CW.мир3д = {
     занавесСнять: занавесСнять,
     /* v=1070 · Виды космоса: сколько их, какой сейчас, сменить и
        нарисовать плитку для окна выбора. */
     космосСколько: function () { return КОСМОС.length; },
+    /* v=1071 · Уровень объёмного мира: 3, 5 или 7. Помним в браузере. */
+    уровень: function (н) {
+      if (н == null) return УРОВЕНЬ;
+      УРОВЕНЬ = (н >= 7) ? 7 : (н >= 5 ? 5 : 3);
+      try { localStorage.setItem(КЛЮЧУРОВНЯ, String(УРОВЕНЬ)); } catch (е) {}
+      try { sessionStorage.removeItem(КЛЮЧСНИМКА); } catch (е) {}
+      return УРОВЕНЬ;
+    },
     космос: function (н) {
       if (н == null) return космосСейчас();
       н = Math.max(0, Math.min(КОСМОС.length - 1, н | 0));
       try { localStorage.setItem(КЛЮЧКОСМОСА, String(н)); } catch (е) {}
+      if (ПЫЛЬ && сцена) чудесаУбрать();   /* пыль возьмёт краски нового неба */
       if (НЕБОХОЛСТ) {
         рисоватьКосмос(НЕБОХОЛСТ, н);
         if (НЕБОКАРТА) НЕБОКАРТА.needsUpdate = true;
@@ -1480,6 +1656,9 @@
       if (!КНАМ) КНАМ = new THREE.Vector3();
       КНАМ.copy(камера.position).normalize();
 
+      /* v=1071 · украшения уровня 5D / 7D (на 3D всё возвращают как было) */
+      try { чудесаКадр(время); } catch (е) {}
+
       var i, з, т;
       for (i = 0; i < ТЕЛА.length; i++) {
         з = ТЕЛА[i]; т = з.тело;
@@ -1558,8 +1737,9 @@
         if (з.ореол) {
           з.ореол.position.set(т.x, т.y + качание, т.z);
           /* Ореол шире куба втрое: иначе его не видно за самим кубом. */
-          var о = п * (ярко ? 5.4 : 4.2);
+          var о = п * (ярко ? 5.4 : 4.2) * ОРЕОЛМНОЖ;
           з.ореол.scale.set(о, о, 1);
+          з.ореол.material.opacity = ОРЕОЛЯРК;
         }
       }
 
@@ -1745,6 +1925,7 @@
     /* ── ПОГАСИТЬ ───────────────────────────────────────────────────── */
     погасить: function () {
       if (!ЖИВОЙ) return;
+      try { чудесаУбрать(); } catch (е) {}
       ТЕЛА.forEach(function (з) {
         [з.подпись, з.знак].forEach(function (сп) {
           if (!сп) return;

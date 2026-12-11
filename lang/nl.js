@@ -3698,4 +3698,8 @@ CW.словарь('nl', {
   "Ледяной космос": "IJzige ruimte",
   "Золотая галактика": "Gouden sterrenstelsel",
   "Радужная туманность": "Regenboognevel",
+  /* v=1071 · ползунок 2D · 3D · 5D · 7D */
+  "Измерение мира": "Dimensie van de wereld",
+  "Небо плывёт, звёзды мерцают, свечение ярче": "De hemel drijft, sterren fonkelen, fellere gloed",
+  "Космическая пыль, падающие звёзды, кубы дышат светом": "Kosmisch stof, vallende sterren, kubussen ademen licht",
 });

@@ -3698,4 +3698,8 @@ CW.словарь('tr', {
   "Ледяной космос": "Buzlu uzay",
   "Золотая галактика": "Altın galaksi",
   "Радужная туманность": "Gökkuşağı bulutsusu",
+  /* v=1071 · ползунок 2D · 3D · 5D · 7D */
+  "Измерение мира": "Dünyanın boyutu",
+  "Небо плывёт, звёзды мерцают, свечение ярче": "Gökyüzü süzülür, yıldızlar parıldar, daha parlak ışıltı",
+  "Космическая пыль, падающие звёзды, кубы дышат светом": "Kozmik toz, kayan yıldızlar, küpler ışıkla nefes alır",
 });

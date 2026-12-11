@@ -3698,4 +3698,8 @@ CW.словарь('pl', {
   "Ледяной космос": "Lodowy kosmos",
   "Золотая галактика": "Złota galaktyka",
   "Радужная туманность": "Tęczowa mgławica",
+  /* v=1071 · ползунок 2D · 3D · 5D · 7D */
+  "Измерение мира": "Wymiar świata",
+  "Небо плывёт, звёзды мерцают, свечение ярче": "Niebo płynie, gwiazdy migoczą, jaśniejszy blask",
+  "Космическая пыль, падающие звёзды, кубы дышат светом": "Kosmiczny pył, spadające gwiazdy, kostki oddychają światłem",
 });

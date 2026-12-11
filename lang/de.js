@@ -3707,4 +3707,8 @@ CW.словарь('de', {
   "Ледяной космос": "Eisiger Weltraum",
   "Золотая галактика": "Goldene Galaxie",
   "Радужная туманность": "Regenbogennebel",
+  /* v=1071 · ползунок 2D · 3D · 5D · 7D */
+  "Измерение мира": "Dimension der Welt",
+  "Небо плывёт, звёзды мерцают, свечение ярче": "Der Himmel treibt, Sterne funkeln, stärkeres Leuchten",
+  "Космическая пыль, падающие звёзды, кубы дышат светом": "Sternenstaub, Sternschnuppen, Würfel atmen Licht",
 });

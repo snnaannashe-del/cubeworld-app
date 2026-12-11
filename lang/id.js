@@ -3698,4 +3698,8 @@ CW.словарь('id', {
   "Ледяной космос": "Angkasa es",
   "Золотая галактика": "Galaksi emas",
   "Радужная туманность": "Nebula pelangi",
+  /* v=1071 · ползунок 2D · 3D · 5D · 7D */
+  "Измерение мира": "Dimensi dunia",
+  "Небо плывёт, звёзды мерцают, свечение ярче": "Langit bergerak, bintang berkelip, cahaya lebih terang",
+  "Космическая пыль, падающие звёзды, кубы дышат светом": "Debu kosmik, bintang jatuh, kubus bernapas cahaya",
 });

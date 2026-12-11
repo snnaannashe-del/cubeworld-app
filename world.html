@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261211-1070" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261211-1071" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261211-1070" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261211-1071" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261211-1070">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261211-1071">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261211-1070">
-<link rel="stylesheet" href="shared/window.css?v=20261211-1070">
-<link rel="stylesheet" href="shared/account.css?v=20261211-1070">
-<script src="shared/theme.js?v=20261211-1070"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261211-1071">
+<link rel="stylesheet" href="shared/window.css?v=20261211-1071">
+<link rel="stylesheet" href="shared/account.css?v=20261211-1071">
+<script src="shared/theme.js?v=20261211-1071"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -553,22 +553,22 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261211-1070"></script>
-<script src="shared/ui.js?v=20261211-1070"></script>
-<script src="shared/смайлы.js?v=20261211-1070"></script>
-<script src="shared/лица.js?v=20261211-1070"></script>
-<script src="shared/эфир.js?v=20261211-1070"></script>
-<script src="shared/icons.js?v=20261211-1070"></script>
-<script src="shared/window.js?v=20261211-1070"></script>
-<script src="shared/без-копий.js?v=20261211-1070"></script>
-<script src="shared/time.js?v=20261211-1070"></script>
-<script src="shared/auth.js?v=20261211-1070"></script>
-<script src="shared/lang.js?v=20261211-1070"></script>
-<script src="shared/account.js?v=20261211-1070"></script>
-<script src="shared/формы.js?v=20261211-1070"></script>
-<script src="shared/мир3д.js?v=20261211-1070"></script>
-<script src="shared/игра.js?v=20261211-1070"></script>
-<script src="shared/персонаж.js?v=20261211-1070"></script>
+<script src="shared/api.js?v=20261211-1071"></script>
+<script src="shared/ui.js?v=20261211-1071"></script>
+<script src="shared/смайлы.js?v=20261211-1071"></script>
+<script src="shared/лица.js?v=20261211-1071"></script>
+<script src="shared/эфир.js?v=20261211-1071"></script>
+<script src="shared/icons.js?v=20261211-1071"></script>
+<script src="shared/window.js?v=20261211-1071"></script>
+<script src="shared/без-копий.js?v=20261211-1071"></script>
+<script src="shared/time.js?v=20261211-1071"></script>
+<script src="shared/auth.js?v=20261211-1071"></script>
+<script src="shared/lang.js?v=20261211-1071"></script>
+<script src="shared/account.js?v=20261211-1071"></script>
+<script src="shared/формы.js?v=20261211-1071"></script>
+<script src="shared/мир3д.js?v=20261211-1071"></script>
+<script src="shared/игра.js?v=20261211-1071"></script>
+<script src="shared/персонаж.js?v=20261211-1071"></script>
 <script>
 'use strict';
 
@@ -839,7 +839,19 @@ CW.мирСнимокДляПробы = function () { return СНИМОК; };
 /* Наружу - для переключателя в «Танцах с кубами». */
 CW.мирРежим = {
   трёхмерный: function () { return РЕЖИМ3Д; },
-  переключить: function (надо) { return включить3Д(!!надо); }
+  переключить: function (надо) { return включить3Д(!!надо); },
+  /* v=1071 · Один ползунок 2D · 3D · 5D · 7D. 2D - плоский мир, всё
+     остальное - объёмный с украшениями своего уровня (см. мир3д.js). */
+  уровень: function () {
+    if (!РЕЖИМ3Д) return 2;
+    return (CW.мир3д && CW.мир3д.уровень) ? CW.мир3д.уровень() : 3;
+  },
+  уровеньСтавить: function (н) {
+    if (н <= 2) return включить3Д(false).then(function () { return true; });
+    if (CW.мир3д && CW.мир3д.уровень) CW.мир3д.уровень(н);
+    if (РЕЖИМ3Д) return Promise.resolve(true);
+    return включить3Д(true);
+  }
 };
 
 /* ═══════════════════════════════════════════════════════════════════════
