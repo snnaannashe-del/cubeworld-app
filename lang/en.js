@@ -1214,7 +1214,7 @@ CW.словарь('en', {
   'Укажи цель и стоп': 'Set the target and the stop',
   'Уровень': 'Level',
   'Установить ': 'Install ',
-  'Установить Cube': 'Install Cube',
+  'Установить CubeWorld': 'Install CubeWorld',
   'Установка отменена': 'Installation canceled',
   'Учётная запись погашена': 'The account is closed',
   'Файл «': 'File “',

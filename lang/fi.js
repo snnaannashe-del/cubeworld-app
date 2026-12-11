@@ -1458,7 +1458,7 @@ CW.словарь('fi', {
   'Уйдёт ': 'Kestää ',
   'Укажи цель и стоп': 'Kerro tavoite ja stoppi',
   'Установить ': 'Asenna ',
-  'Установить Cube': 'Asenna Cube',
+  'Установить CubeWorld': 'Asenna CubeWorld',
   'Установка отменена': 'Asennus peruttu',
   'Учётная запись погашена': 'Tili on sammutettu',
   'Файл в папке': 'Tiedosto kansiossa',

@@ -1458,7 +1458,7 @@ CW.словарь('cs', {
   'Уйдёт ': 'Zabere to ',
   'Укажи цель и стоп': 'Zadej cíl a stop',
   'Установить ': 'Nainstalovat ',
-  'Установить Cube': 'Nainstalovat Cube',
+  'Установить CubeWorld': 'Nainstalovat CubeWorld',
   'Установка отменена': 'Instalace zrušena',
   'Учётная запись погашена': 'Účet je zhasnutý',
   'Файл в папке': 'Soubor ve složce',

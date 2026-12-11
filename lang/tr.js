@@ -1458,7 +1458,7 @@ CW.словарь('tr', {
   'Уйдёт ': 'Sürecek ',
   'Укажи цель и стоп': 'Hedefi ve stopu belirt',
   'Установить ': 'Kur ',
-  'Установить Cube': 'Cube’u kur',
+  'Установить CubeWorld': 'CubeWorld’ü kur',
   'Установка отменена': 'Kurulum iptal edildi',
   'Учётная запись погашена': 'Hesap söndürüldü',
   'Файл в папке': 'Klasördeki dosya',

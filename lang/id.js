@@ -1458,7 +1458,7 @@ CW.словарь('id', {
   'Уйдёт ': 'Akan memakan ',
   'Укажи цель и стоп': 'Sebutkan target dan stop',
   'Установить ': 'Pasang ',
-  'Установить Cube': 'Pasang Cube',
+  'Установить CubeWorld': 'Pasang CubeWorld',
   'Установка отменена': 'Pemasangan dibatalkan',
   'Учётная запись погашена': 'Akun dipadamkan',
   'Файл в папке': 'Berkas di folder',

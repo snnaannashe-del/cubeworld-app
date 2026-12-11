@@ -1465,7 +1465,7 @@ CW.словарь('de', {
   'Уйдёт ': 'Es dauert ',
   'Укажи цель и стоп': 'Gib Ziel und Stop an',
   'Установить ': 'Installieren ',
-  'Установить Cube': 'Cube installieren',
+  'Установить CubeWorld': 'CubeWorld installieren',
   'Установка отменена': 'Die Installation ist abgebrochen',
   'Учётная запись погашена': 'Das Konto ist gelöscht',
   'Файл в папке': 'Datei im Ordner',
