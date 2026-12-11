@@ -15,6 +15,12 @@ const config: CapacitorConfig = {
   // По этой подписи сайт понимает, что открыт в приложении.
   appendUserAgent: 'CubeWorldApp',
   android: { allowMixedContent: false },
+  plugins: {
+    // Отступы под строку состояния и кнопки навигации Android делает
+    // MainActivity.java (сайт не везде их учитывает), поэтому встроенную
+    // обработку отключаем, чтобы отступы не задвоились.
+    SystemBars: { insetsHandling: 'disable', style: 'DARK' }
+  },
   ios: { contentInset: 'always' }
 };
 
