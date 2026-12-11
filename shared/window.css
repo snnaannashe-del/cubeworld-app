@@ -2834,6 +2834,17 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
   box-shadow:0 0 0 2px var(--синий);
 }
 .эф-дело.сброс .зн{ color:var(--текст3); }
+/* v=1084 · Ползунок 2D–7D и вид космоса под плитками действий. */
+.эф-мир-блок{ margin-top:12px; }
+.эф-мир-блок[hidden]{ display:none; }
+.эф-мир-строка{ display:flex; align-items:center; justify-content:space-between;
+  font-size:0.8rem; color:var(--текст2); }
+.эф-космос .кс-сетка{ margin-top:6px; gap:6px; }
+.эф-космос .кс-кн{ padding:3px; border-radius:9px; }
+.эф-космос .кс-кн canvas{ border-radius:6px; }
+@media (max-width:460px){
+  .эф-космос .кс-сетка{ grid-template-columns:repeat(5, 1fr); }
+}
 
 .эф-счёт{
   display:flex; align-items:center; gap:6px;
