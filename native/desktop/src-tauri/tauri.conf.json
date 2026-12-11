@@ -9,6 +9,8 @@
   "app": {
     "windows": [
       {
+        "label": "main",
+        "create": false,
         "title": "CubeWorld",
         "url": "https://cube-world.space/feed.html",
         "width": 1280,
