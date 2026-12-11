@@ -762,6 +762,21 @@ function окошкоКамеры() {
       if (игра && игра.catch) игра.catch(function () {});
       рамка.classList.add('есть');
       ждём.remove();
+      /* v=1074 · Поток есть, а картинки нет. Анни на Windows: камеру
+         держала вкладка Chrome, Windows отдал приложению поток без
+         кадров, и окошко было просто чёрным. Через четыре секунды
+         проверяем, что кадры идут, иначе говорим почему. */
+      setTimeout(function () {
+        if (!рамка.isConnected || видео.srcObject !== п) return;
+        var дорожки = п.getVideoTracks();
+        var немая = !дорожки.length || дорожки.every(function (д) {
+          return д.muted || д.readyState !== 'live';
+        });
+        if (видео.videoWidth && !немая) return;
+        рамка.classList.remove('есть');
+        ждём.textContent = Т('Камера включилась, но картинки нет: её держит другая программа или вкладка браузера. Закрой их и открой CubeWorld заново.');
+        рамка.appendChild(ждём);
+      }, 4000);
       return;
     }
     /* v=1074 · Анни на Windows видела пустое окошко и не знала почему.
