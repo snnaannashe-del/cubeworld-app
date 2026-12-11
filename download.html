@@ -11,8 +11,12 @@
   Подписей у программ нет (подпись требует имя владельца), поэтому у
   каждой кнопки короткая инструкция, как пройти предупреждение системы.
   Страница сама угадывает устройство и ставит его кнопку первой.
+
+  v=1062 · на всех языках сайта: слова берутся из lang/*.js через
+  shared/lang.js (ключ — русская фраза, как везде). Язык тот же, что
+  выбран на сайте.
 -->
-<html lang="ru">
+<html lang="ru" dir="auto">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -21,6 +25,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#050514">
+<script src="shared/lang.js?v=20261211-1062"></script>
 <style>
   :root{ --фон:#050514; --карта:rgba(255,255,255,.05); --рамка:rgba(255,255,255,.09);
          --текст:#e6ecff; --тише:#8b93b5; --синий:#3b9dff; }
@@ -29,9 +34,11 @@
              font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif }
   main{ max-width:760px; margin:0 auto; padding:40px 20px 64px }
   .шапка{ display:flex; align-items:center; gap:16px; margin-bottom:8px }
+  .шапка{ margin-bottom:28px }
   .шапка img{ width:64px; height:64px; border-radius:16px }
-  h1{ margin:0; font-size:1.8rem; letter-spacing:-.02em }
-  .под{ color:var(--тише); margin:0 0 28px }
+  h1{ margin:0; font-size:1.8rem; letter-spacing:-.02em; font-weight:700 }
+  /* Имя как в шапке сайта: «Cube» светлым, «World» фирменным голубым. */
+  .лого span{ color:#0095F6 }
   .список{ display:grid; gap:14px }
   .пункт{ background:var(--карта); border:1px solid var(--рамка); border-radius:18px; padding:18px 20px }
   .пункт.твой{ border-color:var(--синий); box-shadow:0 0 0 1px var(--синий) inset }
@@ -53,77 +60,65 @@
 <main>
   <div class="шапка">
     <img src="icon-192.png" alt="">
-    <h1 data-ru="Скачать CubeWorld" data-en="Download CubeWorld">Скачать CubeWorld</h1>
+    <h1><span data-т="Скачать"></span> <span class="лого">Cube<span>World</span></span></h1>
   </div>
-  <p class="под" data-ru="Полные приложения прямо с сайта, без магазинов. Всё, что есть на сайте, есть и в приложении."
-     data-en="Full apps straight from the site, no app stores. Everything on the site is in the app.">Полные приложения прямо с сайта, без магазинов. Всё, что есть на сайте, есть и в приложении.</p>
 
   <div class="список">
-
     <section class="пункт" data-os="android">
       <div class="верх">
         <h2>Android</h2>
-        <a class="кнопка" href="apps/CubeWorld.apk" download data-ru="Скачать .apk" data-en="Download .apk">Скачать .apk</a>
+        <a class="кнопка" href="apps/CubeWorld.apk" download><span data-т="Скачать"></span> <bdi>.apk</bdi></a>
       </div>
       <details>
-        <summary data-ru="Как установить" data-en="How to install">Как установить</summary>
-        <ol data-ru-html='<li>Открой скачанный файл <b>CubeWorld.apk</b>.</li><li>Телефон спросит разрешение ставить приложения из браузера: нажми <b>Настройки</b> и включи <b>Разрешить из этого источника</b>.</li><li>Вернись назад и нажми <b>Установить</b>. Если Play Защита предупредит, выбери <b>Всё равно установить</b>.</li>'
-            data-en-html='<li>Open the downloaded <b>CubeWorld.apk</b>.</li><li>Your phone asks to allow installs from the browser: tap <b>Settings</b> and turn on <b>Allow from this source</b>.</li><li>Go back and tap <b>Install</b>. If Play Protect warns you, choose <b>Install anyway</b>.</li>'></ol>
+        <summary data-т="Как установить"></summary>
+        <ol><li data-т="Открой скачанный файл CubeWorld.apk."></li><li data-т="Если телефон спросит, разреши установку из этого источника."></li><li data-т="Нажми «Установить». Если Play Защита предупредит, выбери «Всё равно установить»."></li></ol>
       </details>
     </section>
-
     <section class="пункт" data-os="windows">
       <div class="верх">
         <h2>Windows</h2>
-        <a class="кнопка" href="apps/CubeWorld-Setup.exe" download data-ru="Скачать .exe" data-en="Download .exe">Скачать .exe</a>
+        <a class="кнопка" href="apps/CubeWorld-Setup.exe" download><span data-т="Скачать"></span> <bdi>.exe</bdi></a>
       </div>
       <details>
-        <summary data-ru="Как установить" data-en="How to install">Как установить</summary>
-        <ol data-ru-html='<li>Запусти скачанный <b>CubeWorld-Setup.exe</b>.</li><li>Если появится синее окно «Windows защитила ваш компьютер», нажми <b>Подробнее</b>, затем <b>Выполнить в любом случае</b>.</li><li>Установка займёт несколько секунд, значок появится в меню Пуск и на рабочем столе.</li>'
-            data-en-html='<li>Run the downloaded <b>CubeWorld-Setup.exe</b>.</li><li>If a blue “Windows protected your PC” window appears, click <b>More info</b>, then <b>Run anyway</b>.</li><li>Setup takes a few seconds; the icon appears in the Start menu and on the desktop.</li>'></ol>
+        <summary data-т="Как установить"></summary>
+        <ol><li data-т="Запусти скачанный CubeWorld-Setup.exe."></li><li data-т="Если появится окно «Windows защитила ваш компьютер», нажми «Подробнее», затем «Выполнить в любом случае»."></li><li data-т="Значок появится в меню Пуск и на рабочем столе."></li></ol>
       </details>
     </section>
-
     <section class="пункт" data-os="mac">
       <div class="верх">
         <h2>Mac</h2>
-        <a class="кнопка" href="apps/CubeWorld.dmg" download data-ru="Скачать .dmg" data-en="Download .dmg">Скачать .dmg</a>
+        <a class="кнопка" href="apps/CubeWorld.dmg" download><span data-т="Скачать"></span> <bdi>.dmg</bdi></a>
       </div>
       <details>
-        <summary data-ru="Как установить" data-en="How to install">Как установить</summary>
-        <ol data-ru-html='<li>Открой <b>CubeWorld.dmg</b> и перетащи CubeWorld в папку <b>Программы</b>.</li><li>Открой CubeWorld. Mac скажет, что не может проверить разработчика: нажми <b>Готово</b>.</li><li>Зайди в <b>Системные настройки → Конфиденциальность и безопасность</b>, внизу нажми <b>Всё равно открыть</b> и подтверди. Это нужно один раз.</li>'
-            data-en-html='<li>Open <b>CubeWorld.dmg</b> and drag CubeWorld into <b>Applications</b>.</li><li>Open CubeWorld. The Mac says it can’t verify the developer: click <b>Done</b>.</li><li>Go to <b>System Settings → Privacy &amp; Security</b>, scroll down, click <b>Open Anyway</b> and confirm. Needed only once.</li>'></ol>
+        <summary data-т="Как установить"></summary>
+        <ol><li data-т="Открой CubeWorld.dmg и перетащи CubeWorld в «Программы»."></li><li data-т="При первом запуске Mac не узнает разработчика: нажми «Готово»."></li><li data-т="Открой Системные настройки → Конфиденциальность и безопасность и нажми «Всё равно открыть». Это нужно один раз."></li></ol>
       </details>
     </section>
-
     <section class="пункт" data-os="ios">
       <div class="верх">
-        <h2 data-ru="iPhone и iPad" data-en="iPhone and iPad">iPhone и iPad</h2>
-        <a class="кнопка" href="feed.html" data-ru="Открыть сайт" data-en="Open the site">Открыть сайт</a>
+        <h2><span data-т="iPhone и iPad"></span></h2>
+        <a class="кнопка" href="feed.html"><span data-т="Открыть сайт"></span></a>
       </div>
       <details open>
-        <summary data-ru="Как поставить значок на экран" data-en="How to add the icon">Как поставить значок на экран</summary>
-        <ol data-ru-html='<li>Открой <b>cube-world.space</b> в <b>Safari</b>.</li><li>Нажми кнопку <b>Поделиться</b> (квадрат со стрелкой вверх).</li><li>Выбери <b>На экран «Домой»</b> и нажми <b>Добавить</b>.</li><li>CubeWorld откроется со значка во весь экран, как приложение.</li>'
-            data-en-html='<li>Open <b>cube-world.space</b> in <b>Safari</b>.</li><li>Tap <b>Share</b> (the square with an up arrow).</li><li>Choose <b>Add to Home Screen</b> and tap <b>Add</b>.</li><li>CubeWorld opens from the icon full screen, like an app.</li>'></ol>
+        <summary data-т="Как поставить значок на экран"></summary>
+        <ol><li data-т="Открой cube-world.space в Safari."></li><li data-т="Нажми «Поделиться» (квадрат со стрелкой вверх)."></li><li data-т="Выбери «На экран „Домой“» и нажми «Добавить»."></li></ol>
       </details>
     </section>
-
   </div>
 
-  <p class="низ" data-ru-html='Приложения открывают тот же CubeWorld, что и сайт: обновления приходят сами. <a href="feed.html">Вернуться на сайт</a>'
-     data-en-html='The apps open the same CubeWorld as the site, so updates arrive on their own. <a href="feed.html">Back to the site</a>'></p>
+  <p class="низ"><a href="feed.html" data-т="Вернуться на сайт"></a></p>
 </main>
 <script>
 (function () {
-  /* Язык: тот, что выбран на сайте, иначе язык браузера. Русский для ru/uk/be/kk, иначе английский. */
-  var я = '';
-  try { я = localStorage.getItem('cw_lang') || ''; } catch (е) {}
-  я = (я || navigator.language || 'ru').slice(0, 2).toLowerCase();
-  var lang = /^(ru|uk|be|kk)$/.test(я) ? 'ru' : 'en';
-  document.documentElement.lang = lang;
-  document.querySelectorAll('[data-' + lang + ']').forEach(function (э) { э.textContent = э.getAttribute('data-' + lang); });
-  document.querySelectorAll('[data-' + lang + '-html]').forEach(function (э) { э.innerHTML = э.getAttribute('data-' + lang + '-html'); });
-  if (lang === 'en') document.title = 'Download CubeWorld';
+  /* Слова — из словаря сайта. Пока он не приехал, стоят русские:
+     Т без словаря отдаёт ключ, то есть ту же русскую фразу. */
+  function перевести() {
+    var Т = window.Т || function (к) { return к; };
+    document.querySelectorAll('[data-т]').forEach(function (э) { э.textContent = Т(э.getAttribute('data-т')); });
+    document.title = Т('Скачать') + ' CubeWorld';
+  }
+  перевести();
+  if (window.CW && CW.языкГотов && CW.языкГотов.then) CW.языкГотов.then(перевести);
 
   /* Своё устройство — первым и с подсветкой. iPad в новых iOS называет себя Mac: отличаем по касаниям. */
   var ua = navigator.userAgent || '';
@@ -134,9 +129,10 @@
   var э = os && document.querySelector('[data-os="' + os + '"]');
   if (э) {
     э.classList.add('твой');
-    var h = э.querySelector('h2'); var м = document.createElement('span');
-    м.className = 'метка'; м.textContent = lang === 'ru' ? 'твоё устройство' : 'your device';
-    h.appendChild(м);
+    var м = document.createElement('span');
+    м.className = 'метка'; м.setAttribute('data-т', 'твоё устройство');
+    м.textContent = (window.Т || function (к) { return к; })('твоё устройство');
+    э.querySelector('h2').appendChild(м);
     э.parentNode.insertBefore(э, э.parentNode.firstChild);
     var d = э.querySelector('details'); if (d) d.open = true;
   }
