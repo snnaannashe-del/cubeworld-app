@@ -4570,6 +4570,31 @@ select.кб-строка{ cursor:pointer; }
   .фр-сетка{ grid-template-columns:repeat(3, 1fr); }
 }
 
+/* ── v=1070 · Вид космоса для объёмного мира ──────────────────────────
+   Плитки той же породы, что у форм: на плитке само небо, уменьшенное.
+   Видны только при включённом 3D. */
+.кс-блок{ margin-top:12px; }
+.кс-блок[hidden]{ display:none; }
+.кс-сетка{ display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; }
+.кс-кн{
+  display:flex; flex-direction:column; align-items:stretch; gap:5px;
+  padding:5px 5px 6px; cursor:pointer;
+  border:1px solid var(--край); border-radius:12px;
+  background:var(--поле); color:var(--текст2);
+  font:inherit; font-size:0.66rem; line-height:1.15; text-align:center;
+  transition:border-color .13s, background .13s, color .13s;
+}
+.кс-кн canvas{ width:100%; height:auto; aspect-ratio:5/3; display:block; border-radius:8px; }
+.кс-кн span{ display:block; min-height:2.3em; }
+.кс-кн:hover{ border-color:var(--край2); color:var(--текст); }
+.кс-кн.тут{
+  border-color:rgba(74,158,255,.85); background:rgba(74,158,255,.18);
+  color:var(--текст); font-weight:600;
+}
+@media (max-width:460px){
+  .кс-сетка{ grid-template-columns:repeat(3, 1fr); }
+}
+
 /* ── персонаж и свои действия ─────────────────────────────────────
    На плитке сам персонаж, нарисованный тем же кодом, что рисует его в
    мире: смайл на каждой системе свой, а этот везде один. */

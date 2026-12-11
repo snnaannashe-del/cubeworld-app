@@ -3686,4 +3686,16 @@ CW.словарь('it', {
   "Стрела": "Freccia",
   "Искра": "Scintilla",
   "Чирик": "Cinguettio",
+  /* v=1070 · виды космоса для объёмного мира */
+  "Вид космоса": "Tipo di spazio",
+  "Фиолетовая туманность": "Nebulosa viola",
+  "Глубокий космос": "Spazio profondo",
+  "Млечный путь": "Via Lattea",
+  "Изумрудная туманность": "Nebulosa smeraldo",
+  "Огненная туманность": "Nebulosa di fuoco",
+  "Розовая туманность": "Nebulosa rosa",
+  "Северное сияние": "Aurora boreale",
+  "Ледяной космос": "Spazio ghiacciato",
+  "Золотая галактика": "Galassia dorata",
+  "Радужная туманность": "Nebulosa arcobaleno",
 });

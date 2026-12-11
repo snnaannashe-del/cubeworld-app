@@ -3686,4 +3686,16 @@ CW.словарь('id', {
   "Стрела": "Panah",
   "Искра": "Percikan",
   "Чирик": "Cicit",
+  /* v=1070 · виды космоса для объёмного мира */
+  "Вид космоса": "Jenis luar angkasa",
+  "Фиолетовая туманность": "Nebula ungu",
+  "Глубокий космос": "Luar angkasa dalam",
+  "Млечный путь": "Bima Sakti",
+  "Изумрудная туманность": "Nebula zamrud",
+  "Огненная туманность": "Nebula api",
+  "Розовая туманность": "Nebula merah muda",
+  "Северное сияние": "Aurora utara",
+  "Ледяной космос": "Angkasa es",
+  "Золотая галактика": "Galaksi emas",
+  "Радужная туманность": "Nebula pelangi",
 });

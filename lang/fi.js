@@ -3686,4 +3686,16 @@ CW.словарь('fi', {
   "Стрела": "Nuoli",
   "Искра": "Kipinä",
   "Чирик": "Sirkutus",
+  /* v=1070 · виды космоса для объёмного мира */
+  "Вид космоса": "Avaruuden tyyli",
+  "Фиолетовая туманность": "Violetti sumu",
+  "Глубокий космос": "Syvä avaruus",
+  "Млечный путь": "Linnunrata",
+  "Изумрудная туманность": "Smaragdisumu",
+  "Огненная туманность": "Tulisumu",
+  "Розовая туманность": "Vaaleanpunainen sumu",
+  "Северное сияние": "Revontulet",
+  "Ледяной космос": "Jäinen avaruus",
+  "Золотая галактика": "Kultainen galaksi",
+  "Радужная туманность": "Sateenkaarisumu",
 });
