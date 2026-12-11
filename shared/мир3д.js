@@ -1156,8 +1156,9 @@
        7D - плюс космическая пыль вокруг роя, падающие звёзды, кубы
             дышат светом, туманность переливается.
 
-     Если сторож плавности уже выключил свечение (слабый телефон), пыль
-     и падающие звёзды не заводим: сначала - без лагов. */
+     Пыль и падающие звёзды дешёвые (одно облако точек и три линии),
+     поэтому живут и там, где сторож плавности выключил свечение; на
+     таком устройстве пыли просто вдвое меньше. */
   var КЛЮЧУРОВНЯ = 'cw_мир3д-уровень';
   var УРОВЕНЬ = 3;
   try {
@@ -1167,8 +1168,8 @@
   var ПЫЛЬ = null, ПАДАЮЩИЕ = [], ПАДЕНИЕСЛЕД = 0, ОРЕОЛМНОЖ = 1, ОРЕОЛЯРК = 0.3;
   var ЧУДЕСАБЫЛИ = false;
 
-  function пыльЗавести() {
-    var сколько = 700, R = 950;
+  function пыльЗавести(слабый) {
+    var сколько = слабый ? 380 : 760, R = 950;
     var точки = new Float32Array(сколько * 3);
     var краски = new Float32Array(сколько * 3);
     var р = КОСМОС[космосСейчас()] || КОСМОС[0];
@@ -1187,7 +1188,7 @@
     var ге = new THREE.BufferGeometry();
     ге.setAttribute('position', new THREE.Float32BufferAttribute(точки, 3));
     ге.setAttribute('color', new THREE.Float32BufferAttribute(краски, 3));
-    var мат = new THREE.PointsMaterial({ size: 7, sizeAttenuation: true,
+    var мат = new THREE.PointsMaterial({ size: 11, sizeAttenuation: true,
       vertexColors: true, transparent: true, opacity: 0.75, depthWrite: false,
       blending: THREE.AdditiveBlending, fog: false });
     return new THREE.Points(ге, мат);
@@ -1267,11 +1268,11 @@
     }
 
     /* ── ПЫЛЬ И ПАДАЮЩИЕ ЗВЁЗДЫ ── */
-    if (!семь || слабый) {
+    if (!семь) {
       if (ПЫЛЬ || ПАДАЮЩИЕ.length) чудесаУбрать();
       return;
     }
-    if (!ПЫЛЬ) { ПЫЛЬ = пыльЗавести(); сцена.add(ПЫЛЬ); }
+    if (!ПЫЛЬ) { ПЫЛЬ = пыльЗавести(слабый); сцена.add(ПЫЛЬ); }
     ПЫЛЬ.rotation.y = время * 0.03;
     ПЫЛЬ.rotation.x = Math.sin(время * 0.11) * 0.12;
     ПЫЛЬ.material.opacity = 0.55 + 0.2 * Math.sin(время * 0.9);
