@@ -106,7 +106,7 @@
     </section>
   </div>
 
-  <p class="низ"><a href="feed.html" data-т="Вернуться на сайт"></a></p>
+  <p class="низ"><a href="world.html" data-т="Вернуться на сайт"></a></p>
 </main>
 <script>
 (function () {
@@ -118,6 +118,19 @@
     document.title = Т('Скачать') + ' CubeWorld';
   }
   перевести();
+
+  /* «Вернуться на сайт»: просто туда, откуда пришли (обычно world или
+     лента). Пришли не с нашего сайта — в world. */
+  var назад = document.querySelector('.низ a');
+  if (назад) назад.onclick = function (е) {
+    е.preventDefault();
+    var откуда = '';
+    try {
+      var р = document.referrer ? new URL(document.referrer) : null;
+      if (р && р.origin === location.origin && !/\/download/.test(р.pathname)) откуда = р.href;
+    } catch (_) {}
+    location.href = откуда || 'world.html';
+  };
   if (window.CW && CW.языкГотов && CW.языкГотов.then) CW.языкГотов.then(перевести);
 
   /* Своё устройство — первым и с подсветкой. iPad в новых iOS называет себя Mac: отличаем по касаниям. */
