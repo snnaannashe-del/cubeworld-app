@@ -3635,4 +3635,12 @@ CW.словарь('hu', {
   "Место добавлено: +{сколько}": "Hely hozzáadva: +{сколько}",
   "Не вышло докупить место": "Nem sikerült helyet vásárolni",
   "ВИП": "VIP",
+  /* v=1061 · «Скачать Cube»: файл для своего устройства */
+  "Скачать для Android": "Letöltés Androidra",
+  "Скачать для Windows": "Letöltés Windowsra",
+  "Скачать для Mac": "Letöltés Macre",
+  "Открой скачанный файл и нажми «Установить». Если телефон спросит, разреши установку из браузера.": "Nyisd meg a letöltött fájlt, és koppints a „Telepítés” gombra. Ha a telefon kérdez, engedélyezd a böngészőből való telepítést.",
+  "Запусти файл. Если Windows предупредит, нажми «Подробнее», затем «Выполнить в любом случае».": "Futtasd a fájlt. Ha a Windows figyelmeztet, kattints a „További információ”, majd a „Futtatás mindenképp” gombra.",
+  "Перетащи CubeWorld в «Программы». При первом запуске открой Системные настройки → Конфиденциальность и безопасность → «Всё равно открыть».": "Húzd a CubeWorldöt a Programok mappába. Első indításkor: Rendszerbeállítások → Adatvédelem és biztonság → „Megnyitás mindenképp”.",
+  "Все устройства": "Minden eszköz",
 });

@@ -3635,4 +3635,12 @@ CW.словарь('ro', {
   "Место добавлено: +{сколько}": "Spațiu adăugat: +{сколько}",
   "Не вышло докупить место": "Nu s-a putut cumpăra spațiu",
   "ВИП": "VIP",
+  /* v=1061 · «Скачать Cube»: файл для своего устройства */
+  "Скачать для Android": "Descarcă pentru Android",
+  "Скачать для Windows": "Descarcă pentru Windows",
+  "Скачать для Mac": "Descarcă pentru Mac",
+  "Открой скачанный файл и нажми «Установить». Если телефон спросит, разреши установку из браузера.": "Deschide fișierul descărcat și apasă „Instalează”. Dacă telefonul întreabă, permite instalarea din browser.",
+  "Запусти файл. Если Windows предупредит, нажми «Подробнее», затем «Выполнить в любом случае».": "Rulează fișierul. Dacă Windows avertizează, apasă „Mai multe informații”, apoi „Rulează oricum”.",
+  "Перетащи CubeWorld в «Программы». При первом запуске открой Системные настройки → Конфиденциальность и безопасность → «Всё равно открыть».": "Trage CubeWorld în Aplicații. La prima pornire: Configurări sistem → Confidențialitate și securitate → „Deschide oricum”.",
+  "Все устройства": "Toate dispozitivele",
 });
