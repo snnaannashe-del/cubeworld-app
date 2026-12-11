@@ -3438,7 +3438,6 @@ CW.словарь('fi', {
   'Сканировать': 'Skannaa',
   'Номер ещё не выдан': 'Numeroa ei ole vielä annettu',
   'Код не получился': 'Koodi ei onnistunut',
-  'Покажи этот код, и по нему тебя найдут: откроется твоё портфолио, а оттуда и перевод CUBE.': 'Näytä tämä koodi, niin sinut löydetään sillä: portfoliosi avautuu, ja sieltä CUBE-siirto.',
   'Не скопировалось': 'Kopiointi ei onnistunut',
   'Не вышло узнать свой номер': 'Numeroasi ei saatu selville',
   'Наведи камеру на код': 'Suuntaa kamera koodiin',

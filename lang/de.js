@@ -3447,7 +3447,6 @@ CW.словарь('de', {
   'Сканировать': 'Scannen',
   'Номер ещё не выдан': 'Die Nummer ist noch nicht vergeben',
   'Код не получился': 'Der Code kam nicht zustande',
-  'Покажи этот код, и по нему тебя найдут: откроется твоё портфолио, а оттуда и перевод CUBE.': 'Zeig diesen Code, und man findet dich darüber: dein Portfolio öffnet sich, und von dort die CUBE-Überweisung.',
   'Не скопировалось': 'Kopieren hat nicht geklappt',
   'Не вышло узнать свой номер': 'Deine Nummer war nicht zu erfahren',
   'Наведи камеру на код': 'Richte die Kamera auf den Code',
