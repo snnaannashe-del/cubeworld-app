@@ -3558,7 +3558,6 @@ CW.словарь('en', {
   'Сканировать': 'Scan',
   'Номер ещё не выдан': 'The number has not been issued yet',
   'Код не получился': 'The code did not come out',
-  'Покажи этот код, и по нему тебя найдут: откроется твоё портфолио, а оттуда и перевод CUBE.': 'Show this code and people will find you by it: your portfolio opens, and a CUBE transfer from there.',
   'Не скопировалось': 'Could not copy',
   'Не вышло узнать свой номер': 'Could not find out your number',
   'Наведи камеру на код': 'Point the camera at the code',

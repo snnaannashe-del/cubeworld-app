@@ -3438,7 +3438,6 @@ CW.словарь('nb', {
   'Сканировать': 'Skann',
   'Номер ещё не выдан': 'Nummeret er ikke tildelt ennå',
   'Код не получился': 'Koden ble ikke laget',
-  'Покажи этот код, и по нему тебя найдут: откроется твоё портфолио, а оттуда и перевод CUBE.': 'Vis denne koden, så finner folk deg med den: porteføljen din åpnes, og derfra CUBE-overføringen.',
   'Не скопировалось': 'Kopieringen gikk ikke',
   'Не вышло узнать свой номер': 'Fikk ikke vite nummeret ditt',
   'Наведи камеру на код': 'Rett kameraet mot koden',
