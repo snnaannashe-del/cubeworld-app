@@ -118,3 +118,11 @@
 /sw.js
   ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
+
+# ── УСТАНОВЩИКИ ПРИЛОЖЕНИЙ (страница /download) ──
+# Android ставит .apk охотнее, когда сервер честно называет его вид.
+# Content-Disposition: attachment - файл качается, а не открывается.
+/apps/*
+  Content-Disposition: attachment
+/apps/CubeWorld.apk
+  Content-Type: application/vnd.android.package-archive
