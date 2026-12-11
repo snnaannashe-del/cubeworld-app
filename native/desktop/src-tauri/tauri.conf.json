@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "CubeWorld",
+  "version": "1.0.0",
+  "identifier": "space.cubeworld.desktop",
+  "build": {
+    "frontendDist": "../../www"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "CubeWorld",
+        "url": "https://cube-world.space/feed.html",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 380,
+        "minHeight": 600,
+        "center": true
+      }
+    ],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "dmg"],
+    "category": "SocialNetworking",
+    "shortDescription": "CubeWorld",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "windows": { "nsis": { "languages": ["Russian", "English"], "installMode": "currentUser" } },
+    "macOS": { "minimumSystemVersion": "11.0" }
+  }
+}
