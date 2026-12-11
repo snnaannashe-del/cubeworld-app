@@ -3635,4 +3635,12 @@ CW.словарь('cs', {
   "Место добавлено: +{сколько}": "Místo přidáno: +{сколько}",
   "Не вышло докупить место": "Místo se nepodařilo dokoupit",
   "ВИП": "VIP",
+  /* v=1061 · «Скачать Cube»: файл для своего устройства */
+  "Скачать для Android": "Stáhnout pro Android",
+  "Скачать для Windows": "Stáhnout pro Windows",
+  "Скачать для Mac": "Stáhnout pro Mac",
+  "Открой скачанный файл и нажми «Установить». Если телефон спросит, разреши установку из браузера.": "Otevři stažený soubor a klepni na „Instalovat“. Pokud se telefon zeptá, povol instalaci z prohlížeče.",
+  "Запусти файл. Если Windows предупредит, нажми «Подробнее», затем «Выполнить в любом случае».": "Spusť soubor. Pokud Windows varuje, klikni na „Další informace“ a pak „Přesto spustit“.",
+  "Перетащи CubeWorld в «Программы». При первом запуске открой Системные настройки → Конфиденциальность и безопасность → «Всё равно открыть».": "Přetáhni CubeWorld do Aplikací. Při prvním spuštění: Nastavení systému → Soukromí a zabezpečení → „Přesto otevřít“.",
+  "Все устройства": "Všechna zařízení",
 });

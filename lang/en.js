@@ -3750,4 +3750,12 @@ CW.словарь('en', {
   "Место добавлено: +{сколько}": "Space added: +{сколько}",
   "Не вышло докупить место": "Couldn't buy more space",
   "ВИП": "VIP",
+  /* v=1061 · «Скачать Cube»: файл для своего устройства */
+  "Скачать для Android": "Download for Android",
+  "Скачать для Windows": "Download for Windows",
+  "Скачать для Mac": "Download for Mac",
+  "Открой скачанный файл и нажми «Установить». Если телефон спросит, разреши установку из браузера.": "Open the downloaded file and tap “Install”. If your phone asks, allow installs from the browser.",
+  "Запусти файл. Если Windows предупредит, нажми «Подробнее», затем «Выполнить в любом случае».": "Run the file. If Windows warns you, click “More info”, then “Run anyway”.",
+  "Перетащи CubeWorld в «Программы». При первом запуске открой Системные настройки → Конфиденциальность и безопасность → «Всё равно открыть».": "Drag CubeWorld into Applications. On first launch open System Settings → Privacy & Security → “Open Anyway”.",
+  "Все устройства": "All devices",
 });

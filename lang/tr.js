@@ -3635,4 +3635,12 @@ CW.словарь('tr', {
   "Место добавлено: +{сколько}": "Alan eklendi: +{сколько}",
   "Не вышло докупить место": "Ek alan alınamadı",
   "ВИП": "VIP",
+  /* v=1061 · «Скачать Cube»: файл для своего устройства */
+  "Скачать для Android": "Android için indir",
+  "Скачать для Windows": "Windows için indir",
+  "Скачать для Mac": "Mac için indir",
+  "Открой скачанный файл и нажми «Установить». Если телефон спросит, разреши установку из браузера.": "İndirilen dosyayı aç ve “Yükle”ye dokun. Telefon sorarsa tarayıcıdan yüklemeye izin ver.",
+  "Запусти файл. Если Windows предупредит, нажми «Подробнее», затем «Выполнить в любом случае».": "Dosyayı çalıştır. Windows uyarırsa “Ek bilgi”ye, ardından “Yine de çalıştır”a tıkla.",
+  "Перетащи CubeWorld в «Программы». При первом запуске открой Системные настройки → Конфиденциальность и безопасность → «Всё равно открыть».": "CubeWorld’ü Uygulamalar’a sürükle. İlk açılışta: Sistem Ayarları → Gizlilik ve Güvenlik → “Yine de Aç”.",
+  "Все устройства": "Tüm cihazlar",
 });

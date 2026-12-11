@@ -3635,4 +3635,12 @@ CW.словарь('fi', {
   "Место добавлено: +{сколько}": "Tilaa lisätty: +{сколько}",
   "Не вышло докупить место": "Tilan ostaminen ei onnistunut",
   "ВИП": "VIP",
+  /* v=1061 · «Скачать Cube»: файл для своего устройства */
+  "Скачать для Android": "Lataa Androidille",
+  "Скачать для Windows": "Lataa Windowsille",
+  "Скачать для Mac": "Lataa Macille",
+  "Открой скачанный файл и нажми «Установить». Если телефон спросит, разреши установку из браузера.": "Avaa ladattu tiedosto ja napauta ”Asenna”. Jos puhelin kysyy, salli asennukset selaimesta.",
+  "Запусти файл. Если Windows предупредит, нажми «Подробнее», затем «Выполнить в любом случае».": "Suorita tiedosto. Jos Windows varoittaa, valitse ”Lisätietoja” ja sitten ”Suorita silti”.",
+  "Перетащи CubeWorld в «Программы». При первом запуске открой Системные настройки → Конфиденциальность и безопасность → «Всё равно открыть».": "Vedä CubeWorld Ohjelmat-kansioon. Ensimmäisellä käynnistyskerralla: Järjestelmäasetukset → Yksityisyys ja suojaus → ”Avaa silti”.",
+  "Все устройства": "Kaikki laitteet",
 });
