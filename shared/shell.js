@@ -353,7 +353,7 @@
     ЗАПАСЛИ = true;
     try {
       var св = окно.navigator && окно.navigator.serviceWorker;
-      if (!св || !св.controller) return;
+      if (!св) return;
       var связь = окно.navigator.connection;
       if (связь && (связь.saveData || /2g/.test(связь.effectiveType || ''))) return;
       var адреса = МЕНЮ.filter(function (п) {
@@ -367,9 +367,29 @@
       ['dm', 'group', 'profile'].forEach(function (имя) {
         адреса.push(CW.корень + 'windows/' + имя + '.html');
       });
+      /* v=1068 · Анна переустановила значок на айфоне - и стало
+         медленнее. Новый значок - пустой телефон: слоя ещё нет, и
+         первая страница им не управляется. Прежде здесь стояло «нет
+         управляющего слоя - молчим», и соседи не запасались вовсе,
+         пока человек не перейдёт куда-нибудь. Теперь ждём, когда слой
+         встанет (ready), и просим его самого. Заодно кладём в запас
+         списки чатов и групп: первый заход в раздел тогда сразу со
+         списком, а не со словом «Загрузка…». */
       var положить = function () {
-        try { св.controller.postMessage({ что: 'запасти', адреса: адреса }); }
-        catch (е) {}
+        try {
+          св.ready.then(function (р) {
+            var слой = св.controller || (р && р.active);
+            if (слой) слой.postMessage({ что: 'запасти', адреса: адреса });
+          }).catch(function () {});
+        } catch (е) {}
+        try {
+          if (CW.вошли && CW.вошли() && CW.спросить && CW.взапасе) {
+            ['/dm/inbox', '/groups', '/groups/my'].forEach(function (путь) {
+              if (CW.взапасе(путь)) return;
+              CW.спросить(путь, { тихо: true, запас: 1 }).catch(function () {});
+            });
+          }
+        } catch (е) {}
       };
       if (окно.requestIdleCallback) окно.requestIdleCallback(положить, { timeout: 4000 });
       else окно.setTimeout(положить, 2500);
