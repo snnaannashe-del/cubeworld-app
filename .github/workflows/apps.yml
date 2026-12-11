@@ -108,4 +108,6 @@ jobs:
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git add apps/CubeWorld.apk apps/CubeWorld-Setup.exe apps/CubeWorld.dmg
           git commit -m "Приложения: новая сборка ${{ github.run_number }}" || exit 0
-          git push
+          # Пока шла сборка, в main могли прийти другие правки: подтягиваем их.
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0; sleep 5; done
+          exit 1
