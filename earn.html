@@ -506,11 +506,6 @@ function кускомКварц() {
 
   у.querySelector('.цена').onclick = function () {
     var кн = у.querySelector('.цена');
-
-    /* Окно открываем ДО запроса и пустым. Если открыть его в ответе,
-       телефон сочтёт это всплывающим окном и закроет: разрешено только
-       то, что открылось прямо по нажатию пальца. */
-    var окно2 = window.open('', '_blank');
     кн.disabled = true;
     CW.спросить('/kvarc/ticket', { тихо: true, сроком: 20000 })
       .then(function (о) {
@@ -518,17 +513,64 @@ function кускомКварц() {
         /* С подпиской — по пропуску, сразу на свой уровень. Без неё —
            просто на сайт, в демо-режим с открытым первым модулем. */
         var куда = (о && (о.open || о.url)) || '';
-        if (!куда) { if (окно2) окно2.close(); CW.сказать(Т('Кварц пока не подключён'), 5000); return; }
-        if (окно2) окно2.location = куда; else location.href = куда;
+        if (!куда) { CW.сказать(Т('Кварц пока не подключён'), 5000); return; }
+        окноКварца(куда);
       })
       .catch(function (е) {
         кн.disabled = false;
-        if (окно2) окно2.close();
         CW.сказать(е && е.сеть ? Т('Нет связи с сервером')
                                : ((е && е.message) || Т('Кварц пока не подключён')));
       });
   };
   return у;
+}
+
+/* ── ОКНО КВАРЦА ──
+   Кварц открывается внутри CubeWorld, на весь экран, а не в новой вкладке:
+   в приложениях (Android, Windows, Mac) и со значка на iPhone новая вкладка
+   выкидывала человека в браузер. Сверху тонкая полоса: «назад» и «открыть
+   отдельно» на случай, если внутри что-то не заработает. Кнопка «назад» на
+   Android и Esc на компьютере тоже закрывают окно.
+   Чтобы kvarc.net показывался внутри, на его сервере разрешено
+   frame-ancestors https://cube-world.space (файл .htaccess на Hostinger). */
+function окноКварца(куда) {
+  var было = document.getElementById('окно-кварца');
+  if (было) было.remove();
+
+  var о = document.createElement('div');
+  о.id = 'окно-кварца';
+  о.style.cssText = 'position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;'
+    + 'background:#050514;';
+  о.innerHTML =
+      '<div style="flex:0 0 auto;display:flex;align-items:center;gap:10px;'
+    +   'padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;'
+    +   'background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.08);color:#e6ecff">'
+    +   '<button class="кв-назад" style="font:inherit;font-weight:600;border:0;border-radius:10px;'
+    +     'padding:8px 14px;background:rgba(255,255,255,.08);color:inherit;cursor:pointer">← CubeWorld</button>'
+    +   '<b style="flex:1;text-align:center">Kvarc</b>'
+    +   '<a class="кв-отдельно" target="_blank" rel="noopener" title="' + CW.безопасно(Т('Открыть отдельно')) + '" '
+    +     'style="color:inherit;opacity:.7;text-decoration:none;padding:8px 10px;font-size:1.1rem">↗</a>'
+    + '</div>'
+    + '<iframe allow="clipboard-write; fullscreen" style="flex:1 1 auto;width:100%;border:0;background:#050514"></iframe>';
+  о.querySelector('iframe').src = куда;
+  о.querySelector('.кв-отдельно').href = куда;
+  document.body.appendChild(о);
+  document.documentElement.style.overflow = 'hidden';
+
+  function закрыть() {
+    if (!о.parentNode) return;
+    о.remove();
+    document.documentElement.style.overflow = '';
+    removeEventListener('popstate', наНазад);
+    removeEventListener('keydown', наEsc);
+  }
+  function наНазад() { закрыть(); }
+  function наEsc(е) { if (е.key === 'Escape') history.back(); }
+  /* Шаг в истории: системная «назад» закрывает окно, а не уводит со страницы. */
+  history.pushState({ кварц: 1 }, '');
+  addEventListener('popstate', наНазад);
+  addEventListener('keydown', наEsc);
+  о.querySelector('.кв-назад').onclick = function () { history.back(); };
 }
 
 /* После покупки экран должен сказать правду: подписка есть, награды
