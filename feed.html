@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261211-1089" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261211-1090" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261211-1089" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261211-1090" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261211-1089">
-<link rel="stylesheet" href="shared/style.css?v=20261211-1089">
-<link rel="stylesheet" href="shared/window.css?v=20261211-1089">
-<link rel="stylesheet" href="shared/account.css?v=20261211-1089">
-<script src="shared/theme.js?v=20261211-1089"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261211-1089">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261211-1090">
+<link rel="stylesheet" href="shared/style.css?v=20261211-1090">
+<link rel="stylesheet" href="shared/window.css?v=20261211-1090">
+<link rel="stylesheet" href="shared/account.css?v=20261211-1090">
+<script src="shared/theme.js?v=20261211-1090"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261211-1090">
 <!--
   ЛЕНТА.
 
@@ -507,6 +507,12 @@
   background:transparent; z-index:1;
 }
 .эф-слайд > .эфк-живое.идёт{ opacity:1; }
+/* v=1090 · обложка на смену окна: над видео, под плитками и шапкой. */
+.эф-кадр > .эф-обложка{
+  position:absolute; inset:0; width:100%; height:100%; z-index:2;
+  pointer-events:none; opacity:1; transition:opacity .35s ease;
+}
+.эф-кадр > .эф-обложка.уходит{ opacity:0; }
 .эф-слайд > .эфк-живое.поперёк{ object-fit:contain; background:#000; }
 /* Пока эфир в этот кадр не въехал, по нему видно, кто там: имя и
    метка поверх картинки, как на прежней карточке. */
@@ -938,20 +944,20 @@ html.эфир-в-ленте .вкладки{ visibility:hidden !important; }
 </head>
 <body>
 
-<script src="shared/api.js?v=20261211-1089"></script>
-<script src="shared/ui.js?v=20261211-1089"></script>
-<script src="shared/смайлы.js?v=20261211-1089"></script>
-<script src="shared/лица.js?v=20261211-1089"></script>
-<script src="shared/эфир.js?v=20261211-1089"></script>
-<script src="shared/icons.js?v=20261211-1089"></script>
-<script src="shared/window.js?v=20261211-1089"></script>
-<script src="shared/без-копий.js?v=20261211-1089"></script>
-<script src="shared/time.js?v=20261211-1089"></script>
-<script src="shared/auth.js?v=20261211-1089"></script>
-<script src="shared/lang.js?v=20261211-1089"></script>
-<script src="shared/account.js?v=20261211-1089"></script>
-<script src="shared/shell.js?v=20261211-1089"></script>
-<script src="shared/shelf.js?v=20261211-1089"></script>
+<script src="shared/api.js?v=20261211-1090"></script>
+<script src="shared/ui.js?v=20261211-1090"></script>
+<script src="shared/смайлы.js?v=20261211-1090"></script>
+<script src="shared/лица.js?v=20261211-1090"></script>
+<script src="shared/эфир.js?v=20261211-1090"></script>
+<script src="shared/icons.js?v=20261211-1090"></script>
+<script src="shared/window.js?v=20261211-1090"></script>
+<script src="shared/без-копий.js?v=20261211-1090"></script>
+<script src="shared/time.js?v=20261211-1090"></script>
+<script src="shared/auth.js?v=20261211-1090"></script>
+<script src="shared/lang.js?v=20261211-1090"></script>
+<script src="shared/account.js?v=20261211-1090"></script>
+<script src="shared/shell.js?v=20261211-1090"></script>
+<script src="shared/shelf.js?v=20261211-1090"></script>
 <script>
 'use strict';
 
@@ -1932,12 +1938,71 @@ function эфирПоказать(место, безСоседей) {
   [].slice.call(эфСлой.children).forEach(function (м) {
     if (м !== место) эфирМестоУбрать(м);
   });
+  эфирОбложкаПоставить(место);
   место.classList.remove('ждёт');
   эфСлой.classList.add('есть');
   полоса.classList.add('под-эфиром');
   эфирМенюЛенты(true);
   /* Окно стоит - теперь греем соседей. v=1003 */
   if (!безСоседей) эфирСоседиДержать(true);
+}
+
+/* ── ОБЛОЖКА НА СМЕНУ ОКНА. v=1090 ──
+   Анна: «поставить в стримы обложку на 1-2-3 секунды пока грузит, что
+   б точно не было рывка… кадр из стрима берётся как один под открытие».
+   До этой минуты под окном виден слайд ленты со своим видео. Окно
+   встаёт поверх - и первые мгновения его видео может дёрнуться, пока
+   картинка переходит со слайда в окно. Поэтому в миг подмены берём
+   тот кадр, что сейчас на слайде, и кладём его в окно поверх видео
+   неподвижной обложкой. Убираем плавно, когда видео окна уже само
+   отыграло полсекунды и прошло не меньше секунды; дольше трёх секунд
+   обложка не стоит никогда. Видео и связь здесь не трогаем - только
+   картинка поверх. */
+function эфирОбложкаПоставить(место) {
+  try {
+    var ч = ЭФИРВКАДРЕ && ЭФИРВКАДРЕ.ид && ЭФИРКАРТЫ[String(ЭФИРВКАДРЕ.ид)];
+    var куда = место && место.querySelector('.эф-кадр');
+    if (!ч || !куда || String(место.dataset.ид) !== String(ЭФИРВКАДРЕ.ид)) return;
+    var холст = document.createElement('canvas');
+    var в = ч.живое, к = ч.кадр, есть = false;
+    var ш = куда.clientWidth || window.innerWidth, выс = куда.clientHeight || window.innerHeight;
+    холст.width = Math.max(2, Math.round(ш)); холст.height = Math.max(2, Math.round(выс));
+    var К = холст.getContext('2d');
+    function положить(что, сш, св, вписать) {
+      if (!сш || !св) return false;
+      var доля = вписать ? Math.min(холст.width / сш, холст.height / св)
+                         : Math.max(холст.width / сш, холст.height / св);
+      var дш = сш * доля, дв = св * доля;
+      К.fillStyle = '#000'; К.fillRect(0, 0, холст.width, холст.height);
+      К.drawImage(что, (холст.width - дш) / 2, (холст.height - дв) / 2, дш, дв);
+      return true;
+    }
+    if (в && в.classList.contains('идёт') && в.videoWidth && в.readyState >= 2) {
+      есть = положить(в, в.videoWidth, в.videoHeight, в.classList.contains('поперёк'));
+    }
+    if (!есть && к && !к.hidden && к.complete && к.naturalWidth) {
+      есть = положить(к, к.naturalWidth, к.naturalHeight, false);
+    }
+    if (!есть) return;
+    холст.className = 'эф-обложка';
+    куда.appendChild(холст);
+    var начало = Date.now(), было = -1, отыграно = 0;
+    var часы = setInterval(function () {
+      var видео = куда.querySelector(':scope > video');
+      var прошло = Date.now() - начало;
+      if (видео && !видео.paused && видео.readyState >= 2) {
+        var т = видео.currentTime || 0;
+        if (было >= 0 && т > было) отыграно += Math.min(т - было, 0.2);
+        было = т;
+      }
+      if ((прошло >= 1000 && отыграно >= 0.5) || прошло >= 3000 || !холст.isConnected) {
+        clearInterval(часы);
+        холст.classList.add('уходит');
+        setTimeout(function () { try { холст.remove(); } catch (е) {} }, 400);
+        try { if (CW.эфирЛог) CW.эфирЛог('лента: обложка ушла через ' + (прошло / 1000).toFixed(2) + ' с, видео отыграло ' + отыграно.toFixed(2) + ' с'); } catch (е) {}
+      }
+    }, 100);
+  } catch (е) {}
 }
 
 /* ── СОСЕДИ НАГОТОВЕ. v=1003 ──
