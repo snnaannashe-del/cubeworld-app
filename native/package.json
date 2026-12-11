@@ -1,0 +1,21 @@
+{
+  "name": "cubeworld-native",
+  "private": true,
+  "version": "1.0.0",
+  "description": "CubeWorld как приложение: Android и iPhone (Capacitor)",
+  "type": "module",
+  "scripts": {
+    "www": "node scripts/www.mjs",
+    "site:android": "npm run www && cap sync android && cap open android",
+    "store:android": "npm run www && CW_STORE=1 cap sync android && cap open android",
+    "store:ios": "npm run www && CW_STORE=1 cap sync ios && cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/ios": "^9.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1"
+  }
+}
