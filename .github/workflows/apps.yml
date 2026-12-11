@@ -86,7 +86,9 @@ jobs:
         with: { name: '${{ matrix.name }}', path: '${{ matrix.out }}' }
 
   publish:
-    if: github.event_name != 'pull_request'
+    # Выкладываем то, что собралось: если очередь GitHub для Mac или Windows
+    # застряла, новый APK всё равно попадает на сайт, а старый .exe/.dmg остаётся.
+    if: always() && github.event_name != 'pull_request' && needs.android.result == 'success'
     needs: [android, desktop]
     runs-on: ubuntu-latest
     permissions:
@@ -99,8 +101,8 @@ jobs:
         run: |
           mkdir -p apps
           cp built/android/CubeWorld.apk apps/CubeWorld.apk
-          cp built/windows/*.exe apps/CubeWorld-Setup.exe
-          cp built/mac/*.dmg apps/CubeWorld.dmg
+          if ls built/windows/*.exe >/dev/null 2>&1; then cp built/windows/*.exe apps/CubeWorld-Setup.exe; else echo "Windows не собрался, оставляю старый .exe"; fi
+          if ls built/mac/*.dmg >/dev/null 2>&1; then cp built/mac/*.dmg apps/CubeWorld.dmg; else echo "Mac не собрался, оставляю старый .dmg"; fi
           ls -la apps
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
