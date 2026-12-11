@@ -71,7 +71,7 @@
 
      На localhost число берём живое: там правки идут поминутно, и ждать
      выкладки, чтобы увидеть свою же правку, незачем. */
-  CW.сборка = '20261211-1071';
+  CW.сборка = '20261211-1072';
 
   CW.версия = (function () {
     var х = окно.location.hostname || '';
@@ -112,6 +112,92 @@
       });
     }
   }
+
+  /* ── СВЕРКА СБОРКИ НА СТРАНИЦАХ БЕЗ ОБОЛОЧКИ. v=1072 ─────────────
+     Проверка 11.12: открыли /world в новой вкладке - пришла 1070, хотя
+     на сервере 1071, и так и осталась. Сверку сборки (сборка.json) и
+     весть слоя «страница устарела» слушает только оболочка
+     (shared/shell.js), а мир, вход, тарифы и касса её не грузят. Мир -
+     первая страница программы: значок на айфоне открывает именно его,
+     и новая сборка туда не доходила, пока человек не уйдёт в другой
+     раздел. Здесь та же сверка для страниц без оболочки; где оболочка
+     есть, работает её собственная (она ставит CW.сверкаСборки). */
+  (function () {
+    var СМЫЛИ = false;
+    function тихоЛи() {
+      try {
+        var д = окно.document;
+        if (д.hidden) return false;
+        var где = д.activeElement;
+        if (где && /^(input|textarea|select)$/i.test(где.tagName)) return false;
+        if (где && где.isContentEditable) return false;
+        var окна = д.querySelectorAll('.ок-подложка');
+        for (var и = 0; и < окна.length; и++) {
+          if (окна[и].getClientRects().length) return false;
+        }
+        if (окно.sessionStorage && окно.sessionStorage.getItem('cw_эфир')) return false;
+      } catch (е) {}
+      return true;
+    }
+    function смыть() {
+      if (СМЫЛИ) return;
+      СМЫЛИ = true;
+      var дела = [];
+      try {
+        if (окно.caches && окно.caches.keys) {
+          дела.push(окно.caches.keys().then(function (имена) {
+            return Promise.all(имена.map(function (имя) { return окно.caches.delete(имя); }));
+          }));
+        }
+      } catch (е) {}
+      try {
+        var св = окно.navigator && окно.navigator.serviceWorker;
+        if (св && св.getRegistrations) {
+          дела.push(св.getRegistrations().then(function (список) {
+            return Promise.all(список.map(function (р) { return р.unregister(); }));
+          }));
+        }
+      } catch (е) {}
+      Promise.all(дела).catch(function () {}).then(function () {
+        try { окно.location.reload(); } catch (е) {}
+      });
+    }
+    function сверить() {
+      if (CW.сверкаСборки || СМЫЛИ) return;
+      try {
+        if (!окно.fetch || окно.location.protocol === 'file:') return;
+        окно.fetch((CW.корень || '') + 'сборка.json', { cache: 'no-store', credentials: 'omit' })
+          .then(function (о) { return о && о.ok ? о.json() : null; })
+          .then(function (д) {
+            var свежая = д && д['сборка'];
+            if (!свежая || String(свежая) === String(CW.сборка)) return;
+            var ключ = 'cw_смыто_' + свежая;
+            try { if (окно.sessionStorage.getItem(ключ)) return; } catch (е) {}
+            if (!тихоЛи()) return;
+            try { окно.sessionStorage.setItem(ключ, '1'); } catch (е) {}
+            смыть();
+          })
+          .catch(function () {});
+      } catch (е) {}
+    }
+    try {
+      окно.addEventListener('load', function () { setTimeout(сверить, 3000); });
+      окно.document.addEventListener('visibilitychange', function () {
+        if (!окно.document.hidden) setTimeout(сверить, 600);
+      });
+      окно.addEventListener('pageshow', function (е) {
+        if (е && е.persisted) setTimeout(сверить, 600);
+      });
+      setInterval(сверить, 5 * 60 * 1000);
+      var слой = окно.navigator && окно.navigator.serviceWorker;
+      if (слой) {
+        слой.addEventListener('message', function (с) {
+          var д = (с && с.data) || {};
+          if (д.что === 'страница-устарела' && !CW.сверкаСборки) сверить();
+        });
+      }
+    } catch (е) {}
+  })();
 
   /* К своему адресу приписать «?v=…», чужой не трогать. */
   CW.свежий = function (путь) {
