@@ -10,15 +10,15 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261212-1098" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261212-1099" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261212-1098" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261212-1099" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261212-1098">
-<link rel="stylesheet" href="shared/style.css?v=20261212-1098">
-<script src="shared/theme.js?v=20261212-1098"></script>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261212-1099">
+<link rel="stylesheet" href="shared/style.css?v=20261212-1099">
+<script src="shared/theme.js?v=20261212-1099"></script>
 <!--
   КУЗНИЦА — служебная страница хозяина. Для всех остальных это просто
   окошко с полем «Код», и так задумано.
@@ -144,8 +144,8 @@ th{ color:var(--текст3); font-weight:600; }
 <body>
 <div class="об" id="об"></div>
 
-<script src="shared/api.js?v=20261212-1098"></script>
-<script src="shared/lang.js?v=20261212-1098"></script>
+<script src="shared/api.js?v=20261212-1099"></script>
+<script src="shared/lang.js?v=20261212-1099"></script>
 <script>
 'use strict';
 (function () {
@@ -450,9 +450,9 @@ th{ color:var(--текст3); font-weight:600; }
       + карта('<b>Последние пришедшие</b>'
           + (!(д['новые_люди'] || []).length
              ? '<div class="тихо">Пока никого.</div>'
-             : '<table><tr><th>UID</th><th>Имя</th><th>Тариф</th><th>Пришёл</th><th>Был в сети</th><th>CUBE</th></tr>'
+             : '<table><tr><th>№</th><th>UID</th><th>Имя</th><th>Тариф</th><th>Пришёл</th><th>Был в сети</th><th>CUBE</th></tr>'
                + д['новые_люди'].map(function (ч) {
-                   return '<tr><td>' + безопасно(ч['uid'] || '?') + '</td><td>' + безопасно(ч['имя'] || '—')
+                   return '<tr><td>' + ч['id'] + '</td><td>' + безопасно(ч['uid'] || '?') + '</td><td>' + безопасно(ч['имя'] || '—')
                      + (ч['ник'] ? '<br><span class="тихо">@' + безопасно(ч['ник']) + '</span>' : '')
                      + '</td><td class="тихо">' + безопасно(ч['ключ'] || '')
                      + '</td><td class="тихо">' + когда(ч['создан'])
@@ -855,10 +855,10 @@ th{ color:var(--текст3); font-weight:600; }
         .then(function (д) {
           var ряды = д['люди'] || [];
           if (!ряды.length) { где.innerHTML = '<div class="тихо">Никого не нашлось.</div>'; return; }
-          где.innerHTML = '<table><tr><th>UID</th><th>Имя</th><th>Тариф</th>'
+          где.innerHTML = '<table><tr><th>№</th><th>UID</th><th>Имя</th><th>Тариф</th>'
             + '<th>Состояние</th><th>Пришёл</th><th>Был в сети</th><th>CUBE</th><th></th></tr>'
             + ряды.map(function (ч) {
-                return '<tr><td>' + безопасно(ч['uid'] || '?') + '</td>'
+                return '<tr><td>' + ч['id'] + '</td><td>' + безопасно(ч['uid'] || '?') + '</td>'
                   + '<td>' + безопасно(ч['имя'] || '—')
                   + (ч['ник'] ? '<br><span class="тихо">@' + безопасно(ч['ник']) + '</span>' : '') + '</td>'
                   + '<td class="тихо">' + безопасно(ч['ключ'] || '') + '</td>'
@@ -1246,10 +1246,10 @@ th{ color:var(--текст3); font-weight:600; }
                        + '</td></tr>';
                    }).join('') + '</table>'))
         + карта('<b>Ключ человека</b>'
-            + '<div class="тихо">Оживить уснувший ключ или поднять тариф. Номер человека '
-            + 'виден в обзоре, в списке пришедших.</div>'
+            + '<div class="тихо">Оживить уснувший ключ или поднять тариф. UID и № человека '
+            + 'видны в обзоре, в списке пришедших.</div>'
             + '<div class="сетка" style="margin-top:10px">'
-            + '<div><label>Номер человека</label><input id="кч-ид" inputmode="numeric"></div>'
+            + '<div><label>UID или № человека</label><input id="кч-ид" inputmode="numeric" placeholder="00004163662 или 3"></div>'
             + '<div><label>Тариф</label><input id="кч-тариф" placeholder="silver / gold"></div>'
             + '</div>'
             + '<div class="ряд" style="margin-top:12px">'
@@ -1297,7 +1297,7 @@ th{ color:var(--текст3); font-weight:600; }
           var ид = (document.getElementById('кч-ид').value || '').trim();
           if (!ид) return;
           ключИтог('работаю…', 'тихо');
-          спрос('/admin/keys/' + encodeURIComponent(ид) + '/revive', { способ: 'POST' })
+          номерПо(ид).then(function (н) { return спрос('/admin/keys/' + н + '/revive', { способ: 'POST' }); })
             .then(function (о) { ключИтог(о['ок'] ? 'ключ оживлён' : 'такого спящего ключа нет',
                                           о['ок'] ? 'добро' : 'беда'); })
             .catch(function (е) { ключИтог((е && е.message) || 'не вышло', 'беда'); });
@@ -1307,8 +1307,8 @@ th{ color:var(--текст3); font-weight:600; }
           var т = (document.getElementById('кч-тариф').value || 'premium').trim();
           if (!ид) return;
           ключИтог('работаю…', 'тихо');
-          спрос('/admin/upgrade', { способ: 'POST',
-                                    тело: { user_id: Number(ид), to_type: т } })
+          номерПо(ид).then(function (н) { return спрос('/admin/upgrade', { способ: 'POST',
+                                    тело: { user_id: н, to_type: т } }); })
             // v=913 · пишем то, что сервер реально включил, и до какого числа (136)
             .then(function (о) { ключИтог(о && о.plan
                 ? 'тариф ' + о.plan + ' до ' + String(о.expires_at || '').slice(0, 10)
@@ -1323,7 +1323,7 @@ th{ color:var(--текст3); font-weight:600; }
      Любая странность сама выключает тумблер и пишет в телеграм. */
   function картаАвтовывод(а) {
     var пр = а['limits'] || {};
-    var сост = !а['ready'] ? '<span class="беда">не настроен на сервере</span>'
+    var сост = !а['ready'] ? '<span class="тихо">пока не подключён</span>'
              : а['on'] ? '<span class="добро">включён</span>'
              : '<span class="тихо">выключен</span>';
     var журнал = (а['log'] || []).slice(0, 10);
@@ -1337,8 +1337,11 @@ th{ color:var(--текст3); font-weight:600; }
       + (пр['only_deposited'] ? ', выводит не больше, чем сам внёс' : '')
       + ', заявке не меньше ' + (пр['delay_min'] || 0) + ' мин. Остальное — руками.</div>'
       + (а['missing'] && а['missing'].length
-         ? '<div class="беда" style="margin-top:6px">На сервере не заведено: '
-           + безопасно(а['missing'].join(', ')) + '</div>' : '')
+         /* v=1099 · это не ошибка, а не сделанная настройка: пока её нет,
+            все выплаты идут руками, и ничего не сломано. Поэтому спокойно. */
+         ? '<div class="тихо" style="margin-top:6px">Это не ошибка: пока автовывод не подключён, '
+           + 'все выплаты делаются руками, как раньше. Чтобы включить, добавь в настройки '
+           + 'сервера на Render: ' + безопасно(а['missing'].join(', ')) + '</div>' : '')
       + '<div class="тихо" style="margin-top:6px">За сутки ушло сами: $' + деньги(а['day_used_usd'])
       + (а['why'] ? ' · последнее: ' + безопасно(а['why']) + ' ' + когда(а['when']) : '') + '</div>'
       + '<div class="ряд" style="margin-top:10px">'
@@ -1358,6 +1361,22 @@ th{ color:var(--текст3); font-weight:600; }
                  + '<td class="тихо">' + когда(л['created_at']) + '</td></tr>';
              }).join('') + '</table>'
          : ''));
+  }
+
+  /* v=1099 · человек знает себя по UID, а сервер ждёт № в базе.
+     Короткое число считаем №, длинное — UID; ищем через тот же поиск,
+     что и в «Человеке», вместе с закрытыми. */
+  function номерПо(ввод) {
+    ввод = String(ввод || '').trim();
+    return спрос('/admin/users?limit=5&closed=1&q=' + encodeURIComponent(ввод)).then(function (д) {
+      var ч = (д['люди'] || []).filter(function (ч) {
+        return String(ч['uid']) === ввод || String(ч['id']) === ввод;
+      });
+      var по_uid = ч.filter(function (х) { return String(х['uid']) === ввод; })[0];
+      var найден = по_uid || ч[0];
+      if (!найден) throw new Error('Нет человека с таким UID или №');
+      return Number(найден['id']);
+    });
   }
 
   function ключИтог(текст, вид) {
