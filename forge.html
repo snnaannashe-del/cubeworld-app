@@ -10,15 +10,15 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261212-1099" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261212-1100" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261212-1099" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261212-1100" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261212-1099">
-<link rel="stylesheet" href="shared/style.css?v=20261212-1099">
-<script src="shared/theme.js?v=20261212-1099"></script>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261212-1100">
+<link rel="stylesheet" href="shared/style.css?v=20261212-1100">
+<script src="shared/theme.js?v=20261212-1100"></script>
 <!--
   КУЗНИЦА — служебная страница хозяина. Для всех остальных это просто
   окошко с полем «Код», и так задумано.
@@ -144,8 +144,8 @@ th{ color:var(--текст3); font-weight:600; }
 <body>
 <div class="об" id="об"></div>
 
-<script src="shared/api.js?v=20261212-1099"></script>
-<script src="shared/lang.js?v=20261212-1099"></script>
+<script src="shared/api.js?v=20261212-1100"></script>
+<script src="shared/lang.js?v=20261212-1100"></script>
 <script>
 'use strict';
 (function () {
@@ -377,6 +377,15 @@ th{ color:var(--текст3); font-weight:600; }
     if (к['закрыт']) ч.push('закрыт');
     return безопасно(ч.join(' · '));
   }
+  /* v=1100 · «Всего было: 10 · закрыто: 1 · сейчас: 9». № идёт по базе,
+     и без этой строки кажется, что человек потерялся. */
+  function строкаСчёта(с) {
+    if (!с || с['всего'] == null) return '';
+    return '<div class="тихо" style="margin:4px 0 8px">Всего было: ' + с['всего']
+      + ' · закрыто: ' + (с['закрыто'] || 0)
+      + (с['уснуло'] ? ' · уснуло: ' + с['уснуло'] : '')
+      + ' · сейчас: <b>' + с['сейчас'] + '</b> (как на главной)</div>';
+  }
   function когда(т) { return безопасно(String(т || '').replace('T', ' ').slice(0, 16)); }
 
   /* ══════════════════════════════════════════════════════════════
@@ -447,7 +456,7 @@ th{ color:var(--текст3); font-weight:600; }
           + плитка(се['соединений'] || 0, 'живых соединений')
           + '</div><div class="тихо" style="margin-top:8px">Время сервера: '
           + когда(се['время']) + ' UTC</div>')
-      + карта('<b>Последние пришедшие</b>'
+      + карта('<b>Последние пришедшие</b>' + строкаСчёта(д['люди_счёт'])
           + (!(д['новые_люди'] || []).length
              ? '<div class="тихо">Пока никого.</div>'
              : '<table><tr><th>№</th><th>UID</th><th>Имя</th><th>Тариф</th><th>Пришёл</th><th>Был в сети</th><th>CUBE</th></tr>'
@@ -855,7 +864,7 @@ th{ color:var(--текст3); font-weight:600; }
         .then(function (д) {
           var ряды = д['люди'] || [];
           if (!ряды.length) { где.innerHTML = '<div class="тихо">Никого не нашлось.</div>'; return; }
-          где.innerHTML = '<table><tr><th>№</th><th>UID</th><th>Имя</th><th>Тариф</th>'
+          где.innerHTML = строкаСчёта(д['счёт']) + '<table><tr><th>№</th><th>UID</th><th>Имя</th><th>Тариф</th>'
             + '<th>Состояние</th><th>Пришёл</th><th>Был в сети</th><th>CUBE</th><th></th></tr>'
             + ряды.map(function (ч) {
                 return '<tr><td>' + ч['id'] + '</td><td>' + безопасно(ч['uid'] || '?') + '</td>'
