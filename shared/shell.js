@@ -355,6 +355,9 @@
       if (окно.caches && окно.caches.keys) {
         дела.push(окно.caches.keys().then(function (имена) {
           return Promise.all(имена.map(function (имя) {
+            /* v=1110 · Склад файлов с метками (cw-файлы) не трогаем:
+               метка меняется вместе с содержимым, старым он быть не может. */
+            if (имя === 'cw-файлы') return null;
             return окно.caches.delete(имя);
           }));
         }));
