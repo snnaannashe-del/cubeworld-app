@@ -10,15 +10,15 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261212-1091" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261212-1092" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261212-1091" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261212-1092" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261212-1091">
-<link rel="stylesheet" href="shared/style.css?v=20261212-1091">
-<script src="shared/theme.js?v=20261212-1091"></script>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261212-1092">
+<link rel="stylesheet" href="shared/style.css?v=20261212-1092">
+<script src="shared/theme.js?v=20261212-1092"></script>
 <!--
   КУЗНИЦА — служебная страница хозяина. Для всех остальных это просто
   окошко с полем «Код», и так задумано.
@@ -144,8 +144,8 @@ th{ color:var(--текст3); font-weight:600; }
 <body>
 <div class="об" id="об"></div>
 
-<script src="shared/api.js?v=20261212-1091"></script>
-<script src="shared/lang.js?v=20261212-1091"></script>
+<script src="shared/api.js?v=20261212-1092"></script>
+<script src="shared/lang.js?v=20261212-1092"></script>
 <script>
 'use strict';
 (function () {
@@ -1046,12 +1046,16 @@ th{ color:var(--текст3); font-weight:600; }
      Эта вкладка существует, чтобы эту разницу было видно глазами.
      ══════════════════════════════════════════════════════════════ */
   function вкладкаКазна(п) {
-    Promise.all([спрос('/admin/treasury'), спрос('/admin/payouts?status=open')])
+    /* v=1092 · автовывод: старый сервер этого адреса не знает — тогда без карточки. */
+    Promise.all([спрос('/admin/treasury'), спрос('/admin/payouts?status=open'),
+                 спрос('/admin/autopayout').catch(function () { return null; })])
       .then(function (оба) {
         var к = (оба[0] || {})['treasury'] || {};
         var очередь = (оба[1] || {})['payouts'] || [];
+        var ав = оба[2];
         п.innerHTML =
-          карта('<b>Касса</b>'
+          (ав ? картаАвтовывод(ав) : '')
+        + карта('<b>Касса</b>'
             + '<div class="тихо">CUBE на счетах людей это обязательство площадки, '
             + 'а не её деньги. Забирать можно только то, что осталось сверх них.</div>'
             + '<div class="сетка" style="margin-top:12px">'
@@ -1066,9 +1070,8 @@ th{ color:var(--текст3); font-weight:600; }
             + деньги(к['cube_usd']) + ' · платёжный провайдер: '
             + (к['provider_ready'] ? 'настроен' : 'не настроен') + '</div>')
         + карта('<b>Очередь выплат людям</b>'
-            + '<div class="тихо">Деньги отправляет человек руками в кабинете провайдера, '
-            + 'потом отмечает заявку здесь. Программа денег не отправляет и ключей '
-            + 'провайдера не знает.</div>'
+            + '<div class="тихо">Мелкие обычные заявки уходят сами, если автовывод включён. '
+            + 'Остальные — руками в кабинете NOWPayments, потом отметка здесь.</div>'
             + (!очередь.length
                ? '<div class="тихо" style="margin-top:8px">Пока ни одной.</div>'
                : '<table style="margin-top:8px"><tr><th>№</th><th>Кто</th><th>CUBE</th>'
@@ -1079,7 +1082,10 @@ th{ color:var(--текст3); font-weight:600; }
                        + '<td>' + деньги(з['cube_amount']) + '</td>'
                        + '<td>' + безопасно((з['coin'] || '') + ' ' + (з['network'] || з['net'] || ''))
                        /* v=912 · Адрес выплаты в заявке лежит в payout_address, поля address нет. */
-                       + '<br><span class="тихо">' + безопасно(з['payout_address'] || з['address'] || '') + '</span></td>'
+                       + '<br><span class="тихо">' + безопасно(з['payout_address'] || з['address'] || '') + '</span>'
+                       /* v=1092 · почему заявка ждёт рук, или что её везёт автомат */
+                       + (з['note'] ? '<br><span class="тихо">' + безопасно(з['note']) + '</span>' : '')
+                       + '</td>'
                        /* v=915 · «Беру в работу» перед отправкой: после него человек
                           уже не отменит заявку и не получит CUBE обратно. */
                        + '<td>' + (з['status'] === 'paying'
@@ -1100,6 +1106,34 @@ th{ color:var(--текст3); font-weight:600; }
             + '<button id="кч-оживить">Оживить ключ</button>'
             + '<button id="кч-поднять">Поднять тариф</button>'
             + '<span class="тихо" id="кч-итог"></span></div>');
+
+        var ак = document.getElementById('ав-тумблер');
+        if (ак) ак.onclick = function () {
+          var вкл = ак.getAttribute('data-вкл') === '1';
+          var дальше = function () {
+            ак.disabled = true;
+            спрос('/admin/autopayout/switch', { способ: 'POST', тело: { secret: КЛЮЧ, on: !вкл } })
+              .then(function () { открыть('казна'); })
+              .catch(function (е) { ак.disabled = false; alert((е && е.message) || 'Не вышло'); });
+          };
+          if (вкл) дальше(); else подтвердить(ак, дальше, 'Точно включить?');
+        };
+        var ап = document.getElementById('ав-проверка');
+        if (ап) ап.onclick = function () {
+          var и = document.getElementById('ав-итог');
+          и.className = 'тихо'; и.textContent = 'проверяю…';
+          спрос('/admin/autopayout/test', { способ: 'POST', тело: { secret: КЛЮЧ } })
+            .then(function (о) {
+              var б = о['balance'] || {};
+              var есть = Object.keys(б).filter(function (к) { return б[к] > 0; })
+                .map(function (к) { return к + ' ' + б[к]; }).join(', ');
+              и.className = о['ok'] ? 'добро' : 'беда';
+              и.textContent = (о['ok'] ? 'NOWPayments пустил. Баланс: ' + (есть || 'пусто')
+                                        : 'Не пустил: ' + (о['error'] || 'нет ответа'))
+                + (о['server_ip'] ? ' · IP сервера сейчас: ' + о['server_ip'] : '');
+            })
+            .catch(function (е) { и.className = 'беда'; и.textContent = (е && е.message) || 'не вышло'; });
+        };
 
         кнопки(п, 'беру',  function (ид) { выплата(ид, 'take'); });
         кнопки(п, 'ушло',  function (ид, б) {
@@ -1133,6 +1167,47 @@ th{ color:var(--текст3); font-weight:600; }
         };
       })
       .catch(function (е) { сорвалось(п, е); });
+  }
+
+  /* v=1092 · АВТОВЫВОД. Мелкие обычные заявки уходят в NOWPayments сами.
+     Любая странность сама выключает тумблер и пишет в телеграм. */
+  function картаАвтовывод(а) {
+    var пр = а['limits'] || {};
+    var сост = !а['ready'] ? '<span class="беда">не настроен на сервере</span>'
+             : а['on'] ? '<span class="добро">включён</span>'
+             : '<span class="тихо">выключен</span>';
+    var журнал = (а['log'] || []).slice(0, 10);
+    var слова = { sending: 'отправляется', created: 'создана', sent: 'в пути', done: 'ушла',
+                  failed: 'не прошла', unknown: 'неясно — проверь', unverified: 'не подтверждена',
+                  reverted: 'вернули в руки', 'closed-by-hand': 'закрыта руками' };
+    return карта('<b>Автовывод</b> · ' + сост
+      + '<div class="тихо">Сам отправляет заявку, только если: до $' + деньги(пр['max_usd'])
+      + ' за раз, всего до $' + деньги(пр['day_usd']) + ' в сутки, одному человеку '
+      + 'не больше одной автовыплаты в сутки, аккаунту не меньше ' + (пр['min_account_days'] || 0) + ' дн.'
+      + (пр['only_deposited'] ? ', выводит не больше, чем сам внёс' : '')
+      + ', заявке не меньше ' + (пр['delay_min'] || 0) + ' мин. Остальное — руками.</div>'
+      + (а['missing'] && а['missing'].length
+         ? '<div class="беда" style="margin-top:6px">На сервере не заведено: '
+           + безопасно(а['missing'].join(', ')) + '</div>' : '')
+      + '<div class="тихо" style="margin-top:6px">За сутки ушло сами: $' + деньги(а['day_used_usd'])
+      + (а['why'] ? ' · последнее: ' + безопасно(а['why']) + ' ' + когда(а['when']) : '') + '</div>'
+      + '<div class="ряд" style="margin-top:10px">'
+      + (а['ready'] || а['on']
+         ? '<button id="ав-тумблер" data-вкл="' + (а['on'] ? '1' : '0') + '" class="'
+           + (а['on'] ? 'опасная' : '') + '">' + (а['on'] ? 'Выключить' : 'Включить') + '</button>'
+         : '')
+      + '<button class="мелкая" id="ав-проверка">Проверить связь</button>'
+      + '<span class="тихо" id="ав-итог"></span></div>'
+      + (журнал.length
+         ? '<table style="margin-top:8px"><tr><th>Заявка</th><th>$</th><th>Сколько</th><th>Что</th><th>Когда</th></tr>'
+           + журнал.map(function (л) {
+               return '<tr><td>' + л['swap_id'] + '</td><td>' + деньги(л['usd']) + '</td>'
+                 + '<td>' + безопасно((л['amount'] || '') + ' ' + (л['currency'] || '')) + '</td>'
+                 + '<td>' + безопасно(слова[л['state']] || л['state'] || '')
+                 + (л['note'] ? '<br><span class="тихо">' + безопасно(л['note']) + '</span>' : '') + '</td>'
+                 + '<td class="тихо">' + когда(л['created_at']) + '</td></tr>';
+             }).join('') + '</table>'
+         : ''));
   }
 
   function ключИтог(текст, вид) {
