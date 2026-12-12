@@ -426,20 +426,20 @@ CW.модаль('live', function (данные) {
   function делаОтметить() {
     if (!CW.игра || !CW.игра.режимы) return;
     var режимы = CW.игра.режимы();
+    /* 1107 · Обводка стоит на выбранном движении, а не мигает и гаснет:
+       то же, что в «Танцах с кубами» (см. CW.игра.выбрано). */
+    var выбрано = CW.игра.выбрано ? CW.игра.выбрано() : null;
     [].slice.call(М.тело.querySelectorAll('.эф-дело')).forEach(function (б) {
-      б.classList.toggle('горит', режимы.indexOf(б.dataset.к) >= 0);
+      var к = б.dataset.к;
+      б.classList.toggle('горит', режимы.indexOf(к) >= 0 || к === выбрано);
     });
   }
 
   function делаВспыхнуть(б) {
+    /* 1107 · Только короткий отклик пальцу: выбранное и так горит. */
     clearTimeout(ДЕЛАВСПЫШКА);
-    [].slice.call(М.тело.querySelectorAll('.эф-дело.мигнула'))
-      .forEach(function (х) { х.classList.remove('мигнула'); });
-    if (б.classList.contains('горит')) return;
     б.classList.add('мигнула');
-    /* Почти секунда вместо полусекунды: Анна не успевала увидеть
-       обводку и думала, что кнопка не нажалась. v=768. */
-    ДЕЛАВСПЫШКА = setTimeout(function () { б.classList.remove('мигнула'); }, 900);
+    ДЕЛАВСПЫШКА = setTimeout(function () { б.classList.remove('мигнула'); }, 250);
   }
 
   /* ── ПЛЕЕР ──
