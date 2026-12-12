@@ -3920,7 +3920,7 @@ html[data-камера="да"] .эф-полка{
     padding:calc(152px + env(safe-area-inset-top)) 8px 34vh;
   }
   .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-крупно > .эф-крупно-крест{
-    top:calc(158px + env(safe-area-inset-top)); inset-inline-end:14px;
+    top:calc(100px + env(safe-area-inset-top)); inset-inline-end:14px;
   }
   /* «Закончить эфир» на телефоне - красный кругляш со знаком: слова
      рядом с тремя другими кнопками не умещаются, а само действие
@@ -4150,7 +4150,7 @@ html[data-камера="да"] .эф-полка{
     padding:calc(152px + env(safe-area-inset-top)) 8px 34vh;
   }
   .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-крупно > .эф-крупно-крест{
-    top:calc(158px + env(safe-area-inset-top)); inset-inline-end:14px;
+    top:calc(100px + env(safe-area-inset-top)); inset-inline-end:14px;
   }
   .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-кончить{
     width:30px; height:30px; flex:0 0 30px; padding:0;
@@ -7417,7 +7417,10 @@ html[data-движение="нет"] .кр-квадрат .кр-куб{ animatio
 .эф-кадр.крупно-ведущий > .эф-гости{ visibility:hidden; }
 .эф-кадр.крупно-ведущий > .эф-крупно{ background:transparent; justify-content:flex-end; }
 .эф-кадр.крупно-ведущий > .эф-крупно > .эф-крупно-место{ visibility:hidden; }
-/* Крестик крупного кадра - в правом верхнем углу (Анна, v=1089). */
+/* Крестик крупного кадра - в правом верхнем углу (Анна, v=1089). Строки
+   с именем под крупным кадром нет (v=1094, Анна: «имя и так есть на
+   плитке»). */
+.эф-крупно-низ{ display:none !important; }
 .эф-крупно > .эф-крупно-крест{
   position:absolute; top:10px; inset-inline-end:10px; z-index:2;
   width:34px; height:34px; background:rgba(8,10,18,.6);
