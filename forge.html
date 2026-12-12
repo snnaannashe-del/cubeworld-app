@@ -10,15 +10,15 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261211-1090" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261212-1091" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261211-1090" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261212-1091" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261211-1090">
-<link rel="stylesheet" href="shared/style.css?v=20261211-1090">
-<script src="shared/theme.js?v=20261211-1090"></script>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261212-1091">
+<link rel="stylesheet" href="shared/style.css?v=20261212-1091">
+<script src="shared/theme.js?v=20261212-1091"></script>
 <!--
   КУЗНИЦА — служебная страница хозяина. Для всех остальных это просто
   окошко с полем «Код», и так задумано.
@@ -144,8 +144,8 @@ th{ color:var(--текст3); font-weight:600; }
 <body>
 <div class="об" id="об"></div>
 
-<script src="shared/api.js?v=20261211-1090"></script>
-<script src="shared/lang.js?v=20261211-1090"></script>
+<script src="shared/api.js?v=20261212-1091"></script>
+<script src="shared/lang.js?v=20261212-1091"></script>
 <script>
 'use strict';
 (function () {
@@ -163,10 +163,23 @@ th{ color:var(--текст3); font-weight:600; }
      403 означает, что пароль перестал подходить (сменили на сервере).
      Тогда забываем его и возвращаем дверь: показывать пустые экраны с
      ошибками в каждой карте хуже, чем честно попросить код заново. */
+  /* v=1091 · КАЖДЫЙ ОТВЕТ ЗДЕСЬ ДОЛЖЕН БЫТЬ СВЕЖИМ.
+     Cloudflare перед сервером держит у себя ответы на GET (правило
+     «кэшировать всё»), а ключ кэша — один адрес, без пароля в
+     заголовке. Вышло так: «Закрыть» на сервере срабатывало, а список
+     людей приходил из кэша прежний, и человек оставался «открыт».
+     Поймано Анной 12.12. Поэтому к каждому GET добавляем метку времени
+     (адрес каждый раз новый, кэшу нечего отдать) и просим браузер не
+     брать из своего кэша. Сервер со своей стороны шлёт no-store. */
+  function свежий(путь) {
+    return путь + (путь.indexOf('?') < 0 ? '?' : '&') + '_=' + Date.now();
+  }
+
   function спрос(путь, как) {
     как = как || {};
-    var н = { method: как.способ || 'GET',
+    var н = { method: как.способ || 'GET', cache: 'no-store',
               headers: { 'X-Admin-Secret': КЛЮЧ } };
+    if (н.method === 'GET') путь = свежий(путь);
     if (как.тело) {
       н.headers['Content-Type'] = 'application/json';
       н.body = JSON.stringify(как.тело);
@@ -229,7 +242,7 @@ th{ color:var(--текст3); font-weight:600; }
          кто ввёл что угодно, на секунду видел настоящее содержимое: оно
          рисовалось сразу, а отказ приходил потом. Так маскировка не
          стоила бы ничего. */
-      fetch(CW.адрес + '/admin/reserve', { headers: { 'X-Admin-Secret': код } })
+      fetch(CW.адрес + свежий('/admin/reserve'), { cache: 'no-store', headers: { 'X-Admin-Secret': код } })
         .then(function (о) {
           if (о.status === 403) { беда('Такого кода нет.'); return false; }
           if (!о.ok) { беда('Не сейчас, попробуй позже.'); return false; }
@@ -720,7 +733,7 @@ th{ color:var(--текст3); font-weight:600; }
       + 'за ним. Закрытый теряет ключ, все выданные пропуска и связь сразу.</div>'
       + '<div class="сетка" style="margin-top:10px">'
       + '<div><label>Номер или имя</label><input id="л-кто" placeholder="12 или Аня"></div>'
-      + '<div><label>Повод</label><input id="л-повод" placeholder="спам в ленте"></div>'
+      + '<div><label>Повод (можно не писать)</label><input id="л-повод" placeholder="например: спам в ленте"></div>'
       + '</div>'
       + '<div class="ряд" style="margin-top:12px">'
       + '<button id="л-найти">Найти</button>'
@@ -772,7 +785,9 @@ th{ color:var(--текст3); font-weight:600; }
     function дверь_человеку(ид, что, б) {
       var итог = document.getElementById('л-итог');
       итог.className = 'тихо'; итог.textContent = 'минуту…';
-      if (б) б.disabled = true;
+      /* Ответ пишем и в саму кнопку: строка итога стоит наверху у
+         «Найти», и при длинном списке её просто не видно. */
+      if (б) { б.disabled = true; б.textContent = 'минуту…'; }
       var повод = (document.getElementById('л-повод').value || '').trim();
       спрос('/admin/users/' + ид + '/' + что,
             { способ: 'POST', тело: (что === 'block' ? { reason: повод } : {}) })
@@ -787,7 +802,11 @@ th{ color:var(--текст3); font-weight:600; }
         .catch(function (е) {
           итог.className = 'беда';
           итог.textContent = (е && е.message) || 'не вышло';
-          if (б) б.disabled = false;
+          if (б) {
+            б.disabled = false;
+            б.removeAttribute('data-ждёт');
+            б.textContent = 'Не вышло: ' + ((е && е.message) || 'ошибка');
+          }
         });
     }
   }
@@ -1083,8 +1102,12 @@ th{ color:var(--текст3); font-weight:600; }
             + '<span class="тихо" id="кч-итог"></span></div>');
 
         кнопки(п, 'беру',  function (ид) { выплата(ид, 'take'); });
-        кнопки(п, 'ушло',  function (ид) { выплата(ид, 'sent'); });
-        кнопки(п, 'назад', function (ид) { выплата(ид, 'refund'); });
+        кнопки(п, 'ушло',  function (ид, б) {
+          подтвердить(б, function () { выплата(ид, 'sent'); }, 'Точно отправлено?');
+        });
+        кнопки(п, 'назад', function (ид, б) {
+          подтвердить(б, function () { выплата(ид, 'refund'); }, 'Точно вернуть?');
+        });
 
         document.getElementById('кч-оживить').onclick = function () {
           var ид = (document.getElementById('кч-ид').value || '').trim();
@@ -1177,8 +1200,13 @@ th{ color:var(--текст3); font-weight:600; }
                     + '<button class="мелкая опасная" data-рназад="' + з['id'] + '">Вернуть</button>'
                   : '') + '</td></tr>';
           }).join('') + '</table>');
-    кнопки(заявки, 'рушло',  function (ид) { закрытьЗаявку(ид, 'sent'); });
-    кнопки(заявки, 'рназад', function (ид) { закрытьЗаявку(ид, 'refund'); });
+    /* v=1091 · деньги: двойное нажатие, как у остальных опасных кнопок. */
+    кнопки(заявки, 'рушло',  function (ид, б) {
+      подтвердить(б, function () { закрытьЗаявку(ид, 'sent'); }, 'Точно отправлено?');
+    });
+    кнопки(заявки, 'рназад', function (ид, б) {
+      подтвердить(б, function () { закрытьЗаявку(ид, 'refund'); }, 'Точно вернуть?');
+    });
 
     document.getElementById('обложки').innerHTML = '<b>Обложки старым роликам</b>'
       + '<div class="тихо" style="margin:6px 0 10px">Записи без обложки лента'
@@ -1260,8 +1288,16 @@ th{ color:var(--текст3); font-weight:600; }
     fetch(CW.адрес + '/admin/reserve/payouts/' + ид + '/' + что, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ secret: КЛЮЧ })
-    }).then(function () { открыть('резерв'); })
-      .catch(function () { открыть('резерв'); });
+    }).then(function (о) {
+        /* v=1091 · прежде ответ не читали вовсе: «заявка уже закрыта»
+           или отказ сервера выглядели так же, как успех. */
+        if (о.ok) { открыть('резерв'); return; }
+        return о.json().catch(function () { return {}; }).then(function (д) {
+          alert(d_повод(д && д.detail) || ('Не вышло: сервер ответил ' + о.status));
+          открыть('резерв');
+        });
+      })
+      .catch(function () { alert('Сервер не ответил.'); открыть('резерв'); });
   }
 })();
 </script>
