@@ -10,15 +10,15 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261212-1094" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261212-1095" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261212-1094" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261212-1095" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261212-1094">
-<link rel="stylesheet" href="shared/style.css?v=20261212-1094">
-<script src="shared/theme.js?v=20261212-1094"></script>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261212-1095">
+<link rel="stylesheet" href="shared/style.css?v=20261212-1095">
+<script src="shared/theme.js?v=20261212-1095"></script>
 <!--
   КУЗНИЦА — служебная страница хозяина. Для всех остальных это просто
   окошко с полем «Код», и так задумано.
@@ -144,8 +144,8 @@ th{ color:var(--текст3); font-weight:600; }
 <body>
 <div class="об" id="об"></div>
 
-<script src="shared/api.js?v=20261212-1094"></script>
-<script src="shared/lang.js?v=20261212-1094"></script>
+<script src="shared/api.js?v=20261212-1095"></script>
+<script src="shared/lang.js?v=20261212-1095"></script>
 <script>
 'use strict';
 (function () {
@@ -691,24 +691,62 @@ th{ color:var(--текст3); font-weight:600; }
       var с = д['свежее'] || {};
       var виды = document.getElementById('у-виды');
       if (виды) виды.textContent = 'Виды: ' + (д['виды'] || []).join(', ');
-      document.getElementById('свежее').innerHTML = '<b>Последнее на площадке</b>'
-        + '<div class="тихо">Смотрим сами, не дожидаясь жалобы.</div>'
-        + таблицаСвежего('Кубы', 'куб', с['кубы'] || [], function (р) {
-            return [безопасно(р['name'] || ''), безопасно(р['description'] || '')];
-          })
-        + таблицаСвежего('Записи', 'запись', с['записи'] || [], function (р) {
-            return [безопасно(р['title'] || р['content'] || ''),
-                    безопасно(р['display_name'] || '')];
-          })
-        + таблицаСвежего('Истории', 'история', с['истории'] || [], function (р) {
-            return [безопасно(р['caption'] || ''), ''];
-          });
-      кнопки(document.getElementById('свежее'), 'убрать2', function (что, б) {
-        подтвердить(б, function () {
-          var ч = что.split(':');
-          убрать(ч[0], ч[1], null, б);
+      var кто = function (р) {
+        var и = р['автор'] || р['display_name'] || '';
+        var н = (р['user_id'] != null ? р['user_id'] : р['owner_id']);
+        return безопасно(и ? (и + (н != null ? ' · №' + н : '')) : (н != null ? '№' + н : ''));
+      };
+      var мелко = function (т) { return '<br><span class="тихо">' + т + '</span>'; };
+      var ГРУППЫ = с['группы'] || [];
+      var рисоватьСвежее = function () {
+        document.getElementById('свежее').innerHTML = '<b>Последнее на площадке</b>'
+          + '<div class="тихо">Смотрим сами, не дожидаясь жалобы.</div>'
+          + таблицаГрупп(ГРУППЫ)
+          + таблицаСвежего('Кубы', 'куб', с['кубы'] || [], function (р) {
+              return [безопасно(String(р['name'] || '').slice(0, 60)) + мелко(безопасно(String(р['description'] || '').slice(0, 90))
+                        + (р['is_active'] === 0 || р['is_active'] === false ? ' · погас' : '')),
+                      кто(р)];
+            })
+          + таблицаСвежего('Записи', 'запись', с['записи'] || [], function (р) {
+              return [безопасно(String(р['title'] || р['content'] || '').slice(0, 90)), кто(р)];
+            })
+          + таблицаСвежего('Истории', 'история', с['истории'] || [], function (р) {
+              return [безопасно(String(р['caption'] || '').slice(0, 90)) || '<span class="тихо">без подписи</span>', кто(р)];
+            })
+          + таблицаСвежего('Товары (витрина)', 'витрина', с['витрина'] || [], function (р) {
+              return [безопасно(String(р['title'] || '').slice(0, 80)) + мелко(деньги(р['price']) + ' '
+                        + безопасно(р['currency'] || 'CUBE') + ' · ' + безопасно(р['status'] || '')
+                        + ' · осталось ' + (р['qty'] == null ? '?' : р['qty'])
+                        + ' · смотрели ' + (р['views'] || 0)),
+                      кто(р)];
+            })
+          + таблицаСвежего('Цифровые товары', 'товар', с['товары'] || [], function (р) {
+              return [безопасно(String(р['title'] || '').slice(0, 80)) + мелко(деньги(р['price']) + ' CUBE · '
+                        + безопасно(р['category'] || '') + ' · ' + безопасно(р['status'] || '')
+                        + ' · продаж ' + (р['sales'] || 0)
+                        + (р['updated_at'] ? ' · менялся ' + когда(р['updated_at']) : '')),
+                      кто(р)];
+            })
+          + таблицаСвежего('Реклама', 'объявление', с['реклама'] || [], function (р) {
+              return [безопасно(String(р['title'] || '').slice(0, 80)) + мелко(безопасно(р['state'] || '') + ' · '
+                        + безопасно(р['place'] || '') + ' · бюджет ' + деньги(р['budget'])
+                        + ', потрачено ' + деньги(р['spent']) + ' · показов ' + (р['views'] || 0)
+                        + ', нажатий ' + (р['clicks'] || 0)),
+                      кто(р)];
+            });
+        var сорт = document.getElementById('гр-сорт');
+        if (сорт) сорт.onclick = function () {
+          СТАРЫЕ_СВЕРХУ = !СТАРЫЕ_СВЕРХУ;
+          рисоватьСвежее();
+        };
+        кнопки(document.getElementById('свежее'), 'убрать2', function (что, б) {
+          подтвердить(б, function () {
+            var ч = что.split(':');
+            убрать(ч[0], ч[1], null, б);
+          }, ч0(что) === 'группа' ? 'Точно удалить у всех?' : undefined);
         });
-      });
+      };
+      рисоватьСвежее();
     }).catch(function () {
       var у = document.getElementById('свежее');
       if (у) у.innerHTML = '<b>Последнее на площадке</b>'
@@ -811,6 +849,54 @@ th{ color:var(--текст3); font-weight:600; }
     }
   }
 
+  function ч0(что) { return String(что || '').split(':')[0]; }
+
+  /* ── ГРУППЫ ──
+     v=1095 · Анна: «не вижу группы ... чтобы старые или не юзаные было
+     видно». На каждую группу: участники, сообщений, когда было последнее,
+     кто создал и когда. Сортировка по последнему: свежие сверху, или
+     одной кнопкой заброшенные сверху. Тишина больше месяца красная. */
+  var СТАРЫЕ_СВЕРХУ = false;
+  function днейНазад(т) {
+    if (!т) return null;
+    var д = Date.parse(String(т).replace(' ', 'T').replace(/\.\d+$/, '') + 'Z');
+    if (isNaN(д)) return null;
+    return Math.max(0, Math.floor((Date.now() - д) / 86400000));
+  }
+  function таблицаГрупп(ряды) {
+    if (!ряды.length) return '<div class="тихо" style="margin-top:12px"><b>Группы</b>: пусто</div>';
+    var ключ = function (р) { return String(р['последнее'] || р['created_at'] || ''); };
+    var по = ряды.slice().sort(function (а, б) {
+      var к = ключ(а) < ключ(б) ? -1 : ключ(а) > ключ(б) ? 1 : 0;
+      return СТАРЫЕ_СВЕРХУ ? к : -к;
+    });
+    var пустых = ряды.filter(function (р) { return !Number(р['сообщений'] || 0); }).length;
+    return '<div class="ряд" style="margin-top:14px"><b>Группы</b>'
+      + '<span class="тихо">всего ' + ряды.length + ', без единого сообщения ' + пустых + '</span>'
+      + '<button class="мелкая" id="гр-сорт">' + (СТАРЫЕ_СВЕРХУ ? 'Свежие сверху' : 'Заброшенные сверху')
+      + '</button></div>'
+      + '<table><tr><th>№</th><th>Группа</th><th>Создал</th><th>Людей</th><th>Сообщений</th>'
+      + '<th>Последнее</th><th>Создана</th><th></th></tr>'
+      + по.map(function (р) {
+          var дн = днейНазад(р['последнее'] || р['created_at']);
+          var тихо = дн == null ? '' : (дн === 0 ? 'сегодня' : дн + ' дн. назад');
+          var старая = дн != null && дн >= 30;
+          return '<tr><td>' + р['id'] + '</td>'
+            + '<td>' + безопасно(String(р['name'] || '').slice(0, 60))
+            + '<br><span class="тихо">' + безопасно(({ 'public': 'открытая', 'private': 'закрытая' })[р['type']] || р['type'] || '') + '</span></td>'
+            + '<td class="тихо">' + безопасно([р['автор'] || '', р['owner_id'] != null ? '№' + р['owner_id'] : '']
+                                              .filter(Boolean).join(' · ')) + '</td>'
+            + '<td>' + (р['участников'] || 0) + '</td>'
+            + '<td>' + (р['сообщений'] || 0) + '</td>'
+            + '<td class="' + (старая ? 'беда' : 'тихо') + '">'
+            + (р['последнее'] ? когда(р['последнее']) + '<br>' + тихо : 'ни одного' + (тихо ? '<br>создана ' + тихо : ''))
+            + '</td>'
+            + '<td class="тихо">' + когда(р['created_at']) + '</td>'
+            + '<td><button class="мелкая опасная" data-убрать2="группа:' + р['id']
+            + '">Удалить</button></td></tr>';
+        }).join('') + '</table>';
+  }
+
   function таблицаСвежего(имя, вид, ряды, поля) {
     if (!ряды.length) return '<div class="тихо" style="margin-top:12px"><b>' + имя
       + '</b>: пусто</div>';
@@ -819,7 +905,7 @@ th{ color:var(--текст3); font-weight:600; }
       + ряды.map(function (р) {
           var з = поля(р);
           return '<tr><td>' + р['id'] + '</td>'
-            + '<td>' + String(з[0]).slice(0, 90) + '</td>'
+            + '<td>' + з[0] + '</td>'
             + '<td class="тихо">' + (з[1] || (р['user_id'] == null ? '' : ('№' + р['user_id']))) + '</td>'
             + '<td class="тихо">' + когда(р['created_at']) + '</td>'
             + '<td><button class="мелкая опасная" data-убрать2="' + вид + ':' + р['id']
