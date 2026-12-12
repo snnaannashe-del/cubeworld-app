@@ -3703,4 +3703,11 @@ CW.словарь('sv', {
   "Космическая пыль, падающие звёзды, кубы дышат светом": "Kosmiskt damm, stjärnfall, kuberna andas ljus",
   /* v=1083 · счёт игры с кубами */
   "рекорд": "rekord",
+  /* v=1093 · удалить группу (только создатель) */
+  "Удалить группу": "Radera gruppen",
+  "Удалить «{имя}» у всех?": "Radera ”{имя}” för alla?",
+  "Участники выйдут, переписка и файлы сотрутся. Вернуть нельзя.": "Alla medlemmar tas bort och meddelanden och filer raderas. Det går inte att ångra.",
+  "Не удалять": "Radera inte",
+  "Группа удалена": "Gruppen raderad",
+  "Создатель удалил эту группу": "Skaparen har raderat den här gruppen",
 });

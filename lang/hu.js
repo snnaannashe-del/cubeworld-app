@@ -3703,4 +3703,11 @@ CW.словарь('hu', {
   "Космическая пыль, падающие звёзды, кубы дышат светом": "Kozmikus por, hullócsillagok, a kockák fényt lélegeznek",
   /* v=1083 · счёт игры с кубами */
   "рекорд": "rekord",
+  /* v=1093 · удалить группу (только создатель) */
+  "Удалить группу": "Csoport törlése",
+  "Удалить «{имя}» у всех?": "Törlöd a(z) „{имя}” csoportot mindenkinél?",
+  "Участники выйдут, переписка и файлы сотрутся. Вернуть нельзя.": "Minden tag kikerül, az üzenetek és fájlok törlődnek. Nem vonható vissza.",
+  "Не удалять": "Ne töröld",
+  "Группа удалена": "Csoport törölve",
+  "Создатель удалил эту группу": "A létrehozó törölte ezt a csoportot",
 });

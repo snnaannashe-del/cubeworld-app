@@ -183,4 +183,11 @@ CW.словарь('pt-BR', {
   'Ролик ещё дообрабатывается, в ленте заиграет через минуту': 'O vídeo ainda está sendo processado, vai tocar no feed em um minuto',
   'Нет связи с хранилищем видео': 'Sem conexão com o armazenamento de vídeo',
   'Не удалось обработать ролик': 'Não foi possível processar o vídeo',
+  /* v=1093 · удалить группу (только создатель) */
+  "Удалить группу": "Excluir grupo",
+  "Удалить «{имя}» у всех?": "Excluir “{имя}” para todos?",
+  "Участники выйдут, переписка и файлы сотрутся. Вернуть нельзя.": "Todos os membros serão removidos e as mensagens e arquivos serão apagados. Não dá para desfazer.",
+  "Не удалять": "Não excluir",
+  "Группа удалена": "Grupo excluído",
+  "Создатель удалил эту группу": "O criador excluiu este grupo",
 });

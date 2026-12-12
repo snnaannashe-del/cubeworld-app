@@ -3712,4 +3712,11 @@ CW.словарь('de', {
   "Космическая пыль, падающие звёзды, кубы дышат светом": "Sternenstaub, Sternschnuppen, Würfel atmen Licht",
   /* v=1083 · счёт игры с кубами */
   "рекорд": "Rekord",
+  /* v=1093 · удалить группу (только создатель) */
+  "Удалить группу": "Gruppe löschen",
+  "Удалить «{имя}» у всех?": "„{имя}“ für alle löschen?",
+  "Участники выйдут, переписка и файлы сотрутся. Вернуть нельзя.": "Alle Mitglieder werden entfernt, Nachrichten und Dateien gelöscht. Das lässt sich nicht rückgängig machen.",
+  "Не удалять": "Nicht löschen",
+  "Группа удалена": "Gruppe gelöscht",
+  "Создатель удалил эту группу": "Der Ersteller hat diese Gruppe gelöscht",
 });

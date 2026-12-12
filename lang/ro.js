@@ -3703,4 +3703,11 @@ CW.словарь('ro', {
   "Космическая пыль, падающие звёзды, кубы дышат светом": "Praf cosmic, stele căzătoare, cuburile respiră lumină",
   /* v=1083 · счёт игры с кубами */
   "рекорд": "record",
+  /* v=1093 · удалить группу (только создатель) */
+  "Удалить группу": "Șterge grupul",
+  "Удалить «{имя}» у всех?": "Ștergi „{имя}” pentru toți?",
+  "Участники выйдут, переписка и файлы сотрутся. Вернуть нельзя.": "Toți membrii vor fi scoși, iar mesajele și fișierele vor fi șterse. Nu se poate anula.",
+  "Не удалять": "Nu șterge",
+  "Группа удалена": "Grup șters",
+  "Создатель удалил эту группу": "Creatorul a șters acest grup",
 });
