@@ -10,15 +10,15 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261212-1097" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261212-1098" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261212-1097" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261212-1098" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261212-1097">
-<link rel="stylesheet" href="shared/style.css?v=20261212-1097">
-<script src="shared/theme.js?v=20261212-1097"></script>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261212-1098">
+<link rel="stylesheet" href="shared/style.css?v=20261212-1098">
+<script src="shared/theme.js?v=20261212-1098"></script>
 <!--
   КУЗНИЦА — служебная страница хозяина. Для всех остальных это просто
   окошко с полем «Код», и так задумано.
@@ -144,8 +144,8 @@ th{ color:var(--текст3); font-weight:600; }
 <body>
 <div class="об" id="об"></div>
 
-<script src="shared/api.js?v=20261212-1097"></script>
-<script src="shared/lang.js?v=20261212-1097"></script>
+<script src="shared/api.js?v=20261212-1098"></script>
+<script src="shared/lang.js?v=20261212-1098"></script>
 <script>
 'use strict';
 (function () {
@@ -363,6 +363,20 @@ th{ color:var(--текст3); font-weight:600; }
   function сорвалось(п, е) {
     п.innerHTML = карта('<div class="беда">' + безопасно((е && е.message) || 'Сервер не ответил.') + '</div>');
   }
+  /* v=1098 · КТО ЭТО. Людей в Кузнице называем так, как они знают себя:
+     имя, @ник и UID. Внутренний номер базы (№1, №3) не знает никто,
+     кроме сервера (Анна: «на вопрос кто — первый ответ у нас UID»).
+     к — подпись с сервера {uid, ник, имя}; ид — запасной номер. */
+  function ктоЭто(к, ид, имя) {
+    к = к || {};
+    var ч = [];
+    var и = к['имя'] || имя || '';
+    if (и) ч.push(и);
+    if (к['ник']) ч.push('@' + к['ник']);
+    ч.push(к['uid'] ? 'UID ' + к['uid'] : (ид == null ? 'UID ?' : 'UID ? (база ' + ид + ')'));
+    if (к['закрыт']) ч.push('закрыт');
+    return безопасно(ч.join(' · '));
+  }
   function когда(т) { return безопасно(String(т || '').replace('T', ' ').slice(0, 16)); }
 
   /* ══════════════════════════════════════════════════════════════
@@ -436,11 +450,13 @@ th{ color:var(--текст3); font-weight:600; }
       + карта('<b>Последние пришедшие</b>'
           + (!(д['новые_люди'] || []).length
              ? '<div class="тихо">Пока никого.</div>'
-             : '<table><tr><th>№</th><th>Имя</th><th>Ключ</th><th>Пришёл</th><th>CUBE</th></tr>'
+             : '<table><tr><th>UID</th><th>Имя</th><th>Тариф</th><th>Пришёл</th><th>Был в сети</th><th>CUBE</th></tr>'
                + д['новые_люди'].map(function (ч) {
-                   return '<tr><td>' + ч['id'] + '</td><td>' + безопасно(ч['имя'] || '-')
+                   return '<tr><td>' + безопасно(ч['uid'] || '?') + '</td><td>' + безопасно(ч['имя'] || '—')
+                     + (ч['ник'] ? '<br><span class="тихо">@' + безопасно(ч['ник']) + '</span>' : '')
                      + '</td><td class="тихо">' + безопасно(ч['ключ'] || '')
                      + '</td><td class="тихо">' + когда(ч['создан'])
+                     + '</td><td class="тихо">' + когда(ч['виден'])
                      + '</td><td>' + деньги(ч['cube']) + '</td></tr>';
                  }).join('') + '</table>'));
     }).catch(function (е) { сорвалось(п, е); });
@@ -515,7 +531,7 @@ th{ color:var(--текст3); font-weight:600; }
             var ч = чтоЗаДело(с);
             return '<tr><td>' + с['id'] + '</td>'
               + '<td>' + безопасно(ч.что) + '<br><span class="тихо">'
-              + безопасно('человек ' + (с['user_id'] == null ? '?' : с['user_id'])) + '</span></td>'
+              + ктоЭто(с['user_id_кто'], с['user_id']) + '</span></td>'
               + '<td>' + безопасно(({ 'разбор': 'на проверку', 'отказ': 'не пропущено' })[с['verdict']] || с['verdict'] || '')
               + '<br><span class="тихо">' + безопасно(с['reason'] || '') + '</span></td>'
               + '<td>' + безопасно(String(с['body'] || '').slice(0, 160))
@@ -630,9 +646,9 @@ th{ color:var(--текст3); font-weight:600; }
               return '<tr><td>' + безопасно(о['id']) + '</td>'
                 + '<td>' + безопасно(о['title'] || '') + '<br><span class="тихо">товар '
                 + безопасно(о['item_id']) + ' · ' + безопасно(о['qty'] || 1) + ' шт.</span></td>'
-                + '<td>' + безопасно('покупатель ' + (о['buyer'] || '') + ' (' + о['buyer_id'] + ')')
-                + '<br><span class="тихо">' + безопасно('продавец ' + (о['seller'] || '')
-                + ' (' + о['seller_id'] + ')') + '</span></td>'
+                + '<td>покупатель: ' + ктоЭто(о['buyer_id_кто'], о['buyer_id'], о['buyer'])
+                + '<br><span class="тихо">продавец: ' + ктоЭто(о['seller_id_кто'], о['seller_id'], о['seller'])
+                + '</span></td>'
                 + '<td>' + безопасно(деньги(о['total'])) + ' ' + безопасно(о['currency'] || 'CUBE') + '</td>'
                 + '<td class="тихо">' + безопасно(String(о['address'] || '').slice(0, 160))
                 + (о['note'] ? '<br>' + безопасно(String(о['note']).slice(0, 160)) : '') + '</td>'
@@ -686,8 +702,8 @@ th{ color:var(--текст3); font-weight:600; }
                 + '<td>' + безопасно('запись ' + р['post_id'])
                 + (р['post_exists'] ? '' : ' <span class="тихо">(уже нет)</span>')
                 + '<br><span class="тихо">' + безопасно(String(что).slice(0, 120)) + '</span></td>'
-                + '<td class="тихо">' + безопасно('пожаловался ' + (р['user_id'] == null ? '?' : р['user_id']))
-                + '<br>' + безопасно('автор ' + (р['author_id'] == null ? '?' : р['author_id'])) + '</td>'
+                + '<td class="тихо">пожаловался: ' + ктоЭто(р['user_id_кто'], р['user_id'])
+                + '<br>автор: ' + ктоЭто(р['author_id_кто'], р['author_id']) + '</td>'
                 + '<td>' + безопасно(р['reason'] || '') + '</td>'
                 + '<td class="тихо">' + когда(р['created_at']) + '</td></tr>';
             }).join('') + '</table>');
@@ -733,9 +749,8 @@ th{ color:var(--текст3); font-weight:600; }
       var виды = document.getElementById('у-виды');
       if (виды) виды.textContent = 'Виды: ' + (д['виды'] || []).join(', ');
       var кто = function (р) {
-        var и = р['автор'] || р['display_name'] || '';
-        var н = (р['user_id'] != null ? р['user_id'] : р['owner_id']);
-        return безопасно(и ? (и + (н != null ? ' · №' + н : '')) : (н != null ? '№' + н : ''));
+        if (р['user_id'] != null) return ктоЭто(р['user_id_кто'], р['user_id'], р['автор'] || р['display_name']);
+        return ктоЭто(р['owner_id_кто'], р['owner_id'], р['автор']);
       };
       var мелко = function (т) { return '<br><span class="тихо">' + т + '</span>'; };
       var ГРУППЫ = с['группы'] || [];
@@ -811,16 +826,19 @@ th{ color:var(--текст3); font-weight:600; }
       + '<div class="тихо">Закрыть вход тому, кто нарушает, а не только убрать '
       + 'за ним. Закрытый теряет ключ, все выданные пропуска и связь сразу.</div>'
       + '<div class="сетка" style="margin-top:10px">'
-      + '<div><label>Номер или имя</label><input id="л-кто" placeholder="12 или Аня"></div>'
+      + '<div><label>UID, имя или ник</label><input id="л-кто" placeholder="00004163662 или Аня"></div>'
       + '<div><label>Повод (можно не писать)</label><input id="л-повод" placeholder="например: спам в ленте"></div>'
       + '</div>'
       + '<div class="ряд" style="margin-top:12px">'
       + '<button id="л-найти">Найти</button>'
+      + '<label class="тихо" style="display:inline-flex;gap:6px;align-items:center;margin:0">'
+      + '<input type="checkbox" id="л-закрытые" style="width:auto"> показать закрытых</label>'
       + '<span class="тихо" id="л-итог"></span></div>'
       + '<div id="л-список" style="margin-top:12px"></div>', 'люди');
 
     var найти = document.getElementById('л-найти');
     найти.onclick = искать;
+    document.getElementById('л-закрытые').onchange = искать;
     document.getElementById('л-кто').addEventListener('keydown', function (е) {
       if (е.key === 'Enter') искать();
     });
@@ -830,21 +848,27 @@ th{ color:var(--текст3); font-weight:600; }
       var что = (document.getElementById('л-кто').value || '').trim();
       var где = document.getElementById('л-список');
       где.innerHTML = '<div class="тихо">смотрю…</div>';
-      спрос('/admin/users?limit=20&q=' + encodeURIComponent(что))
+      /* v=1098 · закрытых по умолчанию не показываем: закрыл — значит,
+         этого человека на площадке нет, и в списке ему не место. */
+      var закрытые = document.getElementById('л-закрытые').checked ? '&closed=1' : '';
+      спрос('/admin/users?limit=50&q=' + encodeURIComponent(что) + закрытые)
         .then(function (д) {
           var ряды = д['люди'] || [];
           if (!ряды.length) { где.innerHTML = '<div class="тихо">Никого не нашлось.</div>'; return; }
-          где.innerHTML = '<table><tr><th>№</th><th>Имя</th><th>Ключ</th>'
-            + '<th>Состояние</th><th>Пришёл</th><th></th></tr>'
+          где.innerHTML = '<table><tr><th>UID</th><th>Имя</th><th>Тариф</th>'
+            + '<th>Состояние</th><th>Пришёл</th><th>Был в сети</th><th>CUBE</th><th></th></tr>'
             + ряды.map(function (ч) {
-                return '<tr><td>' + ч['id'] + '</td>'
-                  + '<td>' + безопасно(ч['имя'] || '-') + '</td>'
+                return '<tr><td>' + безопасно(ч['uid'] || '?') + '</td>'
+                  + '<td>' + безопасно(ч['имя'] || '—')
+                  + (ч['ник'] ? '<br><span class="тихо">@' + безопасно(ч['ник']) + '</span>' : '') + '</td>'
                   + '<td class="тихо">' + безопасно(ч['ключ'] || '') + '</td>'
                   + '<td>' + (ч['живой']
                       ? '<span class="добро">открыт</span>'
                       : '<span class="беда">закрыт</span><br><span class="тихо">'
                         + безопасно(ч['повод'] || '') + '</span>') + '</td>'
                   + '<td class="тихо">' + когда(ч['пришёл']) + '</td>'
+                  + '<td class="тихо">' + когда(ч['виден']) + '</td>'
+                  + '<td>' + деньги(ч['cube']) + '</td>'
                   + '<td>' + (ч['живой']
                       ? '<button class="мелкая опасная" data-закрыть="' + ч['id'] + '">Закрыть</button>'
                       : '<button class="мелкая" data-открыть="' + ч['id'] + '">Открыть</button>')
@@ -925,8 +949,7 @@ th{ color:var(--текст3); font-weight:600; }
           return '<tr><td>' + р['id'] + '</td>'
             + '<td>' + безопасно(String(р['name'] || '').slice(0, 60))
             + '<br><span class="тихо">' + безопасно(({ 'public': 'открытая', 'private': 'закрытая' })[р['type']] || р['type'] || '') + '</span></td>'
-            + '<td class="тихо">' + безопасно([р['автор'] || '', р['owner_id'] != null ? '№' + р['owner_id'] : '']
-                                              .filter(Boolean).join(' · ')) + '</td>'
+            + '<td class="тихо">' + ктоЭто(р['owner_id_кто'], р['owner_id'], р['автор']) + '</td>'
             + '<td>' + (р['участников'] || 0) + '</td>'
             + '<td>' + (р['сообщений'] || 0) + '</td>'
             + '<td class="' + (старая ? 'беда' : 'тихо') + '">'
@@ -947,7 +970,7 @@ th{ color:var(--текст3); font-weight:600; }
           var з = поля(р);
           return '<tr><td>' + р['id'] + '</td>'
             + '<td>' + з[0] + '</td>'
-            + '<td class="тихо">' + (з[1] || (р['user_id'] == null ? '' : ('№' + р['user_id']))) + '</td>'
+            + '<td class="тихо">' + (з[1] || ктоЭто(р['user_id_кто'], р['user_id'])) + '</td>'
             + '<td class="тихо">' + когда(р['created_at']) + '</td>'
             + '<td><button class="мелкая опасная" data-убрать2="' + вид + ':' + р['id']
             + '">Убрать</button></td></tr>';
@@ -1013,7 +1036,7 @@ th{ color:var(--текст3); font-weight:600; }
           + '</div>')
       + карта('<b>Закрытые сейчас</b>' + (!закрытые.length
           ? '<div class="тихо">Никого. Так и должно быть.</div>'
-          : '<table><tr><th>Адрес</th><th>Повод</th><th>Осталось</th><th>Срыв</th><th></th></tr>'
+          : '<table><tr><th>IP-адрес</th><th>Повод</th><th>Осталось</th><th>Раз закрывали</th><th></th></tr>'
             + закрытые.map(function (з) {
                 return '<tr><td>' + безопасно(з['адрес']) + '</td>'
                   + '<td class="тихо">' + безопасно(з['повод'] || '') + '</td>'
@@ -1027,7 +1050,7 @@ th{ color:var(--текст3); font-weight:600; }
           + 'обнуляется при выкладке: это не улика, а подсказка.</div>'
           + (!(д['журнал'] || []).length
              ? '<div class="тихо" style="margin-top:8px">Пусто.</div>'
-             : '<table style="margin-top:8px"><tr><th>Когда</th><th>Адрес</th><th>Что</th><th>Подробности</th></tr>'
+             : '<table style="margin-top:8px"><tr><th>Когда</th><th>IP-адрес</th><th>Что</th><th>Подробности</th></tr>'
                + д['журнал'].slice().reverse().map(function (с) {
                    return '<tr><td class="тихо">' + безопасно(с['когда']) + '</td>'
                      + '<td>' + безопасно(с['адрес']) + '</td>'
@@ -1205,7 +1228,7 @@ th{ color:var(--текст3); font-weight:600; }
                  + '<th>Куда</th><th></th></tr>'
                  + очередь.map(function (з) {
                      return '<tr><td>' + з['id'] + '</td>'
-                       + '<td class="тихо">' + безопасно(з['user_id']) + '</td>'
+                       + '<td class="тихо">' + ктоЭто(з['user_id_кто'], з['user_id']) + '</td>'
                        + '<td>' + деньги(з['cube_amount']) + '</td>'
                        + '<td>' + безопасно((з['coin'] || '') + ' ' + (з['network'] || з['net'] || ''))
                        /* v=912 · Адрес выплаты в заявке лежит в payout_address, поля address нет. */
@@ -1326,7 +1349,7 @@ th{ color:var(--текст3); font-weight:600; }
       + '<button class="мелкая" id="ав-проверка">Проверить связь</button>'
       + '<span class="тихо" id="ав-итог"></span></div>'
       + (журнал.length
-         ? '<table style="margin-top:8px"><tr><th>Заявка</th><th>$</th><th>Сколько</th><th>Что</th><th>Когда</th></tr>'
+         ? '<table style="margin-top:8px"><tr><th>Заявка</th><th>В долларах</th><th>Сколько</th><th>Что</th><th>Когда</th></tr>'
            + журнал.map(function (л) {
                return '<tr><td>' + л['swap_id'] + '</td><td>' + деньги(л['usd']) + '</td>'
                  + '<td>' + безопасно((л['amount'] || '') + ' ' + (л['currency'] || '')) + '</td>'
