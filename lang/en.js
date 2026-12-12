@@ -3823,4 +3823,11 @@ CW.словарь('en', {
   "Космическая пыль, падающие звёзды, кубы дышат светом": "Cosmic dust, shooting stars, cubes breathe with light",
   /* v=1083 · счёт игры с кубами */
   "рекорд": "best",
+  /* v=1093 · удалить группу (только создатель) */
+  "Удалить группу": "Delete group",
+  "Удалить «{имя}» у всех?": "Delete “{имя}” for everyone?",
+  "Участники выйдут, переписка и файлы сотрутся. Вернуть нельзя.": "All members will be removed, and messages and files will be erased. This can’t be undone.",
+  "Не удалять": "Don’t delete",
+  "Группа удалена": "Group deleted",
+  "Создатель удалил эту группу": "The creator deleted this group",
 });

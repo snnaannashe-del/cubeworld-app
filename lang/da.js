@@ -3703,4 +3703,11 @@ CW.словарь('da', {
   "Космическая пыль, падающие звёзды, кубы дышат светом": "Kosmisk støv, stjerneskud, kuberne ånder lys",
   /* v=1083 · счёт игры с кубами */
   "рекорд": "rekord",
+  /* v=1093 · удалить группу (только создатель) */
+  "Удалить группу": "Slet gruppen",
+  "Удалить «{имя}» у всех?": "Slet “{имя}” for alle?",
+  "Участники выйдут, переписка и файлы сотрутся. Вернуть нельзя.": "Alle medlemmer fjernes, og beskeder og filer slettes. Det kan ikke fortrydes.",
+  "Не удалять": "Slet ikke",
+  "Группа удалена": "Gruppen er slettet",
+  "Создатель удалил эту группу": "Opretteren har slettet denne gruppe",
 });

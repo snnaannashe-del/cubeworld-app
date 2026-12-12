@@ -3703,4 +3703,11 @@ CW.словарь('tr', {
   "Космическая пыль, падающие звёзды, кубы дышат светом": "Kozmik toz, kayan yıldızlar, küpler ışıkla nefes alır",
   /* v=1083 · счёт игры с кубами */
   "рекорд": "rekor",
+  /* v=1093 · удалить группу (только создатель) */
+  "Удалить группу": "Grubu sil",
+  "Удалить «{имя}» у всех?": "“{имя}” herkes için silinsin mi?",
+  "Участники выйдут, переписка и файлы сотрутся. Вернуть нельзя.": "Tüm üyeler çıkarılacak, mesajlar ve dosyalar silinecek. Geri alınamaz.",
+  "Не удалять": "Silme",
+  "Группа удалена": "Grup silindi",
+  "Создатель удалил эту группу": "Oluşturan kişi bu grubu sildi",
 });

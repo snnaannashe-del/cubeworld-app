@@ -3706,4 +3706,11 @@ CW.словарь('fr', {
   "Космическая пыль, падающие звёзды, кубы дышат светом": "Poussière cosmique, étoiles filantes, les cubes respirent la lumière",
   /* v=1083 · счёт игры с кубами */
   "рекорд": "record",
+  /* v=1093 · удалить группу (только создатель) */
+  "Удалить группу": "Supprimer le groupe",
+  "Удалить «{имя}» у всех?": "Supprimer « {имя} » pour tout le monde ?",
+  "Участники выйдут, переписка и файлы сотрутся. Вернуть нельзя.": "Tous les membres seront retirés, les messages et fichiers effacés. Impossible d’annuler.",
+  "Не удалять": "Ne pas supprimer",
+  "Группа удалена": "Groupe supprimé",
+  "Создатель удалил эту группу": "Le créateur a supprimé ce groupe",
 });

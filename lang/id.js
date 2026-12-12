@@ -3703,4 +3703,11 @@ CW.словарь('id', {
   "Космическая пыль, падающие звёзды, кубы дышат светом": "Debu kosmik, bintang jatuh, kubus bernapas cahaya",
   /* v=1083 · счёт игры с кубами */
   "рекорд": "rekor",
+  /* v=1093 · удалить группу (только создатель) */
+  "Удалить группу": "Hapus grup",
+  "Удалить «{имя}» у всех?": "Hapus “{имя}” untuk semua?",
+  "Участники выйдут, переписка и файлы сотрутся. Вернуть нельзя.": "Semua anggota akan dikeluarkan, pesan dan file akan dihapus. Tidak bisa dibatalkan.",
+  "Не удалять": "Jangan hapus",
+  "Группа удалена": "Grup dihapus",
+  "Создатель удалил эту группу": "Pembuat menghapus grup ini",
 });
