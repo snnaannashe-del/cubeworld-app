@@ -767,6 +767,13 @@
    незеркальная картинка читается как чужая. */
 .зв-я{
   position:absolute; inset:0; width:100%; height:100%;
+  overflow:hidden; background:#05070c;
+}
+/* v=1101 · Размер кадра внутри рамки считает shared/call.js (накрыть):
+   на всю ширину и высоту, лишнее за краем. */
+.зв-я > .зв-я-кадр{
+  position:absolute; left:0; top:0; width:100%; height:100%;
+  max-width:none; max-height:none;
   object-fit:cover; transform:scaleX(-1); background:#05070c;
 }
 .зв-экран.без-камеры .зв-я{ display:none; }
@@ -775,9 +782,10 @@
   position:relative; z-index:2; display:flex; flex-direction:column;
   align-items:center; max-width:340px;
 }
+/* v=1101 · Без размытия: размытие поверх живой камеры айфон
+   пересчитывает каждый кадр, и картинка под карточкой дрожала. */
 .зв-экран.видео .зв-лицо{
-  background:rgba(5,7,12,.72); border-radius:20px; padding:22px 18px;
-  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  background:rgba(5,7,12,.78); border-radius:20px; padding:22px 18px;
 }
 .зв-лицо .имя{ font-size:1.4rem; font-weight:650; margin-top:16px; }
 .зв-лицо .что{ font-size:0.9rem; color:var(--текст3); margin-top:7px; }
@@ -840,7 +848,10 @@
   position:relative; overflow:hidden; border-radius:14px; background:#05070c;
   min-height:0;
 }
-.зв-чужой video{ width:100%; height:100%; object-fit:cover; display:block; }
+.зв-чужой video{
+  position:absolute; left:0; top:0; width:100%; height:100%;
+  max-width:none; max-height:none; object-fit:cover; display:block;
+}
 .зв-чужой .подпись{
   position:absolute; left:8px; bottom:7px; z-index:2;
   font-size:0.8rem; color:#fff; padding:3px 9px; border-radius:8px;
@@ -973,6 +984,9 @@
 }
 .ок-ряд.зв-вшапке .зв-кн.трубка:hover{ background:#ff8f8f; }
 .ок-ряд.зв-вшапке .зв-кн.выкл{ background:var(--край2); color:var(--текст3); }
+/* v=1101 · Громкая связь включена — кнопка динамика горит. */
+.ок-ряд.зв-вшапке .зв-кн.горит,
+.зв-кн.горит{ background:var(--синий); color:#fff; }
 .ок-ряд.зв-вшапке .зв-кн.трубка svg{ width:19px; height:19px; }
 @media (pointer: coarse){
   .ок-ряд.зв-вшапке .зв-кн{ width:38px; height:38px; flex:0 0 38px; }
