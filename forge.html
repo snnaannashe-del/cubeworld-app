@@ -10,15 +10,15 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261212-1105" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261212-1106" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261212-1105" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261212-1106" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261212-1105">
-<link rel="stylesheet" href="shared/style.css?v=20261212-1105">
-<script src="shared/theme.js?v=20261212-1105"></script>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261212-1106">
+<link rel="stylesheet" href="shared/style.css?v=20261212-1106">
+<script src="shared/theme.js?v=20261212-1106"></script>
 <!--
   КУЗНИЦА — служебная страница хозяина. Для всех остальных это просто
   окошко с полем «Код», и так задумано.
@@ -144,8 +144,8 @@ th{ color:var(--текст3); font-weight:600; }
 <body>
 <div class="об" id="об"></div>
 
-<script src="shared/api.js?v=20261212-1105"></script>
-<script src="shared/lang.js?v=20261212-1105"></script>
+<script src="shared/api.js?v=20261212-1106"></script>
+<script src="shared/lang.js?v=20261212-1106"></script>
 <script>
 'use strict';
 (function () {
@@ -379,6 +379,28 @@ th{ color:var(--текст3); font-weight:600; }
   }
   /* v=1100 · «Всего было: 10 · закрыто: 1 · сейчас: 9». № идёт по базе,
      и без этой строки кажется, что человек потерялся. */
+  /* v=1106 · Анна: «показать в админке аккаунты, созданные с одного
+     устройства… если мы всей семьёй на одном айпи, надо, чтобы это
+     понимали». «Тот же телефон» — скорее всего один человек завёл
+     несколько ключей. «Та же сеть» — входили из того же Wi-Fi, но
+     с другого устройства: семья, общежитие, кафе. */
+  function связиЧеловека(с) {
+    с = с || {};
+    var тел = с['телефон'] || [], сеть = с['сеть'] || [];
+    if (!тел.length && !сеть.length) return '<span class="тихо">—</span>';
+    function кто(л) {
+      return л.map(function (к) { return безопасно(к['uid'] ? 'UID ' + к['uid'] : '№' + к['id'])
+        + (к['имя'] ? ' (' + безопасно(к['имя']) + ')' : ''); }).join(', ');
+    }
+    var ч = [];
+    if (тел.length) ч.push('<span class="беда" title="Входили с этого же устройства: '
+      + 'похоже на одного человека">Тот же телефон: ' + тел.length + '</span><br><span class="тихо">'
+      + кто(тел) + '</span>');
+    if (сеть.length) ч.push('<span title="Та же сеть (Wi-Fi), но другое устройство: '
+      + 'похоже на семью или общий интернет">Та же сеть: ' + сеть.length + '</span><br><span class="тихо">'
+      + кто(сеть) + '</span>');
+    return ч.join('<br>');
+  }
   function строкаСчёта(с) {
     if (!с || с['всего'] == null) return '';
     return '<div class="тихо" style="margin:4px 0 8px">Всего было: ' + с['всего']
@@ -843,6 +865,9 @@ th{ color:var(--текст3); font-weight:600; }
       + '<label class="тихо" style="display:inline-flex;gap:6px;align-items:center;margin:0">'
       + '<input type="checkbox" id="л-закрытые" style="width:auto"> показать закрытых</label>'
       + '<span class="тихо" id="л-итог"></span></div>'
+      + '<div class="тихо" style="margin-top:8px">«Тот же телефон» — несколько аккаунтов с одного устройства, '
+      + 'скорее всего один человек. «Та же сеть» — один Wi-Fi, но разные устройства: семья или общий интернет. '
+      + 'С одного устройства можно создать не больше 10 ключей.</div>'
       + '<div id="л-список" style="margin-top:12px"></div>', 'люди');
 
     var найти = document.getElementById('л-найти');
@@ -865,7 +890,7 @@ th{ color:var(--текст3); font-weight:600; }
           var ряды = д['люди'] || [];
           if (!ряды.length) { где.innerHTML = '<div class="тихо">Никого не нашлось.</div>'; return; }
           где.innerHTML = строкаСчёта(д['счёт']) + '<table><tr><th>№</th><th>UID</th><th>Имя</th><th>Тариф</th>'
-            + '<th>Состояние</th><th>Пришёл</th><th>Был в сети</th><th>CUBE</th><th></th></tr>'
+            + '<th>Состояние</th><th>Другие аккаунты</th><th>Пришёл</th><th>Был в сети</th><th>CUBE</th><th></th></tr>'
             + ряды.map(function (ч) {
                 return '<tr><td>' + ч['id'] + '</td><td>' + безопасно(ч['uid'] || '?') + '</td>'
                   + '<td>' + безопасно(ч['имя'] || '—')
@@ -875,6 +900,7 @@ th{ color:var(--текст3); font-weight:600; }
                       ? '<span class="добро">открыт</span>'
                       : '<span class="беда">закрыт</span><br><span class="тихо">'
                         + безопасно(ч['повод'] || '') + '</span>') + '</td>'
+                  + '<td>' + связиЧеловека(ч['связи']) + '</td>'
                   + '<td class="тихо">' + когда(ч['пришёл']) + '</td>'
                   + '<td class="тихо">' + когда(ч['виден']) + '</td>'
                   + '<td>' + деньги(ч['cube']) + '</td>'
