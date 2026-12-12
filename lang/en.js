@@ -3830,4 +3830,16 @@ CW.словарь('en', {
   "Не удалять": "Don’t delete",
   "Группа удалена": "Group deleted",
   "Создатель удалил эту группу": "The creator deleted this group",
+  /* v=1109 · строки звонков, оплаты и камеры, которые оставались по-русски */
+  "Проверить оплату": "Check payment",
+  "Провайдер ещё не подтвердил оплату": "The provider has not confirmed the payment yet",
+  "Не вышло проверить": "Could not check",
+  "Зачислено": "Credited",
+  "Телефон не успел переключить. Нажми на кнопку ещё раз.": "The phone did not switch in time. Tap the button again.",
+  "Этот браузер не даёт сайту переключить динамик. Звук идёт туда, куда решает телефон: тише — кнопками громкости, к уху — наушники.": "This browser does not let the site switch the speaker. Sound goes where the phone decides: use the volume buttons to make it quieter, or headphones to listen privately.",
+  "Входящий звонок: {имя}": "Incoming call: {имя}",
+  "Звонок отклонён на другом устройстве": "Call declined on another device",
+  "Звонок принят на другом устройстве": "Call answered on another device",
+  "Файлы не приехали": "Files did not load",
+  "Другой камеры нет": "No other camera",
 });
