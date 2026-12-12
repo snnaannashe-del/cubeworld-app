@@ -1974,6 +1974,44 @@ html[data-движение="нет"] .кн-стрим .точка{ animation:non
   .см-рама{ padding:0 8px 10px; }
 }
 
+/* ── ЛИСТАНИЕ СОСЕДЕЙ (v=1101, shared/смотр.js) ──
+   Полоса из трёх мест (прежний, текущий, следующий) шириной в три
+   экрана; видно среднее. Палец двигает полосу, отпустил — она
+   доезжает до соседа или возвращается. */
+.см-окно{
+  position:relative; flex:1; min-height:0; overflow:hidden;
+}
+.см-лента{
+  display:flex; width:300%; height:100%;
+  transform:translate3d(-33.3333%,0,0); will-change:transform;
+}
+.см-лента > .см-рама{
+  flex:0 0 33.3333%; width:33.3333%; height:100%; box-sizing:border-box;
+  touch-action:pan-y;
+}
+.см-лента > .см-рама.крупно{ touch-action:auto; }
+.см-лента video.см-кадр{ cursor:default; background:#000; }
+.см-счёт{
+  flex:0 0 auto; font-size:0.8667rem; color:#e9edf6; opacity:.9;
+  font-variant-numeric:tabular-nums;
+}
+.см-счёт:empty{ display:none; }
+.см-стрелка{
+  position:absolute; top:50%; transform:translateY(-50%); z-index:2;
+  width:44px; height:44px; border-radius:50%; border:none; padding:0;
+  display:grid; place-items:center; cursor:pointer;
+  background:rgba(255,255,255,.10); color:#e9edf6;
+}
+.см-стрелка:hover{ background:rgba(255,255,255,.22); }
+.см-стрелка svg{ width:22px; height:22px; }
+.см-стрелка.лево{ left:12px; }
+.см-стрелка.право{ right:12px; }
+.см-стрелка[hidden]{ display:none; }
+/* На телефоне листают пальцем — стрелки только закрывали бы кадр. */
+@media (hover:none) and (pointer:coarse){
+  .см-стрелка{ display:none; }
+}
+
 /* ── КУЧКА: ПАЧКА ВЛОЖЕНИЙ ОДНИМ БЛОКОМ ──
    Собирает её CW.кучками() в shared/chat.js: идущие подряд вложения
    одного человека, отправленные в ту же минуту, до десяти штук.
