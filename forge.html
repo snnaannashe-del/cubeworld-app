@@ -10,15 +10,15 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261212-1095" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261212-1096" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261212-1095" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261212-1096" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261212-1095">
-<link rel="stylesheet" href="shared/style.css?v=20261212-1095">
-<script src="shared/theme.js?v=20261212-1095"></script>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261212-1096">
+<link rel="stylesheet" href="shared/style.css?v=20261212-1096">
+<script src="shared/theme.js?v=20261212-1096"></script>
 <!--
   КУЗНИЦА — служебная страница хозяина. Для всех остальных это просто
   окошко с полем «Код», и так задумано.
@@ -144,8 +144,8 @@ th{ color:var(--текст3); font-weight:600; }
 <body>
 <div class="об" id="об"></div>
 
-<script src="shared/api.js?v=20261212-1095"></script>
-<script src="shared/lang.js?v=20261212-1095"></script>
+<script src="shared/api.js?v=20261212-1096"></script>
+<script src="shared/lang.js?v=20261212-1096"></script>
 <script>
 'use strict';
 (function () {
@@ -454,9 +454,14 @@ th{ color:var(--текст3); font-weight:600; }
      ══════════════════════════════════════════════════════════════ */
   function вкладкаПрисмотр(п) {
     спрос('/admin/moderation?limit=100').then(function (д) {
-      var дела = д['items'] || [];
-      var ждут = дела.filter(function (с) { return (с['status'] || '') === 'новый'
+      var все = д['items'] || [];
+      var ждут = все.filter(function (с) { return (с['status'] || '') === 'новый'
                                                 || (с['status'] || '') === 'pending'; });
+      /* v=1096 · решённое из списка уходит. Анна: «если удаляла, то
+         удали и мне ячейку уже не показывай». Прежде решённые дела
+         стояли со словом «удалено», и список рос без конца. */
+      var дела = ждут;
+      var решено = все.length - ждут.length;
       значок('присмотр', ждут.length);
 
       /* Чем именно проверяет площадка. Без этой карточки нельзя
@@ -466,10 +471,10 @@ th{ color:var(--текст3); font-weight:600; }
       var шапка = карта('<b>Присмотр</b>'
         + '<div class="тихо">Сюда попадает то, на что пожаловались люди, и то, '
         + 'что сторож содержания счёл подозрительным. Решений два: оставить или '
-        + 'удалить. Решённое из списка не исчезает, чтобы видно было, как решали.</div>'
+        + 'убрать. Решённое из списка уходит.</div>'
         + '<div class="сетка" style="margin-top:12px">'
         + плитка(ждут.length, 'ждут решения')
-        + плитка(дела.length, 'всего в очереди')
+        + плитка(решено, 'уже решено')
         + '</div>')
       + карта('<b>Чем проверяем</b>'
         + '<div class="сетка">'
@@ -507,18 +512,20 @@ th{ color:var(--текст3); font-weight:600; }
         : карта('<table id="дела"><tr>'
         + '<th>№</th><th>Что</th><th>Почему</th><th>Текст</th><th>Когда</th><th></th></tr>'
         + дела.map(function (с) {
-            var ждёт = (с['status'] === 'новый' || с['status'] === 'pending');
+            var ч = чтоЗаДело(с);
             return '<tr><td>' + с['id'] + '</td>'
-              + '<td>' + безопасно(с['kind'] || '') + '<br><span class="тихо">'
+              + '<td>' + безопасно(ч.что) + '<br><span class="тихо">'
               + безопасно('человек ' + (с['user_id'] == null ? '?' : с['user_id'])) + '</span></td>'
-              + '<td>' + безопасно(с['verdict'] || '') + '<br><span class="тихо">'
-              + безопасно(с['reason'] || '') + '</span></td>'
-              + '<td class="тихо">' + безопасно(String(с['body'] || '').slice(0, 160)) + '</td>'
+              + '<td>' + безопасно(({ 'разбор': 'на проверку', 'отказ': 'не пропущено' })[с['verdict']] || с['verdict'] || '')
+              + '<br><span class="тихо">' + безопасно(с['reason'] || '') + '</span></td>'
+              + '<td>' + безопасно(String(с['body'] || '').slice(0, 160))
+              + '<br><span class="тихо">' + безопасно(ч.пояснение) + '</span></td>'
               + '<td class="тихо">' + когда(с['created_at']) + '</td>'
-              + '<td>' + (ждёт
+              + '<td>' + (ч.есть
                   ? '<button class="мелкая" data-оставить="' + с['id'] + '">Оставить</button> '
-                    + '<button class="мелкая опасная" data-удалить="' + с['id'] + '">Удалить</button>'
-                  : '<span class="тихо">' + безопасно(с['status'] || '') + '</span>') + '</td></tr>';
+                    + '<button class="мелкая опасная" data-удалить="' + с['id'] + '">Удалить ' + безопасно(ч.вещь) + '</button>'
+                  : '<button class="мелкая" data-оставить="' + с['id'] + '">Убрать из списка</button>')
+              + '</td></tr>';
           }).join('') + '</table>'));
 
       кнопки(п, 'оставить', function (ид, б) { решить(ид, 'оставлено', б); });
@@ -548,6 +555,39 @@ th{ color:var(--текст3); font-weight:600; }
       б.removeAttribute('data-ждёт');
       б.textContent = было;
     }, 5000);
+  }
+
+  /* v=1096 · ЧТО ЭТО ЗА ДЕЛО ПО-ЧЕЛОВЕЧЕСКИ.
+     Сторож пишет вид проверки («имя»), а не вещь: под словом «имя»
+     лежат и имя файла при загрузке, и ник, и название группы. Анна
+     видела семь строк «имя» с файлами .mov и .xlsx и не понимала, что
+     удаляет. По пометке ref говорим, что это, и есть ли вещь, которую
+     можно убрать. Если вещи нет (имя файла, ник), кнопка «Удалить»
+     ничего бы не удалила, поэтому её нет: только убрать из списка. */
+  function чтоЗаДело(с) {
+    var вид = с['kind'] || '', ref = String(с['ref'] || '');
+    var ВЕЩИ = { post: 'запись', comment: 'комментарий', reply: 'ответ', cube: 'куб',
+                 group: 'группу', stream: 'эфир', story: 'историю', ad: 'объявление',
+                 signal: 'сигнал', market: 'товар', shop: 'товар' };
+    var м = ref.match(/^([a-z]+):(\d+)/);
+    if (ref === 'файл') return { что: 'имя файла', есть: false, вещь: '',
+      пояснение: 'имя файла при загрузке; сам файл здесь не удалить' };
+    if (ref === 'username') return { что: 'ник', есть: false, вещь: '',
+      пояснение: 'ник человека; закрыть можно в «Человек» ниже' };
+    if (ref === 'clip') return { что: 'название ролика', есть: false, вещь: '',
+      пояснение: 'ролика по номеру нет, ищи его в «Последнем» ниже' };
+    if (м && ВЕЩИ[м[1]]) {
+      var имя = ({ 'имя': 'название', 'пост': 'текст', 'комментарий': 'комментарий' })[вид] || вид;
+      var КТО = { post: 'запись', comment: 'комментарий', reply: 'ответ', cube: 'куб',
+                  group: 'группа', stream: 'эфир', story: 'история', ad: 'объявление',
+                  signal: 'сигнал', market: 'товар', shop: 'товар' };
+      return { что: имя + ': ' + КТО[м[1]] + ' ' + м[2],
+               есть: true, вещь: ВЕЩИ[м[1]],
+               пояснение: 'кнопка удалит ' + ВЕЩИ[м[1]] + ' ' + м[2] + ' у всех' };
+    }
+    return { что: ({ 'имя': 'имя или название', 'пост': 'текст', 'сообщение': 'сообщение' })[вид] || вид || '?',
+             есть: false, вещь: '',
+             пояснение: 'вещь не помечена, удалять нечего; убрать можно по номеру ниже' };
   }
 
   function решить(ид, как, б) {
@@ -631,7 +671,8 @@ th{ color:var(--текст3); font-weight:600; }
     место.innerHTML = карта('<b>Жалобы на записи</b>'
       + '<div class="тихо" style="margin-top:8px">смотрю…</div>', 'жалобы');
     спрос('/admin/reports?limit=50').then(function (д) {
-      var ж = д['items'] || [];
+      /* v=1096 · запись уже убрана — и жалобе на неё здесь не место. */
+      var ж = (д['items'] || []).filter(function (р) { return р['post_exists'] !== false && р['post_exists'] !== 0; });
       var у = document.getElementById('жалобы');
       if (!у) return;
       у.innerHTML = '<b>Жалобы на записи</b>'
