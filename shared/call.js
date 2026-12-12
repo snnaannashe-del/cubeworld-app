@@ -199,7 +199,8 @@
          говорим это, а не делаем вид, что переключили.
        Каждая сторона переключает только свой звук — так и у телефона. */
     var кнДинамик = кнопка('звук', Т('Динамик'), function () {
-      поставитьВыход(!С.громко, true);
+      ХОЧУ_ГРОМКО = !С.громко;
+      поставитьВыход(ХОЧУ_ГРОМКО, true);
     });
     /* На компьютере трубки нет: там динамик выбирают в «Звуке и
        камере», а кнопка только путала бы. */
@@ -464,6 +465,7 @@
         собратьКамеры();
         сказатьСостояние(н.ждать || '');
         ОКНО.имя(null, видео ? Т('видеозвонок') : Т('звонок'));
+        освежитьУстройства().catch(function () {});   /* v=1102 · запас для кнопки динамика */
         сказатьГотов(поток);
       }).catch(function (е) {
         /* Отказ в доступе и отсутствие устройства — разные беды, и
@@ -614,7 +616,12 @@
     }
 
     /* ── ВЫХОД ЗВУКА: ТРУБКА ИЛИ ДИНАМИК (v=1101) ─────────────── */
-    var УХО_ВЫХОД = /receiver|earpiece|handset|трубк|телефонн/i;
+    /* v=1102 · Журнал айфонов Анны (12.12): выходы «Default - Speaker |
+       Speaker | Receiver», а на русском айфоне «По умолчанию - Динамик |
+       Динамик | Приемник». «Приемник» мы не знали, и на русском айфоне
+       кнопка молчала. */
+    var УХО_ВЫХОД = /receiver|earpiece|handset|при[её]мник|трубк|телефонн/i;
+    var ПО_УМОЛЧАНИЮ = /default|по умолчанию/i;
     var ГРОМКО_ВЫХОД = /speaker|громкоговор|динамик/i;
     var НАУШНИКИ = /headphone|airpods|buds|bluetooth|hands-?free|наушн|гарнитур|wired headset/i;
     var УМЕЕТ_ВЫХОД = (function () {
@@ -644,7 +651,12 @@
       видДинамика();
       var у = окно.navigator.mediaDevices;
       if (!у || !у.enumerateDevices) { неВышло(явно, было); return Promise.resolve(false); }
-      return у.enumerateDevices().then(function (все) {
+      /* v=1102 · Список устройств берём из запаса и setSinkId зовём
+         СРАЗУ, в том же нажатии. Айфон пускает смену выхода только в
+         ответ на нажатие; пока ждали enumerateDevices, нажатие
+         «остывало», и первое касание кончалось NotAllowedError
+         (журнал 14:56, iPhone-85n8) — отсюда «браузер не даёт». */
+      var решить = function (все) {
         var выходы = все.filter(function (д) { return д.kind === 'audiooutput'; });
         var входы  = все.filter(function (д) { return д.kind === 'audioinput'; });
         if (!сказалиПроВыходы && CW.эфирЛог) {
@@ -661,9 +673,10 @@
         /* Путь 1: выбор выхода (айфон 18.4+, компьютеры). */
         if (УМЕЕТ_ВЫХОД) {
           var ухо = выходы.filter(function (д) { return УХО_ВЫХОД.test(д.label || ''); })[0];
-          var гр  = выходы.filter(function (д) {
+          var гры = выходы.filter(function (д) {
             return ГРОМКО_ВЫХОД.test(д.label || '') && !УХО_ВЫХОД.test(д.label || '');
-          })[0];
+          });
+          var гр = гры.filter(function (д) { return !ПО_УМОЛЧАНИЮ.test(д.label || ''); })[0] || гры[0];
           /* Только там, где есть трубка (телефон). На компьютере
              выход выбирают в «Звуке и камере», и его не трогаем. */
           if (ухо) {
@@ -679,6 +692,11 @@
                 return true;
               }).catch(function (е) {
                 if (CW.эфирЛог) CW.эфирЛог('звонок: setSinkId не вышло ' + ((е && е.name) || ''));
+                if (явно && е && е.name === 'NotAllowedError') {
+                  С.громко = было; видДинамика();
+                  CW.сказать(Т('Телефон не успел переключить. Нажми на кнопку ещё раз.'));
+                  return false;
+                }
                 неВышло(явно, было);
                 return false;
               });
@@ -700,8 +718,35 @@
 
         неВышло(явно, было);
         return false;
-      }).catch(function () { неВышло(явно, было); return false; });
+      };
+      try {
+        if (УСТРОЙСТВА) {
+          var вышло = Promise.resolve(решить(УСТРОЙСТВА));
+          освежитьУстройства();
+          return вышло.catch(function () { неВышло(явно, было); return false; });
+        }
+        return освежитьУстройства().then(решить)
+          .catch(function () { неВышло(явно, было); return false; });
+      } catch (е) { неВышло(явно, было); return Promise.resolve(false); }
     }
+
+    var УСТРОЙСТВА = null;
+    function освежитьУстройства() {
+      var у = окно.navigator.mediaDevices;
+      if (!у || !у.enumerateDevices) return Promise.reject(new Error('нет'));
+      return у.enumerateDevices().then(function (все) {
+        /* До разрешения на микрофон имён нет — такой список не храним. */
+        if (все.some(function (д) { return д.label; })) УСТРОЙСТВА = все;
+        return все;
+      });
+    }
+    try {
+      if (окно.navigator.mediaDevices && окно.navigator.mediaDevices.addEventListener) {
+        окно.navigator.mediaDevices.addEventListener('devicechange', function () {
+          освежитьУстройства().catch(function () {});
+        });
+      }
+    } catch (е) {}
 
     function неВышло(явно, было) {
       if (!явно) { if (!С.маршрутЕсть) { С.громко = true; видДинамика(); } return; }
@@ -738,12 +783,19 @@
 
     /* Айфон даёт сменить выход только в ответ на нажатие. Первое
        касание экрана звонка ставит выход, если сами не успели. */
-    function приКасании() {
+    var ХОЧУ_ГРОМКО = видео;   /* что задумано: аудио — трубка, видео — громко */
+    function приКасании(е) {
       if (С.закрыт || С.маршрутЕсть) return;
       if (!Object.keys(ЧУЖИЕ).length) return;
-      поставитьВыход(С.громко, false);
+      if (е && е.target && е.target.closest && е.target.closest('.зв-кн')) return;
+      поставитьВыход(ХОЧУ_ГРОМКО, false);
     }
-    if (ОКНО.подложка) ОКНО.подложка.addEventListener('pointerdown', приКасании, true);
+    /* v=1102 · touchend и click, а не pointerdown: айфон считает
+       «нажатием» именно их, и только в них даёт сменить выход. */
+    if (ОКНО.подложка) {
+      ОКНО.подложка.addEventListener('touchend', приКасании, true);
+      ОКНО.подложка.addEventListener('click', приКасании, true);
+    }
 
     /* Айфон 17+: просим «разговорный» звук на весь звонок. */
     try {
@@ -781,7 +833,7 @@
       if (ВЫХОД_ИД !== null && УМЕЕТ_ВЫХОД) {
         try { ч.видео.setSinkId(ВЫХОД_ИД).catch(function () {}); } catch (е) {}
       } else if (!С.маршрутЕсть) {
-        поставитьВыход(С.громко, false);
+        поставитьВыход(ХОЧУ_ГРОМКО, false);
       } else if (CW.устройства) CW.устройства.вДинамик(ч.видео);
       var пуск = ч.видео.play();
       if (пуск && пуск.catch) пуск.catch(function () {});
