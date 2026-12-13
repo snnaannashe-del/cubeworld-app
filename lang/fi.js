@@ -3453,7 +3453,7 @@ CW.словарь('fi', {
   'Значка нет, показать шаги': 'Kuvaketta ei ole, näytä vaiheet',
   'Готово, значок добавлен': 'Valmis, kuvake on lisätty',
   'Камеру забрало другое окно': 'Toinen ikkuna otti kameran',
-  'Ролик длиннее трёх минут': 'Video on yli kolme minuuttia pitkä',
+  'Ролик длиннее пятнадцати минут': 'Video on yli viisitoista minuuttia pitkä',
 
   /* вкладка «Стримы» в ленте, v=689 */
   'Стримы': 'Lähetykset',

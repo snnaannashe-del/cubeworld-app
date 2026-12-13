@@ -3453,7 +3453,7 @@ CW.словарь('tr', {
   'Значка нет, показать шаги': 'Simge yok, adımları göster',
   'Готово, значок добавлен': 'Tamam, simge eklendi',
   'Камеру забрало другое окно': 'Kamerayı başka bir pencere aldı',
-  'Ролик длиннее трёх минут': 'Video üç dakikadan uzun',
+  'Ролик длиннее пятнадцати минут': 'Video on beş dakikadan uzun',
 
   /* вкладка «Стримы» в ленте, v=689 */
   'Стримы': 'Yayınlar',

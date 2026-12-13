@@ -3453,7 +3453,7 @@ CW.словарь('ro', {
   'Значка нет, показать шаги': 'Nu există pictograma, arată pașii',
   'Готово, значок добавлен': 'Gata, pictograma a fost adăugată',
   'Камеру забрало другое окно': 'Camera a fost preluată de altă fereastră',
-  'Ролик длиннее трёх минут': 'Clipul este mai lung de trei minute',
+  'Ролик длиннее пятнадцати минут': 'Clipul este mai lung de cincisprezece minute',
 
   /* вкладка «Стримы» в ленте, v=689 */
   'Стримы': 'Transmisiuni',

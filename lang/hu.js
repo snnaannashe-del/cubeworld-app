@@ -3453,7 +3453,7 @@ CW.словарь('hu', {
   'Значка нет, показать шаги': 'Nincs ikon, mutasd a lépéseket',
   'Готово, значок добавлен': 'Kész, az ikon hozzáadva',
   'Камеру забрало другое окно': 'A kamerát egy másik ablak vette át',
-  'Ролик длиннее трёх минут': 'A videó hosszabb három percnél',
+  'Ролик длиннее пятнадцати минут': 'A videó hosszabb tizenöt percnél',
 
   /* вкладка «Стримы» в ленте, v=689 */
   'Стримы': 'Adások',
