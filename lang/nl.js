@@ -3453,7 +3453,7 @@ CW.словарь('nl', {
   'Значка нет, показать шаги': 'Geen pictogram, toon de stappen',
   'Готово, значок добавлен': 'Klaar, het pictogram staat er',
   'Камеру забрало другое окно': 'Een ander venster heeft de camera overgenomen',
-  'Ролик длиннее трёх минут': 'De video duurt langer dan drie minuten',
+  'Ролик длиннее пятнадцати минут': 'De video duurt langer dan vijftien minuten',
 
   /* вкладка «Стримы» в ленте, v=689 */
   'Стримы': 'Streams',
