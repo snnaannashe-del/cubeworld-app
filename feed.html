@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261213-1114" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261213-1115" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261213-1114" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261213-1115" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261213-1114">
-<link rel="stylesheet" href="shared/style.css?v=20261213-1114">
-<link rel="stylesheet" href="shared/window.css?v=20261213-1114">
-<link rel="stylesheet" href="shared/account.css?v=20261213-1114">
-<script src="shared/theme.js?v=20261213-1114"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261213-1114">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261213-1115">
+<link rel="stylesheet" href="shared/style.css?v=20261213-1115">
+<link rel="stylesheet" href="shared/window.css?v=20261213-1115">
+<link rel="stylesheet" href="shared/account.css?v=20261213-1115">
+<script src="shared/theme.js?v=20261213-1115"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261213-1115">
 <!--
   ЛЕНТА.
 
@@ -944,20 +944,20 @@ html.эфир-в-ленте .вкладки{ visibility:hidden !important; }
 </head>
 <body>
 
-<script src="shared/api.js?v=20261213-1114"></script>
-<script src="shared/ui.js?v=20261213-1114"></script>
-<script src="shared/смайлы.js?v=20261213-1114"></script>
-<script src="shared/лица.js?v=20261213-1114"></script>
-<script src="shared/эфир.js?v=20261213-1114"></script>
-<script src="shared/icons.js?v=20261213-1114"></script>
-<script src="shared/window.js?v=20261213-1114"></script>
-<script src="shared/без-копий.js?v=20261213-1114"></script>
-<script src="shared/time.js?v=20261213-1114"></script>
-<script src="shared/auth.js?v=20261213-1114"></script>
-<script src="shared/lang.js?v=20261213-1114"></script>
-<script src="shared/account.js?v=20261213-1114"></script>
-<script src="shared/shell.js?v=20261213-1114"></script>
-<script src="shared/shelf.js?v=20261213-1114"></script>
+<script src="shared/api.js?v=20261213-1115"></script>
+<script src="shared/ui.js?v=20261213-1115"></script>
+<script src="shared/смайлы.js?v=20261213-1115"></script>
+<script src="shared/лица.js?v=20261213-1115"></script>
+<script src="shared/эфир.js?v=20261213-1115"></script>
+<script src="shared/icons.js?v=20261213-1115"></script>
+<script src="shared/window.js?v=20261213-1115"></script>
+<script src="shared/без-копий.js?v=20261213-1115"></script>
+<script src="shared/time.js?v=20261213-1115"></script>
+<script src="shared/auth.js?v=20261213-1115"></script>
+<script src="shared/lang.js?v=20261213-1115"></script>
+<script src="shared/account.js?v=20261213-1115"></script>
+<script src="shared/shell.js?v=20261213-1115"></script>
+<script src="shared/shelf.js?v=20261213-1115"></script>
 <script>
 'use strict';
 
@@ -3510,92 +3510,115 @@ function дальниеОсвободить(кадр) {
 
    Число оживлений держим на узле (data-оживили): по нему видно, было
    ли лечение, и его же читает мерка. */
+/* ── v=1115 · СТОРОЖ СМОТРИТ НА ЭКРАН, А НЕ НА СЧЁТЧИК ──
+   Анна, запись экрана 14.12: ролик «с пирамидками» (минута) встал
+   на первом кадре, полоска при этом бежала, и сторож его так и не
+   поднял. Причина двойная:
+   1) на айфоне счётчик раскодированных кадров растёт и тогда, когда
+      на экран кадры не попадают (декодер работает, слой не рисует) -
+      сторож думал, что всё хорошо;
+   2) лечение было только «толчок на месте» (v=968), а застывший слой
+      толчок не будит. Будит его только переподача источника - то
+      самое, что Анна делала руками, листая назад и вперёд.
+   Теперь: где браузер умеет requestVideoFrameCallback (айфон с iOS
+   15.4, Chrome, Android), считаем кадры, ПОКАЗАННЫЕ на экране. Нет
+   новых показанных кадров 1,4 с при идущем времени - сначала толчок,
+   не помог - переподаём источник с того же места, а пока он
+   перечитывается, поверх стоит обложка (не чёрный кадр, v=948). */
 var СТОРОЖЧАСЫ = null;
+function показанныеСчитать(в) {
+  if (в._показСчёт || typeof в.requestVideoFrameCallback !== 'function') return;
+  в._показСчёт = true;
+  в._показано = 0;
+  var шаг = function (сейчас, м) {
+    в._показано = (м && м.presentedFrames) ? м.presentedFrames : (в._показано + 1);
+    в._показаноВсего = (в._показаноВсего || 0) + 1;
+    try { в.requestVideoFrameCallback(шаг); } catch (е) { в._показСчёт = false; }
+  };
+  try { в.requestVideoFrameCallback(шаг); } catch (е) { в._показСчёт = false; }
+}
 function сторожЗавести(кадр) {
   сторожСнять();
   var в = кадр && кадр.querySelector('video');
   if (!в) return;
+  в.dataset.оживили = '0';          /* новое появление на экране - новый счёт */
+  показанныеСчитать(в);
   var прошлоеВремя = -1, прошлоКадров = -1, стоим = 0;
   СТОРОЖЧАСЫ = setInterval(function () {
-    if (!в.isConnected || в.paused || в.ended) { стоим = 0; return; }
+    if (!в.isConnected || в.paused || в.ended || в.seeking || document.hidden) { стоим = 0; return; }
     var т = в.currentTime || 0;
     if (т > 0.3) кадр.classList.add('идёт');   /* v=977 · идёт - обложку прочь */
     var к = 0;
-    try {
-      var м = в.getVideoPlaybackQuality ? в.getVideoPlaybackQuality() : null;
-      к = м ? (м.totalVideoFrames || 0) : (в.webkitDecodedFrameCount || 0);
-    } catch (е) { к = 0; }
+    if (в._показСчёт) {
+      /* v=1115 · кадры, которые правда легли на экран */
+      к = в._показаноВсего || 0;
+    } else {
+      try {
+        var м = в.getVideoPlaybackQuality ? в.getVideoPlaybackQuality() : null;
+        к = м ? (м.totalVideoFrames || 0) : (в.webkitDecodedFrameCount || 0);
+      } catch (е) { к = 0; }
+    }
     /* Браузер, который счётчик кадров не ведёт вовсе, отдаёт ноль
        всегда. Такой ответ за «застыло» не считаем, иначе сторож
-       оживлял бы исправный ролик без конца. */
-    var счётЕсть = (к > 0) || (прошлоКадров > 0);
+       оживлял бы исправный ролик без конца. С показанными кадрами
+       ноль - честный ответ: ни одного кадра на экране не было. */
+    var счётЕсть = в._показСчёт || (к > 0) || (прошлоКадров > 0);
     var времяИдёт = прошлоеВремя >= 0 && (т - прошлоеВремя) > 0.2;
     var кадровНет = счётЕсть && прошлоКадров >= 0 && к === прошлоКадров;
     стоим = (времяИдёт && кадровНет) ? (стоим + 1) : 0;
     прошлоеВремя = т; прошлоКадров = к;
-    if (стоим < 3) return;                 /* три проверки подряд = 2,1 с (v=960: было 1,4) */
+    if (стоим < 2) return;                 /* две проверки подряд = 1,4 с */
     стоим = 0;
-    /* Больше трёх раз на один кадр не лечим: если не помогло трижды,
+    /* Больше четырёх раз за одно появление не лечим: если не помогло,
        беда не в проигрывателе, и дёргать его дальше только хуже. */
-    if (Number(в.dataset.оживили || 0) >= 3) { сторожСнять(); return; }
-    оживить(в);
+    if (Number(в.dataset.оживили || 0) >= 4) { сторожСнять(); return; }
+    оживить(в, кадр);
   }, 700);
 }
 function сторожСнять() {
   if (СТОРОЖЧАСЫ) { clearInterval(СТОРОЖЧАСЫ); СТОРОЖЧАСЫ = null; }
 }
-function обложкуВернуть(в) {
-  if (!в || !в.dataset.заставка) return;
-  try { в.poster = CW.миниатюра ? CW.миниатюра(в.dataset.заставка, Math.max(360, окно_ширина()))
-                               : CW.файл(в.dataset.заставка); } catch (е) { return; }
-  var снять = function () {
-    в.removeEventListener('playing', снять);
-    в.removeEventListener('loadeddata', снять);
-    if (в.poster) в.removeAttribute('poster');
-  };
-  в.addEventListener('playing', снять);
-  в.addEventListener('loadeddata', снять);
-}
-function оживить(в) {
+function оживить(в, кадр) {
   var где = в.currentTime || 0;
   var адрес = в.getAttribute('src') || '';
+  var было = Number(в.dataset.оживили || 0) + 1;
+  в.dataset.оживили = String(было);
   /* v=912 · Под hls.js адрес - blob: от MediaSource, переподать его нельзя:
      просим сам hls.js восстановить декодер. */
   if (в._hls) {
-    в.dataset.оживили = String(Number(в.dataset.оживили || 0) + 1);
     try { в._hls.recoverMediaError(); } catch (е) {}
     return;
   }
   if (!адрес || адрес.indexOf('blob:') === 0) return;
-  var было = Number(в.dataset.оживили || 0) + 1;
-  в.dataset.оживили = String(было);
-  /* ── СНАЧАЛА МЯГКО: ТОЛЧОК НА МЕСТЕ. v=960 ──
-     Анна, запись экрана: ролик моргает чёрным прямо посреди просмотра.
-     Это и была переподача источника: на айфоне счётчик нарисованных
-     кадров иногда отстаёт, сторож считал ролик застывшим и перечитывал
-     его целиком - а перечитывание это всегда чёрный кадр.
-     Теперь первые два раза только перематываем на то же место: декодер
-     просыпается, а картинка не пропадает. Перечитываем лишь на третий. */
-  /* v=968 · Перечитывание больше не делаем вовсе: на айфоне это всегда
-     чёрный кадр и прыжок. Только толчок на месте, до трёх раз. */
-  if (true) {
+  /* Первый раз - толчок на месте (v=960): чаще всего этого хватает,
+     и картинка не пропадает ни на миг. */
+  if (было === 1) {
     try { в.currentTime = Math.max(0, где - 0.001); } catch (е) {}
     var пп = в.play();
     if (пп && пп.catch) пп.catch(function () {});
     return;
   }
-  /* v=948 · Анна: ролик посреди показа становился чёрным. Это и есть
-     переподача источника: пока ролик перечитывается, на экране было
-     пусто. Возвращаем обложку и снимаем её, когда пошли кадры. */
-  обложкуВернуть(в);
-  try {
-    в.pause();
-    в.removeAttribute('src');
-    в.load();
-    в.src = адрес;
-    в.currentTime = где;
+  /* ── v=1115 · НЕ ПОМОГЛО - ПЕРЕПОДАЁМ ИСТОЧНИК, ПОД ОБЛОЖКОЙ ──
+     В v=968 это убрали из-за чёрного кадра. Чёрным его делал пустой
+     ролик без обложки. Теперь на время перечитывания возвращаем
+     картинку-обложку кадра (img.обложка-ролика) и снимаем её, когда
+     пошли новые кадры. Место в ролике сохраняется. */
+  var к = кадр || в.closest('.кадр');
+  if (к) к.classList.remove('идёт');
+  var чистый = адрес.split('#')[0];
+  var пуск = function () {
+    в.removeEventListener('loadedmetadata', пуск);
+    try { в.currentTime = где; } catch (е) {}
     var п = в.play();
     if (п && п.catch) п.catch(function () {});
+  };
+  try {
+    в.pause();
+    в.addEventListener('loadedmetadata', пуск);
+    в._показСчёт = false;          /* после load() счёт кадров заводим заново */
+    в.src = чистый + '#t=' + Math.max(0.001, где).toFixed(3);
+    в.load();
+    показанныеСчитать(в);
   } catch (е) {}
 }
 
