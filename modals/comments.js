@@ -488,16 +488,21 @@ CW.модаль('comments', function (данные) {
                 + '<span>' + число + '</span>';
 
     б.onclick = function () {
+      /* v=1113 · Одна оценка за раз: пока ответ в пути, нажатия по
+         обоим пальцам этого комментария ждут. */
+      if (к._оценкаИдёт) return;
+      к._оценкаИдёт = true;
       CW.спросить(А.оценка(к, ответЛи),
                   { способ: 'POST', тихо: true, тело: { type: вид } })
         .then(function (о) {
+          к._оценкаИдёт = false;
           if (!о) return;
           к.likes = о.likes; к.dislikes = о.dislikes; к.user_like = о.user_like;
           var ряд = б.parentNode;
           ряд.replaceChild(оценка(к, ответЛи, 'like'), ряд.children[0]);
           ряд.replaceChild(оценка(к, ответЛи, 'dislike'), ряд.children[1]);
         })
-        .catch(function () { CW.сказать(Т('Оценка не прошла')); });
+        .catch(function () { к._оценкаИдёт = false; CW.сказать(Т('Оценка не прошла')); });
     };
     return б;
   }

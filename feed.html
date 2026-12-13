@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261213-1112" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261213-1114" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261213-1112" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261213-1114" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261213-1112">
-<link rel="stylesheet" href="shared/style.css?v=20261213-1112">
-<link rel="stylesheet" href="shared/window.css?v=20261213-1112">
-<link rel="stylesheet" href="shared/account.css?v=20261213-1112">
-<script src="shared/theme.js?v=20261213-1112"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261213-1112">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261213-1114">
+<link rel="stylesheet" href="shared/style.css?v=20261213-1114">
+<link rel="stylesheet" href="shared/window.css?v=20261213-1114">
+<link rel="stylesheet" href="shared/account.css?v=20261213-1114">
+<script src="shared/theme.js?v=20261213-1114"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261213-1114">
 <!--
   ЛЕНТА.
 
@@ -944,20 +944,20 @@ html.эфир-в-ленте .вкладки{ visibility:hidden !important; }
 </head>
 <body>
 
-<script src="shared/api.js?v=20261213-1112"></script>
-<script src="shared/ui.js?v=20261213-1112"></script>
-<script src="shared/смайлы.js?v=20261213-1112"></script>
-<script src="shared/лица.js?v=20261213-1112"></script>
-<script src="shared/эфир.js?v=20261213-1112"></script>
-<script src="shared/icons.js?v=20261213-1112"></script>
-<script src="shared/window.js?v=20261213-1112"></script>
-<script src="shared/без-копий.js?v=20261213-1112"></script>
-<script src="shared/time.js?v=20261213-1112"></script>
-<script src="shared/auth.js?v=20261213-1112"></script>
-<script src="shared/lang.js?v=20261213-1112"></script>
-<script src="shared/account.js?v=20261213-1112"></script>
-<script src="shared/shell.js?v=20261213-1112"></script>
-<script src="shared/shelf.js?v=20261213-1112"></script>
+<script src="shared/api.js?v=20261213-1114"></script>
+<script src="shared/ui.js?v=20261213-1114"></script>
+<script src="shared/смайлы.js?v=20261213-1114"></script>
+<script src="shared/лица.js?v=20261213-1114"></script>
+<script src="shared/эфир.js?v=20261213-1114"></script>
+<script src="shared/icons.js?v=20261213-1114"></script>
+<script src="shared/window.js?v=20261213-1114"></script>
+<script src="shared/без-копий.js?v=20261213-1114"></script>
+<script src="shared/time.js?v=20261213-1114"></script>
+<script src="shared/auth.js?v=20261213-1114"></script>
+<script src="shared/lang.js?v=20261213-1114"></script>
+<script src="shared/account.js?v=20261213-1114"></script>
+<script src="shared/shell.js?v=20261213-1114"></script>
+<script src="shared/shelf.js?v=20261213-1114"></script>
 <script>
 'use strict';
 
@@ -1518,9 +1518,44 @@ function подгрузитьСвежее(д) {
   var было = {};
   С.всё.forEach(function (п) { было[п.id] = 1; });
   var новых = 0;
-  д.forEach(function (п) { if (!было[п.id]) { С.всё.push(п); новых++; } });
+  /* v=1113 · Анна: «лайк под первым видео можно поставить как бы два
+     раза». Лента встаёт из запаса - копии ответа, снятой ДО того, как
+     человек поставил лайк. Свежая лента приезжала следом, но уже
+     стоящие записи не трогала: сердце оставалось пустым, счёт старым,
+     и второе нажатие на деле СНИМАЛО лайк. Теперь у стоящих записей
+     поправляем счёты и «моё» по свежему ответу; сам кадр не трогаем. */
+  var поНомеру = {};
+  С.всё.forEach(function (п) { поНомеру[п.id] = п; });
+  д.forEach(function (св) {
+    var п = поНомеру[св.id];
+    if (!п) { С.всё.push(св); новых++; return; }
+    if (п !== св) освежитьДела(п, св);
+  });
   if (!новых) return;
   отобрать();
+}
+
+/* Счёты и «моё» у записи, что уже стоит на экране. Пока лайк этой
+   записи в пути, его не трогаем: ответ на нажатие новее ленты. */
+function освежитьДела(п, св) {
+  if (!п._лайкИдёт) {
+    if (св.likes != null) п.likes = св.likes;
+    if (св.liked != null) п.liked = !!св.liked;
+  }
+  if (св.comment_count != null) п.comment_count = св.comment_count;
+  if (св.commented != null) п.commented = !!св.commented;
+  if (св.saved != null) п.saved = !!св.saved;
+  var кадр = полоса.querySelector('.кадр[data-номер="' + п.id + '"]');
+  if (!кадр) return;
+  if (!п._лайкИдёт) {
+    var кн = кадр.querySelector('.дело.сердце');
+    if (кн) {
+      кн.classList.toggle('горит', !!п.liked);
+      var сч = кн.querySelector('.счёт');
+      if (сч) сч.textContent = кругло(Number(п.likes) || 0);
+    }
+  }
+  if (кадр.querySelector('.дело.коммент .счёт')) обновитьСчётКомментов(п);
 }
 
 function подгрузить(первый) {
@@ -4009,25 +4044,44 @@ function нарисоватьЗвук() {
    ЛАЙК, КОММЕНТАРИИ, ССЫЛКА
    ═══════════════════════════════════════════════════════════════════════ */
 function лайк(п, кадр) {
+  /* v=1113 · Нажатия идут по одному. Прежде каждое нажатие сразу
+     уходило на сервер, а счёт на экране считался от старого числа:
+     два быстрых нажатия показывали чужую цифру, а два запроса разом
+     могли разойтись с сервером. Теперь помним, чего человек хочет
+     (горит или нет), шлём один запрос, а если пока он шёл человек
+     передумал - шлём ещё один, уже от ответа сервера. */
   var кн = кадр.querySelector('.дело.сердце');
-  var счёт = кн.querySelector('.счёт');
+  п._хочу = !кн.classList.contains('горит');
+  показать();
+  if (!п._лайкИдёт) { п._лайкПопыток = 0; послать(); }
 
-  /* Показываем сразу, но считает сервер: с его ответом и поправим. */
-  var былоГорит = кн.classList.contains('горит');
-  кн.classList.toggle('горит', !былоГорит);
-  счёт.textContent = кругло(Math.max(0, (Number(п.likes) || 0) + (былоГорит ? -1 : 1)));
+  function показать() {
+    /* кадр могли перерисовать, пока запрос шёл - берём нынешний */
+    var к = полоса.querySelector('.кадр[data-номер="' + п.id + '"]') || кадр;
+    кн = к.querySelector('.дело.сердце') || кн;
+    var счёт = кн.querySelector('.счёт');
+    var число = (Number(п.likes) || 0) + ((п._хочу ? 1 : 0) - (п.liked ? 1 : 0));
+    кн.classList.toggle('горит', !!п._хочу);
+    счёт.textContent = кругло(Math.max(0, число));
+  }
 
-  CW.спросить('/feed/' + п.id + '/like', { способ: 'POST' })
-    .then(function (о) {
-      п.likes = о.likes; п.liked = !!о.liked;
-      кн.classList.toggle('горит', п.liked);
-      счёт.textContent = кругло(п.likes);
-    })
-    .catch(function (е) {
-      кн.classList.toggle('горит', былоГорит);
-      счёт.textContent = кругло(п.likes || 0);
-      CW.сказать(е.сеть ? Т('Нет связи с сервером') : (е.message || Т('Лайк не прошёл')));
-    });
+  function послать() {
+    п._лайкИдёт = true;
+    CW.спросить('/feed/' + п.id + '/like', { способ: 'POST' })
+      .then(function (о) {
+        п.likes = о.likes; п.liked = !!о.liked;
+        if (п._хочу !== п.liked && ++п._лайкПопыток < 4) { послать(); return; }
+        п._хочу = п.liked;
+        п._лайкИдёт = false;
+        показать();
+      })
+      .catch(function (е) {
+        п._лайкИдёт = false;
+        п._хочу = !!п.liked;
+        показать();
+        CW.сказать(е.сеть ? Т('Нет связи с сервером') : (е.message || Т('Лайк не прошёл')));
+      });
+  }
 }
 
 function обновитьСчётКомментов(п) {
