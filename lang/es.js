@@ -3456,7 +3456,7 @@ CW.словарь('es', {
   'Значка нет, показать шаги': 'No hay icono, muestra los pasos',
   'Готово, значок добавлен': 'Listo, el icono está añadido',
   'Камеру забрало другое окно': 'Otra ventana se llevó la cámara',
-  'Ролик длиннее трёх минут': 'El vídeo dura más de tres minutos',
+  'Ролик длиннее пятнадцати минут': 'El vídeo dura más de quince minutos',
 
   /* вкладка «Стримы» в ленте, v=689 */
   'Стримы': 'Directos',

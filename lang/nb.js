@@ -3453,7 +3453,7 @@ CW.словарь('nb', {
   'Значка нет, показать шаги': 'Ingen ikon, vis trinnene',
   'Готово, значок добавлен': 'Ferdig, ikonet er lagt til',
   'Камеру забрало другое окно': 'Et annet vindu tok kameraet',
-  'Ролик длиннее трёх минут': 'Klippet er lengre enn tre minutter',
+  'Ролик длиннее пятнадцати минут': 'Klippet er lengre enn femten minutter',
 
   /* вкладка «Стримы» в ленте, v=689 */
   'Стримы': 'Sendinger',
