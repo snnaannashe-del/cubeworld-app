@@ -3633,6 +3633,10 @@ CW.словарь('ro', {
   "Докупить": "Cumpără",
   "Место добавлено: +{сколько}": "Spațiu adăugat: +{сколько}",
   "Не вышло докупить место": "Nu s-a putut cumpăra spațiu",
+  "Хранилище +{гб} ГБ на {дней} дн.": "Spațiu +{гб} GB pentru {дней} zile",
+  "Возврат: хранилище +{гб} ГБ не включилось": "Rambursare: spațiul +{гб} GB nu s-a activat",
+  "Нет такого пакета": "Nu există un astfel de pachet",
+  "Не вышло включить место, CUBE вернули": "Spațiul nu s-a putut adăuga, CUBE returnați",
   "ВИП": "VIP",
   /* v=1061 · «Скачать Cube»: файл для своего устройства */
   "Скачать для Android": "Descarcă pentru Android",

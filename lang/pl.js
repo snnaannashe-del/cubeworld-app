@@ -3633,6 +3633,10 @@ CW.словарь('pl', {
   "Докупить": "Dokup",
   "Место добавлено: +{сколько}": "Dodano miejsce: +{сколько}",
   "Не вышло докупить место": "Nie udało się dokupić miejsca",
+  "Хранилище +{гб} ГБ на {дней} дн.": "Miejsce +{гб} GB na {дней} dni",
+  "Возврат: хранилище +{гб} ГБ не включилось": "Zwrot: miejsce +{гб} GB nie zostało włączone",
+  "Нет такого пакета": "Nie ma takiego pakietu",
+  "Не вышло включить место, CUBE вернули": "Nie udało się dodać miejsca, CUBE zwrócone",
   "ВИП": "VIP",
   /* v=1061 · «Скачать Cube»: файл для своего устройства */
   "Скачать для Android": "Pobierz na Androida",
