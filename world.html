@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261214-1116" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261214-1117" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261214-1116" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261214-1117" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261214-1116">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261214-1117">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261214-1116">
-<link rel="stylesheet" href="shared/window.css?v=20261214-1116">
-<link rel="stylesheet" href="shared/account.css?v=20261214-1116">
-<script src="shared/theme.js?v=20261214-1116"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261214-1117">
+<link rel="stylesheet" href="shared/window.css?v=20261214-1117">
+<link rel="stylesheet" href="shared/account.css?v=20261214-1117">
+<script src="shared/theme.js?v=20261214-1117"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -561,22 +561,22 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261214-1116"></script>
-<script src="shared/ui.js?v=20261214-1116"></script>
-<script src="shared/смайлы.js?v=20261214-1116"></script>
-<script src="shared/лица.js?v=20261214-1116"></script>
-<script src="shared/эфир.js?v=20261214-1116"></script>
-<script src="shared/icons.js?v=20261214-1116"></script>
-<script src="shared/window.js?v=20261214-1116"></script>
-<script src="shared/без-копий.js?v=20261214-1116"></script>
-<script src="shared/time.js?v=20261214-1116"></script>
-<script src="shared/auth.js?v=20261214-1116"></script>
-<script src="shared/lang.js?v=20261214-1116"></script>
-<script src="shared/account.js?v=20261214-1116"></script>
-<script src="shared/формы.js?v=20261214-1116"></script>
-<script src="shared/мир3д.js?v=20261214-1116"></script>
-<script src="shared/игра.js?v=20261214-1116"></script>
-<script src="shared/персонаж.js?v=20261214-1116"></script>
+<script src="shared/api.js?v=20261214-1117"></script>
+<script src="shared/ui.js?v=20261214-1117"></script>
+<script src="shared/смайлы.js?v=20261214-1117"></script>
+<script src="shared/лица.js?v=20261214-1117"></script>
+<script src="shared/эфир.js?v=20261214-1117"></script>
+<script src="shared/icons.js?v=20261214-1117"></script>
+<script src="shared/window.js?v=20261214-1117"></script>
+<script src="shared/без-копий.js?v=20261214-1117"></script>
+<script src="shared/time.js?v=20261214-1117"></script>
+<script src="shared/auth.js?v=20261214-1117"></script>
+<script src="shared/lang.js?v=20261214-1117"></script>
+<script src="shared/account.js?v=20261214-1117"></script>
+<script src="shared/формы.js?v=20261214-1117"></script>
+<script src="shared/мир3д.js?v=20261214-1117"></script>
+<script src="shared/игра.js?v=20261214-1117"></script>
+<script src="shared/персонаж.js?v=20261214-1117"></script>
 <script>
 'use strict';
 
@@ -1438,7 +1438,7 @@ function сторожПлавности(сейчас) {
    страницу об этом даже не спрашивают. Но греть зря — может, и это
    наша вина, а не телефона.
 
-   Поэтому: минуту никто не касался экрана — самовращение
+   Поэтому: пять минут (с v=1117; на компьютере и ТВ никогда) никто не касался экрана — самовращение
    останавливается, и кадр рисуется раз в десять заходов, то есть
    примерно шесть раз в секунду вместо шестидесяти. Глазом это не
    видно: человек не смотрит. Первое касание, нажатие, колесо мыши или
@@ -1448,7 +1448,18 @@ function сторожПлавности(сейчас) {
    видно. Кадры в скрытой вкладке останавливает сам браузер — об этом
    заботиться не нужно.
    ═══════════════════════════════════════════════════════════════════════ */
-var ПОКОЙ_ЧЕРЕЗ = 60000;   /* сколько молчать до покоя */
+/* v=1117 · Анна: «я нажал домик, они сами летят, а потом через 1–2 мин
+   останавливаются и висят». Минута — мало: мир успевал замереть, пока
+   человек просто смотрит. Теперь так:
+   — компьютер и телевизор: покоя нет вовсе, мир крутится всё время;
+   — телефон и планшет: покой через пять минут без касаний.
+   Телефон узнаём по метке «палец» (её ставит theme.js), телевизор — по
+   подписи браузера: Android TV тоже пишет «Android», а он не телефон. */
+var ТЕЛЕВИЗОР = /\bTV\b|SMART-TV|SmartTV|GoogleTV|AndroidTV|Tizen|Web0S|webOS|NetCast|BRAVIA|HbbTV|AFT[A-Z]|CrKey|Roku/i
+                  .test((navigator && navigator.userAgent) || '');
+var ПОКОЙ_ЧЕРЕЗ = (!ТЕЛЕВИЗОР && document.documentElement.classList.contains('палец'))
+                  ? 300000     /* телефон: пять минут молчания до покоя */
+                  : Infinity;  /* компьютер и телевизор: покоя нет */
 var ПОКОЙ_ШАГ   = 10;      /* рисуем каждый десятый заход */
 var ТРОНУЛИ = (окноПерф());
 var ПОКОЙСЧЁТ = 0;
