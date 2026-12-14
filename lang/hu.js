@@ -3633,6 +3633,10 @@ CW.словарь('hu', {
   "Докупить": "Vásárlás",
   "Место добавлено: +{сколько}": "Hely hozzáadva: +{сколько}",
   "Не вышло докупить место": "Nem sikerült helyet vásárolni",
+  "Хранилище +{гб} ГБ на {дней} дн.": "Tárhely +{гб} GB {дней} napra",
+  "Возврат: хранилище +{гб} ГБ не включилось": "Visszatérítés: a +{гб} GB tárhely nem kapcsolt be",
+  "Нет такого пакета": "Nincs ilyen csomag",
+  "Не вышло включить место, CUBE вернули": "Nem sikerült hozzáadni a helyet, a CUBE visszakerült",
   "ВИП": "VIP",
   /* v=1061 · «Скачать Cube»: файл для своего устройства */
   "Скачать для Android": "Letöltés Androidra",
