@@ -3743,4 +3743,17 @@ CW.словарь('fi', {
   "Зовём: {имя}": "Soitetaan: {имя}",
   "{имя} исключён из звонка": "{имя} poistettiin puhelusta",
   "В группе уже идёт звонок — подключаю к нему": "Ryhmässä on jo puhelu käynnissä — liitetään siihen",
+  /* v=1127 · картинка поля */
+  "Картинка поля": "Kentän kuva",
+  "Своя картинка или видео": "Oma kuva tai video",
+  "Растянется на всё поле под кубами": "Venyy koko kentälle kuutioiden alle",
+  "Стоит картинка": "Kuva asetettu",
+  "Стоит видео": "Video asetettu",
+  "Картинка легла на поле": "Kuva on kentällä",
+  "Видео легло на поле": "Video on kentällä",
+  "Картинка поля убрана": "Kentän kuva poistettu",
+  "Сперва выбери картинку или видео": "Valitse ensin kuva tai video",
+  "Нужна картинка или видео": "Tarvitaan kuva tai video",
+  "Файл больше {н} МБ": "Tiedosto on yli {н} Mt",
+  "Не сохранится после перезахода: мало места": "Ei tallennu uudelleenkäynnistyksen jälkeen: tila ei riitä",
 });

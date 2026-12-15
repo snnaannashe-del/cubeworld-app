@@ -3743,4 +3743,17 @@ CW.словарь('hu', {
   "Зовём: {имя}": "Hívás: {имя}",
   "{имя} исключён из звонка": "{имя} eltávolítva a hívásból",
   "В группе уже идёт звонок — подключаю к нему": "A csoportban már folyik egy hívás — csatlakoztatlak",
+  /* v=1127 · картинка поля */
+  "Картинка поля": "Mező képe",
+  "Своя картинка или видео": "Saját kép vagy videó",
+  "Растянется на всё поле под кубами": "Az egész mezőre kifeszül a kockák alatt",
+  "Стоит картинка": "Kép beállítva",
+  "Стоит видео": "Videó beállítva",
+  "Картинка легла на поле": "A kép a mezőn van",
+  "Видео легло на поле": "A videó a mezőn van",
+  "Картинка поля убрана": "Mező képe eltávolítva",
+  "Сперва выбери картинку или видео": "Előbb válassz képet vagy videót",
+  "Нужна картинка или видео": "Kép vagy videó kell",
+  "Файл больше {н} МБ": "A fájl nagyobb, mint {н} MB",
+  "Не сохранится после перезахода: мало места": "Újratöltés után nem marad meg: kevés a hely",
 });

@@ -3746,4 +3746,17 @@ CW.словарь('es', {
   "Зовём: {имя}": "Llamando a: {имя}",
   "{имя} исключён из звонка": "{имя} fue quitado de la llamada",
   "В группе уже идёт звонок — подключаю к нему": "Ya hay una llamada en este grupo: te conecto",
+  /* v=1127 · картинка поля */
+  "Картинка поля": "Imagen del campo",
+  "Своя картинка или видео": "Tu propia imagen o video",
+  "Растянется на всё поле под кубами": "Se estira por todo el campo, bajo los cubos",
+  "Стоит картинка": "Imagen puesta",
+  "Стоит видео": "Video puesto",
+  "Картинка легла на поле": "La imagen está en el campo",
+  "Видео легло на поле": "El video está en el campo",
+  "Картинка поля убрана": "Imagen del campo quitada",
+  "Сперва выбери картинку или видео": "Primero elige una imagen o un video",
+  "Нужна картинка или видео": "Se necesita una imagen o un video",
+  "Файл больше {н} МБ": "El archivo supera {н} MB",
+  "Не сохранится после перезахода: мало места": "No se guardará al volver a entrar: falta espacio",
 });

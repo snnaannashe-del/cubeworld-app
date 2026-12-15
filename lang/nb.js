@@ -3743,4 +3743,17 @@ CW.словарь('nb', {
   "Зовём: {имя}": "Ringer: {имя}",
   "{имя} исключён из звонка": "{имя} ble fjernet fra samtalen",
   "В группе уже идёт звонок — подключаю к нему": "Det pågår allerede en samtale i gruppen — kobler deg til",
+  /* v=1127 · картинка поля */
+  "Картинка поля": "Feltbilde",
+  "Своя картинка или видео": "Eget bilde eller video",
+  "Растянется на всё поле под кубами": "Strekkes over hele feltet under kubene",
+  "Стоит картинка": "Bilde valgt",
+  "Стоит видео": "Video valgt",
+  "Картинка легла на поле": "Bildet er på feltet",
+  "Видео легло на поле": "Videoen er på feltet",
+  "Картинка поля убрана": "Feltbilde fjernet",
+  "Сперва выбери картинку или видео": "Velg først et bilde eller en video",
+  "Нужна картинка или видео": "Trenger et bilde eller en video",
+  "Файл больше {н} МБ": "Filen er større enn {н} MB",
+  "Не сохранится после перезахода: мало места": "Lagres ikke etter ny innlasting: for lite plass",
 });

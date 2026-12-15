@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261215-1126" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261215-1127" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261215-1126" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261215-1127" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261215-1126">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261215-1127">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261215-1126">
-<link rel="stylesheet" href="shared/window.css?v=20261215-1126">
-<link rel="stylesheet" href="shared/account.css?v=20261215-1126">
-<script src="shared/theme.js?v=20261215-1126"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261215-1127">
+<link rel="stylesheet" href="shared/window.css?v=20261215-1127">
+<link rel="stylesheet" href="shared/account.css?v=20261215-1127">
+<script src="shared/theme.js?v=20261215-1127"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -258,6 +258,18 @@ html[data-камера="да"] .состояние{ background:rgba(8,8,30,.34);
    идут тем же путём, что и всегда. */
 #полотно.поверх{ position:absolute; inset:0; z-index:2; }
 #полотно3д{ z-index:1; }
+/* ── КАРТИНКА ПОЛЯ ──
+   v=1127. Своя картинка или видео лежит под холстами, по всему полю,
+   «с обрезкой»: растянута без искажений. Холст в это время неба не
+   рисует (см. «небо» ниже и мир3д.js), и картинку видно между кубами.
+   Плоский холст для этого поднят над слоем (position и z-index), иначе
+   слой с порядком лёг бы поверх него. Ловить касания слою незачем. */
+#фон-поля{ position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+#фон-поля[hidden]{ display:none; }
+#фон-поля .фп-узел{ position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; display:block; pointer-events:none; user-select:none; }
+#полотно{ position:relative; z-index:1; }
+html[data-камера="да"] #фон-поля{ display:none; }
 /* v=1038 · Снимок мира с прошлого захода: лежит поверх объёмного
    холста, пока мир не поднимется целиком (см. мир3д.js, «занавес»). */
 #кадр3д{ position:absolute; inset:0; width:100%; height:100%; z-index:1;
@@ -561,22 +573,23 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261215-1126"></script>
-<script src="shared/ui.js?v=20261215-1126"></script>
-<script src="shared/смайлы.js?v=20261215-1126"></script>
-<script src="shared/лица.js?v=20261215-1126"></script>
-<script src="shared/эфир.js?v=20261215-1126"></script>
-<script src="shared/icons.js?v=20261215-1126"></script>
-<script src="shared/window.js?v=20261215-1126"></script>
-<script src="shared/без-копий.js?v=20261215-1126"></script>
-<script src="shared/time.js?v=20261215-1126"></script>
-<script src="shared/auth.js?v=20261215-1126"></script>
-<script src="shared/lang.js?v=20261215-1126"></script>
-<script src="shared/account.js?v=20261215-1126"></script>
-<script src="shared/формы.js?v=20261215-1126"></script>
-<script src="shared/мир3д.js?v=20261215-1126"></script>
-<script src="shared/игра.js?v=20261215-1126"></script>
-<script src="shared/персонаж.js?v=20261215-1126"></script>
+<script src="shared/api.js?v=20261215-1127"></script>
+<script src="shared/ui.js?v=20261215-1127"></script>
+<script src="shared/смайлы.js?v=20261215-1127"></script>
+<script src="shared/лица.js?v=20261215-1127"></script>
+<script src="shared/эфир.js?v=20261215-1127"></script>
+<script src="shared/icons.js?v=20261215-1127"></script>
+<script src="shared/window.js?v=20261215-1127"></script>
+<script src="shared/без-копий.js?v=20261215-1127"></script>
+<script src="shared/time.js?v=20261215-1127"></script>
+<script src="shared/auth.js?v=20261215-1127"></script>
+<script src="shared/lang.js?v=20261215-1127"></script>
+<script src="shared/account.js?v=20261215-1127"></script>
+<script src="shared/формы.js?v=20261215-1127"></script>
+<script src="shared/фон-поля.js?v=20261215-1127"></script>
+<script src="shared/мир3д.js?v=20261215-1127"></script>
+<script src="shared/игра.js?v=20261215-1127"></script>
+<script src="shared/персонаж.js?v=20261215-1127"></script>
 <script>
 'use strict';
 
@@ -830,6 +843,9 @@ function снятьМир(сразу) {
   }
   try {
     СНИМОКК.clearRect(0, 0, ш, в);
+    /* v=1127 · Картинка поля лежит под холстом отдельным слоем, и в
+       эфир она попадает только так: рисуем её в снимок первой. */
+    if (CW.фонПоля && CW.фонПоля.идёт()) CW.фонПоля.нарисовать(СНИМОКК, иш, ив, сх, сш, св, ш, в);
     СНИМОКК.drawImage(ХОЛСТ3Д, сх, 0, сш, св, 0, 0, ш, в);
     /* Поверх - плоский холст: в объёмном режиме на нём лицо
        персонажа, и в эфире кот должен быть тоже. Та же середина. */
@@ -1650,7 +1666,14 @@ function круг() {
      в режиме камеры - живую картинку). */
   var подКамерой = document.documentElement.getAttribute('data-камера') === 'да';
   var своё = CW.полеМира || null;
-  if (подКамерой) {
+  /* ── КАРТИНКА ПОЛЯ ── v=1127
+     Своя картинка или видео лежит под холстом. Небо не заливаем, а
+     очищаем холст: «Цвет поля» виден под картинкой заливкой рамы, а
+     сама картинка смешивается с ним своей шкалой прозрачности. */
+  var своёФон = !подКамерой && CW.фонПоля && CW.фонПоля.идёт();
+  if (своёФон) {
+    К.clearRect(0, 0, М.Ш, М.В);
+  } else if (подКамерой) {
     К.clearRect(0, 0, М.Ш, М.В);
     /* Под камерой свой цвет идёт подкраской, той же плотности, что и
        прежние фоны страницы (.22), умноженной на выбранную шкалу: так

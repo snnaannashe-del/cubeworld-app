@@ -3743,4 +3743,17 @@ CW.словарь('cs', {
   "Зовём: {имя}": "Volám: {имя}",
   "{имя} исключён из звонка": "{имя} odebrán z hovoru",
   "В группе уже идёт звонок — подключаю к нему": "V této skupině už hovor probíhá — připojuji tě",
+  /* v=1127 · картинка поля */
+  "Картинка поля": "Obrázek pole",
+  "Своя картинка или видео": "Vlastní obrázek nebo video",
+  "Растянется на всё поле под кубами": "Roztáhne se přes celé pole pod kostkami",
+  "Стоит картинка": "Obrázek nastaven",
+  "Стоит видео": "Video nastaveno",
+  "Картинка легла на поле": "Obrázek je na poli",
+  "Видео легло на поле": "Video je na poli",
+  "Картинка поля убрана": "Obrázek pole odstraněn",
+  "Сперва выбери картинку или видео": "Nejdřív vyber obrázek nebo video",
+  "Нужна картинка или видео": "Je potřeba obrázek nebo video",
+  "Файл больше {н} МБ": "Soubor je větší než {н} MB",
+  "Не сохранится после перезахода: мало места": "Po novém přihlášení se neuloží: málo místa",
 });

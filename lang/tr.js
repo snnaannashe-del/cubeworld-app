@@ -3743,4 +3743,17 @@ CW.словарь('tr', {
   "Зовём: {имя}": "Aranıyor: {имя}",
   "{имя} исключён из звонка": "{имя} aramadan çıkarıldı",
   "В группе уже идёт звонок — подключаю к нему": "Bu grupta zaten bir arama var — bağlanıyorsun",
+  /* v=1127 · картинка поля */
+  "Картинка поля": "Alan resmi",
+  "Своя картинка или видео": "Kendi resmin veya videon",
+  "Растянется на всё поле под кубами": "Küplerin altında tüm alana yayılır",
+  "Стоит картинка": "Resim ayarlı",
+  "Стоит видео": "Video ayarlı",
+  "Картинка легла на поле": "Resim alana yerleşti",
+  "Видео легло на поле": "Video alana yerleşti",
+  "Картинка поля убрана": "Alan resmi kaldırıldı",
+  "Сперва выбери картинку или видео": "Önce bir resim veya video seç",
+  "Нужна картинка или видео": "Resim veya video gerekli",
+  "Файл больше {н} МБ": "Dosya {н} MB’tan büyük",
+  "Не сохранится после перезахода: мало места": "Yeniden girişte kaydedilmez: yer yetersiz",
 });

@@ -3743,4 +3743,17 @@ CW.словарь('id', {
   "Зовём: {имя}": "Memanggil: {имя}",
   "{имя} исключён из звонка": "{имя} dikeluarkan dari panggilan",
   "В группе уже идёт звонок — подключаю к нему": "Sudah ada panggilan di grup ini — menyambungkan",
+  /* v=1127 · картинка поля */
+  "Картинка поля": "Gambar lapangan",
+  "Своя картинка или видео": "Gambar atau video sendiri",
+  "Растянется на всё поле под кубами": "Membentang di seluruh lapangan, di bawah kubus",
+  "Стоит картинка": "Gambar terpasang",
+  "Стоит видео": "Video terpasang",
+  "Картинка легла на поле": "Gambar sudah di lapangan",
+  "Видео легло на поле": "Video sudah di lapangan",
+  "Картинка поля убрана": "Gambar lapangan dihapus",
+  "Сперва выбери картинку или видео": "Pilih gambar atau video dulu",
+  "Нужна картинка или видео": "Perlu gambar atau video",
+  "Файл больше {н} МБ": "Berkas lebih dari {н} MB",
+  "Не сохранится после перезахода: мало места": "Tidak tersimpan setelah dimuat ulang: ruang kurang",
 });
