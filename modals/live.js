@@ -3997,7 +3997,7 @@ CW.модаль('live', function (данные) {
     var слова = CW.эл('span', '');
     слова.innerHTML = ' ' + (CW.смайлы
       ? CW.смайлы.вТексте(CW.безопасно(с.content || ''))
-      : CW.безопасно(с.content || ''));
+      : CW.безопасно(с.content || '')).replace(/\n/g, '<br>');
     у.appendChild(слова);
     У.лента.appendChild(у);
     строкуСостарить(у);
