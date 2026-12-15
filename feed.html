@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261215-1128" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261215-1129" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261215-1128" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261215-1129" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261215-1128">
-<link rel="stylesheet" href="shared/style.css?v=20261215-1128">
-<link rel="stylesheet" href="shared/window.css?v=20261215-1128">
-<link rel="stylesheet" href="shared/account.css?v=20261215-1128">
-<script src="shared/theme.js?v=20261215-1128"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261215-1128">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261215-1129">
+<link rel="stylesheet" href="shared/style.css?v=20261215-1129">
+<link rel="stylesheet" href="shared/window.css?v=20261215-1129">
+<link rel="stylesheet" href="shared/account.css?v=20261215-1129">
+<script src="shared/theme.js?v=20261215-1129"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261215-1129">
 <!--
   ЛЕНТА.
 
@@ -736,7 +736,8 @@ html.эфир-в-ленте .вкладки{ visibility:hidden !important; }
 .текст-кадр .имя{ font-size:1.4rem; font-weight:700; margin-bottom:12px;
   text-shadow:0 2px 8px rgba(0,0,0,.7); }
 .текст-кадр .что{ font-size:1.1333rem; line-height:1.65;
-  text-shadow:0 1px 6px rgba(0,0,0,.6); word-break:break-word; }
+  text-shadow:0 1px 6px rgba(0,0,0,.6); word-break:break-word;
+  white-space:pre-line; }   /* v=1129 · переносы строк в тексте поста */
 
 .файл-кадр{
   width:100%; height:100%; display:flex; flex-direction:column;
@@ -750,7 +751,7 @@ html.эфир-в-ленте .вкладки{ visibility:hidden !important; }
 .файл-кадр a{ color:#fff; text-decoration:none; font-size:0.8667rem;
   max-width:70%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .файл-кадр .что{ font-size:0.9333rem; color:rgba(255,255,255,.72); line-height:1.6;
-  word-break:break-word; }
+  word-break:break-word; white-space:pre-line; }
 .файл-кадр.сбой .знак{ color:var(--красный); }
 /* v=1034 · «Ролик готовится» поверх обложки, пока Bunny доделывает файл */
 .файл-кадр.готовится{ position:absolute; inset:0; z-index:3; background:rgba(0,0,0,.45);
@@ -847,7 +848,8 @@ html.эфир-в-ленте .вкладки{ visibility:hidden !important; }
 .про.раскрыт .текст{ display:-webkit-box; -webkit-line-clamp:4;
   -webkit-box-orient:vertical; overflow:hidden;
   font-size:0.8667rem; color:#fff; line-height:1.5; margin-top:5px;
-  text-shadow:0 1px 5px rgba(0,0,0,.8); }
+  text-shadow:0 1px 5px rgba(0,0,0,.8);
+  white-space:pre-line; }   /* v=1129 · переносы строк в описании */
 .про.раскрыт .теги{ display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
 .про.раскрыт .нота{ display:flex; align-items:center; gap:6px;
   font-size:0.8rem; color:rgba(255,255,255,.9); margin-top:6px; }
@@ -952,21 +954,21 @@ html.эфир-в-ленте .вкладки{ visibility:hidden !important; }
 </head>
 <body>
 
-<script src="shared/api.js?v=20261215-1128"></script>
-<script src="shared/ui.js?v=20261215-1128"></script>
-<script src="shared/смайлы.js?v=20261215-1128"></script>
-<script src="shared/лица.js?v=20261215-1128"></script>
-<script src="shared/эфир.js?v=20261215-1128"></script>
-<script src="shared/icons.js?v=20261215-1128"></script>
-<script src="shared/window.js?v=20261215-1128"></script>
-<script src="shared/без-копий.js?v=20261215-1128"></script>
-<script src="shared/time.js?v=20261215-1128"></script>
-<script src="shared/auth.js?v=20261215-1128"></script>
-<script src="shared/lang.js?v=20261215-1128"></script>
-<script src="shared/account.js?v=20261215-1128"></script>
-<script src="shared/shell.js?v=20261215-1128"></script>
-<script src="shared/shelf.js?v=20261215-1128"></script>
-<script src="shared/кадр-ролика.js?v=20261215-1128"></script>
+<script src="shared/api.js?v=20261215-1129"></script>
+<script src="shared/ui.js?v=20261215-1129"></script>
+<script src="shared/смайлы.js?v=20261215-1129"></script>
+<script src="shared/лица.js?v=20261215-1129"></script>
+<script src="shared/эфир.js?v=20261215-1129"></script>
+<script src="shared/icons.js?v=20261215-1129"></script>
+<script src="shared/window.js?v=20261215-1129"></script>
+<script src="shared/без-копий.js?v=20261215-1129"></script>
+<script src="shared/time.js?v=20261215-1129"></script>
+<script src="shared/auth.js?v=20261215-1129"></script>
+<script src="shared/lang.js?v=20261215-1129"></script>
+<script src="shared/account.js?v=20261215-1129"></script>
+<script src="shared/shell.js?v=20261215-1129"></script>
+<script src="shared/shelf.js?v=20261215-1129"></script>
+<script src="shared/кадр-ролика.js?v=20261215-1129"></script>
 <script>
 'use strict';
 
