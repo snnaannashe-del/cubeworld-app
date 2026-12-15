@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261215-1125" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261215-1126" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261215-1125" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261215-1126" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261215-1125">
-<link rel="stylesheet" href="shared/style.css?v=20261215-1125">
-<link rel="stylesheet" href="shared/window.css?v=20261215-1125">
-<link rel="stylesheet" href="shared/account.css?v=20261215-1125">
-<script src="shared/theme.js?v=20261215-1125"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261215-1125">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261215-1126">
+<link rel="stylesheet" href="shared/style.css?v=20261215-1126">
+<link rel="stylesheet" href="shared/window.css?v=20261215-1126">
+<link rel="stylesheet" href="shared/account.css?v=20261215-1126">
+<script src="shared/theme.js?v=20261215-1126"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261215-1126">
 <!--
   ЛЕНТА.
 
@@ -952,20 +952,21 @@ html.эфир-в-ленте .вкладки{ visibility:hidden !important; }
 </head>
 <body>
 
-<script src="shared/api.js?v=20261215-1125"></script>
-<script src="shared/ui.js?v=20261215-1125"></script>
-<script src="shared/смайлы.js?v=20261215-1125"></script>
-<script src="shared/лица.js?v=20261215-1125"></script>
-<script src="shared/эфир.js?v=20261215-1125"></script>
-<script src="shared/icons.js?v=20261215-1125"></script>
-<script src="shared/window.js?v=20261215-1125"></script>
-<script src="shared/без-копий.js?v=20261215-1125"></script>
-<script src="shared/time.js?v=20261215-1125"></script>
-<script src="shared/auth.js?v=20261215-1125"></script>
-<script src="shared/lang.js?v=20261215-1125"></script>
-<script src="shared/account.js?v=20261215-1125"></script>
-<script src="shared/shell.js?v=20261215-1125"></script>
-<script src="shared/shelf.js?v=20261215-1125"></script>
+<script src="shared/api.js?v=20261215-1126"></script>
+<script src="shared/ui.js?v=20261215-1126"></script>
+<script src="shared/смайлы.js?v=20261215-1126"></script>
+<script src="shared/лица.js?v=20261215-1126"></script>
+<script src="shared/эфир.js?v=20261215-1126"></script>
+<script src="shared/icons.js?v=20261215-1126"></script>
+<script src="shared/window.js?v=20261215-1126"></script>
+<script src="shared/без-копий.js?v=20261215-1126"></script>
+<script src="shared/time.js?v=20261215-1126"></script>
+<script src="shared/auth.js?v=20261215-1126"></script>
+<script src="shared/lang.js?v=20261215-1126"></script>
+<script src="shared/account.js?v=20261215-1126"></script>
+<script src="shared/shell.js?v=20261215-1126"></script>
+<script src="shared/shelf.js?v=20261215-1126"></script>
+<script src="shared/кадр-ролика.js?v=20261215-1126"></script>
 <script>
 'use strict';
 
@@ -4189,6 +4190,44 @@ function обновитьСчётКомментов(п) {
    пошлёшь — поэтому список у своей записи и у чужой разный, и лишних
    строк, которые всё равно откажут, тут нет.
    ═══════════════════════════════════════════════════════════════════════ */
+/* ── v=1126 · ЗАПИСЬ ЛЕНТЫ СООБЩЕНИЯМИ ПЕРЕПИСКИ ──
+   Что увидит получатель: сами снимки или ролик, а подписью под первым
+   - описание записи и ссылку на неё, чтобы открыть с лайками и
+   комментариями. Ролик Bunny отдаём готовым файлом 720p: плейлист в
+   пузыре переписки не играет. Чего показать нечем (YouTube, только
+   плейлист без файла) - уходит текстом со ссылкой, как прежде. */
+function пересылкойЗаписи(п) {
+  /* В приложении адрес страницы - capacitor://localhost, и такая
+     ссылка у получателя никуда не ведёт. Тогда ссылку даём на сайт. */
+  var корень = /^https?:$/.test(location.protocol)
+    ? location.href.split(/[?#]/)[0].replace(/[^\/]*$/, '')
+    : 'https://cube-world.space/';
+  var ссылка = корень + 'feed.html?post=' + п.id;
+  var подпись = (п.description ? String(п.description).trim() + '\n' : '') + ссылка;
+  var обложка = п.image_url || п.poster_url || '';
+
+  if (!постЛи(п)) {
+    var ролик = '';
+    var бани = String(п.hls_url || '').match(/^(https:\/\/[^\/]+\.b-cdn\.net\/[0-9a-f-]{36}\/)playlist\.m3u8$/i);
+    if (бани) ролик = бани[1] + 'play_720p.mp4';
+    else if (п.video_url && !/youtu|\.m3u8(\?|$)/i.test(п.video_url)) ролик = п.video_url;
+    if (!ролик) return [{ content: подпись }];
+    return [{ content: CW.кадрРолика ? CW.кадрРолика.вшить(ролик, обложка) : ролик,
+              msg_type: 'video', file_url: ролик, file_name: 'video.mp4',
+              caption: подпись }];
+  }
+
+  var снимки = (п.images && п.images.length)
+    ? [].slice.call(п.images).filter(Boolean)
+    : (п.image_url ? [п.image_url] : []);
+  if (!снимки.length) return [{ content: подпись }];
+  return снимки.slice(0, 20).map(function (а, к) {
+    return { content: а, msg_type: 'image', file_url: а,
+             file_name: String(а).split('?')[0].split('/').pop() || 'photo.jpg',
+             caption: к === 0 ? подпись : '' };
+  });
+}
+
 function менюЗаписи(п, кадр) {
   var я = (CW.ясныйЯ() || {}).id;
   var моя = Number(п.user_id) === Number(я);
@@ -4199,6 +4238,16 @@ function менюЗаписи(п, кадр) {
   пункты.push({ зн: CW.значок('поделиться', 16), подпись: Т('Поделиться'),
     делать: function () {
       CW.открыть('share', { что: 'пост', ид: п.id, имя: п.description || '' });
+    } });
+
+  /* v=1126 · Переслать в переписку прямо из ленты. Снимок уходит
+     снимком, альбом альбомом, ролик роликом, а под ними подписью -
+     описание и ссылка на запись. Прежде шла только голая ссылка, а на
+     телефоне пункта не было вовсе: «Поделиться» открывало окно
+     системы, в котором нашей переписки нет. */
+  пункты.push({ зн: CW.значок('речь', 16), подпись: Т('Переслать в переписку'),
+    делать: function () {
+      CW.открыть('forward', { сообщения: пересылкойЗаписи(п) });
     } });
 
   пункты.push({ зн: CW.значок('повтор', 16), подпись: Т('Репост'), делать: function () {
