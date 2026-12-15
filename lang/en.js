@@ -3846,4 +3846,5 @@ CW.словарь('en', {
   "Звонок принят на другом устройстве": "Call answered on another device",
   "Файлы не приехали": "Files did not load",
   "Другой камеры нет": "No other camera",
+  "Камера показывает только чёрное. Проверь кнопку или шторку камеры, закрой другие программы с камерой или выбери другую в «Звуке и камере».": "Your camera is only showing black. Check the camera button or shutter, close other apps using the camera, or pick another one in Sound and camera.",
 });
