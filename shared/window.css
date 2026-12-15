@@ -7477,3 +7477,46 @@ html[data-движение="нет"] .кр-квадрат .кр-куб{ animatio
 .эф-окно video::-webkit-media-controls-start-playback-button{
   display:none !important; -webkit-appearance:none;
 }
+
+/* ── v=1123 · ГРУППОВОЙ ЗВОНОК ИДЁТ БЕЗ ТЕБЯ ─────────────────────────
+   Зелёная кнопка под шапкой группы: горит, пока в группе идёт
+   разговор, в котором тебя нет. Точка мигает — так видно, что звонок
+   живой, а не забытая надпись. */
+.гр-идёт-звонок{
+  display:flex; align-items:center; gap:10px; width:calc(100% - 20px);
+  margin:6px 10px 2px; padding:9px 12px; border-radius:14px; cursor:pointer;
+  border:1px solid rgba(47,180,87,.55); background:rgba(47,180,87,.16);
+  color:var(--текст); font:inherit; font-size:0.9rem; text-align:left;
+  box-shadow:0 0 14px rgba(47,180,87,.28);
+  animation:гр-идёт-гореть 1.8s ease-in-out infinite;
+  flex:0 0 auto; position:relative; z-index:3;
+}
+.гр-идёт-звонок .точка{
+  width:9px; height:9px; border-radius:50%; background:#2fb457; flex:0 0 9px;
+  box-shadow:0 0 0 0 rgba(47,180,87,.7); animation:гр-идёт-точка 1.4s infinite;
+}
+.гр-идёт-звонок .что{ flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.гр-идёт-звонок .кн{
+  flex:0 0 auto; padding:5px 12px; border-radius:999px; background:#2fb457; color:#fff;
+  font-size:0.8rem; font-weight:600;
+}
+.гр-идёт-звонок:hover .кн{ background:#27a04c; }
+@keyframes гр-идёт-гореть{ 0%,100%{ box-shadow:0 0 8px rgba(47,180,87,.2); } 50%{ box-shadow:0 0 18px rgba(47,180,87,.45); } }
+@keyframes гр-идёт-точка{ 0%{ box-shadow:0 0 0 0 rgba(47,180,87,.7); } 70%{ box-shadow:0 0 0 7px rgba(47,180,87,0); } 100%{ box-shadow:0 0 0 0 rgba(47,180,87,0); } }
+
+/* ── v=1123 · МЕНЮ «УЧАСТНИКИ» В ШАПКЕ ЗВОНКА ── */
+.зв-меню{
+  position:fixed; z-index:9700; min-width:210px; max-width:min(300px, calc(100vw - 16px));
+  max-height:60vh; overflow:auto; padding:6px; border-radius:14px;
+  background:var(--окно, #11141d); border:1px solid var(--край2, rgba(255,255,255,.14));
+  box-shadow:0 10px 30px rgba(0,0,0,.45); display:flex; flex-direction:column; gap:2px;
+}
+.зв-меню-пункт{
+  border:none; background:none; color:var(--текст, #fff); font:inherit; font-size:0.9rem;
+  text-align:left; padding:10px 12px; border-radius:10px; cursor:pointer;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.зв-меню-пункт:hover{ background:var(--поле, rgba(255,255,255,.08)); }
+.зв-меню-пункт.опасный{ color:#ff8f8f; }
+.зв-меню-пункт.назад{ color:var(--текст3, #9aa); font-size:0.82rem; }
+.зв-меню-пусто{ padding:10px 12px; color:var(--текст3, #9aa); font-size:0.85rem; }
