@@ -154,6 +154,30 @@
     try { поле2().setSelectionRange(поле2().value.length, поле2().value.length); } catch (е) {}
     function поле2() { return М.тело.querySelector('.правка-поле'); }
 
+    /* v=1131 · Анна: «сделай окно больше, когда я редактирую». Поле
+       было на четыре строки, и длинное сообщение правилось в щёлочку,
+       хотя над окном пустая половина экрана. Теперь поле растёт под
+       текст до 55% видимой высоты (над клавиатурой на телефоне), а
+       дальше прокручивается. Пересчитываем при наборе и когда
+       клавиатура выезжает или уезжает. */
+    function подогнать(вНиз) {
+      var п = поле2();
+      if (!п || !п.isConnected) {
+        if (окно.visualViewport) окно.visualViewport.removeEventListener('resize', подогнать);
+        return;
+      }
+      var в = (окно.visualViewport && окно.visualViewport.height) || окно.innerHeight || 600;
+      var потолок = Math.max(96, Math.round(в * 0.55));
+      п.style.maxHeight = потолок + 'px';
+      п.style.height = 'auto';
+      п.style.height = Math.min(потолок, Math.max(96, п.scrollHeight + 2)) + 'px';
+      if (вНиз === true) п.scrollTop = п.scrollHeight;
+    }
+    поле2().addEventListener('input', подогнать);
+    if (окно.visualViewport) окно.visualViewport.addEventListener('resize', подогнать);
+    подогнать(true);
+    setTimeout(function () { подогнать(true); }, 350);       /* после выезда окна и клавиатуры */
+
     function сохранить() {
       var т = поле2().value.trim();
       if (!т && !н.пустоеМожно) { CW.сказать(Т('Пустое сообщение не сохраняем')); return; }

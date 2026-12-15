@@ -2046,9 +2046,19 @@
       поле.classList.toggle('смайлами', вЦвете);
     }
 
+    /* v=1131 · Анна: «сделай окно больше, когда я пишу». Поле растёт
+       вместе с текстом до 40% видимой высоты экрана (на телефоне с
+       открытой клавиатурой это видимая часть над ней), а не до прежних
+       120 пикселей, где помещалось четыре строки. Дальше — прокрутка. */
+    function потолокПоля() {
+      var в = (окно.visualViewport && окно.visualViewport.height) || окно.innerHeight || 600;
+      return Math.max(120, Math.round(в * 0.4));
+    }
     поле.oninput = function () {
+      var потолок = потолокПоля();
+      поле.style.maxHeight = потолок + 'px';
       поле.style.height = 'auto';
-      поле.style.height = Math.min(120, поле.scrollHeight) + 'px';
+      поле.style.height = Math.min(потолок, поле.scrollHeight) + 'px';
       покраситьПоле();
       нарисоватьКонец();
     };
