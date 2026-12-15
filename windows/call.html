@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="../icons/favicon.svg?v=20261215-1122" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon.svg?v=20261215-1123" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="../icons/favicon-96.png?v=20261215-1122" sizes="96x96" type="image/png">
+<link rel="icon" href="../icons/favicon-96.png?v=20261215-1123" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=20261215-1122">
-<link rel="stylesheet" href="../shared/style.css?v=20261215-1122">
-<link rel="stylesheet" href="../shared/window.css?v=20261215-1122">
-<link rel="stylesheet" href="../shared/account.css?v=20261215-1122">
-<script src="../shared/theme.js?v=20261215-1122"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261215-1122">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=20261215-1123">
+<link rel="stylesheet" href="../shared/style.css?v=20261215-1123">
+<link rel="stylesheet" href="../shared/window.css?v=20261215-1123">
+<link rel="stylesheet" href="../shared/account.css?v=20261215-1123">
+<script src="../shared/theme.js?v=20261215-1123"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261215-1123">
 <!--
   Аудиозвонок — окно поверх программы.
 
@@ -51,22 +51,22 @@
 </head>
 <body>
 
-<script src="../shared/api.js?v=20261215-1122"></script>
-<script src="../shared/ui.js?v=20261215-1122"></script>
-<script src="../shared/смайлы.js?v=20261215-1122"></script>
-<script src="../shared/лица.js?v=20261215-1122"></script>
-<script src="../shared/эфир.js?v=20261215-1122"></script>
-<script src="../shared/icons.js?v=20261215-1122"></script>
-<script src="../shared/window.js?v=20261215-1122"></script>
-<script src="../shared/без-копий.js?v=20261215-1122"></script>
-<script src="../shared/time.js?v=20261215-1122"></script>
-<script src="../shared/auth.js?v=20261215-1122"></script>
-<script src="../shared/lang.js?v=20261215-1122"></script>
-<script src="../shared/account.js?v=20261215-1122"></script>
-<script src="../shared/сокет.js?v=20261215-1122"></script>
-<script src="../shared/shell.js?v=20261215-1122"></script>
-<script src="../shared/call.js?v=20261215-1122"></script>
-<script src="../shared/звонки.js?v=20261215-1122"></script>
+<script src="../shared/api.js?v=20261215-1123"></script>
+<script src="../shared/ui.js?v=20261215-1123"></script>
+<script src="../shared/смайлы.js?v=20261215-1123"></script>
+<script src="../shared/лица.js?v=20261215-1123"></script>
+<script src="../shared/эфир.js?v=20261215-1123"></script>
+<script src="../shared/icons.js?v=20261215-1123"></script>
+<script src="../shared/window.js?v=20261215-1123"></script>
+<script src="../shared/без-копий.js?v=20261215-1123"></script>
+<script src="../shared/time.js?v=20261215-1123"></script>
+<script src="../shared/auth.js?v=20261215-1123"></script>
+<script src="../shared/lang.js?v=20261215-1123"></script>
+<script src="../shared/account.js?v=20261215-1123"></script>
+<script src="../shared/сокет.js?v=20261215-1123"></script>
+<script src="../shared/shell.js?v=20261215-1123"></script>
+<script src="../shared/call.js?v=20261215-1123"></script>
+<script src="../shared/звонки.js?v=20261215-1123"></script>
 <script>
 'use strict';
 
@@ -144,6 +144,15 @@ function личный() {
    сервера: список участников в группе меняется, и держать его в
    адресе страницы значило бы звонить вчерашнему составу. */
 function групповой() {
+  /* v=1123 · ОДИН ЗВОНОК НА ГРУППУ. Знаем, что в группе уже идёт
+     разговор, — не заводим второй, а подключаемся к нему. */
+  if (!А.принят && CW.звонки.идущий && CW.звонки.идущий(А.группа)) {
+    var уже = CW.звонки.идущий(А.группа);
+    location.replace(location.pathname + '?group=' + encodeURIComponent(А.группа)
+      + '&talk=' + encodeURIComponent(уже.разговор) + '&accepted=1&from='
+      + encodeURIComponent(уже.хозяин || ''));
+    return;
+  }
   Promise.all([
     CW.спросить('/groups/' + А.группа + '/info', { тихо: true }),
     CW.спросить('/groups/' + А.группа + '/members?limit=50', { тихо: true })
@@ -155,6 +164,12 @@ function групповой() {
     var я = (CW.ясныйЯ() || {}).id;
     var кому = люди.map(function (ч) { return ч.id || ч.user_id; })
                    .filter(function (и) { return и && Number(и) !== Number(я); });
+    /* v=1123 · Имена участников — для меню «Добавить / Исключить». */
+    var имена = {};
+    люди.forEach(function (ч) {
+      var и = ч.id || ч.user_id;
+      if (и) имена[String(и)] = (CW.имяЧеловека && CW.имяЧеловека(ч)) || ч.name || ч.username || '';
+    });
     /* v=913 · Ответивший зовёт в разговор только первых девятерых из
        списка, и в группе больше двенадцати звонящего среди них могло
        не оказаться: «готов» до него не доходил, и звонок не собирался.
@@ -168,7 +183,8 @@ function групповой() {
       имя: г.name || Т.с('Группа #{н}', { н: А.группа }),
       лицо: '',
       ждать: А.принят ? 'соединяю…' : 'звоню участникам…',
-      назад: НАЗАД
+      назад: НАЗАД,
+      люди: !А.принят          /* v=1123 · меню участников — у начавшего */
     });
 
     if (!кому.length) {
@@ -188,7 +204,8 @@ function групповой() {
     }
     CW.звонки.вести({
       окно: З, кому: кому, видео: false, группа: А.группа,
-      название: г.name || '', разговор: А.разговор, принят: А.принят
+      название: г.name || '', разговор: А.разговор, принят: А.принят,
+      от: А.от, имена: имена
     });
   }).catch(function () {
     CW.сказать(Т('Группа не открылась'));
