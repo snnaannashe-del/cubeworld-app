@@ -741,7 +741,7 @@
     if (РОДЫ.фото.test(имя))  return 'фото';
     if (РОДЫ.видео.test(имя)) return 'видео';
     if (РОДЫ.аудио.test(имя)) return 'аудио';
-    if (/https?:\/\//i.test(String(текст || ''))) return 'ссылки';
+    if (CW.естьСсылка ? CW.естьСсылка(текст) : /https?:\/\//i.test(String(текст || ''))) return 'ссылки';
     return имя ? 'файлы' : 'текст';
   };
 
