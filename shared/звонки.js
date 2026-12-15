@@ -1214,15 +1214,39 @@
   }
 
   /* ── МЕНЮ «УЧАСТНИКИ» У ТОГО, КТО НАЧАЛ ЗВОНОК ── */
-  var МЕНЮ_ЛЮДЕЙ = null;
+  /* v=1124 · Анна (iPhone): «иконка есть, а маленького окна с двумя
+     кнопками нет; нажатие мимо окна — стандартное закрытие». Меню
+     теперь лежит на своей подложке во весь экран: она ловит нажатие
+     мимо (без слушателей на документе, которые на айфоне закрывали
+     меню тем же касанием, что его открыло), а места и слоя меню не
+     зависят от стилей — они заданы прямо в элементе. */
+  var МЕНЮ_ЛЮДЕЙ = null, ПОДЛОЖКА_МЕНЮ = null, МЕНЮ_ОТКРЫТО_В = 0;
   function закрытьМенюЛюдей() {
-    if (МЕНЮ_ЛЮДЕЙ && МЕНЮ_ЛЮДЕЙ.parentNode) МЕНЮ_ЛЮДЕЙ.parentNode.removeChild(МЕНЮ_ЛЮДЕЙ);
-    МЕНЮ_ЛЮДЕЙ = null;
-    документ.removeEventListener('pointerdown', мимоМеню, true);
+    [МЕНЮ_ЛЮДЕЙ, ПОДЛОЖКА_МЕНЮ].forEach(function (у) {
+      if (у && у.parentNode) у.parentNode.removeChild(у);
+    });
+    МЕНЮ_ЛЮДЕЙ = ПОДЛОЖКА_МЕНЮ = null;
   }
-  function мимоМеню(е) {
-    if (МЕНЮ_ЛЮДЕЙ && !МЕНЮ_ЛЮДЕЙ.contains(е.target)) закрытьМенюЛюдей();
+  function подложкаМеню() {
+    var п = документ.createElement('div');
+    п.className = 'зв-меню-подложка';
+    п.setAttribute('aria-hidden', 'true');
+    п.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147482990;'
+      + 'background:rgba(0,0,0,.18);cursor:pointer;-webkit-tap-highlight-color:transparent;';
+    function мимо(е) {
+      е.preventDefault(); е.stopPropagation();
+      /* То же касание, что открыло меню, его не закрывает. */
+      if (Date.now() - МЕНЮ_ОТКРЫТО_В < 350) return;
+      закрытьМенюЛюдей();
+    }
+    п.addEventListener('click', мимо);
+    п.addEventListener('touchend', мимо);
+    return п;
   }
+  function клавишаМеню(е) {
+    if (МЕНЮ_ЛЮДЕЙ && (е.key === 'Escape' || е.key === 'Esc')) закрытьМенюЛюдей();
+  }
+  документ.addEventListener('keydown', клавишаМеню);
   function имяВЗвонке(Р, ид) {
     return (Р.имена && Р.имена[ид]) || (Р.связи[ид] && Р.связи[ид].имя) || Т('Пользователь');
   }
@@ -1252,13 +1276,26 @@
   }
   function показатьМенюЛюдей(якорь, вид) {
     var Р = РАЗГОВОР;
+    var было = !!МЕНЮ_ЛЮДЕЙ;
     закрытьМенюЛюдей();
-    if (!Р || !Р.группа) return;
+    if (!Р) return;
+    if (!было) МЕНЮ_ОТКРЫТО_В = Date.now();
     var м = МЕНЮ_ЛЮДЕЙ = э('div', 'зв-меню');
+    м.setAttribute('role', 'menu');
+    м.style.cssText = 'position:fixed;z-index:2147483000;display:flex;flex-direction:column;'
+      + 'min-width:210px;max-width:calc(100vw - 16px);max-height:60vh;overflow:auto;'
+      + 'padding:6px;gap:2px;border-radius:14px;box-sizing:border-box;'
+      + 'background:#151926;color:#fff;border:1px solid rgba(255,255,255,.14);'
+      + 'box-shadow:0 10px 30px rgba(0,0,0,.45);';
     function пункт(текст, делать, класс) {
       var б = э('button', 'зв-меню-пункт' + (класс ? ' ' + класс : ''), текст);
       б.type = 'button';
-      б.onclick = function (е) { е.stopPropagation(); делать(); };
+      б.setAttribute('role', 'menuitem');
+      б.style.cssText = 'display:block;width:100%;border:none;background:none;font:inherit;'
+        + 'font-size:15px;text-align:start;padding:11px 12px;border-radius:10px;cursor:pointer;'
+        + 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'
+        + 'color:' + (класс === 'опасный' ? '#ff8f8f' : класс === 'назад' ? '#9aa3b2' : '#fff') + ';';
+      б.addEventListener('click', function (е) { е.preventDefault(); е.stopPropagation(); делать(); });
       м.appendChild(б);
       return б;
     }
@@ -1266,15 +1303,18 @@
       пункт(Т('Добавить участника'), function () { показатьМенюЛюдей(якорь, 'добавить'); });
       пункт(Т('Исключить участника'), function () { показатьМенюЛюдей(якорь, 'исключить'); }, 'опасный');
     } else {
-      пункт('‹ ' + Т('Назад'), function () { показатьМенюЛюдей(якорь, null); }, 'назад');
+      пункт((документ.dir === 'rtl' ? '› ' : '‹ ') + Т('Назад'),
+            function () { показатьМенюЛюдей(якорь, null); }, 'назад');
       var в = Object.keys(Р.связи).filter(function (ид) { return Р.связи[ид].пошла; });
       var список = вид === 'добавить'
-        ? (Р.члены || []).filter(function (ид) { return в.indexOf(String(ид)) < 0; })
+        ? (Р.члены || (Array.isArray(Р.кому) ? Р.кому : [])).map(String).filter(function (ид) { return в.indexOf(ид) < 0; })
         : в;
       if (вид === 'добавить' && в.length + 1 >= В_ГРУППЕ_МАКС) список = [];
       if (!список.length) {
-        м.appendChild(э('div', 'зв-меню-пусто',
-          вид === 'добавить' ? Т('Некого добавить') : Т('Некого исключить')));
+        var пусто = э('div', 'зв-меню-пусто',
+          вид === 'добавить' ? Т('Некого добавить') : Т('Некого исключить'));
+        пусто.style.cssText = 'padding:10px 12px;color:#9aa3b2;font-size:14px;';
+        м.appendChild(пусто);
       }
       список.forEach(function (ид) {
         пункт(имяВЗвонке(Р, ид), function () {
@@ -1283,12 +1323,17 @@
         }, вид === 'исключить' ? 'опасный' : '');
       });
     }
+    var п = ПОДЛОЖКА_МЕНЮ = подложкаМеню();
+    документ.body.appendChild(п);
     документ.body.appendChild(м);
-    var к = якорь.getBoundingClientRect();
-    var ш = м.offsetWidth || 220;
-    м.style.top = Math.round(к.bottom + 6) + 'px';
-    м.style.left = Math.max(8, Math.min(окно.innerWidth - ш - 8, Math.round(к.left + к.width / 2 - ш / 2))) + 'px';
-    setTimeout(function () { документ.addEventListener('pointerdown', мимоМеню, true); }, 0);
+    var к = якорь && якорь.getBoundingClientRect ? якорь.getBoundingClientRect()
+          : { left: окно.innerWidth / 2, width: 0, bottom: 60 };
+    var ш = м.offsetWidth || 220, в2 = м.offsetHeight || 100;
+    var верх = Math.round(к.bottom + 6);
+    if (верх + в2 > окно.innerHeight - 8) верх = Math.max(8, окно.innerHeight - в2 - 8);
+    м.style.top = верх + 'px';
+    м.style.left = Math.max(8, Math.min(окно.innerWidth - ш - 8,
+      Math.round(к.left + к.width / 2 - ш / 2))) + 'px';
   }
 
   var слежу = false;
