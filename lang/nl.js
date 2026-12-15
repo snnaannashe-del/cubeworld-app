@@ -3743,4 +3743,17 @@ CW.словарь('nl', {
   "Зовём: {имя}": "Bellen: {имя}",
   "{имя} исключён из звонка": "{имя} is uit het gesprek verwijderd",
   "В группе уже идёт звонок — подключаю к нему": "Er loopt al een gesprek in deze groep — je wordt verbonden",
+  /* v=1127 · картинка поля */
+  "Картинка поля": "Veldafbeelding",
+  "Своя картинка или видео": "Eigen afbeelding of video",
+  "Растянется на всё поле под кубами": "Wordt over het hele veld onder de kubussen uitgerekt",
+  "Стоит картинка": "Afbeelding ingesteld",
+  "Стоит видео": "Video ingesteld",
+  "Картинка легла на поле": "De afbeelding staat op het veld",
+  "Видео легло на поле": "De video staat op het veld",
+  "Картинка поля убрана": "Veldafbeelding verwijderd",
+  "Сперва выбери картинку или видео": "Kies eerst een afbeelding of video",
+  "Нужна картинка или видео": "Een afbeelding of video is nodig",
+  "Файл больше {н} МБ": "Bestand is groter dan {н} MB",
+  "Не сохранится после перезахода: мало места": "Wordt niet bewaard na herladen: te weinig ruimte",
 });

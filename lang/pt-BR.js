@@ -190,4 +190,17 @@ CW.словарь('pt-BR', {
   "Не удалять": "Não excluir",
   "Группа удалена": "Grupo excluído",
   "Создатель удалил эту группу": "O criador excluiu este grupo",
+  /* v=1127 · картинка поля */
+  "Картинка поля": "Imagem do campo",
+  "Своя картинка или видео": "Sua imagem ou vídeo",
+  "Растянется на всё поле под кубами": "Estica por todo o campo, embaixo dos cubos",
+  "Стоит картинка": "Imagem definida",
+  "Стоит видео": "Vídeo definido",
+  "Картинка легла на поле": "A imagem está no campo",
+  "Видео легло на поле": "O vídeo está no campo",
+  "Картинка поля убрана": "Imagem do campo removida",
+  "Сперва выбери картинку или видео": "Primeiro escolha uma imagem ou vídeo",
+  "Нужна картинка или видео": "É preciso uma imagem ou vídeo",
+  "Файл больше {н} МБ": "O arquivo tem mais de {н} MB",
+  "Не сохранится после перезахода: мало места": "Não fica salvo ao entrar de novo: pouco espaço",
 });

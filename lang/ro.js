@@ -3743,4 +3743,17 @@ CW.словарь('ro', {
   "Зовём: {имя}": "Sun: {имя}",
   "{имя} исключён из звонка": "{имя} a fost eliminat din apel",
   "В группе уже идёт звонок — подключаю к нему": "În grup e deja un apel — te conectez",
+  /* v=1127 · картинка поля */
+  "Картинка поля": "Imaginea câmpului",
+  "Своя картинка или видео": "Imaginea sau videoclipul tău",
+  "Растянется на всё поле под кубами": "Se întinde pe tot câmpul, sub cuburi",
+  "Стоит картинка": "Imagine setată",
+  "Стоит видео": "Videoclip setat",
+  "Картинка легла на поле": "Imaginea e pe câmp",
+  "Видео легло на поле": "Videoclipul e pe câmp",
+  "Картинка поля убрана": "Imaginea câmpului a fost scoasă",
+  "Сперва выбери картинку или видео": "Alege mai întâi o imagine sau un videoclip",
+  "Нужна картинка или видео": "E nevoie de o imagine sau un videoclip",
+  "Файл больше {н} МБ": "Fișierul depășește {н} MB",
+  "Не сохранится после перезахода: мало места": "Nu se păstrează după reîncărcare: spațiu insuficient",
 });
