@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261214-1117" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261215-1118" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261214-1117" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261215-1118" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261214-1117">
-<link rel="stylesheet" href="shared/style.css?v=20261214-1117">
-<link rel="stylesheet" href="shared/window.css?v=20261214-1117">
-<link rel="stylesheet" href="shared/account.css?v=20261214-1117">
-<script src="shared/theme.js?v=20261214-1117"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261214-1117">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261215-1118">
+<link rel="stylesheet" href="shared/style.css?v=20261215-1118">
+<link rel="stylesheet" href="shared/window.css?v=20261215-1118">
+<link rel="stylesheet" href="shared/account.css?v=20261215-1118">
+<script src="shared/theme.js?v=20261215-1118"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261215-1118">
 <!--
   ЛЕНТА.
 
@@ -774,8 +774,16 @@ html.эфир-в-ленте .вкладки{ visibility:hidden !important; }
    Поэтому теперь она не у края экрана, а над меню, как в тиктоке:
    сама полоска чуть толще, чтобы её было видно на ходу. */
 .жила{ position:absolute; bottom:0; left:0; right:0; height:3px;
-  background:rgba(255,255,255,.22); z-index:15; pointer-events:none; }
-.жила i{ display:block; height:100%; width:0; background:#fff; }
+  background:rgba(255,255,255,.22); z-index:15; }
+.жила i{ display:block; height:100%; width:0; background:#fff; pointer-events:none; }
+/* v=1118 · Анни: «хочу, чтобы можно было двигать ползунок под видео,
+   только ползунок не менять». Вид прежний, три точки. Ловит палец и
+   мышь невидимая полоса в 13 точек: 10 над шкалой и сама шкала. Выше
+   не стали: там уже ряд с автором и кнопками. touch-action:none, чтобы
+   палец на шкале двигал время, а не листал ленту. */
+.жила::before{ content:''; position:absolute; left:0; right:0; top:-10px; bottom:0;
+  cursor:pointer; touch-action:none; }
+.жила{ touch-action:none; }
 
 .пауза, .звуком{
   position:absolute; inset:0; z-index:5; pointer-events:none;
@@ -944,20 +952,20 @@ html.эфир-в-ленте .вкладки{ visibility:hidden !important; }
 </head>
 <body>
 
-<script src="shared/api.js?v=20261214-1117"></script>
-<script src="shared/ui.js?v=20261214-1117"></script>
-<script src="shared/смайлы.js?v=20261214-1117"></script>
-<script src="shared/лица.js?v=20261214-1117"></script>
-<script src="shared/эфир.js?v=20261214-1117"></script>
-<script src="shared/icons.js?v=20261214-1117"></script>
-<script src="shared/window.js?v=20261214-1117"></script>
-<script src="shared/без-копий.js?v=20261214-1117"></script>
-<script src="shared/time.js?v=20261214-1117"></script>
-<script src="shared/auth.js?v=20261214-1117"></script>
-<script src="shared/lang.js?v=20261214-1117"></script>
-<script src="shared/account.js?v=20261214-1117"></script>
-<script src="shared/shell.js?v=20261214-1117"></script>
-<script src="shared/shelf.js?v=20261214-1117"></script>
+<script src="shared/api.js?v=20261215-1118"></script>
+<script src="shared/ui.js?v=20261215-1118"></script>
+<script src="shared/смайлы.js?v=20261215-1118"></script>
+<script src="shared/лица.js?v=20261215-1118"></script>
+<script src="shared/эфир.js?v=20261215-1118"></script>
+<script src="shared/icons.js?v=20261215-1118"></script>
+<script src="shared/window.js?v=20261215-1118"></script>
+<script src="shared/без-копий.js?v=20261215-1118"></script>
+<script src="shared/time.js?v=20261215-1118"></script>
+<script src="shared/auth.js?v=20261215-1118"></script>
+<script src="shared/lang.js?v=20261215-1118"></script>
+<script src="shared/account.js?v=20261215-1118"></script>
+<script src="shared/shell.js?v=20261215-1118"></script>
+<script src="shared/shelf.js?v=20261215-1118"></script>
 <script>
 'use strict';
 
@@ -2846,11 +2854,13 @@ function сделатьКадр(п) {
   if (ролик) {
     ролик.onclick = function () { нажали(к, ролик); };
     ролик.ontimeupdate = function () {
+      if (к.__тянут) return;          /* пока тянут, шкалу ведёт палец */
       var ж = к.querySelector('.жила i');
       if (ж && ролик.duration) {
         ж.style.width = (ролик.currentTime / ролик.duration * 100) + '%';
       }
     };
+    шкалаТянуть(к, ролик);
     /* Ссылка на ролик может быть мёртвой — такого добра в ленте хватает.
        Молча показывать чёрный квадрат нельзя: человек решит, что сломана
        программа, и будет ждать. Говорим прямо — но сперва пробуем
@@ -2858,6 +2868,54 @@ function сделатьКадр(п) {
     ролик.onerror = function () { запасныйПуть(к, ролик); };
   }
   return к;
+}
+
+/* ── ШКАЛУ ПОД РОЛИКОМ МОЖНО ТЯНУТЬ. v=1118 ──
+   Нажали на шкалу или повели по ней пальцем/мышью — ролик встаёт на
+   это место. Пока тянут, белая часть идёт за пальцем сразу, а время
+   ролика догоняет не чаще раза в кадр (иначе телефон захлёбывается
+   перемоткой). Нажатие по шкале не доходит до ролика, поэтому пауза
+   от него не ставится. Шёл ролик — после отпускания идёт дальше. */
+function шкалаТянуть(кадр, ролик) {
+  var жила = кадр.querySelector('.жила');
+  if (!жила) return;
+  var белая = жила.querySelector('i');
+  var ждёт = null, кадрЧасы = 0;
+  function доля(е) {
+    var р = жила.getBoundingClientRect();
+    return Math.max(0, Math.min(1, (е.clientX - р.left) / (р.width || 1)));
+  }
+  function встать(д) {
+    if (белая) белая.style.width = (д * 100) + '%';
+    ждёт = д;
+    if (кадрЧасы) return;
+    кадрЧасы = requestAnimationFrame(function () {
+      кадрЧасы = 0;
+      var всего = ролик.duration;
+      if (ждёт == null || !всего || !isFinite(всего)) return;
+      try { ролик.currentTime = Math.min(всего - 0.05, ждёт * всего); } catch (о) {}
+    });
+  }
+  function отпустить(е) {
+    if (!кадр.__тянут) return;
+    кадр.__тянут = false;
+    try { жила.releasePointerCapture(е.pointerId); } catch (о) {}
+  }
+  жила.addEventListener('pointerdown', function (е) {
+    if (е.button != null && е.button > 0) return;
+    if (!ролик.duration || !isFinite(ролик.duration)) return;
+    е.preventDefault();
+    кадр.__тянут = true;
+    try { жила.setPointerCapture(е.pointerId); } catch (о) {}
+    встать(доля(е));
+  });
+  жила.addEventListener('pointermove', function (е) {
+    if (кадр.__тянут) встать(доля(е));
+  });
+  жила.addEventListener('pointerup', отпустить);
+  жила.addEventListener('pointercancel', отпустить);
+  жила.addEventListener('lostpointercapture', function () { кадр.__тянут = false; });
+  жила.addEventListener('click', function (е) { е.stopPropagation(); });
 }
 
 /* ── РОЛИК С ТЕЛЕФОНА: ВТОРАЯ ПОПЫТКА СВОИМИ СИЛАМИ ──
