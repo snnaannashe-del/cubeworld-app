@@ -1911,6 +1911,19 @@
        списке «свои» у приложения, поэтому он уходит наружу), а то, что
        есть только в памяти страницы, не трогаем и просим обновить
        приложение. В любом случае с сайта не уходим. */
+  /* v=1182 · в приложении Android у плеера ролика своё меню «Скачать»,
+     и оно в окне приложения не работает. Прячем его: сохраняет ролик
+     наша кнопка вверху просмотра и «Сохранить видео» в меню сообщения. */
+  (function () {
+    var ua = (окно.navigator && окно.navigator.userAgent) || '';
+    if (!(/CubeWorldApp/.test(ua) && /Android/i.test(ua))) return;
+    документ.addEventListener('loadstart', function (е) {
+      var в = е.target;
+      if (в && в.tagName === 'VIDEO' && в.controlsList && в.controlsList.add) {
+        try { в.controlsList.add('nodownload'); } catch (_) {}
+      }
+    }, true);
+  })();
   function естьДополнение(кап) {
     var з = кап && кап.PluginHeaders;
     if (!з || !з.some || !кап.nativePromise) return false;
@@ -1935,20 +1948,35 @@
         сохранитьКусками(кап, а, имя, слова);
         return;
       }
+      /* v=1182 · Анни: «на андроиде видео - обе кнопки не работают».
+         Приложение само качает файл по адресу; не вышло (зона доставки
+         роликов не отдала его приложению) - берём тот же файл так же,
+         как сайт на ПК (fetch из окна сайта), и отдаём приложению
+         кусками. И то же самое через наш сервер. */
       var найти = CW.готовыйРолик ? CW.готовыйРолик(а) : Promise.resolve(а);
       найти.then(function (готов) {
-        return кап.nativePromise('CubeWorldFiles', 'download',
-          { url: готов || а, name: имя || имяИз(готов || а), mime: '', ok: '', fail: '' });
+        var г = готов || а;
+        var свой = CW.свойПуть ? CW.свойПуть(г) : '';
+        var имяФайла = имя || имяИз(г);
+        var пути = [
+          function () { return кап.nativePromise('CubeWorldFiles', 'download',
+                          { url: г, name: имяФайла, mime: '', ok: '', fail: '' }); },
+          function () { return кусками(кап, г, имяФайла); }
+        ];
+        if (свой) {
+          пути.push(function () { return кап.nativePromise('CubeWorldFiles', 'download',
+                                    { url: свой, name: имяФайла, mime: '', ok: '', fail: '' }); });
+          пути.push(function () { return кусками(кап, свой, имяФайла); });
+        }
+        function попытка(и) {
+          if (и >= пути.length) return Promise.reject(new Error('нет'));
+          return пути[и]().catch(function () { return попытка(и + 1); });
+        }
+        return попытка(0);
       }).then(function () {
         CW.сказать(слова.ok, 2500);
-      }).catch(function () {
-        /* Зона не отдала - тот же файл через наш сервер. */
-        var свой = CW.свойПуть ? CW.свойПуть(а) : '';
-        if (!свой) { CW.сказать(слова.fail, 4000); return; }
-        кап.nativePromise('CubeWorldFiles', 'download',
-          { url: свой, name: имя || имяИз(а), mime: '', ok: '', fail: '' })
-          .then(function () { CW.сказать(слова.ok, 2500); },
-                function () { CW.сказать(слова.fail, 4000); });
+      }, function () {
+        CW.сказать(слова.fail, 4000);
       });
       return;
     }
@@ -1969,9 +1997,16 @@
   /* Файл из памяти страницы уходит в приложение кусками base64.
      Кусок кратен 3 байтам, чтобы каждый кусок base64 читался отдельно. */
   function сохранитьКусками(кап, а, имя, слова) {
+    кусками(кап, а, имя).then(function () { CW.сказать(слова.ok, 2500); },
+                              function () { CW.сказать(слова.fail, 4000); });
+  }
+  function кусками(кап, а, имя) {
     var КУСОК = 3 * 128 * 1024;
     var номер = '';
-    окно.fetch(а).then(function (о) { return о.blob(); }).then(function (весь) {
+    return окно.fetch(а).then(function (о) {
+      if (!о || !(о.ok || о.status === 0 && /^(blob|data):/i.test(а))) throw new Error('код ' + (о && о.status));
+      return о.blob();
+    }).then(function (весь) {
       var тип = весь.type || '';
       return кап.nativePromise('CubeWorldFiles', 'start', { name: имя || 'CubeWorld', mime: тип }).then(function (о) {
         номер = о && о.id;
@@ -1984,11 +2019,9 @@
         }
         return дальше(0);
       });
-    }).then(function () {
-      CW.сказать(слова.ok, 2500);
-    }).catch(function () {
+    }).catch(function (е) {
       if (номер) кап.nativePromise('CubeWorldFiles', 'finish', { id: номер, cancel: true }).catch(function () {});
-      CW.сказать(слова.fail, 4000);
+      throw е;
     });
   }
   function вBase64(кусок) {
