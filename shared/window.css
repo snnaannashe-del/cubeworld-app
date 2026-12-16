@@ -5049,6 +5049,23 @@ select.кб-строка{ cursor:pointer; }
   background:#070812; color:#e5e7eb; white-space:pre; overflow:auto;
 }
 .уи-действия{ justify-content:flex-start; margin-top:10px; }
+/* v=1162 · один пульт редактора: плашка, в ней клетки «значок + подпись».
+   На телефоне клетки делят ширину поровну и переносятся вторым рядом
+   внутри той же плашки. */
+.уи-пульт{ display:grid; grid-template-columns:repeat(auto-fill, minmax(64px, 1fr)); gap:2px;
+  margin-top:10px; padding:4px; border-radius:14px;
+  background:var(--поле); border:1px solid var(--край); }
+.уи-клетка{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  min-height:48px; padding:6px 2px; border:0; border-radius:10px; background:none; cursor:pointer;
+  color:var(--текст2); font:inherit; font-size:0.6333rem; line-height:1.15; text-align:center; }
+.уи-клетка span{ max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.уи-клетка:hover:not(:disabled){ background:var(--фон); color:var(--текст); }
+.уи-клетка:disabled{ opacity:.35; cursor:default; }
+.уи-клетка.главная{ color:#fff; background:var(--синий); }
+.уи-клетка.главная.стоп{ background:#ef4444; }
+.уи-клетка.горит{ color:var(--синий); }
+.уи-клетка.опасно{ color:#f87171; }
+.уи-журнал:empty::before{ content:attr(data-пусто); color:var(--текст3); font-family:system-ui,-apple-system,sans-serif; }
 .уи-итог{ font-size:0.7333rem; color:var(--текст2); margin-top:8px; min-height:1em; }
 .уи-итог.хорошо{ color:var(--зелёный); }
 .уи-итог.плохо{ color:var(--красный); }

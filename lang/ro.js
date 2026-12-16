@@ -3946,4 +3946,13 @@ CW.словарь('ro', {
   "По дорогам: OSRM, запасной FOSSGIS": "Pe drumuri: OSRM, FOSSGIS de rezervă",
   "Пробки": "Trafic",
   "Снимки со спутника не пришли: проверь ключ": "Imaginile din satelit n-au venit: verifică cheia",
+  "Стоп": "Oprește",
+  "Весь экран": "Ecran complet",
+  "Черновик": "Ciornă",
+  "Здесь появится то, что пишет игра: console.log() в JS, print() в Python и ошибки красным. Нажми «Запустить».": "Aici apare ce scrie jocul: console.log() în JS, print() în Python și erorile cu roșu. Apasă „Rulează”.",
+  "Игра запущена. Нажимай на шарик!": "Jocul a pornit. Atinge mingea!",
+  "Попал! Очки:": "Lovit! Puncte:",
+  "Страница готова": "Pagina e gata",
+  "Нажатий:": "Atingeri:",
+  "pip — для проектов на Python: слева в «Начать с:» выбери Python": "pip e pentru proiecte Python: în stânga, la „Începe cu:”, alege Python",
 });

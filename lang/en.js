@@ -4062,4 +4062,13 @@ CW.словарь('en', {
   "По дорогам: OSRM, запасной FOSSGIS": "By roads: OSRM, FOSSGIS as backup",
   "Пробки": "Traffic",
   "Снимки со спутника не пришли: проверь ключ": "Satellite images didn't arrive: check the key",
+  "Стоп": "Stop",
+  "Весь экран": "Full screen",
+  "Черновик": "Draft",
+  "Здесь появится то, что пишет игра: console.log() в JS, print() в Python и ошибки красным. Нажми «Запустить».": "What the game writes shows up here: console.log() in JS, print() in Python, and errors in red. Tap “Run”.",
+  "Игра запущена. Нажимай на шарик!": "Game started. Tap the ball!",
+  "Попал! Очки:": "Hit! Score:",
+  "Страница готова": "Page ready",
+  "Нажатий:": "Taps:",
+  "pip — для проектов на Python: слева в «Начать с:» выбери Python": "pip is for Python projects: on the left, under “Start with:”, choose Python",
 });

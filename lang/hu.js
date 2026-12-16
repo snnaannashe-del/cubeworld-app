@@ -3946,4 +3946,13 @@ CW.словарь('hu', {
   "По дорогам: OSRM, запасной FOSSGIS": "Közúton: OSRM, tartalék FOSSGIS",
   "Пробки": "Forgalom",
   "Снимки со спутника не пришли: проверь ключ": "A műholdképek nem jöttek meg: ellenőrizd a kulcsot",
+  "Стоп": "Leállítás",
+  "Весь экран": "Teljes képernyő",
+  "Черновик": "Piszkozat",
+  "Здесь появится то, что пишет игра: console.log() в JS, print() в Python и ошибки красным. Нажми «Запустить».": "Itt jelenik meg, amit a játék kiír: console.log() JS-ben, print() Pythonban és a hibák pirossal. Koppints a „Futtatás” gombra.",
+  "Игра запущена. Нажимай на шарик!": "A játék elindult. Koppints a labdára!",
+  "Попал! Очки:": "Talált! Pont:",
+  "Страница готова": "Az oldal kész",
+  "Нажатий:": "Koppintások:",
+  "pip — для проектов на Python: слева в «Начать с:» выбери Python": "A pip Python-projektekhez való: balra, a „Kezdés ezzel:” résznél válaszd a Pythont",
 });

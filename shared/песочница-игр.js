@@ -305,7 +305,8 @@
       'const c = document.getElementById("screen");',
       'const g = c.getContext("2d");',
       'let x = 60, y = 60, dx = 3, dy = 2, score = 0;',
-      'c.addEventListener("pointerdown", () => { score++; cube.score(score); dx *= 1.1; dy *= 1.1; });',
+      'console.log(' + стр('Игра запущена. Нажимай на шарик!') + ');',
+      'c.addEventListener("pointerdown", () => { score++; cube.score(score); dx *= 1.1; dy *= 1.1; console.log(' + стр('Попал! Очки:') + ', score); });',
       'function step() {',
       '  x += dx; y += dy;',
       '  if (x < 20 || x > c.width - 20) dx = -dx;',
@@ -347,7 +348,8 @@
       '  <button id="b">' + жми + ': 0</button>',
       '  <script>',
       '    let n = 0;',
-      '    b.onclick = () => { n++; b.textContent = ' + JSON.stringify(жми) + ' + ": " + n; cube.score(n); };',
+      '    console.log(' + стр('Страница готова') + ');',
+      '    b.onclick = () => { n++; b.textContent = ' + JSON.stringify(жми) + ' + ": " + n; cube.score(n); console.log(' + стр('Нажатий:') + ', n); };',
       '  <\/script>',
       '</body></html>'
     ].join('\n'); }
