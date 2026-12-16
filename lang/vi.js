@@ -3946,4 +3946,13 @@ CW.словарь('vi', {
   "По дорогам: OSRM, запасной FOSSGIS": "Theo đường: OSRM, dự phòng FOSSGIS",
   "Пробки": "Giao thông",
   "Снимки со спутника не пришли: проверь ключ": "Ảnh vệ tinh không tải được: hãy kiểm tra khóa",
+  "Стоп": "Dừng",
+  "Весь экран": "Toàn màn hình",
+  "Черновик": "Bản nháp",
+  "Здесь появится то, что пишет игра: console.log() в JS, print() в Python и ошибки красным. Нажми «Запустить».": "Những gì trò chơi ghi sẽ hiện ở đây: console.log() trong JS, print() trong Python và lỗi màu đỏ. Bấm “Chạy”.",
+  "Игра запущена. Нажимай на шарик!": "Trò chơi đã chạy. Chạm vào quả bóng!",
+  "Попал! Очки:": "Trúng! Điểm:",
+  "Страница готова": "Trang đã sẵn sàng",
+  "Нажатий:": "Số lần chạm:",
+  "pip — для проектов на Python: слева в «Начать с:» выбери Python": "pip dành cho dự án Python: bên trái, ở “Bắt đầu với:”, chọn Python",
 });

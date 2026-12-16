@@ -3946,4 +3946,13 @@ CW.словарь('nl', {
   "По дорогам: OSRM, запасной FOSSGIS": "Over de weg: OSRM, FOSSGIS als reserve",
   "Пробки": "Verkeer",
   "Снимки со спутника не пришли: проверь ключ": "Satellietbeelden kwamen niet binnen: controleer de sleutel",
+  "Стоп": "Stop",
+  "Весь экран": "Volledig scherm",
+  "Черновик": "Concept",
+  "Здесь появится то, что пишет игра: console.log() в JS, print() в Python и ошибки красным. Нажми «Запустить».": "Hier verschijnt wat het spel schrijft: console.log() in JS, print() in Python en fouten in rood. Tik op ‘Starten’.",
+  "Игра запущена. Нажимай на шарик!": "Spel gestart. Tik op de bal!",
+  "Попал! Очки:": "Raak! Score:",
+  "Страница готова": "Pagina klaar",
+  "Нажатий:": "Tikken:",
+  "pip — для проектов на Python: слева в «Начать с:» выбери Python": "pip is voor Python-projecten: kies links bij ‘Begin met:’ Python",
 });
