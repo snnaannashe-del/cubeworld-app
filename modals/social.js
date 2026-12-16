@@ -675,7 +675,10 @@ CW.модаль('social', function () {
   function подключить(коробка) {
     коробка.innerHTML = '';
     CW.ждём(коробка);
-    CW.послать('/social/tg/claim', {}).then(function (д) {
+    мои = null;
+    узнатьМои().then(function () {
+      return CW.послать('/social/tg/claim', {});
+    }).then(function (д) {
       коробка.innerHTML = '';
       if (д && д.link) window.open(д.link, '_blank', 'noopener');
       коробка.appendChild(э('div', 'сс-мелко',
@@ -701,14 +704,24 @@ CW.модаль('social', function () {
       проверить.type = 'button';
       проверить.onclick = function () {
         проверить.disabled = true;
+        /* v=1142 · Сравниваем привязки на сервере, а не длину списка:
+           если канал уже стоял в списке как чужой (по ссылке), список
+           не растёт, и раньше выходило «Новых каналов пока нет», хотя
+           канал привязался. */
+        var прежние = (мои || []).map(function (м) { return м.handle; });
         мои = null;
         узнатьМои().then(function () {
-          var было = (СПИСОК.telegram || []).length;
+          var новый = (мои || []).filter(function (м) { return прежние.indexOf(м.handle) < 0; })[0];
           слитьМои();
-          var стало = (СПИСОК.telegram || []).length;
-          if (стало > было) {
+          if (новый) {
             CW.сказать(Т('Канал привязан'));
-            площадка(ПЛОЩАДКИ[0], стало - 1);
+            var src = новый.handle.indexOf('id:') === 0 ? новый.handle : 't.me/' + новый.handle;
+            var список = СПИСОК.telegram || [];
+            var где = список.length - 1;
+            список.forEach(function (к, i) {
+              if (к.src.toLowerCase() === src || подпись('telegram', к.src).toLowerCase() === '@' + новый.handle) где = i;
+            });
+            площадка(ПЛОЩАДКИ[0], где);
           } else {
             проверить.disabled = false;
             CW.сказать(Т('Новых каналов пока нет'));
