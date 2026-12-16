@@ -1,0 +1,212 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   СТУДИЯ И МУЗЫКА.  v=1174
+
+       shared/студия.css       окна modals/music-studio.js,
+                               music-export.js и utrack.js
+
+   Отдельным файлом, а не в window.css: студия приезжает, когда её
+   открыли, и тащить её вид на каждую страницу незачем.
+
+   Окно студии — «полуторное» (15 см): сетка из 16 шагов и пэды 4×4 в
+   десяти сантиметрах становятся мелкими для пальца. На телефоне окно
+   и так во всю ширину.
+   ═══════════════════════════════════════════════════════════════════════ */
+.муз-ждём{ padding:24px 0; text-align:center; color:var(--текст3); font-size:0.8rem; }
+.муз-тело{ padding:8px 14px 0 !important; }
+.муз-лист{ display:flex; flex-direction:column; gap:10px; padding-bottom:18px; }
+.муз-листы{ margin:0 0 10px; }
+.муз-банки{ gap:6px; }
+.муз-подпись{ font-size:0.7rem; letter-spacing:.06em; text-transform:uppercase; color:var(--текст3);
+  font-weight:700; margin-top:6px; }
+.муз-намёк{ font-size:0.7rem; color:var(--текст3); line-height:1.45; }
+.муз-инстр{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.муз-мал{ width:auto !important; padding:6px 11px !important; font-size:0.7333rem !important;
+  display:inline-flex !important; align-items:center; gap:6px; min-height:0 !important; }
+.муз-мал svg{ width:15px; height:15px; }
+.муз-мал.горит, .кнопка.горит{ color:#f472b6; border-color:#f472b6; background:rgba(244,114,182,.12); }
+.муз-выбор{ padding:6px 9px; border-radius:10px; border:1px solid var(--край); background:var(--поле);
+  color:var(--текст); font:inherit; font-size:0.7333rem; max-width:100%; }
+.муз-окт{ font-size:0.7333rem; color:var(--текст2); padding:0 4px; }
+
+/* ── пульт: играть, запись, режим, темп, узоры ── */
+.муз-пульт{ padding:8px 12px 8px; border-bottom:1px solid var(--край); display:flex; flex-direction:column;
+  gap:8px; background:var(--фон, inherit); }
+.муз-ряд{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.муз-кн{ width:40px; height:40px; border-radius:50%; border:1px solid var(--край); background:var(--поле);
+  color:var(--текст); display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
+  padding:0; font:inherit; font-weight:700; flex:0 0 auto; touch-action:manipulation; }
+.муз-кн svg{ width:18px; height:18px; }
+.муз-кн.маленькая{ width:30px; height:30px; font-size:0.8rem; }
+.муз-кн.маленькая svg{ width:14px; height:14px; }
+.муз-кн.горит{ color:#f472b6; border-color:#f472b6; background:rgba(244,114,182,.12); }
+.муз-кн.опасная{ color:#f87171; }
+.муз-играть{ width:46px; height:46px; color:#34d399; border-color:rgba(52,211,153,.5); background:rgba(52,211,153,.12); }
+.муз-играть.идёт{ color:#fbbf24; border-color:rgba(251,191,36,.5); background:rgba(251,191,36,.12); }
+.муз-запись i{ width:14px; height:14px; border-radius:50%; background:#ef4444; opacity:.55; display:block; }
+.муз-запись.горит i{ opacity:1; box-shadow:0 0 10px #ef4444; animation:муз-мигать 1s infinite; }
+@keyframes муз-мигать{ 50%{ opacity:.4; } }
+.муз-режим{ display:inline-flex; border:1px solid var(--край); border-radius:999px; overflow:hidden; }
+.муз-реж{ border:0; background:none; color:var(--текст2); padding:7px 11px; font:inherit; font-size:0.7333rem;
+  cursor:pointer; }
+.муз-реж.выбран{ background:rgba(244,114,182,.16); color:#f472b6; font-weight:700; }
+.муз-темп{ display:inline-flex; align-items:center; gap:4px; margin-left:auto; }
+.муз-число{ display:flex; flex-direction:column; align-items:center; min-width:42px; cursor:pointer;
+  user-select:none; -webkit-user-select:none; line-height:1; }
+.муз-число b{ font-size:1rem; }
+.муз-число small{ font-size:0.55rem; color:var(--текст3); margin-top:2px; }
+.муз-узоры{ display:grid; grid-template-columns:repeat(8, 1fr); gap:5px; }
+.муз-узор{ border:1px solid var(--край); background:var(--поле); color:var(--текст); border-radius:9px;
+  padding:6px 0; font:inherit; font-weight:700; font-size:0.8rem; cursor:pointer; touch-action:manipulation; }
+.муз-узор.пустой{ color:var(--текст3); font-weight:500; }
+.муз-узор.выбран{ border-color:#f472b6; color:#f472b6; background:rgba(244,114,182,.12); }
+
+/* ── пэды 4×4 ── */
+.муз-пэды{ display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; touch-action:none;
+  user-select:none; -webkit-user-select:none; width:100%; max-width:min(100%, 440px); margin:0 auto; }
+.муз-пэд{ aspect-ratio:1/1; border-radius:16px; border:1px solid rgba(244,114,182,.35);
+  background:linear-gradient(160deg, rgba(244,114,182,.18), rgba(167,139,250,.10)); color:var(--текст);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:4px;
+  font:inherit; cursor:pointer; touch-action:none; transition:transform .06s, background .1s;
+  -webkit-tap-highlight-color:transparent; min-height:56px; }
+.муз-пэд b{ font-size:0.7333rem; line-height:1.15; text-align:center; word-break:break-word; }
+.муз-пэд small{ font-size:0.6rem; color:var(--текст3); }
+.муз-пэды-бас .муз-пэд{ border-color:rgba(96,165,250,.4); background:linear-gradient(160deg, rgba(96,165,250,.2), rgba(52,211,153,.08)); }
+.муз-пэды-аккорды .муз-пэд{ border-color:rgba(251,191,36,.4); background:linear-gradient(160deg, rgba(251,191,36,.18), rgba(244,114,182,.08)); }
+.муз-пэды-голос .муз-пэд{ border-color:rgba(52,211,153,.4); background:linear-gradient(160deg, rgba(52,211,153,.18), rgba(96,165,250,.08)); }
+.муз-пэд.шум{ border-style:dashed; }
+.муз-пэд.пустой{ background:none; border-style:dashed; color:var(--текст3); }
+.муз-пэд.пустой b{ font-size:1.3rem; font-weight:400; }
+.муз-пэд.жмут{ transform:scale(.94); background:rgba(244,114,182,.45); }
+.муз-пэд.пишет{ background:rgba(239,68,68,.45); border-color:#ef4444; animation:муз-мигать .8s infinite; }
+
+/* ── сетка шагов ── */
+.муз-сетка{ display:flex; flex-direction:column; gap:3px; overflow-x:auto; padding-bottom:2px; }
+.муз-строка{ display:grid; grid-template-columns:minmax(58px, 76px) repeat(16, minmax(16px, 1fr)); gap:3px;
+  align-items:stretch; min-width:360px; }
+.муз-имя{ font-size:0.6333rem; color:var(--текст2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  align-self:center; padding-right:4px; }
+.муз-кл{ height:24px; border-radius:5px; border:1px solid var(--край); background:var(--поле); padding:0;
+  cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+.муз-кл.доля{ border-color:var(--край2, var(--край)); background:rgba(255,255,255,.07); }
+.муз-кл.вкл{ background:#f472b6; border-color:#f472b6; }
+.муз-кл.вкл.громко{ background:#fb7185; box-shadow:inset 0 0 0 2px #fff7; }
+.муз-кл.хвост{ background:rgba(244,114,182,.35); border-color:rgba(244,114,182,.5); }
+.муз-кл.сейчас{ outline:2px solid #fbbf24; outline-offset:-1px; }
+
+/* ── пианино ── */
+.муз-клавиши{ position:relative; height:150px; touch-action:none; user-select:none; -webkit-user-select:none;
+  border-radius:10px; overflow:hidden; }
+.муз-клав{ position:absolute; top:0; padding:0; cursor:pointer; touch-action:none; font:inherit;
+  -webkit-tap-highlight-color:transparent; }
+.муз-клав.белая{ width:calc(100% / 14 - 2px); height:100%; background:#f4f4f5; border:1px solid #a1a1aa;
+  border-radius:0 0 8px 8px; z-index:1; display:flex; align-items:flex-end; justify-content:center; }
+.муз-клав.белая small{ font-size:0.55rem; color:#71717a; padding-bottom:6px; }
+.муз-клав.белая.лад{ background:#fff; }
+.муз-клав.белая.лад small{ color:#db2777; font-weight:700; }
+.муз-клав.чёрная{ width:calc(100% / 14 * 0.6); height:60%; background:#18181b; border:1px solid #000;
+  border-radius:0 0 6px 6px; z-index:2; }
+.муз-клав.чёрная.лад{ background:#3f1d2e; box-shadow:inset 0 -4px 0 #db2777; }
+.муз-клав.жмут{ background:#f472b6 !important; }
+
+/* ── песня ── */
+.муз-часы{ display:flex; align-items:baseline; gap:10px; }
+.муз-часы b{ font-size:1.6rem; font-variant-numeric:tabular-nums; }
+.муз-часы span{ font-size:0.7333rem; color:var(--текст3); }
+.муз-блоки{ display:flex; flex-wrap:wrap; gap:5px; min-height:34px; align-items:center; }
+.муз-блок{ width:34px; height:34px; border-radius:8px; border:0; color:#fff; font:inherit; font-weight:800;
+  cursor:pointer; }
+.муз-блок.сейчас{ outline:2px solid #fbbf24; outline-offset:2px; }
+.муз-добавить .муз-узор{ font-size:0.7rem; }
+.муз-цв0{ background:#ec4899; } .муз-цв1{ background:#8b5cf6; } .муз-цв2{ background:#3b82f6; }
+.муз-цв3{ background:#10b981; } .муз-цв4{ background:#f59e0b; } .муз-цв5{ background:#ef4444; }
+.муз-цв6{ background:#06b6d4; } .муз-цв7{ background:#84cc16; }
+.муз-добавить .муз-узор.муз-цв0, .муз-добавить .муз-узор.муз-цв1, .муз-добавить .муз-узор.муз-цв2,
+.муз-добавить .муз-узор.муз-цв3, .муз-добавить .муз-узор.муз-цв4, .муз-добавить .муз-узор.муз-цв5,
+.муз-добавить .муз-узор.муз-цв6, .муз-добавить .муз-узор.муз-цв7{ color:#fff; border-color:transparent; }
+.муз-добавить .муз-узор.пустой{ opacity:.45; }
+.муз-голос-кн{ display:flex !important; align-items:center; justify-content:center; gap:8px; }
+.муз-голос-кн svg{ width:18px; height:18px; }
+.муз-пишем{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 12px; border-radius:14px;
+  border:1px solid rgba(239,68,68,.5); background:rgba(239,68,68,.1); }
+.муз-пишем i{ width:12px; height:12px; border-radius:50%; background:#ef4444; animation:муз-мигать 1s infinite; }
+.муз-пишем b{ font-size:0.8rem; }
+.муз-время{ font-variant-numeric:tabular-nums; font-size:0.8rem; color:var(--текст2); }
+.муз-уровень{ flex:1 1 80px; height:6px; border-radius:3px; background:var(--поле); overflow:hidden; }
+.муз-уровень em{ display:block; height:100%; width:0; background:linear-gradient(90deg, #34d399, #fbbf24, #ef4444);
+  transition:width .08s; }
+.муз-дорожка{ border:1px solid var(--край); border-radius:14px; padding:10px 12px; display:flex;
+  flex-direction:column; gap:8px; }
+.муз-дор-шапка{ display:flex; align-items:center; gap:8px; }
+.муз-дор-шапка b{ font-size:0.8rem; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.муз-дор-шапка span{ font-size:0.7rem; color:var(--текст3); }
+
+/* ── ползунки и микшер ── */
+.муз-полз{ display:flex; align-items:center; gap:8px; }
+.муз-полз-имя{ font-size:0.7333rem; color:var(--текст2); width:110px; flex:0 0 auto; overflow:hidden;
+  text-overflow:ellipsis; white-space:nowrap; }
+.муз-полз input[type=range]{ flex:1; min-width:60px; accent-color:#f472b6; }
+.муз-полз-знач{ font-size:0.6667rem; color:var(--текст3); width:42px; text-align:right;
+  font-variant-numeric:tabular-nums; }
+.муз-микс .муз-кн{ margin-left:2px; }
+.муз-тоны{ display:grid; grid-template-columns:repeat(12, 1fr); gap:4px; }
+.муз-тон{ border:1px solid var(--край); background:var(--поле); color:var(--текст2); border-radius:8px;
+  padding:6px 0; font:inherit; font-size:0.6667rem; cursor:pointer; }
+.муз-тон.выбран{ border-color:#f472b6; color:#f472b6; font-weight:700; }
+
+/* ── черновики ── */
+.муз-имя-поле{ padding:9px 11px; border-radius:10px; border:1px solid var(--край); background:var(--поле);
+  color:var(--текст); font:inherit; font-size:0.8667rem; }
+.муз-черновик{ display:flex; align-items:center; gap:8px; padding:9px 11px; border:1px solid var(--край);
+  border-radius:12px; }
+.муз-черновик.сейчас{ border-color:#f472b6; }
+.муз-черновик b{ font-size:0.8rem; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.муз-черновик span{ font-size:0.6333rem; color:var(--текст3); }
+
+/* ── выпуск (music-export) ── */
+.вып-полоса{ height:8px; border-radius:4px; background:var(--поле); overflow:hidden; }
+.вып-полоса em{ display:block; height:100%; width:0; background:linear-gradient(90deg, #f472b6, #a78bfa);
+  transition:width .2s; }
+.вып-что{ font-size:0.7333rem; color:var(--текст2); margin-top:6px; }
+.вып-слушать{ width:100%; margin:4px 0 2px; }
+.вып-кнопки{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.вып-кнопки .кнопка{ display:flex; align-items:center; justify-content:center; gap:6px; }
+.вып-кнопки .кнопка svg{ width:16px; height:16px; }
+.вып-кнопки .главная{ grid-column:1/-1; }
+
+/* ── карточка трека (utrack) ── */
+.тр-шапка{ display:flex; align-items:center; gap:12px; }
+.тр-обложка{ width:64px; height:64px; border-radius:16px; display:flex; align-items:center; justify-content:center;
+  color:#fff; flex:0 0 auto; }
+.тр-обложка svg{ width:30px; height:30px; }
+.тр-кто{ font-size:0.7333rem; color:var(--текст3); }
+.тр-бирки{ display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; }
+.тр-бирка{ font-size:0.6333rem; padding:2px 8px; border-radius:999px; border:1px solid var(--край); color:var(--текст2); }
+.тр-плеер{ display:flex; align-items:center; gap:10px; margin:12px 0 6px; }
+.тр-плеер .муз-играть{ width:52px; height:52px; }
+.тр-дорожка{ flex:1; height:8px; border-radius:4px; background:var(--поле); cursor:pointer; position:relative; }
+.тр-дорожка em{ position:absolute; left:0; top:0; bottom:0; width:0; border-radius:4px;
+  background:linear-gradient(90deg, #f472b6, #a78bfa); }
+.тр-время{ font-size:0.6667rem; color:var(--текст3); font-variant-numeric:tabular-nums; min-width:70px; text-align:right; }
+.тр-описание{ font-size:0.8rem; color:var(--текст2); white-space:pre-wrap; line-height:1.4; }
+.тр-кнопки{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.тр-кнопки .кнопка{ width:auto; display:inline-flex; align-items:center; gap:6px; padding:7px 12px; font-size:0.7333rem; }
+.тр-кнопки .кнопка svg{ width:15px; height:15px; }
+.тр-кнопки .горит{ color:#f472b6; border-color:#f472b6; }
+.тр-итог{ font-size:0.7rem; color:var(--текст3); margin-top:6px; }
+
+/* ── вкладка «Музыка» в зале игр ── */
+.зи-музфишки{ grid-column:1/-1; margin:-2px 0 4px; gap:6px; }
+.зи-музфишки .ок-фишка{ padding:4px 10px; font-size:0.7333rem; }
+
+@media (max-width:520px){
+  .муз-пульт{ padding:6px 8px; }
+  .муз-тело{ padding:6px 10px 0 !important; }
+  .муз-кн{ width:36px; height:36px; }
+  .муз-играть{ width:42px; height:42px; }
+  .муз-темп{ margin-left:0; }
+  .муз-пэды{ gap:6px; }
+  .муз-полз-имя{ width:84px; }
+  .муз-строка{ grid-template-columns:52px repeat(16, minmax(15px, 1fr)); gap:2px; }
+  .муз-кл{ height:22px; border-radius:4px; }
+  .вып-кнопки{ grid-template-columns:1fr; }
+}
