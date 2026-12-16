@@ -3988,4 +3988,5 @@ CW.словарь('fi', {
   "не ушло: {беда}": "ei lähtenyt: {беда}",
   "Деньги лежат у площадки, пока ты не скажешь «получил». О сроке и месте договоритесь с продавцом в переписке.": "Rahat pysyvät CubeWorldissa, kunnes sanot saaneesi tuotteen. Sopikaa aika ja paikka myyjän kanssa keskustelussa.",
   "Камера показывает только чёрное. Проверь кнопку или шторку камеры, закрой другие программы с камерой или выбери другую в «Звуке и камере».": "Kamera näyttää vain mustaa. Tarkista kameran painike tai suojus, sulje muut kameraa käyttävät ohjelmat tai valitse toinen kohdasta ”Ääni ja kamera”.",
+  "Заметки себе": "Muistiinpanot itselle",
 });

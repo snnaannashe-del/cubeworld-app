@@ -3988,4 +3988,5 @@ CW.словарь('vi', {
   "не ушло: {беда}": "chưa gửi: {беда}",
   "Деньги лежат у площадки, пока ты не скажешь «получил». О сроке и месте договоритесь с продавцом в переписке.": "Tiền được CubeWorld giữ cho đến khi bạn nói đã nhận hàng. Hãy thỏa thuận thời gian và địa điểm với người bán trong cuộc trò chuyện.",
   "Камера показывает только чёрное. Проверь кнопку или шторку камеры, закрой другие программы с камерой или выбери другую в «Звуке и камере».": "Máy ảnh chỉ hiện màu đen. Hãy kiểm tra nút hoặc nắp che máy ảnh, đóng các ứng dụng khác đang dùng máy ảnh, hoặc chọn máy khác trong «Âm thanh và máy ảnh».",
+  "Заметки себе": "Ghi chú cho bản thân",
 });

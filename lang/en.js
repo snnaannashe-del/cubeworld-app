@@ -4103,4 +4103,5 @@ CW.словарь('en', {
   "цена не в CUBE, платить придётся продавцу напрямую": "price isn't in CUBE, you'll pay the seller directly",
   "не ушло: {беда}": "not sent: {беда}",
   "Деньги лежат у площадки, пока ты не скажешь «получил». О сроке и месте договоритесь с продавцом в переписке.": "The money stays with CubeWorld until you say you got it. Agree on the time and place with the seller in chat.",
+  "Заметки себе": "Notes to self",
 });

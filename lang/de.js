@@ -3997,4 +3997,5 @@ CW.словарь('de', {
   "не ушло: {беда}": "nicht gesendet: {беда}",
   "Деньги лежат у площадки, пока ты не скажешь «получил». О сроке и месте договоритесь с продавцом в переписке.": "Das Geld bleibt bei CubeWorld, bis du sagst, dass du es bekommen hast. Zeit und Ort sprecht ihr im Chat mit dem Verkäufer ab.",
   "Камера показывает только чёрное. Проверь кнопку или шторку камеры, закрой другие программы с камерой или выбери другую в «Звуке и камере».": "Deine Kamera zeigt nur Schwarz. Prüfe die Kamerataste oder -abdeckung, schließe andere Apps, die die Kamera nutzen, oder wähle eine andere unter „Ton und Kamera“.",
+  "Заметки себе": "Notizen an dich",
 });
