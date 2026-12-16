@@ -831,9 +831,12 @@ CW.модаль('social', function (данные) {
         try { имя = подпись('telegram', к.src).replace(/^@/, '').toLowerCase(); } catch (е) {}
         if (!имя || к.src.indexOf('id:') === 0 || /\/\+|joinchat/i.test(к.src)) return;
         if (!/^[a-z][a-z0-9_]{3,31}$/.test(имя) || свои.indexOf(имя) >= 0) return;
-        CW.спросить('/social/tg/bind', { способ: 'POST', тело: { channel: '@' + имя }, тихо: true })
-          .then(function () {
-            б.textContent += '\n@' + имя + ': OK';
+        /* v=1146 · Без «тихо»: тихий запрос при ошибке отдаёт null, а
+           не отказ, и раньше любая ошибка показывалась как «OK». */
+        CW.спросить('/social/tg/bind', { способ: 'POST', тело: { channel: '@' + имя } })
+          .then(function (д) {
+            if (!д || !д.ok) { б.textContent += '\n@' + имя + ': ?'; return; }
+            б.textContent += '\n@' + имя + ': ' + Т('Канал привязан');
             CW.сказать(Т('Канал привязан'));
             мои = null;
             узнатьМои().then(function () { слитьМои(); });
