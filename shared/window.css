@@ -4902,6 +4902,8 @@ select.кб-строка{ cursor:pointer; }
 }
 .зи-знак{ display:flex; }
 .зи-знак svg{ width:22px; height:22px; }
+.зи-знак img{ width:40px; height:40px; border-radius:10px; object-fit:cover; display:block; }
+.ок-знак img{ width:26px; height:26px; border-radius:7px; object-fit:cover; display:block; }
 .зи-имя{ font-size:0.7333rem; font-weight:700; line-height:1.2;
   word-break:break-word; }
 .зи-рек{ font-size:0.6rem; color:var(--текст3); line-height:1.2; }
@@ -4932,13 +4934,31 @@ select.кб-строка{ cursor:pointer; }
   font-size:0.7333rem; width:auto; }
 .уи-кн.горит{ color:var(--синий); border-color:var(--синий); }
 .уи-предел{ font-size:0.7rem; color:var(--текст3); margin-bottom:8px; }
-.уи-знаки{ display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 10px; }
-.уи-знак, .уи-цвет{ width:32px; height:32px; border-radius:10px; cursor:pointer;
+.уи-подпись{ font-size:0.7333rem; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--текст3); font-weight:600; margin:2px 0 6px; }
+/* Ряд значков и ряд цветов — каждый в одну линию на любой ширине. */
+.уи-знаки{ display:flex; flex-wrap:nowrap; justify-content:space-between; gap:4px; margin:0 0 8px; }
+.уи-знаки.уи-цвета{ margin-bottom:12px; padding:0 4px; }
+.уи-знак, .уи-цвет{ flex:0 0 auto; width:30px; height:30px; border-radius:10px; cursor:pointer;
   border:1px solid var(--край); background:none; display:flex;
   align-items:center; justify-content:center; padding:0; }
 .уи-цвет{ width:22px; height:22px; border-radius:50%; align-self:center; }
 .уи-знак.выбран{ border-color:var(--текст2); background:var(--поле); }
 .уи-цвет.выбран{ outline:2px solid var(--текст); outline-offset:2px; }
+/* Девять квадратов значков сжимаются под ширину столбца (на компьютере
+   он 250px), а не вылезают за край. */
+.уи-знаки:not(.уи-цвета) .уи-знак{ flex:1 1 0; min-width:0; max-width:32px; width:auto; height:auto;
+  aspect-ratio:1/1; }
+/* v=1155 · радужный кружок — полная палитра; когда выбран свой цвет,
+   он стоит в серединке, радуга остаётся ободком. */
+.уи-радуга{ position:relative;
+  background:conic-gradient(#f44,#fa0,#fd0,#4c4,#0cf,#55f,#b4f,#f44) !important; }
+.уи-радуга.выбран::after{ content:''; position:absolute; inset:4px; border-radius:50%;
+  background:var(--свой, transparent); }
+/* Своя картинка в ряду значков и на карточках магазина. */
+.уи-фото-кн{ overflow:hidden; }
+.уи-фото-кн img{ width:100%; height:100%; object-fit:cover; display:block; }
+.уи-обложка{ width:100%; height:100%; object-fit:cover; border-radius:inherit; display:block; }
 /* v=1154 · редактор — проект с файлами: слева проект и список файлов,
    справа открытый файл и запуск. На компьютере окно широкое, на
    телефоне столбцы встают друг под друга (Анна: «моб версия такая

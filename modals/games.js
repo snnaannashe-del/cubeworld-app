@@ -158,7 +158,8 @@ CW.модаль('games', function (данные) {
     к.type = 'button';
     к.className = 'зи-карта';
     к.innerHTML =
-        '<span class="зи-знак">' + CW.значок(зн) + '</span>'
+        '<span class="зи-знак">' + (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(зн)
+          ? '<img alt="" src="' + зн + '">' : CW.значок(зн)) + '</span>'
       + '<span class="зи-имя">' + CW.безопасно(имя) + '</span>'
       + '<span class="зи-рек">' + CW.безопасно(под) + '</span>'
       + '<span class="зи-играть">' + CW.безопасно(слово) + '</span>';
