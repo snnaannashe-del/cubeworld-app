@@ -1,0 +1,443 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   СОЦСЕТИ: чужие площадки прямо в кубе.
+
+       CW.открыть('social');
+
+   Анна: «нажимаем иконку, меню телеграм и ютуб, нажимаю на ютуб, ввожу
+   ссылку группы и всё, я смотрю дальше с куба эту группу постоянно».
+   Потом добавились остальные площадки и Forbes.
+
+   Два шага, и оба в одном окне:
+
+       1. Сетка площадок.  Нажал — открылась площадка.
+       2. Площадка.        Сверху её каналы кнопками, последней «+».
+                           Ниже — то, что в выбранном канале.
+
+   ── ЧТО УМЕЕТ КАЖДАЯ ───────────────────────────────────────────────
+   Лента (сервер читает её сам, см. social.py в бэкенде):
+       Telegram, YouTube, Reddit, Rutube, GitHub, RSS, Forbes.
+   Рамка (площадка сама показывает свой плеер или пост по ссылке):
+       Twitch, TikTok, Instagram, X, Spotify, SoundCloud, VK.
+   Писать из куба можно только в свои каналы Telegram: туда админом
+   добавляется бот CubeWorld. Остальное — просмотр.
+
+   Закрытые каналы не поддерживаются нарочно: Анна сказала, что они ей
+   не нужны.
+
+   ── ГДЕ ЖИВЁТ СПИСОК КАНАЛОВ ────────────────────────────────────────
+   В личных настройках на сервере (/me/prefs, ключ «соцсети») и копией
+   в браузере. Так он едет на другое устройство вместе с человеком.
+   ═══════════════════════════════════════════════════════════════════════ */
+CW.модаль('social', function () {
+  'use strict';
+
+  var КЛЮЧ = 'соцсети';
+
+  /* лента: сервер отдаёт записи. рамка: показываем чужой плеер. */
+  var ПЛОЩАДКИ = [
+    { к: 'telegram',   имя: 'Telegram',   цвет: '#2AABEE', вид: 'лента',
+      пример: 't.me/durov' },
+    { к: 'youtube',    имя: 'YouTube',    цвет: '#FF0033', вид: 'лента',
+      пример: 'youtube.com/@channel' },
+    { к: 'twitch',     имя: 'Twitch',     цвет: '#9146FF', вид: 'рамка',
+      пример: 'twitch.tv/name' },
+    { к: 'tiktok',     имя: 'TikTok',     цвет: '#25F4EE', вид: 'рамка',
+      пример: 'tiktok.com/@user/video/…' },
+    { к: 'instagram',  имя: 'Instagram',  цвет: '#E1306C', вид: 'рамка',
+      пример: 'instagram.com/p/…' },
+    { к: 'x',          имя: 'X',          цвет: '#E7E9EA', вид: 'рамка',
+      пример: 'x.com/user/status/…' },
+    { к: 'reddit',     имя: 'Reddit',     цвет: '#FF4500', вид: 'лента',
+      пример: 'reddit.com/r/programming' },
+    { к: 'spotify',    имя: 'Spotify',    цвет: '#1DB954', вид: 'рамка',
+      пример: 'open.spotify.com/playlist/…' },
+    { к: 'soundcloud', имя: 'SoundCloud', цвет: '#FF5500', вид: 'рамка',
+      пример: 'soundcloud.com/artist/track' },
+    { к: 'vk',         имя: 'VK',         цвет: '#0077FF', вид: 'рамка',
+      пример: 'vk.com/video-1_2' },
+    { к: 'rutube',     имя: 'Rutube',     цвет: '#00A1E7', вид: 'лента',
+      пример: 'rutube.ru/channel/123/' },
+    { к: 'rss',        имя: 'RSS',        цвет: '#F99000', вид: 'лента',
+      пример: 'site.com/feed' },
+    { к: 'github',     имя: 'GitHub',     цвет: '#C9D1D9', вид: 'лента',
+      пример: 'github.com/owner/repo' },
+    { к: 'forbes',     имя: 'Forbes',     цвет: '#E5E5E5', вид: 'лента',
+      пример: '', сразу: true }
+  ];
+
+  var СПИСОК = читать();          /* { telegram: [{src, title}], … } */
+  var мои = null;                 /* привязанные каналы Telegram */
+  var бот = '';
+
+  var М = CW.модалка({ имя: 'соцсети', знак: 'глобус', заголовок: Т('Соцсети'),
+                       широкое: true });
+  М.открыть();
+  сетка();
+
+  CW.спросить('/me/prefs?keys=' + encodeURIComponent(КЛЮЧ), { тихо: true })
+    .then(function (д) {
+      var с = д && д.prefs && д.prefs[КЛЮЧ] && д.prefs[КЛЮЧ].v;
+      if (!с) return;
+      try { var о = JSON.parse(с); if (о && typeof о === 'object') { СПИСОК = о; вБраузер(); } } catch (е) {}
+      if (М.тело.querySelector('.сс-сетка')) сетка();
+    }).catch(function () {});
+
+  /* ── хранение ── */
+  function читать() {
+    try { return JSON.parse(localStorage.getItem('cw-' + КЛЮЧ) || '{}') || {}; }
+    catch (е) { return {}; }
+  }
+  function вБраузер() {
+    try { localStorage.setItem('cw-' + КЛЮЧ, JSON.stringify(СПИСОК)); } catch (е) {}
+  }
+  function сохранить() {
+    вБраузер();
+    var т = {};
+    т[КЛЮЧ] = { v: JSON.stringify(СПИСОК), t: Date.now() };
+    CW.спросить('/me/prefs', { способ: 'POST', тело: { prefs: т }, тихо: true })
+      .catch(function () {});
+  }
+
+  function э(тег, класс, текст) {
+    var у = document.createElement(тег);
+    if (класс) у.className = класс;
+    if (текст != null) у.textContent = текст;
+    return у;
+  }
+
+  /* ═════════════ ШАГ 1. СЕТКА ПЛОЩАДОК ═════════════ */
+  function сетка() {
+    М.шапку({ знак: 'глобус', заголовок: Т('Соцсети'), подзаголовок: '' });
+    М.тело.innerHTML = '';
+    var с = э('div', 'сс-сетка');
+    ПЛОЩАДКИ.forEach(function (п) {
+      var б = э('button', 'сс-плитка');
+      б.type = 'button';
+      var буква = э('span', 'сс-буква', п.имя.charAt(0));
+      буква.style.color = п.цвет;
+      буква.style.borderColor = п.цвет;
+      б.appendChild(буква);
+      б.appendChild(э('span', 'сс-имя', п.имя));
+      var сколько = (СПИСОК[п.к] || []).length;
+      if (сколько) б.appendChild(э('span', 'сс-счёт', String(сколько)));
+      б.onclick = function () { площадка(п); };
+      с.appendChild(б);
+    });
+    М.тело.appendChild(с);
+  }
+
+  /* ═════════════ ШАГ 2. ПЛОЩАДКА ═════════════ */
+  function площадка(п, выбрать) {
+    М.шапку({ знак: 'глобус', заголовок: п.имя, подзаголовок: '',
+              назад: сетка });
+    М.тело.innerHTML = '';
+
+    if (п.сразу) {                       /* Forbes: ссылка не нужна */
+      var куда = э('div', 'сс-вид');
+      М.тело.appendChild(куда);
+      лента(п, '', куда);
+      return;
+    }
+
+    var каналы = СПИСОК[п.к] || [];
+    var ряд = э('div', 'сс-каналы');
+    М.тело.appendChild(ряд);
+    var вид = э('div', 'сс-вид');
+    М.тело.appendChild(вид);
+
+    var номер = выбрать != null ? выбрать : 0;
+    каналы.forEach(function (к, i) {
+      var б = э('button', 'сс-канал' + (i === номер ? ' горит' : ''), к.title || к.src);
+      б.type = 'button';
+      б.title = к.src;
+      б.onclick = function () { площадка(п, i); };
+      ряд.appendChild(б);
+    });
+    var плюс = э('button', 'сс-канал сс-плюс');
+    плюс.type = 'button';
+    плюс.innerHTML = CW.значок('плюс');
+    плюс.title = Т('Добавить канал');
+    плюс.onclick = function () { добавить(п, вид); };
+    ряд.appendChild(плюс);
+
+    if (!каналы.length) { добавить(п, вид); return; }
+
+    var к = каналы[номер] || каналы[0];
+    var убрать = э('button', 'сс-убрать', Т('Убрать из списка'));
+    убрать.type = 'button';
+    убрать.onclick = function () {
+      каналы.splice(каналы.indexOf(к), 1);
+      СПИСОК[п.к] = каналы;
+      сохранить();
+      площадка(п, 0);
+    };
+
+    if (п.вид === 'лента') лента(п, к.src, вид, к);
+    else рамка(п, к.src, вид);
+    М.тело.appendChild(убрать);
+  }
+
+  /* ── добавить канал по ссылке ── */
+  function добавить(п, куда) {
+    куда.innerHTML = '';
+    var ф = э('form', 'сс-добавить');
+    ф.appendChild(э('div', 'сс-подсказка', Т('Вставь ссылку')));
+    var поле = э('input', 'поле-ввода');
+    поле.type = 'url';
+    поле.placeholder = п.пример;
+    поле.autocomplete = 'off';
+    ф.appendChild(поле);
+    var ок = э('button', 'кнопка главная', Т('Добавить'));
+    ок.type = 'submit';
+    ф.appendChild(ок);
+    if (п.к === 'telegram') ф.appendChild(э('div', 'сс-мелко', Т('Только открытые каналы')));
+    ф.onsubmit = function (е) {
+      е.preventDefault();
+      var src = (поле.value || '').trim();
+      if (!src) { поле.focus(); return; }
+      var каналы = СПИСОК[п.к] = СПИСОК[п.к] || [];
+      for (var i = 0; i < каналы.length; i++) {
+        if (каналы[i].src === src) { площадка(п, i); return; }
+      }
+      if (п.вид === 'рамка' && !рамкаАдрес(п.к, src)) {
+        CW.сказать(Т('Ссылка не подходит'));
+        return;
+      }
+      каналы.push({ src: src, title: подпись(п.к, src) });
+      сохранить();
+      площадка(п, каналы.length - 1);
+    };
+    куда.appendChild(ф);
+    setTimeout(function () { поле.focus(); }, 50);
+  }
+
+  function подпись(к, src) {
+    var с = String(src).replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/+$/, '');
+    if (к === 'telegram') return '@' + с.replace(/^(t\.me|telegram\.me)\/(s\/)?/i, '').replace(/^@/, '').split(/[/?]/)[0];
+    var ч = с.split(/[?#]/)[0].split('/');
+    return (ч.length > 1 ? ч.slice(1).join('/') : ч[0]).slice(0, 32) || с.slice(0, 32);
+  }
+
+  /* ═════════════ ЛЕНТА ═════════════ */
+  function лента(п, src, куда, канал) {
+    куда.innerHTML = '';
+    CW.ждём(куда);
+    var путь = '/social/feed?kind=' + encodeURIComponent(п.к) + '&src=' + encodeURIComponent(src || '');
+    CW.спросить(путь).then(function (д) {
+      куда.innerHTML = '';
+      if (канал && д && д.title && канал.title !== д.title) {
+        канал.title = д.title;
+        сохранить();
+        var кн = М.тело.querySelector('.сс-канал.горит');
+        if (кн) кн.textContent = д.title;
+      }
+      if (п.к === 'telegram') писать(д.handle || '', куда);
+      var записи = (д && д.items) || [];
+      if (!записи.length) {
+        куда.appendChild(э('div', 'пусто-строка', Т('Пока пусто')));
+        return;
+      }
+      записи.forEach(function (з) { куда.appendChild(запись(п, з)); });
+    }).catch(function (е) {
+      куда.innerHTML = '';
+      куда.appendChild(э('div', 'пусто-строка', Т((е && е.message) || 'Не открылось')));
+    });
+  }
+
+  function запись(п, з) {
+    var к = э('div', 'сс-запись');
+    if (з.image) {
+      var кар = э('div', 'сс-картинка');
+      var img = document.createElement('img');
+      img.loading = 'lazy';
+      img.referrerPolicy = 'no-referrer';
+      img.src = з.image;
+      img.alt = '';
+      img.onerror = function () { кар.remove(); };
+      кар.appendChild(img);
+      if (з.video && п.к !== 'telegram') кар.appendChild(э('span', 'сс-пуск', '▶'));
+      к.appendChild(кар);
+      if (з.video && (п.к === 'youtube' || п.к === 'rutube')) {
+        кар.onclick = function () { включить(кар, з.video); };
+      }
+    }
+    if (з.title) к.appendChild(э('div', 'сс-заголовок', з.title));
+    if (з.text) к.appendChild(э('div', 'сс-текст', з.text));
+    var низ = э('div', 'сс-низ');
+    if (з.date) низ.appendChild(э('span', '', когда(з.date)));
+    if (з.link) {
+      var а = э('a', 'сс-ссылка', Т('Открыть'));
+      а.href = з.link;
+      а.target = '_blank';
+      а.rel = 'noopener noreferrer';
+      низ.appendChild(а);
+    }
+    к.appendChild(низ);
+    return к;
+  }
+
+  function включить(кар, видео) {
+    var адрес = видео.indexOf('rutube:') === 0
+      ? 'https://rutube.ru/play/embed/' + encodeURIComponent(видео.slice(7))
+      : 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(видео) + '?autoplay=1';
+    кар.innerHTML = '';
+    кар.onclick = null;
+    кар.classList.add('играет');
+    кар.appendChild(фрейм(адрес));
+  }
+
+  function когда(д) {
+    var т = new Date(д);
+    if (isNaN(т.getTime())) return '';
+    try { return т.toLocaleString(CW.язык ? CW.язык() : undefined,
+                                  { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+    catch (е) { return т.toLocaleString(); }
+  }
+
+  /* ═════════════ РАМКА: ЧУЖОЙ ПЛЕЕР ═════════════ */
+  function фрейм(адрес, высокий) {
+    var ф = document.createElement('iframe');
+    ф.src = адрес;
+    ф.className = 'сс-рамка' + (высокий ? ' высокая' : '');
+    ф.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write';
+    ф.allowFullscreen = true;
+    ф.referrerPolicy = 'strict-origin-when-cross-origin';
+    ф.loading = 'lazy';
+    return ф;
+  }
+
+  function рамкаАдрес(к, src) {
+    var с = String(src || '').trim();
+    var м;
+    if (к === 'twitch') {
+      м = с.match(/twitch\.tv\/(?:videos\/(\d+)|([A-Za-z0-9_]{3,25}))/i);
+      if (!м) return null;
+      var родитель = location.hostname || 'cube-world.space';
+      return м[1] ? 'https://player.twitch.tv/?video=' + м[1] + '&parent=' + родитель
+                  : 'https://player.twitch.tv/?channel=' + м[2] + '&parent=' + родитель;
+    }
+    if (к === 'tiktok') {
+      м = с.match(/tiktok\.com\/.*\/video\/(\d+)/i);
+      return м ? 'https://www.tiktok.com/player/v1/' + м[1] : null;
+    }
+    if (к === 'instagram') {
+      м = с.match(/instagram\.com\/(?:[A-Za-z0-9_.]+\/)?(p|reel|tv)\/([A-Za-z0-9_-]+)/i);
+      return м ? 'https://www.instagram.com/' + м[1] + '/' + м[2] + '/embed' : null;
+    }
+    if (к === 'x') {
+      м = с.match(/(?:x|twitter)\.com\/[^/]+\/status\/(\d+)/i);
+      return м ? 'https://platform.twitter.com/embed/Tweet.html?id=' + м[1] + '&theme=dark' : null;
+    }
+    if (к === 'spotify') {
+      м = с.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|episode|show|artist)\/([A-Za-z0-9]+)/i);
+      return м ? 'https://open.spotify.com/embed/' + м[1] + '/' + м[2] : null;
+    }
+    if (к === 'soundcloud') {
+      if (!/^https?:\/\/(www\.|m\.|on\.)?soundcloud\.com\//i.test(с)) return null;
+      return 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(с) + '&visual=true';
+    }
+    if (к === 'vk') {
+      м = с.match(/(?:vk\.com|vkvideo\.ru)\/(?:.*[?&]z=)?(?:video|clip)(-?\d+)_(\d+)/i);
+      return м ? 'https://vk.com/video_ext.php?oid=' + м[1] + '&id=' + м[2] : null;
+    }
+    return null;
+  }
+
+  function рамка(п, src, куда) {
+    куда.innerHTML = '';
+    var адрес = рамкаАдрес(п.к, src);
+    if (!адрес) {
+      куда.appendChild(э('div', 'пусто-строка', Т('Ссылка не подходит')));
+      return;
+    }
+    var высокий = п.к === 'tiktok' || п.к === 'instagram' || п.к === 'x';
+    куда.appendChild(фрейм(адрес, высокий));
+    var а = э('a', 'сс-ссылка', Т('Открыть'));
+    а.href = src.indexOf('http') === 0 ? src : 'https://' + src;
+    а.target = '_blank';
+    а.rel = 'noopener noreferrer';
+    var низ = э('div', 'сс-низ');
+    низ.appendChild(а);
+    куда.appendChild(низ);
+  }
+
+  /* ═════════════ TELEGRAM: ПИСАТЬ В СВОЙ КАНАЛ ═════════════
+     Если канал привязан к этому человеку — над лентой поле «Написать».
+     Если нет — тихая строчка «Это мой канал», под ней как привязать. */
+  function писать(имя, куда) {
+    if (!имя) return;
+    var коробка = э('div', 'сс-писать');
+    куда.insertBefore(коробка, куда.firstChild);
+    узнатьМои().then(function () {
+      var мой = (мои || []).some(function (м) { return м.handle === имя.toLowerCase(); });
+      if (мой) полеПоста(имя, коробка);
+      else кнопкаМой(имя, коробка);
+    });
+  }
+
+  function узнатьМои() {
+    if (мои) return Promise.resolve(мои);
+    return CW.спросить('/social/tg/channels', { тихо: true }).then(function (д) {
+      мои = (д && д.channels) || [];
+      бот = (д && д.bot) || '';
+      return мои;
+    }).catch(function () { мои = []; return мои; });
+  }
+
+  function полеПоста(имя, коробка) {
+    коробка.innerHTML = '';
+    var т = э('textarea', 'поле-ввода сс-пост');
+    т.rows = 3;
+    т.maxLength = 4000;
+    т.placeholder = Т('Написать в канал');
+    коробка.appendChild(т);
+    var б = э('button', 'кнопка главная', Т('Опубликовать'));
+    б.type = 'button';
+    б.onclick = function () {
+      var текст = (т.value || '').trim();
+      if (!текст) { т.focus(); return; }
+      б.disabled = true;
+      CW.послать('/social/tg/post', { channel: имя, text: текст })
+        .then(function () {
+          т.value = '';
+          CW.сказать(Т('Опубликовано'));
+          /* Телеграм показывает новый пост в t.me/s не сразу, а наш
+             сервер держит ленту пять минут. Поэтому не перечитываем:
+             человек увидит пост при следующем открытии. */
+        })
+        .catch(function (е) { CW.сказать(Т((е && е.message) || 'Не вышло')); })
+        .then(function () { б.disabled = false; });
+    };
+    коробка.appendChild(б);
+  }
+
+  function кнопкаМой(имя, коробка) {
+    коробка.innerHTML = '';
+    var б = э('button', 'сс-убрать', Т('Это мой канал: хочу писать сюда'));
+    б.type = 'button';
+    б.onclick = function () {
+      коробка.innerHTML = '';
+      var шаги = э('div', 'сс-мелко');
+      шаги.textContent = Т('Добавь бота админом в канал с правом публиковать:')
+        + ' ' + (бот ? '@' + бот : '…');
+      коробка.appendChild(шаги);
+      var проверить = э('button', 'кнопка главная', Т('Проверить'));
+      проверить.type = 'button';
+      проверить.onclick = function () {
+        проверить.disabled = true;
+        CW.послать('/social/tg/bind', { channel: имя })
+          .then(function (д) {
+            мои = (д && д.channels) || мои;
+            CW.сказать(Т('Канал привязан'));
+            полеПоста(имя, коробка);
+          })
+          .catch(function (е) {
+            проверить.disabled = false;
+            CW.сказать(Т((е && е.message) || 'Не вышло'));
+          });
+      };
+      коробка.appendChild(проверить);
+    };
+    коробка.appendChild(б);
+  }
+});

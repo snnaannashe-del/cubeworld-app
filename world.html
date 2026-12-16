@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261215-1131" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261216-1132" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261215-1131" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261216-1132" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261215-1131">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261216-1132">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261215-1131">
-<link rel="stylesheet" href="shared/window.css?v=20261215-1131">
-<link rel="stylesheet" href="shared/account.css?v=20261215-1131">
-<script src="shared/theme.js?v=20261215-1131"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261216-1132">
+<link rel="stylesheet" href="shared/window.css?v=20261216-1132">
+<link rel="stylesheet" href="shared/account.css?v=20261216-1132">
+<script src="shared/theme.js?v=20261216-1132"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -519,6 +519,9 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
   <div class="полка">
     <button class="круг-верх" id="кн-микрофон" data-намёк="Голосовые команды" title="Голосовые команды"></button>
     <button class="круг-верх" id="кн-домой" data-намёк="Вернуть обзор" title="Вернуть обзор"></button>
+    <!-- Соцсети: Telegram, YouTube и прочие площадки прямо в кубе.
+         Анна поставила их между домиком и «Играми». -->
+    <button class="круг-верх" id="кн-соцсети" data-намёк="Соцсети" title="Соцсети"></button>
     <button class="пилюля игры" id="кн-игры"><span class="слово" data-слово="Игры">Игры</span></button>
     <button class="пилюля кубы" id="кн-баланс"><span id="баланс">0</span> <span class="слово">CUBE</span></button>
   </div>
@@ -573,23 +576,23 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261215-1131"></script>
-<script src="shared/ui.js?v=20261215-1131"></script>
-<script src="shared/смайлы.js?v=20261215-1131"></script>
-<script src="shared/лица.js?v=20261215-1131"></script>
-<script src="shared/эфир.js?v=20261215-1131"></script>
-<script src="shared/icons.js?v=20261215-1131"></script>
-<script src="shared/window.js?v=20261215-1131"></script>
-<script src="shared/без-копий.js?v=20261215-1131"></script>
-<script src="shared/time.js?v=20261215-1131"></script>
-<script src="shared/auth.js?v=20261215-1131"></script>
-<script src="shared/lang.js?v=20261215-1131"></script>
-<script src="shared/account.js?v=20261215-1131"></script>
-<script src="shared/формы.js?v=20261215-1131"></script>
-<script src="shared/фон-поля.js?v=20261215-1131"></script>
-<script src="shared/мир3д.js?v=20261215-1131"></script>
-<script src="shared/игра.js?v=20261215-1131"></script>
-<script src="shared/персонаж.js?v=20261215-1131"></script>
+<script src="shared/api.js?v=20261216-1132"></script>
+<script src="shared/ui.js?v=20261216-1132"></script>
+<script src="shared/смайлы.js?v=20261216-1132"></script>
+<script src="shared/лица.js?v=20261216-1132"></script>
+<script src="shared/эфир.js?v=20261216-1132"></script>
+<script src="shared/icons.js?v=20261216-1132"></script>
+<script src="shared/window.js?v=20261216-1132"></script>
+<script src="shared/без-копий.js?v=20261216-1132"></script>
+<script src="shared/time.js?v=20261216-1132"></script>
+<script src="shared/auth.js?v=20261216-1132"></script>
+<script src="shared/lang.js?v=20261216-1132"></script>
+<script src="shared/account.js?v=20261216-1132"></script>
+<script src="shared/формы.js?v=20261216-1132"></script>
+<script src="shared/фон-поля.js?v=20261216-1132"></script>
+<script src="shared/мир3д.js?v=20261216-1132"></script>
+<script src="shared/игра.js?v=20261216-1132"></script>
+<script src="shared/персонаж.js?v=20261216-1132"></script>
 <script>
 'use strict';
 
@@ -2397,6 +2400,7 @@ CW.игра.следить(function () {
 });
 
 $('кн-игры').onclick    = function () { CW.открыть('games'); };
+$('кн-соцсети').onclick = function () { CW.открыть('social'); };
 /* Пилюля с балансом открывает короткий взгляд на CUBE, а не уводит в
    кошелёк целиком: нажимают её, чтобы посмотреть, сколько набежало, а
    не чтобы переводить. Дальше в кошелёк ведёт стрелка в шапке окна. */
@@ -2406,7 +2410,7 @@ $('кн-баланс').onclick  = function () { CW.открыть('cube'); };
    половина из них другая картинка, и в одном ряду они разного размера
    и цвета. Значки ставим здесь, а не в разметке, чтобы рисунок жил в
    одном месте — в shared/icons.js. */
-[['кн-микрофон', 'микрофон'], ['кн-домой', 'дом'],
+[['кн-микрофон', 'микрофон'], ['кн-домой', 'дом'], ['кн-соцсети', 'глобус'],
  ['кн-игры', 'джойстик'],
  /* «Мои кубы» — сам куб, а не сетка из четырёх клеток: кружок ведёт в
     отбор кубов для мира, и куб на нём читается сразу. Сетка говорила
