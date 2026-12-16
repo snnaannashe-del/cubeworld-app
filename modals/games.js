@@ -63,9 +63,12 @@ CW.модаль('games', function (данные) {
     { к: 'store', имя: Т('Игры') },
     { к: 'apps',  имя: Т('Приложения') },
     { к: 'new',   имя: Т('Новые') },
-    { к: 'mine',  имя: Т('Мои') }
+    { к: 'mine',  имя: Т('Мои') },
+    /* v=1169 · Анна: «создать как минус или песню». Студия и треки. */
+    { к: 'music', имя: Т('Музыка') }
   ];
-  var вкладка = ({ store: 1, apps: 1, new: 1, mine: 1 })[данные.вкладка] ? данные.вкладка : 'store';
+  var вкладка = ({ store: 1, apps: 1, new: 1, mine: 1, music: 1 })[данные.вкладка] ? данные.вкладка : 'store';
+  var музВкладка = 'all';
 
   var шапкаВкладок = document.createElement('div');
   шапкаВкладок.className = 'ок-фишки зи-вкладки';
@@ -107,6 +110,7 @@ CW.модаль('games', function (данные) {
 
   function показать() {
     сетка.innerHTML = '';
+    if (вкладка === 'music') { показатьМузыку(); return; }
     if (вкладка === 'store') {
       CW.игрыСписок().forEach(function (и) {
         var рек = CW.рекордИгры(и.к);
@@ -146,6 +150,53 @@ CW.модаль('games', function (данные) {
     }).catch(function () {
       if (была !== вкладка) return;
       ждём.textContent = Т('Игры авторов не загрузились');
+    });
+  }
+
+  /* ── МУЗЫКА (v=1169) ──
+     Минусы и песни авторов. Первая карточка — студия; дальше треки с
+     сервера (/utracks). Чаевые и подарок — те же монета и салют, что у
+     игр: чаевые автору целиком, подарок 50/50. */
+  function показатьМузыку() {
+    var фишки = document.createElement('div');
+    фишки.className = 'ок-фишки зи-музфишки';
+    [['all', Т('Все')], ['beats', Т('Минусы')], ['songs', Т('Песни')], ['new', Т('Новые')],
+     ['liked', Т('Понравилось')], ['mine', Т('Мои')]].forEach(function (ф) {
+      var б = document.createElement('button');
+      б.type = 'button';
+      б.className = 'ок-фишка' + (музВкладка === ф[0] ? ' выбрана' : '');
+      б.textContent = ф[1];
+      б.onclick = function () { музВкладка = ф[0]; показать(); };
+      фишки.appendChild(б);
+    });
+    сетка.appendChild(фишки);
+    сетка.appendChild(карта('плюс', '#f472b6', Т('Создать трек'), Т('минус или песня'),
+      Т('Студия'), function () { М.закрыть(); CW.открыть('music-studio'); }));
+    var ждём = document.createElement('div');
+    ждём.className = 'зи-ждём';
+    ждём.textContent = Т('Загружаю треки…');
+    сетка.appendChild(ждём);
+    var была = музВкладка;
+    CW.спросить('/utracks?tab=' + музВкладка).then(function (о) {
+      if (вкладка !== 'music' || была !== музВкладка) return;
+      if (ждём.parentNode) ждём.parentNode.removeChild(ждём);
+      var треки = (о && о.items) || [];
+      if (!треки.length) {
+        var пусто = document.createElement('div');
+        пусто.className = 'зи-ждём';
+        пусто.textContent = музВкладка === 'mine' ? Т('Своих треков пока нет') : Т('Треков пока нет — сделай первый');
+        сетка.appendChild(пусто);
+      }
+      треки.forEach(function (т) {
+        var под = (т.mine ? (т.status === 'скрыта' ? Т('скрыт по жалобам') : (т.kind === 'song' ? Т('песня', 'трек') : Т('минус')))
+                          : ((т.author && т.author.name) || Т('автор'))) + ' · ♥ ' + (т.likes || 0);
+        сетка.appendChild(карта(т.kind === 'song' ? 'микрофон' : 'нота', т.color || '#f472b6', т.title, под,
+          Т('Слушать'), function () { М.закрыть(); CW.открыть('utrack', { ид: т.id, трек: т }); },
+          т.mine ? null : { ид: т.id, путь: '/utracks/' + т.id, имя: т.title }));
+      });
+    }).catch(function () {
+      if (вкладка !== 'music' || была !== музВкладка) return;
+      ждём.textContent = Т('Треки не загрузились');
     });
   }
 
