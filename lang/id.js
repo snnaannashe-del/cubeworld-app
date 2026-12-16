@@ -3924,4 +3924,7 @@ CW.словарь('id', {
   "Не похоже на пакет: {имя}": "Sepertinya bukan paket: {имя}",
   "Загружаю Python": "Memuat Python",
   "Python не загрузился: проверь связь": "Python gagal dimuat: periksa koneksi",
+  /* v=1156 · смайлы у любого поля */
+  "Не влезает: поле уже почти полное": "Tidak muat: kolom hampir penuh",
+  "Смайлы не приехали: обнови страницу": "Emoji tidak termuat: muat ulang halaman",
 });

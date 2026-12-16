@@ -3924,4 +3924,7 @@ CW.словарь('nb', {
   "Не похоже на пакет: {имя}": "Ser ikke ut som en pakke: {имя}",
   "Загружаю Python": "Laster Python",
   "Python не загрузился: проверь связь": "Python ble ikke lastet: sjekk tilkoblingen",
+  /* v=1156 · смайлы у любого поля */
+  "Не влезает: поле уже почти полное": "Får ikke plass: feltet er nesten fullt",
+  "Смайлы не приехали: обнови страницу": "Emoji ble ikke lastet: last inn siden på nytt",
 });

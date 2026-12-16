@@ -2808,6 +2808,26 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
 .мт-клетка img:not([src]){ visibility:hidden; }
 .мт-сетка.прозрачно .мт-клетка img{ object-fit:contain; }
 
+/* ── v=1156 · КНОПКА СМАЙЛОВ У ЛЮБОГО ПОЛЯ (CW.смайлыКПолю, shared/ui.js) ──
+   Якорь нулевой высоты стоит сразу за полем; кнопка поднимается из него
+   в нижний правый угол поля, левее ручки растягивания. */
+textarea.со-смайлами{ padding-right:40px !important; }
+.смайлы-якорь{ position:relative; height:0; width:100%; margin:0; padding:0; }
+.смайлы-у-поля{
+  position:absolute; right:22px; bottom:8px; z-index:2;
+  width:30px; height:30px; padding:0; border:none; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  background:transparent; color:var(--текст3, #8a94a6);
+}
+.смайлы-у-поля:hover{ color:var(--синий, #4a9eff); background:var(--поле, rgba(255,255,255,.06)); }
+.смайлы-у-поля svg{ width:18px; height:18px; }
+/* Сама панель — та же, что у строки ввода, только плавает над окном. */
+.смайлы-всплывашка{
+  position:fixed; z-index:100000; max-height:none !important;
+  border:1px solid var(--край); border-radius:14px; overflow:hidden;
+  box-shadow:0 12px 40px rgba(0,0,0,.45);
+}
+
 /* Подпись библиотеки — внизу вкладки всегда, поверх прокрутки. */
 .мт-klipy{
   position:sticky; bottom:0; margin-top:auto; display:block; text-align:center;

@@ -3924,4 +3924,7 @@ CW.словарь('hu', {
   "Не похоже на пакет: {имя}": "Nem tűnik csomagnak: {имя}",
   "Загружаю Python": "Python betöltése",
   "Python не загрузился: проверь связь": "A Python nem töltődött be: ellenőrizd a kapcsolatot",
+  /* v=1156 · смайлы у любого поля */
+  "Не влезает: поле уже почти полное": "Nem fér el: a mező majdnem tele van",
+  "Смайлы не приехали: обнови страницу": "Az emojik nem töltődtek be: frissítsd az oldalt",
 });

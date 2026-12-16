@@ -3924,4 +3924,7 @@ CW.словарь('fi', {
   "Не похоже на пакет: {имя}": "Ei näytä paketilta: {имя}",
   "Загружаю Python": "Ladataan Pythonia",
   "Python не загрузился: проверь связь": "Python ei latautunut: tarkista yhteys",
+  /* v=1156 · смайлы у любого поля */
+  "Не влезает: поле уже почти полное": "Ei mahdu: kenttä on melkein täynnä",
+  "Смайлы не приехали: обнови страницу": "Emojit eivät latautuneet: päivitä sivu",
 });

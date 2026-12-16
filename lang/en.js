@@ -4040,4 +4040,7 @@ CW.словарь('en', {
   "Не похоже на пакет: {имя}": "Doesn't look like a package: {имя}",
   "Загружаю Python": "Loading Python",
   "Python не загрузился: проверь связь": "Python didn't load: check your connection",
+  /* v=1156 · смайлы у любого поля */
+  "Не влезает: поле уже почти полное": "Doesn't fit: the field is almost full",
+  "Смайлы не приехали: обнови страницу": "Emoji didn't load: refresh the page",
 });

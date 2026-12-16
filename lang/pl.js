@@ -3924,4 +3924,7 @@ CW.словарь('pl', {
   "Не похоже на пакет: {имя}": "To nie wygląda na pakiet: {имя}",
   "Загружаю Python": "Ładuję Pythona",
   "Python не загрузился: проверь связь": "Python się nie załadował: sprawdź połączenie",
+  /* v=1156 · смайлы у любого поля */
+  "Не влезает: поле уже почти полное": "Nie zmieści się: pole jest prawie pełne",
+  "Смайлы не приехали: обнови страницу": "Emoji się nie wczytały: odśwież stronę",
 });

@@ -3924,4 +3924,7 @@ CW.словарь('ro', {
   "Не похоже на пакет: {имя}": "Nu pare un pachet: {имя}",
   "Загружаю Python": "Se încarcă Python",
   "Python не загрузился: проверь связь": "Python nu s-a încărcat: verifică conexiunea",
+  /* v=1156 · смайлы у любого поля */
+  "Не влезает: поле уже почти полное": "Nu încape: câmpul e aproape plin",
+  "Смайлы не приехали: обнови страницу": "Emoji nu s-au încărcat: reîncarcă pagina",
 });
