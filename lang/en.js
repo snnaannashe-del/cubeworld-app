@@ -4373,4 +4373,8 @@ CW.словарь('en', {
   "Оценить художника может тот, кто лайкал его работу или дарил ей подарок": "Only people who liked one of their works or sent it a gift can rate an artist",
   "Оценить музыканта может тот, кто лайкал его трек или дарил ему подарок": "Only people who liked one of their tracks or sent it a gift can rate a musician",
   "Оценить ведущего может тот, кто писал в его эфире или дарил подарок": "Only people who wrote in their stream or sent a gift can rate a host",
+
+  /* v=1184 · «Повторить» у работы и трека — это ремикс, а не «ещё раз» */
+  'Повторить|работа': "Remix",
+  'Повторить|трек': "Remix",
 });

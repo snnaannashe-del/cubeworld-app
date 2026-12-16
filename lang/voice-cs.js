@@ -343,4 +343,20 @@ CW.словарь('cs', {
   'Выставить услугу': 'Vystavit službu',
   'Выставляем услугу': 'Vystavujeme službu',
   'Отвечаю вслух': 'Odpovídám nahlas',   // v=920
+
+  /* ── v=1184 · «Арт», «Музыка», приложения, соцсети, холст, студия ── */
+  "Открыть «Арт»": "Otevřít Umění",
+  "Открыть «Музыку»": "Otevřít Hudbu",
+  "Приложения авторов": "Aplikace autorů",
+  "Соцсети в кубе": "Sociální sítě v kostce",
+  "Создать игру или приложение": "Vytvořit hru nebo aplikaci",
+  "Нарисовать работу": "Nakreslit dílo",
+  "Создать трек": "Vytvořit skladbu",
+  "Открываю «Арт»": "Otevírám Umění",
+  "Открываю «Музыку»": "Otevírám Hudbu",
+  "Открываю приложения": "Otevírám aplikace",
+  "Открываю соцсети": "Otevírám sociální sítě",
+  "Создаём проект": "Vytváříme projekt",
+  "Открываю холст": "Otevírám plátno",
+  "Открываю студию": "Otevírám studio",
 });

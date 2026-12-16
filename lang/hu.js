@@ -4258,4 +4258,8 @@ CW.словарь('hu', {
   "Оценить художника может тот, кто лайкал его работу или дарил ей подарок": "Művészt csak az értékelhet, aki lájkolta a művét vagy ajándékot küldött neki",
   "Оценить музыканта может тот, кто лайкал его трек или дарил ему подарок": "Zenészt csak az értékelhet, aki lájkolta a számát vagy ajándékot küldött neki",
   "Оценить ведущего может тот, кто писал в его эфире или дарил подарок": "Műsorvezetőt csak az értékelhet, aki írt az adásában vagy ajándékot küldött",
+
+  /* v=1184 · «Повторить» у работы и трека — это ремикс, а не «ещё раз» */
+  'Повторить|работа': "Remix",
+  'Повторить|трек': "Remix",
 });

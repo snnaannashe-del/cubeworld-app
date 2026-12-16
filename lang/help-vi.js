@@ -584,4 +584,74 @@ CW.словарь('vi', {
     "Ba mươi món quà, từ Hoa hồng giá 1 CUBE đến Khối huyền thoại giá 1000. Một nửa giá quà thuộc về người phát, một nửa ở lại với nền tảng.",
   "Нет. Игры дают очки и личный рекорд, он хранится в твоём браузере. CUBE начисляет сервер за активность и просмотры: рисовать монеты в браузере значило бы врать.":
     "Không. Trò chơi cho điểm và kỷ lục cá nhân, lưu trong trình duyệt của bạn. CUBE do máy chủ cộng cho hoạt động và lượt xem: vẽ đồng xu trong trình duyệt sẽ là nói dối.",
+
+  /* ── v=1184 · Игры, арт и музыка; соцсети, смайлы и чаты ── */
+  "Что нового в окне «Игры»?":
+    "Có gì mới trong cửa sổ Trò chơi?",
+  "Шесть вкладок: «Игры», «Приложения», «Арт», «Музыка», «Новые» и «Мои». Игры и приложения делают сами люди, в «Арт» художники выкладывают работы, в «Музыку» музыканты выкладывают минусы и песни. Плюс в шапке создаёт новое для той вкладки, на которой ты стоишь.":
+    "Sáu thẻ: Trò chơi, Ứng dụng, Nghệ thuật, Nhạc, Mới và Của tôi. Trò chơi và ứng dụng do chính mọi người làm, ở Nghệ thuật các họa sĩ đăng tác phẩm, ở Nhạc các nhạc sĩ đăng beat và bài hát. Dấu cộng ở đầu cửa sổ tạo cái mới cho thẻ bạn đang đứng.",
+  "Игры, арт и музыка":
+    "Trò chơi, nghệ thuật và âm nhạc",
+  "Как сделать свою игру или приложение?":
+    "Làm sao tạo trò chơi hoặc ứng dụng của riêng tôi?",
+  "Окно «Игры», плюс в шапке, «Создать проект». Выбери игру или приложение, дай название, описание, значок и цвет. Добавь файлы на JavaScript, Python или HTML и звёздочкой отметь главный. «Запустить» включает проект тут же, «Проверить» прогоняет код через правила и ИИ, галка публикует.":
+    "Cửa sổ Trò chơi, dấu cộng ở đầu, Tạo dự án. Chọn trò chơi hoặc ứng dụng, đặt tên, mô tả, biểu tượng và màu. Thêm tệp JavaScript, Python hoặc HTML và đánh dấu sao tệp chính. Chạy bật dự án ngay tại chỗ, Kiểm tra cho mã qua quy tắc và AI, dấu tích để đăng.",
+  "Безопасно ли запускать чужие игры?":
+    "Chạy trò chơi của người khác có an toàn không?",
+  "Да. Игра работает в закрытой песочнице и не дотягивается до аккаунта, кошелька, переписки и интернета. Перед выходом код проверяет машина: майнинг, кражу ключей и паролей и попытки выбраться из игры она не пропускает.":
+    "Có. Trò chơi chạy trong hộp cát đóng kín và không chạm được tới tài khoản, ví, trò chuyện hay internet. Trước khi phát hành, máy kiểm tra mã: đào coin, đánh cắp khóa và mật khẩu, cố thoát khỏi trò chơi đều không qua được.",
+  "Как игра попадает в общий магазин?":
+    "Trò chơi vào cửa hàng chung bằng cách nào?",
+  "Сначала она стоит в «Новых». В магазин она переходит, когда наберёт 3 лайка и не меньше 70 % хороших оценок. 5 жалоб от разных людей прячут игру: её видит только автор, пока не поправит и не пройдёт проверку заново.":
+    "Ban đầu nó nằm ở Mới. Nó chuyển sang cửa hàng khi có 3 lượt thích và ít nhất 70% đánh giá tốt. 5 báo cáo từ những người khác nhau sẽ ẩn trò chơi: chỉ tác giả thấy cho đến khi sửa và qua kiểm tra lại.",
+  "Сколько можно выкладывать в сутки?":
+    "Mỗi ngày tôi được đăng bao nhiêu?",
+  "Игр и приложений, работ в «Арт» и треков в «Музыку»: на Випе по 1, на Сильвере по 3, на Голде по 5 в сутки. Счёт идёт по суткам UTC и обнуляется в полночь.":
+    "Trò chơi và ứng dụng, tác phẩm Nghệ thuật và bài Nhạc: mỗi loại 1 với Vip, 3 với Silver, 5 với Gold mỗi ngày. Đếm theo ngày UTC và đặt lại lúc nửa đêm.",
+  "Что такое раздел «Арт»?":
+    "Mục Nghệ thuật là gì?",
+  "Вкладка в окне «Игры» для художников: работы плиткой и подборки «Новые», «Популярные», «Мои» и «Черновики». У каждой работы есть лайк, чаевые, подарок и «Повторить».":
+    "Một thẻ trong cửa sổ Trò chơi dành cho họa sĩ: tác phẩm dạng ô và các tuyển tập Mới, Phổ biến, Của tôi, Bản nháp. Mỗi tác phẩm có thích, tip, quà và Remix.",
+  "Как нарисовать и выложить работу?":
+    "Làm sao vẽ và đăng tác phẩm?",
+  "На вкладке «Арт» нажми плюс: откроется холст с кистями, слоями, палитрой, ластиком, заливкой, отменой и нажимом. Можно и загрузить готовую картинку, гифку или анимацию. Черновики хранятся только в этом браузере, на сервер они не уходят.":
+    "Ở thẻ Nghệ thuật bấm dấu cộng: một khung vẽ mở ra với cọ, lớp, bảng màu, tẩy, đổ màu, hoàn tác và lực nhấn. Bạn cũng có thể tải lên ảnh, GIF hoặc hoạt ảnh có sẵn. Bản nháp chỉ lưu trong trình duyệt này, không gửi lên máy chủ.",
+  "Что делает «Повторить»?":
+    "Remix làm gì?",
+  "Открывает твою версию чужой работы: в «Арт» холст поверх этой картинки, в «Музыке» студию с ритмом этого трека.":
+    "Mở phiên bản của riêng bạn từ tác phẩm người khác: ở Nghệ thuật là khung vẽ phủ lên ảnh đó, ở Nhạc là phòng thu với nhịp của bài đó.",
+  "Что такое раздел «Музыка»?":
+    "Mục Nhạc là gì?",
+  "Вкладка в окне «Игры» с минусами и песнями авторов: «Все», «Минусы», «Песни», «Новые», «Понравилось» и «Мои». Трек можно послушать, лайкнуть, отправить чаевые или подарок, положить себе в плеер или скачать.":
+    "Một thẻ trong cửa sổ Trò chơi với beat và bài hát của tác giả: Tất cả, Beat, Bài hát, Mới, Đã thích và Của tôi. Bạn có thể nghe, thích, gửi tip hoặc quà, thêm vào trình phát của mình hoặc tải về.",
+  "Как сделать минус или песню?":
+    "Làm sao làm beat hoặc bài hát?",
+  "На вкладке «Музыка» нажми плюс: откроется студия. «Пэды» 4×4 для барабанов, баса, аккордов и голоса, «Ритм» на 16 шагов с восемью узорами, «Пианино» на две октавы, «Песня» для записи голоса поверх минуса с эффектами и своего mp3, «Звук» для темпа и громкости дорожек. Черновик сохраняется сам, галка сводит трек в mp3 или wav.":
+    "Ở thẻ Nhạc bấm dấu cộng: phòng thu mở ra. Pad 4×4 cho trống, bass, hợp âm và giọng, lưới nhịp 16 bước với tám mẫu, piano hai quãng tám, trang bài hát để thu giọng trên beat kèm hiệu ứng hoặc trên mp3 của bạn, và trang âm thanh cho nhịp độ và âm lượng các track. Bản nháp tự lưu, dấu tích trộn bài thành mp3 hoặc wav.",
+  "Кто может отправить автору чаевые или подарок?":
+    "Ai có thể gửi tip hoặc quà cho tác giả?",
+  "Любой, и на Випе тоже: тариф для этого не нужен. Кнопки «Чаевые» и «Подарок» есть у игр, приложений, работ и треков.":
+    "Bất kỳ ai, cả Vip: không cần gói. Trò chơi, ứng dụng, tác phẩm và bài nhạc đều có nút Tip và Quà.",
+  "Играет ли музыка при переходе между разделами?":
+    "Nhạc có tiếp tục khi chuyển mục không?",
+  "Да. Песня продолжается на новой странице с той же секунды, с короткой заминкой на загрузку. Совсем её останавливает кнопка СТОП или крестик.":
+    "Có. Bài hát tiếp tục ở trang mới từ đúng giây đó, có khoảng dừng ngắn khi tải trang. Nút STOP hoặc dấu X sẽ dừng hẳn.",
+  "Что такое соцсети в кубе?":
+    "Mạng xã hội trong khối là gì?",
+  "Кнопка «Соцсети» с глобусом в полосе мира. Выбираешь площадку, кнопкой «+» добавляешь ссылку на канал и дальше смотришь его прямо в кубе. Писать из куба можно только в свои каналы Telegram, куда админом добавлен бот CubeWorld. Закрытые каналы не поддерживаются.":
+    "Nút Mạng xã hội có hình quả địa cầu trên thanh thế giới. Chọn nền tảng, thêm liên kết kênh bằng + rồi xem ngay trong khối. Từ khối chỉ có thể viết vào kênh Telegram của chính bạn có bot CubeWorld làm quản trị. Kênh riêng tư không được hỗ trợ.",
+  "Соцсети, смайлы и чаты":
+    "Mạng xã hội, emoji và trò chuyện",
+  "Какие соцсети открыты на моём тарифе?":
+    "Gói của tôi mở những mạng xã hội nào?",
+  "На Випе Instagram, Telegram, VK и YouTube. Сильвер и Голд открывают все 23 площадки: ещё Twitch, TikTok, X, Reddit, Spotify, SoundCloud, Rutube, RSS, GitHub, Bluesky и другие.":
+    "Với Vip: Instagram, Telegram, VK và YouTube. Silver và Gold mở cả 23 nền tảng: thêm Twitch, TikTok, X, Reddit, Spotify, SoundCloud, Rutube, RSS, GitHub, Bluesky và nhiều nữa.",
+  "Где GIF, стикеры и мемы?":
+    "GIF, nhãn dán và meme ở đâu?",
+  "Кнопка 🙂 в правом нижнем углу поля, где пишешь текст: в постах, описаниях, «О себе» и других. Там смайлы, GIF, стикеры, мемы и аватары. В полях для кода её нет нарочно: смайл сломал бы код.":
+    "Nút 🙂 ở góc dưới bên phải mọi ô bạn gõ chữ: bài đăng, mô tả, Về tôi và các ô khác. Ở đó có emoji, GIF, nhãn dán, meme và avatar. Ô mã cố ý không có: emoji sẽ làm hỏng mã.",
+  "Можно ли переслать сообщение себе в «Избранное»?":
+    "Tôi có thể chuyển tiếp tin nhắn vào Đã lưu không?",
+  "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
+    "Có. Trong cửa sổ Chuyển tiếp, dòng đầu tiên luôn là Đã lưu, sổ ghi chú cá nhân của bạn.",
 });

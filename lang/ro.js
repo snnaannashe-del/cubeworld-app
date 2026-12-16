@@ -4258,4 +4258,8 @@ CW.словарь('ro', {
   "Оценить художника может тот, кто лайкал его работу или дарил ей подарок": "Un artist poate fi evaluat doar de cine i-a apreciat o lucrare sau i-a trimis un cadou",
   "Оценить музыканта может тот, кто лайкал его трек или дарил ему подарок": "Un muzician poate fi evaluat doar de cine i-a apreciat o piesă sau i-a trimis un cadou",
   "Оценить ведущего может тот, кто писал в его эфире или дарил подарок": "O gazdă poate fi evaluată doar de cine a scris în transmisiunea sa sau a trimis un cadou",
+
+  /* v=1184 · «Повторить» у работы и трека — это ремикс, а не «ещё раз» */
+  'Повторить|работа': "Remix",
+  'Повторить|трек': "Remix",
 });

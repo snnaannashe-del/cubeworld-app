@@ -584,4 +584,74 @@ CW.словарь('hu', {
     "Harminc ajándék, az 1 CUBE-os Rózsától az 1000-es Legendás kockáig. Az ár fele a műsorvezetőé, fele a platformnál marad.",
   "Нет. Игры дают очки и личный рекорд, он хранится в твоём браузере. CUBE начисляет сервер за активность и просмотры: рисовать монеты в браузере значило бы врать.":
     "Nem. A játékok pontot és személyes rekordot adnak, amit a böngésződ tárol. CUBE-ot a szerver ír jóvá aktivitásért és megtekintésekért: érméket rajzolni a böngészőben hazugság lenne.",
+
+  /* ── v=1184 · Игры, арт и музыка; соцсети, смайлы и чаты ── */
+  "Что нового в окне «Игры»?":
+    "Mi új a Játékok ablakban?",
+  "Шесть вкладок: «Игры», «Приложения», «Арт», «Музыка», «Новые» и «Мои». Игры и приложения делают сами люди, в «Арт» художники выкладывают работы, в «Музыку» музыканты выкладывают минусы и песни. Плюс в шапке создаёт новое для той вкладки, на которой ты стоишь.":
+    "Hat fül: Játékok, Alkalmazások, Művészet, Zene, Újak és Sajátok. A játékokat és alkalmazásokat maguk az emberek készítik, a Művészetben a művészek teszik közzé műveiket, a Zenében a zenészek alapokat és dalokat. A fejléc pluszjele új dolgot hoz létre annak a fülnek, amelyiken állsz.",
+  "Игры, арт и музыка":
+    "Játékok, művészet és zene",
+  "Как сделать свою игру или приложение?":
+    "Hogyan készítsek saját játékot vagy alkalmazást?",
+  "Окно «Игры», плюс в шапке, «Создать проект». Выбери игру или приложение, дай название, описание, значок и цвет. Добавь файлы на JavaScript, Python или HTML и звёздочкой отметь главный. «Запустить» включает проект тут же, «Проверить» прогоняет код через правила и ИИ, галка публикует.":
+    "Játékok ablak, plusz a fejlécben, Projekt létrehozása. Válassz játékot vagy alkalmazást, adj nevet, leírást, ikont és színt. Adj hozzá JavaScript, Python vagy HTML fájlokat, és csillaggal jelöld meg a főfájlt. A Futtatás azonnal elindítja a projektet, az Ellenőrzés átfuttatja a kódot a szabályokon és a MI-n, a pipa közzéteszi.",
+  "Безопасно ли запускать чужие игры?":
+    "Biztonságos mások játékait futtatni?",
+  "Да. Игра работает в закрытой песочнице и не дотягивается до аккаунта, кошелька, переписки и интернета. Перед выходом код проверяет машина: майнинг, кражу ключей и паролей и попытки выбраться из игры она не пропускает.":
+    "Igen. A játék zárt homokozóban fut, és nem éri el a fiókodat, a pénztárcádat, a csevegéseidet és az internetet. Megjelenés előtt egy gép ellenőrzi a kódot: a bányászatot, a kulcsok és jelszavak ellopását és a játékból való kitörést nem engedi át.",
+  "Как игра попадает в общий магазин?":
+    "Hogyan kerül egy játék a közös boltba?",
+  "Сначала она стоит в «Новых». В магазин она переходит, когда наберёт 3 лайка и не меньше 70 % хороших оценок. 5 жалоб от разных людей прячут игру: её видит только автор, пока не поправит и не пройдёт проверку заново.":
+    "Előbb az Újak között áll. Akkor kerül a boltba, ha összegyűjt 3 kedvelést és legalább 70% jó értékelést. 5 jelentés különböző emberektől elrejti a játékot: csak a szerző látja, amíg ki nem javítja és újra át nem megy az ellenőrzésen.",
+  "Сколько можно выкладывать в сутки?":
+    "Mennyit tehetek közzé naponta?",
+  "Игр и приложений, работ в «Арт» и треков в «Музыку»: на Випе по 1, на Сильвере по 3, на Голде по 5 в сутки. Счёт идёт по суткам UTC и обнуляется в полночь.":
+    "Játékból és alkalmazásból, művészeti műből és zeneszámból: Vipen 1-et, Silveren 3-at, Goldon 5-öt naponta. A számlálás UTC-napok szerint megy, és éjfélkor nullázódik.",
+  "Что такое раздел «Арт»?":
+    "Mi a Művészet rész?",
+  "Вкладка в окне «Игры» для художников: работы плиткой и подборки «Новые», «Популярные», «Мои» и «Черновики». У каждой работы есть лайк, чаевые, подарок и «Повторить».":
+    "Egy fül a Játékok ablakban művészeknek: művek csempékben, valamint az Újak, Népszerű, Sajátok és Piszkozatok válogatás. Minden műnél van kedvelés, borravaló, ajándék és Remix.",
+  "Как нарисовать и выложить работу?":
+    "Hogyan rajzolok és teszek közzé egy művet?",
+  "На вкладке «Арт» нажми плюс: откроется холст с кистями, слоями, палитрой, ластиком, заливкой, отменой и нажимом. Можно и загрузить готовую картинку, гифку или анимацию. Черновики хранятся только в этом браузере, на сервер они не уходят.":
+    "A Művészet fülön nyomd meg a pluszt: megnyílik a vászon ecsetekkel, rétegekkel, palettával, radírral, kitöltéssel, visszavonással és nyomásérzékeléssel. Kész képet, GIF-et vagy animációt is feltölthetsz. A piszkozatok csak ebben a böngészőben maradnak, a szerverre nem kerülnek.",
+  "Что делает «Повторить»?":
+    "Mit csinál a Remix?",
+  "Открывает твою версию чужой работы: в «Арт» холст поверх этой картинки, в «Музыке» студию с ритмом этого трека.":
+    "Megnyitja a saját változatodat valaki más művéből: a Művészetben egy vásznat a kép fölött, a Zenében a stúdiót a szám ritmusával.",
+  "Что такое раздел «Музыка»?":
+    "Mi a Zene rész?",
+  "Вкладка в окне «Игры» с минусами и песнями авторов: «Все», «Минусы», «Песни», «Новые», «Понравилось» и «Мои». Трек можно послушать, лайкнуть, отправить чаевые или подарок, положить себе в плеер или скачать.":
+    "Egy fül a Játékok ablakban a szerzők alapjaival és dalaival: Mind, Alapok, Dalok, Újak, Kedvelt és Sajátok. Egy számot meghallgathatsz, kedvelhetsz, küldhetsz neki borravalót vagy ajándékot, beteheted a lejátszódba vagy letöltheted.",
+  "Как сделать минус или песню?":
+    "Hogyan készítsek alapot vagy dalt?",
+  "На вкладке «Музыка» нажми плюс: откроется студия. «Пэды» 4×4 для барабанов, баса, аккордов и голоса, «Ритм» на 16 шагов с восемью узорами, «Пианино» на две октавы, «Песня» для записи голоса поверх минуса с эффектами и своего mp3, «Звук» для темпа и громкости дорожек. Черновик сохраняется сам, галка сводит трек в mp3 или wav.":
+    "A Zene fülön nyomd meg a pluszt: megnyílik a stúdió. 4×4-es padok dobhoz, basszushoz, akkordokhoz és hanghoz, 16 lépéses ritmusrács nyolc mintával, kétoktávos zongora, dallap a hangod felvételéhez az alap fölé effektekkel vagy saját mp3-ra, és hanglap a tempóhoz és a sávok hangerejéhez. A piszkozat magától mentődik, a pipa mp3-ba vagy wav-ba keveri a számot.",
+  "Кто может отправить автору чаевые или подарок?":
+    "Ki küldhet egy szerzőnek borravalót vagy ajándékot?",
+  "Любой, и на Випе тоже: тариф для этого не нужен. Кнопки «Чаевые» и «Подарок» есть у игр, приложений, работ и треков.":
+    "Bárki, Vipen is: ehhez nem kell előfizetés. A játékoknál, alkalmazásoknál, műveknél és számoknál is ott a Borravaló és az Ajándék gomb.",
+  "Играет ли музыка при переходе между разделами?":
+    "Szól tovább a zene, ha részt váltok?",
+  "Да. Песня продолжается на новой странице с той же секунды, с короткой заминкой на загрузку. Совсем её останавливает кнопка СТОП или крестик.":
+    "Igen. A dal az új oldalon ugyanattól a másodperctől folytatódik, egy rövid betöltési szünettel. Teljesen a STOP gomb vagy a kereszt állítja le.",
+  "Что такое соцсети в кубе?":
+    "Mik a közösségi oldalak a kockában?",
+  "Кнопка «Соцсети» с глобусом в полосе мира. Выбираешь площадку, кнопкой «+» добавляешь ссылку на канал и дальше смотришь его прямо в кубе. Писать из куба можно только в свои каналы Telegram, куда админом добавлен бот CubeWorld. Закрытые каналы не поддерживаются.":
+    "A földgömbös Közösségi gomb a világ sávjában. Kiválasztasz egy platformot, a + gombbal hozzáadod egy csatorna linkjét, és onnantól közvetlenül a kockában nézed. A kockából csak a saját Telegram-csatornáidba írhatsz, ahol a CubeWorld bot adminisztrátor. A zárt csatornák nem támogatottak.",
+  "Соцсети, смайлы и чаты":
+    "Közösségi oldalak, emojik és csevegések",
+  "Какие соцсети открыты на моём тарифе?":
+    "Mely közösségi oldalak nyitottak az előfizetésemben?",
+  "На Випе Instagram, Telegram, VK и YouTube. Сильвер и Голд открывают все 23 площадки: ещё Twitch, TikTok, X, Reddit, Spotify, SoundCloud, Rutube, RSS, GitHub, Bluesky и другие.":
+    "Vipen az Instagram, a Telegram, a VK és a YouTube. A Silver és a Gold mind a 23 platformot megnyitja: még Twitch, TikTok, X, Reddit, Spotify, SoundCloud, Rutube, RSS, GitHub, Bluesky és mások.",
+  "Где GIF, стикеры и мемы?":
+    "Hol vannak a GIF-ek, matricák és mémek?",
+  "Кнопка 🙂 в правом нижнем углу поля, где пишешь текст: в постах, описаниях, «О себе» и других. Там смайлы, GIF, стикеры, мемы и аватары. В полях для кода её нет нарочно: смайл сломал бы код.":
+    "A 🙂 gomb minden szövegmező jobb alsó sarkában: bejegyzések, leírások, Magamról és mások. Ott vannak az emojik, GIF-ek, matricák, mémek és avatarok. A kódmezőkben szándékosan nincs: egy emoji elrontaná a kódot.",
+  "Можно ли переслать сообщение себе в «Избранное»?":
+    "Továbbíthatok üzenetet a Mentettek közé?",
+  "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
+    "Igen. A Továbbítás ablakban az első sor mindig a Mentettek, a személyes jegyzetfüzeted.",
 });

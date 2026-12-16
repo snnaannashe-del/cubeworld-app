@@ -343,4 +343,20 @@ CW.словарь('da', {
   'Выставить услугу': 'Læg en tjeneste op',
   'Выставляем услугу': 'Vi lægger tjenesten op',
   'Отвечаю вслух': 'Jeg svarer højt',   // v=920
+
+  /* ── v=1184 · «Арт», «Музыка», приложения, соцсети, холст, студия ── */
+  "Открыть «Арт»": "Åbn Kunst",
+  "Открыть «Музыку»": "Åbn Musik",
+  "Приложения авторов": "Forfatteres apps",
+  "Соцсети в кубе": "Sociale medier i kuben",
+  "Создать игру или приложение": "Opret spil eller app",
+  "Нарисовать работу": "Tegn et værk",
+  "Создать трек": "Opret et nummer",
+  "Открываю «Арт»": "Åbner Kunst",
+  "Открываю «Музыку»": "Åbner Musik",
+  "Открываю приложения": "Åbner apps",
+  "Открываю соцсети": "Åbner sociale medier",
+  "Создаём проект": "Vi opretter et projekt",
+  "Открываю холст": "Åbner lærredet",
+  "Открываю студию": "Åbner studiet",
 });

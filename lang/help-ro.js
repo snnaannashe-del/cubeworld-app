@@ -584,4 +584,74 @@ CW.словарь('ro', {
     "Treizeci de cadouri, de la Trandafirul de 1 CUBE la Cubul legendă de 1000. Jumătate din preț merge la gazdă, jumătate rămâne platformei.",
   "Нет. Игры дают очки и личный рекорд, он хранится в твоём браузере. CUBE начисляет сервер за активность и просмотры: рисовать монеты в браузере значило бы врать.":
     "Nu. Jocurile dau puncte și un record personal, păstrat în browserul tău. CUBE îi creditează serverul pentru activitate și vizualizări: să desenăm monede în browser ar fi o minciună.",
+
+  /* ── v=1184 · Игры, арт и музыка; соцсети, смайлы и чаты ── */
+  "Что нового в окне «Игры»?":
+    "Ce e nou în fereastra Jocuri?",
+  "Шесть вкладок: «Игры», «Приложения», «Арт», «Музыка», «Новые» и «Мои». Игры и приложения делают сами люди, в «Арт» художники выкладывают работы, в «Музыку» музыканты выкладывают минусы и песни. Плюс в шапке создаёт новое для той вкладки, на которой ты стоишь.":
+    "Șase file: Jocuri, Aplicații, Artă, Muzică, Noi și Ale mele. Jocurile și aplicațiile le fac oamenii înșiși, în Artă artiștii își publică lucrările, iar în Muzică muzicienii publică negative și cântece. Plusul din antet creează ceva nou pentru fila pe care te afli.",
+  "Игры, арт и музыка":
+    "Jocuri, artă și muzică",
+  "Как сделать свою игру или приложение?":
+    "Cum îmi fac propriul joc sau propria aplicație?",
+  "Окно «Игры», плюс в шапке, «Создать проект». Выбери игру или приложение, дай название, описание, значок и цвет. Добавь файлы на JavaScript, Python или HTML и звёздочкой отметь главный. «Запустить» включает проект тут же, «Проверить» прогоняет код через правила и ИИ, галка публикует.":
+    "Fereastra Jocuri, plusul din antet, Creează proiect. Alege joc sau aplicație, dă nume, descriere, pictogramă și culoare. Adaugă fișiere în JavaScript, Python sau HTML și marchează-l pe cel principal cu o stea. Rulează pornește proiectul pe loc, Verifică trece codul prin reguli și AI, bifa îl publică.",
+  "Безопасно ли запускать чужие игры?":
+    "E sigur să rulez jocurile altora?",
+  "Да. Игра работает в закрытой песочнице и не дотягивается до аккаунта, кошелька, переписки и интернета. Перед выходом код проверяет машина: майнинг, кражу ключей и паролей и попытки выбраться из игры она не пропускает.":
+    "Da. Jocul rulează într-un sandbox închis și nu ajunge la cont, portofel, conversații sau internet. Înainte de lansare, o mașină verifică codul: mineritul, furtul de chei și parole și încercările de a ieși din joc nu trec.",
+  "Как игра попадает в общий магазин?":
+    "Cum ajunge un joc în magazinul general?",
+  "Сначала она стоит в «Новых». В магазин она переходит, когда наберёт 3 лайка и не меньше 70 % хороших оценок. 5 жалоб от разных людей прячут игру: её видит только автор, пока не поправит и не пройдёт проверку заново.":
+    "Mai întâi stă la Noi. Trece în magazin când adună 3 aprecieri și cel puțin 70 % note bune. 5 raportări de la oameni diferiți ascund jocul: îl vede doar autorul până îl corectează și trece din nou verificarea.",
+  "Сколько можно выкладывать в сутки?":
+    "Cât pot publica pe zi?",
+  "Игр и приложений, работ в «Арт» и треков в «Музыку»: на Випе по 1, на Сильвере по 3, на Голде по 5 в сутки. Счёт идёт по суткам UTC и обнуляется в полночь.":
+    "Jocuri și aplicații, lucrări în Artă și piese în Muzică: câte 1 pe Vip, câte 3 pe Silver, câte 5 pe Gold pe zi. Numărătoarea merge pe zile UTC și se resetează la miezul nopții.",
+  "Что такое раздел «Арт»?":
+    "Ce este secțiunea Artă?",
+  "Вкладка в окне «Игры» для художников: работы плиткой и подборки «Новые», «Популярные», «Мои» и «Черновики». У каждой работы есть лайк, чаевые, подарок и «Повторить».":
+    "O filă din fereastra Jocuri pentru artiști: lucrări sub formă de dale și selecțiile Noi, Populare, Ale mele și Ciorne. Fiecare lucrare are apreciere, bacșiș, cadou și Remix.",
+  "Как нарисовать и выложить работу?":
+    "Cum desenez și public o lucrare?",
+  "На вкладке «Арт» нажми плюс: откроется холст с кистями, слоями, палитрой, ластиком, заливкой, отменой и нажимом. Можно и загрузить готовую картинку, гифку или анимацию. Черновики хранятся только в этом браузере, на сервер они не уходят.":
+    "În fila Artă apasă plusul: se deschide o pânză cu pensule, straturi, paletă, radieră, umplere, anulare și presiune. Poți și să încarci o imagine, un GIF sau o animație gata făcute. Ciornele rămân doar în acest browser și nu ajung pe server.",
+  "Что делает «Повторить»?":
+    "Ce face Remix?",
+  "Открывает твою версию чужой работы: в «Арт» холст поверх этой картинки, в «Музыке» студию с ритмом этого трека.":
+    "Deschide versiunea ta a lucrării altcuiva: în Artă o pânză peste acea imagine, în Muzică studioul cu ritmul acelei piese.",
+  "Что такое раздел «Музыка»?":
+    "Ce este secțiunea Muzică?",
+  "Вкладка в окне «Игры» с минусами и песнями авторов: «Все», «Минусы», «Песни», «Новые», «Понравилось» и «Мои». Трек можно послушать, лайкнуть, отправить чаевые или подарок, положить себе в плеер или скачать.":
+    "O filă din fereastra Jocuri cu negative și cântece ale autorilor: Toate, Negative, Cântece, Noi, Apreciate și Ale mele. O piesă se poate asculta, aprecia, poți trimite bacșiș sau cadou, o poți pune în player sau descărca.",
+  "Как сделать минус или песню?":
+    "Cum fac un negativ sau un cântec?",
+  "На вкладке «Музыка» нажми плюс: откроется студия. «Пэды» 4×4 для барабанов, баса, аккордов и голоса, «Ритм» на 16 шагов с восемью узорами, «Пианино» на две октавы, «Песня» для записи голоса поверх минуса с эффектами и своего mp3, «Звук» для темпа и громкости дорожек. Черновик сохраняется сам, галка сводит трек в mp3 или wav.":
+    "În fila Muzică apasă plusul: se deschide studioul. Pad-uri 4×4 pentru tobe, bas, acorduri și voce, o grilă de ritm cu 16 pași și opt modele, un pian de două octave, o foaie de cântec pentru a înregistra vocea peste negativ cu efecte sau peste propriul mp3 și o foaie de sunet pentru tempo și volumul pistelor. Ciorna se salvează singură, bifa mixează piesa în mp3 sau wav.",
+  "Кто может отправить автору чаевые или подарок?":
+    "Cine poate trimite unui autor bacșiș sau un cadou?",
+  "Любой, и на Випе тоже: тариф для этого не нужен. Кнопки «Чаевые» и «Подарок» есть у игр, приложений, работ и треков.":
+    "Oricine, și pe Vip: nu e nevoie de abonament. Jocurile, aplicațiile, lucrările și piesele au toate butoanele Bacșiș și Cadou.",
+  "Играет ли музыка при переходе между разделами?":
+    "Muzica merge mai departe când schimb secțiunea?",
+  "Да. Песня продолжается на новой странице с той же секунды, с короткой заминкой на загрузку. Совсем её останавливает кнопка СТОП или крестик.":
+    "Da. Cântecul continuă pe pagina nouă din aceeași secundă, cu o scurtă pauză la încărcare. Butonul STOP sau crucea îl opresc de tot.",
+  "Что такое соцсети в кубе?":
+    "Ce sunt rețelele sociale în cub?",
+  "Кнопка «Соцсети» с глобусом в полосе мира. Выбираешь площадку, кнопкой «+» добавляешь ссылку на канал и дальше смотришь его прямо в кубе. Писать из куба можно только в свои каналы Telegram, куда админом добавлен бот CubeWorld. Закрытые каналы не поддерживаются.":
+    "Butonul Rețele sociale cu un glob în bara lumii. Alegi o platformă, adaugi linkul unui canal cu + și apoi îl urmărești direct în cub. Din cub poți scrie doar în propriile canale Telegram unde botul CubeWorld e administrator. Canalele private nu sunt suportate.",
+  "Соцсети, смайлы и чаты":
+    "Rețele sociale, emoji și conversații",
+  "Какие соцсети открыты на моём тарифе?":
+    "Ce rețele sunt deschise în abonamentul meu?",
+  "На Випе Instagram, Telegram, VK и YouTube. Сильвер и Голд открывают все 23 площадки: ещё Twitch, TikTok, X, Reddit, Spotify, SoundCloud, Rutube, RSS, GitHub, Bluesky и другие.":
+    "Pe Vip Instagram, Telegram, VK și YouTube. Silver și Gold deschid toate cele 23 de platforme: în plus Twitch, TikTok, X, Reddit, Spotify, SoundCloud, Rutube, RSS, GitHub, Bluesky și altele.",
+  "Где GIF, стикеры и мемы?":
+    "Unde sunt GIF-urile, stickerele și memele?",
+  "Кнопка 🙂 в правом нижнем углу поля, где пишешь текст: в постах, описаниях, «О себе» и других. Там смайлы, GIF, стикеры, мемы и аватары. В полях для кода её нет нарочно: смайл сломал бы код.":
+    "Butonul 🙂 din colțul din dreapta jos al oricărui câmp în care scrii: postări, descrieri, Despre mine și altele. Acolo sunt emoji, GIF-uri, stickere, meme și avatare. Câmpurile de cod nu îl au intenționat: un emoji ar strica codul.",
+  "Можно ли переслать сообщение себе в «Избранное»?":
+    "Pot redirecționa un mesaj în Salvate?",
+  "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
+    "Da. În fereastra Redirecționează primul rând este mereu Salvate, carnetul tău personal.",
 });

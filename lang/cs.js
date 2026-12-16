@@ -4258,4 +4258,8 @@ CW.словарь('cs', {
   "Оценить художника может тот, кто лайкал его работу или дарил ей подарок": "Umělce může hodnotit jen ten, kdo dal like jeho práci nebo jí poslal dárek",
   "Оценить музыканта может тот, кто лайкал его трек или дарил ему подарок": "Hudebníka může hodnotit jen ten, kdo dal like jeho skladbě nebo jí poslal dárek",
   "Оценить ведущего может тот, кто писал в его эфире или дарил подарок": "Moderátora může hodnotit jen ten, kdo psal v jeho vysílání nebo poslal dárek",
+
+  /* v=1184 · «Повторить» у работы и трека — это ремикс, а не «ещё раз» */
+  'Повторить|работа': "Remix",
+  'Повторить|трек': "Remix",
 });

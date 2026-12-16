@@ -584,4 +584,74 @@ CW.словарь('id', {
     "Tiga puluh hadiah, dari Mawar seharga 1 CUBE sampai Kubus Legenda seharga 1000. Separuh harga hadiah untuk pembawa siaran, separuhnya tetap untuk platform.",
   "Нет. Игры дают очки и личный рекорд, он хранится в твоём браузере. CUBE начисляет сервер за активность и просмотры: рисовать монеты в браузере значило бы врать.":
     "Tidak. Game memberi poin dan rekor pribadi yang disimpan di browsermu. CUBE dikreditkan server untuk aktivitas dan tayangan: menggambar koin di browser berarti berbohong.",
+
+  /* ── v=1184 · Игры, арт и музыка; соцсети, смайлы и чаты ── */
+  "Что нового в окне «Игры»?":
+    "Apa yang baru di jendela Permainan?",
+  "Шесть вкладок: «Игры», «Приложения», «Арт», «Музыка», «Новые» и «Мои». Игры и приложения делают сами люди, в «Арт» художники выкладывают работы, в «Музыку» музыканты выкладывают минусы и песни. Плюс в шапке создаёт новое для той вкладки, на которой ты стоишь.":
+    "Enam tab: Permainan, Aplikasi, Seni, Musik, Baru, dan Milikku. Permainan dan aplikasi dibuat sendiri oleh orang-orang, di Seni para seniman memajang karya mereka, dan di Musik para musisi mengunggah beat dan lagu. Tanda plus di atas membuat sesuatu yang baru untuk tab tempat kamu berada.",
+  "Игры, арт и музыка":
+    "Permainan, seni, dan musik",
+  "Как сделать свою игру или приложение?":
+    "Bagaimana membuat permainan atau aplikasi sendiri?",
+  "Окно «Игры», плюс в шапке, «Создать проект». Выбери игру или приложение, дай название, описание, значок и цвет. Добавь файлы на JavaScript, Python или HTML и звёздочкой отметь главный. «Запустить» включает проект тут же, «Проверить» прогоняет код через правила и ИИ, галка публикует.":
+    "Jendela Permainan, plus di atas, Buat proyek. Pilih permainan atau aplikasi, beri nama, deskripsi, ikon, dan warna. Tambahkan file JavaScript, Python, atau HTML dan tandai file utama dengan bintang. Jalankan langsung menyalakan proyek, Periksa menjalankan kode lewat aturan dan AI, centang menerbitkannya.",
+  "Безопасно ли запускать чужие игры?":
+    "Apakah aman menjalankan permainan orang lain?",
+  "Да. Игра работает в закрытой песочнице и не дотягивается до аккаунта, кошелька, переписки и интернета. Перед выходом код проверяет машина: майнинг, кражу ключей и паролей и попытки выбраться из игры она не пропускает.":
+    "Ya. Permainan berjalan di sandbox tertutup dan tidak bisa menjangkau akun, dompet, obrolan, atau internet. Sebelum terbit, mesin memeriksa kodenya: penambangan, pencurian kunci dan kata sandi, serta upaya keluar dari permainan tidak diloloskan.",
+  "Как игра попадает в общий магазин?":
+    "Bagaimana permainan masuk ke toko umum?",
+  "Сначала она стоит в «Новых». В магазин она переходит, когда наберёт 3 лайка и не меньше 70 % хороших оценок. 5 жалоб от разных людей прячут игру: её видит только автор, пока не поправит и не пройдёт проверку заново.":
+    "Awalnya ada di Baru. Permainan pindah ke toko setelah mendapat 3 suka dan setidaknya 70% penilaian baik. 5 laporan dari orang berbeda menyembunyikan permainan: hanya pembuatnya yang melihat sampai ia memperbaiki dan lolos pemeriksaan lagi.",
+  "Сколько можно выкладывать в сутки?":
+    "Berapa banyak yang bisa kuterbitkan per hari?",
+  "Игр и приложений, работ в «Арт» и треков в «Музыку»: на Випе по 1, на Сильвере по 3, на Голде по 5 в сутки. Счёт идёт по суткам UTC и обнуляется в полночь.":
+    "Permainan dan aplikasi, karya di Seni, dan lagu di Musik: masing-masing 1 di Vip, 3 di Silver, 5 di Gold per hari. Hitungan berjalan per hari UTC dan direset tengah malam.",
+  "Что такое раздел «Арт»?":
+    "Apa itu bagian Seni?",
+  "Вкладка в окне «Игры» для художников: работы плиткой и подборки «Новые», «Популярные», «Мои» и «Черновики». У каждой работы есть лайк, чаевые, подарок и «Повторить».":
+    "Tab di jendela Permainan untuk seniman: karya dalam bentuk ubin dan koleksi Baru, Populer, Milikku, dan Draf. Setiap karya punya suka, tip, hadiah, dan Remix.",
+  "Как нарисовать и выложить работу?":
+    "Bagaimana menggambar dan mengunggah karya?",
+  "На вкладке «Арт» нажми плюс: откроется холст с кистями, слоями, палитрой, ластиком, заливкой, отменой и нажимом. Можно и загрузить готовую картинку, гифку или анимацию. Черновики хранятся только в этом браузере, на сервер они не уходят.":
+    "Di tab Seni tekan plus: kanvas terbuka dengan kuas, lapisan, palet, penghapus, isian, urungkan, dan tekanan. Kamu juga bisa mengunggah gambar, GIF, atau animasi yang sudah jadi. Draf hanya disimpan di peramban ini dan tidak dikirim ke server.",
+  "Что делает «Повторить»?":
+    "Apa fungsi Remix?",
+  "Открывает твою версию чужой работы: в «Арт» холст поверх этой картинки, в «Музыке» студию с ритмом этого трека.":
+    "Membuka versimu sendiri dari karya orang lain: di Seni kanvas di atas gambar itu, di Musik studio dengan ritme lagu itu.",
+  "Что такое раздел «Музыка»?":
+    "Apa itu bagian Musik?",
+  "Вкладка в окне «Игры» с минусами и песнями авторов: «Все», «Минусы», «Песни», «Новые», «Понравилось» и «Мои». Трек можно послушать, лайкнуть, отправить чаевые или подарок, положить себе в плеер или скачать.":
+    "Tab di jendela Permainan berisi beat dan lagu para pembuat: Semua, Beat, Lagu, Baru, Disukai, dan Milikku. Lagu bisa didengar, disukai, dikirimi tip atau hadiah, dimasukkan ke pemutarmu, atau diunduh.",
+  "Как сделать минус или песню?":
+    "Bagaimana membuat beat atau lagu?",
+  "На вкладке «Музыка» нажми плюс: откроется студия. «Пэды» 4×4 для барабанов, баса, аккордов и голоса, «Ритм» на 16 шагов с восемью узорами, «Пианино» на две октавы, «Песня» для записи голоса поверх минуса с эффектами и своего mp3, «Звук» для темпа и громкости дорожек. Черновик сохраняется сам, галка сводит трек в mp3 или wav.":
+    "Di tab Musik tekan plus: studio terbuka. Pad 4×4 untuk drum, bas, akor, dan suara, kisi ritme 16 langkah dengan delapan pola, piano dua oktaf, lembar lagu untuk merekam suara di atas beat dengan efek atau di atas mp3 milikmu, dan lembar suara untuk tempo dan volume trek. Draf tersimpan sendiri, centang menggabungkan lagu menjadi mp3 atau wav.",
+  "Кто может отправить автору чаевые или подарок?":
+    "Siapa yang bisa mengirim tip atau hadiah ke pembuat?",
+  "Любой, и на Випе тоже: тариф для этого не нужен. Кнопки «Чаевые» и «Подарок» есть у игр, приложений, работ и треков.":
+    "Siapa saja, termasuk di Vip: tidak perlu paket. Permainan, aplikasi, karya, dan lagu semuanya punya tombol Tip dan Hadiah.",
+  "Играет ли музыка при переходе между разделами?":
+    "Apakah musik tetap diputar saat pindah bagian?",
+  "Да. Песня продолжается на новой странице с той же секунды, с короткой заминкой на загрузку. Совсем её останавливает кнопка СТОП или крестик.":
+    "Ya. Lagu berlanjut di halaman baru dari detik yang sama, dengan jeda singkat saat memuat. Tombol STOP atau tanda silang menghentikannya sepenuhnya.",
+  "Что такое соцсети в кубе?":
+    "Apa itu media sosial di kubus?",
+  "Кнопка «Соцсети» с глобусом в полосе мира. Выбираешь площадку, кнопкой «+» добавляешь ссылку на канал и дальше смотришь его прямо в кубе. Писать из куба можно только в свои каналы Telegram, куда админом добавлен бот CubeWorld. Закрытые каналы не поддерживаются.":
+    "Tombol Sosial dengan ikon bola dunia di bilah dunia. Pilih platform, tambahkan tautan kanal dengan +, lalu tonton langsung di kubus. Dari kubus kamu hanya bisa menulis di kanal Telegram milikmu yang adminnya bot CubeWorld. Kanal privat tidak didukung.",
+  "Соцсети, смайлы и чаты":
+    "Media sosial, emoji, dan obrolan",
+  "Какие соцсети открыты на моём тарифе?":
+    "Media sosial apa saja yang terbuka di paketku?",
+  "На Випе Instagram, Telegram, VK и YouTube. Сильвер и Голд открывают все 23 площадки: ещё Twitch, TikTok, X, Reddit, Spotify, SoundCloud, Rutube, RSS, GitHub, Bluesky и другие.":
+    "Di Vip: Instagram, Telegram, VK, dan YouTube. Silver dan Gold membuka semua 23 platform: juga Twitch, TikTok, X, Reddit, Spotify, SoundCloud, Rutube, RSS, GitHub, Bluesky, dan lainnya.",
+  "Где GIF, стикеры и мемы?":
+    "Di mana GIF, stiker, dan meme?",
+  "Кнопка 🙂 в правом нижнем углу поля, где пишешь текст: в постах, описаниях, «О себе» и других. Там смайлы, GIF, стикеры, мемы и аватары. В полях для кода её нет нарочно: смайл сломал бы код.":
+    "Tombol 🙂 di pojok kanan bawah setiap kolom tempat kamu menulis: postingan, deskripsi, Tentang saya, dan lainnya. Di sana ada emoji, GIF, stiker, meme, dan avatar. Kolom kode sengaja tidak memilikinya: emoji akan merusak kode.",
+  "Можно ли переслать сообщение себе в «Избранное»?":
+    "Bisakah aku meneruskan pesan ke Tersimpan?",
+  "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
+    "Bisa. Di jendela Teruskan, baris pertama selalu Tersimpan, buku catatan pribadimu.",
 });

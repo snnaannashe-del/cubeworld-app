@@ -4258,4 +4258,8 @@ CW.словарь('nl', {
   "Оценить художника может тот, кто лайкал его работу или дарил ей подарок": "Alleen wie een van diens werken likete of een cadeau gaf, kan een kunstenaar beoordelen",
   "Оценить музыканта может тот, кто лайкал его трек или дарил ему подарок": "Alleen wie een van diens tracks likete of een cadeau gaf, kan een muzikant beoordelen",
   "Оценить ведущего может тот, кто писал в его эфире или дарил подарок": "Alleen wie in diens livestream schreef of een cadeau gaf, kan een host beoordelen",
+
+  /* v=1184 · «Повторить» у работы и трека — это ремикс, а не «ещё раз» */
+  'Повторить|работа': "Remix",
+  'Повторить|трек': "Remix",
 });

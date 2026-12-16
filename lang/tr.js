@@ -4258,4 +4258,8 @@ CW.словарь('tr', {
   "Оценить художника может тот, кто лайкал его работу или дарил ей подарок": "Sanatçıyı yalnızca eserini beğenen ya da hediye gönderen değerlendirebilir",
   "Оценить музыканта может тот, кто лайкал его трек или дарил ему подарок": "Müzisyeni yalnızca parçasını beğenen ya da hediye gönderen değerlendirebilir",
   "Оценить ведущего может тот, кто писал в его эфире или дарил подарок": "Sunucuyu yalnızca yayınında yazan ya da hediye gönderen değerlendirebilir",
+
+  /* v=1184 · «Повторить» у работы и трека — это ремикс, а не «ещё раз» */
+  'Повторить|работа': "Remix",
+  'Повторить|трек': "Remix",
 });
