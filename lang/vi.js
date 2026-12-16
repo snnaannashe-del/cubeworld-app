@@ -3903,4 +3903,11 @@ CW.словарь('vi', {
   "Не удалось открыть картинку": "Không mở được ảnh",
   "Своя картинка": "Ảnh của bạn",
   "Картинка проекта больше 100 КБ или не PNG, JPG, WebP": "Ảnh dự án lớn hơn 100 KB hoặc không phải PNG, JPG, WebP",
+  "Холст #screen растянут на всю игру. cube.score(n) — показать очки.": "Canvas #screen phủ toàn bộ trò chơi. cube.score(n) hiển thị điểm.",
+  "Нажми на шарик": "Chạm vào quả bóng",
+  "print() пишет на экран.": "print() ghi lên màn hình.",
+  "Холст тот же: from js import document. cube.score(n) — очки.": "Cùng canvas: from js import document. cube.score(n) để tính điểm.",
+  "Случайные числа от 1 до 10 — смотри, как считает Python": "Số ngẫu nhiên từ 1 đến 10: xem Python đếm",
+  "Готово!": "Xong!",
+  "Нажми меня": "Chạm vào tôi",
 });

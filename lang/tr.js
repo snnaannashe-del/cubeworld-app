@@ -3903,4 +3903,11 @@ CW.словарь('tr', {
   "Не удалось открыть картинку": "Görsel açılamadı",
   "Своя картинка": "Kendi görselin",
   "Картинка проекта больше 100 КБ или не PNG, JPG, WebP": "Proje görseli 100 KB'tan büyük veya PNG, JPG, WebP değil",
+  "Холст #screen растянут на всю игру. cube.score(n) — показать очки.": "#screen tuvali tüm oyunu kaplar. cube.score(n) puanı gösterir.",
+  "Нажми на шарик": "Topa dokun",
+  "print() пишет на экран.": "print() ekrana yazar.",
+  "Холст тот же: from js import document. cube.score(n) — очки.": "Aynı tuval: from js import document. Puan için cube.score(n).",
+  "Случайные числа от 1 до 10 — смотри, как считает Python": "1'den 10'a rastgele sayılar: Python'un saymasını izle",
+  "Готово!": "Bitti!",
+  "Нажми меня": "Bana dokun",
 });

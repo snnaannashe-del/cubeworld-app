@@ -3903,4 +3903,11 @@ CW.словарь('nl', {
   "Не удалось открыть картинку": "Kon de afbeelding niet openen",
   "Своя картинка": "Eigen afbeelding",
   "Картинка проекта больше 100 КБ или не PNG, JPG, WebP": "Projectafbeelding groter dan 100 KB of geen PNG, JPG, WebP",
+  "Холст #screen растянут на всю игру. cube.score(n) — показать очки.": "Het canvas #screen vult het hele spel. cube.score(n) toont de score.",
+  "Нажми на шарик": "Tik op de bal",
+  "print() пишет на экран.": "print() schrijft naar het scherm.",
+  "Холст тот же: from js import document. cube.score(n) — очки.": "Hetzelfde canvas: from js import document. cube.score(n) voor de score.",
+  "Случайные числа от 1 до 10 — смотри, как считает Python": "Willekeurige getallen van 1 tot 10: kijk hoe Python telt",
+  "Готово!": "Klaar!",
+  "Нажми меня": "Tik op mij",
 });

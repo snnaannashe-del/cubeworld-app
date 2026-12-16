@@ -3903,4 +3903,11 @@ CW.словарь('cs', {
   "Не удалось открыть картинку": "Obrázek se nepodařilo otevřít",
   "Своя картинка": "Vlastní obrázek",
   "Картинка проекта больше 100 КБ или не PNG, JPG, WebP": "Obrázek projektu má přes 100 kB nebo není PNG, JPG, WebP",
+  "Холст #screen растянут на всю игру. cube.score(n) — показать очки.": "Plátno #screen vyplňuje celou hru. cube.score(n) ukáže skóre.",
+  "Нажми на шарик": "Klepni na míček",
+  "print() пишет на экран.": "print() píše na obrazovku.",
+  "Холст тот же: from js import document. cube.score(n) — очки.": "Stejné plátno: from js import document. cube.score(n) pro skóre.",
+  "Случайные числа от 1 до 10 — смотри, как считает Python": "Náhodná čísla od 1 do 10: sleduj, jak Python počítá",
+  "Готово!": "Hotovo!",
+  "Нажми меня": "Klepni na mě",
 });
