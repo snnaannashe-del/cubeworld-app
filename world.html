@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261216-1145" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261216-1146" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261216-1145" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261216-1146" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261216-1145">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261216-1146">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261216-1145">
-<link rel="stylesheet" href="shared/window.css?v=20261216-1145">
-<link rel="stylesheet" href="shared/account.css?v=20261216-1145">
-<script src="shared/theme.js?v=20261216-1145"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261216-1146">
+<link rel="stylesheet" href="shared/window.css?v=20261216-1146">
+<link rel="stylesheet" href="shared/account.css?v=20261216-1146">
+<script src="shared/theme.js?v=20261216-1146"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -583,23 +583,23 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261216-1145"></script>
-<script src="shared/ui.js?v=20261216-1145"></script>
-<script src="shared/смайлы.js?v=20261216-1145"></script>
-<script src="shared/лица.js?v=20261216-1145"></script>
-<script src="shared/эфир.js?v=20261216-1145"></script>
-<script src="shared/icons.js?v=20261216-1145"></script>
-<script src="shared/window.js?v=20261216-1145"></script>
-<script src="shared/без-копий.js?v=20261216-1145"></script>
-<script src="shared/time.js?v=20261216-1145"></script>
-<script src="shared/auth.js?v=20261216-1145"></script>
-<script src="shared/lang.js?v=20261216-1145"></script>
-<script src="shared/account.js?v=20261216-1145"></script>
-<script src="shared/формы.js?v=20261216-1145"></script>
-<script src="shared/фон-поля.js?v=20261216-1145"></script>
-<script src="shared/мир3д.js?v=20261216-1145"></script>
-<script src="shared/игра.js?v=20261216-1145"></script>
-<script src="shared/персонаж.js?v=20261216-1145"></script>
+<script src="shared/api.js?v=20261216-1146"></script>
+<script src="shared/ui.js?v=20261216-1146"></script>
+<script src="shared/смайлы.js?v=20261216-1146"></script>
+<script src="shared/лица.js?v=20261216-1146"></script>
+<script src="shared/эфир.js?v=20261216-1146"></script>
+<script src="shared/icons.js?v=20261216-1146"></script>
+<script src="shared/window.js?v=20261216-1146"></script>
+<script src="shared/без-копий.js?v=20261216-1146"></script>
+<script src="shared/time.js?v=20261216-1146"></script>
+<script src="shared/auth.js?v=20261216-1146"></script>
+<script src="shared/lang.js?v=20261216-1146"></script>
+<script src="shared/account.js?v=20261216-1146"></script>
+<script src="shared/формы.js?v=20261216-1146"></script>
+<script src="shared/фон-поля.js?v=20261216-1146"></script>
+<script src="shared/мир3д.js?v=20261216-1146"></script>
+<script src="shared/игра.js?v=20261216-1146"></script>
+<script src="shared/персонаж.js?v=20261216-1146"></script>
 <script>
 'use strict';
 
@@ -1351,7 +1351,8 @@ CW.мирПодписиСила = function () {
 /* Плоский мир зовёт рисовальщик на своём холсте, прямо над кубом. */
 function подписать(т, куб) {
   /* У персонажа подписи нет: табличка вставала ему ровно на глаза. */
-  if (CW.персонаж && CW.персонаж.кто() && CW.персонаж.тело() === т) return;
+  /* 1144: персонаж собран из всех кубов, и таблички не нужны ни одному. */
+  if (CW.персонаж && CW.персонаж.безПодписи && CW.персонаж.безПодписи(т)) return;
   var сила = CW.мирПодписиСила();
   if (сила <= 0) return;
   if (сила < 1) {
@@ -1604,6 +1605,8 @@ function круг() {
      два requestAnimationFrame на одной странице — это два разных
      «сейчас», и кубы в них дрожат. Игра не идёт — шаг сразу выходит. */
   if (CW.игра) CW.игра.шаг();
+  /* 1144: пока персонаж включён, все кубы встают его фигурой. */
+  if (CW.персонаж && CW.персонаж.шаг) CW.персонаж.шаг(М.угол);
 
   /* ── РИСУЕТ ВИДЕОКАРТА ──
      v=797. В этом режиме плоский холст не трогаем вовсе: ни неба, ни
