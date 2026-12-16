@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="../icons/favicon.svg?v=20261216-1163" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon.svg?v=20261216-1164" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="../icons/favicon-96.png?v=20261216-1163" sizes="96x96" type="image/png">
+<link rel="icon" href="../icons/favicon-96.png?v=20261216-1164" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=20261216-1163">
-<link rel="stylesheet" href="../shared/style.css?v=20261216-1163">
-<link rel="stylesheet" href="../shared/window.css?v=20261216-1163">
-<link rel="stylesheet" href="../shared/account.css?v=20261216-1163">
-<script src="../shared/theme.js?v=20261216-1163"></script>
-<link rel="stylesheet" href="../shared/shell.css?v=20261216-1163">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=20261216-1164">
+<link rel="stylesheet" href="../shared/style.css?v=20261216-1164">
+<link rel="stylesheet" href="../shared/window.css?v=20261216-1164">
+<link rel="stylesheet" href="../shared/account.css?v=20261216-1164">
+<script src="../shared/theme.js?v=20261216-1164"></script>
+<link rel="stylesheet" href="../shared/shell.css?v=20261216-1164">
 <!--
   ЖИВАЯ КАРТА — окно поверх программы, со своим адресом.
 
@@ -63,7 +63,7 @@
    Высота в долях ширины: окно у нас одной ширины, и шар в нём должен
    быть шаром, а не эллипсом в полоске. */
 .кар-поле{
-  position:relative; height:330px; overflow:hidden;
+  position:relative; height:clamp(330px, 56vh, 560px); overflow:hidden;
   background:#05060d; border-bottom:1px solid var(--край);
 }
 .кар-поле canvas{
@@ -125,6 +125,53 @@
   font-size:0.8rem; font-weight:700; padding:8px 14px; cursor:pointer;
 }
 .mp-name button.да{ background:var(--синий); border-color:transparent; }
+
+/* v=1164 · Простая полка: поиск, три способа смотреть, два быстрых слоя */
+.mp-top{ margin-bottom:6px; }
+.mp-find{ display:flex; gap:7px; }
+.mp-find input{
+  flex:1; min-width:0; font:inherit; font-size:1rem; color:var(--текст);
+  background:var(--поле); border:1px solid var(--край); border-radius:12px;
+  padding:10px 12px; outline:none; -webkit-appearance:none; appearance:none;
+}
+.mp-find input:focus{ border-color:var(--синий); }
+.mp-find button{
+  width:42px; flex-shrink:0; border:none; border-radius:12px; cursor:pointer;
+  background:var(--синий); color:#fff; display:flex; align-items:center; justify-content:center;
+}
+.mp-find button svg{ width:18px; height:18px; }
+.mp-found{ display:flex; flex-direction:column; gap:4px; margin-top:6px; }
+.mp-found:empty{ display:none; }
+.mp-found button{
+  text-align:start; border:1px solid var(--край); border-radius:11px; cursor:pointer;
+  background:var(--поле); color:var(--текст); font:inherit; padding:8px 11px;
+  display:flex; flex-direction:column; gap:1px;
+}
+.mp-found button b{ font-size:0.8667rem; font-weight:700; }
+.mp-found button span{ font-size:0.7rem; color:var(--текст3); }
+.mp-modes{ display:grid; grid-template-columns:repeat(auto-fit,minmax(0,1fr)); gap:6px; margin:10px 0 8px; }
+.mp-modes button{
+  border:1px solid var(--край); border-radius:12px; background:var(--поле); color:var(--текст);
+  font:inherit; font-size:0.8rem; font-weight:700; padding:9px 6px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+}
+.mp-modes button svg{ width:17px; height:17px; }
+.mp-modes button.on{ border-color:rgba(74,158,255,.9); background:rgba(74,158,255,.2); }
+.mp-modes button[hidden]{ display:none; }
+#mp-routes .mp-extra{ display:none; }
+#mp-routes.все .mp-extra{ display:flex; }
+.mp-more{ margin-top:7px; }
+.mp-zoom{
+  position:absolute; right:8px; bottom:26px; z-index:3;
+  display:flex; flex-direction:column; gap:6px;
+}
+.mp-zoom button{
+  width:36px; height:36px; border-radius:10px; cursor:pointer;
+  border:1px solid rgba(255,255,255,.18); background:rgba(12,12,22,.82); color:#fff;
+  font:600 1.25rem/1 system-ui,-apple-system,sans-serif;
+  display:flex; align-items:center; justify-content:center; backdrop-filter:blur(6px);
+}
+.mp-zoom button svg{ width:18px; height:18px; }
 
 /* ── строка состояния под полотном ── */
 .кар-строка{
@@ -234,19 +281,19 @@
 <script>(function(){try{var ш=document.documentElement.getAttribute('data-тема')||'';var о=JSON.parse(localStorage.getItem('cw_окно-снимок:'+location.pathname+location.search)||'null');if(о&&о.ш===innerWidth&&о.т===ш&&о.o){var п=document.createElement('div');п.id='cw-окно-заранее';п.className=о.п;п.setAttribute('data-узлов',String(о.n||0));п.style.cssText='position:fixed;inset:0;z-index:9000;pointer-events:none;animation:none;display:block;padding:0;'+(о.f||'');var к=document.createElement('div');к.className=о.c;к.innerHTML=о.o;к.style.cssText='position:fixed;margin:0;animation:none;box-sizing:border-box;left:'+о.l+'px;top:'+о.t+'px;width:'+о.w+'px;height:'+о.v+'px;max-height:none';п.appendChild(к);document.documentElement.appendChild(п);var скр=function(){[].forEach.call(п.querySelectorAll('[data-cw-скролл]'),function(э){var в=э.getAttribute('data-cw-скролл');э.scrollTop=в==='низ'?э.scrollHeight:+в||0;});};скр();var раз=0;(function еще(){скр();if(++раз<40&&п.parentNode)requestAnimationFrame(еще);})();setTimeout(function(){if(п.parentNode)п.parentNode.removeChild(п);},11000);return;}}catch(е){}})();</script>
 <script>(function(){try{if(document.getElementById('cw-окно-заранее'))return;var з=JSON.parse(localStorage.getItem('cw_шапка-окна:'+location.pathname+location.search)||'null');if(!з||з.ш!==innerWidth||з.т!==(document.documentElement.getAttribute('data-тема')||''))return;var д=document.createElement('div');д.id='cw-шапка-заранее';д.className='ок-шапка';д.innerHTML=з.h;д.style.cssText='position:fixed;z-index:9000;pointer-events:none;box-sizing:border-box;margin:0;left:'+з.l+'px;top:'+з.t+'px;width:'+з.w+'px;height:'+з.v+'px;background:'+з.b;document.documentElement.appendChild(д);setTimeout(function(){if(д.parentNode)д.parentNode.removeChild(д);},2500);}catch(е){}})();</script>
 
-<script src="../shared/api.js?v=20261216-1163"></script>
-<script src="../shared/ui.js?v=20261216-1163"></script>
-<script src="../shared/смайлы.js?v=20261216-1163"></script>
-<script src="../shared/лица.js?v=20261216-1163"></script>
-<script src="../shared/эфир.js?v=20261216-1163"></script>
-<script src="../shared/icons.js?v=20261216-1163"></script>
-<script src="../shared/window.js?v=20261216-1163"></script>
-<script src="../shared/без-копий.js?v=20261216-1163"></script>
-<script src="../shared/time.js?v=20261216-1163"></script>
-<script src="../shared/auth.js?v=20261216-1163"></script>
-<script src="../shared/lang.js?v=20261216-1163"></script>
-<script src="../shared/account.js?v=20261216-1163"></script>
-<script src="../shared/shell.js?v=20261216-1163"></script>
+<script src="../shared/api.js?v=20261216-1164"></script>
+<script src="../shared/ui.js?v=20261216-1164"></script>
+<script src="../shared/смайлы.js?v=20261216-1164"></script>
+<script src="../shared/лица.js?v=20261216-1164"></script>
+<script src="../shared/эфир.js?v=20261216-1164"></script>
+<script src="../shared/icons.js?v=20261216-1164"></script>
+<script src="../shared/window.js?v=20261216-1164"></script>
+<script src="../shared/без-копий.js?v=20261216-1164"></script>
+<script src="../shared/time.js?v=20261216-1164"></script>
+<script src="../shared/auth.js?v=20261216-1164"></script>
+<script src="../shared/lang.js?v=20261216-1164"></script>
+<script src="../shared/account.js?v=20261216-1164"></script>
+<script src="../shared/shell.js?v=20261216-1164"></script>
 <script>
 'use strict';
 

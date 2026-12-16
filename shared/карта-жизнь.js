@@ -100,9 +100,6 @@
         слои:{страны:1,границы:1,ночь:1,атмосфера:1,наши:1,связи:1,маршрут:1}}},
     {к:'тепло', цвет:'#e0a978',   зн:'жар', имя:'Тепло',        п:'Где площадка живёт гуще всего',
      н:{проекция:'плоско', зум:1.4, слои:{страны:1,границы:1,тепло:1,наши:1,маршрут:1}}},
-    {к:'кубмир', цвет:'#9fb6e0',  зн:'планета', имя:'Кубы над миром',п:Т('Наша сцена с кубами поверх планеты'),
-     н:{проекция:'шар', зум:2.4, кручение:true,
-        слои:{страны:1,границы:1,ночь:1,огни:1,звёзды:1,атмосфера:1,наши:1,маршрут:1}}},
     {к:'своё', цвет:'#bfae8f',    зн:'шестерня', имя:'Своё',         п:'Собери набор слоёв сам',
      н:{проекция:'шар', зум:2.6, слои:{страны:1,границы:1,ночь:1,огни:1,звёзды:1,наши:1,маршрут:1}}}
   ];
@@ -208,6 +205,7 @@
              ИСТОЧНИКИ.traffic = !!о.traffic; }
     }catch(_){ ИСТОЧНИКИ.спрошено = false; }
     показатьПоКлючам();
+    if(typeof отметитьРежим === 'function') отметитьРежим();
     if(window.cwMapRedraw) window.cwMapRedraw();
   }
   источники();
@@ -369,6 +367,34 @@
         кт.beginPath(); кт.arc(т.x, т.y, 5, 0, 6.2832); кт.fill();
         кт.strokeStyle = 'rgba(255,255,255,.85)'; кт.lineWidth = 1.6; кт.stroke();
       });
+    }
+
+    /* Найденное место: булавка с подписью */
+    if(НАЙДЕНО){
+      var пн = точка(НАЙДЕНО.ш, НАЙДЕНО.д);
+      if(пн.видно){
+        кт.save();
+        кт.fillStyle = '#ef4444'; кт.strokeStyle = '#fff'; кт.lineWidth = 2;
+        кт.beginPath();
+        кт.moveTo(пн.x, пн.y);
+        кт.bezierCurveTo(пн.x - 9, пн.y - 12, пн.x - 9, пн.y - 24, пн.x, пн.y - 24);
+        кт.bezierCurveTo(пн.x + 9, пн.y - 24, пн.x + 9, пн.y - 12, пн.x, пн.y);
+        кт.fill(); кт.stroke();
+        кт.fillStyle = '#fff';
+        кт.beginPath(); кт.arc(пн.x, пн.y - 16, 3, 0, 6.2832); кт.fill();
+        if(НАЙДЕНО.имя){
+          кт.font = '700 11.5px system-ui,-apple-system,sans-serif';
+          кт.textAlign = 'center'; кт.textBaseline = 'bottom';
+          var шп = Math.min(220, кт.measureText(НАЙДЕНО.имя).width) + 14;
+          кт.fillStyle = 'rgba(0,0,0,.65)';
+          кт.beginPath();
+          if(кт.roundRect) кт.roundRect(пн.x - шп / 2, пн.y - 46, шп, 19, 9); else кт.rect(пн.x - шп / 2, пн.y - 46, шп, 19);
+          кт.fill();
+          кт.fillStyle = '#fff';
+          кт.fillText(НАЙДЕНО.имя, пн.x, пн.y - 31, 210);
+        }
+        кт.restore();
+      }
     }
 
     /* Наши метки */
@@ -924,14 +950,35 @@
     куда.dataset.готово = '1';
     /* Значки разделов — наши, из общего набора: смайл у каждой системы
        свой, и в одном ряду они разного размера и цвета. */
+    /* v=1164 · Полка стала простой. Сверху поиск и три способа смотреть:
+       «Глобус», «Карта», «Спутник». Приближаешь глобус — он сам
+       становится картой с улицами, отдаляешь — снова глобус. Двадцать
+       видов и все слои никуда не делись, но лежат в «Ещё виды и слои»:
+       на телефоне Анна видела стену из шестидесяти кнопок и не могла
+       понять, что из этого работает. */
     куда.innerHTML =
-        секция('вид', 'глобус', 'Как смотреть', 'Двадцать видов: космос, улицы, погода, эфиры')
-      + секция('путь', 'цель', 'Проложить путь', 'Двадцать дорог: по суше, по тени, мимо кубов')
-      + секция('слои', 'клетки', 'Слои', 'Включить и выключить всё по отдельности')
-      + секция('метка', 'место', 'Поставить метку', 'Свой куб, свой эфир, себя: по желанию');
+        '<div class="mp-top">'
+      +   '<div class="mp-find"><input type="search" id="mp-q" autocomplete="off" spellcheck="false" enterkeyhint="search"'
+      +     ' placeholder="' + эк(cwСлово0(Т('Город, страна, индекс, адрес, куб'))) + '">'
+      +     '<button type="button" id="mp-q-go" aria-label="' + эк(cwСлово0(Т('Найти'))) + '">' + знак('лупа') + '</button></div>'
+      +   '<div class="mp-found" id="mp-found"></div>'
+      +   '<div class="mp-modes" id="mp-modes">'
+      +     '<button type="button" data-реж="глобус">' + знак('глобус') + '<span>' + эк(cwСлово0(Т('Глобус'))) + '</span></button>'
+      +     '<button type="button" data-реж="карта">' + знак('карта') + '<span>' + эк(cwСлово0(Т('Карта'))) + '</span></button>'
+      +     '<button type="button" data-реж="спутник">' + знак('спутник') + '<span>' + эк(cwСлово0(Т('Спутник'))) + '</span></button>'
+      +   '</div>'
+      +   '<div class="mp-togs" id="mp-quick">'
+      +     '<button type="button" class="mp-tog" data-быстро="пробки">' + эк(cwСлово0(Т('Пробки'))) + '</button>'
+      +     '<button type="button" class="mp-tog" data-быстро="наши">' + эк(cwСлово0(Т('Люди и кубы'))) + '</button>'
+      +   '</div>'
+      + '</div>'
+      + секция('путь', 'цель', 'Проложить путь', Т('От точки до точки: по дорогам или по прямой'))
+      + секция('метка', 'место', 'Поставить метку', 'Свой куб, свой эфир, себя: по желанию')
+      + секция('вид', 'клетки', Т('Ещё виды и слои'), Т('Ночь, погода, землетрясения, часовые пояса'));
 
     тело('вид').innerHTML = '<div class="mp-grid" id="mp-views"></div>'
-      + '<div class="mp-note" id="mp-view-note"></div>';
+      + '<div class="mp-note" id="mp-view-note"></div>'
+      + '<div class="mp-togs" id="mp-layers" style="margin-top:10px"></div>';
     тело('путь').innerHTML =
         '<div class="mp-togs" style="margin-bottom:8px">'
       +   '<button class="mp-tog on" id="mp-pt-a">' + CW.безопасно(Т('Начало: нажми по карте')) + '</button>'
@@ -940,9 +987,9 @@
       +   '<button class="mp-tog" id="mp-pt-clr">' + CW.безопасно(Т('Стереть')) + '</button>'
       + '</div>'
       + '<div class="mp-grid" id="mp-routes"></div>'
+      + '<button type="button" class="mp-tog mp-more" id="mp-routes-more">' + CW.безопасно(Т('Ещё способы')) + '</button>'
       + '<div class="mp-note" id="mp-route-note">' + CW.безопасно(Т('Нажми по карте начало, потом конец,')) + ' '
       + '' + CW.безопасно(Т('и выбери, каким путём идти.')) + '</div>';
-    тело('слои').innerHTML = '<div class="mp-togs" id="mp-layers"></div>';
     /* Строки-пояснения под метками больше нет. То, что метка «я» живёт
        полчаса, написано прямо на её кнопке, а остальное — правила
        хранения — лежит в документах, в разделе о данных. */
@@ -957,8 +1004,9 @@
         + '<b style="color:' + (в.цвет || 'currentColor') + '">' + знак(в.зн) + '</b>'
         + '<span>' + эк(cwСлово0(в.имя)) + '</span></button>';
     }).join('');
+    var ГЛАВНЫЕ_ПУТИ = {быстрый:1, короткий:1, круг:1};
     el('mp-routes').innerHTML = МАРШРУТЫ.map(function(м){
-      return '<button type="button" class="mp-b" data-м="' + м.к + '">'
+      return '<button type="button" class="mp-b' + (ГЛАВНЫЕ_ПУТИ[м.к] ? '' : ' mp-extra') + '" data-м="' + м.к + '">'
         + '<b style="color:' + (м.цвет || 'currentColor') + '">' + знак(м.зн) + '</b>'
         + '<span>' + эк(cwСлово0(м.имя)) + '</span>'
         + (м.сеть ? '<em>' + эк(cwСлово0('нужна сеть')) + '</em>' : '') + '</button>';
@@ -1003,6 +1051,18 @@
         var было = с.classList.contains('open');
         [].forEach.call(куда.children, function(x){ x.classList.remove('open'); });
         if(!было) с.classList.add('open');
+        return;
+      }
+      var рж = e.target.closest && e.target.closest('[data-реж]');
+      if(рж){ режим(рж.dataset['реж']); return; }
+      var бс = e.target.closest && e.target.closest('[data-быстро]');
+      if(бс){ быстрыйСлой(бс.dataset['быстро']); return; }
+      var нш = e.target.closest && e.target.closest('[data-найдено]');
+      if(нш){ кНайденному(НАЙДЕННЫЕ[Number(нш.dataset['найдено'])]); return; }
+      if(e.target.closest('#mp-q-go')){ искать(el('mp-q').value, true); return; }
+      if(e.target.closest('#mp-routes-more')){
+        el('mp-routes').classList.toggle('все');
+        e.target.closest('#mp-routes-more').hidden = true;
         return;
       }
       var в = e.target.closest && e.target.closest('[data-в]');
@@ -1058,7 +1118,189 @@
     отметитьСлои();
     показатьПоКлючам();
     поставитьВид('космос');
+    отметитьРежим();
+
+    var поле = el('mp-q'), ждём = null;
+    поле.addEventListener('input', function(){
+      clearTimeout(ждём);
+      ждём = setTimeout(function(){ искать(поле.value, false); }, 380);
+    });
+    поле.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); clearTimeout(ждём); искать(поле.value, true); }
+      if(e.key === 'Escape'){ поле.value = ''; показатьНайденное([]); }
+    });
+
+    /* Кнопки «+», «−» и «где я» поверх полотна, как у всех карт. */
+    var зумы = document.createElement('div');
+    зумы.className = 'mp-zoom';
+    зумы.innerHTML = '<button type="button" data-з="+" aria-label="+">+</button>'
+      + '<button type="button" data-з="-" aria-label="−">−</button>'
+      + '<button type="button" data-з="я" aria-label="' + эк(cwСлово0(Т('Где я'))) + '">' + знак('цель') + '</button>';
+    var холст = el('mp-c');
+    if(холст && холст.parentElement) холст.parentElement.appendChild(зумы);
+    зумы.addEventListener('click', function(e){
+      var б = e.target.closest('[data-з]'); if(!б) return;
+      e.stopPropagation();
+      if(б.dataset['з'] === '+') window.cwMapZoomBy(1);
+      else if(б.dataset['з'] === '-') window.cwMapZoomBy(-1);
+      else место(function(т){
+        НАЙДЕНО = {ш:т.ш, д:т.д, имя:cwСлово0(Т('Ты здесь'))};
+        window.cwMapFly(т.ш, т.д, 15);
+      });
+    });
+    ['pointerdown', 'wheel', 'dblclick'].forEach(function(с){
+      зумы.addEventListener(с, function(e){ e.stopPropagation(); });
+    });
   };
+
+  /* ── ПРОСТЫЕ РЕЖИМЫ ────────────────────────────────────────────────
+     Глобус издалека, вблизи — плоская карта: улицы OpenStreetMap или
+     снимки со спутника. Какую из двух показывать вблизи, помнит ВБЛИЗИ. */
+  var ВБЛИЗИ = 'карта', ПРОБКИ_ВКЛ = false;
+  var ПРОСТЫЕ = {космос:1, карта:1, спутник:1};
+  function слоиВблизи(){
+    var с = (ВБЛИЗИ === 'спутник' && ИСТОЧНИКИ.sat)
+      ? {спутник:1, страны:1, границы:1, города:1, наши:1, маршрут:1}
+      : {улицы:1, наши:1, маршрут:1};
+    return с;
+  }
+  function слоиГлобуса(){
+    return ВИДЫ.filter(function(в){ return в.к === 'космос'; })[0].н.слои;
+  }
+  function поставитьСлои(набор){
+    var К = window.cwMapCfg;
+    var наши = К.слои.наши;
+    Object.keys(К.слои).forEach(function(с){ К.слои[с] = 0; });
+    Object.keys(набор).forEach(function(с){ К.слои[с] = набор[с] ? 1 : 0; });
+    if(наши === 0) К.слои.наши = 0;
+    if(ПРОБКИ_ВКЛ && ИСТОЧНИКИ.traffic) К.слои.пробки = 1;
+    отметитьСлои();
+  }
+  window.cwMapProjection = function(проекция){
+    var К = window.cwMapCfg;
+    if(!ПРОСТЫЕ[К.вид]) return;
+    if(проекция === 'плоско'){ К.вид = ВБЛИЗИ; поставитьСлои(слоиВблизи()); }
+    else { К.вид = 'космос'; поставитьСлои(слоиГлобуса()); }
+    отметитьРежим();
+  };
+  function режим(к){
+    var К = window.cwMapCfg;
+    if(к === 'глобус'){
+      поставитьВид('космос');
+    } else {
+      if(к === 'спутник' && !ИСТОЧНИКИ.sat) return;
+      ВБЛИЗИ = к;
+      К.вид = к;
+      if(К.проекция === 'шар'){
+        /* Глобус сам станет картой, как только приблизится за порог. */
+        window.cwMapZoomBy(Math.max(1, (window.cwMapThreshold ? window.cwMapThreshold() : 3.5) + 0.8 - К.зум));
+      }
+      поставитьСлои(К.проекция === 'плоско' ? слоиВблизи() : слоиГлобуса());
+      window.cwMapRedraw();
+    }
+    отметитьРежим();
+  }
+  function отметитьРежим(){
+    var К = window.cwMapCfg || {};
+    var сейчас = !ПРОСТЫЕ[К.вид] ? '' : (К.проекция === 'шар' ? 'глобус' : ВБЛИЗИ);
+    [].forEach.call(document.querySelectorAll('#mp-modes [data-реж]'), function(б){
+      б.classList.toggle('on', б.dataset['реж'] === сейчас);
+      if(б.dataset['реж'] === 'спутник') б.hidden = !ИСТОЧНИКИ.sat;
+    });
+    [].forEach.call(document.querySelectorAll('#mp-quick [data-быстро]'), function(б){
+      var с = б.dataset['быстро'];
+      if(с === 'пробки') б.hidden = !ИСТОЧНИКИ.traffic;
+      б.classList.toggle('on', !!(К.слои && К.слои[с]));
+    });
+  }
+  window.cwMapModeMark = отметитьРежим;
+  function быстрыйСлой(с){
+    var К = window.cwMapCfg;
+    К.слои[с] = К.слои[с] ? 0 : 1;
+    if(с === 'пробки'){
+      ПРОБКИ_ВКЛ = !!К.слои[с];
+      if(ПРОБКИ_ВКЛ && (К.проекция !== 'плоско' || К.зум < 6))
+        window.cwMapSay(Т('Пробки видно на плоской карте, если приблизить город'), 3200);
+    }
+    отметитьСлои(); отметитьРежим(); window.cwMapRedraw();
+  }
+
+  /* ── ПОИСК ─────────────────────────────────────────────────────────
+     Ищем всё сразу: наши метки (кубы, люди, эфиры, места) и города из
+     вшитого списка — сразу, без сети; страны, города, индексы, улицы и
+     адреса — у сервера (TomTom, запасной OpenStreetMap). Нажал на
+     строку — карта летит туда, и на месте ставится булавка. */
+  var НАЙДЕННЫЕ = [], НАЙДЕНО = null, поискНомер = 0;
+  function своиНаходки(q){
+    var н = q.toLowerCase(), вышло = [];
+    МЕТКИ.forEach(function(м){
+      var имя = String(м.title || ''), кто = String(м.display_name || '');
+      if((имя && имя.toLowerCase().indexOf(н) >= 0) || (кто && кто.toLowerCase().indexOf(н) >= 0)){
+        var вид = {cube:'Куб', stream:'Эфир', post:'Пост', me:'Человек', place:'Место'}[м.kind] || 'Место';
+        вышло.push({name:имя || кто, sub:cwСлово0(вид) + (кто && имя ? ' · ' + кто : ''),
+                    lat:м.lat, lon:м.lon, kind:'метка'});
+      }
+    });
+    (window.cwMapCities ? window.cwMapCities() : []).forEach(function(г){
+      if(вышло.length < 12 && г.имя.toLowerCase().indexOf(н) === 0)
+        вышло.push({name:г.имя, sub:г.страна || '', lat:г.ш, lon:г.д, kind:'город'});
+    });
+    return вышло.slice(0, 6);
+  }
+  function показатьНайденное(список, беда){
+    НАЙДЕННЫЕ = список;
+    var к = el('mp-found'); if(!к) return;
+    if(беда){ к.innerHTML = '<div class="mp-note">' + эк(беда) + '</div>'; return; }
+    к.innerHTML = список.map(function(р, i){
+      return '<button type="button" data-найдено="' + i + '"><b>' + эк(р.name) + '</b>'
+        + (р.sub ? '<span>' + эк(р.sub) + '</span>' : '') + '</button>';
+    }).join('');
+  }
+  async function искать(q, сразу){
+    q = String(q || '').trim();
+    var номер = ++поискНомер;
+    if(q.length < 2){ показатьНайденное([]); return; }
+    var свои = своиНаходки(q);
+    показатьНайденное(свои);
+    var язык = 'ru';
+    try{ язык = (CW.язык && CW.язык()) || 'ru'; }catch(_){}
+    var о = null;
+    try{ о = await apiCall('/map/search?q=' + encodeURIComponent(q) + '&lang=' + encodeURIComponent(язык)); }catch(_){}
+    if(номер !== поискНомер) return;
+    var чужие = (о && о.items) || [];
+    var все = свои.concat(чужие);
+    if(!все.length){
+      показатьНайденное([], cwСлово0(о && о.ok === false ? Т('Поиск сейчас не отвечает') : Т('Ничего не нашла')));
+      return;
+    }
+    показатьНайденное(все);
+    if(сразу) кНайденному(все[0]);
+  }
+  function зумДля(р){
+    var Ш = (el('mp-c') && el('mp-c').clientWidth) || 400, В = (el('mp-c') && el('mp-c').clientHeight) || 330;
+    if(р.bbox && р.bbox.length === 4){
+      var ю = р.bbox[0], з = р.bbox[1], с = р.bbox[2], в = р.bbox[3];
+      var ширина = ((в - з) + 360) % 360 || 0.001;
+      var мер = function(ш){ var φ = Math.max(-85, Math.min(85, ш)) * РАД;
+        return (1 - Math.log(Math.tan(φ) + 1 / Math.cos(φ)) / Math.PI) / 2; };
+      var высота = Math.abs(мер(ю) - мер(с)) || 0.000001;
+      var z = Math.min(Math.log(Ш * 360 / (256 * ширина)), Math.log(В / (256 * высота))) / Math.LN2;
+      return Math.max(2, Math.min(17, z - 0.15));
+    }
+    return {страна:4.5, регион:6.5, город:11, район:13, индекс:13, улица:15.5,
+            адрес:17, место:16.5, метка:13}[р.kind] || 12;
+  }
+  function кНайденному(р){
+    if(!р) return;
+    НАЙДЕНО = {ш:Number(р.lat), д:Number(р.lon), имя:р.name};
+    var К = window.cwMapCfg;
+    if(!ПРОСТЫЕ[К.вид]){ К.вид = 'космос'; }
+    window.cwMapFly(НАЙДЕНО.ш, НАЙДЕНО.д, зумДля(р));
+    показатьНайденное([]);
+    var п = el('mp-q'); if(п){ п.value = р.name; п.blur(); }
+  }
+  window.cwMapSearch = искать;
+  window.cwMapFound = function(){ return НАЙДЕНО; };
 
   /* Цвет шапки раздела — свой, приглушённый, из того же набора, что и
      значки внутри: четыре одинаково белых заголовка подряд читались
@@ -1087,6 +1329,9 @@
       b.classList.toggle('on', b.dataset['в'] === ключ);
     });
     var з = el('mp-view-note'); if(з) з.textContent = cwСлово0(в.п);
+    if(в.к === 'спутник') ВБЛИЗИ = 'спутник';
+    if(в.к === 'улицы' || в.к === 'плоский') ВБЛИЗИ = 'карта';
+    setTimeout(отметитьРежим, 0);
     window.cwMapSub(cwСлово0(в.имя) + ': ' + cwСлово0(в.п));
     отметитьСлои();
     if(ключ === 'эфиры' || ключ === 'кубы' || ключ === 'люди') обновитьМетки();
@@ -1155,6 +1400,12 @@
     return false;
   };
   window.cwMapPlace = function(к){
+    /* v=1164 · Точки пути ставятся нажатием только при открытом разделе
+       «Проложить путь». Раньше любое нажатие по карте ставило зелёную
+       и красную точки, и человек, который просто смотрел, не понимал,
+       откуда они. */
+    var раздел = document.querySelector('#mp-secs .mp-sec[data-сек="путь"]');
+    if(!раздел || !раздел.classList.contains('open')) return;
     if(ставим === 'A'){ A = к; ставим = 'B'; }
     else { B = к; ставим = 'A'; }
     отметитьТочки();

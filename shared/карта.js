@@ -412,14 +412,18 @@
       var п = точка(г.ш, г.д);
       if(!п.видно || п.x < -40 || п.x > Ш + 40 || п.y < -40 || п.y > В + 40) continue;
       var ночь = высотаСолнца(г.ш, г.д, с) < -2;
-      var р = Math.max(0.9, Math.min(5.5, Math.log10(Math.max(г.нас, 1000)) - 3.4) * 1.5);
+      var р = Math.max(0.8, Math.min(3.2, Math.log10(Math.max(г.нас, 1000)) - 3.6) * 1.2);
       if(К.слои.огни && ночь){
-        var св = кт.createRadialGradient(п.x, п.y, 0, п.x, п.y, р * 4.2);
-        св.addColorStop(0, 'rgba(255,214,140,.95)');
-        св.addColorStop(0.35, 'rgba(255,186,92,.45)');
+        /* v=1164 · Огни — мелкие точки с лёгким ореолом. Прежде ореол был
+           в четыре радиуса, и на маленьком шаре телефона огни Европы и
+           Азии сливались в сплошные жёлтые пятна поверх суши. */
+        var ор = р * 1.9;
+        var св = кт.createRadialGradient(п.x, п.y, 0, п.x, п.y, ор);
+        св.addColorStop(0, 'rgba(255,220,150,.9)');
+        св.addColorStop(0.45, 'rgba(255,190,100,.28)');
         св.addColorStop(1, 'rgba(255,170,60,0)');
         кт.fillStyle = св;
-        кт.beginPath(); кт.arc(п.x, п.y, р * 4.2, 0, 6.2832); кт.fill();
+        кт.beginPath(); кт.arc(п.x, п.y, ор, 0, 6.2832); кт.fill();
       }else if(К.слои.города){
         кт.fillStyle = (К.вид === 'светлая') ? 'rgba(60,70,90,.75)' : 'rgba(170,205,255,.6)';
         кт.beginPath(); кт.arc(п.x, п.y, Math.max(1, р * 0.6), 0, 6.2832); кт.fill();
@@ -605,6 +609,7 @@
   /* ── 7. ОТРИСОВКА ЦЕЛИКОМ ───────────────────────────────────────── */
   var кадрRAF = null, рисуем = false;
 
+  var подогнатьПриРазмере = true;
   function размер(){
     var б = пол && пол.parentElement;
     if(!б) return;
@@ -614,7 +619,13 @@
     пол.width = Math.round(Ш * к); пол.height = Math.round(В * к);
     кт = пол.getContext('2d');
     кт.setTransform(к, 0, 0, к, 0, 0);
-    К.зум = подогнатьШар();
+    /* Новый вид просил шар: подгоняем его под окно один раз, когда
+       размеры уже известны. */
+    if(подогнатьПриРазмере){ подогнатьПриРазмере = false; К.зум = подогнатьШар(); }
+    /* v=1164 · Размер окна шар больше не обрезает: человек мог сам
+       приблизить глобус больше окна, а поворот телефона или уехавшая
+       строка адреса на айфоне возвращали его назад. Порог проверяем. */
+    проверитьПроекцию();
   }
 
   function кадр(){
@@ -707,7 +718,7 @@
                  К.д = ((д + 180) % 360 + 360) % 360 - 180;
                  К.зум = Math.max(0, Math.min(19, Number(зум) || 6));
                  К.кручение = false;
-                 размер(); нарисовать();
+                 размер(); проверитьПроекцию(); нарисовать();
                  return true;
                } };
 
@@ -733,85 +744,176 @@
   window.cwMapSub = подзаголовок;
 
   /* ── 9. УПРАВЛЕНИЕ ──────────────────────────────────────────────── */
+  /* v=1164 · Управление как у обычных карт: один палец (мышь) двигает,
+     два пальца щипком приближают вокруг точки между ними и тут же
+     двигают, колесо приближает вокруг курсора. Раньше щипок и
+     перетаскивание слушали одни и те же события независимо: второй палец
+     дёргал карту рывками, и на айфоне приблизить было почти нельзя. */
   function управление(){
-    var тащим = false, прошлый = null, двигали = 0;
+    var пальцы = {}, прошлый = null, двигали = 0, щипок = null, нажато = 0;
 
-    function начало(e){
-      тащим = true; двигали = 0;
-      прошлый = {x:e.clientX, y:e.clientY};
-      пол.classList.add('тащим');
-      пол.setPointerCapture && пол.setPointerCapture(e.pointerId);
+    function местоНаПолотне(x, y){
+      var r = пол.getBoundingClientRect();
+      return {x:x - r.left, y:y - r.top};
     }
-    function ход(e){
-      if(!тащим) return;
-      var dx = e.clientX - прошлый.x, dy = e.clientY - прошлый.y;
-      двигали += Math.abs(dx) + Math.abs(dy);
-      прошлый = {x:e.clientX, y:e.clientY};
+    function сдвинуть(dx, dy){
+      if(!dx && !dy) return;
       if(К.проекция === 'шар'){
-        var k = 0.28 / Math.max(0.5, Math.pow(2, К.зум - 2.6));
+        var k = 360 / (2 * Math.PI * радиусШара());
         К.д = ((К.д - dx * k + 540) % 360 + 360) % 360 - 180;
-        К.ш = Math.max(-89, Math.min(89, К.ш + dy * k));
+        К.ш = Math.max(-85, Math.min(85, К.ш + dy * k));
       }else{
         var мш = мирШирина();
         К.д = ((К.д - dx / мш * 360 + 540) % 360 + 360) % 360 - 180;
-        К.ш = меркОбратно(Math.max(0, Math.min(1, меркY(К.ш) - dy / мш)));
+        К.ш = меркОбратно(Math.max(0.001, Math.min(0.999, меркY(К.ш) - dy / мш)));
       }
+      К.кручение = false;
+    }
+    function двое(){
+      var к = Object.keys(пальцы);
+      if(к.length < 2) return null;
+      var a = пальцы[к[0]], b = пальцы[к[1]];
+      return {р:Math.hypot(a.x - b.x, a.y - b.y) || 1,
+              x:(a.x + b.x) / 2, y:(a.y + b.y) / 2};
+    }
+
+    пол.addEventListener('pointerdown', function(e){
+      пальцы[e.pointerId] = {x:e.clientX, y:e.clientY};
+      пол.setPointerCapture && пол.setPointerCapture(e.pointerId);
+      пол.classList.add('тащим');
+      нажато = Object.keys(пальцы).length;
+      if(нажато === 1){ прошлый = {x:e.clientX, y:e.clientY}; двигали = 0; щипок = null; }
+      else { щипок = двое(); двигали = 99; }
+    });
+    пол.addEventListener('pointermove', function(e){
+      if(!пальцы[e.pointerId]) return;
+      пальцы[e.pointerId] = {x:e.clientX, y:e.clientY};
+      var ч = Object.keys(пальцы).length;
+      if(ч >= 2){
+        var д = двое(); if(!д || !щипок) { щипок = д; return; }
+        var м = местоНаПолотне(д.x, д.y);
+        сдвинуть(д.x - щипок.x, д.y - щипок.y);
+        приблизить(К.зум + Math.log(д.р / щипок.р) / Math.LN2, м.x, м.y);
+        щипок = д;
+        return;
+      }
+      if(!прошлый) return;
+      var dx = e.clientX - прошлый.x, dy = e.clientY - прошлый.y;
+      двигали += Math.abs(dx) + Math.abs(dy);
+      прошлый = {x:e.clientX, y:e.clientY};
+      сдвинуть(dx, dy);
       нарисовать();
-    }
-    function конец(e){
-      if(!тащим) return;
-      тащим = false;
+    });
+    function отпустили(e){
+      if(!пальцы[e.pointerId]) return;
+      delete пальцы[e.pointerId];
+      var осталось = Object.keys(пальцы);
+      if(осталось.length === 1){
+        /* Второй палец ушёл: первый продолжает тащить с того места, где
+           он сейчас, а не с того, где был до щипка. */
+        var п = пальцы[осталось[0]]; прошлый = {x:п.x, y:п.y}; щипок = null;
+        return;
+      }
+      if(осталось.length) return;
       пол.classList.remove('тащим');
-      if(двигали < 6) нажали(e);
+      if(нажато === 1 && двигали < 6 && e.type === 'pointerup') нажали(e);
+      прошлый = null; щипок = null; нажато = 0;
     }
-    пол.addEventListener('pointerdown', начало);
-    пол.addEventListener('pointermove', ход);
-    pointerEnd(пол, конец);
+    pointerEnd(пол, отпустили);
 
     пол.addEventListener('wheel', function(e){
       e.preventDefault();
-      приблизить(К.зум - e.deltaY * 0.0022, e);
+      var м = местоНаПолотне(e.clientX, e.clientY);
+      /* Тачпад шлёт мелкие шаги, колесо мыши — по сотне: оба дают
+         ровное приближение, без скачков через уровень. */
+      var шаг = Math.max(-0.6, Math.min(0.6, -e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0022)));
+      приблизить(К.зум + шаг, м.x, м.y);
     }, {passive:false});
 
-    /* Щипок двумя пальцами. */
-    var пальцы = {}, прошлоеРасстояние = 0;
-    пол.addEventListener('pointerdown', function(e){ пальцы[e.pointerId] = e; });
-    пол.addEventListener('pointermove', function(e){
-      if(!пальцы[e.pointerId]) return;
-      пальцы[e.pointerId] = e;
-      var список = Object.keys(пальцы);
-      if(список.length !== 2) return;
-      var a = пальцы[список[0]], b = пальцы[список[1]];
-      var р = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
-      if(прошлоеРасстояние) приблизить(К.зум + (р - прошлоеРасстояние) * 0.01);
-      прошлоеРасстояние = р;
+    /* Двойное нажатие — ближе на ступень, как везде. */
+    пол.addEventListener('dblclick', function(e){
+      var м = местоНаПолотне(e.clientX, e.clientY);
+      приблизитьПлавно(К.зум + 1, м.x, м.y);
     });
-    function забыть(e){ delete пальцы[e.pointerId]; прошлоеРасстояние = 0; }
-    pointerEnd(пол, забыть);
   }
   function pointerEnd(э, что){
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(с){
+    ['pointerup', 'pointercancel'].forEach(function(с){
       э.addEventListener(с, что);
     });
   }
 
-  function приблизить(новый, e){
-    var было = К.зум;
-    К.зум = Math.max(0.6, Math.min(19, новый));
-    /* Глубокое увеличение на шаре смысла не имеет: дальше нужна
-       плоскость, иначе кусок диска растягивается на весь экран. */
-    if(К.проекция === 'шар' && К.зум > 5.4){
-      К.проекция = 'плоско'; К.кручение = false;
-      сказатьHUD(Т('Перешли на плоскую карту: так ближе видно'), 2600);
+  /* Порог, где шар становится плоской картой. Шар растёт, пока целиком
+     помещается в окно, и ещё немного сверх — как в Google Earth. Дальше
+     нужна плоскость: улицы ложатся только на неё. Обратно — чуть раньше,
+     чтобы на самом пороге карта не мигала туда-сюда. */
+  function порогШара(){
+    var сторона = Math.min(Ш || 900, В || 600);
+    return Math.log(сторона * 0.45 * 2 * Math.PI / 256) / Math.LN2 + 1.2;
+  }
+  function проверитьПроекцию(){
+    var п = порогШара(), было = К.проекция;
+    if(К.проекция === 'шар' && К.зум > п){ К.проекция = 'плоско'; К.кручение = false; }
+    else if(К.проекция === 'плоско' && К.зум < п - 0.6){ К.проекция = 'шар'; }
+    if(было !== К.проекция && typeof window.cwMapProjection === 'function'){
+      try{ window.cwMapProjection(К.проекция); }catch(_){}
     }
-    if(К.проекция === 'плоско' && К.зум < 2.2 && было > К.зум){
-      К.проекция = 'шар';
-      сказатьHUD(Т('Снова шар'), 1800);
+  }
+
+  function приблизить(новый, ax, ay){
+    var старый = К.зум;
+    новый = Math.max(0.6, Math.min(19, новый));
+    /* Точка под пальцем (курсором) остаётся под ним: так приближает
+       любая карта. На шаре — вокруг середины, там это и есть ожидание. */
+    var якорь = (ax != null && К.проекция === 'плоско') ? вКоординаты(ax, ay) : null;
+    К.зум = новый;
+    проверитьПроекцию();
+    if(якорь && К.проекция === 'плоско'){
+      var мш = мирШирина();
+      var дx = ax - Ш / 2, дy = ay - В / 2;
+      К.д = ((якорь.д - дx / мш * 360 + 540) % 360 + 360) % 360 - 180;
+      К.ш = меркОбратно(Math.max(0.001, Math.min(0.999, меркY(якорь.ш) - дy / мш)));
     }
-    if(typeof window.cwMapZoomed === 'function') window.cwMapZoomed(К.зум);
+    if(typeof window.cwMapZoomed === 'function' && старый !== К.зум) window.cwMapZoomed(К.зум);
     нарисовать();
   }
-  window.cwMapZoom = приблизить;
+  window.cwMapZoom = function(з, ax, ay){ приблизить(з, ax, ay); };
+
+  /* Плавный перелёт: кнопки «+» и «−», двойное нажатие, найденное место. */
+  var полёт = null;
+  function приблизитьПлавно(цель, ax, ay){
+    if(полёт) cancelAnimationFrame(полёт);
+    var начало = К.зум, т0 = performance.now();
+    (function шаг(){
+      var t = Math.min(1, (performance.now() - т0) / 260);
+      var и = 1 - Math.pow(1 - t, 3);
+      приблизить(начало + (цель - начало) * и, ax, ay);
+      полёт = t < 1 ? requestAnimationFrame(шаг) : null;
+    })();
+  }
+  window.cwMapZoomBy = function(шаг){ приблизитьПлавно(К.зум + шаг); };
+  function лететь(ш, д, зум){
+    if(полёт) cancelAnimationFrame(полёт);
+    К.кручение = false;
+    var ш0 = К.ш, д0 = К.д, з0 = К.зум, т0 = performance.now();
+    var дд = ((д - д0 + 540) % 360 + 360) % 360 - 180;
+    /* Издалека к далёкому месту сначала отдаляемся, потом приближаемся:
+       иначе за полсекунды под глазами пролетает пол-планеты. */
+    var верх = Math.min(з0, зум, порогШара() - 1);
+    (function шаг(){
+      var t = Math.min(1, (performance.now() - т0) / 900);
+      var и = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      К.ш = ш0 + (ш - ш0) * и;
+      К.д = ((д0 + дд * и + 540) % 360 + 360) % 360 - 180;
+      var з = t < 0.5 ? з0 + (верх - з0) * (t * 2) : верх + (зум - верх) * ((t - 0.5) * 2);
+      if(Math.abs(дд) < 3 && Math.abs(ш - ш0) < 3) з = з0 + (зум - з0) * и;
+      К.зум = Math.max(0.6, Math.min(19, з));
+      проверитьПроекцию();
+      нарисовать();
+      полёт = t < 1 ? requestAnimationFrame(шаг) : null;
+    })();
+  }
+  window.cwMapFly = лететь;
+  window.cwMapThreshold = порогШара;
 
   function нажали(e){
     var r = пол.getBoundingClientRect();
@@ -827,9 +929,17 @@
   var таймерHUD = null;
   function сказатьHUD(текст, мс){
     var h = el('mp-hud'); if(!h) return;
+    var слова = (typeof текст === 'string') ? cwСлово0(текст) : String(текст);
+    /* v=1164 · Одна и та же подсказка не копится стопкой: на айфоне пять
+       нажатий давали пять одинаковых строк поверх шара. Старую убираем,
+       новую ставим; больше трёх строк сразу не держим. */
+    [].slice.call(h.children).forEach(function(с){
+      if(с.textContent === слова) h.removeChild(с);
+    });
+    while(h.children.length >= 3) h.removeChild(h.firstChild);
     var стр = document.createElement('div');
     стр.className = 'стр';
-    стр.textContent = (typeof текст === 'string') ? cwСлово0(текст) : текст;
+    стр.textContent = слова;
     h.appendChild(стр);
     setTimeout(function(){ try{ h.removeChild(стр); }catch(_){} }, мс || 2500);
   }
@@ -847,6 +957,7 @@
       if(набор.проекция) К.проекция = набор.проекция;
       if(набор.зум != null) К.зум = набор.зум;
       К.зум = подогнатьШар(К.зум);
+      подогнатьПриРазмере = true;
       if(набор.ш != null) К.ш = набор.ш;
       if(набор.д != null) К.д = набор.д;
       К.кручение = !!набор.кручение;
@@ -863,6 +974,7 @@
     К.д = ((д + 540) % 360 + 360) % 360 - 180;
     if(зум != null) К.зум = Math.max(0.6, Math.min(19, зум));
     К.кручение = false;
+    проверитьПроекцию();
     нарисовать();
   };
 
