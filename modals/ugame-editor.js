@@ -663,7 +663,7 @@ CW.модаль('ugame-editor', function (данные) {
     знаки.innerHTML = '';
     ЗНАКИ.forEach(function (з) {
       var б = CW.эл('button', 'уи-знак' + (з === выбранЗнак ? ' выбран' : ''));
-      б.type = 'button'; б.title = з;
+      б.type = 'button'; б.title = Т(з);
       б.innerHTML = CW.значок(з, 16);
       б.style.color = выбранЦвет;
       б.onclick = function () { выбранЗнак = з; рисоватьЗнаки(); };
