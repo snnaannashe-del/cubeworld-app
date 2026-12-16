@@ -4229,7 +4229,7 @@ CW.словарь('fi', {
   "Заметки себе": "Muistiinpanot itselle",
   "Файл готов. Нажмите, чтобы сохранить": "Tiedosto valmis. Tallenna napauttamalla",
   "Сохранено в «Загрузки»": "Tallennettu Latauksiin",
-  /* ── v=1184 · рейтинг во всех разделах: игры, арт, музыка, эфиры ── */
+  /* ── v=1185 · рейтинг во всех разделах: игры, арт, музыка, эфиры ── */
   "Оценить может тот, кто ставил оценку его игре или дарил ей подарок.": "Arvioida voi se, joka on arvioinut hänen pelinsä tai lähettänyt sille lahjan.",
   "Игр этот человек ещё не выкладывал.": "Tämä henkilö ei ole vielä julkaissut pelejä.",
   "Оцени автора игр": "Arvioi pelintekijä",

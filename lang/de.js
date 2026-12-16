@@ -4238,7 +4238,7 @@ CW.словарь('de', {
   "Заметки себе": "Notizen an dich",
   "Файл готов. Нажмите, чтобы сохранить": "Datei bereit. Tippen zum Speichern",
   "Сохранено в «Загрузки»": "In „Downloads“ gespeichert",
-  /* ── v=1184 · рейтинг во всех разделах: игры, арт, музыка, эфиры ── */
+  /* ── v=1185 · рейтинг во всех разделах: игры, арт, музыка, эфиры ── */
   "Оценить может тот, кто ставил оценку его игре или дарил ей подарок.": "Bewerten kann, wer eines seiner Spiele bewertet oder ihm ein Geschenk gemacht hat.",
   "Игр этот человек ещё не выкладывал.": "Diese Person hat noch keine Spiele veröffentlicht.",
   "Оцени автора игр": "Spieleautor bewerten",

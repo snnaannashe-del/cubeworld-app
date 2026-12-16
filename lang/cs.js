@@ -4229,7 +4229,7 @@ CW.словарь('cs', {
   "Заметки себе": "Poznámky pro sebe",
   "Файл готов. Нажмите, чтобы сохранить": "Soubor je připraven. Klepněte pro uložení",
   "Сохранено в «Загрузки»": "Uloženo do Stažených souborů",
-  /* ── v=1184 · рейтинг во всех разделах: игры, арт, музыка, эфиры ── */
+  /* ── v=1185 · рейтинг во всех разделах: игры, арт, музыка, эфиры ── */
   "Оценить может тот, кто ставил оценку его игре или дарил ей подарок.": "Hodnotit může ten, kdo ohodnotil některou jeho hru nebo jí poslal dárek.",
   "Игр этот человек ещё не выкладывал.": "Tento člověk zatím nezveřejnil žádné hry.",
   "Оцени автора игр": "Ohodnoť autora her",

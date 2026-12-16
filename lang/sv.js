@@ -4229,7 +4229,7 @@ CW.словарь('sv', {
   "Заметки себе": "Anteckningar till dig själv",
   "Файл готов. Нажмите, чтобы сохранить": "Filen är klar. Tryck för att spara",
   "Сохранено в «Загрузки»": "Sparad i Hämtade filer",
-  /* ── v=1184 · рейтинг во всех разделах: игры, арт, музыка, эфиры ── */
+  /* ── v=1185 · рейтинг во всех разделах: игры, арт, музыка, эфиры ── */
   "Оценить может тот, кто ставил оценку его игре или дарил ей подарок.": "Den som har betygsatt ett av personens spel eller gett det en gåva kan betygsätta.",
   "Игр этот человек ещё не выкладывал.": "Den här personen har inte publicerat några spel än.",
   "Оцени автора игр": "Betygsätt spelskaparen",

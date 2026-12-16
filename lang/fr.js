@@ -4232,7 +4232,7 @@ CW.словарь('fr', {
   "Заметки себе": "Notes pour toi",
   "Файл готов. Нажмите, чтобы сохранить": "Fichier prêt. Touchez pour enregistrer",
   "Сохранено в «Загрузки»": "Enregistré dans Téléchargements",
-  /* ── v=1184 · рейтинг во всех разделах: игры, арт, музыка, эфиры ── */
+  /* ── v=1185 · рейтинг во всех разделах: игры, арт, музыка, эфиры ── */
   "Оценить может тот, кто ставил оценку его игре или дарил ей подарок.": "Peut noter qui a évalué un de ses jeux ou lui a offert un cadeau.",
   "Игр этот человек ещё не выкладывал.": "Cette personne n’a encore publié aucun jeu.",
   "Оцени автора игр": "Note l’auteur de jeux",

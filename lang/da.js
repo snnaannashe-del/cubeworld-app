@@ -4229,7 +4229,7 @@ CW.словарь('da', {
   "Заметки себе": "Noter til dig selv",
   "Файл готов. Нажмите, чтобы сохранить": "Filen er klar. Tryk for at gemme",
   "Сохранено в «Загрузки»": "Gemt i Overførsler",
-  /* ── v=1184 · рейтинг во всех разделах: игры, арт, музыка, эфиры ── */
+  /* ── v=1185 · рейтинг во всех разделах: игры, арт, музыка, эфиры ── */
   "Оценить может тот, кто ставил оценку его игре или дарил ей подарок.": "Den, der har bedømt et af personens spil eller givet det en gave, kan bedømme.",
   "Игр этот человек ещё не выкладывал.": "Denne person har ikke udgivet spil endnu.",
   "Оцени автора игр": "Bedøm spilskaberen",

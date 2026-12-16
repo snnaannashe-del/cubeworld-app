@@ -4229,7 +4229,7 @@ CW.словарь('nl', {
   "Заметки себе": "Notities voor jezelf",
   "Файл готов. Нажмите, чтобы сохранить": "Bestand klaar. Tik om op te slaan",
   "Сохранено в «Загрузки»": "Opgeslagen in Downloads",
-  /* ── v=1184 · рейтинг во всех разделах: игры, арт, музыка, эфиры ── */
+  /* ── v=1185 · рейтинг во всех разделах: игры, арт, музыка, эфиры ── */
   "Оценить может тот, кто ставил оценку его игре или дарил ей подарок.": "Beoordelen kan wie een van diens games heeft beoordeeld of er een cadeau aan gaf.",
   "Игр этот человек ещё не выкладывал.": "Deze persoon heeft nog geen games gepubliceerd.",
   "Оцени автора игр": "Beoordeel de gamemaker",

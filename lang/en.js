@@ -4344,7 +4344,7 @@ CW.словарь('en', {
   "Заметки себе": "Notes to self",
   "Файл готов. Нажмите, чтобы сохранить": "File ready. Tap to save",
   "Сохранено в «Загрузки»": "Saved to Downloads",
-  /* ── v=1184 · рейтинг во всех разделах: игры, арт, музыка, эфиры ── */
+  /* ── v=1185 · рейтинг во всех разделах: игры, арт, музыка, эфиры ── */
   "Оценить может тот, кто ставил оценку его игре или дарил ей подарок.": "Anyone who rated one of their games or sent it a gift can rate them.",
   "Игр этот человек ещё не выкладывал.": "This person has not published any games yet.",
   "Оцени автора игр": "Rate the game author",

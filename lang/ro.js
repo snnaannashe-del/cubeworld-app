@@ -4229,7 +4229,7 @@ CW.словарь('ro', {
   "Заметки себе": "Notițe pentru tine",
   "Файл готов. Нажмите, чтобы сохранить": "Fișierul e gata. Atinge pentru a salva",
   "Сохранено в «Загрузки»": "Salvat în Descărcări",
-  /* ── v=1184 · рейтинг во всех разделах: игры, арт, музыка, эфиры ── */
+  /* ── v=1185 · рейтинг во всех разделах: игры, арт, музыка, эфиры ── */
   "Оценить может тот, кто ставил оценку его игре или дарил ей подарок.": "Poate evalua cine a notat unul dintre jocurile sale sau i-a trimis un cadou.",
   "Игр этот человек ещё не выкладывал.": "Această persoană nu a publicat încă jocuri.",
   "Оцени автора игр": "Evaluează autorul de jocuri",

@@ -4229,7 +4229,7 @@ CW.словарь('tr', {
   "Заметки себе": "Kendine notlar",
   "Файл готов. Нажмите, чтобы сохранить": "Dosya hazır. Kaydetmek için dokunun",
   "Сохранено в «Загрузки»": "İndirilenler'e kaydedildi",
-  /* ── v=1184 · рейтинг во всех разделах: игры, арт, музыка, эфиры ── */
+  /* ── v=1185 · рейтинг во всех разделах: игры, арт, музыка, эфиры ── */
   "Оценить может тот, кто ставил оценку его игре или дарил ей подарок.": "Oyunlarından birini puanlayan ya da ona hediye gönderen kişi değerlendirebilir.",
   "Игр этот человек ещё не выкладывал.": "Bu kişi henüz oyun yayımlamadı.",
   "Оцени автора игр": "Oyun yapımcısını değerlendir",

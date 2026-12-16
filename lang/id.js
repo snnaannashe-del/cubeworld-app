@@ -4229,7 +4229,7 @@ CW.словарь('id', {
   "Заметки себе": "Catatan untuk diri sendiri",
   "Файл готов. Нажмите, чтобы сохранить": "File siap. Ketuk untuk menyimpan",
   "Сохранено в «Загрузки»": "Tersimpan di Unduhan",
-  /* ── v=1184 · рейтинг во всех разделах: игры, арт, музыка, эфиры ── */
+  /* ── v=1185 · рейтинг во всех разделах: игры, арт, музыка, эфиры ── */
   "Оценить может тот, кто ставил оценку его игре или дарил ей подарок.": "Yang bisa menilai adalah orang yang pernah menilai gimnya atau mengirim hadiah.",
   "Игр этот человек ещё не выкладывал.": "Orang ini belum menerbitkan gim.",
   "Оцени автора игр": "Nilai pembuat gim",
