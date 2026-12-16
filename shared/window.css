@@ -7902,3 +7902,23 @@ html[data-движение="нет"] .кр-квадрат .кр-куб{ animatio
 }
 
 .сс-бот{ border:0; background:none; padding:0; color:var(--синий); font:inherit; font-weight:700; cursor:pointer; }
+
+/* v=1166 · Поле поста в Telegram: значки «кнопки» и «скрепка» в углу
+   рядом со смайлами (modals/social.js, полеПоста). */
+textarea.сс-пост{ padding-right:112px !important; }
+.сс-угол{ position:relative; height:0; width:100%; margin:0; padding:0; }
+.сс-у-поля{
+  position:absolute; bottom:8px; z-index:2;
+  width:30px; height:30px; padding:0; border:none; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  background:transparent; color:var(--текст3, #8a94a6);
+}
+.сс-у-поля:first-child{ right:86px; }
+.сс-у-поля:nth-child(2){ right:54px; }
+.сс-у-поля:hover{ color:var(--синий, #4a9eff); background:var(--поле, rgba(255,255,255,.06)); }
+.сс-у-поля svg{ width:18px; height:18px; }
+.сс-вложение{ display:flex; align-items:center; gap:6px; margin:6px 2px 0; font-size:.8rem; color:var(--текст2); }
+.сс-вложение:empty{ display:none; }
+.сс-вложение-имя{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+.сс-полка:empty{ display:none; }
+.сс-полка{ margin-top:6px; }
