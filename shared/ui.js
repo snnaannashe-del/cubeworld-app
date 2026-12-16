@@ -2640,4 +2640,165 @@
     документ.addEventListener('playing', проверитьКартинку, true);
   })();
 
+  /* ═══════════════════════════════════════════════════════════════════
+     v=1156 · СМАЙЛЫ У ЛЮБОГО ПОЛЯ
+
+     Анна: «во время изменить нету смайлов. Надо, чтобы всегда и везде
+     были». Поле ввода переписки своё окно смайлов имеет, а «Изменить»,
+     описания группы, куба, товара, поста, «О себе», комментарий к
+     заказу — нет. Теперь у каждого многострочного поля в углу кнопка
+     🙂, и она открывает ту же панель: Эмодзи · GIF · Стикеры · Мемы ·
+     Аватары с поиском (shared/медиатека.js, shared/chat.js).
+
+         CW.смайлыКПолю(поле)    повесить кнопку руками (и на <input>)
+
+     Вешается само на каждый <textarea>, который появляется на странице.
+     Не вешается: на строку ввода переписки (у неё своя кнопка), на
+     скрытые служебные поля и на поле с атрибутом data-без-смайлов.
+
+     Смайл встаёт туда, где стоит курсор. GIF, стикер, мем, аватар —
+     адресом: в переписке и «Изменить» такой адрес рисуется картинкой
+     (CW.сРазметкой), в описаниях остаётся ссылкой.
+     ═══════════════════════════════════════════════════════════════════ */
+  var всплывашка = null, чьяВсплывашка = null;
+
+  function вставитьВПоле(поле, текст, отдельно) {
+    var где = поле.selectionStart == null ? поле.value.length : поле.selectionStart;
+    var конец = поле.selectionEnd == null ? где : поле.selectionEnd;
+    if (отдельно) {
+      var до = поле.value.slice(0, где), после = поле.value.slice(конец);
+      if (до && !/\s$/.test(до)) текст = '\n' + текст;
+      if (после && !/^\s/.test(после)) текст = текст + '\n';
+    }
+    if (поле.maxLength > 0 && поле.value.length - (конец - где) + текст.length > поле.maxLength) {
+      if (CW.сказать) CW.сказать(Т('Не влезает: поле уже почти полное'));
+      return;
+    }
+    поле.value = поле.value.slice(0, где) + текст + поле.value.slice(конец);
+    поле.selectionStart = поле.selectionEnd = где + текст.length;
+    /* Окна слушают «input»: счётчик знаков, кнопка «сохранить», черновик. */
+    try { поле.dispatchEvent(new Event('input', { bubbles: true })); } catch (е) {}
+    try { поле.focus({ preventScroll: true }); } catch (е) { поле.focus(); }
+  }
+
+  function закрытьВсплывашку() {
+    if (!всплывашка) return;
+    всплывашка.remove();
+    всплывашка = null;
+    чьяВсплывашка = null;
+    документ.removeEventListener('pointerdown', мимоВсплывашки, true);
+    документ.removeEventListener('keydown', ключВсплывашки, true);
+  }
+  function мимоВсплывашки(е) {
+    if (!всплывашка || всплывашка.contains(е.target)) return;
+    if (чьяВсплывашка && чьяВсплывашка.contains(е.target)) return;
+    закрытьВсплывашку();
+  }
+  function ключВсплывашки(е) {
+    if (е.key !== 'Escape') return;
+    е.stopPropagation();
+    е.preventDefault();
+    закрытьВсплывашку();
+  }
+
+  function открытьВсплывашку(поле, кнопка) {
+    if (всплывашка && чьяВсплывашка === кнопка) { закрытьВсплывашку(); return; }
+    закрытьВсплывашку();
+    var п = документ.createElement('div');
+    п.className = 'смайлы-панель видно смайлы-всплывашка';
+    /* Окна программы стоят высоко; панель должна быть над любым. */
+    документ.body.appendChild(п);
+    всплывашка = п;
+    чьяВсплывашка = кнопка;
+
+    /* Над полем, если сверху есть место, иначе под ним. На узком экране —
+       во всю ширину снизу, как клавиатура. */
+    var р = кнопка.getBoundingClientRect();
+    var ш = Math.min(380, окно.innerWidth - 16);
+    var в = Math.min(380, Math.round(окно.innerHeight * 0.55));
+    п.style.width = ш + 'px';
+    п.style.height = в + 'px';
+    п.style.left = Math.max(8, Math.min(р.right - ш, окно.innerWidth - ш - 8)) + 'px';
+    if (р.top > в + 16) п.style.top = (р.top - в - 6) + 'px';
+    else п.style.top = Math.min(р.bottom + 6, окно.innerHeight - в - 8) + 'px';
+
+    var н = {
+      эмодзи: function (тело) { CW.наборСмайлов(тело, function (с) { вставитьВПоле(поле, с); }); },
+      смайл: function (с) {
+        вставитьВПоле(поле, с);
+        if (CW.запомнитьСмайл) CW.запомнитьСмайл(с);
+      },
+      медиа: function (о) { вставитьВПоле(поле, о.адрес, true); закрытьВсплывашку(); }
+    };
+    var нужно = [];
+    if (!CW.наборСмайлов) нужно.push('shared/chat.js');
+    if (!CW.медиатека) нужно.push('shared/медиатека.js');
+    Promise.all(нужно.map(function (ф) { return CW.нужен(ф); })).then(function () {
+      if (всплывашка !== п) return;
+      CW.медиатека.собрать(п, н);
+    }).catch(function () {
+      закрытьВсплывашку();
+      if (CW.сказать) CW.сказать(Т('Смайлы не приехали: обнови страницу'));
+    });
+    документ.addEventListener('pointerdown', мимоВсплывашки, true);
+    документ.addEventListener('keydown', ключВсплывашки, true);
+  }
+
+  CW.смайлыКПолю = function (поле) {
+    if (!поле || поле.dataset.смайлы === '1' || !поле.parentNode) return;
+    поле.dataset.смайлы = '1';
+    /* Якорь нулевой высоты сразу за полем: кнопка из него поднимается
+       в нижний правый угол поля и не двигает ничего вокруг. */
+    var якорь = документ.createElement('div');
+    якорь.className = 'смайлы-якорь';
+    var к = документ.createElement('button');
+    к.type = 'button';
+    к.className = 'смайлы-у-поля';
+    к.title = Т('Смайлы');
+    к.setAttribute('aria-label', Т('Смайлы'));
+    к.innerHTML = CW.значок ? CW.значок('улыбка', 18) : '🙂';
+    /* Нажатие не уводит фокус из поля: курсор остаётся, где был, и смайл
+       встаёт именно туда. */
+    к.addEventListener('pointerdown', function (е) { е.preventDefault(); });
+    к.onclick = function (е) {
+      е.preventDefault();
+      е.stopPropagation();
+      открытьВсплывашку(поле, к);
+    };
+    якорь.appendChild(к);
+    поле.parentNode.insertBefore(якорь, поле.nextSibling);
+    поле.classList.add('со-смайлами');
+  };
+
+  function годноеПоле(п) {
+    if (!п || п.tagName !== 'TEXTAREA' || п.dataset.смайлы === '1') return false;
+    if (п.readOnly || п.disabled) return false;
+    if (п.hasAttribute('data-без-смайлов')) return false;
+    if (п.closest && п.closest('.ввод, .ввод-обёртка, [data-без-смайлов]')) return false;
+    /* Служебные поля (копирование в буфер) стоят за краем экрана. */
+    if (п.style && (п.style.left === '-9999px' || п.style.display === 'none')) return false;
+    return true;
+  }
+
+  function обойти(узел) {
+    if (!узел || узел.nodeType !== 1) return;
+    if (узел.tagName === 'TEXTAREA') { if (годноеПоле(узел)) CW.смайлыКПолю(узел); return; }
+    if (!узел.getElementsByTagName) return;
+    var все = узел.getElementsByTagName('textarea');
+    for (var i = 0; i < все.length; i++) if (годноеПоле(все[i])) CW.смайлыКПолю(все[i]);
+  }
+
+  function следить() {
+    обойти(документ.body);
+    if (!окно.MutationObserver) return;
+    new MutationObserver(function (список) {
+      for (var i = 0; i < список.length; i++) {
+        var д = список[i].addedNodes;
+        for (var j = 0; j < д.length; j++) обойти(д[j]);
+      }
+    }).observe(документ.body, { childList: true, subtree: true });
+  }
+  if (документ.body) следить();
+  else документ.addEventListener('DOMContentLoaded', следить);
+
 })(window, document);
