@@ -3989,7 +3989,7 @@ CW.словарь('cs', {
   "Деньги лежат у площадки, пока ты не скажешь «получил». О сроке и месте договоритесь с продавцом в переписке.": "Peníze zůstávají u CubeWorld, dokud neřekneš, že jsi zboží dostal. Termín a místo domluvte s prodejcem v chatu.",
   "Камера показывает только чёрное. Проверь кнопку или шторку камеры, закрой другие программы с камерой или выбери другую в «Звуке и камере».": "Kamera ukazuje jen černou. Zkontroluj tlačítko nebo krytku kamery, zavři jiné programy, které kameru používají, nebo vyber jinou v „Zvuk a kamera“.",
 
-  /* ── v=1170 · раздел «Арт»: холст, работы, черновики ─────────── */
+  /* ── v=1171 · раздел «Арт»: холст, работы, черновики ─────────── */
   "Просмотры: {н}": "Zobrazení: {н}",
   "Арт": "Umění",
   "Браузер не хранит черновики": "Tento prohlížeč neukládá koncepty",

@@ -3989,7 +3989,7 @@ CW.словарь('id', {
   "Деньги лежат у площадки, пока ты не скажешь «получил». О сроке и месте договоритесь с продавцом в переписке.": "Uang disimpan CubeWorld sampai kamu bilang sudah menerima. Sepakati waktu dan tempat dengan penjual di obrolan.",
   "Камера показывает только чёрное. Проверь кнопку или шторку камеры, закрой другие программы с камерой или выбери другую в «Звуке и камере».": "Kamera hanya menampilkan hitam. Periksa tombol atau penutup kamera, tutup aplikasi lain yang memakai kamera, atau pilih kamera lain di «Suara dan kamera».",
 
-  /* ── v=1170 · раздел «Арт»: холст, работы, черновики ─────────── */
+  /* ── v=1171 · раздел «Арт»: холст, работы, черновики ─────────── */
   "Просмотры: {н}": "Dilihat: {н}",
   "Арт": "Seni",
   "Браузер не хранит черновики": "Browser ini tidak menyimpan draf",
