@@ -4912,6 +4912,49 @@ select.кб-строка{ cursor:pointer; }
   border:1px solid rgba(52,211,153,.3);
 }
 
+/* ══ ИГРЫ ОТ АВТОРОВ (v=1153) ══════════════════════════════════════
+   Вкладки зала, окно игры автора (modals/ugame.js) и редактор
+   (modals/ugame-editor.js). Игра идёт в рамке-песочнице. */
+.зи-вкладки{ margin-bottom:10px; }
+.зи-ждём{ grid-column:1/-1; text-align:center; font-size:0.7333rem;
+  color:var(--текст3); padding:8px 0; }
+.уи-поле{ position:relative; padding:8px 10px 0; }
+.уи-поле .пи-рамка, .пи-рамка{
+  display:block; width:100%; height:min(62vh, 420px); border:0;
+  border-radius:14px; background:#070812;
+}
+.уи-сцена{ padding:10px 0 0; }
+.уи-сцена .пи-рамка{ height:min(48vh, 320px); }
+.уи-низ{ padding:10px 12px 14px; display:flex; flex-direction:column; gap:8px; }
+.уи-автор{ font-size:0.7333rem; color:var(--текст3); }
+.уи-описание{ font-size:0.8rem; color:var(--текст2); line-height:1.4; white-space:pre-wrap; }
+.уи-кн{ display:inline-flex; align-items:center; gap:6px; padding:7px 12px;
+  font-size:0.7333rem; width:auto; }
+.уи-кн.горит{ color:var(--синий); border-color:var(--синий); }
+.уи-предел{ font-size:0.7rem; color:var(--текст3); margin-bottom:8px; }
+.уи-знаки{ display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 10px; }
+.уи-знак, .уи-цвет{ width:32px; height:32px; border-radius:10px; cursor:pointer;
+  border:1px solid var(--край); background:none; display:flex;
+  align-items:center; justify-content:center; padding:0; }
+.уи-цвет{ width:22px; height:22px; border-radius:50%; align-self:center; }
+.уи-знак.выбран{ border-color:var(--текст2); background:var(--поле); }
+.уи-цвет.выбран{ outline:2px solid var(--текст); outline-offset:2px; }
+.уи-код{
+  width:100%; box-sizing:border-box; min-height:220px; resize:vertical;
+  font:12px/1.5 ui-monospace,Menlo,Consolas,monospace; tab-size:2;
+  padding:10px; border-radius:12px; border:1px solid var(--край);
+  background:#070812; color:#e5e7eb; white-space:pre; overflow:auto;
+}
+.уи-действия{ justify-content:flex-start; margin-top:10px; }
+.уи-итог{ font-size:0.7333rem; color:var(--текст2); margin-top:8px; min-height:1em; }
+.уи-итог.хорошо{ color:var(--зелёный); }
+.уи-итог.плохо{ color:var(--красный); }
+.уи-журнал{
+  margin:8px 0 0; max-height:120px; overflow:auto; padding:8px 10px;
+  border-radius:10px; background:var(--поле); color:var(--текст2);
+  font:11px/1.45 ui-monospace,Menlo,Consolas,monospace; white-space:pre-wrap;
+}
+
 /* ══ ОКНО ИГРЫ (shared/игры.js) ════════════════════════════════════
    Игра живёт в том же окне, что и всё остальное: 10 см в ширину, холст
    подгоняется под него. Поля у окна выключены, отступы задаём здесь. */
