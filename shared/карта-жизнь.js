@@ -179,6 +179,26 @@
      ответил, считаем, что ключей нет, и слой пишет «нужен ключ». */
   var ИСТОЧНИКИ = {sat:false, fires:false, traffic:false, спрошено:false};
   window.cwMapSources = function(){ return ИСТОЧНИКИ; };
+  /* v=1160 · Слой без ключа не показываем вовсе: кнопка «Пожары», которая
+     только и умеет сказать «нужен ключ», — пустое место на полке. Пока
+     сервер не ответил, такие кнопки спрятаны; ключ появился — вышли. */
+  var ПО_КЛЮЧУ = {спутник:'sat', пожары:'fires', пробки:'traffic'};
+  function естьСлой(имя){
+    var к = ПО_КЛЮЧУ[имя];
+    return !к || !!ИСТОЧНИКИ[к];
+  }
+  function показатьПоКлючам(){
+    [].forEach.call(document.querySelectorAll('#mp-views .mp-b'), function(b){
+      b.hidden = !естьСлой(b.dataset['в']);
+    });
+    [].forEach.call(document.querySelectorAll('#mp-layers .mp-tog'), function(b){
+      b.hidden = !естьСлой(b.dataset['с']);
+    });
+    var К = window.cwMapCfg;
+    if(К && К.слои) Object.keys(ПО_КЛЮЧУ).forEach(function(с){
+      if(!естьСлой(с)) К.слои[с] = 0;
+    });
+  }
   async function источники(){
     if(ИСТОЧНИКИ.спрошено) return;
     ИСТОЧНИКИ.спрошено = true;
@@ -187,6 +207,7 @@
       if(о){ ИСТОЧНИКИ.sat = !!о.sat; ИСТОЧНИКИ.fires = !!о.fires;
              ИСТОЧНИКИ.traffic = !!о.traffic; }
     }catch(_){ ИСТОЧНИКИ.спрошено = false; }
+    показатьПоКлючам();
     if(window.cwMapRedraw) window.cwMapRedraw();
   }
   источники();
@@ -1035,6 +1056,7 @@
       window.cwMapSay(Т('Скажи: «покажи космос», «найди Токио», «что рядом»'), 3200);
     };
     отметитьСлои();
+    показатьПоКлючам();
     поставитьВид('космос');
   };
 
@@ -1058,8 +1080,9 @@
 
   function поставитьВид(ключ){
     var в = ВИДЫ.filter(function(x){ return x.к === ключ; })[0];
-    if(!в) return false;
+    if(!в || !естьСлой(в.к)) return false;
     window.cwMapView(в.к, в.н);
+    показатьПоКлючам();
     [].forEach.call(document.querySelectorAll('#mp-views .mp-b'), function(b){
       b.classList.toggle('on', b.dataset['в'] === ключ);
     });
@@ -1453,8 +1476,8 @@
 
     if(!вопрос){
       for(var i = 0; i < ВИДЫ.length; i++){
-        if(н.indexOf(ВИДЫ[i].имя.toLowerCase()) >= 0 ||
-           (ВИДЫ[i].к.length > 3 && н.indexOf(ВИДЫ[i].к) >= 0)){
+        if(естьСлой(ВИДЫ[i].к) && (н.indexOf(ВИДЫ[i].имя.toLowerCase()) >= 0 ||
+           (ВИДЫ[i].к.length > 3 && н.indexOf(ВИДЫ[i].к) >= 0))){
           поставитьВид(ВИДЫ[i].к);
           return cwШаб0('Включил вид «{1}». {2}',
                         cwСлово0(ВИДЫ[i].имя), cwСлово0(ВИДЫ[i].п));

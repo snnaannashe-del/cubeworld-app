@@ -208,6 +208,10 @@
 .mp-b.on span{ color:var(--текст); }
 .mp-b em{ font-style:normal; font-size:0.6rem; color:var(--текст3); line-height:1.15; }
 
+/* v=1160 · слой без ключа спрятан атрибутом hidden; display:flex у
+   кнопок иначе сильнее его */
+.mp-b[hidden], .mp-tog[hidden]{ display:none; }
+
 .mp-note{ font-size:0.7rem; color:var(--текст3); line-height:1.5; margin:7px 0 0; }
 .mp-note.жёлтая{ color:var(--жёлтый); }
 
