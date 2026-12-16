@@ -3795,6 +3795,8 @@ CW.словарь('pl', {
   "Пост длиннее 4000 знаков": "Post ma ponad 4000 znaków",
   "Канал уже привязан к другому человеку": "Ten kanał jest już połączony z kimś innym",
   "Это не твой канал": "To nie twój kanał",
+  "Эта площадка открыта на Сильвере и Голде. На Випе бесплатно: Instagram, Telegram, VK и YouTube.": "Ta platforma jest otwarta na Srebrze i Złocie. Za darmo na Vip: Instagram, Telegram, VK i YouTube.",
+  "Выбрать тариф": "Wybierz plan",
   "Подключай любые виджеты со своими социальными сетями и смотри только свой контент без рекламы.": "Podłącz dowolne widżety ze swoich sieci społecznościowych i oglądaj tylko swoje treści, bez reklam.",
   "Подключить свой канал": "Połącz mój kanał",
   "Откроется Telegram: выбери канал и добавь бота. Потом вернись сюда.": "Otworzy się Telegram: wybierz kanał i dodaj bota. Potem wróć tutaj.",
