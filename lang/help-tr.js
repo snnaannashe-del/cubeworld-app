@@ -584,4 +584,74 @@ CW.словарь('tr', {
     "1 CUBE’luk Gül’den 1000’lik Efsane Küp’e kadar otuz hediye. Hediye fiyatının yarısı yayıncıya gider, yarısı platformda kalır.",
   "Нет. Игры дают очки и личный рекорд, он хранится в твоём браузере. CUBE начисляет сервер за активность и просмотры: рисовать монеты в браузере значило бы врать.":
     "Hayır. Oyunlar puan ve tarayıcında saklanan kişisel rekor verir. CUBE’u sunucu etkinlik ve görüntülemeler için yatırır: tarayıcıda para çizmek yalan olurdu.",
+
+  /* ── v=1184 · Игры, арт и музыка; соцсети, смайлы и чаты ── */
+  "Что нового в окне «Игры»?":
+    "Oyunlar penceresinde neler yeni?",
+  "Шесть вкладок: «Игры», «Приложения», «Арт», «Музыка», «Новые» и «Мои». Игры и приложения делают сами люди, в «Арт» художники выкладывают работы, в «Музыку» музыканты выкладывают минусы и песни. Плюс в шапке создаёт новое для той вкладки, на которой ты стоишь.":
+    "Altı sekme: Oyunlar, Uygulamalar, Sanat, Müzik, Yeniler ve Benimkiler. Oyunları ve uygulamaları insanlar kendileri yapar, Sanat'ta sanatçılar eserlerini, Müzik'te müzisyenler altyapı ve şarkılarını paylaşır. Üstteki artı, bulunduğun sekme için yeni bir şey oluşturur.",
+  "Игры, арт и музыка":
+    "Oyunlar, sanat ve müzik",
+  "Как сделать свою игру или приложение?":
+    "Kendi oyunumu veya uygulamamı nasıl yaparım?",
+  "Окно «Игры», плюс в шапке, «Создать проект». Выбери игру или приложение, дай название, описание, значок и цвет. Добавь файлы на JavaScript, Python или HTML и звёздочкой отметь главный. «Запустить» включает проект тут же, «Проверить» прогоняет код через правила и ИИ, галка публикует.":
+    "Oyunlar penceresi, üstteki artı, Proje oluştur. Oyun ya da uygulama seç; ad, açıklama, simge ve renk ver. JavaScript, Python veya HTML dosyaları ekle ve ana dosyayı yıldızla işaretle. Çalıştır projeyi hemen orada başlatır, Kontrol et kodu kurallardan ve yapay zekâdan geçirir, onay işareti yayınlar.",
+  "Безопасно ли запускать чужие игры?":
+    "Başkalarının oyunlarını çalıştırmak güvenli mi?",
+  "Да. Игра работает в закрытой песочнице и не дотягивается до аккаунта, кошелька, переписки и интернета. Перед выходом код проверяет машина: майнинг, кражу ключей и паролей и попытки выбраться из игры она не пропускает.":
+    "Evet. Oyun kapalı bir korumalı alanda çalışır; hesabına, cüzdanına, sohbetlerine ve internete ulaşamaz. Yayından önce kodu bir makine denetler: madencilik, anahtar ve şifre çalma ve oyundan kaçma girişimleri geçmez.",
+  "Как игра попадает в общий магазин?":
+    "Bir oyun genel mağazaya nasıl girer?",
+  "Сначала она стоит в «Новых». В магазин она переходит, когда наберёт 3 лайка и не меньше 70 % хороших оценок. 5 жалоб от разных людей прячут игру: её видит только автор, пока не поправит и не пройдёт проверку заново.":
+    "Önce Yeniler'de durur. 3 beğeni ve en az %70 iyi puan topladığında mağazaya geçer. Farklı kişilerden gelen 5 şikâyet oyunu gizler: yazar düzeltip denetimden yeniden geçene kadar onu yalnızca yazar görür.",
+  "Сколько можно выкладывать в сутки?":
+    "Günde ne kadar yayınlayabilirim?",
+  "Игр и приложений, работ в «Арт» и треков в «Музыку»: на Випе по 1, на Сильвере по 3, на Голде по 5 в сутки. Счёт идёт по суткам UTC и обнуляется в полночь.":
+    "Oyun ve uygulama, Sanat'ta eser ve Müzik'te parça: Vip'te günde 1'er, Silver'da 3'er, Gold'da 5'er. Sayım UTC günlerine göre yapılır ve gece yarısı sıfırlanır.",
+  "Что такое раздел «Арт»?":
+    "Sanat bölümü nedir?",
+  "Вкладка в окне «Игры» для художников: работы плиткой и подборки «Новые», «Популярные», «Мои» и «Черновики». У каждой работы есть лайк, чаевые, подарок и «Повторить».":
+    "Oyunlar penceresinde sanatçılar için bir sekme: eserler karo şeklinde ve Yeniler, Popüler, Benimkiler ve Taslaklar seçkileri. Her eserde beğeni, bahşiş, hediye ve Remix var.",
+  "Как нарисовать и выложить работу?":
+    "Bir eseri nasıl çizip paylaşırım?",
+  "На вкладке «Арт» нажми плюс: откроется холст с кистями, слоями, палитрой, ластиком, заливкой, отменой и нажимом. Можно и загрузить готовую картинку, гифку или анимацию. Черновики хранятся только в этом браузере, на сервер они не уходят.":
+    "Sanat sekmesinde artıya bas: fırçalar, katmanlar, palet, silgi, doldurma, geri alma ve baskı hassasiyetiyle bir tuval açılır. Hazır bir resim, GIF veya animasyon da yükleyebilirsin. Taslaklar yalnızca bu tarayıcıda tutulur, sunucuya gitmez.",
+  "Что делает «Повторить»?":
+    "Remix ne yapar?",
+  "Открывает твою версию чужой работы: в «Арт» холст поверх этой картинки, в «Музыке» студию с ритмом этого трека.":
+    "Başkasının eserinin kendi sürümünü açar: Sanat'ta o resmin üstünde bir tuval, Müzik'te o parçanın ritmiyle stüdyo.",
+  "Что такое раздел «Музыка»?":
+    "Müzik bölümü nedir?",
+  "Вкладка в окне «Игры» с минусами и песнями авторов: «Все», «Минусы», «Песни», «Новые», «Понравилось» и «Мои». Трек можно послушать, лайкнуть, отправить чаевые или подарок, положить себе в плеер или скачать.":
+    "Oyunlar penceresinde yazarların altyapı ve şarkılarının olduğu bir sekme: Tümü, Altyapılar, Şarkılar, Yeniler, Beğenilenler ve Benimkiler. Bir parçayı dinleyebilir, beğenebilir, bahşiş ya da hediye gönderebilir, oynatıcına ekleyebilir veya indirebilirsin.",
+  "Как сделать минус или песню?":
+    "Altyapı veya şarkı nasıl yaparım?",
+  "На вкладке «Музыка» нажми плюс: откроется студия. «Пэды» 4×4 для барабанов, баса, аккордов и голоса, «Ритм» на 16 шагов с восемью узорами, «Пианино» на две октавы, «Песня» для записи голоса поверх минуса с эффектами и своего mp3, «Звук» для темпа и громкости дорожек. Черновик сохраняется сам, галка сводит трек в mp3 или wav.":
+    "Müzik sekmesinde artıya bas: stüdyo açılır. Davul, bas, akor ve ses için 4×4 pad'ler, sekiz desenli 16 adımlık ritim ızgarası, iki oktavlık piyano, sesini altyapının üstüne efektlerle ya da kendi mp3'ünün üstüne kaydetmek için şarkı sayfası ve tempo ile kanal sesleri için ses sayfası. Taslak kendiliğinden kaydedilir, onay işareti parçayı mp3 ya da wav olarak miksler.",
+  "Кто может отправить автору чаевые или подарок?":
+    "Bir yazara kim bahşiş veya hediye gönderebilir?",
+  "Любой, и на Випе тоже: тариф для этого не нужен. Кнопки «Чаевые» и «Подарок» есть у игр, приложений, работ и треков.":
+    "Herkes, Vip'te de: bunun için plan gerekmez. Oyunlarda, uygulamalarda, eserlerde ve parçalarda Bahşiş ve Hediye düğmeleri var.",
+  "Играет ли музыка при переходе между разделами?":
+    "Bölüm değiştirince müzik çalmaya devam eder mi?",
+  "Да. Песня продолжается на новой странице с той же секунды, с короткой заминкой на загрузку. Совсем её останавливает кнопка СТОП или крестик.":
+    "Evet. Şarkı yeni sayfada aynı saniyeden devam eder, sayfa yüklenirken kısa bir duraklamayla. Tamamen durdurmak için DURDUR düğmesi ya da çarpı.",
+  "Что такое соцсети в кубе?":
+    "Küpte sosyal ağlar nedir?",
+  "Кнопка «Соцсети» с глобусом в полосе мира. Выбираешь площадку, кнопкой «+» добавляешь ссылку на канал и дальше смотришь его прямо в кубе. Писать из куба можно только в свои каналы Telegram, куда админом добавлен бот CubeWorld. Закрытые каналы не поддерживаются.":
+    "Dünya çubuğundaki küre simgeli Sosyal ağlar düğmesi. Bir platform seçer, + ile kanal bağlantısı ekler ve onu doğrudan küpte izlersin. Küpten yalnızca CubeWorld botunun yönetici olduğu kendi Telegram kanallarına yazabilirsin. Gizli kanallar desteklenmez.",
+  "Соцсети, смайлы и чаты":
+    "Sosyal ağlar, emojiler ve sohbetler",
+  "Какие соцсети открыты на моём тарифе?":
+    "Planımda hangi sosyal ağlar açık?",
+  "На Випе Instagram, Telegram, VK и YouTube. Сильвер и Голд открывают все 23 площадки: ещё Twitch, TikTok, X, Reddit, Spotify, SoundCloud, Rutube, RSS, GitHub, Bluesky и другие.":
+    "Vip'te Instagram, Telegram, VK ve YouTube. Silver ve Gold 23 platformun hepsini açar: ayrıca Twitch, TikTok, X, Reddit, Spotify, SoundCloud, Rutube, RSS, GitHub, Bluesky ve diğerleri.",
+  "Где GIF, стикеры и мемы?":
+    "GIF'ler, çıkartmalar ve memler nerede?",
+  "Кнопка 🙂 в правом нижнем углу поля, где пишешь текст: в постах, описаниях, «О себе» и других. Там смайлы, GIF, стикеры, мемы и аватары. В полях для кода её нет нарочно: смайл сломал бы код.":
+    "Metin yazdığın her alanın sağ alt köşesindeki 🙂 düğmesi: gönderiler, açıklamalar, Hakkımda ve diğerleri. Orada emojiler, GIF'ler, çıkartmalar, memler ve avatarlar var. Kod alanlarında bilerek yok: bir emoji kodu bozardı.",
+  "Можно ли переслать сообщение себе в «Избранное»?":
+    "Bir mesajı Kaydedilenler'e iletebilir miyim?",
+  "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
+    "Evet. İlet penceresinde ilk satır her zaman Kaydedilenler, kişisel defterin.",
 });

@@ -584,4 +584,74 @@ CW.словарь('fr', {
     "Trente cadeaux, de la Rose à 1 CUBE au Cube légendaire à 1000. La moitié du prix va à l’animateur, l’autre moitié reste à la plateforme.",
   "Нет. Игры дают очки и личный рекорд, он хранится в твоём браузере. CUBE начисляет сервер за активность и просмотры: рисовать монеты в браузере значило бы врать.":
     "Non. Les jeux donnent des points et un record personnel, gardé dans ton navigateur. Les CUBE sont crédités par le serveur pour l’activité et les vues : dessiner des pièces dans le navigateur serait mentir.",
+
+  /* ── v=1184 · Игры, арт и музыка; соцсети, смайлы и чаты ── */
+  "Что нового в окне «Игры»?":
+    "Quoi de neuf dans la fenêtre Jeux ?",
+  "Шесть вкладок: «Игры», «Приложения», «Арт», «Музыка», «Новые» и «Мои». Игры и приложения делают сами люди, в «Арт» художники выкладывают работы, в «Музыку» музыканты выкладывают минусы и песни. Плюс в шапке создаёт новое для той вкладки, на которой ты стоишь.":
+    "Six onglets : Jeux, Applications, Art, Musique, Nouveautés et Les miens. Les jeux et les applications sont faits par les gens eux-mêmes, les artistes publient leurs œuvres dans Art, les musiciens publient instrus et chansons dans Musique. Le plus en haut crée du nouveau pour l'onglet où tu te trouves.",
+  "Игры, арт и музыка":
+    "Jeux, art et musique",
+  "Как сделать свою игру или приложение?":
+    "Comment créer mon propre jeu ou ma propre appli ?",
+  "Окно «Игры», плюс в шапке, «Создать проект». Выбери игру или приложение, дай название, описание, значок и цвет. Добавь файлы на JavaScript, Python или HTML и звёздочкой отметь главный. «Запустить» включает проект тут же, «Проверить» прогоняет код через правила и ИИ, галка публикует.":
+    "Fenêtre Jeux, plus en haut, Créer un projet. Choisis jeu ou application, donne un nom, une description, une icône et une couleur. Ajoute des fichiers en JavaScript, Python ou HTML et marque le principal d'une étoile. Lancer démarre le projet aussitôt, Vérifier passe le code au crible des règles et de l'IA, la coche le publie.",
+  "Безопасно ли запускать чужие игры?":
+    "Est-ce sûr de lancer les jeux des autres ?",
+  "Да. Игра работает в закрытой песочнице и не дотягивается до аккаунта, кошелька, переписки и интернета. Перед выходом код проверяет машина: майнинг, кражу ключей и паролей и попытки выбраться из игры она не пропускает.":
+    "Oui. Le jeu tourne dans un bac à sable fermé et n'atteint ni ton compte, ni ton portefeuille, ni tes discussions, ni Internet. Avant la sortie, une machine vérifie le code : minage, vol de clés et de mots de passe et tentatives de sortir du jeu ne passent pas.",
+  "Как игра попадает в общий магазин?":
+    "Comment un jeu arrive-t-il dans la boutique ?",
+  "Сначала она стоит в «Новых». В магазин она переходит, когда наберёт 3 лайка и не меньше 70 % хороших оценок. 5 жалоб от разных людей прячут игру: её видит только автор, пока не поправит и не пройдёт проверку заново.":
+    "D'abord il est dans Nouveautés. Il passe dans la boutique dès qu'il a 3 j'aime et au moins 70 % de bonnes notes. 5 signalements de personnes différentes cachent le jeu : seul l'auteur le voit, jusqu'à ce qu'il le corrige et repasse la vérification.",
+  "Сколько можно выкладывать в сутки?":
+    "Combien puis-je publier par jour ?",
+  "Игр и приложений, работ в «Арт» и треков в «Музыку»: на Випе по 1, на Сильвере по 3, на Голде по 5 в сутки. Счёт идёт по суткам UTC и обнуляется в полночь.":
+    "Jeux et applications, œuvres dans Art et morceaux dans Musique : 1 de chaque sur Vip, 3 sur Silver, 5 sur Gold par jour. Le compte se fait par jour UTC et repart à minuit.",
+  "Что такое раздел «Арт»?":
+    "Qu'est-ce que la section Art ?",
+  "Вкладка в окне «Игры» для художников: работы плиткой и подборки «Новые», «Популярные», «Мои» и «Черновики». У каждой работы есть лайк, чаевые, подарок и «Повторить».":
+    "Un onglet de la fenêtre Jeux pour les artistes : les œuvres en tuiles et les sélections Nouveautés, Populaires, Les miens et Brouillons. Chaque œuvre a un j'aime, un pourboire, un cadeau et Remix.",
+  "Как нарисовать и выложить работу?":
+    "Comment dessiner et publier une œuvre ?",
+  "На вкладке «Арт» нажми плюс: откроется холст с кистями, слоями, палитрой, ластиком, заливкой, отменой и нажимом. Можно и загрузить готовую картинку, гифку или анимацию. Черновики хранятся только в этом браузере, на сервер они не уходят.":
+    "Dans l'onglet Art, appuie sur le plus : une toile s'ouvre avec pinceaux, calques, palette, gomme, remplissage, annulation et pression. Tu peux aussi importer une image, un GIF ou une animation prêts. Les brouillons restent seulement dans ce navigateur et ne partent pas sur le serveur.",
+  "Что делает «Повторить»?":
+    "Que fait Remix ?",
+  "Открывает твою версию чужой работы: в «Арт» холст поверх этой картинки, в «Музыке» студию с ритмом этого трека.":
+    "Il ouvre ta propre version de l'œuvre d'un autre : dans Art une toile par-dessus cette image, dans Musique le studio avec le rythme de ce morceau.",
+  "Что такое раздел «Музыка»?":
+    "Qu'est-ce que la section Musique ?",
+  "Вкладка в окне «Игры» с минусами и песнями авторов: «Все», «Минусы», «Песни», «Новые», «Понравилось» и «Мои». Трек можно послушать, лайкнуть, отправить чаевые или подарок, положить себе в плеер или скачать.":
+    "Un onglet de la fenêtre Jeux avec les instrus et chansons des auteurs : Tous, Instrus, Chansons, Nouveautés, Aimés et Les miens. Un morceau s'écoute, s'aime, reçoit un pourboire ou un cadeau, va dans ton lecteur ou se télécharge.",
+  "Как сделать минус или песню?":
+    "Comment faire une instru ou une chanson ?",
+  "На вкладке «Музыка» нажми плюс: откроется студия. «Пэды» 4×4 для барабанов, баса, аккордов и голоса, «Ритм» на 16 шагов с восемью узорами, «Пианино» на две октавы, «Песня» для записи голоса поверх минуса с эффектами и своего mp3, «Звук» для темпа и громкости дорожек. Черновик сохраняется сам, галка сводит трек в mp3 или wav.":
+    "Dans l'onglet Musique, appuie sur le plus : le studio s'ouvre. Des pads 4×4 pour batterie, basse, accords et voix, une grille rythmique de 16 pas avec huit motifs, un piano de deux octaves, une page chanson pour enregistrer ta voix sur l'instru avec des effets ou sur ton propre mp3, et une page son pour le tempo et le volume des pistes. Le brouillon s'enregistre seul, la coche mixe le morceau en mp3 ou wav.",
+  "Кто может отправить автору чаевые или подарок?":
+    "Qui peut envoyer un pourboire ou un cadeau à un auteur ?",
+  "Любой, и на Випе тоже: тариф для этого не нужен. Кнопки «Чаевые» и «Подарок» есть у игр, приложений, работ и треков.":
+    "Tout le monde, sur Vip aussi : aucun forfait n'est nécessaire. Jeux, applications, œuvres et morceaux ont tous les boutons Pourboire et Cadeau.",
+  "Играет ли музыка при переходе между разделами?":
+    "La musique continue-t-elle quand je change de section ?",
+  "Да. Песня продолжается на новой странице с той же секунды, с короткой заминкой на загрузку. Совсем её останавливает кнопка СТОП или крестик.":
+    "Oui. La chanson reprend sur la nouvelle page à la même seconde, avec une courte pause le temps du chargement. Le bouton STOP ou la croix l'arrêtent pour de bon.",
+  "Что такое соцсети в кубе?":
+    "Que sont les réseaux sociaux dans le cube ?",
+  "Кнопка «Соцсети» с глобусом в полосе мира. Выбираешь площадку, кнопкой «+» добавляешь ссылку на канал и дальше смотришь его прямо в кубе. Писать из куба можно только в свои каналы Telegram, куда админом добавлен бот CubeWorld. Закрытые каналы не поддерживаются.":
+    "Le bouton Réseaux sociaux avec un globe dans la barre du monde. Choisis une plateforme, ajoute le lien d'une chaîne avec +, puis regarde-la directement dans le cube. Publier depuis le cube n'est possible que dans tes propres chaînes Telegram où le bot CubeWorld est admin. Les chaînes privées ne sont pas prises en charge.",
+  "Соцсети, смайлы и чаты":
+    "Réseaux sociaux, emoji et discussions",
+  "Какие соцсети открыты на моём тарифе?":
+    "Quels réseaux sont ouverts avec mon forfait ?",
+  "На Випе Instagram, Telegram, VK и YouTube. Сильвер и Голд открывают все 23 площадки: ещё Twitch, TikTok, X, Reddit, Spotify, SoundCloud, Rutube, RSS, GitHub, Bluesky и другие.":
+    "Sur Vip : Instagram, Telegram, VK et YouTube. Silver et Gold ouvrent les 23 plateformes : aussi Twitch, TikTok, X, Reddit, Spotify, SoundCloud, Rutube, RSS, GitHub, Bluesky et d'autres.",
+  "Где GIF, стикеры и мемы?":
+    "Où sont les GIF, autocollants et mèmes ?",
+  "Кнопка 🙂 в правом нижнем углу поля, где пишешь текст: в постах, описаниях, «О себе» и других. Там смайлы, GIF, стикеры, мемы и аватары. В полях для кода её нет нарочно: смайл сломал бы код.":
+    "Le bouton 🙂 en bas à droite de tout champ où tu écris : publications, descriptions, À propos de moi et autres. On y trouve emoji, GIF, autocollants, mèmes et avatars. Les champs de code ne l'ont pas exprès : un emoji casserait le code.",
+  "Можно ли переслать сообщение себе в «Избранное»?":
+    "Puis-je transférer un message dans mes Enregistrés ?",
+  "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
+    "Oui. Dans la fenêtre Transférer, la première ligne est toujours Enregistrés, ton carnet personnel.",
 });

@@ -584,4 +584,74 @@ CW.словарь('fi', {
     "Kolmekymmentä lahjaa, Ruususta 1 CUBEen Legendakuutioon 1000. Puolet lahjan hinnasta menee juontajalle, puolet jää alustalle.",
   "Нет. Игры дают очки и личный рекорд, он хранится в твоём браузере. CUBE начисляет сервер за активность и просмотры: рисовать монеты в браузере значило бы врать.":
     "Ei. Pelit antavat pisteitä ja oman ennätyksen, joka tallentuu selaimeesi. CUBEt hyvittää palvelin aktiivisuudesta ja katseluista: kolikoiden piirtäminen selaimeen olisi valehtelua.",
+
+  /* ── v=1184 · Игры, арт и музыка; соцсети, смайлы и чаты ── */
+  "Что нового в окне «Игры»?":
+    "Mitä uutta Pelit-ikkunassa on?",
+  "Шесть вкладок: «Игры», «Приложения», «Арт», «Музыка», «Новые» и «Мои». Игры и приложения делают сами люди, в «Арт» художники выкладывают работы, в «Музыку» музыканты выкладывают минусы и песни. Плюс в шапке создаёт новое для той вкладки, на которой ты стоишь.":
+    "Kuusi välilehteä: Pelit, Sovellukset, Taide, Musiikki, Uudet ja Omat. Pelit ja sovellukset tekevät ihmiset itse, Taiteessa taiteilijat julkaisevat teoksiaan ja Musiikissa muusikot julkaisevat taustaraitoja ja lauluja. Yläpalkin plus luo uutta sille välilehdelle, jolla olet.",
+  "Игры, арт и музыка":
+    "Pelit, taide ja musiikki",
+  "Как сделать свою игру или приложение?":
+    "Miten teen oman pelin tai sovelluksen?",
+  "Окно «Игры», плюс в шапке, «Создать проект». Выбери игру или приложение, дай название, описание, значок и цвет. Добавь файлы на JavaScript, Python или HTML и звёздочкой отметь главный. «Запустить» включает проект тут же, «Проверить» прогоняет код через правила и ИИ, галка публикует.":
+    "Pelit-ikkuna, plus yläpalkissa, Luo projekti. Valitse peli tai sovellus, anna nimi, kuvaus, kuvake ja väri. Lisää tiedostoja JavaScriptinä, Pythonina tai HTML:nä ja merkitse päätiedosto tähdellä. Käynnistä ajaa projektin heti, Tarkista ajaa koodin sääntöjen ja tekoälyn läpi, ruksi julkaisee.",
+  "Безопасно ли запускать чужие игры?":
+    "Onko muiden pelien käynnistäminen turvallista?",
+  "Да. Игра работает в закрытой песочнице и не дотягивается до аккаунта, кошелька, переписки и интернета. Перед выходом код проверяет машина: майнинг, кражу ключей и паролей и попытки выбраться из игры она не пропускает.":
+    "On. Peli toimii suljetussa hiekkalaatikossa eikä yllä tiliin, lompakkoon, keskusteluihin tai internetiin. Ennen julkaisua kone tarkistaa koodin: louhintaa, avainten ja salasanojen varastamista ja yrityksiä karata pelistä ei päästetä läpi.",
+  "Как игра попадает в общий магазин?":
+    "Miten peli pääsee yhteiseen kauppaan?",
+  "Сначала она стоит в «Новых». В магазин она переходит, когда наберёт 3 лайка и не меньше 70 % хороших оценок. 5 жалоб от разных людей прячут игру: её видит только автор, пока не поправит и не пройдёт проверку заново.":
+    "Ensin se on Uusissa. Kauppaan se siirtyy, kun se saa 3 tykkäystä ja vähintään 70 % hyviä arvioita. 5 ilmoitusta eri ihmisiltä piilottaa pelin: vain tekijä näkee sen, kunnes korjaa sen ja läpäisee tarkistuksen uudelleen.",
+  "Сколько можно выкладывать в сутки?":
+    "Kuinka paljon voin julkaista päivässä?",
+  "Игр и приложений, работ в «Арт» и треков в «Музыку»: на Випе по 1, на Сильвере по 3, на Голде по 5 в сутки. Счёт идёт по суткам UTC и обнуляется в полночь.":
+    "Pelejä ja sovelluksia, teoksia Taiteeseen ja kappaleita Musiikkiin: Vipillä 1 kutakin, Silverillä 3, Goldilla 5 päivässä. Laskenta kulkee UTC-vuorokausittain ja nollautuu keskiyöllä.",
+  "Что такое раздел «Арт»?":
+    "Mikä on Taide-osio?",
+  "Вкладка в окне «Игры» для художников: работы плиткой и подборки «Новые», «Популярные», «Мои» и «Черновики». У каждой работы есть лайк, чаевые, подарок и «Повторить».":
+    "Pelit-ikkunan välilehti taiteilijoille: teokset ruutuina sekä kokoelmat Uudet, Suositut, Omat ja Luonnokset. Jokaisessa teoksessa on tykkäys, juomaraha, lahja ja Remix.",
+  "Как нарисовать и выложить работу?":
+    "Miten piirrän ja julkaisen teoksen?",
+  "На вкладке «Арт» нажми плюс: откроется холст с кистями, слоями, палитрой, ластиком, заливкой, отменой и нажимом. Можно и загрузить готовую картинку, гифку или анимацию. Черновики хранятся только в этом браузере, на сервер они не уходят.":
+    "Paina Taide-välilehdellä plussaa: avautuu kangas, jossa on siveltimet, tasot, paletti, pyyhekumi, täyttö, kumoa ja painovoimakkuus. Voit myös ladata valmiin kuvan, GIFin tai animaation. Luonnokset säilyvät vain tässä selaimessa eivätkä mene palvelimelle.",
+  "Что делает «Повторить»?":
+    "Mitä Remix tekee?",
+  "Открывает твою версию чужой работы: в «Арт» холст поверх этой картинки, в «Музыке» студию с ритмом этого трека.":
+    "Se avaa oman versiosi toisen teoksesta: Taiteessa kankaan sen kuvan päälle, Musiikissa studion sen kappaleen rytmillä.",
+  "Что такое раздел «Музыка»?":
+    "Mikä on Musiikki-osio?",
+  "Вкладка в окне «Игры» с минусами и песнями авторов: «Все», «Минусы», «Песни», «Новые», «Понравилось» и «Мои». Трек можно послушать, лайкнуть, отправить чаевые или подарок, положить себе в плеер или скачать.":
+    "Pelit-ikkunan välilehti tekijöiden taustaraidoille ja lauluille: Kaikki, Taustaraidat, Laulut, Uudet, Tykätyt ja Omat. Kappaletta voi kuunnella, siitä voi tykätä, lähettää juomarahaa tai lahjan, lisätä soittimeen tai ladata.",
+  "Как сделать минус или песню?":
+    "Miten teen taustaraidan tai laulun?",
+  "На вкладке «Музыка» нажми плюс: откроется студия. «Пэды» 4×4 для барабанов, баса, аккордов и голоса, «Ритм» на 16 шагов с восемью узорами, «Пианино» на две октавы, «Песня» для записи голоса поверх минуса с эффектами и своего mp3, «Звук» для темпа и громкости дорожек. Черновик сохраняется сам, галка сводит трек в mp3 или wav.":
+    "Paina Musiikki-välilehdellä plussaa: studio avautuu. 4×4-padit rummuille, bassolle, soinnuille ja äänelle, 16 askeleen rytmiruudukko kahdeksalla kuviolla, kahden oktaavin piano, laulusivu äänen nauhoittamiseen taustan päälle tehosteilla tai oman mp3:n päälle ja äänisivu tempolle ja raitojen voimakkuudelle. Luonnos tallentuu itsestään, ruksi miksaa kappaleen mp3:ksi tai wav:ksi.",
+  "Кто может отправить автору чаевые или подарок?":
+    "Kuka voi lähettää tekijälle juomarahaa tai lahjan?",
+  "Любой, и на Випе тоже: тариф для этого не нужен. Кнопки «Чаевые» и «Подарок» есть у игр, приложений, работ и треков.":
+    "Kuka tahansa, myös Vipillä: tilausta ei tarvita. Peleissä, sovelluksissa, teoksissa ja kappaleissa on Juomaraha- ja Lahja-painikkeet.",
+  "Играет ли музыка при переходе между разделами?":
+    "Soiko musiikki, kun vaihdan osiota?",
+  "Да. Песня продолжается на новой странице с той же секунды, с короткой заминкой на загрузку. Совсем её останавливает кнопка СТОП или крестик.":
+    "Soi. Laulu jatkuu uudella sivulla samasta sekunnista lyhyen latauksen tauon jälkeen. Kokonaan sen pysäyttää STOP-painike tai rasti.",
+  "Что такое соцсети в кубе?":
+    "Mitä ovat kuution somet?",
+  "Кнопка «Соцсети» с глобусом в полосе мира. Выбираешь площадку, кнопкой «+» добавляешь ссылку на канал и дальше смотришь его прямо в кубе. Писать из куба можно только в свои каналы Telegram, куда админом добавлен бот CubeWorld. Закрытые каналы не поддерживаются.":
+    "Maailmapalkin maapallopainike Some. Valitset alustan, lisäät kanavan linkin +:lla ja katsot sitä suoraan kuutiossa. Kuutiosta voi kirjoittaa vain omiin Telegram-kanaviisi, joissa CubeWorld-botti on ylläpitäjänä. Yksityisiä kanavia ei tueta.",
+  "Соцсети, смайлы и чаты":
+    "Some, emojit ja keskustelut",
+  "Какие соцсети открыты на моём тарифе?":
+    "Mitkä somet ovat auki tilauksessani?",
+  "На Випе Instagram, Telegram, VK и YouTube. Сильвер и Голд открывают все 23 площадки: ещё Twitch, TikTok, X, Reddit, Spotify, SoundCloud, Rutube, RSS, GitHub, Bluesky и другие.":
+    "Vipillä Instagram, Telegram, VK ja YouTube. Silver ja Gold avaavat kaikki 23 alustaa: myös Twitch, TikTok, X, Reddit, Spotify, SoundCloud, Rutube, RSS, GitHub, Bluesky ja muita.",
+  "Где GIF, стикеры и мемы?":
+    "Missä ovat GIFit, tarrat ja meemit?",
+  "Кнопка 🙂 в правом нижнем углу поля, где пишешь текст: в постах, описаниях, «О себе» и других. Там смайлы, GIF, стикеры, мемы и аватары. В полях для кода её нет нарочно: смайл сломал бы код.":
+    "🙂-painike jokaisen tekstikentän oikeassa alakulmassa: julkaisut, kuvaukset, Minusta ja muut. Siellä ovat emojit, GIFit, tarrat, meemit ja avatarit. Koodikentissä sitä ei ole tarkoituksella: emoji rikkoisi koodin.",
+  "Можно ли переслать сообщение себе в «Избранное»?":
+    "Voinko välittää viestin Tallennettuihin?",
+  "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
+    "Voit. Välitä-ikkunassa ensimmäinen rivi on aina Tallennetut, oma muistikirjasi.",
 });
