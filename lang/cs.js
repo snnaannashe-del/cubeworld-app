@@ -4224,4 +4224,6 @@ CW.словарь('cs', {
   "Регги": "Reggae",
   "Драм-н-бейс": "Drum and bass",
   "песня|трек": "píseň",
+  "Не получилось сохранить": "Nepodařilo se uložit",
+  "Чтобы сохранять файлы, обновите приложение: cube-world.space/download": "Pro ukládání souborů aktualizujte aplikaci: cube-world.space/download",
 });

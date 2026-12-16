@@ -33,10 +33,22 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Кнопка «Скачать» на сайте сохраняет файл через это дополнение
+        // (раньше WebView уходил на файл и оставался чёрный экран).
+        registerPlugin(FilesPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this, SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT));
         applyBarsColor(CW_BACKGROUND);
         keepContentOutOfSystemBars();
+
+        // Если окно сайта всё же попробует скачать файл само, не уходим со
+        // страницы: файл сохраняем мы.
+        getBridge().getWebView().setDownloadListener((url, userAgent, contentDisposition, mimeType, length) -> {
+            com.getcapacitor.PluginHandle handle = getBridge().getPlugin("CubeWorldFiles");
+            if (handle != null && handle.getInstance() instanceof FilesPlugin) {
+                ((FilesPlugin) handle.getInstance()).downloadFromWebView(url, contentDisposition, mimeType);
+            }
+        });
 
         getBridge().addWebViewListener(
             new WebViewListener() {
