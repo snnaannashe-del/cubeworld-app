@@ -4224,5 +4224,7 @@ CW.словарь('nl', {
   "Регги": "Reggae",
   "Драм-н-бейс": "Drum-'n-bass",
   "песня|трек": "nummer",
+  "Не получилось сохранить": "Opslaan mislukt",
+  "Чтобы сохранять файлы, обновите приложение: cube-world.space/download": "Werk de app bij om bestanden op te slaan: cube-world.space/download",
   "Заметки себе": "Notities voor jezelf",
 });

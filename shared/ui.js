@@ -1847,8 +1847,16 @@
     var кап = окно.Capacitor;
     var андроид = !!(кап && кап.isNativePlatform && кап.isNativePlatform()
                      && кап.getPlatform && кап.getPlatform() === 'android');
-    if (андроид || !окно.fetch || !окно.URL || !окно.URL.createObjectURL || /^(data|blob):/i.test(а)) {
-      ссылкой(а, имя);
+    if (андроид) { наАндроиде(кап, а, имя); return; }
+    if (!окно.fetch || !окно.URL || !окно.URL.createObjectURL || /^(data|blob):/i.test(а)) {
+      /* blob:/data: — уже в памяти; на айфоне и его отдаём через «Поделиться». */
+      if (/^(data|blob):/i.test(а) && айфон() && окно.fetch) {
+        окно.fetch(а).then(function (о) { return о.blob(); }).then(function (кусок) {
+          поделитьсяИли(кусок, имя || 'file', function () { ссылкой(а, имя, true); });
+        }).catch(function () { ссылкой(а, имя, true); });
+        return;
+      }
+      ссылкой(а, имя, /^(data|blob):/i.test(а));
       return;
     }
     var найти = CW.готовыйРолик ? CW.готовыйРолик(а) : Promise.resolve(а);
@@ -1862,13 +1870,143 @@
       });
     }).then(function (кусок) {
       окно.clearTimeout(подсказка);
-      var местный = окно.URL.createObjectURL(кусок);
-      ссылкой(местный, имя || имяИз(а), true);
-      окно.setTimeout(function () { try { окно.URL.revokeObjectURL(местный); } catch (е) {} }, 60000);
-      CW.сказать(Т('Сохранено'), 2500);
+      function вПапку() {
+        var местный = окно.URL.createObjectURL(кусок);
+        ссылкой(местный, имя || имяИз(а), true);
+        окно.setTimeout(function () { try { окно.URL.revokeObjectURL(местный); } catch (е) {} }, 60000);
+        CW.сказать(Т('Сохранено'), 2500);
+      }
+      if (айфон()) поделитьсяИли(кусок, имя || имяИз(а), вПапку);
+      else вПапку();
     }).catch(function () {
       окно.clearTimeout(подсказка);
       ссылкой(а, имя);
+    });
+  }
+  /* ── v=1177 · ANDROID: НЕ УХОДИТЬ С САЙТА НА ФАЙЛ ──
+     Анни: «нажал скачать картинку на андроиде и вижу просто чёрный
+     экран, пришлось закрыть приложение». Ссылка на файл в окне
+     приложения открывалась в нём же: WebView уходил с сайта на файл
+     (или на blob: расшифрованного фото), скачивать он не умеет - и
+     оставался чёрный экран без выхода.
+
+     Теперь:
+     • в новом приложении файл сохраняет само приложение (дополнение
+       CubeWorldFiles): картинки в галерею, ролики в «Видео», прочее в
+       «Загрузки», папка CubeWorld;
+     • в старом приложении, где дополнения нет, файл из хранилища
+       открываем в системном браузере (адрес зоны Bunny, которого нет в
+       списке «свои» у приложения, поэтому он уходит наружу), а то, что
+       есть только в памяти страницы, не трогаем и просим обновить
+       приложение. В любом случае с сайта не уходим. */
+  function естьДополнение(кап) {
+    var з = кап && кап.PluginHeaders;
+    if (!з || !з.some || !кап.nativePromise) return false;
+    return з.some(function (п) { return п && п.name === 'CubeWorldFiles'; });
+  }
+  var ЗОНА_ФАЙЛОВ = 'https://media.cube-world.space/';
+  var ЗОНА_СНАРУЖИ = 'https://cubeworld.b-cdn.net/';
+  function наружу(а) {
+    if (/^https?:\/\/[^/]+\.b-cdn\.net\//i.test(а)) return а;
+    if (а.indexOf(ЗОНА_ФАЙЛОВ) === 0) return ЗОНА_СНАРУЖИ + а.slice(ЗОНА_ФАЙЛОВ.length);
+    var свой = (CW.адрес || '') + '/media/';
+    if (CW.адрес && а.indexOf(свой) === 0) return ЗОНА_СНАРУЖИ + а.slice(свой.length);
+    var хост = (а.match(/^https?:\/\/([^/]+)/i) || [])[1] || '';
+    if (хост && !/(^|\.)cube-world\.space$/i.test(хост) && !/onrender\.com$/i.test(хост)) return а;
+    return '';
+  }
+  function наАндроиде(кап, а, имя) {
+    var слова = { ok: Т('Сохранено'), fail: Т('Не получилось сохранить') };
+    if (естьДополнение(кап)) {
+      CW.сказать(Т('Скачиваю…'), 60000);
+      if (/^(data|blob):/i.test(а)) {
+        сохранитьКусками(кап, а, имя, слова);
+        return;
+      }
+      var найти = CW.готовыйРолик ? CW.готовыйРолик(а) : Promise.resolve(а);
+      найти.then(function (готов) {
+        return кап.nativePromise('CubeWorldFiles', 'download',
+          { url: готов || а, name: имя || имяИз(готов || а), mime: '', ok: '', fail: '' });
+      }).then(function () {
+        CW.сказать(слова.ok, 2500);
+      }).catch(function () {
+        /* Зона не отдала - тот же файл через наш сервер. */
+        var свой = CW.свойПуть ? CW.свойПуть(а) : '';
+        if (!свой) { CW.сказать(слова.fail, 4000); return; }
+        кап.nativePromise('CubeWorldFiles', 'download',
+          { url: свой, name: имя || имяИз(а), mime: '', ok: '', fail: '' })
+          .then(function () { CW.сказать(слова.ok, 2500); },
+                function () { CW.сказать(слова.fail, 4000); });
+      });
+      return;
+    }
+    /* Старое приложение. */
+    if (!/^(data|blob):/i.test(а)) {
+      var найти2 = CW.готовыйРолик ? CW.готовыйРолик(а) : Promise.resolve(а);
+      найти2.then(function (готов) {
+        var снаружи = наружу(готов || а);
+        /* Переход на чужой адрес приложение отдаёт системному браузеру,
+           а сайт остаётся на месте. */
+        if (снаружи) { окно.location.assign(снаружи); return; }
+        CW.сказать(Т('Чтобы сохранять файлы, обновите приложение: cube-world.space/download'), 6000);
+      });
+      return;
+    }
+    CW.сказать(Т('Чтобы сохранять файлы, обновите приложение: cube-world.space/download'), 6000);
+  }
+  /* Файл из памяти страницы уходит в приложение кусками base64.
+     Кусок кратен 3 байтам, чтобы каждый кусок base64 читался отдельно. */
+  function сохранитьКусками(кап, а, имя, слова) {
+    var КУСОК = 3 * 128 * 1024;
+    var номер = '';
+    окно.fetch(а).then(function (о) { return о.blob(); }).then(function (весь) {
+      var тип = весь.type || '';
+      return кап.nativePromise('CubeWorldFiles', 'start', { name: имя || 'CubeWorld', mime: тип }).then(function (о) {
+        номер = о && о.id;
+        if (!номер) throw new Error('нет');
+        function дальше(с) {
+          if (с >= весь.size) return кап.nativePromise('CubeWorldFiles', 'finish', { id: номер, ok: '', fail: '' });
+          return вBase64(весь.slice(с, с + КУСОК)).then(function (б64) {
+            return кап.nativePromise('CubeWorldFiles', 'chunk', { id: номер, data: б64 });
+          }).then(function () { return дальше(с + КУСОК); });
+        }
+        return дальше(0);
+      });
+    }).then(function () {
+      CW.сказать(слова.ok, 2500);
+    }).catch(function () {
+      if (номер) кап.nativePromise('CubeWorldFiles', 'finish', { id: номер, cancel: true }).catch(function () {});
+      CW.сказать(слова.fail, 4000);
+    });
+  }
+  function вBase64(кусок) {
+    return new Promise(function (дать, нет) {
+      var ч = new FileReader();
+      ч.onload = function () { var с = String(ч.result || ''); дать(с.slice(с.indexOf(',') + 1)); };
+      ч.onerror = function () { нет(ч.error); };
+      ч.readAsDataURL(кусок);
+    });
+  }
+
+  /* ── v=1177 · АЙФОН: «ПОДЕЛИТЬСЯ» ВМЕСТО ПЕРЕХОДА НА ФАЙЛ ──
+     На айфоне, особенно с иконки на экране «Домой», ссылка на файл
+     открывает его во весь экран без кнопки назад - тот же тупик.
+     Окно «Поделиться» даёт «Сохранить изображение» / «Сохранить видео»
+     / «Сохранить в Файлы» и возвращает на сайт. Не дал (старый iOS,
+     нет разрешения) - прежний путь. */
+  function айфон() {
+    var н = окно.navigator || {};
+    var ua = н.userAgent || '';
+    return /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && (н.maxTouchPoints || 0) > 1);
+  }
+  function поделитьсяИли(кусок, имя, иначе) {
+    var н = окно.navigator;
+    var файл;
+    try { файл = new File([кусок], имя || 'file', { type: кусок.type || '' }); } catch (е) { файл = null; }
+    if (!файл || !н.share || !н.canShare || !н.canShare({ files: [файл] })) { иначе(); return; }
+    н.share({ files: [файл] }).catch(function (е) {
+      if (е && е.name === 'AbortError') return;   /* человек сам закрыл окно */
+      иначе();
     });
   }
   function взять(адрес) {

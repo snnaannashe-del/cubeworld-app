@@ -4224,5 +4224,7 @@ CW.словарь('tr', {
   "Регги": "Reggae",
   "Драм-н-бейс": "Drum and bass",
   "песня|трек": "şarkı",
+  "Не получилось сохранить": "Kaydedilemedi",
+  "Чтобы сохранять файлы, обновите приложение: cube-world.space/download": "Dosyaları kaydetmek için uygulamayı güncelleyin: cube-world.space/download",
   "Заметки себе": "Kendine notlar",
 });

@@ -4224,5 +4224,7 @@ CW.словарь('fi', {
   "Регги": "Reggae",
   "Драм-н-бейс": "Drum and bass",
   "песня|трек": "laulu",
+  "Не получилось сохранить": "Tallennus epäonnistui",
+  "Чтобы сохранять файлы, обновите приложение: cube-world.space/download": "Päivitä sovellus tallentaaksesi tiedostoja: cube-world.space/download",
   "Заметки себе": "Muistiinpanot itselle",
 });
