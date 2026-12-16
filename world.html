@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261216-1190" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261216-1191" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261216-1190" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261216-1191" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261216-1190">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261216-1191">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="shared/style.css?v=20261216-1190">
-<link rel="stylesheet" href="shared/window.css?v=20261216-1190">
-<link rel="stylesheet" href="shared/account.css?v=20261216-1190">
-<script src="shared/theme.js?v=20261216-1190"></script>
+<link rel="stylesheet" href="shared/style.css?v=20261216-1191">
+<link rel="stylesheet" href="shared/window.css?v=20261216-1191">
+<link rel="stylesheet" href="shared/account.css?v=20261216-1191">
+<script src="shared/theme.js?v=20261216-1191"></script>
 <!--
   МИР. Карта кубов — та же, что в работающей программе.
 
@@ -553,7 +553,7 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
           Math.abs(с.ш - window.innerWidth) < 40) {
         з.src = с.к;
         з.hidden = false;
-        /* v=1190 · камеру мир возьмёт отсюда же (см. «СОСТОЯНИЕ МИРА») */
+        /* v=1191 · камеру мир возьмёт отсюда же (см. «СОСТОЯНИЕ МИРА») */
         if (typeof с.у === 'number') window.CW_КАМЕРА_СНИМКА = с;
         /* что бы ни случилось, дольше пяти секунд снимок не висит */
         setTimeout(function () {
@@ -585,23 +585,23 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
 
 </div>
 
-<script src="shared/api.js?v=20261216-1190"></script>
-<script src="shared/ui.js?v=20261216-1190"></script>
-<script src="shared/смайлы.js?v=20261216-1190"></script>
-<script src="shared/лица.js?v=20261216-1190"></script>
-<script src="shared/эфир.js?v=20261216-1190"></script>
-<script src="shared/icons.js?v=20261216-1190"></script>
-<script src="shared/window.js?v=20261216-1190"></script>
-<script src="shared/без-копий.js?v=20261216-1190"></script>
-<script src="shared/time.js?v=20261216-1190"></script>
-<script src="shared/auth.js?v=20261216-1190"></script>
-<script src="shared/lang.js?v=20261216-1190"></script>
-<script src="shared/account.js?v=20261216-1190"></script>
-<script src="shared/формы.js?v=20261216-1190"></script>
-<script src="shared/фон-поля.js?v=20261216-1190"></script>
-<script src="shared/мир3д.js?v=20261216-1190"></script>
-<script src="shared/игра.js?v=20261216-1190"></script>
-<script src="shared/персонаж.js?v=20261216-1190"></script>
+<script src="shared/api.js?v=20261216-1191"></script>
+<script src="shared/ui.js?v=20261216-1191"></script>
+<script src="shared/смайлы.js?v=20261216-1191"></script>
+<script src="shared/лица.js?v=20261216-1191"></script>
+<script src="shared/эфир.js?v=20261216-1191"></script>
+<script src="shared/icons.js?v=20261216-1191"></script>
+<script src="shared/window.js?v=20261216-1191"></script>
+<script src="shared/без-копий.js?v=20261216-1191"></script>
+<script src="shared/time.js?v=20261216-1191"></script>
+<script src="shared/auth.js?v=20261216-1191"></script>
+<script src="shared/lang.js?v=20261216-1191"></script>
+<script src="shared/account.js?v=20261216-1191"></script>
+<script src="shared/формы.js?v=20261216-1191"></script>
+<script src="shared/фон-поля.js?v=20261216-1191"></script>
+<script src="shared/мир3д.js?v=20261216-1191"></script>
+<script src="shared/игра.js?v=20261216-1191"></script>
+<script src="shared/персонаж.js?v=20261216-1191"></script>
 <script>
 'use strict';
 
@@ -666,7 +666,7 @@ var М = {
   Ш: 0, В: 0, звёзды: [], кадр: null
 };
 
-/* v=1190 · Анна: «перезагрузка со страницы стала некорректной, много
+/* v=1191 · Анна: «перезагрузка со страницы стала некорректной, много
    слайдов». Поверх мира на время подъёма лежит снимок прошлого кадра
    (#кадр3д), а сам мир вставал с начального поворота 0.5 - и при смене
    снимка на живой мир кубы на миг двоились. Ставим камеру туда же, где
