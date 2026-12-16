@@ -3795,4 +3795,15 @@ CW.словарь('hu', {
   "Новых каналов пока нет": "Még nincs új csatorna",
   "Фото": "Fotó",
   "Здесь появятся новые посты канала": "Itt jelennek meg a csatorna új posztjai",
+  /* v=1144 · вкладки панели смайлов */
+  "Эмодзи": "Emojik",
+  "Мемы": "Mémek",
+  "Аватары": "Avatarok",
+  "Найти смайл": "Emoji keresése",
+  "Найти GIF": "GIF keresése",
+  "Найти стикер": "Matrica keresése",
+  "Найти мем": "Mém keresése",
+  "Слово для аватара": "Szó az avatarhoz",
+  "GIF и стикеры ещё не подключены": "A GIF-ek és matricák még nincsenek bekapcsolva",
+  "Библиотека не ответила": "A könyvtár nem válaszolt",
 });

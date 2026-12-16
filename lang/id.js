@@ -3795,4 +3795,15 @@ CW.словарь('id', {
   "Новых каналов пока нет": "Belum ada kanal baru",
   "Фото": "Foto",
   "Здесь появятся новые посты канала": "Postingan baru kanal akan muncul di sini",
+  /* v=1144 · вкладки панели смайлов */
+  "Эмодзи": "Emoji",
+  "Мемы": "Meme",
+  "Аватары": "Avatar",
+  "Найти смайл": "Cari emoji",
+  "Найти GIF": "Cari GIF",
+  "Найти стикер": "Cari stiker",
+  "Найти мем": "Cari meme",
+  "Слово для аватара": "Kata untuk avatar",
+  "GIF и стикеры ещё не подключены": "GIF dan stiker belum terhubung",
+  "Библиотека не ответила": "Pustaka tidak merespons",
 });

@@ -3795,4 +3795,15 @@ CW.словарь('nl', {
   "Новых каналов пока нет": "Nog geen nieuwe kanalen",
   "Фото": "Foto",
   "Здесь появятся новые посты канала": "Nieuwe berichten van het kanaal verschijnen hier",
+  /* v=1144 · вкладки панели смайлов */
+  "Эмодзи": "Emoji",
+  "Мемы": "Memes",
+  "Аватары": "Avatars",
+  "Найти смайл": "Emoji zoeken",
+  "Найти GIF": "GIF's zoeken",
+  "Найти стикер": "Stickers zoeken",
+  "Найти мем": "Memes zoeken",
+  "Слово для аватара": "Woord voor een avatar",
+  "GIF и стикеры ещё не подключены": "GIF's en stickers zijn nog niet gekoppeld",
+  "Библиотека не ответила": "De bibliotheek reageerde niet",
 });

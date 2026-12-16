@@ -3795,4 +3795,15 @@ CW.словарь('pl', {
   "Новых каналов пока нет": "Na razie brak nowych kanałów",
   "Фото": "Zdjęcie",
   "Здесь появятся новые посты канала": "Tu pojawią się nowe posty kanału",
+  /* v=1144 · вкладки панели смайлов */
+  "Эмодзи": "Emoji",
+  "Мемы": "Memy",
+  "Аватары": "Awatary",
+  "Найти смайл": "Szukaj emoji",
+  "Найти GIF": "Szukaj GIF-ów",
+  "Найти стикер": "Szukaj naklejek",
+  "Найти мем": "Szukaj memów",
+  "Слово для аватара": "Słowo dla awatara",
+  "GIF и стикеры ещё не подключены": "GIF-y i naklejki nie są jeszcze podłączone",
+  "Библиотека не ответила": "Biblioteka nie odpowiedziała",
 });
