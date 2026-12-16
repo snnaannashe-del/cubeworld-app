@@ -4026,4 +4026,7 @@ CW.словарь('en', {
   "Случайные числа от 1 до 10 — смотри, как считает Python": "Random numbers from 1 to 10: watch Python count",
   "Готово!": "Done!",
   "Нажми меня": "Tap me",
+  /* v=1156 · смайлы у любого поля */
+  "Не влезает: поле уже почти полное": "Doesn't fit: the field is almost full",
+  "Смайлы не приехали: обнови страницу": "Emoji didn't load: refresh the page",
 });

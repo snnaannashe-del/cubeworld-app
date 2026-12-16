@@ -3910,4 +3910,7 @@ CW.словарь('id', {
   "Случайные числа от 1 до 10 — смотри, как считает Python": "Angka acak 1 sampai 10: lihat Python menghitung",
   "Готово!": "Selesai!",
   "Нажми меня": "Ketuk aku",
+  /* v=1156 · смайлы у любого поля */
+  "Не влезает: поле уже почти полное": "Tidak muat: kolom hampir penuh",
+  "Смайлы не приехали: обнови страницу": "Emoji tidak termuat: muat ulang halaman",
 });

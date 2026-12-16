@@ -3913,4 +3913,7 @@ CW.словарь('es', {
   "Случайные числа от 1 до 10 — смотри, как считает Python": "Números aleatorios del 1 al 10: mira cómo cuenta Python",
   "Готово!": "¡Listo!",
   "Нажми меня": "Tócame",
+  /* v=1156 · смайлы у любого поля */
+  "Не влезает: поле уже почти полное": "No cabe: el campo está casi lleno",
+  "Смайлы не приехали: обнови страницу": "Los emojis no cargaron: recarga la página",
 });

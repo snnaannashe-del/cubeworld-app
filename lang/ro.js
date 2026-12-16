@@ -3910,4 +3910,7 @@ CW.словарь('ro', {
   "Случайные числа от 1 до 10 — смотри, как считает Python": "Numere aleatorii de la 1 la 10: vezi cum numără Python",
   "Готово!": "Gata!",
   "Нажми меня": "Atinge-mă",
+  /* v=1156 · смайлы у любого поля */
+  "Не влезает: поле уже почти полное": "Nu încape: câmpul e aproape plin",
+  "Смайлы не приехали: обнови страницу": "Emoji nu s-au încărcat: reîncarcă pagina",
 });

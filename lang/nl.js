@@ -3910,4 +3910,7 @@ CW.словарь('nl', {
   "Случайные числа от 1 до 10 — смотри, как считает Python": "Willekeurige getallen van 1 tot 10: kijk hoe Python telt",
   "Готово!": "Klaar!",
   "Нажми меня": "Tik op mij",
+  /* v=1156 · смайлы у любого поля */
+  "Не влезает: поле уже почти полное": "Past niet: het veld is bijna vol",
+  "Смайлы не приехали: обнови страницу": "Emoji niet geladen: vernieuw de pagina",
 });

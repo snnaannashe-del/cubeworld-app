@@ -3910,4 +3910,7 @@ CW.словарь('hu', {
   "Случайные числа от 1 до 10 — смотри, как считает Python": "Véletlen számok 1-től 10-ig: nézd, hogyan számol a Python",
   "Готово!": "Kész!",
   "Нажми меня": "Koppints rám",
+  /* v=1156 · смайлы у любого поля */
+  "Не влезает: поле уже почти полное": "Nem fér el: a mező majdnem tele van",
+  "Смайлы не приехали: обнови страницу": "Az emojik nem töltődtek be: frissítsd az oldalt",
 });

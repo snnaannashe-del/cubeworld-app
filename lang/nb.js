@@ -3910,4 +3910,7 @@ CW.словарь('nb', {
   "Случайные числа от 1 до 10 — смотри, как считает Python": "Tilfeldige tall fra 1 til 10: se Python telle",
   "Готово!": "Ferdig!",
   "Нажми меня": "Trykk på meg",
+  /* v=1156 · смайлы у любого поля */
+  "Не влезает: поле уже почти полное": "Får ikke plass: feltet er nesten fullt",
+  "Смайлы не приехали: обнови страницу": "Emoji ble ikke lastet: last inn siden på nytt",
 });
