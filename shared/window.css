@@ -4906,6 +4906,11 @@ select.кб-строка{ cursor:pointer; }
   display:grid; grid-template-columns:repeat(4, 1fr); gap:8px;
   justify-items:stretch;
 }
+/* v=1175 · подборка вкладки «Музыка» — во всю ширину сетки, строкой.
+   Раньше правило лежало в студия.css, который грузит только студия, и до
+   первого её открытия фишки вставали столбиком в первую клетку. */
+.зи-музфишки{ grid-column:1/-1; margin:-2px 0 4px; gap:6px; }
+.зи-музфишки .ок-фишка{ padding:4px 10px; font-size:0.7333rem; min-height:0; }
 .зи-карта{
   position:relative; display:flex; flex-direction:column; align-items:center;
   justify-content:center; gap:4px; padding:11px 5px 10px;
@@ -7923,3 +7928,123 @@ textarea.сс-пост{ padding-right:118px !important; }
 .сс-вложение-имя{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
 .сс-полка:empty{ display:none; }
 .сс-полка{ margin-top:6px; }
+
+/* ══ АРТ (v=1171) ═══════════════════════════════════════════════════
+   Вкладка «Арт» в зале игр (modals/games.js), холст художника
+   (modals/art-canvas.js), окно работы (modals/art.js) и окно
+   публикации (modals/art-publish.js). */
+.арт-подборки{ grid-column:1/-1; margin:0 0 2px; }
+.арт-плитка{
+  position:relative; display:flex; flex-direction:column; gap:3px;
+  padding:5px 5px 8px; border-radius:14px; cursor:pointer;
+  border:1px solid var(--край); color:var(--текст); text-align:center;
+  transition:border-color .14s, transform .12s, background .14s;
+}
+.арт-плитка:hover{ border-color:rgba(244,114,182,.5); background:rgba(244,114,182,.07);
+  transform:translateY(-1px); }
+.арт-плитка:focus-visible{ outline:2px solid var(--синий); outline-offset:2px; }
+.арт-картинка{ display:block; aspect-ratio:1/1; border-radius:10px; overflow:hidden;
+  background:#fff repeating-conic-gradient(#e5e7eb 0 25%, #fff 0 50%) 0 0/16px 16px; }
+.арт-картинка img{ width:100%; height:100%; object-fit:cover; display:block; }
+.арт-плитка .зи-деньги{ justify-content:center; }
+.арт-урна{ position:absolute; top:9px; right:9px; width:24px; height:24px; padding:0;
+  border-radius:50%; border:0; cursor:pointer; display:flex; align-items:center;
+  justify-content:center; color:#fff; background:rgba(0,0,0,.55); }
+
+/* Холст: окно полуторное и во весь рост, сверху инструменты, ниже
+   размер, непрозрачность и палитра, в середине лист. */
+/* Холсту нужна вся высота экрана: мерка 14,5 см тут мешает рисовать. */
+.арт-окно .ок-окно{ max-height:calc(100vh - 36px); height:100%; }
+.арт-окно .ок-тело{ display:flex; flex-direction:column; min-height:0; position:relative;
+  overflow:hidden; padding:0; }
+.арт-панель, .арт-свойства{ display:flex; flex-wrap:wrap; align-items:center; gap:6px;
+  padding:8px 10px 0; }
+.арт-кн{ width:34px; height:34px; border-radius:10px; padding:0; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  background:none; border:1px solid var(--край); color:var(--текст2); font:inherit; }
+.арт-кн b{ font-size:1.1rem; line-height:1; }
+.арт-кн:hover{ background:var(--поле); }
+.арт-кн.выбран{ color:#f472b6; border-color:rgba(244,114,182,.6); background:rgba(244,114,182,.12); }
+.арт-кн:disabled{ opacity:.35; cursor:default; }
+.арт-раздел{ width:1px; height:22px; background:var(--край); margin:0 2px; }
+.арт-ползунок{ display:flex; align-items:center; gap:6px; font-size:0.7333rem;
+  color:var(--текст2); flex:1 1 160px; min-width:0; }
+.арт-ползунок input{ flex:1; min-width:60px; accent-color:#f472b6; }
+.арт-ползунок b{ min-width:26px; text-align:right; color:var(--текст); }
+.арт-палитра{ display:flex; flex-wrap:wrap; gap:5px; width:100%; padding-bottom:2px; }
+.арт-цвет{ width:22px; height:22px; border-radius:50%; padding:0; cursor:pointer;
+  border:1px solid rgba(255,255,255,.25); }
+.арт-цвет.выбран{ outline:2px solid #f472b6; outline-offset:2px; }
+.арт-свой-цвет{ width:22px; height:22px; padding:0; border:0; border-radius:50%; cursor:pointer;
+  overflow:hidden; background:conic-gradient(red, yellow, lime, cyan, blue, magenta, red); }
+.арт-свой-цвет::-webkit-color-swatch-wrapper{ padding:0; }
+.арт-свой-цвет::-webkit-color-swatch{ border:0; border-radius:50%; opacity:0; }
+.арт-свой-цвет::-moz-color-swatch{ border:0; border-radius:50%; opacity:0; }
+.арт-сцена{ flex:1 1 0; min-height:200px; display:flex; align-items:center;
+  justify-content:center; padding:8px; overflow:hidden; }
+.арт-лист{ position:relative; box-shadow:0 0 0 1px var(--край), 0 6px 24px rgba(0,0,0,.35);
+  background:repeating-conic-gradient(#d1d5db 0 25%, #f3f4f6 0 50%) 0 0/20px 20px; }
+.арт-слой, .арт-штрих{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.арт-ловец{ position:absolute; inset:0; touch-action:none; cursor:crosshair; }
+.арт-форматы{ text-align:center; }
+.арт-форматы-з{ font-weight:700; margin-bottom:12px; }
+.арт-форматы-ряд{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+.арт-формат{ width:84px; height:96px; border-radius:14px; cursor:pointer; display:flex;
+  flex-direction:column; align-items:center; justify-content:center; gap:8px;
+  background:none; border:1px solid var(--край); color:var(--текст); font:inherit; font-size:0.8rem; }
+.арт-формат:hover{ border-color:rgba(244,114,182,.6); background:rgba(244,114,182,.08); }
+.арт-формат-рамка{ display:block; border:2px solid #f472b6; border-radius:4px; }
+.арт-слои{ position:absolute; right:8px; top:96px; width:min(300px, calc(100% - 16px));
+  max-height:calc(100% - 110px); overflow:auto; display:none; z-index:3;
+  background:var(--фон, #0b0d1a); border:1px solid var(--край); border-radius:14px;
+  padding:8px; box-shadow:0 10px 30px rgba(0,0,0,.45); }
+.арт-слои.открыто{ display:block; }
+.арт-слои-шапка{ display:flex; align-items:center; gap:6px; margin-bottom:6px; }
+.арт-слои-шапка b{ flex:1; }
+.арт-слой-строка{ display:flex; align-items:center; gap:4px; flex-wrap:wrap; padding:5px;
+  border-radius:10px; cursor:pointer; border:1px solid transparent; }
+.арт-слой-строка.выбран{ border-color:rgba(244,114,182,.6); background:rgba(244,114,182,.08); }
+.арт-слой-строка .арт-кн{ width:28px; height:28px; }
+.арт-мини{ width:32px; height:auto; max-height:40px; border-radius:4px; background:#fff;
+  border:1px solid var(--край); }
+.арт-слой-имя{ flex:1; min-width:60px; font-size:0.7333rem; overflow:hidden;
+  text-overflow:ellipsis; white-space:nowrap; }
+.арт-слой-прозр{ width:100%; accent-color:#f472b6; }
+
+/* Окно работы. */
+.арт-рамка{ display:flex; align-items:center; justify-content:center; padding:10px 10px 0; }
+.арт-рамка img{ max-width:100%; max-height:min(60vh, 520px); border-radius:12px; display:block;
+  background:repeating-conic-gradient(#d1d5db 0 25%, #f3f4f6 0 50%) 0 0/16px 16px; }
+.арт-о{ padding:8px 14px 0; }
+.арт-счёт{ font-size:0.7333rem; color:var(--текст3); }
+.арт-описание{ font-size:0.8rem; margin-top:6px; white-space:pre-wrap; word-break:break-word; }
+.арт-ссылка{ margin-top:6px; padding:0; border:0; background:none; cursor:pointer;
+  color:var(--синий); font:inherit; font-size:0.7333rem; }
+.арт-низ{ display:flex; flex-wrap:wrap; gap:6px; padding:10px 14px 14px; }
+.арт-действие{ display:flex; align-items:center; gap:5px; padding:7px 11px; border-radius:999px;
+  cursor:pointer; font:inherit; font-size:0.7333rem; color:var(--текст);
+  background:none; border:1px solid var(--край); }
+.арт-действие:hover{ background:var(--поле); }
+.арт-действие.горит{ color:#f43f5e; border-color:rgba(244,63,94,.5); background:rgba(244,63,94,.1); }
+.арт-действие.монета{ color:#fbbf24; border-color:rgba(251,191,36,.35); }
+.арт-действие.салют{ color:#e879f9; border-color:rgba(232,121,249,.35); }
+.арт-действие.опасно{ color:#f87171; border-color:rgba(248,113,113,.4); }
+.арт-превью{ display:flex; justify-content:center; margin-bottom:10px; }
+.арт-превью img{ max-width:100%; max-height:240px; border-radius:12px; display:block;
+  background:repeating-conic-gradient(#d1d5db 0 25%, #f3f4f6 0 50%) 0 0/16px 16px; }
+.арт-подсказка{ font-size:0.6667rem; color:var(--текст3); margin-top:8px; line-height:1.35; }
+/* Подборки «Арта» мельче вкладок и розовые: второй ряд — уровень ниже. */
+.арт-подборки .ок-фишка{ font-size:0.6667rem; padding:4px 10px; min-height:0; }
+.арт-подборки .ок-фишка.выбрана{ color:#f472b6; border-color:rgba(244,114,182,.6);
+  background:rgba(244,114,182,.12); }
+/* v=1173 · «Нарисовать» и «Загрузить» — одной строкой, по половине ширины. */
+.арт-действия{ grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.арт-большая{ display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:14px;
+  cursor:pointer; text-align:left; font:inherit; color:var(--текст);
+  background:none; border:1px solid var(--край); transition:border-color .14s, background .14s; }
+.арт-большая:hover{ border-color:rgba(244,114,182,.5); background:rgba(244,114,182,.07); }
+.арт-большая:focus-visible{ outline:2px solid var(--синий); outline-offset:2px; }
+.арт-большая-знак{ display:flex; flex:none; }
+.арт-большая-текст{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+.арт-большая-текст b{ font-size:0.8rem; }
+.арт-большая-текст span{ font-size:0.6333rem; color:var(--текст3); line-height:1.25; }
