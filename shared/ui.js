@@ -2775,6 +2775,13 @@
     if (п.readOnly || п.disabled) return false;
     if (п.hasAttribute('data-без-смайлов')) return false;
     if (п.closest && п.closest('.ввод, .ввод-обёртка, [data-без-смайлов]')) return false;
+    /* v=1161 · Код не трогаем: смайл или адрес GIF посреди программы её
+       ломает. Поле кода узнаём по любому из признаков: проверка
+       правописания выключена, перенос строк выключен или в имени класса
+       «код»/«code». (Анна, окно «Создать проект».) */
+    if (п.getAttribute('spellcheck') === 'false' || п.spellcheck === false) return false;
+    if ((п.getAttribute('wrap') || '').toLowerCase() === 'off') return false;
+    if (/(^|[\s-])(код|code)/i.test(п.className || '')) return false;
     /* Служебные поля (копирование в буфер) стоят за краем экрана. */
     if (п.style && (п.style.left === '-9999px' || п.style.display === 'none')) return false;
     return true;
