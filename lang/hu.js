@@ -3788,4 +3788,11 @@ CW.словарь('hu', {
   "Пост длиннее 4000 знаков": "A poszt hosszabb 4000 karakternél",
   "Канал уже привязан к другому человеку": "Ez a csatorna már máshoz van kapcsolva",
   "Это не твой канал": "Ez nem a te csatornád",
+  "Подключай любые виджеты со своими социальными сетями и смотри только свой контент без рекламы.": "Csatlakoztass bármilyen widgetet a közösségi oldalaidról, és csak a saját tartalmaidat nézd, reklámok nélkül.",
+  "Подключить свой канал": "Saját csatorna csatlakoztatása",
+  "Откроется Telegram: выбери канал и добавь бота. Потом вернись сюда.": "Megnyílik a Telegram: válaszd ki a csatornát és add hozzá a botot. Aztán gyere vissza ide.",
+  "Готово, проверить": "Kész, ellenőrzés",
+  "Новых каналов пока нет": "Még nincs új csatorna",
+  "Фото": "Fotó",
+  "Здесь появятся новые посты канала": "Itt jelennek meg a csatorna új posztjai",
 });

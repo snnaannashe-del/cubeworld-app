@@ -3791,4 +3791,11 @@ CW.словарь('pt', {
   "Пост длиннее 4000 знаков": "A publicação tem mais de 4000 caracteres",
   "Канал уже привязан к другому человеку": "Este canal já está ligado a outra pessoa",
   "Это не твой канал": "Este não é o teu canal",
+  "Подключай любые виджеты со своими социальными сетями и смотри только свой контент без рекламы.": "Liga quaisquer widgets das tuas redes sociais e vê só o teu conteúdo, sem anúncios.",
+  "Подключить свой канал": "Ligar o meu canal",
+  "Откроется Telegram: выбери канал и добавь бота. Потом вернись сюда.": "O Telegram vai abrir: escolhe o canal e adiciona o bot. Depois volta aqui.",
+  "Готово, проверить": "Pronto, verificar",
+  "Новых каналов пока нет": "Ainda não há canais novos",
+  "Фото": "Foto",
+  "Здесь появятся новые посты канала": "As novas publicações do canal vão aparecer aqui",
 });

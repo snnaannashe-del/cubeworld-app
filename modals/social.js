@@ -109,6 +109,9 @@ CW.модаль('social', function () {
   function сетка() {
     М.шапку({ знак: 'глобус', заголовок: Т('Соцсети'), подзаголовок: '' });
     М.тело.innerHTML = '';
+    /* v=1134 · Анна: короткое описание над площадками. */
+    М.тело.appendChild(э('div', 'сс-описание',
+      Т('Подключай любые виджеты со своими социальными сетями и смотри только свой контент без рекламы.')));
     var с = э('div', 'сс-сетка');
     ПЛОЩАДКИ.forEach(function (п) {
       var б = э('button', 'сс-плитка');
@@ -139,6 +142,9 @@ CW.модаль('social', function () {
       return;
     }
 
+    if (п.к === 'telegram' && !мои) {
+      узнатьМои().then(function () { if (слитьМои()) площадка(п, выбрать); });
+    }
     var каналы = СПИСОК[п.к] || [];
     var ряд = э('div', 'сс-каналы');
     М.тело.appendChild(ряд);
@@ -190,7 +196,15 @@ CW.модаль('social', function () {
     var ок = э('button', 'кнопка главная', Т('Добавить'));
     ок.type = 'submit';
     ф.appendChild(ок);
-    if (п.к === 'telegram') ф.appendChild(э('div', 'сс-мелко', Т('Только открытые каналы')));
+    if (п.к === 'telegram') {
+      ф.appendChild(э('div', 'сс-мелко', Т('Только открытые каналы')));
+      var свой = э('button', 'кнопка', Т('Подключить свой канал'));
+      свой.type = 'button';
+      var место = э('div', 'сс-писать');
+      свой.onclick = function () { подключить(место); };
+      ф.appendChild(свой);
+      ф.appendChild(место);
+    }
     ф.onsubmit = function (е) {
       е.preventDefault();
       var src = (поле.value || '').trim();
@@ -213,6 +227,7 @@ CW.модаль('social', function () {
 
   function подпись(к, src) {
     var с = String(src).replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/+$/, '');
+    if (к === 'telegram' && /^id:/i.test(String(src))) return String(src);
     if (к === 'telegram') return '@' + с.replace(/^(t\.me|telegram\.me)\/(s\/)?/i, '').replace(/^@/, '').split(/[/?]/)[0];
     var ч = с.split(/[?#]/)[0].split('/');
     return (ч.length > 1 ? ч.slice(1).join('/') : ч[0]).slice(0, 32) || с.slice(0, 32);
@@ -234,7 +249,8 @@ CW.модаль('social', function () {
       if (п.к === 'telegram') писать(д.handle || '', куда);
       var записи = (д && д.items) || [];
       if (!записи.length) {
-        куда.appendChild(э('div', 'пусто-строка', Т('Пока пусто')));
+        куда.appendChild(э('div', 'пусто-строка',
+          /^id:/i.test(src || '') ? Т('Здесь появятся новые посты канала') : Т('Пока пусто')));
         return;
       }
       записи.forEach(function (з) { куда.appendChild(запись(п, з)); });
@@ -261,6 +277,7 @@ CW.модаль('social', function () {
         кар.onclick = function () { включить(кар, з.video); };
       }
     }
+    if (з.photo && !з.image) к.appendChild(э('div', 'сс-мелко', '📷 ' + Т('Фото')));
     if (з.title) к.appendChild(э('div', 'сс-заголовок', з.title));
     if (з.text) к.appendChild(э('div', 'сс-текст', з.text));
     var низ = э('div', 'сс-низ');
@@ -435,29 +452,70 @@ CW.модаль('social', function () {
     коробка.innerHTML = '';
     var б = э('button', 'сс-убрать', Т('Это мой канал: хочу писать сюда'));
     б.type = 'button';
-    б.onclick = function () {
+    б.onclick = function () { подключить(коробка); };
+    коробка.appendChild(б);
+  }
+
+  /* ═════════════ ОДНА КНОПКА: СВОЙ КАНАЛ (v=1134) ═════════════
+     Анна: «можно по нажатию на одну кнопку?» Можно. Кнопка открывает
+     Telegram со ссылкой «добавить бота в канал админом»: там выбирают
+     канал и жмут «Добавить». Сервер в это время ждёт, и как только бот
+     стал админом, канал записывается за этим человеком. Так работают и
+     закрытые каналы: бот получает их новые посты сам. */
+  function подключить(коробка) {
+    коробка.innerHTML = '';
+    CW.ждём(коробка);
+    CW.послать('/social/tg/claim', {}).then(function (д) {
       коробка.innerHTML = '';
-      var шаги = э('div', 'сс-мелко');
-      шаги.textContent = Т('Добавь бота админом в канал с правом публиковать:')
-        + ' ' + (бот ? '@' + бот : '…');
-      коробка.appendChild(шаги);
-      var проверить = э('button', 'кнопка главная', Т('Проверить'));
+      if (д && д.link) window.open(д.link, '_blank', 'noopener');
+      коробка.appendChild(э('div', 'сс-мелко',
+        Т('Откроется Telegram: выбери канал и добавь бота. Потом вернись сюда.')));
+      var ещё = э('a', 'сс-ссылка', 'Telegram');
+      ещё.href = д.link; ещё.target = '_blank'; ещё.rel = 'noopener noreferrer';
+      коробка.appendChild(ещё);
+      var проверить = э('button', 'кнопка главная', Т('Готово, проверить'));
       проверить.type = 'button';
       проверить.onclick = function () {
         проверить.disabled = true;
-        CW.послать('/social/tg/bind', { channel: имя })
-          .then(function (д) {
-            мои = (д && д.channels) || мои;
+        мои = null;
+        узнатьМои().then(function () {
+          var было = (СПИСОК.telegram || []).length;
+          слитьМои();
+          var стало = (СПИСОК.telegram || []).length;
+          if (стало > было) {
             CW.сказать(Т('Канал привязан'));
-            полеПоста(имя, коробка);
-          })
-          .catch(function (е) {
+            площадка(ПЛОЩАДКИ[0], стало - 1);
+          } else {
             проверить.disabled = false;
-            CW.сказать(Т((е && е.message) || 'Не вышло'));
-          });
+            CW.сказать(Т('Новых каналов пока нет'));
+          }
+        });
       };
       коробка.appendChild(проверить);
-    };
-    коробка.appendChild(б);
+    }).catch(function (е) {
+      коробка.innerHTML = '';
+      коробка.appendChild(э('div', 'пусто-строка', Т((е && е.message) || 'Не вышло')));
+    });
+  }
+
+  /* Привязанные каналы сами стоят в списке Telegram: подключил кнопкой —
+     и он уже там, вставлять ссылку не надо. */
+  function слитьМои() {
+    var каналы = СПИСОК.telegram = СПИСОК.telegram || [];
+    var добавили = false;
+    (мои || []).forEach(function (м) {
+      var src = м.handle.indexOf('id:') === 0 ? м.handle : 't.me/' + м.handle;
+      var есть = каналы.some(function (к) {
+        return к.src.toLowerCase() === src
+            || (м.handle.indexOf('id:') !== 0
+                && подпись('telegram', к.src).toLowerCase() === '@' + м.handle);
+      });
+      if (!есть) {
+        каналы.push({ src: src, title: м.title || src });
+        добавили = true;
+      }
+    });
+    if (добавили) сохранить();
+    return добавили;
   }
 });
