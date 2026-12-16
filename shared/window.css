@@ -6961,16 +6961,16 @@ canvas.фл-клетка{
 
 /* ── полка разделов в окне ── */
 .оц-полка{
-  display:flex; gap:6px; margin:0 0 14px;
+  display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px;
   padding:4px; border-radius:12px; background:var(--поле);
   border:1px solid var(--край);
 }
 .оц-вкладка{
-  flex:1; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  flex:1 1 auto; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:6px;
   padding:7px 9px; cursor:pointer; border:0; border-radius:9px;
   background:transparent; color:var(--текст3); font-size:0.8333rem;
 }
-.оц-вкладка svg{ width:14px; height:14px; }
+.оц-вкладка svg{ width:14px; height:14px; flex:0 0 14px; }
 .оц-вкладка:hover{ color:var(--текст2); background:rgba(var(--синий-ргб), .1); }
 /* Выбранная полка — ровной заливкой, без синего кольца внутри: одно
    правило на все выбранные места в программе. */
