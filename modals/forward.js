@@ -180,14 +180,31 @@ CW.модаль('forward', function (данные) {
     var список = тела();
     var ушло = 0;
 
+    /* v=1152 · Ролик Bunny Stream уходит адресом того качества, что
+       правда есть. В оригинале мог стоять play_720p.mp4, которого у
+       маленького ролика нет: у получателя пересланное стояло на 0:00 и
+       не скачивалось. */
+    var готовим = Promise.all(список.map(function (тело) {
+      var адрес = тело.file_url || String(тело.content || '').split('\n')[0].trim();
+      if (!CW.готовыйРолик || !CW.роликСтрима || !CW.роликСтрима(адрес)) return тело;
+      return CW.готовыйРолик(адрес).then(function (готов) {
+        if (!готов || готов === адрес) return тело;
+        тело.content = String(тело.content || '').split(адрес).join(готов);
+        if (тело.file_url) тело.file_url = готов;
+        return тело;
+      }, function () { return тело; });
+    }));
+
     /* По одному и по порядку: так альбом у получателя ложится тем же
        порядком и одной кучкой. */
-    список.reduce(function (цепь, тело) {
-      return цепь.then(function () {
-        return CW.спросить(путь, { способ: 'POST', тело: тело, сроком: 20000 })
-          .then(function () { ушло++; });
-      });
-    }, Promise.resolve())
+    готовим.then(function () {
+      return список.reduce(function (цепь, тело) {
+        return цепь.then(function () {
+          return CW.спросить(путь, { способ: 'POST', тело: тело, сроком: 20000 })
+            .then(function () { ушло++; });
+        });
+      }, Promise.resolve());
+    })
       .then(function () {
         CW.сказать(Т.с('Переслано: {куда}', { куда: куда.имя }), 2500);
         М.убрать();

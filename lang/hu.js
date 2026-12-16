@@ -3806,4 +3806,5 @@ CW.словарь('hu', {
   "Слово для аватара": "Szó az avatarhoz",
   "GIF и стикеры ещё не подключены": "A GIF-ek és matricák még nincsenek bekapcsolva",
   "Библиотека не ответила": "A könyvtár nem válaszolt",
+  "Скачиваю…": "Letöltés…",
 });

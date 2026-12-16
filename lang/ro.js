@@ -3806,4 +3806,5 @@ CW.словарь('ro', {
   "Слово для аватара": "Cuvânt pentru avatar",
   "GIF и стикеры ещё не подключены": "GIF-urile și stickerele nu sunt încă conectate",
   "Библиотека не ответила": "Biblioteca nu a răspuns",
+  "Скачиваю…": "Se descarcă…",
 });

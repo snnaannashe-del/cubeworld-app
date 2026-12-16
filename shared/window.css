@@ -2804,6 +2804,8 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
 .мт-сетка.прозрачно .мт-клетка{ background:none; }
 .мт-клетка:hover{ outline:2px solid rgba(74,158,255,.6); }
 .мт-клетка img{ width:100%; height:100%; object-fit:cover; display:block; }
+/* v=1152 · клетка вдали от экрана без картинки (shared/медиатека.js). */
+.мт-клетка img:not([src]){ visibility:hidden; }
 .мт-сетка.прозрачно .мт-клетка img{ object-fit:contain; }
 
 /* Подпись библиотеки — внизу вкладки всегда, поверх прокрутки. */

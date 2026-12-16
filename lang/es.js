@@ -3809,4 +3809,5 @@ CW.словарь('es', {
   "Слово для аватара": "Palabra para un avatar",
   "GIF и стикеры ещё не подключены": "Los GIF y stickers aún no están conectados",
   "Библиотека не ответила": "La biblioteca no respondió",
+  "Скачиваю…": "Descargando…",
 });
