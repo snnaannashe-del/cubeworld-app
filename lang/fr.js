@@ -3979,4 +3979,16 @@ CW.словарь('fr', {
   "Поиск сейчас не отвечает": "La recherche ne répond pas pour le moment",
   "Ты здесь": "Tu es ici",
   "{файл}, строка {н}": "{файл}, ligne {н}",
+
+  /* v=1169 · проверка всего: строки, которых не было в словаре */
+  "ещё {срок}": "encore {срок}",
+  "Вещь": "Objet",
+  "Товар выложен · файлов: {н}": "Produit publié · fichiers : {н}",
+  "товара больше нет": "l'article n'est plus disponible",
+  "уже куплен": "déjà acheté",
+  "{н} шт.": "{н} pcs",
+  "цена не в CUBE, платить придётся продавцу напрямую": "prix hors CUBE, tu paieras le vendeur directement",
+  "не ушло: {беда}": "non envoyé : {беда}",
+  "Деньги лежат у площадки, пока ты не скажешь «получил». О сроке и месте договоритесь с продавцом в переписке.": "L'argent reste chez CubeWorld jusqu'à ce que tu dises l'avoir reçu. Convenez du moment et du lieu avec le vendeur dans le chat.",
+  "Камера показывает только чёрное. Проверь кнопку или шторку камеры, закрой другие программы с камерой или выбери другую в «Звуке и камере».": "Ta caméra n'affiche que du noir. Vérifie le bouton ou le cache de la caméra, ferme les autres applis qui l'utilisent, ou choisis-en une autre dans « Son et caméra ».",
 });

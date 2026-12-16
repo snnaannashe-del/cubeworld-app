@@ -3976,4 +3976,16 @@ CW.словарь('nl', {
   "Поиск сейчас не отвечает": "Zoeken reageert nu niet",
   "Ты здесь": "Je bent hier",
   "{файл}, строка {н}": "{файл}, regel {н}",
+
+  /* v=1169 · проверка всего: строки, которых не было в словаре */
+  "ещё {срок}": "nog {срок}",
+  "Вещь": "Artikel",
+  "Товар выложен · файлов: {н}": "Product geplaatst · bestanden: {н}",
+  "товара больше нет": "artikel niet meer beschikbaar",
+  "уже куплен": "al gekocht",
+  "{н} шт.": "{н} st.",
+  "цена не в CUBE, платить придётся продавцу напрямую": "prijs niet in CUBE, je betaalt de verkoper rechtstreeks",
+  "не ушло: {беда}": "niet verzonden: {беда}",
+  "Деньги лежат у площадки, пока ты не скажешь «получил». О сроке и месте договоритесь с продавцом в переписке.": "Het geld blijft bij CubeWorld tot je zegt dat je het hebt ontvangen. Spreek tijd en plaats af met de verkoper in de chat.",
+  "Камера показывает только чёрное. Проверь кнопку или шторку камеры, закрой другие программы с камерой или выбери другую в «Звуке и камере».": "Je camera toont alleen zwart. Controleer de cameraknop of -klep, sluit andere apps die de camera gebruiken of kies een andere bij ‘Geluid en camera’.",
 });

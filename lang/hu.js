@@ -3976,4 +3976,16 @@ CW.словарь('hu', {
   "Поиск сейчас не отвечает": "A keresés most nem válaszol",
   "Ты здесь": "Itt vagy",
   "{файл}, строка {н}": "{файл}, {н}. sor",
+
+  /* v=1169 · проверка всего: строки, которых не было в словаре */
+  "ещё {срок}": "még {срок}",
+  "Вещь": "Tárgy",
+  "Товар выложен · файлов: {н}": "Termék közzétéve · fájlok: {н}",
+  "товара больше нет": "a termék már nem elérhető",
+  "уже куплен": "már megvásárolva",
+  "{н} шт.": "{н} db",
+  "цена не в CUBE, платить придётся продавцу напрямую": "az ár nem CUBE-ban van, közvetlenül az eladónak fizetsz",
+  "не ушло: {беда}": "nem ment el: {беда}",
+  "Деньги лежат у площадки, пока ты не скажешь «получил». О сроке и месте договоритесь с продавцом в переписке.": "A pénz a CubeWorldnél marad, amíg nem jelzed, hogy megkaptad. Az időpontot és a helyet beszéljétek meg az eladóval a csevegésben.",
+  "Камера показывает только чёрное. Проверь кнопку или шторку камеры, закрой другие программы с камерой или выбери другую в «Звуке и камере».": "A kamera csak feketét mutat. Ellenőrizd a kamera gombját vagy takaróját, zárd be a kamerát használó többi programot, vagy válassz másikat a „Hang és kamera” részben.",
 });

@@ -3976,4 +3976,16 @@ CW.словарь('tr', {
   "Поиск сейчас не отвечает": "Arama şu an yanıt vermiyor",
   "Ты здесь": "Buradasın",
   "{файл}, строка {н}": "{файл}, satır {н}",
+
+  /* v=1169 · проверка всего: строки, которых не было в словаре */
+  "ещё {срок}": "{срок} kaldı",
+  "Вещь": "Eşya",
+  "Товар выложен · файлов: {н}": "Ürün yayımlandı · dosya: {н}",
+  "товара больше нет": "ürün artık yok",
+  "уже куплен": "zaten satın alındı",
+  "{н} шт.": "{н} adet",
+  "цена не в CUBE, платить придётся продавцу напрямую": "fiyat CUBE değil, satıcıya doğrudan ödeyeceksin",
+  "не ушло: {беда}": "gönderilmedi: {беда}",
+  "Деньги лежат у площадки, пока ты не скажешь «получил». О сроке и месте договоритесь с продавцом в переписке.": "Para, aldığını söyleyene kadar CubeWorld’de kalır. Zamanı ve yeri satıcıyla sohbette kararlaştırın.",
+  "Камера показывает только чёрное. Проверь кнопку или шторку камеры, закрой другие программы с камерой или выбери другую в «Звуке и камере».": "Kamera yalnızca siyah gösteriyor. Kamera düğmesini veya kapağını kontrol et, kamerayı kullanan diğer uygulamaları kapat ya da «Ses ve kamera» bölümünden başka birini seç.",
 });

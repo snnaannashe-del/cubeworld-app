@@ -3976,4 +3976,16 @@ CW.словарь('ro', {
   "Поиск сейчас не отвечает": "Căutarea nu răspunde acum",
   "Ты здесь": "Ești aici",
   "{файл}, строка {н}": "{файл}, linia {н}",
+
+  /* v=1169 · проверка всего: строки, которых не было в словаре */
+  "ещё {срок}": "încă {срок}",
+  "Вещь": "Obiect",
+  "Товар выложен · файлов: {н}": "Produs publicat · fișiere: {н}",
+  "товара больше нет": "produsul nu mai este disponibil",
+  "уже куплен": "deja cumpărat",
+  "{н} шт.": "{н} buc.",
+  "цена не в CUBE, платить придётся продавцу напрямую": "prețul nu e în CUBE, vei plăti direct vânzătorului",
+  "не ушло: {беда}": "netrimis: {беда}",
+  "Деньги лежат у площадки, пока ты не скажешь «получил». О сроке и месте договоритесь с продавцом в переписке.": "Banii rămân la CubeWorld până spui că ai primit. Stabiliți momentul și locul cu vânzătorul în conversație.",
+  "Камера показывает только чёрное. Проверь кнопку или шторку камеры, закрой другие программы с камерой или выбери другую в «Звуке и камере».": "Camera arată doar negru. Verifică butonul sau capacul camerei, închide alte aplicații care o folosesc sau alege alta în „Sunet și cameră”.",
 });

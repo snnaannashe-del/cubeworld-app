@@ -3976,4 +3976,16 @@ CW.словарь('fi', {
   "Поиск сейчас не отвечает": "Haku ei vastaa juuri nyt",
   "Ты здесь": "Olet tässä",
   "{файл}, строка {н}": "{файл}, rivi {н}",
+
+  /* v=1169 · проверка всего: строки, которых не было в словаре */
+  "ещё {срок}": "vielä {срок}",
+  "Вещь": "Tavara",
+  "Товар выложен · файлов: {н}": "Tuote julkaistu · tiedostoja: {н}",
+  "товара больше нет": "tuotetta ei enää ole",
+  "уже куплен": "jo ostettu",
+  "{н} шт.": "{н} kpl",
+  "цена не в CUBE, платить придётся продавцу напрямую": "hinta ei ole CUBE-valuutassa, maksat suoraan myyjälle",
+  "не ушло: {беда}": "ei lähtenyt: {беда}",
+  "Деньги лежат у площадки, пока ты не скажешь «получил». О сроке и месте договоритесь с продавцом в переписке.": "Rahat pysyvät CubeWorldissa, kunnes sanot saaneesi tuotteen. Sopikaa aika ja paikka myyjän kanssa keskustelussa.",
+  "Камера показывает только чёрное. Проверь кнопку или шторку камеры, закрой другие программы с камерой или выбери другую в «Звуке и камере».": "Kamera näyttää vain mustaa. Tarkista kameran painike tai suojus, sulje muut kameraa käyttävät ohjelmat tai valitse toinen kohdasta ”Ääni ja kamera”.",
 });

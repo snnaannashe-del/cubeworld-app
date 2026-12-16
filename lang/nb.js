@@ -3976,4 +3976,16 @@ CW.словарь('nb', {
   "Поиск сейчас не отвечает": "Søket svarer ikke akkurat nå",
   "Ты здесь": "Du er her",
   "{файл}, строка {н}": "{файл}, linje {н}",
+
+  /* v=1169 · проверка всего: строки, которых не было в словаре */
+  "ещё {срок}": "{срок} igjen",
+  "Вещь": "Ting",
+  "Товар выложен · файлов: {н}": "Produkt lagt ut · filer: {н}",
+  "товара больше нет": "varen finnes ikke lenger",
+  "уже куплен": "allerede kjøpt",
+  "{н} шт.": "{н} stk.",
+  "цена не в CUBE, платить придётся продавцу напрямую": "prisen er ikke i CUBE, du betaler selgeren direkte",
+  "не ушло: {беда}": "ikke sendt: {беда}",
+  "Деньги лежат у площадки, пока ты не скажешь «получил». О сроке и месте договоритесь с продавцом в переписке.": "Pengene blir hos CubeWorld til du sier at du har fått varen. Avtal tid og sted med selgeren i chatten.",
+  "Камера показывает только чёрное. Проверь кнопку или шторку камеры, закрой другие программы с камерой или выбери другую в «Звуке и камере».": "Kameraet viser bare svart. Sjekk kameraknappen eller dekselet, lukk andre apper som bruker kameraet, eller velg et annet under «Lyd og kamera».",
 });

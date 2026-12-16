@@ -3976,4 +3976,16 @@ CW.словарь('id', {
   "Поиск сейчас не отвечает": "Pencarian sedang tidak merespons",
   "Ты здесь": "Kamu di sini",
   "{файл}, строка {н}": "{файл}, baris {н}",
+
+  /* v=1169 · проверка всего: строки, которых не было в словаре */
+  "ещё {срок}": "{срок} lagi",
+  "Вещь": "Barang",
+  "Товар выложен · файлов: {н}": "Produk ditayangkan · file: {н}",
+  "товара больше нет": "barang sudah tidak ada",
+  "уже куплен": "sudah dibeli",
+  "{н} шт.": "{н} pcs",
+  "цена не в CUBE, платить придётся продавцу напрямую": "harga bukan dalam CUBE, kamu bayar langsung ke penjual",
+  "не ушло: {беда}": "tidak terkirim: {беда}",
+  "Деньги лежат у площадки, пока ты не скажешь «получил». О сроке и месте договоритесь с продавцом в переписке.": "Uang disimpan CubeWorld sampai kamu bilang sudah menerima. Sepakati waktu dan tempat dengan penjual di obrolan.",
+  "Камера показывает только чёрное. Проверь кнопку или шторку камеры, закрой другие программы с камерой или выбери другую в «Звуке и камере».": "Kamera hanya menampilkan hitam. Periksa tombol atau penutup kamera, tutup aplikasi lain yang memakai kamera, atau pilih kamera lain di «Suara dan kamera».",
 });
