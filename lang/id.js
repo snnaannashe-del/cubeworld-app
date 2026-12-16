@@ -3966,4 +3966,5 @@ CW.словарь('id', {
   "От точки до точки: по дорогам или по прямой": "Dari titik ke titik: lewat jalan atau garis lurus",
   "Поиск сейчас не отвечает": "Pencarian sedang tidak merespons",
   "Ты здесь": "Kamu di sini",
+  "{файл}, строка {н}": "{файл}, baris {н}",
 });

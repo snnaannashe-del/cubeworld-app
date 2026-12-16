@@ -3966,4 +3966,5 @@ CW.словарь('it', {
   "От точки до точки: по дорогам или по прямой": "Da punto a punto: su strada o in linea retta",
   "Поиск сейчас не отвечает": "La ricerca non risponde ora",
   "Ты здесь": "Sei qui",
+  "{файл}, строка {н}": "{файл}, riga {н}",
 });

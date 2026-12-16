@@ -4082,4 +4082,5 @@ CW.словарь('en', {
   "От точки до точки: по дорогам или по прямой": "Point to point: by road or in a straight line",
   "Поиск сейчас не отвечает": "Search isn't responding right now",
   "Ты здесь": "You are here",
+  "{файл}, строка {н}": "{файл}, line {н}",
 });

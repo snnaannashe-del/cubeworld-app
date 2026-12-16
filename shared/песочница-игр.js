@@ -84,7 +84,11 @@
     'console.log=console.info=function(){L.apply(null,arguments);P({cw:"журнал",t:S(arguments).slice(0,2000)})};',
     'console.warn=function(){L.apply(null,arguments);P({cw:"журнал",t:"⚠ "+S(arguments).slice(0,2000)})};',
     'console.error=function(){L.apply(null,arguments);P({cw:"журнал",t:S(arguments).slice(0,2000),беда:1})};',
-    'window.onerror=function(m,f,l){P({cw:"журнал",t:String(m)+(l?" (строка "+l+")":""),беда:1})};',
+    /* v=1164 · ошибка говорит файл и строку В ФАЙЛЕ автора, а не в
+       собранной странице: карта __cwKarta — с какой строки страницы
+       начинается каждый файл. */
+    'window.onerror=function(m,f,l){var k=window.__cwKarta||[],ф="",с=l||0;for(var i=0;i<k.length;i++)if(l>=k[i][0]){ф=k[i][1];с=l-k[i][0]+1}',
+    '  P({cw:"журнал",t:String(m),беда:1,файл:ф,строка:с})};',
     'window.onunhandledrejection=function(e){P({cw:"журнал",t:String(e&&e.reason),беда:1})};',
     'var out=function(t){var o=document.getElementById("out");if(!o){o=document.createElement("pre");o.id="out";document.body.appendChild(o)}',
     '  o.textContent+=t+"\\n";if(o.textContent.length>20000)o.textContent=o.textContent.slice(-15000);o.scrollTop=o.scrollHeight;',
@@ -114,7 +118,7 @@
     '    var r=QR;QR=[];r.forEach(function(f){rAF(f)});var q=QT;QT=[];q.forEach(function(f){sT(f,0)})}',
     '});',
     '})();'
-  ].join('\n');
+  ].join('');            /* одной строкой: номера строк автора не сдвигаются */
 
   var ВИД = 'html,body{margin:0;height:100%;background:#070812;color:#e5e7eb;'
     + 'font:13px system-ui,-apple-system,sans-serif;overflow:hidden}'
@@ -134,7 +138,8 @@
       + '<meta http-equiv="Content-Security-Policy" content="' + ПРАВИЛА + '">'
       + '<meta name="viewport" content="width=device-width,initial-scale=1">'
       + '<script>' + ПОМОЩНИК
-      + '\nwindow.__cwFiles=' + свёрток + ';'
+      + 'window.__cwKarta=__CW_KARTA__;'
+      + 'window.__cwFiles=' + свёрток + ';'
       + 'cube.file=куб.файл=function(n){return __cwFiles.a[n]||""};'
       + 'cube.text=куб.текст=function(n){return __cwFiles.t[n]==null?"":__cwFiles.t[n]};'
       + 'cube.files=куб.файлы=function(){return Object.keys(__cwFiles.a)};'
@@ -158,8 +163,11 @@
     if (язык === 'html') {
       var свой = подменитьСсылки(String(код || ''), файлы.filter(function (ф) { return ф.name !== главный; }));
       var м = /<head[^>]*>/i.exec(свой);
-      if (м) return свой.slice(0, м.index + м[0].length) + голова(файлы) + свой.slice(м.index + м[0].length);
-      return '<!doctype html><html><head>' + голова(файлы) + '</head><body>' + свой + '</body></html>';
+      var карта = JSON.stringify([[1, главный || 'index.html']]);
+      if (м) return (свой.slice(0, м.index + м[0].length) + голова(файлы) + свой.slice(м.index + м[0].length))
+        .replace('__CW_KARTA__', карта);
+      return ('<!doctype html><html><head>' + голова(файлы) + '</head><body>' + свой + '</body></html>')
+        .replace('__CW_KARTA__', карта);
     }
     var тело;
     if (язык === 'python') {
@@ -197,13 +205,21 @@
       тело = '<script>window.__cwFit();<\/script>';
       файлы.forEach(function (ф) {
         if (ф.name !== главный && /\.m?js$/i.test(ф.name) && ф.text != null) {
-          тело += '<script>' + вСкрипт(ф.text) + '\n<\/script>';
+          тело += '<script>/*cw:' + ф.name + '*/' + вСкрипт(ф.text) + '\n<\/script>';
         }
       });
-      тело += '<script>' + вСкрипт(код) + '\n<\/script>';
+      тело += '<script>/*cw:' + (главный || 'main.js') + '*/' + вСкрипт(код) + '\n<\/script>';
     }
-    return '<!doctype html><html><head>' + голова(файлы) + '<style>' + ВИД + '</style></head>'
+    var док = '<!doctype html><html><head>' + голова(файлы) + '<style>' + ВИД + '</style></head>'
       + '<body><canvas id="screen"></canvas><pre id="out"></pre>' + тело + '</body></html>';
+    /* С какой строки страницы начинается каждый файл (только для JS). */
+    var карта = [], с = док.indexOf('</head>');
+    if (язык !== 'python') {
+      var ш = /<script>\/\*cw:([^*]+)\*\//g, м2;
+      ш.lastIndex = с;
+      while ((м2 = ш.exec(док))) карта.push([док.slice(0, м2.index).split('\n').length, м2[1]]);
+    }
+    return док.replace('__CW_KARTA__', JSON.stringify(карта));
   }
 
   CW.песочницаИгры = function (узел, код, язык, о) {
@@ -220,7 +236,8 @@
     function слушать(е) {
       if (е.source !== рамка.contentWindow) return;   /* только наша рамка */
       var д = е.data || {};
-      if (д.cw === 'журнал' && о.журнал) о.журнал(String(д.t || '').slice(0, 2000), !!д.беда);
+      if (д.cw === 'журнал' && о.журнал) о.журнал(String(д.t || '').slice(0, 2000), !!д.беда,
+        д.строка ? { файл: String(д.файл || ''), строка: Number(д.строка) || 0 } : null);
       else if (д.cw === 'очки' && о.очки) о.очки(Number(д.n) || 0);
     }
     окно.addEventListener('message', слушать);
@@ -240,6 +257,82 @@
         if (рамка.parentNode) рамка.parentNode.removeChild(рамка);
       }
     };
+  };
+
+  /* ── ПОДСВЕТКА КОДА (v=1164) ──
+     Простая и быстрая: комментарии, строки, числа, слова языка, имена
+     функций, а в HTML — теги и атрибуты. Без сторонних библиотек: код
+     раскрашивается на каждое нажатие клавиши. Файлы больше 60 КБ не
+     красим — там важнее скорость. */
+  var СЛОВА = {
+    js: 'break case catch class const continue debugger default delete do else export extends false finally for function if import in instanceof let new null of return static super switch this throw true try typeof undefined var void while with yield async await',
+    py: 'False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield match case self print range len'
+  };
+  var НАБОР = {};
+  Object.keys(СЛОВА).forEach(function (я) {
+    НАБОР[я] = {}; СЛОВА[я].split(' ').forEach(function (с) { НАБОР[я][с] = 1; });
+  });
+  function экранHTML(т) { return т.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function обёртка(класс, т) { return '<span class="кс-' + класс + '">' + экранHTML(т) + '</span>'; }
+
+  var ЛЕКС = {
+    js: /(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|(`(?:\\[\s\S]|[^`\\])*`?|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?)|(\b\d[\d_]*(?:\.\d+)?(?:e[+-]?\d+)?\b|\b0x[\da-f]+\b)|([A-Za-z_$][\w$]*)(\s*\()?/gi,
+    py: /(#[^\n]*)|("""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|[rbfu]{0,2}"(?:\\.|[^"\\\n])*"?|[rbfu]{0,2}'(?:\\.|[^'\\\n])*'?)|(\b\d[\d_]*(?:\.\d+)?(?:e[+-]?\d+)?\b)|([A-Za-z_][\w]*)(\s*\()?/gi
+  };
+
+  function код(т, я) {
+    var ш = ЛЕКС[я], вых = '', было = 0, м;
+    ш.lastIndex = 0;
+    while ((м = ш.exec(т))) {
+      if (м[0] === '') { ш.lastIndex++; continue; }
+      вых += экранHTML(т.slice(было, м.index));
+      if (м[1]) вых += обёртка('ком', м[1]);
+      else if (м[2]) вых += обёртка('стр', м[2]);
+      else if (м[3]) вых += обёртка('чис', м[3]);
+      else if (м[4]) {
+        if (НАБОР[я][м[4]]) вых += обёртка('сл', м[4]);
+        else if (м[5]) вых += обёртка('фн', м[4]);
+        else вых += экранHTML(м[4]);
+        if (м[5]) вых += экранHTML(м[5]);
+      }
+      было = м.index + м[0].length;
+    }
+    return вых + экранHTML(т.slice(было));
+  }
+
+  function разметка(т) {
+    var вых = '', было = 0, м;
+    var ш = /(<!--[\s\S]*?(?:-->|$))|(<script\b[^>]*>)([\s\S]*?)(<\/script\s*>|$)|(<style\b[^>]*>)([\s\S]*?)(<\/style\s*>|$)|(<\/?[A-Za-z][^>]*>?)/gi;
+    function тег(т2) {
+      return т2.replace(/^(<\/?)([\w-]+)([\s\S]*?)(\/?>)?$/, function (в, а, имя, атр, кон) {
+        var ат = экранHTML(атр || '').replace(/([\w:-]+)(=)(&quot;[^&]*&quot;|"[^"]*"|'[^']*'|[^\s"']+)?/g, function (в2, н, р, з) {
+          return '<span class="кс-атр">' + н + '</span>' + р + (з ? '<span class="кс-стр">' + з + '</span>' : '');
+        });
+        return экранHTML(а) + '<span class="кс-тег">' + экранHTML(имя) + '</span>' + ат + экранHTML(кон || '');
+      });
+    }
+    while ((м = ш.exec(т))) {
+      if (м[0] === '') { ш.lastIndex++; continue; }
+      вых += экранHTML(т.slice(было, м.index));
+      if (м[1]) вых += обёртка('ком', м[1]);
+      else if (м[2]) вых += тег(м[2]) + код(м[3], 'js') + (м[4] ? тег(м[4]) : '');
+      else if (м[5]) вых += тег(м[5]) + экранHTML(м[6]) + (м[7] ? тег(м[7]) : '');
+      else if (м[8]) вых += тег(м[8]);
+      было = м.index + м[0].length;
+    }
+    return вых + экранHTML(т.slice(было));
+  }
+
+  CW.раскраситьКод = function (т, имя) {
+    т = String(т || '');
+    if (т.length > 60000) return экранHTML(т);
+    var р = расш(имя);
+    try {
+      if (р === 'js' || р === 'mjs' || р === 'json') return код(т, 'js');
+      if (р === 'py') return код(т, 'py');
+      if (р === 'html' || р === 'htm' || р === 'svg') return разметка(т);
+    } catch (е) {}
+    return экранHTML(т);
   };
 
   /* ── НА ВЕСЬ ЭКРАН (v=1157) ──

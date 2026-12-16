@@ -360,4 +360,5 @@ CW.словарь('pt-BR', {
   "Поиск сейчас не отвечает": "A busca não está respondendo agora",
   "Ты здесь": "Você está aqui",
   "Найти": "Buscar",
+  "{файл}, строка {н}": "{файл}, linha {н}",
 });

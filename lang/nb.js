@@ -3966,4 +3966,5 @@ CW.словарь('nb', {
   "От точки до точки: по дорогам или по прямой": "Fra punkt til punkt: langs vei eller i rett linje",
   "Поиск сейчас не отвечает": "Søket svarer ikke akkurat nå",
   "Ты здесь": "Du er her",
+  "{файл}, строка {н}": "{файл}, linje {н}",
 });

@@ -3966,4 +3966,5 @@ CW.словарь('ro', {
   "От точки до точки: по дорогам или по прямой": "Din punct în punct: pe drumuri sau în linie dreaptă",
   "Поиск сейчас не отвечает": "Căutarea nu răspunde acum",
   "Ты здесь": "Ești aici",
+  "{файл}, строка {н}": "{файл}, linia {н}",
 });
