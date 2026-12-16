@@ -4092,4 +4092,15 @@ CW.словарь('en', {
   "Поиск сейчас не отвечает": "Search isn't responding right now",
   "Ты здесь": "You are here",
   "{файл}, строка {н}": "{файл}, line {н}",
+
+  /* v=1169 · проверка всего: строки, которых не было в словаре */
+  "ещё {срок}": "{срок} left",
+  "Вещь": "Item",
+  "Товар выложен · файлов: {н}": "Product listed · files: {н}",
+  "товара больше нет": "item no longer available",
+  "уже куплен": "already bought",
+  "{н} шт.": "{н} pcs",
+  "цена не в CUBE, платить придётся продавцу напрямую": "price isn't in CUBE, you'll pay the seller directly",
+  "не ушло: {беда}": "not sent: {беда}",
+  "Деньги лежат у площадки, пока ты не скажешь «получил». О сроке и месте договоритесь с продавцом в переписке.": "The money stays with CubeWorld until you say you got it. Agree on the time and place with the seller in chat.",
 });
