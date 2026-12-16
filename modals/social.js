@@ -28,7 +28,7 @@
    В личных настройках на сервере (/me/prefs, ключ «соцсети») и копией
    в браузере. Так он едет на другое устройство вместе с человеком.
    ═══════════════════════════════════════════════════════════════════════ */
-CW.модаль('social', function () {
+CW.модаль('social', function (данные) {
   'use strict';
 
   var КЛЮЧ = 'соцсети';
@@ -89,9 +89,36 @@ CW.модаль('social', function () {
   var мои = null;                 /* привязанные каналы Telegram */
   var бот = '';
 
-  var М = CW.модалка({ имя: 'соцсети', знак: 'глобус', заголовок: Т('Соцсети') });
+  /* ── ОКНО ЖИВЁТ МЕЖДУ СТРАНИЦАМИ (v=1144) ──
+     Анна: «сделать всё такое же как на стриме, можно переходить между
+     страницами, и если играла музыка на ютубе — не оборвалась».
+     Как у эфира (shared/эфир.js): окно пишет себя в память вкладки
+     (sessionStorage «cw_соцсети»), и следующая страница открывает его
+     заново — на той же площадке, том же канале, свёрнутым на том же
+     месте. Ролик YouTube продолжается с той секунды, где был: время
+     нам сообщает сам плеер (enablejsapi). Закрыл окно — память стёрта. */
+  var ПАМЯТЬ = 'cw_соцсети';
+  function память() {
+    try { return JSON.parse(sessionStorage.getItem(ПАМЯТЬ) || 'null'); } catch (е) { return null; }
+  }
+  function помнить(что) {
+    try {
+      var з = память() || {};
+      for (var к in что) if (Object.prototype.hasOwnProperty.call(что, к)) з[к] = что[к];
+      з.открыто = 1;
+      sessionStorage.setItem(ПАМЯТЬ, JSON.stringify(з));
+    } catch (е) {}
+  }
+  var былое = (данные && данные.вернуть) || память();
+  if (!былое || !былое.открыто) былое = null;
+
+  var М = CW.модалка({ имя: 'соцсети', знак: 'глобус', заголовок: Т('Соцсети'),
+    при_закрытии: function () {
+      try { sessionStorage.removeItem(ПАМЯТЬ); } catch (е) {}
+    } });
   М.открыть();
-  сетка();
+  /* Что показать первым — в самом конце файла: там уже заведены все
+     переменные окна (свёрнуто, кубик, плеер), а var выше их сбросил бы. */
 
   CW.спросить('/me/prefs?keys=' + encodeURIComponent(КЛЮЧ), { тихо: true })
     .then(function (д) {
@@ -223,6 +250,7 @@ CW.модаль('social', function () {
       var имя = М.шапка.querySelector('.ок-имя b');
       завестиКубик().querySelector('.сс-кубик-имя').textContent = имя ? имя.textContent : '';
     }
+    помнить({ свёрнут: свёрнуто ? 1 : 0 });
     подложка.classList.toggle('свёрнут', свёрнуто);
     подложка.classList.toggle('сс-свёрнут', свёрнуто);
     /* Развернули — окно встаёт на своё место посередине; свернули —
@@ -248,6 +276,7 @@ CW.модаль('social', function () {
 
   /* ═════════════ ШАГ 1. СЕТКА ПЛОЩАДОК ═════════════ */
   function сетка() {
+    помнить({ п: null, номер: null, видео: null, t: 0 });
     шапка({ знак: 'глобус', заголовок: Т('Соцсети'), подзаголовок: '' });
     М.тело.innerHTML = '';
     /* v=1134 · Анна: короткое описание над площадками. */
@@ -272,6 +301,7 @@ CW.модаль('social', function () {
 
   /* ═════════════ ШАГ 2. ПЛОЩАДКА ═════════════ */
   function площадка(п, выбрать) {
+    помнить({ п: п.к, номер: выбрать || 0, видео: null, t: 0 });
     шапка({ знак: 'глобус', заголовок: п.имя, подзаголовок: '',
               назад: сетка });
     М.тело.innerHTML = '';
@@ -485,15 +515,48 @@ CW.модаль('social', function () {
     return к;
   }
 
-  function включить(кар, видео) {
-    var адрес = видео.indexOf('rutube:') === 0
-      ? 'https://rutube.ru/play/embed/' + encodeURIComponent(видео.slice(7))
-      : 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(видео) + '?autoplay=1';
+  function включить(кар, видео, с, сам) {
+    с = Math.max(0, Math.floor(Number(с) || 0));
+    var ютуб = видео.indexOf('rutube:') !== 0;
+    var адрес = !ютуб
+      ? 'https://rutube.ru/play/embed/' + encodeURIComponent(видео.slice(7)) + (с ? '?t=' + с : '')
+      : 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(видео)
+        + '?autoplay=' + (сам === false ? 0 : 1) + '&playsinline=1&enablejsapi=1'
+        + (с ? '&start=' + с : '')
+        + '&origin=' + encodeURIComponent(location.origin);
     кар.innerHTML = '';
     кар.onclick = null;
     кар.classList.add('играет');
-    кар.appendChild(фрейм(адрес));
+    var ф = фрейм(адрес);
+    ф.loading = 'eager';
+    кар.appendChild(ф);
+    помнить({ видео: видео, t: с, играет: 1 });
+    if (ютуб) слушатьПлеер(ф, видео);
   }
+
+  /* Плеер YouTube сам шлёт нам время и состояние, если попросить:
+     «listening». Пишем в память секунду и «играет ли», чтобы на
+     следующей странице продолжить с того же места. */
+  var плеер = null;
+  function слушатьПлеер(ф, видео) {
+    плеер = { ф: ф, видео: видео };
+    function позвать() {
+      try { ф.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'сс', channel: 'widget' }), '*'); } catch (е) {}
+    }
+    ф.addEventListener('load', function () { позвать(); setTimeout(позвать, 800); });
+  }
+  window.addEventListener('message', function (е) {
+    if (!плеер || е.source !== плеер.ф.contentWindow) return;
+    if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(е.origin)) return;
+    var д = е.data;
+    if (typeof д === 'string') { try { д = JSON.parse(д); } catch (ош) { return; } }
+    var и = д && д.info;
+    if (!и || !плеер.ф.isConnected) return;
+    var что = {};
+    if (typeof и.currentTime === 'number') что.t = Math.floor(и.currentTime);
+    if (typeof и.playerState === 'number') что.играет = и.playerState === 1 || и.playerState === 3 ? 1 : 0;
+    if (что.t != null || что.играет != null) { что.видео = плеер.видео; помнить(что); }
+  });
 
   function когда(д) {
     var т = new Date(д);
@@ -782,4 +845,21 @@ CW.модаль('social', function () {
     if (добавили) сохранить();
     return добавили;
   }
+
+  /* ── ПЕРВЫЙ ПОКАЗ (v=1144) ── */
+  try { sessionStorage.removeItem(ПАМЯТЬ); } catch (е) {}
+  помнить({});
+  if (былое && былое.п) {
+    var былаяП = ПЛОЩАДКИ.filter(function (п) { return п.к === былое.п; })[0];
+    if (былаяП) {
+      площадка(былаяП, былое.номер || 0);
+      if (былое.видео) {
+        var вид0 = М.тело.querySelector('.сс-вид');
+        var кар0 = э('div', 'сс-картинка сс-сейчас');
+        if (вид0) М.тело.insertBefore(кар0, вид0); else М.тело.appendChild(кар0);
+        включить(кар0, былое.видео, былое.t || 0, былое.играет !== 0);
+      }
+    } else сетка();
+  } else сетка();
+  if (былое && былое.свёрнут) свернуть(true);
 });
