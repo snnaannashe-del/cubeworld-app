@@ -194,9 +194,8 @@
 .тр-кнопки .горит{ color:#f472b6; border-color:#f472b6; }
 .тр-итог{ font-size:0.7rem; color:var(--текст3); margin-top:6px; }
 
-/* ── вкладка «Музыка» в зале игр ── */
-.зи-музфишки{ grid-column:1/-1; margin:-2px 0 4px; gap:6px; }
-.зи-музфишки .ок-фишка{ padding:4px 10px; font-size:0.7333rem; }
+/* Фишки вкладки «Музыка» в зале игр живут в window.css: зал открывается
+   раньше студии, и этого файла в нём ещё нет (v=1175). */
 
 @media (max-width:520px){
   .муз-пульт{ padding:6px 8px; }

@@ -4906,6 +4906,11 @@ select.кб-строка{ cursor:pointer; }
   display:grid; grid-template-columns:repeat(4, 1fr); gap:8px;
   justify-items:stretch;
 }
+/* v=1175 · подборка вкладки «Музыка» — во всю ширину сетки, строкой.
+   Раньше правило лежало в студия.css, который грузит только студия, и до
+   первого её открытия фишки вставали столбиком в первую клетку. */
+.зи-музфишки{ grid-column:1/-1; margin:-2px 0 4px; gap:6px; }
+.зи-музфишки .ок-фишка{ padding:4px 10px; font-size:0.7333rem; min-height:0; }
 .зи-карта{
   position:relative; display:flex; flex-direction:column; align-items:center;
   justify-content:center; gap:4px; padding:11px 5px 10px;
