@@ -112,7 +112,8 @@ CW.модаль('games', function (данные) {
         var рек = CW.рекордИгры(и.к);
         сетка.appendChild(карта(и.зн, и.цвет, и.имя,
           рек ? Т.с('рекорд {н}', { н: рек }) : Т('рекорда ещё нет'),
-          Т('Играть'), function () { М.закрыть(); CW.играть(и.к); }));
+          Т('Играть'), function () { М.закрыть(); CW.играть(и.к); },
+          { путь: '/games/' + и.к, площадке: true, имя: и.имя }));
       });
     }
     if (вкладка === 'mine') {
@@ -139,7 +140,8 @@ CW.модаль('games', function (данные) {
         var под = вкладка === 'mine' ? состояние(г)
                 : ((г.author && г.author.name) || Т('автор')) + ' · ♥ ' + (г.likes || 0);
         сетка.appendChild(карта(г.icon || 'джойстик', г.color || '#a78bfa', г.title, под,
-          г.kind === 'app' ? Т('Открыть') : Т('Играть'), function () { М.закрыть(); CW.открыть('ugame', { ид: г.id, игра: г }); }));
+          г.kind === 'app' ? Т('Открыть') : Т('Играть'), function () { М.закрыть(); CW.открыть('ugame', { ид: г.id, игра: г }); },
+          г.mine ? null : { ид: г.id, путь: '/ugames/' + г.id, имя: г.title }));
       });
     }).catch(function () {
       if (была !== вкладка) return;
@@ -153,10 +155,16 @@ CW.модаль('games', function (данные) {
     return Т('в новых') + ' · ♥ ' + (г.likes || 0);
   }
 
-  function карта(зн, цвет, имя, под, слово, делать) {
-    var к = document.createElement('button');
-    к.type = 'button';
+  /* v=1157 · Анна: «где кнопки чаевые автору или подарок… для 8
+     дефолтных тоже». Под «Играть» — две маленькие кнопки: монета
+     (чаевые) и салют (подарок). У встроенных игр автор — CubeWorld,
+     всё уходит площадке; у игр авторов — как в окне игры. На своих
+     проектах их нет. Карточка теперь div: кнопка в кнопке не живёт. */
+  function карта(зн, цвет, имя, под, слово, делать, деньги) {
+    var к = document.createElement('div');
     к.className = 'зи-карта';
+    к.setAttribute('role', 'button');
+    к.tabIndex = 0;
     к.innerHTML =
         '<span class="зи-знак">' + (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(зн)
           ? '<img alt="" src="' + зн + '">' : CW.значок(зн)) + '</span>'
@@ -165,6 +173,26 @@ CW.модаль('games', function (данные) {
       + '<span class="зи-играть">' + CW.безопасно(слово) + '</span>';
     к.querySelector('.зи-знак').style.color = цвет;
     к.onclick = делать;
+    к.onkeydown = function (е) { if (е.key === 'Enter' || е.key === ' ') { е.preventDefault(); делать(); } };
+    if (деньги) {
+      var ряд = document.createElement('span');
+      ряд.className = 'зи-деньги';
+      [['tip', 'монета', Т('Чаевые')], ['gift', 'салют', Т('Подарок')]].forEach(function (в) {
+        var б = document.createElement('button');
+        б.type = 'button';
+        б.className = 'зи-дар';
+        б.title = в[2];
+        б.setAttribute('aria-label', в[2]);
+        б.innerHTML = CW.значок(в[1], 14);
+        б.onclick = function (е) {
+          е.stopPropagation();
+          CW.открыть('ugame-money', { ид: деньги.ид, путь: деньги.путь, площадке: деньги.площадке,
+                                      вид: в[0], имя: деньги.имя });
+        };
+        ряд.appendChild(б);
+      });
+      к.appendChild(ряд);
+    }
     return к;
   }
 
