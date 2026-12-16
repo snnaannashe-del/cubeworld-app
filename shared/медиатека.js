@@ -143,7 +143,7 @@
   /* ── ОДНА СТРАНИЦА БИБЛИОТЕКИ ── */
   function страница(вид, запрос, стр) {
     if (вид === 'аватары') return Promise.resolve(аватары(запрос, стр));
-    var адрес = '/media/library?kind=' + encodeURIComponent(вид)
+    var адрес = '/library?kind=' + encodeURIComponent(вид)
               + '&q=' + encodeURIComponent(запрос || '')
               + '&page=' + стр
               + '&locale=' + encodeURIComponent(СТРАНЫ[язык()] || 'en_US');
@@ -286,6 +286,13 @@
         страница(вид, запрос, стр).then(function (о) {
           if (мой !== номер) return;
           едет = false;
+          /* Пустой ответ без списка — это не «ничего не нашлось», а
+             сломанный адрес: так и говорим. */
+          if (!о || !Array.isArray(о.items)) {
+            ещё = false;
+            подпись.textContent = Т('Библиотека не ответила');
+            return;
+          }
           var вещи = (о && о.items) || [];
           ещё = !!(о && о.ещё) && вещи.length > 0;
           вещи.forEach(function (в) { сетка.appendChild(клетка(в, вид)); });
