@@ -3806,4 +3806,5 @@ CW.словарь('nb', {
   "Слово для аватара": "Ord for en avatar",
   "GIF и стикеры ещё не подключены": "GIF og klistremerker er ikke koblet til ennå",
   "Библиотека не ответила": "Biblioteket svarte ikke",
+  "Скачиваю…": "Laster ned…",
 });

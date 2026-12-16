@@ -1821,16 +1821,77 @@
      просто на шаг длиннее, и соврать тут нечем. */
   CW.скачать = function (адрес, имя) {
     if (!адрес) { CW.сказать(Т('Файла нет')); return false; }
+    скачатьФайлом(адрес, имя);
+    return true;
+  };
+
+  /* ── v=1152 · СКАЧАТЬ ПО-НАСТОЯЩЕМУ, А НЕ ОТКРЫТЬ ВКЛАДКУ ──
+     Анни: «кнопка скачать тоже не работает для фото» (приложение
+     Windows). Ссылка с target=_blank на чужой домен в окне приложения
+     не открывала ничего: новых окон у него нет, а пометку download
+     браузер для чужого домена не слушает.
+
+     Теперь файл сперва берём сами (fetch) и отдаём браузеру уже из
+     памяти (blob:) - это свой адрес, и download он слушает везде: в
+     приложении Windows и Mac, в Chrome, в Safari. Не отдала зона
+     (CORS, сеть) - просим тот же файл через наш сервер (/media/…).
+     И только если не вышло и так - прежняя ссылка.
+
+     Ролик Bunny Stream сперва переводим на то качество, что правда
+     есть (CW.готовыйРолик): play_720p.mp4 у маленьких роликов нет.
+
+     В приложении Android blob-ссылки WebView не скачивает, там
+     остаётся прежний путь: ссылка уходит в системный браузер. */
+  function скачатьФайлом(адрес, имя) {
+    var а = CW.файл ? CW.файл(адрес) : String(адрес);
+    var кап = окно.Capacitor;
+    var андроид = !!(кап && кап.isNativePlatform && кап.isNativePlatform()
+                     && кап.getPlatform && кап.getPlatform() === 'android');
+    if (андроид || !окно.fetch || !окно.URL || !окно.URL.createObjectURL || /^(data|blob):/i.test(а)) {
+      ссылкой(а, имя);
+      return;
+    }
+    var найти = CW.готовыйРолик ? CW.готовыйРолик(а) : Promise.resolve(а);
+    var подсказка = окно.setTimeout(function () { CW.сказать(Т('Скачиваю…'), 60000); }, 600);
+    найти.then(function (готов) {
+      а = готов || а;
+      return взять(а).catch(function () {
+        var свой = CW.свойПуть ? CW.свойПуть(а) : '';
+        if (!свой) throw new Error('нет');
+        return взять(свой);
+      });
+    }).then(function (кусок) {
+      окно.clearTimeout(подсказка);
+      var местный = окно.URL.createObjectURL(кусок);
+      ссылкой(местный, имя || имяИз(а), true);
+      окно.setTimeout(function () { try { окно.URL.revokeObjectURL(местный); } catch (е) {} }, 60000);
+      CW.сказать(Т('Сохранено'), 2500);
+    }).catch(function () {
+      окно.clearTimeout(подсказка);
+      ссылкой(а, имя);
+    });
+  }
+  function взять(адрес) {
+    return окно.fetch(адрес, { mode: 'cors', credentials: 'omit' }).then(function (о) {
+      if (!о || !о.ok) throw new Error('код ' + (о && о.status));
+      return о.blob();
+    });
+  }
+  function имяИз(адрес) {
+    var ч = String(адрес || '').split('#')[0].split('?')[0].split('/');
+    var к = ч[ч.length - 1] || '';
+    try { к = decodeURIComponent(к); } catch (е) {}
+    return к || 'file';
+  }
+  function ссылкой(адрес, имя, свой) {
     var а = документ.createElement('a');
     а.href = адрес;
     а.download = имя || '';
-    а.target = '_blank';
-    а.rel = 'noopener';
+    if (!свой) { а.target = '_blank'; а.rel = 'noopener'; }
     документ.body.appendChild(а);
     а.click();
     документ.body.removeChild(а);
-    return true;
-  };
+  }
 
   /* ── долгое нажатие и правая кнопка — одно и то же меню ──────────── */
   CW.наДолгоеНажатие = function (узел, делать) {
