@@ -314,9 +314,20 @@ CW.модаль('games', function (данные) {
     к.className = 'арт-плитка';
     к.setAttribute('role', 'button');
     к.tabIndex = 0;
-    к.innerHTML = '<span class="арт-картинка"><img alt="" loading="lazy" src="' + CW.безопасно(картинка) + '"></span>'
+    /* v=1187 · Анна: «в арт картинка мигает, надо закрепить» (iPhone).
+       Без loading="lazy": в прокрутке окна Safari на айфоне то отпускал,
+       то снова грузил картинку, и плитка мигала пустой шахматкой. Плиток
+       немного, грузим сразу. Не открылась с зоны доставки — берём ту же
+       картинку через свой сервер (/media/), как видео и музыку. */
+    к.innerHTML = '<span class="арт-картинка"><img alt="" decoding="async" src="' + CW.безопасно(картинка) + '"></span>'
       + '<span class="зи-имя">' + CW.безопасно(имя) + '</span>'
       + '<span class="зи-рек">' + CW.безопасно(под) + '</span>';
+    var и = к.querySelector('img');
+    и.onerror = function () {
+      и.onerror = null;
+      var свой = CW.свойПуть && CW.свойПуть(картинка);
+      if (свой) и.src = свой;
+    };
     return к;
   }
 
