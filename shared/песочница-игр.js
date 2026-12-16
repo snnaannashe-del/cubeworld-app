@@ -39,10 +39,13 @@
   /* Последний Pyodide на 16.12.2026 — 314.0.8 (Python 3.14). */
   var ПИТОН = 'https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js';
   CW.питонВерсия = '3.14';
+  /* v=1157 · наш вход в PyPI для pip (см. main.py, «БИБЛИОТЕКИ PYTHON»). */
+  var ПИП = (CW.адрес || 'https://api.cube-world.space') + '/pypi/simple/{package_name}/';
 
   var ПРАВИЛА = "default-src 'none'; "
     + "script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' data: blob: https://cdn.jsdelivr.net; "
-    + "connect-src https://cdn.jsdelivr.net data: blob:; img-src data: blob:; media-src data: blob:; "
+    + "connect-src https://cdn.jsdelivr.net " + (CW.адрес || 'https://api.cube-world.space') + "/pypi/ data: blob:; "
+    + "img-src data: blob:; media-src data: blob:; "
     + "style-src 'unsafe-inline' data:; font-src data:; worker-src blob:";
 
   /* ── ФАЙЛЫ ПРОЕКТА (v=1154) ──
@@ -79,16 +82,37 @@
     '  try{return typeof x==="string"?x:JSON.stringify(x)}catch(e){return String(x)}}).join(" ")};',
     'var L=console.log.bind(console);',
     'console.log=console.info=function(){L.apply(null,arguments);P({cw:"журнал",t:S(arguments).slice(0,2000)})};',
-    'console.warn=console.error=function(){L.apply(null,arguments);P({cw:"журнал",t:S(arguments).slice(0,2000),беда:1})};',
+    'console.warn=function(){L.apply(null,arguments);P({cw:"журнал",t:"⚠ "+S(arguments).slice(0,2000)})};',
+    'console.error=function(){L.apply(null,arguments);P({cw:"журнал",t:S(arguments).slice(0,2000),беда:1})};',
     'window.onerror=function(m,f,l){P({cw:"журнал",t:String(m)+(l?" (строка "+l+")":""),беда:1})};',
     'window.onunhandledrejection=function(e){P({cw:"журнал",t:String(e&&e.reason),беда:1})};',
     'var out=function(t){var o=document.getElementById("out");if(!o){o=document.createElement("pre");o.id="out";document.body.appendChild(o)}',
-    '  o.textContent+=t+"\\n";if(o.textContent.length>20000)o.textContent=o.textContent.slice(-15000);o.scrollTop=o.scrollHeight};',
-    'window.cube=window.куб={score:function(n){P({cw:"очки",n:+n||0})},print:out};',
+    '  o.textContent+=t+"\\n";if(o.textContent.length>20000)o.textContent=o.textContent.slice(-15000);o.scrollTop=o.scrollHeight;',
+    '  if(!arguments[1])P({cw:"журнал",t:String(t).slice(0,2000)})};',
+    'window.cube=window.куб={score:function(n){P({cw:"очки",n:+n||0})},print:function(t){out(t)}};',
+    'window.__cwOut=out;',
     'window.куб.очки=window.cube.score;window.куб.печать=out;',
     'function fit(){var c=document.getElementById("screen");if(c){c.width=innerWidth;c.height=innerHeight}}',
     'addEventListener("resize",fit);document.addEventListener("DOMContentLoaded",fit);',
     'window.__cwFit=fit;',
+    /* v=1157 · ПАУЗА (Анна: «кнопка пауза ещё»). Пока стоит пауза,
+       кадры (requestAnimationFrame) и таймеры не идут, а копятся; звук
+       молчит; касания ловит полупрозрачная заслонка. Снимаем — всё
+       копленое выпускается, игра едет дальше с того же места. */
+    'var Z=false,QR=[],QT=[],rAF=window.requestAnimationFrame.bind(window),sT=window.setTimeout.bind(window),sI=window.setInterval.bind(window);',
+    'window.requestAnimationFrame=function(f){return rAF(function(t){if(Z)QR.push(f);else f(t)})};',
+    'window.setTimeout=function(f,ms){var a=[].slice.call(arguments,2);return sT(function(){if(Z)QT.push(function(){typeof f==="function"?f.apply(null,a):0});else if(typeof f==="function")f.apply(null,a)},ms)};',
+    'window.setInterval=function(f,ms){var a=[].slice.call(arguments,2);return sI(function(){if(!Z&&typeof f==="function")f.apply(null,a)},ms)};',
+    'var M=[];',
+    'addEventListener("message",function(e){if(e.source!==parent)return;var d=e.data||{};if(d.cw!=="пауза")return;',
+    '  Z=!!d.on;var w=document.getElementById("__cwZ");',
+    '  if(Z){if(!w){w=document.createElement("div");w.id="__cwZ";w.textContent="\u275A\u275A";',
+    '    w.style.cssText="position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:rgba(7,8,18,.55);color:#fff;font:700 40px system-ui;letter-spacing:4px";',
+    '    (document.body||document.documentElement).appendChild(w)}',
+    '    M=[].filter.call(document.querySelectorAll("audio,video"),function(m){return !m.paused});M.forEach(function(m){m.pause()})}',
+    '  else{if(w)w.remove();M.forEach(function(m){try{m.play()}catch(x){}});M=[];',
+    '    var r=QR;QR=[];r.forEach(function(f){rAF(f)});var q=QT;QT=[];q.forEach(function(f){sT(f,0)})}',
+    '});',
     '})();'
   ].join('\n');
 
@@ -141,18 +165,31 @@
     if (язык === 'python') {
       var строка = JSON.stringify(String(код || '')).replace(/</g, '\\u003c');
       тело = '<script>(function(){'
-        + 'cube.print("Загружаю Python ' + CW.питонВерсия + '…");'
+        + 'cube.print(' + стр('Загружаю Python') + '+" ' + CW.питонВерсия + '…");'
         + 'var s=document.createElement("script");s.src="' + ПИТОН + '";'
         + 's.onload=async function(){try{'
-        + 'var py=await loadPyodide({stdout:function(t){cube.print(t)},stderr:function(t){cube.print(t);console.error(t)}});'
+        + 'var py=await loadPyodide({stdout:function(t){cube.print(t)},stderr:function(t){__cwOut(t,1);console.error(t)}});'
+        + 'document.getElementById("out").textContent="";'
+        /* v=1157 · Библиотеки. Холст отдаём pygame-ce. Из requirements.txt
+           ставим через micropip: сперва готовые пакеты Pyodide, потом
+           чистые пакеты PyPI через наш сервер (/pypi/). Потом по import'ам
+           в .py проекта подгружаем готовые пакеты Pyodide: numpy, pandas… */
+        + 'var all=' + строка + ';for(var n in __cwFiles.t){if(/\\.py$/i.test(n))all+="\\n"+__cwFiles.t[n]}'
+        /* pygame-ce рисует в наш холст #screen. */
+        + 'if(/(^|\\n)\\s*(import|from)\\s+pygame/.test(all)){try{py.canvas.setCanvas2D(document.getElementById("screen"))}catch(e){}}'
+        + 'var req=String(__cwFiles.t["requirements.txt"]||"").split(/\\r?\\n/).map(function(x){return x.replace(/#.*$/,"").trim()}).filter(Boolean);'
+        + 'if(req.length){cube.print("pip: "+req.join(", "));await py.loadPackage("micropip",{messageCallback:function(){}});'
+        + 'var mp=py.pyimport("micropip");mp.set_index_urls(py.toPy(["PYODIDE",' + JSON.stringify(ПИП) + ']));'
+        + 'await mp.install(py.toPy(req));cube.print("pip: OK")}'
+        + 'await py.loadPackagesFromImports(all,{messageCallback:function(m){if(/^Loaded|^Loading/.test(m))cube.print(m)},errorCallback:function(m){__cwOut(m,1);console.error(m)}});'
         + 'document.getElementById("out").textContent="";'
         /* Файлы проекта — на диск Python: open() и import работают. */
         + 'for(var n in __cwFiles.t){py.FS.writeFile(n,__cwFiles.t[n])}'
         + 'for(var n in __cwFiles.a){if(__cwFiles.t[n]==null){var b=atob(__cwFiles.a[n].split(",")[1]),u=new Uint8Array(b.length);'
         + 'for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);py.FS.writeFile(n,u)}}'
         + 'await py.runPythonAsync(' + строка + ');'
-        + '}catch(e){cube.print(String(e&&e.message||e));console.error(String(e&&e.message||e))}};'
-        + 's.onerror=function(){cube.print("Python не загрузился: проверь связь");console.error("Python не загрузился")};'
+        + '}catch(e){__cwOut(String(e&&e.message||e),1);console.error(String(e&&e.message||e))}};'
+        + 's.onerror=function(){console.error(' + стр('Python не загрузился: проверь связь') + ')};'
         + 'document.head.appendChild(s);})();<\/script>';
     } else {
       /* Остальные .js проекта — по порядку перед главным: так в них
@@ -194,12 +231,62 @@
 
     return {
       рамка: рамка,
+      пауза: function (вкл) {
+        try { рамка.contentWindow.postMessage({ cw: 'пауза', on: !!вкл }, '*'); } catch (е) {}
+      },
       стоп: function () {
         окно.removeEventListener('message', слушать);
         рамка.srcdoc = '';
         if (рамка.parentNode) рамка.parentNode.removeChild(рамка);
       }
     };
+  };
+
+  /* ── НА ВЕСЬ ЭКРАН (v=1157) ──
+     Где браузер умеет полноэкранный режим (компьютер, Android) — он.
+     На айфоне его для блоков нет, там поле игры просто растягиваем
+     поверх всего экрана. Рамку при этом не трогаем и не переносим:
+     перенос перезапустил бы игру. Выход — кнопка «×» в углу или Esc. */
+  CW.весьЭкранИгры = function (узел, потом) {
+    var д = документ;
+    var полный = д.fullscreenElement || д.webkitFullscreenElement;
+    if (полный === узел || узел.classList.contains('пи-весь')) { выйти(); return; }
+    var крестик = д.createElement('button');
+    крестик.type = 'button';
+    крестик.className = 'пи-весь-выход';
+    крестик.setAttribute('aria-label', Т('Свернуть'));
+    крестик.innerHTML = CW.значок ? CW.значок('свернуть', 18) : '×';
+    крестик.onclick = function (е) { е.stopPropagation(); выйти(); };
+    узел.appendChild(крестик);
+    function поКлавише(е) { if (е.key === 'Escape' && узел.classList.contains('пи-весь')) { е.stopPropagation(); е.preventDefault(); выйти(); } }
+    function сменилось() {
+      if (!(д.fullscreenElement || д.webkitFullscreenElement) && !узел.classList.contains('пи-весь')) убрать();
+    }
+    function убрать() {
+      д.removeEventListener('keydown', поКлавише, true);
+      д.removeEventListener('fullscreenchange', сменилось);
+      д.removeEventListener('webkitfullscreenchange', сменилось);
+      if (крестик.parentNode) крестик.parentNode.removeChild(крестик);
+      узел.classList.remove('пи-весь', 'пи-полный');
+      if (потом) потом(false);
+    }
+    function выйти() {
+      if (узел.classList.contains('пи-весь')) { убрать(); return; }
+      try { (д.exitFullscreen || д.webkitExitFullscreen).call(д); } catch (е) { убрать(); }
+    }
+    узел.__cwВыйти = выйти;
+    var просить = узел.requestFullscreen || узел.webkitRequestFullscreen;
+    д.addEventListener('fullscreenchange', сменилось);
+    д.addEventListener('webkitfullscreenchange', сменилось);
+    function запас() { узел.classList.add('пи-весь'); д.addEventListener('keydown', поКлавише, true); }
+    if (просить) {
+      try {
+        var п = просить.call(узел);
+        узел.classList.add('пи-полный');
+        if (п && п.catch) п.catch(запас);
+      } catch (е) { запас(); }
+    } else запас();
+    if (потом) потом(true);
   };
 
   /* ── ЗАГОТОВКИ: с чего начать, когда кода ещё нет ──

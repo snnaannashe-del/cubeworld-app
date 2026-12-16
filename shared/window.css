@@ -4933,6 +4933,15 @@ select.кб-строка{ cursor:pointer; }
   color:var(--зелёный); background:rgba(52,211,153,.14);
   border:1px solid rgba(52,211,153,.3);
 }
+/* v=1157 · чаевые и подарок прямо на карточке: монета и салют. */
+.зи-деньги{ display:flex; gap:6px; margin-top:4px; }
+.зи-дар{ width:26px; height:26px; border-radius:50%; padding:0; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  background:none; border:1px solid var(--край); color:var(--текст2); }
+.зи-дар:first-child{ color:#fbbf24; border-color:rgba(251,191,36,.35); }
+.зи-дар:last-child{ color:#e879f9; border-color:rgba(232,121,249,.35); }
+.зи-дар:hover{ background:var(--поле); }
+.зи-карта:focus-visible{ outline:2px solid var(--синий); outline-offset:2px; }
 
 /* ══ ИГРЫ ОТ АВТОРОВ (v=1153) ══════════════════════════════════════
    Вкладки зала, окно игры автора (modals/ugame.js) и редактор
@@ -4947,6 +4956,25 @@ select.кб-строка{ cursor:pointer; }
 }
 .уи-сцена{ padding:10px 0 0; }
 .уи-сцена .пи-рамка{ height:min(48vh, 320px); }
+/* v=1157 · на весь экран: настоящий полноэкранный режим или запасной
+   (айфон) — поле поверх всего. Рамка растягивается на всё поле. */
+.пи-полный, .пи-весь{ background:#070812 !important; padding:0 !important; }
+.пи-весь{ position:fixed !important; inset:0; z-index:2147483000; display:block !important; }
+.пи-полный .пи-рамка, .пи-весь .пи-рамка{ height:100% !important; width:100%; border-radius:0; }
+.пи-весь-выход{ position:absolute; top:calc(10px + env(safe-area-inset-top)); right:10px; z-index:2;
+  width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,.25);
+  background:rgba(7,8,18,.7); color:#fff; display:flex; align-items:center; justify-content:center;
+  cursor:pointer; padding:0; }
+.уи-консоль-шапка{ display:flex; align-items:center; gap:6px; margin-top:8px;
+  font-size:0.7rem; color:var(--текст3); text-transform:uppercase; letter-spacing:.06em; font-weight:600; }
+.уи-консоль-шапка span{ flex:1; }
+.уи-консоль-шапка .беды{ color:#f87171; text-transform:none; letter-spacing:0; }
+.уи-журнал .беда{ color:#f87171; }
+.уи-пип input{ width:100%; box-sizing:border-box; padding:7px 10px; border-radius:10px;
+  border:1px solid var(--край); background:var(--поле); color:var(--текст);
+  font:12px ui-monospace,Menlo,Consolas,monospace; }
+.уи-пип-намёк{ font-size:0.6667rem; color:var(--текст3); margin:4px 0 8px; line-height:1.35; }
+.уи-черновик{ font-size:0.6667rem; color:var(--текст3); margin:-4px 0 8px; }
 .уи-низ{ padding:10px 12px 14px; display:flex; flex-direction:column; gap:8px; }
 .уи-автор{ font-size:0.7333rem; color:var(--текст3); }
 .уи-описание{ font-size:0.8rem; color:var(--текст2); line-height:1.4; white-space:pre-wrap; }

@@ -51,7 +51,11 @@ CW.модаль('ugame-editor', function (данные) {
     широкое: true,
     мимо: false,                     /* код жалко потерять случайным касанием */
     главная: { зн: 'галка', подсказка: ид ? Т('Сохранить') : Т('Опубликовать'), делать: опубликовать },
-    при_закрытии: function () { if (П) П.стоп(); П = null; }
+    при_закрытии: function () {
+      черновик(true);
+      if (сцена.__cwВыйти) try { сцена.__cwВыйти(); } catch (е) {}
+      if (П) П.стоп(); П = null;
+    }
   });
 
   var стол = CW.эл('div', 'уи-стол');
@@ -111,6 +115,38 @@ CW.модаль('ugame-editor', function (данные) {
   var начало = CW.эл('div', 'уи-начало');
   лево.appendChild(начало);
 
+  /* v=1157 · БИБЛИОТЕКИ PYTHON. Готовые пакеты Pyodide (numpy, pandas,
+     matplotlib, pygame-ce…) подключаются сами по import. Остальные чистые
+     пакеты с PyPI пишутся сюда — это просто файл requirements.txt проекта,
+     его же можно править руками. Ставит их песочница через наш сервер. */
+  var пип = CW.эл('div', 'уи-пип');
+  пип.innerHTML = '<div class="уи-начало-подпись">pip</div>';
+  var пипПоле = document.createElement('input');
+  пипПоле.placeholder = 'rich, python-dateutil';
+  пипПоле.maxLength = 300;
+  пипПоле.spellcheck = false;
+  пипПоле.onchange = пипЗаписать;
+  пипПоле.onkeydown = function (е) { if (е.key === 'Enter') { е.preventDefault(); пипЗаписать(); } };
+  пип.appendChild(пипПоле);
+  var пипНамёк = CW.эл('div', 'уи-пип-намёк');
+  пипНамёк.textContent = Т('numpy, pandas, matplotlib, pygame-ce подключаются сами по import. Сюда — другие пакеты PyPI через запятую.');
+  пип.appendChild(пипНамёк);
+  лево.appendChild(пип);
+
+  var ПАКЕТ = /^[A-Za-z0-9][A-Za-z0-9._-]{0,99}((==|>=|<=|~=|>|<)[A-Za-z0-9.*+!-]{1,30})?$/;
+  function пипЗаписать() {
+    var список = пипПоле.value.replace(/\s*(==|>=|<=|~=|>|<)\s*/g, '$1').split(/[,\s]+/)
+      .map(function (х) { return х.trim(); }).filter(Boolean);
+    var плохие = список.filter(function (х) { return !ПАКЕТ.test(х); });
+    if (плохие.length) { CW.сказать(Т.с('Не похоже на пакет: {имя}', { имя: плохие.join(', ') })); return; }
+    var ф = найти('requirements.txt');
+    if (!список.length) {
+      if (ф) { файлы = файлы.filter(function (х) { return х !== ф; }); if (открыт === 'requirements.txt') открыть(главный); }
+    } else if (ф) ф.text = список.join('\n') + '\n';
+    else файлы.push({ name: 'requirements.txt', text: список.join('\n') + '\n' });
+    рисоватьСписок();
+  }
+
   var выбор = document.createElement('input');
   выбор.type = 'file';
   выбор.multiple = true;
@@ -141,7 +177,7 @@ CW.модаль('ugame-editor', function (данные) {
     код.selectionStart = код.selectionEnd = н + 2;
     записать();
   };
-  код.oninput = записать;
+  код.oninput = function () { записать(); черновикПотом(); };
   право.appendChild(код);
 
   var картинка = CW.эл('div', 'уи-картинка');
@@ -150,7 +186,34 @@ CW.модаль('ugame-editor', function (данные) {
 
   var ряд = CW.эл('div', 'иг-ряд уи-действия');
   ряд.appendChild(кнопка('пуск', Т('Запустить'), запустить, true));
+  /* v=1157 · Анна: «кнопка пауза ещё и сброс». Видны, пока игра идёт. */
+  var кнПауза = кнопка('пауза', Т('Пауза'), пауза);
+  var кнСброс = кнопка('повтор', Т('Сброс'), запустить);
+  кнПауза.style.display = кнСброс.style.display = 'none';
+  ряд.appendChild(кнПауза);
+  ряд.appendChild(кнСброс);
   ряд.appendChild(кнопка('щит', Т('Проверить'), проверить));
+  var наПаузе = false;
+  function пауза() {
+    if (!П || !П.пауза) return;
+    наПаузе = !наПаузе;
+    П.пауза(наПаузе);
+    кнПауза.innerHTML = CW.значок(наПаузе ? 'пуск' : 'пауза', 15)
+      + '<span>' + CW.безопасно(наПаузе ? Т('Дальше') : Т('Пауза')) + '</span>';
+    кнПауза.classList.toggle('горит', наПаузе);
+  }
+  /* v=1157 · «На весь экран», «Консоль», «Сохранить черновик». */
+  var кнЭкран = кнопка('развернуть', Т('На весь экран'), function () {
+    if (!П) запустить();
+    if (П) CW.весьЭкранИгры(сцена);
+  });
+  кнЭкран.style.display = 'none';
+  ряд.appendChild(кнЭкран);
+  var кнКонсоль = кнопка('код', Т('Консоль'), function () { показатьКонсоль(консоль.style.display === 'none'); });
+  ряд.appendChild(кнКонсоль);
+  ряд.appendChild(кнопка('дискета', Т('Сохранить черновик'), function () {
+    if (черновик()) CW.сказать(Т('Черновик сохранён на этом устройстве'), 2500);
+  }));
   if (ид) ряд.appendChild(кнопка('урна', Т('Удалить игру'), удалить));
   право.appendChild(ряд);
 
@@ -159,9 +222,90 @@ CW.модаль('ugame-editor', function (данные) {
   var сцена = CW.эл('div', 'уи-поле уи-сцена');
   сцена.style.display = 'none';
   право.appendChild(сцена);
+  /* Консоль: всё, что игра пишет — console.log, print() в Python,
+     ошибки (красным, со строкой). Открывается сама при первой ошибке. */
+  var консоль = CW.эл('div', 'уи-консоль');
+  консоль.style.display = 'none';
+  var шапкаКонсоли = CW.эл('div', 'уи-консоль-шапка');
+  шапкаКонсоли.innerHTML = '<span>' + CW.безопасно(Т('Консоль')) + ' <b class="беды"></b></span>';
+  шапкаКонсоли.appendChild(мал('урна', Т('Очистить'), function () { журнал.textContent = ''; бед = 0; счётБед(); }));
+  шапкаКонсоли.appendChild(мал('крест', '', function () { показатьКонсоль(false); }));
+  консоль.appendChild(шапкаКонсоли);
   var журнал = CW.эл('pre', 'уи-журнал');
-  журнал.style.display = 'none';
-  право.appendChild(журнал);
+  консоль.appendChild(журнал);
+  право.insertBefore(консоль, сцена);   /* над игрой: ошибку видно сразу */
+  var бед = 0;
+  function счётБед() {
+    шапкаКонсоли.querySelector('.беды').textContent = бед ? Т.с('ошибок: {н}', { н: бед }) : '';
+  }
+  function показатьКонсоль(да) {
+    консоль.style.display = да ? '' : 'none';
+    кнКонсоль.classList.toggle('горит', !!да);
+  }
+  function вКонсоль(т, беда) {
+    var строка = document.createElement('div');
+    if (беда) { строка.className = 'беда'; бед++; счётБед(); показатьКонсоль(true); }
+    строка.textContent = (беда ? '✖ ' : '') + т;
+    журнал.appendChild(строка);
+    while (журнал.childNodes.length > 500) журнал.removeChild(журнал.firstChild);
+    журнал.scrollTop = журнал.scrollHeight;
+  }
+
+  /* Черновик живёт в этом браузере: localStorage, отдельно для нового
+     проекта и для каждого своего. Пишется кнопкой, сам при закрытии окна
+     и через пару секунд после правки. После публикации стирается. */
+  var ЧЕРНОВИК = 'cw_уи_черновик_' + (ид || 'новый');
+  var черновикТаймер = null;
+  function черновик(тихо) {
+    try {
+      записать();
+      if (тихо && нетронут() && !String(Ф.взять('title') || '').trim()) return false;
+      localStorage.setItem(ЧЕРНОВИК, JSON.stringify({
+        t: Date.now(), title: Ф.взять('title') || '', descr: Ф.взять('descr') || '',
+        kind: Ф.взять('kind') || 'game', icon: выбранЗнак, color: выбранЦвет,
+        files: файлы, main: главный
+      }));
+      return true;
+    } catch (е) {
+      if (!тихо) CW.сказать(Т('Черновик не поместился в память браузера: убери большие файлы'), 5000);
+      return false;
+    }
+  }
+  function черновикПотом() {
+    clearTimeout(черновикТаймер);
+    черновикТаймер = setTimeout(function () { черновик(true); }, 2500);
+  }
+  function черновикВзять() {
+    try { return JSON.parse(localStorage.getItem(ЧЕРНОВИК) || 'null'); } catch (е) { return null; }
+  }
+  function черновикСтереть() { try { localStorage.removeItem(ЧЕРНОВИК); } catch (е) {} }
+  function черновикПоставить(ч) {
+    Ф.поставить({ title: ч.title || '', descr: ч.descr || '', kind: ч.kind || 'game' });
+    var к = Ф.узлы.kind;
+    if (к) [].slice.call(к.children).forEach(function (д, и) {
+      д.classList.toggle('выбрана', ['game', 'app'][и] === (ч.kind || 'game'));
+    });
+    файлы = (ч.files || []).filter(function (ф) { return ф && ф.name; });
+    главный = ч.main || (файлы[0] && файлы[0].name) || '';
+    if (ч.icon) выбранЗнак = ч.icon;
+    if (ч.color) выбранЦвет = ч.color;
+    рисоватьЗнаки();
+    открыть(главный);
+    var строка = CW.эл('div', 'уи-черновик');
+    var когда = new Date(ч.t || Date.now());
+    строка.textContent = Т.с('Открыт черновик от {когда}', { когда: когда.toLocaleString() }) + ' · ';
+    var отбросить = document.createElement('a');
+    отбросить.href = '#';
+    отбросить.textContent = Т('Отбросить');
+    отбросить.onclick = function (е) {
+      е.preventDefault();
+      черновикСтереть();
+      М.закрыть();
+      CW.открыть('ugame-editor', ид ? { ид: ид } : {});
+    };
+    строка.appendChild(отбросить);
+    лево.insertBefore(строка, лево.firstChild.nextSibling);
+  }
 
   рисоватьЗнаки();
   М.открыть();
@@ -181,11 +325,15 @@ CW.модаль('ugame-editor', function (данные) {
         выбранЗнак = г.icon || выбранЗнак; выбранЦвет = г.color || выбранЦвет;
         рисоватьЗнаки();
         открыть(главный);
+        var ч = черновикВзять();
+        if (ч && ч.files && ч.files.length) черновикПоставить(ч);
         if (г.status === 'скрыта') {
           сказатьИтог(Т('Игра скрыта по жалобам. Поправь и сохрани: она пройдёт проверку заново.'), 'плохо');
         }
       });
     }
+    var ч = черновикВзять();
+    if (ч && ч.files && ч.files.length) { черновикПоставить(ч); return; }
     начатьС('js');
   }).catch(function (е) { сказатьИтог((е && е.message) || Т('Не открылось'), 'плохо'); });
 
@@ -268,6 +416,16 @@ CW.модаль('ugame-editor', function (данные) {
         начало.appendChild(б);
       });
     }
+    рисоватьПип();
+  }
+
+  function рисоватьПип() {
+    var питон = /\.py$/i.test(главный || '');
+    пип.style.display = питон ? '' : 'none';
+    if (!питон || document.activeElement === пипПоле) return;
+    var ф = найти('requirements.txt');
+    пипПоле.value = ф ? String(ф.text || '').split(/\r?\n/).map(function (х) { return х.replace(/#.*$/, '').trim(); })
+      .filter(Boolean).join(', ') : '';
   }
 
   function рисоватьПолосу() {
@@ -446,15 +604,16 @@ CW.модаль('ugame-editor', function (данные) {
     if (!главный) { CW.сказать(Т('Отметь главный файл звёздочкой')); return; }
     if (П) П.стоп();
     журнал.textContent = '';
-    журнал.style.display = 'none';
+    бед = 0; счётБед();
     сцена.style.display = '';
+    кнЭкран.style.display = '';
+    наПаузе = false;
+    кнПауза.innerHTML = CW.значок('пауза', 15) + '<span>' + CW.безопасно(Т('Пауза')) + '</span>';
+    кнПауза.classList.remove('горит');
+    кнПауза.style.display = кнСброс.style.display = '';
     П = CW.песочницаИгры(сцена, (найти(главный) || {}).text || '', языкГлавного(), {
       файлы: файлы, главный: главный,
-      журнал: function (т, беда) {
-        журнал.style.display = '';
-        журнал.textContent += (беда ? '✖ ' : '') + т + '\n';
-        журнал.scrollTop = журнал.scrollHeight;
-      },
+      журнал: вКонсоль,
       очки: function (n) { сказатьИтог(Т.с('Очки: {н}', { н: n }), ''); }
     });
     try { сцена.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (е) {}
@@ -508,6 +667,8 @@ CW.модаль('ugame-editor', function (данные) {
     }).then(function () {
       М.занят(false);
       CW.сказать(ид ? Т('Игра сохранена') : Т('Игра опубликована: она в «Новых»'));
+      черновикСтереть();
+      ЧЕРНОВИК = 'cw_уи_черновик_—';          /* закрытие окна не пишет заново */
       М.закрыть();
       CW.открыть('games', { вкладка: 'mine' });
     }).catch(function (е) {
