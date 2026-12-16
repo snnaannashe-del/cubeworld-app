@@ -822,6 +822,24 @@ CW.модаль('social', function (данные) {
       б.style.whiteSpace = 'pre-wrap';
       б.style.userSelect = 'text';
       коробка.appendChild(б);
+      /* v=1145 · Публичный канал проверяем напрямую: сервер спрашивает
+         Telegram, админ ли там бот, и если да — привязывает. Так видно,
+         в каком канале бот на самом деле стоит. */
+      var свои = (мои || []).map(function (м) { return м.handle; });
+      (СПИСОК.telegram || []).forEach(function (к) {
+        var имя = '';
+        try { имя = подпись('telegram', к.src).replace(/^@/, '').toLowerCase(); } catch (е) {}
+        if (!имя || к.src.indexOf('id:') === 0 || /\/\+|joinchat/i.test(к.src)) return;
+        if (!/^[a-z][a-z0-9_]{3,31}$/.test(имя) || свои.indexOf(имя) >= 0) return;
+        CW.спросить('/social/tg/bind', { способ: 'POST', тело: { channel: '@' + имя }, тихо: true })
+          .then(function () {
+            б.textContent += '\n@' + имя + ': OK';
+            CW.сказать(Т('Канал привязан'));
+            мои = null;
+            узнатьМои().then(function () { слитьМои(); });
+          })
+          .catch(function (е) { б.textContent += '\n@' + имя + ': ' + ((е && е.message) || '?'); });
+      });
     }).catch(function () {});
   }
 
