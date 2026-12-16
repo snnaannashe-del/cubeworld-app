@@ -4939,8 +4939,43 @@ select.кб-строка{ cursor:pointer; }
 .уи-цвет{ width:22px; height:22px; border-radius:50%; align-self:center; }
 .уи-знак.выбран{ border-color:var(--текст2); background:var(--поле); }
 .уи-цвет.выбран{ outline:2px solid var(--текст); outline-offset:2px; }
+/* v=1154 · редактор — проект с файлами: слева проект и список файлов,
+   справа открытый файл и запуск. На компьютере окно широкое, на
+   телефоне столбцы встают друг под друга (Анна: «моб версия такая
+   как есть»). */
+.уи-стол{ display:grid; grid-template-columns:250px 1fr; gap:16px; align-items:start; }
+.уи-лево{ min-width:0; }
+.уи-право{ min-width:0; display:flex; flex-direction:column; }
+@media (max-width:760px){ .уи-стол{ grid-template-columns:1fr; } }
+.уи-файлы-шапка{ display:flex; align-items:center; gap:6px; margin:4px 0 6px; }
+.уи-файлы-шапка b{ flex:1; font-size:0.7333rem; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--текст3); font-weight:600; }
+.уи-мал{ display:inline-flex; align-items:center; gap:5px; padding:5px 9px;
+  border-radius:999px; border:1px solid var(--край); background:var(--поле);
+  color:var(--текст2); font:inherit; font-size:0.7rem; cursor:pointer; }
+.уи-мал:hover{ color:var(--текст); border-color:var(--край2); }
+.уи-новый{ display:flex; gap:6px; margin-bottom:6px; }
+.уи-новый input{ flex:1; min-width:0; padding:7px 10px; border-radius:10px;
+  border:1px solid var(--край); background:var(--поле); color:var(--текст);
+  font:12px ui-monospace,Menlo,Consolas,monospace; }
+.уи-список{ display:flex; flex-direction:column; gap:3px; }
+.уи-файл{ display:flex; align-items:center; gap:7px; padding:7px 9px; border-radius:10px;
+  border:1px solid transparent; background:none; color:var(--текст2); cursor:pointer;
+  font:12px ui-monospace,Menlo,Consolas,monospace; text-align:left; }
+.уи-файл span{ flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.уи-файл i{ color:var(--жёлтый); display:flex; }
+.уи-файл:hover{ background:var(--поле); }
+.уи-файл.открыт{ background:var(--поле); border-color:var(--край2); color:var(--текст); }
+.уи-начало{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:10px; }
+.уи-начало:empty{ display:none; }
+.уи-начало-подпись{ width:100%; font-size:0.7rem; color:var(--текст3); }
+.уи-полоса{ display:flex; align-items:center; gap:6px; margin-bottom:6px; }
+.уи-имя-файла{ flex:1; font:600 12px ui-monospace,Menlo,Consolas,monospace; color:var(--текст); }
+.уи-картинка{ border-radius:12px; border:1px solid var(--край); background:#070812;
+  min-height:160px; display:flex; align-items:center; justify-content:center; padding:10px; }
+.уи-картинка img{ max-width:100%; max-height:46vh; image-rendering:auto; }
 .уи-код{
-  width:100%; box-sizing:border-box; min-height:220px; resize:vertical;
+  width:100%; box-sizing:border-box; min-height:220px; height:min(52vh, 520px); resize:vertical;
   font:12px/1.5 ui-monospace,Menlo,Consolas,monospace; tab-size:2;
   padding:10px; border-radius:12px; border:1px solid var(--край);
   background:#070812; color:#e5e7eb; white-space:pre; overflow:auto;

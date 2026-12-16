@@ -42,6 +42,7 @@ CW.модаль('ugame', function (данные) {
     игра = г || игра;
     М.имя(игра.title || '', '');
     П = CW.песочницаИгры(поле, игра.code || '', игра.lang || 'js', {
+      файлы: игра.files || [], главный: игра.main || '',
       очки: function (n) {
         очки = n;
         чип.querySelector('b').textContent = String(n);
