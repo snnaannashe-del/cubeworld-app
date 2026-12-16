@@ -7,7 +7,8 @@
          журнал: function (строка, беда) {},   // console.log и ошибки
          очки:   function (n) {},              // cube.score(n) из игры
          файлы:  [{name, text} | {name, b64}], // проект целиком (v=1154)
-         главный: 'index.html'
+         главный: 'index.html',
+         склад:  'игра-12'                     // своё место для cube.save (v=1183)
        });
        п.стоп();
 
@@ -24,7 +25,24 @@
    микрофон и место человека рамке не разрешены.
 
    С приложением игра говорит одним способом — postMessage, и мы
-   принимаем от неё ровно три вещи: строку журнала, ошибку и очки.
+   принимаем от неё ровно четыре вещи: строку журнала, ошибку, очки и
+   просьбу к своему складу (cube.save / cube.load, v=1183).
+
+   ── Свой склад у игры (v=1183) ────────────────────────────────────
+   Анна: «добавить приложениям сохранение, чтобы аккаунты не
+   пропадали». У рамки своего хранилища нет (адрес пустой), поэтому
+   храним за неё мы, в localStorage приложения, на этом устройстве:
+
+       await cube.save("ключ", значение)   // строка, число, список, объект
+       await cube.load("ключ")             // значение или null
+       await cube.remove("ключ")
+       await cube.keys()                   // ["ключ", ...]
+
+   У каждой игры своё отделение (по её номеру в магазине) и у каждого
+   человека своё (по его номеру): чужая игра чужого отделения не видит,
+   об отделении она вообще ничего не знает. На игру не больше 256 КБ.
+   На сервер ничего не уходит. В Python то же: from js import cube,
+   await cube.save("k", "v").
 
    ── Языки ─────────────────────────────────────────────────────────
      js      код встаёт в страницу с холстом #screen во всю рамку;
@@ -94,6 +112,16 @@
     '  o.textContent+=t+"\\n";if(o.textContent.length>20000)o.textContent=o.textContent.slice(-15000);o.scrollTop=o.scrollHeight;',
     '  if(!arguments[1])P({cw:"журнал",t:String(t).slice(0,2000)})};',
     'window.cube=window.куб={score:function(n){P({cw:"очки",n:+n||0})},print:function(t){out(t)}};',
+    /* v=1183 · склад: просьба уходит наружу с номером, ответ приходит
+       с тем же номером и будит обещание. */
+    'var SN=0,SW={};',
+    'addEventListener("message",function(e){if(e.source!==parent)return;var d=e.data||{};if(d.cw!=="склад-ответ"||!SW[d.n])return;',
+    '  var w=SW[d.n];delete SW[d.n];d.беда?w[1](new Error(d.беда)):w[0](d.v===undefined?null:d.v)});',
+    'var SK=function(op,k,v){return new Promise(function(ok,no){var n=++SN;SW[n]=[ok,no];',
+    '  try{P({cw:"склад",n:n,op:op,k:k==null?"":String(k),v:v===undefined?null:JSON.stringify(v)})}catch(x){delete SW[n];no(x)}})};',
+    'cube.save=function(k,v){return SK("save",k,v)};cube.load=function(k){return SK("load",k)};',
+    'cube.remove=function(k){return SK("remove",k)};cube.keys=function(){return SK("keys")};',
+    'window.куб.сохранить=cube.save;window.куб.взять=cube.load;window.куб.убрать=cube.remove;window.куб.ключи=cube.keys;',
     'window.__cwOut=out;',
     'window.куб.очки=window.cube.score;window.куб.печать=out;',
     'function fit(){var c=document.getElementById("screen");if(c){c.width=innerWidth;c.height=innerHeight}}',
@@ -222,6 +250,32 @@
     return док.replace('__CW_KARTA__', JSON.stringify(карта));
   }
 
+  /* ── СКЛАД ИГРЫ (v=1183) ──
+     Одна запись localStorage на игру и человека: «cw-склад:<кто>:<игра>»,
+     внутри объект {ключ: значение}. Значение приходит из рамки уже
+     строкой JSON: так в склад попадают только данные, не объекты рамки. */
+  var СКЛАД_ПРЕДЕЛ = 256 * 1024;
+  function складИгры(отделение, д) {
+    if (!отделение) throw new Error('storage is not available here');
+    var я = (CW.ясныйЯ && CW.ясныйЯ()) || {};
+    var имя = 'cw-склад:' + (я.id || я.uid || 'гость') + ':' + отделение;
+    var всё = {};
+    try { всё = JSON.parse(localStorage.getItem(имя) || '{}') || {}; } catch (е) { всё = {}; }
+    var к = String(д.k || '');
+    if (д.op === 'keys') return Object.keys(всё);
+    if (!к || к.length > 200) throw new Error('bad key');
+    if (д.op === 'load') return Object.prototype.hasOwnProperty.call(всё, к) ? JSON.parse(всё[к]) : null;
+    if (д.op === 'remove') delete всё[к];
+    else if (д.op === 'save') {
+      if (typeof д.v !== 'string') throw new Error('bad value');
+      всё[к] = д.v;
+    } else throw new Error('bad op');
+    var текст = JSON.stringify(всё);
+    if (текст.length > СКЛАД_ПРЕДЕЛ) throw new Error('storage is full (256 KB)');
+    if (текст === '{}') localStorage.removeItem(имя); else localStorage.setItem(имя, текст);
+    return true;
+  }
+
   CW.песочницаИгры = function (узел, код, язык, о) {
     о = о || {};
     var рамка = документ.createElement('iframe');
@@ -239,6 +293,11 @@
       if (д.cw === 'журнал' && о.журнал) о.журнал(String(д.t || '').slice(0, 2000), !!д.беда,
         д.строка ? { файл: String(д.файл || ''), строка: Number(д.строка) || 0 } : null);
       else if (д.cw === 'очки' && о.очки) о.очки(Number(д.n) || 0);
+      else if (д.cw === 'склад') {
+        var ответ = { cw: 'склад-ответ', n: д.n };
+        try { ответ.v = складИгры(о.склад, д); } catch (о2) { ответ.беда = String(о2 && о2.message || о2); }
+        try { рамка.contentWindow.postMessage(ответ, '*'); } catch (е2) {}
+      }
     }
     окно.addEventListener('message', слушать);
     узел.innerHTML = '';
