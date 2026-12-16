@@ -32,6 +32,14 @@
    «Приложения», «Новые» и «Мои»; плюс в шапке — «Создать проект»
    (modals/ugame-editor.js): игра или приложение, папка с файлами.
    Играют в modals/ugame.js, в песочнице shared/песочница-игр.js.
+
+   ── Арт (v=1171) ──────────────────────────────────────────────────
+   Анна: «добавили программирование — давай раздел арт как для
+   художников». Пятая вкладка «Арт» рядом с «Мои»: работы художников
+   плиткой и свои подборки — «Новые», «Популярные», «Мои», «Черновики».
+   Рисуют на холсте (modals/art-canvas.js) или загружают готовую
+   картинку, гифку, анимацию (modals/art-publish.js); смотрят работу в
+   modals/art.js — там лайк, чаевые, подарок и «Повторить».
    ═══════════════════════════════════════════════════════════════════════ */
 CW.модаль('games', function (данные) {
   'use strict';
@@ -51,7 +59,14 @@ CW.модаль('games', function (данные) {
     /* v=1153 · «Создать игру» — главное новое действие зала: свой
        магазин игр от авторов. Плюс в шапке, как в остальных окнах. */
     кнопки: [{ имя: 'создать', зн: 'плюс', подсказка: Т('Создать проект'),
-               делать: function () { М.закрыть(); CW.открыть('ugame-editor'); } }]
+               делать: function () {
+                 М.закрыть();
+                 /* v=1171 · на вкладке «Арт» плюс открывает холст;
+                    v=1174 · на «Музыке» — студию. */
+                 CW.открыть(вкладка === 'art' ? 'art-canvas'
+                          : вкладка === 'music' ? 'music-studio' : 'ugame-editor',
+                            вкладка === 'music' ? { новый: true } : undefined);
+               } }]
   });
 
   /* ── ВКЛАДКИ ──
@@ -64,11 +79,20 @@ CW.модаль('games', function (данные) {
     { к: 'apps',  имя: Т('Приложения') },
     { к: 'new',   имя: Т('Новые') },
     { к: 'mine',  имя: Т('Мои') },
-    /* v=1169 · Анна: «создать как минус или песню». Студия и треки. */
+    { к: 'art',   имя: Т('Арт') },
+    /* v=1174 · Анна: «создать как минус или песню». Студия и треки. */
     { к: 'music', имя: Т('Музыка') }
   ];
-  var вкладка = ({ store: 1, apps: 1, new: 1, mine: 1, music: 1 })[данные.вкладка] ? данные.вкладка : 'store';
+  var вкладка = ({ store: 1, apps: 1, new: 1, mine: 1, art: 1, music: 1 })[данные.вкладка] ? данные.вкладка : 'store';
   var музВкладка = 'all';
+  /* v=1171 · подборка внутри «Арта». */
+  var ПОДБОРКИ = [
+    { к: 'new',     имя: Т('Новые') },
+    { к: 'popular', имя: Т('Популярные') },
+    { к: 'mine',    имя: Т('Мои') },
+    { к: 'drafts',  имя: Т('Черновики') }
+  ];
+  var подборка = ({ new: 1, popular: 1, mine: 1, drafts: 1 })[данные.подборка] ? данные.подборка : 'new';
 
   var шапкаВкладок = document.createElement('div');
   шапкаВкладок.className = 'ок-фишки зи-вкладки';
@@ -106,10 +130,16 @@ CW.модаль('games', function (данные) {
       б.onclick = function () { вкладка = в.к; рисоватьВкладки(); показать(); };
       шапкаВкладок.appendChild(б);
     });
+    if (М.кнопки && М.кнопки['создать']) {
+      М.кнопки['создать'].title = вкладка === 'art' ? Т('Нарисовать')
+                                : вкладка === 'music' ? Т('Создать трек') : Т('Создать проект');
+    }
   }
 
   function показать() {
     сетка.innerHTML = '';
+    сетка.classList.toggle('арт-сетка', вкладка === 'art');
+    if (вкладка === 'art') { показатьАрт(); return; }
     if (вкладка === 'music') { показатьМузыку(); return; }
     if (вкладка === 'store') {
       CW.игрыСписок().forEach(function (и) {
@@ -153,7 +183,7 @@ CW.модаль('games', function (данные) {
     });
   }
 
-  /* ── МУЗЫКА (v=1169) ──
+  /* ── МУЗЫКА (v=1174) ──
      Минусы и песни авторов. Первая карточка — студия; дальше треки с
      сервера (/utracks). Чаевые и подарок — те же монета и салют, что у
      игр: чаевые автору целиком, подарок 50/50. */
@@ -198,6 +228,155 @@ CW.модаль('games', function (данные) {
       if (вкладка !== 'music' || была !== музВкладка) return;
       ждём.textContent = Т('Треки не загрузились');
     });
+  }
+
+  /* ── АРТ (v=1171) ───────────────────────────────────────────────── */
+  function показатьАрт() {
+    var ряд = document.createElement('div');
+    ряд.className = 'ок-фишки арт-подборки';
+    ПОДБОРКИ.forEach(function (п) {
+      var б = document.createElement('button');
+      б.type = 'button';
+      б.className = 'ок-фишка' + (п.к === подборка ? ' выбрана' : '');
+      б.textContent = п.имя;
+      б.onclick = function () { подборка = п.к; показать(); };
+      ряд.appendChild(б);
+    });
+    сетка.appendChild(ряд);
+    /* «Нарисовать» и «Загрузить» — одной строкой над работами, каждая
+       в половину ширины (v=1173, Анна: «кнопки по ширине 2, а потом
+       внизу уже картины»). Художник пришёл сюда в первую очередь что-то
+       выложить, а работы ниже идут ровной сеткой. */
+    var действия = document.createElement('div');
+    действия.className = 'арт-действия';
+    [['кисть', '#f472b6', Т('Нарисовать'), Т('холст, кисти, слои'),
+      function () { М.закрыть(); CW.открыть('art-canvas'); }],
+     ['картинка', '#38bdf8', Т('Загрузить'), Т('картинка, GIF, анимация'), загрузитьАрт]
+    ].forEach(function (д) {
+      var б = document.createElement('button');
+      б.type = 'button';
+      б.className = 'арт-большая';
+      б.innerHTML = '<span class="арт-большая-знак" style="color:' + д[1] + '">' + CW.значок(д[0], 22) + '</span>'
+        + '<span class="арт-большая-текст"><b>' + CW.безопасно(д[2]) + '</b><span>'
+        + CW.безопасно(д[3]) + '</span></span>';
+      б.onclick = д[4];
+      действия.appendChild(б);
+    });
+    сетка.appendChild(действия);
+    var ждём = document.createElement('div');
+    ждём.className = 'зи-ждём';
+    ждём.textContent = Т('Загружаю работы…');
+    сетка.appendChild(ждём);
+    var была = подборка;
+    var списокЕдет = CW.нужен('shared/арт.js').then(function () {
+      if (подборка === 'drafts') return CW.арт.черновики.список();
+      return CW.спросить('/art?tab=' + подборка).then(function (о) { return (о && о.items) || []; });
+    });
+    списокЕдет.then(function (все) {
+      if (была !== подборка || вкладка !== 'art') return;
+      if (ждём.parentNode) ждём.parentNode.removeChild(ждём);
+      if (!все.length) {
+        var пусто = document.createElement('div');
+        пусто.className = 'зи-ждём';
+        пусто.textContent = подборка === 'drafts' ? Т('Черновиков пока нет')
+                          : (подборка === 'mine' ? Т('Своих работ пока нет') : Т('Работ пока нет'));
+        сетка.appendChild(пусто);
+      }
+      все.forEach(function (р) {
+        сетка.appendChild(подборка === 'drafts' ? плиткаЧерновика(р) : плиткаРаботы(р));
+      });
+    }).catch(function () {
+      if (была !== подборка) return;
+      ждём.textContent = подборка === 'drafts' ? Т('Черновики не открылись') : Т('Работы не загрузились');
+    });
+  }
+
+  function плитка(картинка, имя, под) {
+    var к = document.createElement('div');
+    к.className = 'арт-плитка';
+    к.setAttribute('role', 'button');
+    к.tabIndex = 0;
+    к.innerHTML = '<span class="арт-картинка"><img alt="" loading="lazy" src="' + CW.безопасно(картинка) + '"></span>'
+      + '<span class="зи-имя">' + CW.безопасно(имя) + '</span>'
+      + '<span class="зи-рек">' + CW.безопасно(под) + '</span>';
+    return к;
+  }
+
+  function плиткаРаботы(р) {
+    var под = подборка === 'mine'
+      ? (р.status === 'скрыта' ? Т('скрыта по жалобам') : '♥ ' + (р.likes || 0))
+      : ((р.author && р.author.name) || Т('автор')) + ' · ♥ ' + (р.likes || 0);
+    var к = плитка(CW.файл(р.image), р.title, под);
+    function открыть() { М.закрыть(); CW.открыть('art', { ид: р.id, работа: р }); }
+    к.onclick = открыть;
+    к.onkeydown = function (е) { if (е.key === 'Enter' || е.key === ' ') { е.preventDefault(); открыть(); } };
+    if (!р.mine) {
+      var ряд = document.createElement('span');
+      ряд.className = 'зи-деньги';
+      [['tip', 'монета', Т('Чаевые')], ['gift', 'салют', Т('Подарок')]].forEach(function (в) {
+        var б = document.createElement('button');
+        б.type = 'button';
+        б.className = 'зи-дар';
+        б.title = в[2];
+        б.setAttribute('aria-label', в[2]);
+        б.innerHTML = CW.значок(в[1], 14);
+        б.onclick = function (е) {
+          е.stopPropagation();
+          CW.открыть('ugame-money', { ид: р.id, путь: '/art/' + р.id, вид: в[0], имя: р.title });
+        };
+        ряд.appendChild(б);
+      });
+      к.appendChild(ряд);
+    }
+    return к;
+  }
+
+  function плиткаЧерновика(ч) {
+    var к = плитка(ч.превью || '', ч.имя || Т('Без названия'), '');
+    var когда = к.querySelector('.зи-рек');
+    try { когда.textContent = new Date(ч.t).toLocaleString(CW.язык ? CW.язык() : undefined,
+      { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (е) {}
+    function открыть() { М.закрыть(); CW.открыть('art-canvas', { черновик: ч.ид }); }
+    к.onclick = открыть;
+    к.onkeydown = function (е) { if (е.key === 'Enter' || е.key === ' ') { е.preventDefault(); открыть(); } };
+    var урна = document.createElement('button');
+    урна.type = 'button';
+    урна.className = 'арт-урна';
+    урна.title = Т('Удалить черновик');
+    урна.setAttribute('aria-label', Т('Удалить черновик'));
+    урна.innerHTML = CW.значок('урна', 13);
+    урна.onclick = function (е) {
+      е.stopPropagation();
+      CW.арт.черновики.убрать(ч.ид).then(показать).catch(function () {});
+    };
+    к.appendChild(урна);
+    return к;
+  }
+
+  function загрузитьАрт() {
+    var в = document.createElement('input');
+    в.type = 'file';
+    в.accept = 'image/png,image/jpeg,image/webp,image/gif';
+    в.onchange = function () {
+      var ф = в.files && в.files[0];
+      if (!ф) return;
+      if (!/^image\/(png|jpeg|webp|gif)$/.test(ф.type || '')) { CW.сказать(Т('Подходят PNG, JPG, WebP и GIF')); return; }
+      if (ф.size > 25 * 1024 * 1024) { CW.сказать(Т('Файл больше 25 МБ')); return; }
+      var адрес = URL.createObjectURL(ф);
+      var и = new Image();
+      и.onload = function () {
+        var ш = и.naturalWidth, вс = и.naturalHeight;
+        URL.revokeObjectURL(адрес);
+        CW.нужен('shared/арт.js').then(function () { return CW.арт.вид(ф); }).then(function (вид) {
+          М.закрыть();
+          CW.открыть('art-publish', { файл: ф, вид: вид, w: ш, h: вс,
+                                      имя: String(ф.name || '').replace(/\.[^.]+$/, '').slice(0, 60) });
+        });
+      };
+      и.onerror = function () { URL.revokeObjectURL(адрес); CW.сказать(Т('Картинка не открылась')); };
+      и.src = адрес;
+    };
+    в.click();
   }
 
   function состояние(г) {
