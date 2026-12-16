@@ -3966,4 +3966,5 @@ CW.словарь('tr', {
   "От точки до точки: по дорогам или по прямой": "Noktadan noktaya: yoldan ya da düz çizgiyle",
   "Поиск сейчас не отвечает": "Arama şu an yanıt vermiyor",
   "Ты здесь": "Buradasın",
+  "{файл}, строка {н}": "{файл}, satır {н}",
 });

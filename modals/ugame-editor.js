@@ -165,7 +165,36 @@ CW.модаль('ugame-editor', function (данные) {
   полоса.appendChild(кнУбрать);
   право.appendChild(полоса);
 
+  /* v=1164 · Анна: «нигде не вижу номера строки». Редактор — три слоя:
+     слева столбик номеров, под текстом — раскрашенная копия кода, сверху
+     — само поле ввода с прозрачными буквами (курсор и выделение свои).
+     Все три листаются вместе. */
+  var редактор = CW.эл('div', 'уи-редактор');
+  var номера = CW.эл('pre', 'уи-номера');
+  var подсветка = CW.эл('pre', 'уи-подсветка');
   var код = CW.эл('textarea', 'уи-код');
+  редактор.appendChild(номера);
+  редактор.appendChild(подсветка);
+  редактор.appendChild(код);
+  код.setAttribute('wrap', 'off');
+  код.addEventListener('scroll', листать, { passive: true });
+  function листать() {
+    подсветка.scrollTop = код.scrollTop; подсветка.scrollLeft = код.scrollLeft;
+    номера.scrollTop = код.scrollTop;
+  }
+  var строкБыло = 0;
+  function перерисоватьКод() {
+    var т = код.value;
+    var н = т.split('\n').length;
+    if (н !== строкБыло) {
+      var а = [];
+      for (var и = 1; и <= н; и++) а.push(и);
+      номера.textContent = а.join('\n') + '\n ';
+      строкБыло = н;
+    }
+    подсветка.innerHTML = CW.раскраситьКод ? CW.раскраситьКод(т, открыт) + '\n ' : CW.безопасно(т) + '\n ';
+    листать();
+  }
   код.spellcheck = false;
   код.setAttribute('autocapitalize', 'off');
   код.setAttribute('autocomplete', 'off');
@@ -176,9 +205,10 @@ CW.модаль('ugame-editor', function (данные) {
     код.value = код.value.slice(0, н) + '  ' + код.value.slice(к);
     код.selectionStart = код.selectionEnd = н + 2;
     записать();
+    перерисоватьКод();
   };
-  код.oninput = function () { записать(); черновикПотом(); };
-  право.appendChild(код);
+  код.oninput = function () { записать(); перерисоватьКод(); черновикПотом(); };
+  право.appendChild(редактор);
 
   var картинка = CW.эл('div', 'уи-картинка');
   картинка.style.display = 'none';
@@ -291,10 +321,24 @@ CW.модаль('ugame-editor', function (данные) {
     консоль.style.display = да ? '' : 'none';
     кнКонсоль.classList.toggle('горит', !!да);
   }
-  function вКонсоль(т, беда) {
+  /* Ошибка с местом — ссылка: нажал, и редактор открыл файл на этой
+     строке. У Python место берём из трассировки: File "<exec>", line N. */
+  function вКонсоль(т, беда, место) {
     var строка = document.createElement('div');
     if (беда) { строка.className = 'беда'; бед++; счётБед(); показатьКонсоль(true); }
+    if (!место && беда) {
+      var все = String(т).match(/File "<exec>", line (\d+)/g);
+      if (все) место = { файл: главный, строка: Number(/(\d+)$/.exec(все[все.length - 1])[1]) };
+    }
     строка.textContent = (беда ? '✖ ' : '') + т;
+    if (место && место.строка) {
+      var куда = document.createElement('a');
+      куда.href = '#';
+      куда.className = 'уи-где';
+      куда.textContent = ' ' + Т.с('{файл}, строка {н}', { файл: место.файл || главный, н: место.строка });
+      куда.onclick = function (е) { е.preventDefault(); кСтроке(место.файл || главный, место.строка); };
+      строка.appendChild(куда);
+    }
     журнал.appendChild(строка);
     while (журнал.childNodes.length > 500) журнал.removeChild(журнал.firstChild);
     журнал.scrollTop = журнал.scrollHeight;
@@ -419,7 +463,7 @@ CW.модаль('ugame-editor', function (данные) {
     открыт = имя;
     var ф = найти(имя);
     if (ф && ф.b64 != null) {
-      код.style.display = 'none';
+      редактор.style.display = 'none';
       картинка.style.display = '';
       var тип = CW.типФайлаИгры ? CW.типФайлаИгры(имя) : '';
       var адрес = 'data:' + тип + ';base64,' + ф.b64;
@@ -429,11 +473,25 @@ CW.модаль('ugame-editor', function (данные) {
     } else {
       картинка.style.display = 'none';
       картинка.innerHTML = '';
-      код.style.display = '';
+      редактор.style.display = '';
       код.value = ф ? (ф.text || '') : '';
+      код.scrollTop = 0; код.scrollLeft = 0;
+      перерисоватьКод();
     }
     рисоватьСписок();
     рисоватьПолосу();
+  }
+
+  function кСтроке(имя, н) {
+    if (найти(имя) && имя !== открыт) открыть(имя);
+    var т = код.value, нач = 0;
+    for (var и = 1; и < н; и++) { var п = т.indexOf('\n', нач); if (п < 0) break; нач = п + 1; }
+    var кон = т.indexOf('\n', нач); if (кон < 0) кон = т.length;
+    try { код.focus(); код.setSelectionRange(нач, кон); } catch (е) {}
+    var высота = parseFloat(getComputedStyle(код).lineHeight) || 18;
+    код.scrollTop = Math.max(0, (н - 3) * высота);
+    листать();
+    try { редактор.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (е) {}
   }
 
   function записать() {

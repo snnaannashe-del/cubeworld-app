@@ -3966,4 +3966,5 @@ CW.словарь('fi', {
   "От точки до точки: по дорогам или по прямой": "Pisteestä pisteeseen: teitä pitkin tai suoraan",
   "Поиск сейчас не отвечает": "Haku ei vastaa juuri nyt",
   "Ты здесь": "Olet tässä",
+  "{файл}, строка {н}": "{файл}, rivi {н}",
 });

@@ -3966,4 +3966,5 @@ CW.словарь('nl', {
   "От точки до точки: по дорогам или по прямой": "Van punt naar punt: over de weg of in een rechte lijn",
   "Поиск сейчас не отвечает": "Zoeken reageert nu niet",
   "Ты здесь": "Je bent hier",
+  "{файл}, строка {н}": "{файл}, regel {н}",
 });

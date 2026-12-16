@@ -4973,7 +4973,7 @@ select.кб-строка{ cursor:pointer; }
 .уи-пип input{ width:100%; box-sizing:border-box; padding:7px 10px; border-radius:10px;
   border:1px solid var(--край); background:var(--поле); color:var(--текст);
   font:12px ui-monospace,Menlo,Consolas,monospace; }
-.уи-пип-намёк{ font-size:0.6667rem; color:var(--текст3); margin:4px 0 8px; line-height:1.35; }
+.уи-пип-намёк{ font-size:0.6667rem; color:var(--текст3); margin:8px 0 12px; line-height:1.45; }
 .уи-черновик{ font-size:0.6667rem; color:var(--текст3); margin:-4px 0 8px; }
 .уи-низ{ padding:10px 12px 14px; display:flex; flex-direction:column; gap:8px; }
 .уи-автор{ font-size:0.7333rem; color:var(--текст3); }
@@ -5026,7 +5026,7 @@ select.кб-строка{ cursor:pointer; }
 .уи-новый input{ flex:1; min-width:0; padding:7px 10px; border-radius:10px;
   border:1px solid var(--край); background:var(--поле); color:var(--текст);
   font:12px ui-monospace,Menlo,Consolas,monospace; }
-.уи-список{ display:flex; flex-direction:column; gap:3px; }
+.уи-список{ display:flex; flex-direction:column; gap:6px; }
 .уи-файл{ display:flex; align-items:center; gap:7px; padding:7px 9px; border-radius:10px;
   border:1px solid transparent; background:none; color:var(--текст2); cursor:pointer;
   font:12px ui-monospace,Menlo,Consolas,monospace; text-align:left; }
@@ -5034,20 +5034,48 @@ select.кб-строка{ cursor:pointer; }
 .уи-файл i{ color:var(--жёлтый); display:flex; }
 .уи-файл:hover{ background:var(--поле); }
 .уи-файл.открыт{ background:var(--поле); border-color:var(--край2); color:var(--текст); }
-.уи-начало{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:10px; }
+/* v=1164 · Анна: «пораздвигай немного, а то очень наляписто». */
+.уи-начало{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:16px; }
 .уи-начало:empty{ display:none; }
-.уи-начало-подпись{ width:100%; font-size:0.7rem; color:var(--текст3); }
+.уи-начало-подпись{ width:100%; font-size:0.7rem; color:var(--текст3); margin-bottom:2px; }
+.уи-пип{ margin-top:18px; }
+.уи-пип .уи-начало-подпись{ margin-bottom:8px; }
 .уи-полоса{ display:flex; align-items:center; gap:6px; margin-bottom:6px; }
 .уи-имя-файла{ flex:1; font:600 12px ui-monospace,Menlo,Consolas,monospace; color:var(--текст); }
 .уи-картинка{ border-radius:12px; border:1px solid var(--край); background:#070812;
   min-height:160px; display:flex; align-items:center; justify-content:center; padding:10px; }
 .уи-картинка img{ max-width:100%; max-height:46vh; image-rendering:auto; }
-.уи-код{
-  width:100%; box-sizing:border-box; min-height:220px; height:min(52vh, 520px); resize:vertical;
-  font:12px/1.5 ui-monospace,Menlo,Consolas,monospace; tab-size:2;
-  padding:10px; border-radius:12px; border:1px solid var(--край);
-  background:#070812; color:#e5e7eb; white-space:pre; overflow:auto;
+/* v=1164 · редактор кода в три слоя: номера строк, раскрашенная копия
+   и поле ввода с прозрачными буквами поверх. Шрифт, размер, высота
+   строки и отступы у всех слоёв одни — иначе буквы разъедутся. */
+.уи-редактор{
+  position:relative; min-height:220px; height:min(52vh, 520px); resize:vertical; overflow:hidden;
+  border-radius:12px; border:1px solid var(--край); background:#070812;
+  --кс-шрифт:12px/1.5 ui-monospace,Menlo,Consolas,monospace; --кс-номера:38px;
 }
+.уи-номера, .уи-подсветка, .уи-код{
+  margin:0; font:var(--кс-шрифт); tab-size:2; -moz-tab-size:2; white-space:pre;
+  letter-spacing:0; word-spacing:0; box-sizing:border-box;
+}
+.уи-номера{ position:absolute; left:0; top:0; bottom:0; width:var(--кс-номера); overflow:hidden;
+  padding:10px 8px 10px 0; text-align:right; color:#4b5563; user-select:none; pointer-events:none;
+  border-right:1px solid rgba(255,255,255,.06); background:rgba(255,255,255,.02); }
+.уи-подсветка{ position:absolute; left:var(--кс-номера); right:0; top:0; bottom:0; overflow:hidden;
+  padding:10px; color:#e5e7eb; pointer-events:none; }
+.уи-код{
+  position:absolute; left:var(--кс-номера); top:0; width:calc(100% - var(--кс-номера)); height:100%;
+  padding:10px; border:0; border-radius:0 12px 12px 0; resize:none; overflow:auto; outline:none;
+  background:transparent; color:transparent; -webkit-text-fill-color:transparent; caret-color:#e5e7eb;
+}
+.уи-код::selection{ background:rgba(96,165,250,.35); -webkit-text-fill-color:transparent; }
+.кс-ком{ color:#6b7280; font-style:italic; }
+.кс-стр{ color:#86efac; }
+.кс-чис{ color:#fbbf24; }
+.кс-сл{ color:#c4b5fd; }
+.кс-фн{ color:#7dd3fc; }
+.кс-тег{ color:#f472b6; }
+.кс-атр{ color:#fdba74; }
+.уи-где{ color:#93c5fd; text-decoration:underline; cursor:pointer; }
 .уи-действия{ justify-content:flex-start; margin-top:10px; }
 /* v=1162 · один пульт редактора: плашка, в ней клетки «значок + подпись».
    На телефоне клетки делят ширину поровну и переносятся вторым рядом
