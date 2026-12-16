@@ -5,7 +5,9 @@
 
        var п = CW.песочницаИгры(узел, код, 'js' | 'python' | 'html', {
          журнал: function (строка, беда) {},   // console.log и ошибки
-         очки:   function (n) {}               // cube.score(n) из игры
+         очки:   function (n) {},              // cube.score(n) из игры
+         файлы:  [{name, text} | {name, b64}], // проект целиком (v=1154)
+         главный: 'index.html'
        });
        п.стоп();
 
@@ -39,9 +41,35 @@
   CW.питонВерсия = '3.14';
 
   var ПРАВИЛА = "default-src 'none'; "
-    + "script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; "
-    + "connect-src https://cdn.jsdelivr.net; img-src data: blob:; media-src data: blob:; "
-    + "style-src 'unsafe-inline'; font-src data:; worker-src blob:";
+    + "script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' data: blob: https://cdn.jsdelivr.net; "
+    + "connect-src https://cdn.jsdelivr.net data: blob:; img-src data: blob:; media-src data: blob:; "
+    + "style-src 'unsafe-inline' data:; font-src data:; worker-src blob:";
+
+  /* ── ФАЙЛЫ ПРОЕКТА (v=1154) ──
+     Игра бывает папкой: index.html, game.js, hero.png, level.txt. Сети в
+     рамке нет, поэтому файлы едут внутрь готовыми адресами data:, а не
+     ссылками на сервер. В HTML ссылки на свои файлы (src="game.js",
+     href="style.css") подменяем на эти адреса; в JS и Python файлы
+     доступны через cube.file(имя) и cube.text(имя); Python ещё и видит
+     их на своём диске: open("level.txt"), import helpers. */
+  var ТИПЫ = { js: 'text/javascript', mjs: 'text/javascript', css: 'text/css',
+    html: 'text/html', htm: 'text/html', svg: 'image/svg+xml', json: 'application/json',
+    txt: 'text/plain', md: 'text/plain', csv: 'text/csv', py: 'text/plain',
+    png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif',
+    webp: 'image/webp', mp3: 'audio/mpeg', wav: 'audio/wav', ogg: 'audio/ogg' };
+  function расш(имя) { var м = /\.([^.]+)$/.exec(String(имя || '')); return м ? м[1].toLowerCase() : ''; }
+  function вБазу64(текст) {
+    var б = new TextEncoder().encode(String(текст || '')), с = '';
+    for (var и = 0; и < б.length; и += 0x8000) с += String.fromCharCode.apply(null, б.subarray(и, и + 0x8000));
+    return btoa(с);
+  }
+  function адресФайла(ф) {
+    var тип = ТИПЫ[расш(ф.name)] || 'application/octet-stream';
+    if (ф.b64 != null) return 'data:' + тип + ';base64,' + ф.b64;
+    return 'data:' + тип + ';charset=utf-8;base64,' + вБазу64(ф.text);
+  }
+  CW.типФайлаИгры = function (имя) { return ТИПЫ[расш(имя)] || ''; };
+  function экран(имя) { return String(имя).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
   /* Помощник внутри рамки: журнал наружу, очки наружу, холст по рамке. */
   var ПОМОЩНИК = [
@@ -71,22 +99,43 @@
     + 'padding:6px 9px;font:12px ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;'
     + 'background:rgba(0,0,0,.6)}#out:empty{display:none}';
 
-  function голова() {
+  function голова(файлы) {
+    var адреса = {}, тексты = {};
+    (файлы || []).forEach(function (ф) {
+      адреса[ф.name] = адресФайла(ф);
+      if (ф.text != null) тексты[ф.name] = ф.text;
+    });
+    var свёрток = JSON.stringify({ a: адреса, t: тексты }).replace(/</g, '\\u003c');
     return '<meta charset="utf-8">'
       + '<meta http-equiv="Content-Security-Policy" content="' + ПРАВИЛА + '">'
       + '<meta name="viewport" content="width=device-width,initial-scale=1">'
-      + '<script>' + ПОМОЩНИК + '<\/script>';
+      + '<script>' + ПОМОЩНИК
+      + '\nwindow.__cwFiles=' + свёрток + ';'
+      + 'cube.file=куб.файл=function(n){return __cwFiles.a[n]||""};'
+      + 'cube.text=куб.текст=function(n){return __cwFiles.t[n]==null?"":__cwFiles.t[n]};'
+      + 'cube.files=куб.файлы=function(){return Object.keys(__cwFiles.a)};'
+      + '<\/script>';
+  }
+
+  /* Ссылки HTML на свои файлы — на готовые адреса data:. */
+  function подменитьСсылки(html, файлы) {
+    (файлы || []).forEach(function (ф) {
+      var ш = new RegExp('((?:src|href|poster|data)\\s*=\\s*)(["\'])(?:\\./)?' + экран(ф.name) + '\\2', 'gi');
+      html = html.replace(ш, function (всё, перед, к) { return перед + к + адресФайла(ф) + к; });
+    });
+    return html;
   }
 
   /* Код автора внутри <script>: «</script» закрыл бы тег раньше времени. */
   function вСкрипт(код) { return String(код || '').replace(/<\/(script)/gi, '<\\/$1'); }
 
-  function страница(код, язык) {
+  function страница(код, язык, файлы, главный) {
+    файлы = файлы || [];
     if (язык === 'html') {
-      var свой = String(код || '');
+      var свой = подменитьСсылки(String(код || ''), файлы.filter(function (ф) { return ф.name !== главный; }));
       var м = /<head[^>]*>/i.exec(свой);
-      if (м) return свой.slice(0, м.index + м[0].length) + голова() + свой.slice(м.index + м[0].length);
-      return '<!doctype html><html><head>' + голова() + '</head><body>' + свой + '</body></html>';
+      if (м) return свой.slice(0, м.index + м[0].length) + голова(файлы) + свой.slice(м.index + м[0].length);
+      return '<!doctype html><html><head>' + голова(файлы) + '</head><body>' + свой + '</body></html>';
     }
     var тело;
     if (язык === 'python') {
@@ -97,14 +146,26 @@
         + 's.onload=async function(){try{'
         + 'var py=await loadPyodide({stdout:function(t){cube.print(t)},stderr:function(t){cube.print(t);console.error(t)}});'
         + 'document.getElementById("out").textContent="";'
+        /* Файлы проекта — на диск Python: open() и import работают. */
+        + 'for(var n in __cwFiles.t){py.FS.writeFile(n,__cwFiles.t[n])}'
+        + 'for(var n in __cwFiles.a){if(__cwFiles.t[n]==null){var b=atob(__cwFiles.a[n].split(",")[1]),u=new Uint8Array(b.length);'
+        + 'for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);py.FS.writeFile(n,u)}}'
         + 'await py.runPythonAsync(' + строка + ');'
         + '}catch(e){cube.print(String(e&&e.message||e));console.error(String(e&&e.message||e))}};'
         + 's.onerror=function(){cube.print("Python не загрузился: проверь связь");console.error("Python не загрузился")};'
         + 'document.head.appendChild(s);})();<\/script>';
     } else {
-      тело = '<script>window.__cwFit();\n' + вСкрипт(код) + '\n<\/script>';
+      /* Остальные .js проекта — по порядку перед главным: так в них
+         можно держать уровни, рисовалки и помощников. */
+      тело = '<script>window.__cwFit();<\/script>';
+      файлы.forEach(function (ф) {
+        if (ф.name !== главный && /\.m?js$/i.test(ф.name) && ф.text != null) {
+          тело += '<script>' + вСкрипт(ф.text) + '\n<\/script>';
+        }
+      });
+      тело += '<script>' + вСкрипт(код) + '\n<\/script>';
     }
-    return '<!doctype html><html><head>' + голова() + '<style>' + ВИД + '</style></head>'
+    return '<!doctype html><html><head>' + голова(файлы) + '<style>' + ВИД + '</style></head>'
       + '<body><canvas id="screen"></canvas><pre id="out"></pre>' + тело + '</body></html>';
   }
 
@@ -117,7 +178,7 @@
       + "display-capture 'none'; payment 'none'; usb 'none'; clipboard-read 'none'");
     рамка.setAttribute('referrerpolicy', 'no-referrer');
     рамка.setAttribute('title', Т('Игра'));
-    рамка.srcdoc = страница(код, язык);
+    рамка.srcdoc = страница(код, язык, о.файлы, о.главный);
 
     function слушать(е) {
       if (е.source !== рамка.contentWindow) return;   /* только наша рамка */
