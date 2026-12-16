@@ -3903,4 +3903,7 @@ CW.словарь('tr', {
   "Не удалось открыть картинку": "Görsel açılamadı",
   "Своя картинка": "Kendi görselin",
   "Картинка проекта больше 100 КБ или не PNG, JPG, WebP": "Proje görseli 100 KB'tan büyük veya PNG, JPG, WebP değil",
+  /* v=1156 · смайлы у любого поля */
+  "Не влезает: поле уже почти полное": "Sığmıyor: alan neredeyse dolu",
+  "Смайлы не приехали: обнови страницу": "Emojiler yüklenmedi: sayfayı yenile",
 });

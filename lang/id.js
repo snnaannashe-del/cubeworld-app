@@ -3903,4 +3903,7 @@ CW.словарь('id', {
   "Не удалось открыть картинку": "Gambar tidak bisa dibuka",
   "Своя картинка": "Gambarmu sendiri",
   "Картинка проекта больше 100 КБ или не PNG, JPG, WebP": "Gambar proyek lebih dari 100 KB atau bukan PNG, JPG, WebP",
+  /* v=1156 · смайлы у любого поля */
+  "Не влезает: поле уже почти полное": "Tidak muat: kolom hampir penuh",
+  "Смайлы не приехали: обнови страницу": "Emoji tidak termuat: muat ulang halaman",
 });

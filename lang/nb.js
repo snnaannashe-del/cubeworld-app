@@ -3903,4 +3903,7 @@ CW.словарь('nb', {
   "Не удалось открыть картинку": "Kunne ikke åpne bildet",
   "Своя картинка": "Eget bilde",
   "Картинка проекта больше 100 КБ или не PNG, JPG, WebP": "Prosjektbildet er over 100 KB eller ikke PNG, JPG, WebP",
+  /* v=1156 · смайлы у любого поля */
+  "Не влезает: поле уже почти полное": "Får ikke plass: feltet er nesten fullt",
+  "Смайлы не приехали: обнови страницу": "Emoji ble ikke lastet: last inn siden på nytt",
 });

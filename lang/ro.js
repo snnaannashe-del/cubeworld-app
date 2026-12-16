@@ -3903,4 +3903,7 @@ CW.словарь('ro', {
   "Не удалось открыть картинку": "Imaginea nu s-a putut deschide",
   "Своя картинка": "Imagine proprie",
   "Картинка проекта больше 100 КБ или не PNG, JPG, WebP": "Imaginea proiectului depășește 100 KB sau nu e PNG, JPG, WebP",
+  /* v=1156 · смайлы у любого поля */
+  "Не влезает: поле уже почти полное": "Nu încape: câmpul e aproape plin",
+  "Смайлы не приехали: обнови страницу": "Emoji nu s-au încărcat: reîncarcă pagina",
 });

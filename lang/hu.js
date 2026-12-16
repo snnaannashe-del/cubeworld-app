@@ -3903,4 +3903,7 @@ CW.словарь('hu', {
   "Не удалось открыть картинку": "Nem sikerült megnyitni a képet",
   "Своя картинка": "Saját kép",
   "Картинка проекта больше 100 КБ или не PNG, JPG, WebP": "A projekt képe 100 KB-nál nagyobb vagy nem PNG, JPG, WebP",
+  /* v=1156 · смайлы у любого поля */
+  "Не влезает: поле уже почти полное": "Nem fér el: a mező majdnem tele van",
+  "Смайлы не приехали: обнови страницу": "Az emojik nem töltődtek be: frissítsd az oldalt",
 });

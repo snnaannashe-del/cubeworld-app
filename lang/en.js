@@ -4019,4 +4019,7 @@ CW.словарь('en', {
   "Не удалось открыть картинку": "Couldn't open the image",
   "Своя картинка": "Your own picture",
   "Картинка проекта больше 100 КБ или не PNG, JPG, WebP": "Project picture is over 100 KB or not PNG, JPG, WebP",
+  /* v=1156 · смайлы у любого поля */
+  "Не влезает: поле уже почти полное": "Doesn't fit: the field is almost full",
+  "Смайлы не приехали: обнови страницу": "Emoji didn't load: refresh the page",
 });
