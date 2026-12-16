@@ -2765,6 +2765,62 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
 .смайлы-пусто{ grid-column:1/-1; padding:26px 10px; text-align:center;
   color:var(--текст3); font-size:0.8333rem; }
 
+/* ── v=1144 · ВКЛАДКИ ЭМОДЗИ · GIF · СТИКЕРЫ · МЕМЫ · АВАТАРЫ ──
+   Шапка панели: ряд вкладок-пилюль и поиск под ним (shared/медиатека.js).
+   Тела вкладок стоят друг под другом, видно одно. */
+.смайлы-панель:has(.мт-шапка){ max-height:min(380px, 55vh); }
+.мт-шапка{ flex:0 0 auto; padding:8px 10px 6px; border-bottom:1px solid var(--край); }
+.мт-вкладки{
+  display:flex; gap:6px; overflow-x:auto; overflow-y:hidden;
+  scrollbar-width:none; padding-bottom:6px;
+}
+.мт-вкладки::-webkit-scrollbar{ display:none; }
+.мт-вкладка{
+  flex:0 0 auto; padding:5px 13px; border-radius:999px; cursor:pointer;
+  border:none; background:var(--поле); color:var(--текст2);
+  font:inherit; font-size:0.8667rem; font-weight:600; line-height:1.2;
+}
+.мт-вкладка:hover{ color:var(--текст); }
+.мт-вкладка.тут{ background:rgba(0,153,255,.18); color:var(--синий); }
+.мт-поиск{
+  width:100%; box-sizing:border-box; padding:7px 12px; border-radius:10px;
+  border:1px solid var(--край); background:var(--поле); color:var(--текст);
+  font:inherit; font-size:0.9rem; outline:none;
+}
+.мт-поиск:focus{ border-color:rgba(74,158,255,.6); }
+.мт-тело{ flex:1; min-height:0; display:flex; flex-direction:column; }
+.мт-найдено, .мт-медиа{ overflow-y:auto; overscroll-behavior:contain; }
+.мт-найдено .смайлы-сетка{ overflow:visible; }
+/* GIF и мемы — плиткой по три-четыре в ряд; картинка вписана в клетку. */
+.мт-сетка{
+  display:grid; gap:4px; padding:8px 10px 4px;
+  grid-template-columns:repeat(auto-fill,minmax(96px,1fr));
+}
+.мт-сетка.прозрачно{ grid-template-columns:repeat(auto-fill,minmax(72px,1fr)); }
+.мт-клетка{
+  aspect-ratio:1; padding:0; border:none; cursor:pointer; overflow:hidden;
+  border-radius:10px; background:var(--поле);
+}
+.мт-сетка.прозрачно .мт-клетка{ background:none; }
+.мт-клетка:hover{ outline:2px solid rgba(74,158,255,.6); }
+.мт-клетка img{ width:100%; height:100%; object-fit:cover; display:block; }
+.мт-сетка.прозрачно .мт-клетка img{ object-fit:contain; }
+
+/* Подпись библиотеки — внизу вкладки всегда, поверх прокрутки. */
+.мт-klipy{
+  position:sticky; bottom:0; margin-top:auto; display:block; text-align:center;
+  padding:5px 10px; font-size:0.7333rem; font-weight:600; letter-spacing:.02em;
+  color:var(--текст3); background:var(--окно); text-decoration:none;
+  border-top:1px solid var(--край);
+}
+.мт-klipy:hover{ color:var(--текст); }
+
+/* GIF, стикер или мем, пришедший адресом строкой (CW.сРазметкой). */
+.медиа-в-тексте{
+  display:block; max-width:min(240px, 100%); max-height:240px;
+  border-radius:12px; margin:2px 0;
+}
+
 /* ── форматирование ───────────────────────────────────────────────
    Панель выезжает из того же места, что и смайлы, и закрывается так
    же. Каждая кнопка показана тем, что она делает: «Жирный» написан

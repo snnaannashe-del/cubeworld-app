@@ -3795,4 +3795,15 @@ CW.словарь('ro', {
   "Новых каналов пока нет": "Încă nu sunt canale noi",
   "Фото": "Foto",
   "Здесь появятся новые посты канала": "Aici vor apărea postările noi ale canalului",
+  /* v=1144 · вкладки панели смайлов */
+  "Эмодзи": "Emoji",
+  "Мемы": "Meme",
+  "Аватары": "Avatare",
+  "Найти смайл": "Caută emoji",
+  "Найти GIF": "Caută GIF-uri",
+  "Найти стикер": "Caută stickere",
+  "Найти мем": "Caută meme",
+  "Слово для аватара": "Cuvânt pentru avatar",
+  "GIF и стикеры ещё не подключены": "GIF-urile și stickerele nu sunt încă conectate",
+  "Библиотека не ответила": "Biblioteca nu a răspuns",
 });

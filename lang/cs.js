@@ -3795,4 +3795,15 @@ CW.словарь('cs', {
   "Новых каналов пока нет": "Zatím žádné nové kanály",
   "Фото": "Fotka",
   "Здесь появятся новые посты канала": "Tady se objeví nové příspěvky kanálu",
+  /* v=1144 · вкладки панели смайлов */
+  "Эмодзи": "Emoji",
+  "Мемы": "Memy",
+  "Аватары": "Avatary",
+  "Найти смайл": "Hledat emoji",
+  "Найти GIF": "Hledat GIFy",
+  "Найти стикер": "Hledat nálepky",
+  "Найти мем": "Hledat memy",
+  "Слово для аватара": "Slovo pro avatar",
+  "GIF и стикеры ещё не подключены": "GIFy a nálepky ještě nejsou připojené",
+  "Библиотека не ответила": "Knihovna neodpověděla",
 });

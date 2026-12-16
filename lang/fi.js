@@ -3795,4 +3795,15 @@ CW.словарь('fi', {
   "Новых каналов пока нет": "Ei vielä uusia kanavia",
   "Фото": "Kuva",
   "Здесь появятся новые посты канала": "Kanavan uudet julkaisut näkyvät tässä",
+  /* v=1144 · вкладки панели смайлов */
+  "Эмодзи": "Emojit",
+  "Мемы": "Meemit",
+  "Аватары": "Avatarit",
+  "Найти смайл": "Hae emojia",
+  "Найти GIF": "Hae GIF-kuvia",
+  "Найти стикер": "Hae tarroja",
+  "Найти мем": "Hae meemejä",
+  "Слово для аватара": "Sana avatarille",
+  "GIF и стикеры ещё не подключены": "GIF-kuvia ja tarroja ei ole vielä yhdistetty",
+  "Библиотека не ответила": "Kirjasto ei vastannut",
 });
