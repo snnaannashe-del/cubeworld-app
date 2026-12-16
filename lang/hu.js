@@ -4226,4 +4226,5 @@ CW.словарь('hu', {
   "песня|трек": "dal",
   "Не получилось сохранить": "Nem sikerült menteni",
   "Чтобы сохранять файлы, обновите приложение: cube-world.space/download": "Fájlok mentéséhez frissítsd az alkalmazást: cube-world.space/download",
+  "Заметки себе": "Jegyzetek magadnak",
 });

@@ -4226,4 +4226,5 @@ CW.словарь('it', {
   "песня|трек": "canzone",
   "Не получилось сохранить": "Impossibile salvare",
   "Чтобы сохранять файлы, обновите приложение: cube-world.space/download": "Per salvare i file, aggiorna l'app: cube-world.space/download",
+  "Заметки себе": "Note per te",
 });

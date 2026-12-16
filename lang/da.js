@@ -4226,4 +4226,5 @@ CW.словарь('da', {
   "песня|трек": "sang",
   "Не получилось сохранить": "Kunne ikke gemme",
   "Чтобы сохранять файлы, обновите приложение: cube-world.space/download": "Opdater appen for at gemme filer: cube-world.space/download",
+  "Заметки себе": "Noter til dig selv",
 });

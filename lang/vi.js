@@ -4226,4 +4226,5 @@ CW.словарь('vi', {
   "песня|трек": "bài hát",
   "Не получилось сохранить": "Không lưu được",
   "Чтобы сохранять файлы, обновите приложение: cube-world.space/download": "Để lưu tệp, hãy cập nhật ứng dụng: cube-world.space/download",
+  "Заметки себе": "Ghi chú cho bản thân",
 });
