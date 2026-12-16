@@ -1,0 +1,197 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   ПЕСОЧНИЦА ДЛЯ ИГР ОТ АВТОРОВ.
+
+       cubeworld-app/shared/песочница-игр.js
+
+       var п = CW.песочницаИгры(узел, код, 'js' | 'python' | 'html', {
+         журнал: function (строка, беда) {},   // console.log и ошибки
+         очки:   function (n) {}               // cube.score(n) из игры
+       });
+       п.стоп();
+
+   ── Почему игре ничего не достанется ──────────────────────────────
+   Игру писал чужой человек, и проверка могла её пропустить. Поэтому
+   она живёт в рамке sandbox="allow-scripts" БЕЗ allow-same-origin: у
+   рамки пустой чужой адрес. До ключа входа, кошелька, переписки,
+   файлов и хранилища приложения ей не дотянуться: браузер просто не
+   даёт. Выйти из рамки (top, parent), открыть окно, отправить форму,
+   увести страницу на другой сайт — тоже нельзя.
+
+   Сеть закрыта правилом CSP внутри рамки: можно только скачать сам
+   Python (Pyodide) с cdn.jsdelivr.net, и больше никуда. Камера,
+   микрофон и место человека рамке не разрешены.
+
+   С приложением игра говорит одним способом — postMessage, и мы
+   принимаем от неё ровно три вещи: строку журнала, ошибку и очки.
+
+   ── Языки ─────────────────────────────────────────────────────────
+     js      код встаёт в страницу с холстом #screen во всю рамку;
+     python  Pyodide (Python 3.14) в браузере, print пишет на экран,
+             холст тот же: from js import document;
+     html    своя страница целиком, сверху ей добавляем наши правила.
+   ═══════════════════════════════════════════════════════════════════════ */
+(function (окно, документ) {
+  'use strict';
+  var CW = окно.CW = окно.CW || {};
+
+  /* Последний Pyodide на 16.12.2026 — 314.0.8 (Python 3.14). */
+  var ПИТОН = 'https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js';
+  CW.питонВерсия = '3.14';
+
+  var ПРАВИЛА = "default-src 'none'; "
+    + "script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; "
+    + "connect-src https://cdn.jsdelivr.net; img-src data: blob:; media-src data: blob:; "
+    + "style-src 'unsafe-inline'; font-src data:; worker-src blob:";
+
+  /* Помощник внутри рамки: журнал наружу, очки наружу, холст по рамке. */
+  var ПОМОЩНИК = [
+    '(function(){',
+    'var P=function(m){try{parent.postMessage(m,"*")}catch(e){}};',
+    'var S=function(a){return Array.prototype.map.call(a,function(x){',
+    '  try{return typeof x==="string"?x:JSON.stringify(x)}catch(e){return String(x)}}).join(" ")};',
+    'var L=console.log.bind(console);',
+    'console.log=console.info=function(){L.apply(null,arguments);P({cw:"журнал",t:S(arguments).slice(0,2000)})};',
+    'console.warn=console.error=function(){L.apply(null,arguments);P({cw:"журнал",t:S(arguments).slice(0,2000),беда:1})};',
+    'window.onerror=function(m,f,l){P({cw:"журнал",t:String(m)+(l?" (строка "+l+")":""),беда:1})};',
+    'window.onunhandledrejection=function(e){P({cw:"журнал",t:String(e&&e.reason),беда:1})};',
+    'var out=function(t){var o=document.getElementById("out");if(!o){o=document.createElement("pre");o.id="out";document.body.appendChild(o)}',
+    '  o.textContent+=t+"\\n";if(o.textContent.length>20000)o.textContent=o.textContent.slice(-15000);o.scrollTop=o.scrollHeight};',
+    'window.cube=window.куб={score:function(n){P({cw:"очки",n:+n||0})},print:out};',
+    'window.куб.очки=window.cube.score;window.куб.печать=out;',
+    'function fit(){var c=document.getElementById("screen");if(c){c.width=innerWidth;c.height=innerHeight}}',
+    'addEventListener("resize",fit);document.addEventListener("DOMContentLoaded",fit);',
+    'window.__cwFit=fit;',
+    '})();'
+  ].join('\n');
+
+  var ВИД = 'html,body{margin:0;height:100%;background:#070812;color:#e5e7eb;'
+    + 'font:13px system-ui,-apple-system,sans-serif;overflow:hidden}'
+    + '#screen{display:block;width:100%;height:100%;touch-action:none}'
+    + '#out{position:absolute;left:0;right:0;bottom:0;max-height:45%;overflow:auto;margin:0;'
+    + 'padding:6px 9px;font:12px ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;'
+    + 'background:rgba(0,0,0,.6)}#out:empty{display:none}';
+
+  function голова() {
+    return '<meta charset="utf-8">'
+      + '<meta http-equiv="Content-Security-Policy" content="' + ПРАВИЛА + '">'
+      + '<meta name="viewport" content="width=device-width,initial-scale=1">'
+      + '<script>' + ПОМОЩНИК + '<\/script>';
+  }
+
+  /* Код автора внутри <script>: «</script» закрыл бы тег раньше времени. */
+  function вСкрипт(код) { return String(код || '').replace(/<\/(script)/gi, '<\\/$1'); }
+
+  function страница(код, язык) {
+    if (язык === 'html') {
+      var свой = String(код || '');
+      var м = /<head[^>]*>/i.exec(свой);
+      if (м) return свой.slice(0, м.index + м[0].length) + голова() + свой.slice(м.index + м[0].length);
+      return '<!doctype html><html><head>' + голова() + '</head><body>' + свой + '</body></html>';
+    }
+    var тело;
+    if (язык === 'python') {
+      var строка = JSON.stringify(String(код || '')).replace(/</g, '\\u003c');
+      тело = '<script>(function(){'
+        + 'cube.print("Загружаю Python ' + CW.питонВерсия + '…");'
+        + 'var s=document.createElement("script");s.src="' + ПИТОН + '";'
+        + 's.onload=async function(){try{'
+        + 'var py=await loadPyodide({stdout:function(t){cube.print(t)},stderr:function(t){cube.print(t);console.error(t)}});'
+        + 'document.getElementById("out").textContent="";'
+        + 'await py.runPythonAsync(' + строка + ');'
+        + '}catch(e){cube.print(String(e&&e.message||e));console.error(String(e&&e.message||e))}};'
+        + 's.onerror=function(){cube.print("Python не загрузился: проверь связь");console.error("Python не загрузился")};'
+        + 'document.head.appendChild(s);})();<\/script>';
+    } else {
+      тело = '<script>window.__cwFit();\n' + вСкрипт(код) + '\n<\/script>';
+    }
+    return '<!doctype html><html><head>' + голова() + '<style>' + ВИД + '</style></head>'
+      + '<body><canvas id="screen"></canvas><pre id="out"></pre>' + тело + '</body></html>';
+  }
+
+  CW.песочницаИгры = function (узел, код, язык, о) {
+    о = о || {};
+    var рамка = документ.createElement('iframe');
+    рамка.className = 'пи-рамка';
+    рамка.setAttribute('sandbox', 'allow-scripts');
+    рамка.setAttribute('allow', "camera 'none'; microphone 'none'; geolocation 'none'; "
+      + "display-capture 'none'; payment 'none'; usb 'none'; clipboard-read 'none'");
+    рамка.setAttribute('referrerpolicy', 'no-referrer');
+    рамка.setAttribute('title', Т('Игра'));
+    рамка.srcdoc = страница(код, язык);
+
+    function слушать(е) {
+      if (е.source !== рамка.contentWindow) return;   /* только наша рамка */
+      var д = е.data || {};
+      if (д.cw === 'журнал' && о.журнал) о.журнал(String(д.t || '').slice(0, 2000), !!д.беда);
+      else if (д.cw === 'очки' && о.очки) о.очки(Number(д.n) || 0);
+    }
+    окно.addEventListener('message', слушать);
+    узел.innerHTML = '';
+    узел.appendChild(рамка);
+    /* Фокус в игру: стрелки и пробел должны доставаться ей, а не окну. */
+    setTimeout(function () { try { рамка.focus(); } catch (е) {} }, 60);
+
+    return {
+      рамка: рамка,
+      стоп: function () {
+        окно.removeEventListener('message', слушать);
+        рамка.srcdoc = '';
+        if (рамка.parentNode) рамка.parentNode.removeChild(рамка);
+      }
+    };
+  };
+
+  /* ── ЗАГОТОВКИ: с чего начать, когда кода ещё нет ── */
+  CW.заготовкаИгры = {
+    js: [
+      '// Холст #screen растянут на всю игру. cube.score(n) — показать очки.',
+      'const c = document.getElementById("screen");',
+      'const g = c.getContext("2d");',
+      'let x = 60, y = 60, dx = 3, dy = 2, score = 0;',
+      'c.addEventListener("pointerdown", () => { score++; cube.score(score); dx *= 1.1; dy *= 1.1; });',
+      'function step() {',
+      '  x += dx; y += dy;',
+      '  if (x < 20 || x > c.width - 20) dx = -dx;',
+      '  if (y < 20 || y > c.height - 20) dy = -dy;',
+      '  g.fillStyle = "#070812"; g.fillRect(0, 0, c.width, c.height);',
+      '  g.fillStyle = "#a78bfa"; g.beginPath(); g.arc(x, y, 20, 0, Math.PI * 2); g.fill();',
+      '  g.fillStyle = "#fff"; g.font = "16px sans-serif"; g.fillText("Нажми: " + score, 12, 24);',
+      '  requestAnimationFrame(step);',
+      '}',
+      'step();'
+    ].join('\n'),
+    python: [
+      '# Python ' + CW.питонВерсия + ' прямо в кубе. print() пишет на экран.',
+      '# Холст тот же: from js import document. cube.score(n) — очки.',
+      'import asyncio, random',
+      'from js import document, cube',
+      '',
+      'c = document.getElementById("screen")',
+      'g = c.getContext("2d")',
+      'print("Угадай число от 1 до 10 — смотри, как считает Python")',
+      'for i in range(10):',
+      '    n = random.randint(1, 10)',
+      '    g.fillStyle = "#070812"; g.fillRect(0, 0, c.width, c.height)',
+      '    g.fillStyle = "#4ade80"; g.font = "48px sans-serif"',
+      '    g.fillText(str(n), c.width / 2 - 14, c.height / 2)',
+      '    cube.score(i + 1)',
+      '    await asyncio.sleep(0.5)',
+      'print("Готово!")'
+    ].join('\n'),
+    html: [
+      '<!doctype html>',
+      '<html><head><style>',
+      '  body { margin:0; height:100vh; display:grid; place-items:center;',
+      '         background:#070812; color:#fff; font:16px sans-serif; }',
+      '  button { font-size:20px; padding:12px 22px; border-radius:12px; }',
+      '</style></head><body>',
+      '  <button id="b">Нажми меня: 0</button>',
+      '  <script>',
+      '    let n = 0;',
+      '    b.onclick = () => { n++; b.textContent = "Нажми меня: " + n; cube.score(n); };',
+      '  <\/script>',
+      '</body></html>'
+    ].join('\n')
+  };
+
+})(window, document);
