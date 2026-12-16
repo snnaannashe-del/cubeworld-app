@@ -217,7 +217,9 @@
         'эмодзи': 'Найти смайл', 'gifs': 'Найти GIF', 'stickers': 'Найти стикер',
         'memes': 'Найти мем', 'аватары': 'Слово для аватара'
       };
-      поиск.placeholder = Т(подписи[имя]);
+      /* В вкладках KLIPY их имя стоит прямо в поиске: так библиотека
+         просит подписывать выдачу (docs.klipy.com, «Add Attribution»). */
+      поиск.placeholder = Т(подписи[имя]) + (имя === 'gifs' || имя === 'stickers' || имя === 'memes' ? ' · KLIPY' : '');
       обновить();
     }
 
@@ -266,6 +268,17 @@
       var стр = 0, едет = false, ещё = true;
       var подпись = э('div', 'смайлы-пусто', Т('Загружаю…'));
       телоМедиа.appendChild(подпись);
+      /* «Powered by KLIPY» стоит внизу всегда, пока открыта вкладка
+         KLIPY, а не только в конце выдачи. Без этой подписи KLIPY не
+         даёт боевой ключ (тестовый — 100 запросов в час). */
+      var знак = null;
+      if (вид === 'gifs' || вид === 'stickers' || вид === 'memes') {
+        знак = э('a', 'мт-klipy', 'Powered by KLIPY');
+        знак.href = 'https://klipy.com';
+        знак.target = '_blank';
+        знак.rel = 'noopener';
+        телоМедиа.appendChild(знак);
+      }
 
       function дальше() {
         if (едет || !ещё || мой !== номер) return;
@@ -276,9 +289,13 @@
           var вещи = (о && о.items) || [];
           ещё = !!(о && о.ещё) && вещи.length > 0;
           вещи.forEach(function (в) { сетка.appendChild(клетка(в, вид)); });
-          /* KLIPY просит подпись «Powered by KLIPY» рядом с выдачей. */
           if (!сетка.children.length) подпись.textContent = Т('Ничего не нашлось');
-          else подпись.textContent = (о && о.источник === 'klipy') ? 'Powered by KLIPY' : '';
+          else подпись.textContent = '';
+          /* Мемы без ключа приходят из Imgflip — тогда подпись KLIPY врёт. */
+          if (знак && о && о.источник && о.источник !== 'klipy') {
+            знак.textContent = 'Imgflip';
+            знак.href = 'https://imgflip.com';
+          }
           /* Мало на экране — сразу следующая страница. */
           if (ещё && телоМедиа.scrollHeight <= телоМедиа.clientHeight + 40) дальше();
         }).catch(function (е) {
