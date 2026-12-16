@@ -193,7 +193,7 @@ CW.модаль('games', function (данные) {
                 : ((г.author && г.author.name) || Т('автор')) + ' · ♥ ' + (г.likes || 0);
         сетка.appendChild(карта(г.icon || 'джойстик', г.color || '#a78bfa', г.title, под,
           г.kind === 'app' ? Т('Открыть') : Т('Играть'), function () { перейти('ugame', { ид: г.id, игра: г }); },
-          г.mine ? null : { ид: г.id, путь: '/ugames/' + г.id, имя: г.title }));
+          { ид: г.id, путь: '/ugames/' + г.id, имя: г.title, свой: !!г.mine }));
       });
     }).catch(function () {
       if (была !== вкладка) return;
@@ -240,7 +240,7 @@ CW.модаль('games', function (данные) {
                           : ((т.author && т.author.name) || Т('автор'))) + ' · ♥ ' + (т.likes || 0);
         сетка.appendChild(карта(т.kind === 'song' ? 'микрофон' : 'нота', т.color || '#f472b6', т.title, под,
           Т('Слушать'), function () { перейти('utrack', { ид: т.id, трек: т }); },
-          т.mine ? null : { ид: т.id, путь: '/utracks/' + т.id, имя: т.title }));
+          { ид: т.id, путь: '/utracks/' + т.id, имя: т.title, свой: !!т.mine }));
       });
     }).catch(function () {
       if (вкладка !== 'music' || была !== музВкладка) return;
@@ -328,24 +328,7 @@ CW.модаль('games', function (данные) {
     function открыть() { перейти('art', { ид: р.id, работа: р }); }
     к.onclick = открыть;
     к.onkeydown = function (е) { if (е.key === 'Enter' || е.key === ' ') { е.preventDefault(); открыть(); } };
-    if (!р.mine) {
-      var ряд = document.createElement('span');
-      ряд.className = 'зи-деньги';
-      [['tip', 'монета', Т('Чаевые')], ['gift', 'салют', Т('Подарок')]].forEach(function (в) {
-        var б = document.createElement('button');
-        б.type = 'button';
-        б.className = 'зи-дар';
-        б.title = в[2];
-        б.setAttribute('aria-label', в[2]);
-        б.innerHTML = CW.значок(в[1], 14);
-        б.onclick = function (е) {
-          е.stopPropagation();
-          CW.открыть('ugame-money', { ид: р.id, путь: '/art/' + р.id, вид: в[0], имя: р.title });
-        };
-        ряд.appendChild(б);
-      });
-      к.appendChild(ряд);
-    }
+    к.appendChild(рядДенег({ ид: р.id, путь: '/art/' + р.id, имя: р.title, свой: !!р.mine }));
     return к;
   }
 
@@ -421,26 +404,33 @@ CW.модаль('games', function (данные) {
     к.querySelector('.зи-знак').style.color = цвет;
     к.onclick = делать;
     к.onkeydown = function (е) { if (е.key === 'Enter' || е.key === ' ') { е.preventDefault(); делать(); } };
-    if (деньги) {
-      var ряд = document.createElement('span');
-      ряд.className = 'зи-деньги';
-      [['tip', 'монета', Т('Чаевые')], ['gift', 'салют', Т('Подарок')]].forEach(function (в) {
-        var б = document.createElement('button');
-        б.type = 'button';
-        б.className = 'зи-дар';
-        б.title = в[2];
-        б.setAttribute('aria-label', в[2]);
-        б.innerHTML = CW.значок(в[1], 14);
-        б.onclick = function (е) {
-          е.stopPropagation();
-          CW.открыть('ugame-money', { ид: деньги.ид, путь: деньги.путь, площадке: деньги.площадке,
-                                      вид: в[0], имя: деньги.имя });
-        };
-        ряд.appendChild(б);
-      });
-      к.appendChild(ряд);
-    }
+    if (деньги) к.appendChild(рядДенег(деньги));
     return к;
+  }
+
+  /* v=1186 · Анна: «и чаевые и подарки надо… у всех типов тут». Монета
+     и салют теперь на каждой карточке: игры, приложения, арт, музыка,
+     новые и свои. На своей работе они приглушены: сервер не даёт
+     дарить самому себе, а по нажатию объясняем это. */
+  function рядДенег(деньги) {
+    var ряд = document.createElement('span');
+    ряд.className = 'зи-деньги' + (деньги.свой ? ' зи-свои' : '');
+    [['tip', 'монета', Т('Чаевые')], ['gift', 'салют', Т('Подарок')]].forEach(function (в) {
+      var б = document.createElement('button');
+      б.type = 'button';
+      б.className = 'зи-дар';
+      б.title = деньги.свой ? Т('Это ваша работа: чаевые и подарки вам пришлют другие') : в[2];
+      б.setAttribute('aria-label', в[2]);
+      б.innerHTML = CW.значок(в[1], 14);
+      б.onclick = function (е) {
+        е.stopPropagation();
+        if (деньги.свой) { CW.сказать(Т('Это ваша работа: чаевые и подарки вам пришлют другие')); return; }
+        CW.открыть('ugame-money', { ид: деньги.ид, путь: деньги.путь, площадке: деньги.площадке,
+                                    вид: в[0], имя: деньги.имя });
+      };
+      ряд.appendChild(б);
+    });
+    return ряд;
   }
 
   return М;

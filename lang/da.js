@@ -3062,6 +3062,7 @@ CW.словарь('da', {
   'Погашено входов: {н}': 'Indløste adgange: {н}',
   'Погода не пришла': 'Vejret kom ikke',
   'Подарок автору': 'En gave til forfatteren',
+  'Это ваша работа: чаевые и подарки вам пришлют другие': 'Det er dit værk: drikkepenge og gaver sender andre til dig',
   'Подзаголовок': 'Underoverskrift',
   'Подписка уже включена.': 'Abonnementet er allerede slået til.',
   'Пожары: нужен бесплатный ключ NASA FIRMS. Без него данных нет.': 'Brande: der skal bruges en gratis NASA FIRMS-nøgle. Uden den findes der ingen data.',

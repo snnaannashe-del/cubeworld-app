@@ -3062,6 +3062,7 @@ CW.словарь('id', {
   'Погашено входов: {н}': 'Tiket masuk terpakai: {н}',
   'Погода не пришла': 'Cuaca tidak datang',
   'Подарок автору': 'Hadiah untuk penulis',
+  'Это ваша работа: чаевые и подарки вам пришлют другие': 'Ini karya Anda: tip dan hadiah akan dikirim orang lain',
   'Подзаголовок': 'Subjudul',
   'Подписка уже включена.': 'Langganan sudah menyala.',
   'Пожары: нужен бесплатный ключ NASA FIRMS. Без него данных нет.': 'Kebakaran: perlu kunci NASA FIRMS gratis. Tanpa itu tidak ada data.',

@@ -3062,6 +3062,7 @@ CW.словарь('pl', {
   'Погашено входов: {н}': 'Zużytych wejść: {н}',
   'Погода не пришла': 'Pogoda nie przyszła',
   'Подарок автору': 'Prezent dla autora',
+  'Это ваша работа: чаевые и подарки вам пришлют другие': 'To twoja praca: napiwki i prezenty przyślą ci inni',
   'Подзаголовок': 'Podtytuł',
   'Подписка уже включена.': 'Abonament jest już włączony.',
   'Пожары: нужен бесплатный ключ NASA FIRMS. Без него данных нет.': 'Pożary: potrzebny darmowy klucz NASA FIRMS. Bez niego danych nie ma.',

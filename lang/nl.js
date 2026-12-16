@@ -3062,6 +3062,7 @@ CW.словарь('nl', {
   'Погашено входов: {н}': 'Ingewisselde toegangen: {н}',
   'Погода не пришла': 'Het weer is niet gekomen',
   'Подарок автору': 'Een cadeau voor de auteur',
+  'Это ваша работа: чаевые и подарки вам пришлют другие': 'Dit is jouw werk: fooien en cadeaus krijg je van anderen',
   'Подзаголовок': 'Ondertitel',
   'Подписка уже включена.': 'Het abonnement staat al aan.',
   'Пожары: нужен бесплатный ключ NASA FIRMS. Без него данных нет.': 'Branden: er is een gratis NASA FIRMS-sleutel nodig. Zonder die sleutel zijn er geen gegevens.',

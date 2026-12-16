@@ -3062,6 +3062,7 @@ CW.словарь('tr', {
   'Погашено входов: {н}': 'Kullanılan giriş: {н}',
   'Погода не пришла': 'Hava durumu gelmedi',
   'Подарок автору': 'Yazara hediye',
+  'Это ваша работа: чаевые и подарки вам пришлют другие': 'Bu senin eserin: bahşiş ve hediyeleri sana başkaları gönderir',
   'Подзаголовок': 'Alt başlık',
   'Подписка уже включена.': 'Abonelik zaten açık.',
   'Пожары: нужен бесплатный ключ NASA FIRMS. Без него данных нет.': 'Yangınlar: ücretsiz bir NASA FIRMS anahtarı gerekiyor. Onsuz veri yok.',
