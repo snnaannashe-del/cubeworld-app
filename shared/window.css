@@ -7585,17 +7585,41 @@ html[data-движение="нет"] .кр-квадрат .кр-куб{ animatio
 .сс-писать{ display:flex; flex-direction:column; gap:7px; margin-bottom:10px; }
 .сс-пост{ resize:vertical; min-height:70px; }
 
-/* Свёрнутые «Соцсети»: остаётся одна шапка в углу. Тело не убираем из
-   страницы, а прячем — так играющий ролик не обрывается. */
+/* Свёрнутые «Соцсети» — кубик 92 на 92, как у эфира (v=1136).
+   Шапка и тело прячутся, но остаются в странице: играющий ролик не
+   обрывается. */
+.сс-кубик{ display:none; }
 .ок-подложка.лежачее.сс-свёрнут{ align-items:flex-end; justify-content:flex-end; padding:14px; }
-.ок-подложка.лежачее.сс-свёрнут .ок-окно{
-  margin:0; width:min(320px, calc(100vw - 28px)); height:auto; max-height:none;
-  border-radius:20px;
-}
 @media (max-width:1000px){
   .ок-подложка.лежачее.сс-свёрнут{ padding:14px 14px calc(74px + var(--низ-край)); }
 }
+.ок-подложка.лежачее.сс-свёрнут .ок-окно{
+  margin:0; width:92px; height:92px; min-height:0; max-height:none;
+  border:1px solid var(--край2); border-radius:20px; overflow:hidden; padding:0;
+}
+.ок-подложка.сс-свёрнут .ок-шапка{ display:none; }
 .ок-подложка.сс-свёрнут .ок-тело{
   position:absolute; width:1px; height:1px; overflow:hidden; opacity:0; pointer-events:none;
 }
-.ок-подложка.сс-свёрнут .ок-шапка{ border-bottom:0; cursor:pointer; }
+.ок-подложка.сс-свёрнут .сс-кубик{
+  display:block; position:relative; width:92px; height:92px; padding:0;
+  border:0; background:none; color:var(--текст2); cursor:pointer;
+}
+.сс-кубик-стрелка,.сс-кубик-лицо,.сс-кубик-имя{ position:absolute; transform:translate(-50%,-50%); }
+.сс-кубик-стрелка{ left:17px; top:30px; width:26px; height:26px; display:flex; align-items:center; justify-content:center; }
+.сс-кубик-стрелка svg{ width:15px; height:15px; }
+.сс-кубик-лицо{
+  left:46px; top:46px; width:44px; height:44px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; color:#fff;
+  background:linear-gradient(135deg,#4a9eff,#a78bfa);
+}
+.сс-кубик-лицо svg{ width:24px; height:24px; }
+.сс-кубик-имя{
+  left:46px; top:80px; max-width:84px; font-size:0.6667rem; font-weight:600;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--текст2);
+}
+/* Общее правило «низ у окна прямой» сильнее по весу — кубику низ
+   нужен скруглённый, как у эфира. */
+.ок-подложка.сс-свёрнут[class] .ок-окно:not(.широкое):not(.узкое){
+  border-bottom-left-radius:20px; border-bottom-right-radius:20px;
+}
