@@ -139,10 +139,31 @@ CW.модаль('social', function () {
     М.шапку(ш);
   }
 
+  /* v=1136 · Анна: «я говорил сделать как в стрим». Свёрнутое окно —
+     тот же кубик 92 на 92, что у эфира: стрелка слева вверху, круг
+     посередине, внизу подпись. Нажал на кубик — окно развернулось. */
+  var кубик = null;
+  function завестиКубик() {
+    if (кубик) return кубик;
+    кубик = э('button', 'сс-кубик');
+    кубик.type = 'button';
+    кубик.title = Т('Развернуть');
+    кубик.innerHTML = '<span class="сс-кубик-стрелка">' + CW.рисунок('M6.5 9.5 12 15l5.5-5.5') + '</span>'
+      + '<span class="сс-кубик-лицо">' + CW.значок('глобус') + '</span>'
+      + '<span class="сс-кубик-имя"></span>';
+    кубик.onclick = function () { свернуть(false); };
+    М.окно.appendChild(кубик);
+    return кубик;
+  }
+
   function свернуть(надо) {
     var подложка = М.тело.closest ? М.тело.closest('.ок-подложка') : null;
     if (!подложка) return;
     свёрнуто = !!надо;
+    if (свёрнуто) {
+      var имя = М.шапка.querySelector('.ок-имя b');
+      завестиКубик().querySelector('.сс-кубик-имя').textContent = имя ? имя.textContent : '';
+    }
     подложка.classList.toggle('свёрнут', свёрнуто);
     подложка.classList.toggle('сс-свёрнут', свёрнуто);
     var б = М.кнопки && М.кнопки['свернуть'];
@@ -256,6 +277,13 @@ CW.модаль('social', function () {
       е.preventDefault();
       var src = (поле.value || '').trim();
       if (!src) { поле.focus(); return; }
+      /* v=1136 · Ссылка-приглашение t.me/+… — это закрытый канал. По
+         ссылке его не прочесть, зато можно подключить своим: сразу
+         ведём туда, а не говорим «нужна публичная ссылка». */
+      if (п.к === 'telegram' && /t(elegram)?\.me\/(\+|joinchat\/)/i.test(src)) {
+        подключить(место);
+        return;
+      }
       var каналы = СПИСОК[п.к] = СПИСОК[п.к] || [];
       for (var i = 0; i < каналы.length; i++) {
         if (каналы[i].src === src) { площадка(п, i); return; }
@@ -308,6 +336,14 @@ CW.модаль('social', function () {
     }).catch(function (е) {
       куда.innerHTML = '';
       куда.appendChild(э('div', 'пусто-строка', Т((е && е.message) || 'Не открылось')));
+      if (п.к === 'telegram') {
+        var свой = э('button', 'кнопка главная', Т('Подключить свой канал'));
+        свой.type = 'button';
+        var место = э('div', 'сс-писать');
+        свой.onclick = function () { подключить(место); };
+        куда.appendChild(свой);
+        куда.appendChild(место);
+      }
     });
   }
 
@@ -477,9 +513,14 @@ CW.модаль('social', function () {
       var ф = фрейм('about:blank', true);
       ф.removeAttribute('src');
       ф.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox');
-      ф.srcdoc = '<!doctype html><html><body style="margin:0;background:transparent">'
+      /* v=1136 · вставка TikTok сама ставит своей рамке высоту по
+         сообщению от страницы, а в закрытой рамке оно не доходит, и
+         профиль обрезался полоской. Растягиваем её на всю нашу рамку. */
+      ф.srcdoc = '<!doctype html><html><head><style>html,body{margin:0;height:100%;background:#fff}'
+        + 'blockquote.tiktok-embed{max-width:none!important;min-width:0!important;width:100%!important;height:100%!important;margin:0!important}'
+        + 'iframe{width:100%!important;height:100vh!important;max-height:none!important;border:0}</style></head><body>'
         + '<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@' + имя + '" data-unique-id="' + имя
-        + '" data-embed-type="creator" style="max-width:780px;min-width:288px;margin:0">'
+        + '" data-embed-type="creator">'
         + '<section><a target="_blank" href="https://www.tiktok.com/@' + имя + '">@' + имя + '</a></section></blockquote>'
         + '<script async src="https://www.tiktok.com/embed.js"><\/script></body></html>';
       куда.appendChild(ф);
