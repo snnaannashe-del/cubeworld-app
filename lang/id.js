@@ -4227,4 +4227,6 @@ CW.словарь('id', {
   "Не получилось сохранить": "Gagal menyimpan",
   "Чтобы сохранять файлы, обновите приложение: cube-world.space/download": "Untuk menyimpan file, perbarui aplikasi: cube-world.space/download",
   "Заметки себе": "Catatan untuk diri sendiri",
+  "Файл готов. Нажмите, чтобы сохранить": "File siap. Ketuk untuk menyimpan",
+  "Сохранено в «Загрузки»": "Tersimpan di Unduhan",
 });

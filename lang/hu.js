@@ -4227,4 +4227,6 @@ CW.словарь('hu', {
   "Не получилось сохранить": "Nem sikerült menteni",
   "Чтобы сохранять файлы, обновите приложение: cube-world.space/download": "Fájlok mentéséhez frissítsd az alkalmazást: cube-world.space/download",
   "Заметки себе": "Jegyzetek magadnak",
+  "Файл готов. Нажмите, чтобы сохранить": "A fájl kész. Koppints a mentéshez",
+  "Сохранено в «Загрузки»": "Mentve a Letöltések mappába",
 });

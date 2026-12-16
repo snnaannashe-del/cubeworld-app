@@ -4227,4 +4227,6 @@ CW.словарь('nl', {
   "Не получилось сохранить": "Opslaan mislukt",
   "Чтобы сохранять файлы, обновите приложение: cube-world.space/download": "Werk de app bij om bestanden op te slaan: cube-world.space/download",
   "Заметки себе": "Notities voor jezelf",
+  "Файл готов. Нажмите, чтобы сохранить": "Bestand klaar. Tik om op te slaan",
+  "Сохранено в «Загрузки»": "Opgeslagen in Downloads",
 });

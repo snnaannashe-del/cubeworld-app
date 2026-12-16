@@ -4227,4 +4227,6 @@ CW.словарь('ro', {
   "Не получилось сохранить": "Nu s-a putut salva",
   "Чтобы сохранять файлы, обновите приложение: cube-world.space/download": "Pentru a salva fișiere, actualizează aplicația: cube-world.space/download",
   "Заметки себе": "Notițe pentru tine",
+  "Файл готов. Нажмите, чтобы сохранить": "Fișierul e gata. Atinge pentru a salva",
+  "Сохранено в «Загрузки»": "Salvat în Descărcări",
 });

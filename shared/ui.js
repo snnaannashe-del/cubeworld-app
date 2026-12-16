@@ -1848,6 +1848,13 @@
     var андроид = !!(кап && кап.isNativePlatform && кап.isNativePlatform()
                      && кап.getPlatform && кап.getPlatform() === 'android');
     if (андроид) { наАндроиде(кап, а, имя); return; }
+    /* Айфон и файл уже в памяти (CW.приготовитьФайл): «Поделиться»
+       открываем прямо в нажатии, пока айфон его помнит. */
+    var готовый = айфон() && ЗАПАС_АЙФОНА[а];
+    if (готовый && готовый.кусок) {
+      поделитьсяИли(готовый.кусок, имя || имяИз(а), function () { ссылкой(а, имя); });
+      return;
+    }
     if (!окно.fetch || !окно.URL || !окно.URL.createObjectURL || /^(data|blob):/i.test(а)) {
       /* blob:/data: — уже в памяти; на айфоне и его отдаём через «Поделиться». */
       if (/^(data|blob):/i.test(а) && айфон() && окно.fetch) {
@@ -1994,6 +2001,37 @@
      Окно «Поделиться» даёт «Сохранить изображение» / «Сохранить видео»
      / «Сохранить в Файлы» и возвращает на сайт. Не дал (старый iOS,
      нет разрешения) - прежний путь. */
+  /* ── v=1180 · АЙФОН: ФАЙЛ КАЧАЕМ ЗАРАНЕЕ ──
+     Анни прислала снимок: на айфоне после «Скачать» открылся просмотр
+     PNG-файла, а не «Сохранить изображение». Окно «Поделиться» айфон
+     открывает только в самом нажатии. Пока файл качался, нажатие
+     «остывало», и оставалась только ссылка на файл.
+     Поэтому, когда открыт просмотр или меню снимка, файл уже тянем в
+     память, и «Скачать» сразу даёт «Поделиться». Держим не больше
+     трёх файлов и не больше 60 МБ на файл. */
+  var ЗАПАС_АЙФОНА = {};
+  var ПОРЯДОК_ЗАПАСА = [];
+  CW.приготовитьФайл = function (адрес) {
+    var а = String(адрес || '');
+    if (!а || !айфон() || !окно.fetch || ЗАПАС_АЙФОНА[а]) return;
+    if (!окно.navigator.share || !окно.navigator.canShare) return;
+    var место = ЗАПАС_АЙФОНА[а] = { кусок: null };
+    ПОРЯДОК_ЗАПАСА.push(а);
+    while (ПОРЯДОК_ЗАПАСА.length > 3) delete ЗАПАС_АЙФОНА[ПОРЯДОК_ЗАПАСА.shift()];
+    var найти = CW.готовыйРолик ? CW.готовыйРолик(а) : Promise.resolve(а);
+    найти.then(function (готов) {
+      var г = готов || а;
+      return взять(г).catch(function () {
+        var свой = CW.свойПуть ? CW.свойПуть(г) : '';
+        if (!свой) throw new Error('нет');
+        return взять(свой);
+      });
+    }).then(function (кусок) {
+      if (кусок && кусок.size <= 60 * 1024 * 1024 && ЗАПАС_АЙФОНА[а] === место) место.кусок = кусок;
+    }).catch(function () {
+      if (ЗАПАС_АЙФОНА[а] === место) delete ЗАПАС_АЙФОНА[а];
+    });
+  };
   function айфон() {
     var н = окно.navigator || {};
     var ua = н.userAgent || '';
@@ -2002,12 +2040,54 @@
   function поделитьсяИли(кусок, имя, иначе) {
     var н = окно.navigator;
     var файл;
-    try { файл = new File([кусок], имя || 'file', { type: кусок.type || '' }); } catch (е) { файл = null; }
+    var тип = кусок.type && кусок.type !== 'application/octet-stream' ? кусок.type : типПоИмени(имя);
+    try { файл = new File([кусок], имя || 'file', { type: тип }); } catch (е) { файл = null; }
     if (!файл || !н.share || !н.canShare || !н.canShare({ files: [файл] })) { иначе(); return; }
     н.share({ files: [файл] }).catch(function (е) {
       if (е && е.name === 'AbortError') return;   /* человек сам закрыл окно */
+      /* v=1180 · Анни: «не сохраняет ни на каком устройстве». Пока файл
+         качался, айфон забыл, что человек нажимал: «Поделиться» без
+         свежего нажатия он не открывает (NotAllowedError). Файл уже в
+         памяти, так что просим нажать ещё раз - и окно откроется сразу. */
+      if (е && е.name === 'NotAllowedError') { кнопкаЕщёРаз(файл, иначе); return; }
       иначе();
     });
+  }
+  function кнопкаЕщёРаз(файл, иначе) {
+    var было = документ.getElementById('cw-сохранить-ещё');
+    if (было && было.parentNode) было.parentNode.removeChild(было);
+    var к = документ.createElement('button');
+    к.id = 'cw-сохранить-ещё';
+    к.type = 'button';
+    к.textContent = Т('Файл готов. Нажмите, чтобы сохранить');
+    к.style.cssText =
+      'position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9001;' +
+      'max-width:88vw;padding:12px 20px;border-radius:12px;border:1px solid var(--край2);' +
+      'background:var(--т-фон,#0b0b1a);color:var(--текст,#fff);font:inherit;font-size:0.9333rem;' +
+      'box-shadow:0 6px 24px rgba(0,0,0,.45);cursor:pointer';
+    var часы = окно.setTimeout(убрать, 15000);
+    function убрать() {
+      окно.clearTimeout(часы);
+      if (к.parentNode) к.parentNode.removeChild(к);
+    }
+    к.onclick = function (е) {
+      е.stopPropagation();
+      убрать();
+      окно.navigator.share({ files: [файл] }).catch(function (о) {
+        if (о && о.name === 'AbortError') return;
+        иначе();
+      });
+    };
+    документ.body.appendChild(к);
+  }
+  function типПоИмени(имя) {
+    var р = (String(имя || '').match(/\.([a-z0-9]+)$/i) || [])[1];
+    р = р ? р.toLowerCase() : '';
+    return ({ jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif',
+              webp: 'image/webp', heic: 'image/heic', avif: 'image/avif',
+              mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm',
+              mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', pdf: 'application/pdf' })[р]
+           || 'application/octet-stream';
   }
   function взять(адрес) {
     return окно.fetch(адрес, { mode: 'cors', credentials: 'omit' }).then(function (о) {

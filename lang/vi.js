@@ -4227,4 +4227,6 @@ CW.словарь('vi', {
   "Не получилось сохранить": "Không lưu được",
   "Чтобы сохранять файлы, обновите приложение: cube-world.space/download": "Để lưu tệp, hãy cập nhật ứng dụng: cube-world.space/download",
   "Заметки себе": "Ghi chú cho bản thân",
+  "Файл готов. Нажмите, чтобы сохранить": "Tệp đã sẵn sàng. Chạm để lưu",
+  "Сохранено в «Загрузки»": "Đã lưu vào Tải xuống",
 });

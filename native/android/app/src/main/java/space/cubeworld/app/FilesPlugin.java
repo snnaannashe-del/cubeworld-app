@@ -185,6 +185,8 @@ public class FilesPlugin extends Plugin {
         String cookie = CookieManager.getInstance().getCookie(url);
         if (cookie != null) c.setRequestProperty("Cookie", cookie);
         c.setRequestProperty("User-Agent", "CubeWorldApp");
+        // Зона доставки может пускать только со своего сайта: просим как он.
+        c.setRequestProperty("Referer", "https://cube-world.space/");
         int code = c.getResponseCode();
         if (code >= 300 && code < 400 && depth < 5) {
             String next = c.getHeaderField("Location");

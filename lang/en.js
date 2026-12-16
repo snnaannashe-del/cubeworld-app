@@ -4342,4 +4342,6 @@ CW.словарь('en', {
   "Не получилось сохранить": "Couldn't save",
   "Чтобы сохранять файлы, обновите приложение: cube-world.space/download": "To save files, update the app: cube-world.space/download",
   "Заметки себе": "Notes to self",
+  "Файл готов. Нажмите, чтобы сохранить": "File ready. Tap to save",
+  "Сохранено в «Загрузки»": "Saved to Downloads",
 });
