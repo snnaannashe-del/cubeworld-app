@@ -3903,4 +3903,11 @@ CW.словарь('id', {
   "Не удалось открыть картинку": "Gambar tidak bisa dibuka",
   "Своя картинка": "Gambarmu sendiri",
   "Картинка проекта больше 100 КБ или не PNG, JPG, WebP": "Gambar proyek lebih dari 100 KB atau bukan PNG, JPG, WebP",
+  "Холст #screen растянут на всю игру. cube.score(n) — показать очки.": "Kanvas #screen memenuhi seluruh game. cube.score(n) menampilkan skor.",
+  "Нажми на шарик": "Ketuk bolanya",
+  "print() пишет на экран.": "print() menulis ke layar.",
+  "Холст тот же: from js import document. cube.score(n) — очки.": "Kanvas yang sama: from js import document. cube.score(n) untuk skor.",
+  "Случайные числа от 1 до 10 — смотри, как считает Python": "Angka acak 1 sampai 10: lihat Python menghitung",
+  "Готово!": "Selesai!",
+  "Нажми меня": "Ketuk aku",
 });

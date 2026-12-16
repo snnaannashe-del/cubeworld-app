@@ -3906,4 +3906,11 @@ CW.словарь('es', {
   "Не удалось открыть картинку": "No se pudo abrir la imagen",
   "Своя картинка": "Tu imagen",
   "Картинка проекта больше 100 КБ или не PNG, JPG, WebP": "La imagen del proyecto supera 100 KB o no es PNG, JPG, WebP",
+  "Холст #screen растянут на всю игру. cube.score(n) — показать очки.": "El lienzo #screen ocupa todo el juego. cube.score(n) muestra la puntuación.",
+  "Нажми на шарик": "Toca la pelota",
+  "print() пишет на экран.": "print() escribe en la pantalla.",
+  "Холст тот же: from js import document. cube.score(n) — очки.": "El mismo lienzo: from js import document. cube.score(n) para la puntuación.",
+  "Случайные числа от 1 до 10 — смотри, как считает Python": "Números aleatorios del 1 al 10: mira cómo cuenta Python",
+  "Готово!": "¡Listo!",
+  "Нажми меня": "Tócame",
 });

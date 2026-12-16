@@ -3903,4 +3903,11 @@ CW.словарь('fi', {
   "Не удалось открыть картинку": "Kuvaa ei voitu avata",
   "Своя картинка": "Oma kuva",
   "Картинка проекта больше 100 КБ или не PNG, JPG, WebP": "Projektin kuva on yli 100 kt tai ei PNG, JPG, WebP",
+  "Холст #screen растянут на всю игру. cube.score(n) — показать очки.": "Kangas #screen täyttää koko pelin. cube.score(n) näyttää pisteet.",
+  "Нажми на шарик": "Napauta palloa",
+  "print() пишет на экран.": "print() kirjoittaa näytölle.",
+  "Холст тот же: from js import document. cube.score(n) — очки.": "Sama kangas: from js import document. cube.score(n) pisteille.",
+  "Случайные числа от 1 до 10 — смотри, как считает Python": "Satunnaislukuja 1–10: katso, miten Python laskee",
+  "Готово!": "Valmis!",
+  "Нажми меня": "Napauta minua",
 });

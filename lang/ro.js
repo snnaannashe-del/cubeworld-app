@@ -3903,4 +3903,11 @@ CW.словарь('ro', {
   "Не удалось открыть картинку": "Imaginea nu s-a putut deschide",
   "Своя картинка": "Imagine proprie",
   "Картинка проекта больше 100 КБ или не PNG, JPG, WebP": "Imaginea proiectului depășește 100 KB sau nu e PNG, JPG, WebP",
+  "Холст #screen растянут на всю игру. cube.score(n) — показать очки.": "Pânza #screen umple tot jocul. cube.score(n) arată scorul.",
+  "Нажми на шарик": "Atinge mingea",
+  "print() пишет на экран.": "print() scrie pe ecran.",
+  "Холст тот же: from js import document. cube.score(n) — очки.": "Aceeași pânză: from js import document. cube.score(n) pentru scor.",
+  "Случайные числа от 1 до 10 — смотри, как считает Python": "Numere aleatorii de la 1 la 10: vezi cum numără Python",
+  "Готово!": "Gata!",
+  "Нажми меня": "Atinge-mă",
 });
