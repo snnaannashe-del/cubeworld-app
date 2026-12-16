@@ -7636,3 +7636,5 @@ html[data-движение="нет"] .кр-квадрат .кр-куб{ animatio
 .ок-подложка.сс-свёрнут[class] .ок-окно:not(.широкое):not(.узкое){
   border-bottom-left-radius:20px; border-bottom-right-radius:20px;
 }
+
+.сс-бот{ border:0; background:none; padding:0; color:var(--синий); font:inherit; font-weight:700; cursor:pointer; }
