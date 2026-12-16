@@ -4946,6 +4946,9 @@ select.кб-строка{ cursor:pointer; }
 .зи-дар:first-child{ color:#fbbf24; border-color:rgba(251,191,36,.35); }
 .зи-дар:last-child{ color:#e879f9; border-color:rgba(232,121,249,.35); }
 .зи-дар:hover{ background:var(--поле); }
+/* v=1186 · своя работа: кнопки видны, но приглушены. */
+.зи-свои .зи-дар{ opacity:.45; }
+.зи-свои .зи-дар:hover{ opacity:.7; }
 .зи-карта:focus-visible{ outline:2px solid var(--синий); outline-offset:2px; }
 
 /* ══ ИГРЫ ОТ АВТОРОВ (v=1153) ══════════════════════════════════════

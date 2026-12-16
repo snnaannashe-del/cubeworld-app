@@ -3062,6 +3062,7 @@ CW.словарь('hu', {
   'Погашено входов: {н}': 'Beváltott belépők: {н}',
   'Погода не пришла': 'Az időjárás nem jött meg',
   'Подарок автору': 'Ajándék a szerzőnek',
+  'Это ваша работа: чаевые и подарки вам пришлют другие': 'Ez a te munkád: borravalót és ajándékot mások küldenek neked',
   'Подзаголовок': 'Alcím',
   'Подписка уже включена.': 'Az előfizetés már be van kapcsolva.',
   'Пожары: нужен бесплатный ключ NASA FIRMS. Без него данных нет.': 'Tüzek: ingyenes NASA FIRMS kulcs kell. Nélküle nincs adat.',

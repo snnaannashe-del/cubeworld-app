@@ -3062,6 +3062,7 @@ CW.словарь('fi', {
   'Погашено входов: {н}': 'Käytettyjä sisäänkäyntejä: {н}',
   'Погода не пришла': 'Sää ei tullut',
   'Подарок автору': 'Lahja tekijälle',
+  'Это ваша работа: чаевые и подарки вам пришлют другие': 'Tämä on oma työsi: juomarahat ja lahjat lähettävät muut',
   'Подзаголовок': 'Alaotsikko',
   'Подписка уже включена.': 'Tilaus on jo päällä.',
   'Пожары: нужен бесплатный ключ NASA FIRMS. Без него данных нет.': 'Palot: tarvitaan ilmainen NASA FIRMS -avain. Ilman sitä tietoja ei ole.',

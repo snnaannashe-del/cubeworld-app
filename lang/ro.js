@@ -3062,6 +3062,7 @@ CW.словарь('ro', {
   'Погашено входов: {н}': 'Intrări folosite: {н}',
   'Погода не пришла': 'Vremea nu a venit',
   'Подарок автору': 'Un cadou pentru autor',
+  'Это ваша работа: чаевые и подарки вам пришлют другие': 'Este lucrarea ta: bacșișurile și cadourile ți le trimit alții',
   'Подзаголовок': 'Subtitlu',
   'Подписка уже включена.': 'Abonamentul e deja pornit.',
   'Пожары: нужен бесплатный ключ NASA FIRMS. Без него данных нет.': 'Incendii: e nevoie de o cheie gratuită NASA FIRMS. Fără ea nu sunt date.',
