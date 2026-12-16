@@ -5052,9 +5052,19 @@ select.кб-строка{ cursor:pointer; }
 /* v=1162 · один пульт редактора: плашка, в ней клетки «значок + подпись».
    На телефоне клетки делят ширину поровну и переносятся вторым рядом
    внутри той же плашки. */
-.уи-пульт{ display:grid; grid-template-columns:repeat(auto-fill, minmax(64px, 1fr)); gap:2px;
+/* v=1163 · Анна: «тут же я говорил слайдер» — одна строка, которая
+   листается вбок пальцем; полосы прокрутки не видно. На компьютере
+   все клетки и так помещаются. */
+.уи-пульт{ display:flex; flex-wrap:nowrap; gap:2px; overflow-x:auto; overflow-y:hidden;
+  -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; scrollbar-width:none;
+  overscroll-behavior-x:contain;
   margin-top:10px; padding:4px; border-radius:14px;
   background:var(--поле); border:1px solid var(--край); }
+.уи-пульт::-webkit-scrollbar{ display:none; }
+.уи-пульт .уи-клетка{ flex:1 0 64px; scroll-snap-align:start; }
+/* Справа ещё есть кнопки — край плашки тает, видно, что можно листать. */
+.уи-пульт.дальше{ -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);
+  mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent); }
 .уи-клетка{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
   min-height:48px; padding:6px 2px; border:0; border-radius:10px; background:none; cursor:pointer;
   color:var(--текст2); font:inherit; font-size:0.6333rem; line-height:1.15; text-align:center; }

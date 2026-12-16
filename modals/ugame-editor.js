@@ -219,6 +219,13 @@ CW.модаль('ugame-editor', function (данные) {
   }));
   if (ид) ряд.appendChild(клетка('урна', Т('Удалить'), удалить, 'опасно'));
   право.appendChild(ряд);
+  /* v=1163 · слайдер: пока справа есть спрятанные кнопки, край тает. */
+  function крайПульта() {
+    ряд.classList.toggle('дальше', ряд.scrollLeft + ряд.clientWidth < ряд.scrollWidth - 4);
+  }
+  ряд.addEventListener('scroll', крайПульта, { passive: true });
+  if (window.ResizeObserver) new ResizeObserver(крайПульта).observe(ряд);
+  setTimeout(крайПульта, 50);
   var наПаузе = false;
   пультИгры();
   function клетка(зн, подпись, делать, вид) {
