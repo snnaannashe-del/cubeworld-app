@@ -5,5 +5,6 @@
     <string name="package_name">space.cubeworld.app</string>
     <string name="custom_url_scheme">space.cubeworld.app</string>
     <string name="cw_saved">Saved</string>
+    <string name="cw_downloading">Downloading…</string>
     <string name="cw_not_saved">Could not save the file</string>
 </resources>

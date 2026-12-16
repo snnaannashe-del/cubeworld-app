@@ -56,6 +56,8 @@ public class FilesPlugin extends Plugin {
 
     private final ExecutorService pool = Executors.newSingleThreadExecutor();
     private final Map<String, Part> parts = new ConcurrentHashMap<>();
+    private String lastBlob = "";
+    private long lastBlobAt = 0;
 
     private static class Part {
         File file;
@@ -157,10 +159,54 @@ public class FilesPlugin extends Plugin {
         });
     }
 
+    /**
+     * Сеть безопасности: окно сайта никогда не уходит само на файл.
+     *
+     * Анни (v=1180): «переустановил на андроид, а картинка просто
+     * расширилась, и можно только закрыть приложение». Если страница по
+     * какой-то причине (старая копия сайта в памяти телефона, чужая
+     * ссылка) всё же ведёт окно на картинку, ролик или blob:, мы не
+     * уходим со страницы, а сохраняем файл сами.
+     */
+    @Override
+    public Boolean shouldOverrideLoad(Uri url) {
+        if (url == null || url.getScheme() == null) return null;
+        String scheme = url.getScheme().toLowerCase();
+        if (scheme.equals("blob")) {
+            // Файл есть только в памяти страницы: пусть страница отдаст его нам.
+            // Один и тот же blob: просим один раз, иначе старая страница,
+            // которая снова ведёт на него, закрутила бы круг.
+            long now = System.currentTimeMillis();
+            if (url.toString().equals(lastBlob) && now - lastBlobAt < 10000) return true;
+            lastBlob = url.toString();
+            lastBlobAt = now;
+            String u = url.toString().replace("\\", "\\\\").replace("'", "\\'");
+            getActivity().runOnUiThread(() ->
+                getBridge().getWebView().evaluateJavascript(
+                    "(function(u){try{if(window.CW&&CW.скачать){CW.скачать(u,'');}}catch(e){}})('" + u + "')", null)
+            );
+            return true;
+        }
+        if (scheme.equals("data")) return true;
+        if (!(scheme.equals("http") || scheme.equals("https"))) return null;
+        if (!looksLikeFile(url)) return null;
+        downloadFromWebView(url.toString(), null, null);
+        return true;
+    }
+
+    static boolean looksLikeFile(Uri url) {
+        String host = url.getHost() == null ? "" : url.getHost().toLowerCase();
+        String path = url.getPath() == null ? "" : url.getPath().toLowerCase();
+        if (host.equals("media.cube-world.space") || host.endsWith(".b-cdn.net")) return true;
+        if (path.startsWith("/media/") || path.startsWith("/uploads/")) return true;
+        return path.matches(".*\\.(jpe?g|png|gif|webp|heic|heif|avif|bmp|mp4|m4v|mov|webm|mkv|avi|mp3|m4a|wav|ogg|opus|flac|aac|pdf|zip|rar|7z|apk|docx?|xlsx?|pptx?|txt)$");
+    }
+
     /** Для ссылок, которые WebView сам пытается скачать (DownloadListener). */
     void downloadFromWebView(String url, String contentDisposition, String mime) {
         if (url == null || !(url.startsWith("https://") || url.startsWith("http://"))) return;
         String name = URLUtil.guessFileName(url, contentDisposition, mime);
+        toast(getContext().getString(R.string.cw_downloading));
         pool.execute(() -> {
             HttpURLConnection c = null;
             try {

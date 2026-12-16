@@ -1,5 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="cw_saved">Сохранено</string>
+    <string name="cw_downloading">Скачиваю…</string>
     <string name="cw_not_saved">Не получилось сохранить файл</string>
 </resources>

@@ -50,6 +50,24 @@ public class MainActivity extends BridgeActivity {
             }
         });
 
+        // «Назад» всегда выводит из файла обратно на сайт. Раньше, если окно
+        // всё же оказывалось на картинке, выйти можно было только закрыв
+        // приложение.
+        getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                WebView wv = getBridge().getWebView();
+                String current = wv.getUrl();
+                if (current != null && wv.canGoBack() && showsFile(current)) {
+                    wv.goBack();
+                    return;
+                }
+                setEnabled(false);
+                getOnBackPressedDispatcher().onBackPressed();
+                setEnabled(true);
+            }
+        });
+
         getBridge().addWebViewListener(
             new WebViewListener() {
                 @Override
@@ -95,6 +113,16 @@ public class MainActivity extends BridgeActivity {
             return out.build();
         });
         ViewCompat.requestApplyInsets(decor);
+    }
+
+    // Окно показывает не страницу сайта, а сам файл (картинку, ролик, blob:).
+    private static boolean showsFile(String url) {
+        if (url.startsWith("blob:") || url.startsWith("data:")) return true;
+        try {
+            return FilesPlugin.looksLikeFile(android.net.Uri.parse(url));
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     @Override

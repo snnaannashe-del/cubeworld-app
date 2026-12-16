@@ -1847,6 +1847,11 @@
     var кап = окно.Capacitor;
     var андроид = !!(кап && кап.isNativePlatform && кап.isNativePlatform()
                      && кап.getPlatform && кап.getPlatform() === 'android');
+    /* v=1180 · приложение Android узнаём и по подписи в userAgent: если
+       мост Capacitor на странице почему-то не поднялся, окно всё равно
+       нельзя уводить на файл. */
+    var ua = (окно.navigator && окно.navigator.userAgent) || '';
+    if (/CubeWorldApp/.test(ua) && /Android/i.test(ua)) андроид = true;
     if (андроид) { наАндроиде(кап, а, имя); return; }
     /* Айфон и файл уже в памяти (CW.приготовитьФайл): «Поделиться»
        открываем прямо в нажатии, пока айфон его помнит. */
