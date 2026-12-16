@@ -8032,3 +8032,14 @@ textarea.сс-пост{ padding-right:118px !important; }
 .арт-подборки .ок-фишка{ font-size:0.6667rem; padding:4px 10px; min-height:0; }
 .арт-подборки .ок-фишка.выбрана{ color:#f472b6; border-color:rgba(244,114,182,.6);
   background:rgba(244,114,182,.12); }
+/* v=1173 · «Нарисовать» и «Загрузить» — одной строкой, по половине ширины. */
+.арт-действия{ grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.арт-большая{ display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:14px;
+  cursor:pointer; text-align:left; font:inherit; color:var(--текст);
+  background:none; border:1px solid var(--край); transition:border-color .14s, background .14s; }
+.арт-большая:hover{ border-color:rgba(244,114,182,.5); background:rgba(244,114,182,.07); }
+.арт-большая:focus-visible{ outline:2px solid var(--синий); outline-offset:2px; }
+.арт-большая-знак{ display:flex; flex:none; }
+.арт-большая-текст{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+.арт-большая-текст b{ font-size:0.8rem; }
+.арт-большая-текст span{ font-size:0.6333rem; color:var(--текст3); line-height:1.25; }
