@@ -3912,6 +3912,13 @@ CW.словарь('de', {
   "Не удалось открыть картинку": "Bild konnte nicht geöffnet werden",
   "Своя картинка": "Eigenes Bild",
   "Картинка проекта больше 100 КБ или не PNG, JPG, WebP": "Projektbild über 100 KB oder kein PNG, JPG, WebP",
+  "Холст #screen растянут на всю игру. cube.score(n) — показать очки.": "Die Leinwand #screen füllt das ganze Spiel. cube.score(n) zeigt die Punkte.",
+  "Нажми на шарик": "Tippe auf den Ball",
+  "print() пишет на экран.": "print() schreibt auf den Bildschirm.",
+  "Холст тот же: from js import document. cube.score(n) — очки.": "Gleiche Leinwand: from js import document. cube.score(n) für Punkte.",
+  "Случайные числа от 1 до 10 — смотри, как считает Python": "Zufallszahlen von 1 bis 10: sieh zu, wie Python zählt",
+  "Готово!": "Fertig!",
+  "Нажми меня": "Tipp mich an",
   /* v=1156 · смайлы у любого поля */
   "Не влезает: поле уже почти полное": "Passt nicht: Das Feld ist fast voll",
   "Смайлы не приехали: обнови страницу": "Emojis nicht geladen: Seite neu laden",

@@ -3903,6 +3903,13 @@ CW.словарь('hu', {
   "Не удалось открыть картинку": "Nem sikerült megnyitni a képet",
   "Своя картинка": "Saját kép",
   "Картинка проекта больше 100 КБ или не PNG, JPG, WebP": "A projekt képe 100 KB-nál nagyobb vagy nem PNG, JPG, WebP",
+  "Холст #screen растянут на всю игру. cube.score(n) — показать очки.": "A #screen vászon kitölti az egész játékot. A cube.score(n) mutatja a pontokat.",
+  "Нажми на шарик": "Koppints a labdára",
+  "print() пишет на экран.": "A print() a képernyőre ír.",
+  "Холст тот же: from js import document. cube.score(n) — очки.": "Ugyanaz a vászon: from js import document. cube.score(n) a pontokhoz.",
+  "Случайные числа от 1 до 10 — смотри, как считает Python": "Véletlen számok 1-től 10-ig: nézd, hogyan számol a Python",
+  "Готово!": "Kész!",
+  "Нажми меня": "Koppints rám",
   /* v=1156 · смайлы у любого поля */
   "Не влезает: поле уже почти полное": "Nem fér el: a mező majdnem tele van",
   "Смайлы не приехали: обнови страницу": "Az emojik nem töltődtek be: frissítsd az oldalt",

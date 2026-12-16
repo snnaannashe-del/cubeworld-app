@@ -202,10 +202,19 @@
     };
   };
 
-  /* ── ЗАГОТОВКИ: с чего начать, когда кода ещё нет ── */
-  CW.заготовкаИгры = {
-    js: [
-      '// Холст #screen растянут на всю игру. cube.score(n) — показать очки.',
+  /* ── ЗАГОТОВКИ: с чего начать, когда кода ещё нет ──
+     v=1156 · Надписи и комментарии заготовки — на языке человека
+     (Анна видела английское окно и русский код). Поэтому заготовка
+     собирается в миг, когда её берут, через Т(). Строки, что попадают
+     в код, проходят через JSON.stringify: кавычка в переводе не
+     сломает программу. */
+  function т(фраза) { return (typeof окно.Т === 'function') ? окно.Т(фраза) : фраза; }
+  function стр(фраза) { return JSON.stringify(т(фраза)); }
+  function строка(фраза) { return т(фраза).replace(/[\r\n]+/g, ' '); }
+
+  var ЗАГОТОВКИ = {
+    js: function () { return [
+      '// ' + строка('Холст #screen растянут на всю игру. cube.score(n) — показать очки.'),
       'const c = document.getElementById("screen");',
       'const g = c.getContext("2d");',
       'let x = 60, y = 60, dx = 3, dy = 2, score = 0;',
@@ -216,20 +225,20 @@
       '  if (y < 20 || y > c.height - 20) dy = -dy;',
       '  g.fillStyle = "#070812"; g.fillRect(0, 0, c.width, c.height);',
       '  g.fillStyle = "#a78bfa"; g.beginPath(); g.arc(x, y, 20, 0, Math.PI * 2); g.fill();',
-      '  g.fillStyle = "#fff"; g.font = "16px sans-serif"; g.fillText("Нажми: " + score, 12, 24);',
+      '  g.fillStyle = "#fff"; g.font = "16px sans-serif"; g.fillText(' + стр('Нажми на шарик') + ' + ": " + score, 12, 24);',
       '  requestAnimationFrame(step);',
       '}',
       'step();'
-    ].join('\n'),
-    python: [
-      '# Python ' + CW.питонВерсия + ' прямо в кубе. print() пишет на экран.',
-      '# Холст тот же: from js import document. cube.score(n) — очки.',
+    ].join('\n'); },
+    python: function () { return [
+      '# Python ' + CW.питонВерсия + ' · ' + строка('print() пишет на экран.'),
+      '# ' + строка('Холст тот же: from js import document. cube.score(n) — очки.'),
       'import asyncio, random',
       'from js import document, cube',
       '',
       'c = document.getElementById("screen")',
       'g = c.getContext("2d")',
-      'print("Угадай число от 1 до 10 — смотри, как считает Python")',
+      'print(' + стр('Случайные числа от 1 до 10 — смотри, как считает Python') + ')',
       'for i in range(10):',
       '    n = random.randint(1, 10)',
       '    g.fillStyle = "#070812"; g.fillRect(0, 0, c.width, c.height)',
@@ -237,22 +246,31 @@
       '    g.fillText(str(n), c.width / 2 - 14, c.height / 2)',
       '    cube.score(i + 1)',
       '    await asyncio.sleep(0.5)',
-      'print("Готово!")'
-    ].join('\n'),
-    html: [
+      'print(' + стр('Готово!') + ')'
+    ].join('\n'); },
+    html: function () {
+      var жми = т('Нажми меня').replace(/[<>&"]/g, '');
+      return [
       '<!doctype html>',
-      '<html><head><style>',
+      '<html><head><meta charset="utf-8"><style>',
       '  body { margin:0; height:100vh; display:grid; place-items:center;',
       '         background:#070812; color:#fff; font:16px sans-serif; }',
       '  button { font-size:20px; padding:12px 22px; border-radius:12px; }',
       '</style></head><body>',
-      '  <button id="b">Нажми меня: 0</button>',
+      '  <button id="b">' + жми + ': 0</button>',
       '  <script>',
       '    let n = 0;',
-      '    b.onclick = () => { n++; b.textContent = "Нажми меня: " + n; cube.score(n); };',
+      '    b.onclick = () => { n++; b.textContent = ' + JSON.stringify(жми) + ' + ": " + n; cube.score(n); };',
       '  <\/script>',
       '</body></html>'
-    ].join('\n')
+    ].join('\n'); }
   };
+
+  /* Снаружи по-прежнему CW.заготовкаИгры.js / .python / .html — только
+     каждый раз свежая, на текущем языке. */
+  CW.заготовкаИгры = {};
+  Object.keys(ЗАГОТОВКИ).forEach(function (я) {
+    Object.defineProperty(CW.заготовкаИгры, я, { enumerable: true, get: ЗАГОТОВКИ[я] });
+  });
 
 })(window, document);
