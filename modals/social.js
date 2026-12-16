@@ -42,7 +42,7 @@ CW.модаль('social', function () {
     { к: 'twitch',     имя: 'Twitch',     цвет: '#9146FF', вид: 'рамка',
       пример: 'twitch.tv/name' },
     { к: 'tiktok',     имя: 'TikTok',     цвет: '#25F4EE', вид: 'рамка',
-      пример: 'tiktok.com/@user/video/…' },
+      пример: 'tiktok.com/@user' },
     { к: 'instagram',  имя: 'Instagram',  цвет: '#E1306C', вид: 'рамка',
       пример: 'instagram.com/p/…' },
     { к: 'x',          имя: 'X',          цвет: '#E7E9EA', вид: 'рамка',
@@ -318,7 +318,12 @@ CW.модаль('social', function () {
     }
     if (к === 'tiktok') {
       м = с.match(/tiktok\.com\/.*\/video\/(\d+)/i);
-      return м ? 'https://www.tiktok.com/player/v1/' + м[1] : null;
+      if (м) return 'https://www.tiktok.com/player/v1/' + м[1];
+      /* v=1133 · Профиль целиком: tiktok.com/@имя, хвост ?_r=…&_t=…
+         от кнопки «Поделиться» отбрасываем. Отдельного адреса-плеера
+         у профиля нет, TikTok показывает его своим embed.js. */
+      м = с.match(/tiktok\.com\/@([A-Za-z0-9_.]{2,24})/i);
+      return м ? 'tiktok-профиль:' + м[1] : null;
     }
     if (к === 'instagram') {
       м = с.match(/instagram\.com\/(?:[A-Za-z0-9_.]+\/)?(p|reel|tv)\/([A-Za-z0-9_-]+)/i);
@@ -351,7 +356,22 @@ CW.модаль('social', function () {
       return;
     }
     var высокий = п.к === 'tiktok' || п.к === 'instagram' || п.к === 'x';
-    куда.appendChild(фрейм(адрес, высокий));
+    if (адрес.indexOf('tiktok-профиль:') === 0) {
+      /* Профиль TikTok — их собственная вставка (blockquote + embed.js)
+         в отдельной рамке, чтобы чужой скрипт не жил на нашей странице. */
+      var имя = адрес.slice(15);
+      var ф = фрейм('about:blank', true);
+      ф.removeAttribute('src');
+      ф.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox');
+      ф.srcdoc = '<!doctype html><html><body style="margin:0;background:transparent">'
+        + '<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@' + имя + '" data-unique-id="' + имя
+        + '" data-embed-type="creator" style="max-width:780px;min-width:288px;margin:0">'
+        + '<section><a target="_blank" href="https://www.tiktok.com/@' + имя + '">@' + имя + '</a></section></blockquote>'
+        + '<script async src="https://www.tiktok.com/embed.js"><\/script></body></html>';
+      куда.appendChild(ф);
+    } else {
+      куда.appendChild(фрейм(адрес, высокий));
+    }
     var а = э('a', 'сс-ссылка', Т('Открыть'));
     а.href = src.indexOf('http') === 0 ? src : 'https://' + src;
     а.target = '_blank';
