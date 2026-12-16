@@ -3788,6 +3788,8 @@ CW.словарь('vi', {
   "Пост длиннее 4000 знаков": "Bài đăng dài hơn 4000 ký tự",
   "Канал уже привязан к другому человеку": "Kênh này đã được liên kết với người khác",
   "Это не твой канал": "Đây không phải kênh của bạn",
+  "Эта площадка открыта на Сильвере и Голде. На Випе бесплатно: Instagram, Telegram, VK и YouTube.": "Nền tảng này mở với gói Bạc và Vàng. Miễn phí trên Vip: Instagram, Telegram, VK và YouTube.",
+  "Выбрать тариф": "Chọn gói",
   "Подключай любые виджеты со своими социальными сетями и смотри только свой контент без рекламы.": "Kết nối bất kỳ tiện ích nào từ mạng xã hội của bạn và chỉ xem nội dung của bạn, không quảng cáo.",
   "Подключить свой канал": "Kết nối kênh của tôi",
   "Откроется Telegram: выбери канал и добавь бота. Потом вернись сюда.": "Telegram sẽ mở: chọn kênh và thêm bot. Sau đó quay lại đây.",

@@ -3788,6 +3788,8 @@ CW.словарь('id', {
   "Пост длиннее 4000 знаков": "Postingan lebih dari 4000 karakter",
   "Канал уже привязан к другому человеку": "Kanal ini sudah terhubung ke orang lain",
   "Это не твой канал": "Ini bukan kanal kamu",
+  "Эта площадка открыта на Сильвере и Голде. На Випе бесплатно: Instagram, Telegram, VK и YouTube.": "Platform ini terbuka di Perak dan Emas. Gratis di Vip: Instagram, Telegram, VK, dan YouTube.",
+  "Выбрать тариф": "Pilih paket",
   "Подключай любые виджеты со своими социальными сетями и смотри только свой контент без рекламы.": "Hubungkan widget apa pun dari media sosialmu dan lihat hanya kontenmu sendiri, tanpa iklan.",
   "Подключить свой канал": "Hubungkan kanal saya",
   "Откроется Telegram: выбери канал и добавь бота. Потом вернись сюда.": "Telegram akan terbuka: pilih kanal dan tambahkan bot. Lalu kembali ke sini.",

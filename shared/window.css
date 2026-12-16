@@ -7829,6 +7829,11 @@ html[data-движение="нет"] .кр-квадрат .кр-куб{ animatio
 .сс-плюс{ width:30px; padding:0; display:flex; align-items:center; justify-content:center; }
 .сс-плюс svg{ width:14px; height:14px; }
 .сс-добавить{ display:flex; flex-direction:column; gap:8px; padding:6px 0; }
+/* v=1166 · площадка не по тарифу: замок на плитке и окно «выбрать тариф». */
+.сс-плитка.сс-заперто .сс-буква, .сс-плитка.сс-заперто .сс-имя{ opacity:.5; }
+.сс-замок{ position:absolute; top:5px; inset-inline-end:6px; font-size:0.7rem; line-height:1; }
+.сс-пусто{ display:flex; flex-direction:column; align-items:center; gap:14px; padding:26px 10px;
+  text-align:center; font-size:0.8667rem; color:var(--текст2); line-height:1.5; }
 .сс-подсказка{ font-size:0.8667rem; font-weight:600; }
 .сс-мелко{ font-size:0.7333rem; color:var(--текст3); line-height:1.4; }
 .сс-запись{

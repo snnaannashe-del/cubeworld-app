@@ -3788,6 +3788,8 @@ CW.словарь('fi', {
   "Пост длиннее 4000 знаков": "Julkaisu on yli 4000 merkkiä",
   "Канал уже привязан к другому человеку": "Kanava on jo yhdistetty toiselle",
   "Это не твой канал": "Tämä ei ole sinun kanavasi",
+  "Эта площадка открыта на Сильвере и Голде. На Випе бесплатно: Instagram, Telegram, VK и YouTube.": "Tämä palvelu on auki Hopealla ja Kullalla. Ilmaiseksi Vipillä: Instagram, Telegram, VK ja YouTube.",
+  "Выбрать тариф": "Valitse tilaus",
   "Подключай любые виджеты со своими социальными сетями и смотри только свой контент без рекламы.": "Yhdistä mitä tahansa somepalvelujesi widgetejä ja katso vain omaa sisältöäsi ilman mainoksia.",
   "Подключить свой канал": "Yhdistä oma kanava",
   "Откроется Telegram: выбери канал и добавь бота. Потом вернись сюда.": "Telegram avautuu: valitse kanava ja lisää botti. Palaa sitten tänne.",
