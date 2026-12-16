@@ -227,4 +227,20 @@ CW.словарь('en', {
   'Выставить услугу': 'List a service',
   'Выставляем услугу': 'Listing the service',
   'Отвечаю вслух': 'Answering out loud',   // v=920
+
+  /* ── v=1183 · «Арт», «Музыка», приложения, соцсети, холст, студия ── */
+  "Открыть «Арт»": "Open Art",
+  "Открыть «Музыку»": "Open Music",
+  "Приложения авторов": "Authors' apps",
+  "Соцсети в кубе": "Socials in the cube",
+  "Создать игру или приложение": "Create a game or app",
+  "Нарисовать работу": "Draw a work",
+  "Создать трек": "Create a track",
+  "Открываю «Арт»": "Opening Art",
+  "Открываю «Музыку»": "Opening Music",
+  "Открываю приложения": "Opening apps",
+  "Открываю соцсети": "Opening socials",
+  "Создаём проект": "Creating a project",
+  "Открываю холст": "Opening the canvas",
+  "Открываю студию": "Opening the studio",
 });

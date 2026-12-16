@@ -587,4 +587,74 @@ CW.словарь('en', {
     "Thirty gifts, from a Rose for 1 CUBE to a Legend Cube for 1000. Half of a gift’s price goes to the host, half stays with the platform.",
   "Нет. Игры дают очки и личный рекорд, он хранится в твоём браузере. CUBE начисляет сервер за активность и просмотры: рисовать монеты в браузере значило бы врать.":
     "No. Games give points and a personal record, kept in your browser. CUBE is credited by the server for activity and views: drawing coins in the browser would be a lie.",
+
+  /* ── v=1183 · Игры, арт и музыка; соцсети, смайлы и чаты ── */
+  "Что нового в окне «Игры»?":
+    "What's new in the Games window?",
+  "Шесть вкладок: «Игры», «Приложения», «Арт», «Музыка», «Новые» и «Мои». Игры и приложения делают сами люди, в «Арт» художники выкладывают работы, в «Музыку» музыканты выкладывают минусы и песни. Плюс в шапке создаёт новое для той вкладки, на которой ты стоишь.":
+    "Six tabs: Games, Apps, Art, Music, New and Mine. Games and apps are made by people themselves, artists post their works in Art, and musicians post beats and songs in Music. The plus in the header creates something new for the tab you are on.",
+  "Игры, арт и музыка":
+    "Games, art and music",
+  "Как сделать свою игру или приложение?":
+    "How do I make my own game or app?",
+  "Окно «Игры», плюс в шапке, «Создать проект». Выбери игру или приложение, дай название, описание, значок и цвет. Добавь файлы на JavaScript, Python или HTML и звёздочкой отметь главный. «Запустить» включает проект тут же, «Проверить» прогоняет код через правила и ИИ, галка публикует.":
+    "Games window, plus in the header, Create project. Choose a game or an app, give it a name, a description, an icon and a colour. Add files in JavaScript, Python or HTML and mark the main one with a star. Run starts the project right there, Check runs the code through the rules and AI, and the tick publishes it.",
+  "Безопасно ли запускать чужие игры?":
+    "Is it safe to run other people's games?",
+  "Да. Игра работает в закрытой песочнице и не дотягивается до аккаунта, кошелька, переписки и интернета. Перед выходом код проверяет машина: майнинг, кражу ключей и паролей и попытки выбраться из игры она не пропускает.":
+    "Yes. A game runs in a closed sandbox and cannot reach your account, wallet, chats or the internet. Before release a machine checks the code: mining, stealing keys and passwords and attempts to break out of the game are not let through.",
+  "Как игра попадает в общий магазин?":
+    "How does a game get into the main store?",
+  "Сначала она стоит в «Новых». В магазин она переходит, когда наберёт 3 лайка и не меньше 70 % хороших оценок. 5 жалоб от разных людей прячут игру: её видит только автор, пока не поправит и не пройдёт проверку заново.":
+    "First it sits in New. It moves to the store once it has 3 likes and at least 70% good ratings. 5 reports from different people hide the game: only the author sees it until they fix it and pass the check again.",
+  "Сколько можно выкладывать в сутки?":
+    "How much can I publish per day?",
+  "Игр и приложений, работ в «Арт» и треков в «Музыку»: на Випе по 1, на Сильвере по 3, на Голде по 5 в сутки. Счёт идёт по суткам UTC и обнуляется в полночь.":
+    "Games and apps, works in Art and tracks in Music: 1 each on Vip, 3 each on Silver, 5 each on Gold per day. The count runs by UTC days and resets at midnight.",
+  "Что такое раздел «Арт»?":
+    "What is the Art section?",
+  "Вкладка в окне «Игры» для художников: работы плиткой и подборки «Новые», «Популярные», «Мои» и «Черновики». У каждой работы есть лайк, чаевые, подарок и «Повторить».":
+    "A tab in the Games window for artists: works as tiles and the New, Popular, Mine and Drafts collections. Every work has a like, a tip, a gift and Remix.",
+  "Как нарисовать и выложить работу?":
+    "How do I draw and post a work?",
+  "На вкладке «Арт» нажми плюс: откроется холст с кистями, слоями, палитрой, ластиком, заливкой, отменой и нажимом. Можно и загрузить готовую картинку, гифку или анимацию. Черновики хранятся только в этом браузере, на сервер они не уходят.":
+    "On the Art tab press the plus: a canvas opens with brushes, layers, a palette, an eraser, fill, undo and pen pressure. You can also upload a ready picture, GIF or animation. Drafts are kept only in this browser and never go to the server.",
+  "Что делает «Повторить»?":
+    "What does Remix do?",
+  "Открывает твою версию чужой работы: в «Арт» холст поверх этой картинки, в «Музыке» студию с ритмом этого трека.":
+    "It opens your own version of someone else's work: in Art a canvas over that picture, in Music the studio with that track's beat.",
+  "Что такое раздел «Музыка»?":
+    "What is the Music section?",
+  "Вкладка в окне «Игры» с минусами и песнями авторов: «Все», «Минусы», «Песни», «Новые», «Понравилось» и «Мои». Трек можно послушать, лайкнуть, отправить чаевые или подарок, положить себе в плеер или скачать.":
+    "A tab in the Games window with authors' beats and songs: All, Beats, Songs, New, Liked and Mine. You can listen to a track, like it, send a tip or a gift, add it to your player or download it.",
+  "Как сделать минус или песню?":
+    "How do I make a beat or a song?",
+  "На вкладке «Музыка» нажми плюс: откроется студия. «Пэды» 4×4 для барабанов, баса, аккордов и голоса, «Ритм» на 16 шагов с восемью узорами, «Пианино» на две октавы, «Песня» для записи голоса поверх минуса с эффектами и своего mp3, «Звук» для темпа и громкости дорожек. Черновик сохраняется сам, галка сводит трек в mp3 или wav.":
+    "On the Music tab press the plus: the studio opens. 4×4 pads for drums, bass, chords and voice, a 16-step beat grid with eight patterns, a two-octave piano, a song sheet to record your voice over the beat with effects or under your own mp3, and a sound sheet for tempo and track volume. The draft saves itself, and the tick mixes the track to mp3 or wav.",
+  "Кто может отправить автору чаевые или подарок?":
+    "Who can send an author a tip or a gift?",
+  "Любой, и на Випе тоже: тариф для этого не нужен. Кнопки «Чаевые» и «Подарок» есть у игр, приложений, работ и треков.":
+    "Anyone, on Vip too: no plan is needed for that. Games, apps, works and tracks all have Tip and Gift buttons.",
+  "Играет ли музыка при переходе между разделами?":
+    "Does music keep playing when I switch sections?",
+  "Да. Песня продолжается на новой странице с той же секунды, с короткой заминкой на загрузку. Совсем её останавливает кнопка СТОП или крестик.":
+    "Yes. The song continues on the new page from the same second, with a short pause while the page loads. The STOP button or the cross stops it for good.",
+  "Что такое соцсети в кубе?":
+    "What are socials in the cube?",
+  "Кнопка «Соцсети» с глобусом в полосе мира. Выбираешь площадку, кнопкой «+» добавляешь ссылку на канал и дальше смотришь его прямо в кубе. Писать из куба можно только в свои каналы Telegram, куда админом добавлен бот CubeWorld. Закрытые каналы не поддерживаются.":
+    "The Socials button with a globe in the world bar. Pick a platform, add a channel link with +, and then watch it right in the cube. You can post from the cube only to your own Telegram channels where the CubeWorld bot is an admin. Private channels are not supported.",
+  "Соцсети, смайлы и чаты":
+    "Socials, emoji and chats",
+  "Какие соцсети открыты на моём тарифе?":
+    "Which socials are open on my plan?",
+  "На Випе Instagram, Telegram, VK и YouTube. Сильвер и Голд открывают все 23 площадки: ещё Twitch, TikTok, X, Reddit, Spotify, SoundCloud, Rutube, RSS, GitHub, Bluesky и другие.":
+    "On Vip: Instagram, Telegram, VK and YouTube. Silver and Gold open all 23 platforms: also Twitch, TikTok, X, Reddit, Spotify, SoundCloud, Rutube, RSS, GitHub, Bluesky and more.",
+  "Где GIF, стикеры и мемы?":
+    "Where are GIFs, stickers and memes?",
+  "Кнопка 🙂 в правом нижнем углу поля, где пишешь текст: в постах, описаниях, «О себе» и других. Там смайлы, GIF, стикеры, мемы и аватары. В полях для кода её нет нарочно: смайл сломал бы код.":
+    "The 🙂 button in the bottom right corner of any field where you write text: posts, descriptions, About me and others. It has emoji, GIFs, stickers, memes and avatars. Code fields don't have it on purpose: an emoji would break the code.",
+  "Можно ли переслать сообщение себе в «Избранное»?":
+    "Can I forward a message to my Saved?",
+  "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
+    "Yes. In the Forward window the first row is always Saved, your personal notebook.",
 });

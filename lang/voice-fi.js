@@ -343,4 +343,20 @@ CW.словарь('fi', {
   'Выставить услугу': 'Laita palvelu esille',
   'Выставляем услугу': 'Laitetaan palvelu esille',
   'Отвечаю вслух': 'Vastaan ääneen',   // v=920
+
+  /* ── v=1183 · «Арт», «Музыка», приложения, соцсети, холст, студия ── */
+  "Открыть «Арт»": "Avaa Taide",
+  "Открыть «Музыку»": "Avaa Musiikki",
+  "Приложения авторов": "Tekijöiden sovellukset",
+  "Соцсети в кубе": "Somet kuutiossa",
+  "Создать игру или приложение": "Luo peli tai sovellus",
+  "Нарисовать работу": "Piirrä teos",
+  "Создать трек": "Luo kappale",
+  "Открываю «Арт»": "Avaan Taiteen",
+  "Открываю «Музыку»": "Avaan Musiikin",
+  "Открываю приложения": "Avaan sovellukset",
+  "Открываю соцсети": "Avaan somet",
+  "Создаём проект": "Luodaan projekti",
+  "Открываю холст": "Avaan kankaan",
+  "Открываю студию": "Avaan studion",
 });

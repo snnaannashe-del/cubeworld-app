@@ -343,4 +343,20 @@ CW.словарь('ro', {
   'Выставить услугу': 'Pune un serviciu',
   'Выставляем услугу': 'Punem serviciul',
   'Отвечаю вслух': 'Răspund cu voce tare',   // v=920
+
+  /* ── v=1183 · «Арт», «Музыка», приложения, соцсети, холст, студия ── */
+  "Открыть «Арт»": "Deschide Artă",
+  "Открыть «Музыку»": "Deschide Muzică",
+  "Приложения авторов": "Aplicațiile autorilor",
+  "Соцсети в кубе": "Rețele sociale în cub",
+  "Создать игру или приложение": "Creează joc sau aplicație",
+  "Нарисовать работу": "Desenează o lucrare",
+  "Создать трек": "Creează o piesă",
+  "Открываю «Арт»": "Deschid Artă",
+  "Открываю «Музыку»": "Deschid Muzică",
+  "Открываю приложения": "Deschid aplicațiile",
+  "Открываю соцсети": "Deschid rețelele sociale",
+  "Создаём проект": "Creăm un proiect",
+  "Открываю холст": "Deschid pânza",
+  "Открываю студию": "Deschid studioul",
 });

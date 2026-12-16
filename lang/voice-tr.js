@@ -343,4 +343,20 @@ CW.словарь('tr', {
   'Выставить услугу': 'Hizmet koy',
   'Выставляем услугу': 'Hizmeti koyuyoruz',
   'Отвечаю вслух': 'Sesli yanıtlıyorum',   // v=920
+
+  /* ── v=1183 · «Арт», «Музыка», приложения, соцсети, холст, студия ── */
+  "Открыть «Арт»": "Sanat'ı aç",
+  "Открыть «Музыку»": "Müzik'i aç",
+  "Приложения авторов": "Yazarların uygulamaları",
+  "Соцсети в кубе": "Küpte sosyal ağlar",
+  "Создать игру или приложение": "Oyun veya uygulama oluştur",
+  "Нарисовать работу": "Eser çiz",
+  "Создать трек": "Parça oluştur",
+  "Открываю «Арт»": "Sanat'ı açıyorum",
+  "Открываю «Музыку»": "Müzik'i açıyorum",
+  "Открываю приложения": "Uygulamaları açıyorum",
+  "Открываю соцсети": "Sosyal ağları açıyorum",
+  "Создаём проект": "Proje oluşturuyoruz",
+  "Открываю холст": "Tuvali açıyorum",
+  "Открываю студию": "Stüdyoyu açıyorum",
 });

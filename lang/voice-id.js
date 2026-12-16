@@ -343,4 +343,20 @@ CW.словарь('id', {
   'Выставить услугу': 'Pasang jasa',
   'Выставляем услугу': 'Memasang jasa',
   'Отвечаю вслух': 'Menjawab dengan suara',   // v=920
+
+  /* ── v=1183 · «Арт», «Музыка», приложения, соцсети, холст, студия ── */
+  "Открыть «Арт»": "Buka Seni",
+  "Открыть «Музыку»": "Buka Musik",
+  "Приложения авторов": "Aplikasi pembuat",
+  "Соцсети в кубе": "Media sosial di kubus",
+  "Создать игру или приложение": "Buat permainan atau aplikasi",
+  "Нарисовать работу": "Gambar karya",
+  "Создать трек": "Buat lagu",
+  "Открываю «Арт»": "Membuka Seni",
+  "Открываю «Музыку»": "Membuka Musik",
+  "Открываю приложения": "Membuka aplikasi",
+  "Открываю соцсети": "Membuka media sosial",
+  "Создаём проект": "Membuat proyek",
+  "Открываю холст": "Membuka kanvas",
+  "Открываю студию": "Membuka studio",
 });

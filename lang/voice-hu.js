@@ -343,4 +343,20 @@ CW.словарь('hu', {
   'Выставить услугу': 'Szolgáltatás kitétele',
   'Выставляем услугу': 'Kitesszük a szolgáltatást',
   'Отвечаю вслух': 'Hangosan válaszolok',   // v=920
+
+  /* ── v=1183 · «Арт», «Музыка», приложения, соцсети, холст, студия ── */
+  "Открыть «Арт»": "Művészet megnyitása",
+  "Открыть «Музыку»": "Zene megnyitása",
+  "Приложения авторов": "Szerzők alkalmazásai",
+  "Соцсети в кубе": "Közösségi oldalak a kockában",
+  "Создать игру или приложение": "Játék vagy alkalmazás létrehozása",
+  "Нарисовать работу": "Mű rajzolása",
+  "Создать трек": "Zeneszám létrehozása",
+  "Открываю «Арт»": "Megnyitom a Művészetet",
+  "Открываю «Музыку»": "Megnyitom a Zenét",
+  "Открываю приложения": "Megnyitom az alkalmazásokat",
+  "Открываю соцсети": "Megnyitom a közösségi oldalakat",
+  "Создаём проект": "Projektet hozunk létre",
+  "Открываю холст": "Megnyitom a vásznat",
+  "Открываю студию": "Megnyitom a stúdiót",
 });

@@ -584,4 +584,74 @@ CW.словарь('cs', {
     "Třicet dárků, od Růže za 1 CUBE po Legendární kostku za 1000. Polovina ceny jde moderátorovi, polovina zůstává platformě.",
   "Нет. Игры дают очки и личный рекорд, он хранится в твоём браузере. CUBE начисляет сервер за активность и просмотры: рисовать монеты в браузере значило бы врать.":
     "Ne. Hry dávají body a osobní rekord uložený ve tvém prohlížeči. CUBE připisuje server za aktivitu a zhlédnutí: kreslit mince v prohlížeči by byla lež.",
+
+  /* ── v=1183 · Игры, арт и музыка; соцсети, смайлы и чаты ── */
+  "Что нового в окне «Игры»?":
+    "Co je nového v okně Hry?",
+  "Шесть вкладок: «Игры», «Приложения», «Арт», «Музыка», «Новые» и «Мои». Игры и приложения делают сами люди, в «Арт» художники выкладывают работы, в «Музыку» музыканты выкладывают минусы и песни. Плюс в шапке создаёт новое для той вкладки, на которой ты стоишь.":
+    "Šest karet: Hry, Aplikace, Umění, Hudba, Nové a Moje. Hry a aplikace dělají sami lidé, v Umění umělci zveřejňují svá díla a v Hudbě hudebníci zveřejňují podklady a písně. Plus v záhlaví vytvoří něco nového pro kartu, na které právě jsi.",
+  "Игры, арт и музыка":
+    "Hry, umění a hudba",
+  "Как сделать свою игру или приложение?":
+    "Jak udělám vlastní hru nebo aplikaci?",
+  "Окно «Игры», плюс в шапке, «Создать проект». Выбери игру или приложение, дай название, описание, значок и цвет. Добавь файлы на JavaScript, Python или HTML и звёздочкой отметь главный. «Запустить» включает проект тут же, «Проверить» прогоняет код через правила и ИИ, галка публикует.":
+    "Okno Hry, plus v záhlaví, Vytvořit projekt. Vyber hru nebo aplikaci, zadej název, popis, ikonu a barvu. Přidej soubory v JavaScriptu, Pythonu nebo HTML a hvězdičkou označ hlavní. Spustit projekt hned zapne, Zkontrolovat prožene kód pravidly a AI, fajfka ho zveřejní.",
+  "Безопасно ли запускать чужие игры?":
+    "Je bezpečné spouštět cizí hry?",
+  "Да. Игра работает в закрытой песочнице и не дотягивается до аккаунта, кошелька, переписки и интернета. Перед выходом код проверяет машина: майнинг, кражу ключей и паролей и попытки выбраться из игры она не пропускает.":
+    "Ano. Hra běží v uzavřeném pískovišti a nedosáhne na účet, peněženku, zprávy ani internet. Před vydáním kód zkontroluje stroj: těžbu kryptoměn, krádež klíčů a hesel a pokusy utéct ze hry nepustí.",
+  "Как игра попадает в общий магазин?":
+    "Jak se hra dostane do obchodu?",
+  "Сначала она стоит в «Новых». В магазин она переходит, когда наберёт 3 лайка и не меньше 70 % хороших оценок. 5 жалоб от разных людей прячут игру: её видит только автор, пока не поправит и не пройдёт проверку заново.":
+    "Nejdřív stojí v Nových. Do obchodu přejde, jakmile získá 3 lajky a aspoň 70 % dobrých hodnocení. 5 nahlášení od různých lidí hru skryje: vidí ji jen autor, dokud ji neopraví a znovu neprojde kontrolou.",
+  "Сколько можно выкладывать в сутки?":
+    "Kolik můžu zveřejnit za den?",
+  "Игр и приложений, работ в «Арт» и треков в «Музыку»: на Випе по 1, на Сильвере по 3, на Голде по 5 в сутки. Счёт идёт по суткам UTC и обнуляется в полночь.":
+    "Her a aplikací, děl v Umění a skladeb v Hudbě: na Vip po 1, na Silver po 3, na Gold po 5 denně. Počítá se podle dnů UTC a o půlnoci se nuluje.",
+  "Что такое раздел «Арт»?":
+    "Co je sekce Umění?",
+  "Вкладка в окне «Игры» для художников: работы плиткой и подборки «Новые», «Популярные», «Мои» и «Черновики». У каждой работы есть лайк, чаевые, подарок и «Повторить».":
+    "Karta v okně Hry pro umělce: díla jako dlaždice a výběry Nové, Oblíbené, Moje a Koncepty. Každé dílo má lajk, spropitné, dárek a Remix.",
+  "Как нарисовать и выложить работу?":
+    "Jak nakreslím a zveřejním dílo?",
+  "На вкладке «Арт» нажми плюс: откроется холст с кистями, слоями, палитрой, ластиком, заливкой, отменой и нажимом. Можно и загрузить готовую картинку, гифку или анимацию. Черновики хранятся только в этом браузере, на сервер они не уходят.":
+    "Na kartě Umění stiskni plus: otevře se plátno se štětci, vrstvami, paletou, gumou, výplní, zpět a přítlakem. Můžeš i nahrát hotový obrázek, GIF nebo animaci. Koncepty zůstávají jen v tomto prohlížeči a na server nejdou.",
+  "Что делает «Повторить»?":
+    "Co dělá Remix?",
+  "Открывает твою версию чужой работы: в «Арт» холст поверх этой картинки, в «Музыке» студию с ритмом этого трека.":
+    "Otevře tvou verzi cizího díla: v Umění plátno přes ten obrázek, v Hudbě studio s rytmem té skladby.",
+  "Что такое раздел «Музыка»?":
+    "Co je sekce Hudba?",
+  "Вкладка в окне «Игры» с минусами и песнями авторов: «Все», «Минусы», «Песни», «Новые», «Понравилось» и «Мои». Трек можно послушать, лайкнуть, отправить чаевые или подарок, положить себе в плеер или скачать.":
+    "Karta v okně Hry s podklady a písněmi autorů: Vše, Podklady, Písně, Nové, Líbí se a Moje. Skladbu si můžeš poslechnout, olajkovat, poslat spropitné nebo dárek, dát do svého přehrávače nebo stáhnout.",
+  "Как сделать минус или песню?":
+    "Jak udělám podklad nebo píseň?",
+  "На вкладке «Музыка» нажми плюс: откроется студия. «Пэды» 4×4 для барабанов, баса, аккордов и голоса, «Ритм» на 16 шагов с восемью узорами, «Пианино» на две октавы, «Песня» для записи голоса поверх минуса с эффектами и своего mp3, «Звук» для темпа и громкости дорожек. Черновик сохраняется сам, галка сводит трек в mp3 или wav.":
+    "Na kartě Hudba stiskni plus: otevře se studio. Pady 4×4 pro bicí, basu, akordy a hlas, rytmická mřížka na 16 kroků s osmi vzory, piano na dvě oktávy, list písně pro nahrání hlasu přes podklad s efekty nebo k vlastnímu mp3 a list zvuku pro tempo a hlasitost stop. Koncept se ukládá sám, fajfka smíchá skladbu do mp3 nebo wav.",
+  "Кто может отправить автору чаевые или подарок?":
+    "Kdo může autorovi poslat spropitné nebo dárek?",
+  "Любой, и на Випе тоже: тариф для этого не нужен. Кнопки «Чаевые» и «Подарок» есть у игр, приложений, работ и треков.":
+    "Kdokoli, i na Vip: tarif k tomu není potřeba. Hry, aplikace, díla i skladby mají tlačítka Spropitné a Dárek.",
+  "Играет ли музыка при переходе между разделами?":
+    "Hraje hudba dál, když přejdu do jiné sekce?",
+  "Да. Песня продолжается на новой странице с той же секунды, с короткой заминкой на загрузку. Совсем её останавливает кнопка СТОП или крестик.":
+    "Ano. Píseň pokračuje na nové stránce od stejné sekundy, s krátkou pauzou na načtení. Úplně ji zastaví tlačítko STOP nebo křížek.",
+  "Что такое соцсети в кубе?":
+    "Co jsou sociální sítě v kostce?",
+  "Кнопка «Соцсети» с глобусом в полосе мира. Выбираешь площадку, кнопкой «+» добавляешь ссылку на канал и дальше смотришь его прямо в кубе. Писать из куба можно только в свои каналы Telegram, куда админом добавлен бот CubeWorld. Закрытые каналы не поддерживаются.":
+    "Tlačítko Sociální sítě s glóbusem v liště světa. Vybereš platformu, přes + přidáš odkaz na kanál a pak ho sleduješ přímo v kostce. Psát z kostky jde jen do tvých vlastních kanálů Telegram, kde je bot CubeWorld adminem. Soukromé kanály nejsou podporovány.",
+  "Соцсети, смайлы и чаты":
+    "Sociální sítě, emoji a chaty",
+  "Какие соцсети открыты на моём тарифе?":
+    "Které sítě jsou otevřené v mém tarifu?",
+  "На Випе Instagram, Telegram, VK и YouTube. Сильвер и Голд открывают все 23 площадки: ещё Twitch, TikTok, X, Reddit, Spotify, SoundCloud, Rutube, RSS, GitHub, Bluesky и другие.":
+    "Na Vip Instagram, Telegram, VK a YouTube. Silver a Gold otevírají všech 23 platforem: navíc Twitch, TikTok, X, Reddit, Spotify, SoundCloud, Rutube, RSS, GitHub, Bluesky a další.",
+  "Где GIF, стикеры и мемы?":
+    "Kde jsou GIFy, nálepky a memy?",
+  "Кнопка 🙂 в правом нижнем углу поля, где пишешь текст: в постах, описаниях, «О себе» и других. Там смайлы, GIF, стикеры, мемы и аватары. В полях для кода её нет нарочно: смайл сломал бы код.":
+    "Tlačítko 🙂 v pravém dolním rohu každého pole, kam píšeš text: příspěvky, popisy, O mně a další. Jsou tam emoji, GIFy, nálepky, memy a avatary. V polích pro kód záměrně chybí: emoji by kód rozbilo.",
+  "Можно ли переслать сообщение себе в «Избранное»?":
+    "Můžu přeposlat zprávu do svých Uložených?",
+  "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
+    "Ano. V okně Přeposlat je prvním řádkem vždy Uložené, tvůj osobní zápisník.",
 });

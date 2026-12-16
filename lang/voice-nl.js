@@ -343,4 +343,20 @@ CW.словарь('nl', {
   'Выставить услугу': 'Dienst aanbieden',
   'Выставляем услугу': 'We bieden de dienst aan',
   'Отвечаю вслух': 'Ik antwoord hardop',   // v=920
+
+  /* ── v=1183 · «Арт», «Музыка», приложения, соцсети, холст, студия ── */
+  "Открыть «Арт»": "Kunst openen",
+  "Открыть «Музыку»": "Muziek openen",
+  "Приложения авторов": "Apps van makers",
+  "Соцсети в кубе": "Socials in de kubus",
+  "Создать игру или приложение": "Spel of app maken",
+  "Нарисовать работу": "Een werk tekenen",
+  "Создать трек": "Nummer maken",
+  "Открываю «Арт»": "Ik open Kunst",
+  "Открываю «Музыку»": "Ik open Muziek",
+  "Открываю приложения": "Ik open de apps",
+  "Открываю соцсети": "Ik open de socials",
+  "Создаём проект": "We maken een project",
+  "Открываю холст": "Ik open het doek",
+  "Открываю студию": "Ik open de studio",
 });

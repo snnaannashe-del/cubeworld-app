@@ -343,4 +343,20 @@ CW.словарь('es', {
   'Выставить услугу': 'Ofrecer un servicio',
   'Выставляем услугу': 'Ofrecemos el servicio',
   'Отвечаю вслух': 'Respondo en voz alta',   // v=920
+
+  /* ── v=1183 · «Арт», «Музыка», приложения, соцсети, холст, студия ── */
+  "Открыть «Арт»": "Abrir Arte",
+  "Открыть «Музыку»": "Abrir Música",
+  "Приложения авторов": "Aplicaciones de autores",
+  "Соцсети в кубе": "Redes sociales en el cubo",
+  "Создать игру или приложение": "Crear juego o aplicación",
+  "Нарисовать работу": "Dibujar una obra",
+  "Создать трек": "Crear una pista",
+  "Открываю «Арт»": "Abro Arte",
+  "Открываю «Музыку»": "Abro Música",
+  "Открываю приложения": "Abro las aplicaciones",
+  "Открываю соцсети": "Abro las redes sociales",
+  "Создаём проект": "Creamos un proyecto",
+  "Открываю холст": "Abro el lienzo",
+  "Открываю студию": "Abro el estudio",
 });

@@ -584,4 +584,74 @@ CW.словарь('da', {
     "Tredive gaver, fra Rosen til 1 CUBE til Legende-terningen til 1000. Halvdelen af prisen går til værten, halvdelen bliver hos platformen.",
   "Нет. Игры дают очки и личный рекорд, он хранится в твоём браузере. CUBE начисляет сервер за активность и просмотры: рисовать монеты в браузере значило бы врать.":
     "Nej. Spil giver point og en personlig rekord, gemt i din browser. CUBE krediteres af serveren for aktivitet og visninger: at tegne mønter i browseren ville være løgn.",
+
+  /* ── v=1183 · Игры, арт и музыка; соцсети, смайлы и чаты ── */
+  "Что нового в окне «Игры»?":
+    "Hvad er nyt i vinduet Spil?",
+  "Шесть вкладок: «Игры», «Приложения», «Арт», «Музыка», «Новые» и «Мои». Игры и приложения делают сами люди, в «Арт» художники выкладывают работы, в «Музыку» музыканты выкладывают минусы и песни. Плюс в шапке создаёт новое для той вкладки, на которой ты стоишь.":
+    "Seks faner: Spil, Apps, Kunst, Musik, Nyt og Mine. Spil og apps laver folk selv, i Kunst lægger kunstnere deres værker op, og i Musik lægger musikere beats og sange op. Plusset i toppen opretter noget nyt til den fane, du står på.",
+  "Игры, арт и музыка":
+    "Spil, kunst og musik",
+  "Как сделать свою игру или приложение?":
+    "Hvordan laver jeg mit eget spil eller min egen app?",
+  "Окно «Игры», плюс в шапке, «Создать проект». Выбери игру или приложение, дай название, описание, значок и цвет. Добавь файлы на JavaScript, Python или HTML и звёздочкой отметь главный. «Запустить» включает проект тут же, «Проверить» прогоняет код через правила и ИИ, галка публикует.":
+    "Vinduet Spil, plus i toppen, Opret projekt. Vælg spil eller app, giv navn, beskrivelse, ikon og farve. Tilføj filer i JavaScript, Python eller HTML og marker hovedfilen med en stjerne. Kør starter projektet med det samme, Tjek sender koden gennem regler og AI, fluebenet udgiver.",
+  "Безопасно ли запускать чужие игры?":
+    "Er det sikkert at køre andres spil?",
+  "Да. Игра работает в закрытой песочнице и не дотягивается до аккаунта, кошелька, переписки и интернета. Перед выходом код проверяет машина: майнинг, кражу ключей и паролей и попытки выбраться из игры она не пропускает.":
+    "Ja. Et spil kører i en lukket sandkasse og kan ikke nå din konto, tegnebog, chats eller internettet. Før udgivelse tjekker en maskine koden: mining, tyveri af nøgler og adgangskoder og forsøg på at bryde ud af spillet slipper ikke igennem.",
+  "Как игра попадает в общий магазин?":
+    "Hvordan kommer et spil i den fælles butik?",
+  "Сначала она стоит в «Новых». В магазин она переходит, когда наберёт 3 лайка и не меньше 70 % хороших оценок. 5 жалоб от разных людей прячут игру: её видит только автор, пока не поправит и не пройдёт проверку заново.":
+    "Først står det under Nyt. Det flytter til butikken, når det har 3 likes og mindst 70 % gode bedømmelser. 5 anmeldelser fra forskellige personer skjuler spillet: kun forfatteren ser det, indtil det er rettet og har bestået tjekket igen.",
+  "Сколько можно выкладывать в сутки?":
+    "Hvor meget kan jeg udgive om dagen?",
+  "Игр и приложений, работ в «Арт» и треков в «Музыку»: на Випе по 1, на Сильвере по 3, на Голде по 5 в сутки. Счёт идёт по суткам UTC и обнуляется в полночь.":
+    "Spil og apps, værker i Kunst og numre i Musik: 1 af hver på Vip, 3 på Silver, 5 på Gold om dagen. Der tælles efter UTC-døgn, og det nulstilles ved midnat.",
+  "Что такое раздел «Арт»?":
+    "Hvad er sektionen Kunst?",
+  "Вкладка в окне «Игры» для художников: работы плиткой и подборки «Новые», «Популярные», «Мои» и «Черновики». У каждой работы есть лайк, чаевые, подарок и «Повторить».":
+    "En fane i vinduet Spil for kunstnere: værker som fliser og udvalgene Nyt, Populære, Mine og Kladder. Hvert værk har like, drikkepenge, gave og Remix.",
+  "Как нарисовать и выложить работу?":
+    "Hvordan tegner og udgiver jeg et værk?",
+  "На вкладке «Арт» нажми плюс: откроется холст с кистями, слоями, палитрой, ластиком, заливкой, отменой и нажимом. Можно и загрузить готовую картинку, гифку или анимацию. Черновики хранятся только в этом браузере, на сервер они не уходят.":
+    "På fanen Kunst trykker du på plus: et lærred åbner med pensler, lag, palet, viskelæder, udfyldning, fortryd og tryk. Du kan også uploade et færdigt billede, en GIF eller en animation. Kladder gemmes kun i denne browser og sendes ikke til serveren.",
+  "Что делает «Повторить»?":
+    "Hvad gør Remix?",
+  "Открывает твою версию чужой работы: в «Арт» холст поверх этой картинки, в «Музыке» студию с ритмом этого трека.":
+    "Den åbner din egen version af en andens værk: i Kunst et lærred oven på billedet, i Musik studiet med nummerets beat.",
+  "Что такое раздел «Музыка»?":
+    "Hvad er sektionen Musik?",
+  "Вкладка в окне «Игры» с минусами и песнями авторов: «Все», «Минусы», «Песни», «Новые», «Понравилось» и «Мои». Трек можно послушать, лайкнуть, отправить чаевые или подарок, положить себе в плеер или скачать.":
+    "En fane i vinduet Spil med forfatteres beats og sange: Alle, Beats, Sange, Nyt, Synes godt om og Mine. Et nummer kan du lytte til, like, sende drikkepenge eller en gave, lægge i din afspiller eller downloade.",
+  "Как сделать минус или песню?":
+    "Hvordan laver jeg et beat eller en sang?",
+  "На вкладке «Музыка» нажми плюс: откроется студия. «Пэды» 4×4 для барабанов, баса, аккордов и голоса, «Ритм» на 16 шагов с восемью узорами, «Пианино» на две октавы, «Песня» для записи голоса поверх минуса с эффектами и своего mp3, «Звук» для темпа и громкости дорожек. Черновик сохраняется сам, галка сводит трек в mp3 или wav.":
+    "På fanen Musik trykker du på plus: studiet åbner. 4×4-pads til trommer, bas, akkorder og stemme, et rytmegitter på 16 trin med otte mønstre, et klaver på to oktaver, et sangark til at optage din stemme over beatet med effekter eller til din egen mp3 og et lydark til tempo og sporenes lydstyrke. Kladden gemmer sig selv, fluebenet mikser nummeret til mp3 eller wav.",
+  "Кто может отправить автору чаевые или подарок?":
+    "Hvem kan sende en forfatter drikkepenge eller en gave?",
+  "Любой, и на Випе тоже: тариф для этого не нужен. Кнопки «Чаевые» и «Подарок» есть у игр, приложений, работ и треков.":
+    "Alle, også på Vip: det kræver ingen plan. Spil, apps, værker og numre har alle knapperne Drikkepenge og Gave.",
+  "Играет ли музыка при переходе между разделами?":
+    "Spiller musikken videre, når jeg skifter sektion?",
+  "Да. Песня продолжается на новой странице с той же секунды, с короткой заминкой на загрузку. Совсем её останавливает кнопка СТОП или крестик.":
+    "Ja. Sangen fortsætter på den nye side fra samme sekund, med en kort pause mens siden indlæses. STOP-knappen eller krydset stopper den helt.",
+  "Что такое соцсети в кубе?":
+    "Hvad er sociale medier i kuben?",
+  "Кнопка «Соцсети» с глобусом в полосе мира. Выбираешь площадку, кнопкой «+» добавляешь ссылку на канал и дальше смотришь его прямо в кубе. Писать из куба можно только в свои каналы Telegram, куда админом добавлен бот CubeWorld. Закрытые каналы не поддерживаются.":
+    "Knappen Sociale medier med en globus i verdensbjælken. Du vælger en platform, tilføjer et kanallink med + og ser den derefter direkte i kuben. Du kan kun skrive fra kuben i dine egne Telegram-kanaler, hvor CubeWorld-botten er admin. Private kanaler understøttes ikke.",
+  "Соцсети, смайлы и чаты":
+    "Sociale medier, emoji og chats",
+  "Какие соцсети открыты на моём тарифе?":
+    "Hvilke sociale medier er åbne på min plan?",
+  "На Випе Instagram, Telegram, VK и YouTube. Сильвер и Голд открывают все 23 площадки: ещё Twitch, TikTok, X, Reddit, Spotify, SoundCloud, Rutube, RSS, GitHub, Bluesky и другие.":
+    "På Vip Instagram, Telegram, VK og YouTube. Silver og Gold åbner alle 23 platforme: også Twitch, TikTok, X, Reddit, Spotify, SoundCloud, Rutube, RSS, GitHub, Bluesky og flere.",
+  "Где GIF, стикеры и мемы?":
+    "Hvor er GIF'er, klistermærker og memes?",
+  "Кнопка 🙂 в правом нижнем углу поля, где пишешь текст: в постах, описаниях, «О себе» и других. Там смайлы, GIF, стикеры, мемы и аватары. В полях для кода её нет нарочно: смайл сломал бы код.":
+    "Knappen 🙂 nederst til højre i ethvert felt, hvor du skriver: opslag, beskrivelser, Om mig og andre. Der er emoji, GIF'er, klistermærker, memes og avatarer. Kodefelter har den ikke med vilje: en emoji ville ødelægge koden.",
+  "Можно ли переслать сообщение себе в «Избранное»?":
+    "Kan jeg videresende en besked til mine Gemte?",
+  "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
+    "Ja. I vinduet Videresend er første række altid Gemte, din personlige notesbog.",
 });
