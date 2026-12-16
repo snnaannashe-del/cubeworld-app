@@ -782,6 +782,8 @@ CW.модаль('social', function (данные) {
 
     /* Значки «кнопки» и «скрепка» встают в угол поля рядом со 🙂. */
     var угол = э('div', 'сс-угол');
+    var ряд = э('div', 'сс-ряд');
+    угол.appendChild(ряд);
     var кн = э('button', 'сс-у-поля');
     кн.type = 'button';
     кн.title = Т('Добавить кнопку');
@@ -790,9 +792,23 @@ CW.модаль('social', function (данные) {
     скр.type = 'button';
     скр.title = Т('Прикрепить файл');
     скр.innerHTML = CW.значок('скрепка', 18);
-    угол.appendChild(кн);
-    угол.appendChild(скр);
+    ряд.appendChild(кн);
+    ряд.appendChild(скр);
     коробка.insertBefore(угол, т.nextSibling);
+    /* v=1167 · Анна: «очень криво расставил». 🙂 вешаем сами и
+       переносим в тот же ряд, чтобы все три стояли на одной линии,
+       одного размера и с одинаковым шагом. */
+    if (CW.смайлыКПолю) {
+      CW.смайлыКПолю(т);
+      var якорь = т.nextSibling && т.nextSibling.classList
+                  && т.nextSibling.classList.contains('смайлы-якорь') ? т.nextSibling : null;
+      var см = якорь && якорь.querySelector('.смайлы-у-поля');
+      if (см) {
+        см.classList.add('сс-у-поля');
+        ряд.appendChild(см);
+        якорь.remove();
+      }
+    }
 
     var выбор = document.createElement('input');
     выбор.type = 'file';
