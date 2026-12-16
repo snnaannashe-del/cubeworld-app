@@ -3788,4 +3788,11 @@ CW.словарь('nl', {
   "Пост длиннее 4000 знаков": "Het bericht is langer dan 4000 tekens",
   "Канал уже привязан к другому человеку": "Dit kanaal is al aan iemand anders gekoppeld",
   "Это не твой канал": "Dit is niet jouw kanaal",
+  "Подключай любые виджеты со своими социальными сетями и смотри только свой контент без рекламы.": "Koppel widgets van je sociale netwerken en zie alleen je eigen content, zonder reclame.",
+  "Подключить свой канал": "Mijn kanaal koppelen",
+  "Откроется Telegram: выбери канал и добавь бота. Потом вернись сюда.": "Telegram opent: kies je kanaal en voeg de bot toe. Kom daarna hier terug.",
+  "Готово, проверить": "Klaar, controleren",
+  "Новых каналов пока нет": "Nog geen nieuwe kanalen",
+  "Фото": "Foto",
+  "Здесь появятся новые посты канала": "Nieuwe berichten van het kanaal verschijnen hier",
 });

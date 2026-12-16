@@ -7523,7 +7523,9 @@ html[data-движение="нет"] .кр-квадрат .кр-куб{ animatio
 
 /* ══ СОЦСЕТИ (modals/social.js) ═══════════════════════════════════════
    Сетка площадок, ряд каналов с «+» и лента записей. */
-.сс-сетка{ display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:8px; }
+.сс-описание{ font-size:0.8333rem; color:var(--текст2); line-height:1.45; margin:0 2px 12px; }
+/* v=1134 · Анна: по три в ряд везде, и на компьютере, и на телефоне. */
+.сс-сетка{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
 .сс-плитка{
   position:relative; display:flex; flex-direction:column; align-items:center; gap:7px;
   padding:13px 6px 11px; border-radius:12px; cursor:pointer;
@@ -7582,3 +7584,18 @@ html[data-движение="нет"] .кр-квадрат .кр-куб{ animatio
 .сс-убрать:hover{ color:var(--текст); }
 .сс-писать{ display:flex; flex-direction:column; gap:7px; margin-bottom:10px; }
 .сс-пост{ resize:vertical; min-height:70px; }
+
+/* Свёрнутые «Соцсети»: остаётся одна шапка в углу. Тело не убираем из
+   страницы, а прячем — так играющий ролик не обрывается. */
+.ок-подложка.лежачее.сс-свёрнут{ align-items:flex-end; justify-content:flex-end; padding:14px; }
+.ок-подложка.лежачее.сс-свёрнут .ок-окно{
+  margin:0; width:min(320px, calc(100vw - 28px)); height:auto; max-height:none;
+  border-radius:20px;
+}
+@media (max-width:1000px){
+  .ок-подложка.лежачее.сс-свёрнут{ padding:14px 14px calc(74px + var(--низ-край)); }
+}
+.ок-подложка.сс-свёрнут .ок-тело{
+  position:absolute; width:1px; height:1px; overflow:hidden; opacity:0; pointer-events:none;
+}
+.ок-подложка.сс-свёрнут .ок-шапка{ border-bottom:0; cursor:pointer; }

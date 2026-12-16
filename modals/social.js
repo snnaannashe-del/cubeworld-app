@@ -61,6 +61,26 @@ CW.модаль('social', function () {
       пример: 'site.com/feed' },
     { к: 'github',     имя: 'GitHub',     цвет: '#C9D1D9', вид: 'лента',
       пример: 'github.com/owner/repo' },
+    /* v=1134 · ещё девять площадок, просмотр. Лента — через общий RSS
+       сервера (адрес ленты строим здесь, в ленте()), рамка — их плеер. */
+    { к: 'bluesky',    имя: 'Bluesky',    цвет: '#1185FE', вид: 'лента',
+      пример: 'bsky.app/profile/name.bsky.social' },
+    { к: 'mastodon',   имя: 'Mastodon',   цвет: '#6364FF', вид: 'лента',
+      пример: 'mastodon.social/@user' },
+    { к: 'threads',    имя: 'Threads',    цвет: '#E7E9EA', вид: 'рамка',
+      пример: 'threads.net/@user/post/…' },
+    { к: 'pinterest',  имя: 'Pinterest',  цвет: '#E60023', вид: 'лента',
+      пример: 'pinterest.com/user/board' },
+    { к: 'linkedin',   имя: 'LinkedIn',   цвет: '#0A66C2', вид: 'рамка',
+      пример: 'linkedin.com/posts/…-activity-…' },
+    { к: 'ok',         имя: 'OK',         цвет: '#EE8208', вид: 'рамка',
+      пример: 'ok.ru/video/123' },
+    { к: 'bilibili',   имя: 'Bilibili',   цвет: '#00AEEC', вид: 'рамка',
+      пример: 'bilibili.com/video/BV…' },
+    { к: 'naver',      имя: 'Naver Blog', цвет: '#03C75A', вид: 'лента',
+      пример: 'blog.naver.com/id' },
+    { к: 'kick',       имя: 'Kick',       цвет: '#53FC18', вид: 'рамка',
+      пример: 'kick.com/name' },
     { к: 'forbes',     имя: 'Forbes',     цвет: '#E5E5E5', вид: 'лента',
       пример: '', сразу: true }
   ];
@@ -69,8 +89,7 @@ CW.модаль('social', function () {
   var мои = null;                 /* привязанные каналы Telegram */
   var бот = '';
 
-  var М = CW.модалка({ имя: 'соцсети', знак: 'глобус', заголовок: Т('Соцсети'),
-                       широкое: true });
+  var М = CW.модалка({ имя: 'соцсети', знак: 'глобус', заголовок: Т('Соцсети') });
   М.открыть();
   сетка();
 
@@ -105,10 +124,41 @@ CW.модаль('social', function () {
     return у;
   }
 
+  /* ═════════════ СВЕРНУТЬ / РАЗВЕРНУТЬ (v=1134) ═════════════
+     Анна: «как стримы сворачиваются и разворачиваются». Свёрнутое окно
+     — одна шапка в углу экрана поверх мира: ролик или лента не
+     пропадают, страница под ними снова жмётся. Нажатие по шапке
+     разворачивает обратно. Классы те же, что у эфира (.свёрнут). */
+  var свёрнуто = false;
+
+  function шапка(ш) {
+    ш.кнопки = [{ имя: 'свернуть', зн: свёрнуто ? 'развернуть' : 'свернуть',
+                  подсказка: Т(свёрнуто ? 'Развернуть' : 'Свернуть'),
+                  делать: function () { свернуть(!свёрнуто); } }];
+    ш.нажатие = function () { if (свёрнуто) свернуть(false); };
+    М.шапку(ш);
+  }
+
+  function свернуть(надо) {
+    var подложка = М.тело.closest ? М.тело.closest('.ок-подложка') : null;
+    if (!подложка) return;
+    свёрнуто = !!надо;
+    подложка.classList.toggle('свёрнут', свёрнуто);
+    подложка.classList.toggle('сс-свёрнут', свёрнуто);
+    var б = М.кнопки && М.кнопки['свернуть'];
+    if (б) {
+      б.innerHTML = CW.значок(свёрнуто ? 'развернуть' : 'свернуть');
+      б.title = Т(свёрнуто ? 'Развернуть' : 'Свернуть');
+    }
+  }
+
   /* ═════════════ ШАГ 1. СЕТКА ПЛОЩАДОК ═════════════ */
   function сетка() {
-    М.шапку({ знак: 'глобус', заголовок: Т('Соцсети'), подзаголовок: '' });
+    шапка({ знак: 'глобус', заголовок: Т('Соцсети'), подзаголовок: '' });
     М.тело.innerHTML = '';
+    /* v=1134 · Анна: короткое описание над площадками. */
+    М.тело.appendChild(э('div', 'сс-описание',
+      Т('Подключай любые виджеты со своими социальными сетями и смотри только свой контент без рекламы.')));
     var с = э('div', 'сс-сетка');
     ПЛОЩАДКИ.forEach(function (п) {
       var б = э('button', 'сс-плитка');
@@ -128,7 +178,7 @@ CW.модаль('social', function () {
 
   /* ═════════════ ШАГ 2. ПЛОЩАДКА ═════════════ */
   function площадка(п, выбрать) {
-    М.шапку({ знак: 'глобус', заголовок: п.имя, подзаголовок: '',
+    шапка({ знак: 'глобус', заголовок: п.имя, подзаголовок: '',
               назад: сетка });
     М.тело.innerHTML = '';
 
@@ -139,6 +189,9 @@ CW.модаль('social', function () {
       return;
     }
 
+    if (п.к === 'telegram' && !мои) {
+      узнатьМои().then(function () { if (слитьМои()) площадка(п, выбрать); });
+    }
     var каналы = СПИСОК[п.к] || [];
     var ряд = э('div', 'сс-каналы');
     М.тело.appendChild(ряд);
@@ -190,7 +243,15 @@ CW.модаль('social', function () {
     var ок = э('button', 'кнопка главная', Т('Добавить'));
     ок.type = 'submit';
     ф.appendChild(ок);
-    if (п.к === 'telegram') ф.appendChild(э('div', 'сс-мелко', Т('Только открытые каналы')));
+    if (п.к === 'telegram') {
+      ф.appendChild(э('div', 'сс-мелко', Т('Только открытые каналы')));
+      var свой = э('button', 'кнопка', Т('Подключить свой канал'));
+      свой.type = 'button';
+      var место = э('div', 'сс-писать');
+      свой.onclick = function () { подключить(место); };
+      ф.appendChild(свой);
+      ф.appendChild(место);
+    }
     ф.onsubmit = function (е) {
       е.preventDefault();
       var src = (поле.value || '').trim();
@@ -199,7 +260,8 @@ CW.модаль('social', function () {
       for (var i = 0; i < каналы.length; i++) {
         if (каналы[i].src === src) { площадка(п, i); return; }
       }
-      if (п.вид === 'рамка' && !рамкаАдрес(п.к, src)) {
+      if ((п.вид === 'рамка' && !рамкаАдрес(п.к, src))
+          || (/^(bluesky|mastodon|pinterest|naver)$/.test(п.к) && !лентаАдрес(п.к, src))) {
         CW.сказать(Т('Ссылка не подходит'));
         return;
       }
@@ -213,6 +275,7 @@ CW.модаль('social', function () {
 
   function подпись(к, src) {
     var с = String(src).replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/+$/, '');
+    if (к === 'telegram' && /^id:/i.test(String(src))) return String(src);
     if (к === 'telegram') return '@' + с.replace(/^(t\.me|telegram\.me)\/(s\/)?/i, '').replace(/^@/, '').split(/[/?]/)[0];
     var ч = с.split(/[?#]/)[0].split('/');
     return (ч.length > 1 ? ч.slice(1).join('/') : ч[0]).slice(0, 32) || с.slice(0, 32);
@@ -222,7 +285,10 @@ CW.модаль('social', function () {
   function лента(п, src, куда, канал) {
     куда.innerHTML = '';
     CW.ждём(куда);
-    var путь = '/social/feed?kind=' + encodeURIComponent(п.к) + '&src=' + encodeURIComponent(src || '');
+    var вид = п.к, откуда = src || '';
+    var ч = лентаАдрес(п.к, откуда);
+    if (ч) { вид = 'rss'; откуда = ч; }
+    var путь = '/social/feed?kind=' + encodeURIComponent(вид) + '&src=' + encodeURIComponent(откуда);
     CW.спросить(путь).then(function (д) {
       куда.innerHTML = '';
       if (канал && д && д.title && канал.title !== д.title) {
@@ -234,7 +300,8 @@ CW.модаль('social', function () {
       if (п.к === 'telegram') писать(д.handle || '', куда);
       var записи = (д && д.items) || [];
       if (!записи.length) {
-        куда.appendChild(э('div', 'пусто-строка', Т('Пока пусто')));
+        куда.appendChild(э('div', 'пусто-строка',
+          /^id:/i.test(src || '') ? Т('Здесь появятся новые посты канала') : Т('Пока пусто')));
         return;
       }
       записи.forEach(function (з) { куда.appendChild(запись(п, з)); });
@@ -242,6 +309,31 @@ CW.модаль('social', function () {
       куда.innerHTML = '';
       куда.appendChild(э('div', 'пусто-строка', Т((е && е.message) || 'Не открылось')));
     });
+  }
+
+  /* Площадки, у которых есть своя RSS-лента: адрес строим по ссылке. */
+  function лентаАдрес(к, src) {
+    var с = String(src || '').trim(), м;
+    if (к === 'bluesky') {
+      м = с.match(/bsky\.app\/profile\/([^/?#]+)/i) || с.match(/^@?([A-Za-z0-9.-]+\.[A-Za-z]{2,})$/);
+      return м ? 'https://bsky.app/profile/' + м[1] + '/rss' : null;
+    }
+    if (к === 'mastodon') {
+      м = с.match(/^(?:https?:\/\/)?([A-Za-z0-9.-]+\.[A-Za-z]{2,})\/@([A-Za-z0-9_]+)/i);
+      if (!м) { м = с.match(/^@?([A-Za-z0-9_]+)@([A-Za-z0-9.-]+\.[A-Za-z]{2,})$/); if (м) м = [0, м[2], м[1]]; }
+      return м ? 'https://' + м[1] + '/@' + м[2] + '.rss' : null;
+    }
+    if (к === 'pinterest') {
+      м = с.match(/pinterest\.[a-z.]+\/([A-Za-z0-9_.-]+)(?:\/([A-Za-z0-9_.-]+))?/i);
+      if (!м) return null;
+      return м[2] ? 'https://www.pinterest.com/' + м[1] + '/' + м[2] + '.rss'
+                  : 'https://www.pinterest.com/' + м[1] + '/feed.rss';
+    }
+    if (к === 'naver') {
+      м = с.match(/blog\.naver\.com\/([A-Za-z0-9_-]+)/i) || с.match(/^([A-Za-z0-9_-]{3,})$/);
+      return м ? 'https://rss.blog.naver.com/' + м[1] + '.xml' : null;
+    }
+    return null;
   }
 
   function запись(п, з) {
@@ -261,6 +353,7 @@ CW.модаль('social', function () {
         кар.onclick = function () { включить(кар, з.video); };
       }
     }
+    if (з.photo && !з.image) к.appendChild(э('div', 'сс-мелко', '📷 ' + Т('Фото')));
     if (з.title) к.appendChild(э('div', 'сс-заголовок', з.title));
     if (з.text) к.appendChild(э('div', 'сс-текст', з.text));
     var низ = э('div', 'сс-низ');
@@ -341,6 +434,26 @@ CW.модаль('social', function () {
       if (!/^https?:\/\/(www\.|m\.|on\.)?soundcloud\.com\//i.test(с)) return null;
       return 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(с) + '&visual=true';
     }
+    if (к === 'threads') {
+      м = с.match(/threads\.(?:net|com)\/@([A-Za-z0-9_.]+)\/post\/([A-Za-z0-9_-]+)/i);
+      return м ? 'https://www.threads.net/@' + м[1] + '/post/' + м[2] + '/embed' : null;
+    }
+    if (к === 'linkedin') {
+      м = с.match(/urn:li:(activity|share|ugcPost):(\d+)/i) || с.match(/(activity)[-:](\d{10,})/i);
+      return м ? 'https://www.linkedin.com/embed/feed/update/urn:li:' + м[1] + ':' + м[2] : null;
+    }
+    if (к === 'ok') {
+      м = с.match(/ok\.ru\/(?:video|live|videoembed)\/(\d+)/i);
+      return м ? 'https://ok.ru/videoembed/' + м[1] : null;
+    }
+    if (к === 'bilibili') {
+      м = с.match(/bilibili\.com\/video\/(BV[A-Za-z0-9]+)/i);
+      return м ? 'https://player.bilibili.com/player.html?bvid=' + м[1] + '&autoplay=0' : null;
+    }
+    if (к === 'kick') {
+      м = с.match(/kick\.com\/([A-Za-z0-9_-]{2,30})/i);
+      return м ? 'https://player.kick.com/' + м[1] : null;
+    }
     if (к === 'vk') {
       м = с.match(/(?:vk\.com|vkvideo\.ru)\/(?:.*[?&]z=)?(?:video|clip)(-?\d+)_(\d+)/i);
       return м ? 'https://vk.com/video_ext.php?oid=' + м[1] + '&id=' + м[2] : null;
@@ -355,7 +468,8 @@ CW.модаль('social', function () {
       куда.appendChild(э('div', 'пусто-строка', Т('Ссылка не подходит')));
       return;
     }
-    var высокий = п.к === 'tiktok' || п.к === 'instagram' || п.к === 'x';
+    var высокий = п.к === 'tiktok' || п.к === 'instagram' || п.к === 'x'
+                || п.к === 'threads' || п.к === 'linkedin';
     if (адрес.indexOf('tiktok-профиль:') === 0) {
       /* Профиль TikTok — их собственная вставка (blockquote + embed.js)
          в отдельной рамке, чтобы чужой скрипт не жил на нашей странице. */
@@ -435,29 +549,70 @@ CW.модаль('social', function () {
     коробка.innerHTML = '';
     var б = э('button', 'сс-убрать', Т('Это мой канал: хочу писать сюда'));
     б.type = 'button';
-    б.onclick = function () {
+    б.onclick = function () { подключить(коробка); };
+    коробка.appendChild(б);
+  }
+
+  /* ═════════════ ОДНА КНОПКА: СВОЙ КАНАЛ (v=1134) ═════════════
+     Анна: «можно по нажатию на одну кнопку?» Можно. Кнопка открывает
+     Telegram со ссылкой «добавить бота в канал админом»: там выбирают
+     канал и жмут «Добавить». Сервер в это время ждёт, и как только бот
+     стал админом, канал записывается за этим человеком. Так работают и
+     закрытые каналы: бот получает их новые посты сам. */
+  function подключить(коробка) {
+    коробка.innerHTML = '';
+    CW.ждём(коробка);
+    CW.послать('/social/tg/claim', {}).then(function (д) {
       коробка.innerHTML = '';
-      var шаги = э('div', 'сс-мелко');
-      шаги.textContent = Т('Добавь бота админом в канал с правом публиковать:')
-        + ' ' + (бот ? '@' + бот : '…');
-      коробка.appendChild(шаги);
-      var проверить = э('button', 'кнопка главная', Т('Проверить'));
+      if (д && д.link) window.open(д.link, '_blank', 'noopener');
+      коробка.appendChild(э('div', 'сс-мелко',
+        Т('Откроется Telegram: выбери канал и добавь бота. Потом вернись сюда.')));
+      var ещё = э('a', 'сс-ссылка', 'Telegram');
+      ещё.href = д.link; ещё.target = '_blank'; ещё.rel = 'noopener noreferrer';
+      коробка.appendChild(ещё);
+      var проверить = э('button', 'кнопка главная', Т('Готово, проверить'));
       проверить.type = 'button';
       проверить.onclick = function () {
         проверить.disabled = true;
-        CW.послать('/social/tg/bind', { channel: имя })
-          .then(function (д) {
-            мои = (д && д.channels) || мои;
+        мои = null;
+        узнатьМои().then(function () {
+          var было = (СПИСОК.telegram || []).length;
+          слитьМои();
+          var стало = (СПИСОК.telegram || []).length;
+          if (стало > было) {
             CW.сказать(Т('Канал привязан'));
-            полеПоста(имя, коробка);
-          })
-          .catch(function (е) {
+            площадка(ПЛОЩАДКИ[0], стало - 1);
+          } else {
             проверить.disabled = false;
-            CW.сказать(Т((е && е.message) || 'Не вышло'));
-          });
+            CW.сказать(Т('Новых каналов пока нет'));
+          }
+        });
       };
       коробка.appendChild(проверить);
-    };
-    коробка.appendChild(б);
+    }).catch(function (е) {
+      коробка.innerHTML = '';
+      коробка.appendChild(э('div', 'пусто-строка', Т((е && е.message) || 'Не вышло')));
+    });
+  }
+
+  /* Привязанные каналы сами стоят в списке Telegram: подключил кнопкой —
+     и он уже там, вставлять ссылку не надо. */
+  function слитьМои() {
+    var каналы = СПИСОК.telegram = СПИСОК.telegram || [];
+    var добавили = false;
+    (мои || []).forEach(function (м) {
+      var src = м.handle.indexOf('id:') === 0 ? м.handle : 't.me/' + м.handle;
+      var есть = каналы.some(function (к) {
+        return к.src.toLowerCase() === src
+            || (м.handle.indexOf('id:') !== 0
+                && подпись('telegram', к.src).toLowerCase() === '@' + м.handle);
+      });
+      if (!есть) {
+        каналы.push({ src: src, title: м.title || src });
+        добавили = true;
+      }
+    });
+    if (добавили) сохранить();
+    return добавили;
   }
 });

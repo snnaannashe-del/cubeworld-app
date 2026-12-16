@@ -3788,4 +3788,11 @@ CW.словарь('ro', {
   "Пост длиннее 4000 знаков": "Postarea are peste 4000 de caractere",
   "Канал уже привязан к другому человеку": "Acest canal e deja conectat la altcineva",
   "Это не твой канал": "Acesta nu e canalul tău",
+  "Подключай любые виджеты со своими социальными сетями и смотри только свой контент без рекламы.": "Conectează orice widgeturi din rețelele tale sociale și vezi doar conținutul tău, fără reclame.",
+  "Подключить свой канал": "Conectează canalul meu",
+  "Откроется Telegram: выбери канал и добавь бота. Потом вернись сюда.": "Se va deschide Telegram: alege canalul și adaugă botul. Apoi revino aici.",
+  "Готово, проверить": "Gata, verifică",
+  "Новых каналов пока нет": "Încă nu sunt canale noi",
+  "Фото": "Foto",
+  "Здесь появятся новые посты канала": "Aici vor apărea postările noi ale canalului",
 });

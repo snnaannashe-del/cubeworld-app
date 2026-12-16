@@ -3788,4 +3788,11 @@ CW.словарь('fi', {
   "Пост длиннее 4000 знаков": "Julkaisu on yli 4000 merkkiä",
   "Канал уже привязан к другому человеку": "Kanava on jo yhdistetty toiselle",
   "Это не твой канал": "Tämä ei ole sinun kanavasi",
+  "Подключай любые виджеты со своими социальными сетями и смотри только свой контент без рекламы.": "Yhdistä mitä tahansa somepalvelujesi widgetejä ja katso vain omaa sisältöäsi ilman mainoksia.",
+  "Подключить свой канал": "Yhdistä oma kanava",
+  "Откроется Telegram: выбери канал и добавь бота. Потом вернись сюда.": "Telegram avautuu: valitse kanava ja lisää botti. Palaa sitten tänne.",
+  "Готово, проверить": "Valmis, tarkista",
+  "Новых каналов пока нет": "Ei vielä uusia kanavia",
+  "Фото": "Kuva",
+  "Здесь появятся новые посты канала": "Kanavan uudet julkaisut näkyvät tässä",
 });
