@@ -7561,6 +7561,11 @@ html[data-движение="нет"] .кр-квадрат .кр-куб{ animatio
   font-size:0.8rem; font-weight:600; cursor:pointer;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
 }
+.сс-канал{ display:inline-flex; align-items:center; gap:6px; }
+.сс-канал-имя{ overflow:hidden; text-overflow:ellipsis; }
+.сс-канал-крест{ display:inline-flex; width:14px; height:14px; margin-inline-end:-4px; opacity:.6; }
+.сс-канал-крест svg{ width:12px; height:12px; }
+.сс-канал-крест:hover{ opacity:1; color:var(--красный); }
 .сс-канал.горит{ color:var(--текст); border-color:var(--синий); background:rgba(74,158,255,.14); }
 .сс-плюс{ width:30px; padding:0; display:flex; align-items:center; justify-content:center; }
 .сс-плюс svg{ width:14px; height:14px; }
