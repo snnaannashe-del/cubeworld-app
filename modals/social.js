@@ -151,9 +151,68 @@ CW.модаль('social', function () {
     кубик.innerHTML = '<span class="сс-кубик-стрелка">' + CW.рисунок('M6.5 9.5 12 15l5.5-5.5') + '</span>'
       + '<span class="сс-кубик-лицо">' + CW.значок('глобус') + '</span>'
       + '<span class="сс-кубик-имя"></span>';
-    кубик.onclick = function () { свернуть(false); };
     М.окно.appendChild(кубик);
+    тащитьКубик(кубик);
     return кубик;
+  }
+
+  /* ── КУБИК ДВИГАЕТСЯ ПАЛЬЦЕМ И МЫШЬЮ (v=1138) ──
+     Анна: «кнопка должна двигаться на всех устройствах, посмотри как в
+     стрим». Это то же, что у эфира (modals/live.js, перетаскивание):
+     нажали и повели дальше четырёх точек — едем сдвигом (transform),
+     отпустили — записали left и top один раз и запомнили место.
+     Нажали и не повели — окно разворачивается. */
+  var МЕСТО = 'cw-соцсети-место';
+
+  function поставитьТуда(x, y) {
+    М.окно.classList.add('перенесён');
+    М.окно.style.left = x + 'px';
+    М.окно.style.top = y + 'px';
+  }
+
+  function тащитьКубик(узел) {
+    var тащим = false, ехало = false;
+    var сдвигX = 0, сдвигY = 0, взялиX = 0, взялиY = 0;
+    var начX = 0, начY = 0, ш = 0, в = 0, кудаX = 0, кудаY = 0;
+
+    узел.addEventListener('pointerdown', function (е) {
+      if (!свёрнуто) return;
+      var р = М.окно.getBoundingClientRect();
+      сдвигX = е.clientX - р.left; сдвигY = е.clientY - р.top;
+      взялиX = е.clientX; взялиY = е.clientY; ехало = false;
+      начX = р.left; начY = р.top; ш = р.width; в = р.height;
+      тащим = true;
+      М.окно.classList.add('тащим');
+      try { узел.setPointerCapture(е.pointerId); } catch (ошб) {}
+      е.preventDefault();
+    });
+
+    function ведём(е) {
+      if (!тащим) return;
+      if (!ехало && Math.abs(е.clientX - взялиX) + Math.abs(е.clientY - взялиY) < 4) return;
+      if (!ехало) { ехало = true; поставитьТуда(начX, начY); }
+      кудаX = Math.min(Math.max(6, е.clientX - сдвигX), innerWidth - ш - 6);
+      кудаY = Math.min(Math.max(6, е.clientY - сдвигY), innerHeight - в - 6);
+      М.окно.style.transform = 'translate3d(' + (кудаX - начX) + 'px,' + (кудаY - начY) + 'px,0)';
+    }
+    document.addEventListener('pointermove', ведём);
+    if ('onpointerrawupdate' in window) document.addEventListener('pointerrawupdate', ведём);
+
+    function отпустили() {
+      if (!тащим) return;
+      тащим = false;
+      М.окно.classList.remove('тащим');
+      if (!ехало) { свернуть(false); return; }
+      М.окно.style.transform = '';
+      поставитьТуда(кудаX, кудаY);
+      try { localStorage.setItem(МЕСТО, JSON.stringify({ x: Math.round(кудаX), y: Math.round(кудаY) })); } catch (е) {}
+    }
+    document.addEventListener('pointerup', отпустили);
+    document.addEventListener('pointercancel', function () {
+      if (!тащим) return;
+      if (!ехало) { тащим = false; М.окно.classList.remove('тащим'); return; }
+      отпустили();
+    });
   }
 
   function свернуть(надо) {
@@ -166,6 +225,20 @@ CW.модаль('social', function () {
     }
     подложка.classList.toggle('свёрнут', свёрнуто);
     подложка.classList.toggle('сс-свёрнут', свёрнуто);
+    /* Развернули — окно встаёт на своё место посередине; свернули —
+       кубик возвращается туда, куда его утащили в прошлый раз. */
+    М.окно.style.transform = '';
+    if (!свёрнуто) {
+      М.окно.classList.remove('перенесён');
+      М.окно.style.left = ''; М.окно.style.top = '';
+    } else {
+      var где = null;
+      try { где = JSON.parse(localStorage.getItem(МЕСТО) || 'null'); } catch (е) {}
+      if (где && где.x != null && где.y != null) {
+        поставитьТуда(Math.min(Math.max(6, Number(где.x)), innerWidth - 98),
+                      Math.min(Math.max(6, Number(где.y)), innerHeight - 98));
+      }
+    }
     var б = М.кнопки && М.кнопки['свернуть'];
     if (б) {
       б.innerHTML = CW.значок(свёрнуто ? 'развернуть' : 'свернуть');

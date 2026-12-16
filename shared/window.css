@@ -7611,7 +7611,7 @@ html[data-движение="нет"] .кр-квадрат .кр-куб{ animatio
 }
 .ок-подложка.сс-свёрнут .сс-кубик{
   display:block; position:relative; width:92px; height:92px; padding:0;
-  border:0; background:none; color:var(--текст2); cursor:pointer;
+  border:0; background:none; color:var(--текст2); cursor:grab; touch-action:none;
 }
 .сс-кубик-стрелка,.сс-кубик-лицо,.сс-кубик-имя{ position:absolute; transform:translate(-50%,-50%); }
 .сс-кубик-стрелка{ left:17px; top:30px; width:26px; height:26px; display:flex; align-items:center; justify-content:center; }
