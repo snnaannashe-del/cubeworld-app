@@ -167,8 +167,10 @@
 .вып-полоса em{ display:block; height:100%; width:0; background:linear-gradient(90deg, #f472b6, #a78bfa);
   transition:width .2s; }
 .вып-что{ font-size:0.7333rem; color:var(--текст2); margin-top:6px; }
-.вып-слушать{ width:100%; margin:4px 0 2px; }
-.вып-кнопки{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.вып-слушать{ width:100%; margin:10px 0 8px; }
+/* v=1178 · Анна: «раздвинуть немного» — воздух между полями, Минус/Песня и кнопками. */
+.вып-вид{ margin:10px 0 0; }
+.вып-кнопки{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px; }
 .вып-кнопки .кнопка{ display:flex; align-items:center; justify-content:center; gap:6px; }
 .вып-кнопки .кнопка svg{ width:16px; height:16px; }
 .вып-кнопки .главная{ grid-column:1/-1; }
