@@ -68,6 +68,7 @@ CW.модаль('ugame', function (данные) {
     чип.querySelector('b').textContent = '0';
     П = CW.песочницаИгры(поле, игра.code || '', игра.lang || 'js', {
       файлы: игра.files || [], главный: игра.main || '',
+      склад: 'игра-' + ид,          /* v=1183 · cube.save / cube.load */
       очки: function (n) {
         очки = n;
         чип.querySelector('b').textContent = String(n);
