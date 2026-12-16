@@ -4224,4 +4224,5 @@ CW.словарь('sv', {
   "Регги": "Reggae",
   "Драм-н-бейс": "Drum and bass",
   "песня|трек": "låt",
+  "Заметки себе": "Anteckningar till dig själv",
 });

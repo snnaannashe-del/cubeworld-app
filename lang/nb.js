@@ -4224,4 +4224,5 @@ CW.словарь('nb', {
   "Регги": "Reggae",
   "Драм-н-бейс": "Drum and bass",
   "песня|трек": "sang",
+  "Заметки себе": "Notater til deg selv",
 });

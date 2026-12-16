@@ -4224,4 +4224,5 @@ CW.словарь('fi', {
   "Регги": "Reggae",
   "Драм-н-бейс": "Drum and bass",
   "песня|трек": "laulu",
+  "Заметки себе": "Muistiinpanot itselle",
 });
