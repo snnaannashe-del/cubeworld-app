@@ -725,6 +725,7 @@ CW.модаль('social', function () {
           } else {
             проверить.disabled = false;
             CW.сказать(Т('Новых каналов пока нет'));
+            разбор(коробка);
           }
         });
       };
@@ -733,6 +734,32 @@ CW.модаль('social', function () {
       коробка.innerHTML = '';
       коробка.appendChild(э('div', 'пусто-строка', Т((е && е.message) || 'Не вышло')));
     });
+  }
+
+  /* v=1143 · Если канал не нашёлся, показываем, что сервер слышал от
+     Telegram: доходит ли вебхук и приходило ли «бот стал админом». */
+  function разбор(коробка) {
+    CW.спросить('/social/tg/channels?diag=1', { тихо: true }).then(function (д) {
+      var о = (д && д.diag) || {};
+      var в = о.webhook || {};
+      var строки = [];
+      if (в.error) строки.push('webhook: ' + в.error);
+      else строки.push('webhook: ' + (в.host || '—') + ' · pending ' + в.pending
+        + ' · ' + ((в.allowed || []).join(',') || 'all')
+        + (в.last_error ? ' · ' + в.last_error + ' (' + в.last_error_ago + 's)' : ''));
+      строки.push('waiting: ' + о.waiting);
+      var с = о.events || [];
+      if (!с.length) строки.push('events: 0');
+      с.slice(0, 5).forEach(function (е) {
+        строки.push(е.ago + 's · ' + е.kind + ' · ' + (е.status || '') + ' · post=' + е.can_post + ' · ' + е.result);
+      });
+      var старое = коробка.querySelector('.сс-разбор');
+      if (старое) старое.remove();
+      var б = э('pre', 'сс-мелко сс-разбор', строки.join('\n'));
+      б.style.whiteSpace = 'pre-wrap';
+      б.style.userSelect = 'text';
+      коробка.appendChild(б);
+    }).catch(function () {});
   }
 
   /* Привязанные каналы сами стоят в списке Telegram: подключил кнопкой —
