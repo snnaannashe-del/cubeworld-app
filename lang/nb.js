@@ -4227,4 +4227,6 @@ CW.словарь('nb', {
   "Не получилось сохранить": "Kunne ikke lagre",
   "Чтобы сохранять файлы, обновите приложение: cube-world.space/download": "Oppdater appen for å lagre filer: cube-world.space/download",
   "Заметки себе": "Notater til deg selv",
+  "Файл готов. Нажмите, чтобы сохранить": "Filen er klar. Trykk for å lagre",
+  "Сохранено в «Загрузки»": "Lagret i Nedlastinger",
 });

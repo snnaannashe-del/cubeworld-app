@@ -4227,4 +4227,6 @@ CW.словарь('cs', {
   "Не получилось сохранить": "Nepodařilo se uložit",
   "Чтобы сохранять файлы, обновите приложение: cube-world.space/download": "Pro ukládání souborů aktualizujte aplikaci: cube-world.space/download",
   "Заметки себе": "Poznámky pro sebe",
+  "Файл готов. Нажмите, чтобы сохранить": "Soubor je připraven. Klepněte pro uložení",
+  "Сохранено в «Загрузки»": "Uloženo do Stažených souborů",
 });

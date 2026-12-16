@@ -4230,4 +4230,6 @@ CW.словарь('es', {
   "Не получилось сохранить": "No se pudo guardar",
   "Чтобы сохранять файлы, обновите приложение: cube-world.space/download": "Para guardar archivos, actualiza la app: cube-world.space/download",
   "Заметки себе": "Notas para ti",
+  "Файл готов. Нажмите, чтобы сохранить": "Archivo listo. Toca para guardar",
+  "Сохранено в «Загрузки»": "Guardado en Descargas",
 });

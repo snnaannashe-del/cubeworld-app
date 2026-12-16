@@ -4227,4 +4227,6 @@ CW.словарь('pl', {
   "Не получилось сохранить": "Nie udało się zapisać",
   "Чтобы сохранять файлы, обновите приложение: cube-world.space/download": "Aby zapisywać pliki, zaktualizuj aplikację: cube-world.space/download",
   "Заметки себе": "Notatki dla siebie",
+  "Файл готов. Нажмите, чтобы сохранить": "Plik gotowy. Dotknij, aby zapisać",
+  "Сохранено в «Загрузки»": "Zapisano w Pobranych",
 });

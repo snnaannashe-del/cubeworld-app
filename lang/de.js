@@ -4236,4 +4236,6 @@ CW.словарь('de', {
   "Не получилось сохранить": "Speichern fehlgeschlagen",
   "Чтобы сохранять файлы, обновите приложение: cube-world.space/download": "Um Dateien zu speichern, aktualisiere die App: cube-world.space/download",
   "Заметки себе": "Notizen an dich",
+  "Файл готов. Нажмите, чтобы сохранить": "Datei bereit. Tippen zum Speichern",
+  "Сохранено в «Загрузки»": "In „Downloads“ gespeichert",
 });

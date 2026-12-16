@@ -4227,4 +4227,6 @@ CW.словарь('da', {
   "Не получилось сохранить": "Kunne ikke gemme",
   "Чтобы сохранять файлы, обновите приложение: cube-world.space/download": "Opdater appen for at gemme filer: cube-world.space/download",
   "Заметки себе": "Noter til dig selv",
+  "Файл готов. Нажмите, чтобы сохранить": "Filen er klar. Tryk for at gemme",
+  "Сохранено в «Загрузки»": "Gemt i Overførsler",
 });

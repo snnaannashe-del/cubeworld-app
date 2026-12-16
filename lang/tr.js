@@ -4227,4 +4227,6 @@ CW.словарь('tr', {
   "Не получилось сохранить": "Kaydedilemedi",
   "Чтобы сохранять файлы, обновите приложение: cube-world.space/download": "Dosyaları kaydetmek için uygulamayı güncelleyin: cube-world.space/download",
   "Заметки себе": "Kendine notlar",
+  "Файл готов. Нажмите, чтобы сохранить": "Dosya hazır. Kaydetmek için dokunun",
+  "Сохранено в «Загрузки»": "İndirilenler'e kaydedildi",
 });

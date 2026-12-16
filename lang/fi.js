@@ -4227,4 +4227,6 @@ CW.словарь('fi', {
   "Не получилось сохранить": "Tallennus epäonnistui",
   "Чтобы сохранять файлы, обновите приложение: cube-world.space/download": "Päivitä sovellus tallentaaksesi tiedostoja: cube-world.space/download",
   "Заметки себе": "Muistiinpanot itselle",
+  "Файл готов. Нажмите, чтобы сохранить": "Tiedosto valmis. Tallenna napauttamalla",
+  "Сохранено в «Загрузки»": "Tallennettu Latauksiin",
 });
