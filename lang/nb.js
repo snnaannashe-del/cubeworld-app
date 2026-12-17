@@ -4462,4 +4462,5 @@ CW.словарь('nb', {
   "Цена — от 1 до 100 000 CUBE": "Pris: 1 til 100 000 CUBE",
   "Сохранить цену": "Lagre pris",
   "Это платная работа. Купи её один раз — и она твоя навсегда.": "Dette er et betalt verk. Kjøp det én gang, så er det ditt for alltid.",
+  "Этот трек не играет, выбери другой": "Dette sporet kan ikke spilles, velg et annet",
 });

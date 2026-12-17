@@ -4465,4 +4465,5 @@ CW.словарь('fr', {
   "Цена — от 1 до 100 000 CUBE": "Prix : de 1 à 100 000 CUBE",
   "Сохранить цену": "Enregistrer le prix",
   "Это платная работа. Купи её один раз — и она твоя навсегда.": "C’est une œuvre payante. Achète-la une fois et elle est à toi pour toujours.",
+  "Этот трек не играет, выбери другой": "Ce titre ne se lit pas, choisis-en un autre",
 });

@@ -4462,4 +4462,5 @@ CW.словарь('ro', {
   "Цена — от 1 до 100 000 CUBE": "Preț: de la 1 la 100.000 CUBE",
   "Сохранить цену": "Salvează prețul",
   "Это платная работа. Купи её один раз — и она твоя навсегда.": "Aceasta e o lucrare cu plată. Cumpăr-o o dată și e a ta pentru totdeauna.",
+  "Этот трек не играет, выбери другой": "Această piesă nu pornește, alege alta",
 });

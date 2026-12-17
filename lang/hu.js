@@ -4462,4 +4462,5 @@ CW.словарь('hu', {
   "Цена — от 1 до 100 000 CUBE": "Ár: 1 és 100 000 CUBE között",
   "Сохранить цену": "Ár mentése",
   "Это платная работа. Купи её один раз — и она твоя навсегда.": "Ez egy fizetős alkotás. Vedd meg egyszer, és örökre a tiéd.",
+  "Этот трек не играет, выбери другой": "Ez a szám nem játszható le, válassz másikat",
 });
