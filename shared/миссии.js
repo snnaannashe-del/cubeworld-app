@@ -759,6 +759,7 @@
      Куб — кнопка. Нажал: экран темнеет, куб встаёт в середину круга, а
      вокруг него разлетаются круглые кнопки, как в меню эфиров. */
   function меню(откуда, что) {
+    словарьСвежий();
     что = что || {};
     стилиДуха();
     var старое = document.querySelector('.дх-меню');
@@ -831,6 +832,7 @@
 
   /* ── ВЫБОР ДУХА: ЦВЕТ И ПРОЗРАЧНОСТЬ ── */
   function выборДуха(послеВыбора) {
+    словарьСвежий();
     стилиДуха();
     var д = духПолный();
     var В = CW.модалка({
@@ -893,8 +895,8 @@
     };
     /* Ряд форм — слайдер: листается пальцем, колесом мыши и стрелками. */
     var лента = В.тело.querySelector('.дх-формы');
-    В.тело.querySelector('.дх-стрелка.влево').onclick = function () { лента.scrollBy({ left: -270 }); };
-    В.тело.querySelector('.дх-стрелка.вправо').onclick = function () { лента.scrollBy({ left: 270 }); };
+    В.тело.querySelector('.дх-стрелка.влево').onclick = function () { лента.scrollBy({ left: -270, behavior: 'smooth' }); };
+    В.тело.querySelector('.дх-стрелка.вправо').onclick = function () { лента.scrollBy({ left: 270, behavior: 'smooth' }); };
     лента.addEventListener('wheel', function (е) {
       if (Math.abs(е.deltaY) > Math.abs(е.deltaX)) { лента.scrollLeft += е.deltaY; е.preventDefault(); }
     }, { passive: false });
@@ -946,7 +948,30 @@
       CW.сказать(Т('Дух спрятан. Вернуть можно из карты миссий.'));
     }
   }
+  /* v=1211 · Анни: «у меня английский, а меню духа по-русски». Так
+     бывает, когда телефон отдал словарь из старого запаса, ещё без
+     слов карты миссий и духа: Т не находит фразу и оставляет русскую.
+     Если язык не русский, а «Карта миссий» осталась русской, один раз
+     везём словарь своего языка свежим, мимо запаса. Слова ложатся
+     поверх старых, и следующее же меню уже на нужном языке. */
+  var словарьВезли = false;
+  function словарьСвежий() {
+    if (словарьВезли) return;
+    var я = (CW.язык && CW.язык()) || 'ru';
+    if (/^ru/.test(я) || Т('Карта миссий') !== 'Карта миссий') return;
+    словарьВезли = true;
+    var имя = /^zh-/.test(я) ? я : я.split('-')[0];
+    var с = document.createElement('script');
+    с.src = (CW.корень || '') + 'lang/' + имя + '.js?v=' + encodeURIComponent((CW.сборка || '') + '-' + Date.now());
+    с.onload = function () {
+      var л = document.querySelector('.дх-летун');
+      if (л) { л.title = Т('Твой дух'); л.setAttribute('aria-label', Т('Твой дух')); }
+    };
+    document.head.appendChild(с);
+  }
+
   function летать(где, как) {
+    словарьСвежий();
     /* На титульной дух летает и у гостя: так видно, что тебя ждёт. */
     if (!(как && как.гость) && (!CW.токен || !CW.токен())) return;
     if (!летает()) return;
@@ -1109,15 +1134,23 @@
       '.дх[data-форма="тетраэдр"] .дх-внутри,.дх[data-форма="конус"] .дх-внутри{inset:30% 22% 4%;}',
       '.дх-формы-имя{font-size:13px;font-weight:600;opacity:.8;margin:2px 0 6px;}',
       '.дх-формы-ряд{position:relative;margin-bottom:12px;}',
-      '.дх-формы{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;}',
-      '.дх-формы button{flex:0 0 84px;scroll-snap-align:center;}',
-      '.дх-формы .дх-куб{animation-duration:16s;}',
+      /* v=1211 · Анни: «слайдер формы тормозит при листании, и комп и моб».
+         Было: 20 вращающихся объёмных фигурок сразу, плавная прокрутка в
+         CSS (каждый щелчок колеса начинал новую анимацию поверх прежней)
+         и жёсткая привязка к карточке. Теперь фигурки в ряду стоят
+         неподвижно под углом, крутится только выбранная, прокрутка
+         прямая, привязка мягкая. */
+      '.дх-формы{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:2px 2px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;}',
+      '.дх-формы button{flex:0 0 84px;scroll-snap-align:center;contain:layout paint;}',
+      '.дх-формы .дх-куб{animation:none;transform:rotateX(-16deg) rotateY(-32deg);}',
+      '.дх-формы button.выбран .дх-куб{animation:дх-вертеть 16s linear infinite;}',
+      '.дх-формы .дх-грань{box-shadow:none;}',
       '.дх-стрелка{position:absolute;top:30px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(127,127,127,.35);background:rgba(10,12,30,.85);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;}',
       '.дх-стрелка.влево{left:-6px;}', '.дх-стрелка.вправо{right:-6px;}',
       '@media (hover:none){.дх-стрелка{display:none;}}',
       '.дх-формы button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 8px;border-radius:12px;border:1px solid rgba(127,127,127,.3);background:rgba(127,127,127,.08);color:inherit;font-size:12px;font-weight:600;cursor:pointer;}',
       '.дх-формы button.выбран{border-color:#22d3ee;background:rgba(34,211,238,.14);}',
-      '@media (prefers-reduced-motion:reduce){.дх-куб,.дх-внутри,.дх-летун{animation:none;}}'
+      '@media (prefers-reduced-motion:reduce){.дх-куб,.дх-внутри,.дх-летун,.дх-формы button.выбран .дх-куб{animation:none;}}'
     ].join('\n');
     document.head.appendChild(с);
   }
