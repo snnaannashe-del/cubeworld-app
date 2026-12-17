@@ -61,7 +61,7 @@ CW.словарь('id', {
   'Предметы бывают не только кубами: кристалл, треугольник, октаэдр, шар, пирамида, призма, звезда, икосаэдр, кольцо, доллар, евро, юань. Можно поставить свою картинку или своё видео до 15 секунд, вертикальное 9:16 обрежется по центру в квадрат.':
     'Bendanya bukan hanya kubus: kristal, segitiga, oktahedron, bola, piramida, prisma, bintang, ikosahedron, cincin, dolar, euro, yuan. Kamu bisa memasang gambarmu atau videomu sendiri sampai 15 detik; yang tegak 9:16 dipotong dari tengah menjadi persegi.',
   'В игре есть восемь персонажей: кот, сосед, пёс, робот, призрак, панда, лягушка и пришелец. Их можно гладить, щекотать и тормошить, они отвечают голосом и движением. Своё действие добавляется кнопкой: название, команда, описание и чем выполнять, рукой, ногой, головой или всем телом.':
-    'Dalam permainan ada delapan karakter: kucing, tetangga, anjing, robot, hantu, panda, katak, dan alien. Mereka bisa diusap, digelitik, dan digoyang, dan mereka menjawab dengan suara dan gerak. Tindakanmu sendiri ditambahkan lewat tombol: nama, perintah, keterangan, dan dengan apa dilakukan — tangan, kaki, kepala, atau seluruh tubuh.',
+    'Dalam permainan ada delapan karakter: kucing, tetangga, anjing, robot, hantu, panda, katak, dan alien. Mereka bisa diusap, digelitik, dan digoyang, dan mereka menjawab dengan suara dan gerak. Tindakanmu sendiri ditambahkan lewat tombol: nama, perintah, keterangan, dan dengan apa dilakukan (tangan, kaki, kepala, atau seluruh tubuh).',
   'Оформление меняет цвет и прозрачность окон: Цвет 1, шапки и строки, Цвет 2, само окно, Цвет 3, обложка и рамка портфолио. Обои для переписки выбираются там же, можно поставить свои в 9:16.':
     'Tampilan mengubah warna dan tembus pandang jendela: Warna 1 untuk judul dan bilah, Warna 2 untuk jendelanya sendiri, Warna 3 untuk sampul dan bingkai profil. Latar obrolan juga dipilih di tempat yang sama, punyamu sendiri boleh dalam 9:16.',
   'Голосом работает почти всё: разделы, игра, формы, персонажи, больше девяноста команд. Полный список на всех двадцати языках, на странице «Голосовые команды»: открывается из «Оформления» или голосом «голосовые команды». Там же переключатель, отвечать вслух или молча.':
@@ -142,11 +142,11 @@ CW.словарь('id', {
     'Free dasar, Silver lebih luas, Gold memberi lebih banyak kubus dan statistik. Kunci dinaikkan dengan CUBE di Toko kunci.',
   'Что даёт Premium?':
     'Apa yang diberikan Premium?',
-  'Долю в фонде наград, эфиры, свои сигналы, аналитику куба, создание файлов, продажу на маркетплейсе, чаевые и подарки, больше кубов и больше места под файлы. Полный список — в «Документах».':
+  'Долю в фонде наград, эфиры, свои сигналы, аналитику куба, создание файлов, продажу на маркетплейсе, чаевые и подарки, больше кубов и больше места под файлы. Полный список в «Документах».':
     'Bagian dana hadiah, siaran langsung, sinyal sendiri, analitik kubus, membuat berkas, jualan di pasar, tip dan hadiah, lebih banyak kubus dan lebih banyak tempat. Daftar lengkapnya ada di «Dokumen».',
   'Сколько стоит подписка?':
     'Berapa harga langganannya?',
-  'Сильвер — 14 CUBE в месяц или 120 CUBE за год. Голд — 30 CUBE в месяц или 252 CUBE за год. Точные цифры всегда в окне подписки.':
+  'Сильвер: 14 CUBE в месяц или 120 CUBE за год. Голд: 30 CUBE в месяц или 252 CUBE за год. Точные цифры всегда в окне подписки.':
     'Perak 14 CUBE sebulan atau 120 CUBE setahun. Emas 30 CUBE sebulan atau 252 CUBE setahun. Angka pastinya selalu ada di jendela langganan.',
   'Как отменить подписку?':
     'Bagaimana membatalkan langganan?',
@@ -239,7 +239,7 @@ CW.словарь('id', {
   'Как добавить своё действие?':
     'Bagaimana menambah tindakanku sendiri?',
   'Кнопкой в разделе персонажей: название, команда, описание и чем выполнять, рукой, ногой, головой или всем телом. Само действие выбирается из шестнадцати готовых эффектов.':
-    'Lewat tombol di bagian karakter: nama, perintah, keterangan, dan dengan apa dilakukan — tangan, kaki, kepala, atau seluruh tubuh. Tindakannya sendiri dipilih dari enam belas efek yang sudah ada.',
+    'Lewat tombol di bagian karakter: nama, perintah, keterangan, dan dengan apa dilakukan (tangan, kaki, kepala, atau seluruh tubuh). Tindakannya sendiri dipilih dari enam belas efek yang sudah ada.',
   'Как крутятся предметы?':
     'Bagaimana benda berputar?',
   'Пять режимов: по оси, против оси, через верх, через низ и вразнос. Раскрут от броска добавляется поверх выбранного режима.':
@@ -566,17 +566,17 @@ CW.словарь('id', {
     'Soal «{что}» aku tidak punya jawaban. Yang kutahu adalah platform ini: CUBE dan imbalan, batas, swap, dompet, kunci, sinyal, kubus dan grup, permainan kubus, siaran, tampilan, dan perintah suara.',
 
   /* ── v=919 · исправленные ответы ── */
-  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки — в «Заработать».":
+  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки в «Заработать».":
     "Hadiah datang dalam CUBE sekali sehari di Silver dan Gold; di VIP hanya untuk latihan: hari aktif online, postingan dan komentarmu sejak 10.000 tayangan, undangan yang membayar langganan, dan bonus untuk seminggu, sebulan, dan setahun berturut-turut. Tarif pastinya ada di «Hasilkan».",
-  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: упёрся — действие просто не засчитывается, наказания за это нет.":
+  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: если упёрся, действие просто не засчитывается, наказания за это нет.":
     "Obrolan baru 20, postingan 50, komentar 50, suka 500, ikuti 500. Tayangan sama sekali tidak bisa digelembungkan. Hitungan per hari UTC: kalau mentok batas, tindakan hanya tidak dihitung, tanpa hukuman.",
   "Через свайп: меняешь заработанные CUBE на крипту и указываешь свой адрес. Заявка от $5, до $2000 в сутки, комиссию сети платит получатель. Проверяем вручную и отправляем, обычно в течение рабочего дня. Выплат в долларах на карту нет.":
     "Lewat swap: tukar CUBE hasil kerjamu ke kripto dan isi alamatmu. Permintaan mulai $5, hingga $2000 per hari; biaya jaringan dibayar penerima. Kami periksa manual lalu kirim, biasanya dalam satu hari kerja. Tidak ada pembayaran dolar ke kartu.",
-  "Вип — бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер — 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд — 30 CUBE в месяц: 33 куба и всё сразу.":
+  "Вип бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер стоит 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд стоит 30 CUBE в месяц: 33 куба и всё сразу.":
     "VIP gratis: 3 kubus, feed, game, obrolan, dan grup. Silver 14 CUBE per bulan: 11 kubus, sinyal, pasar, siaran langsung, dan hadiah CUBE. Gold 30 CUBE per bulan: 33 kubus dan semuanya sekaligus.",
   "Что даёт подписка?":
     "Apa yang diberikan langganan?",
-  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер — когда Голд закончится.":
+  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер можно перейти, когда Голд закончится.":
     "Silver dan Gold membuka hadiah CUBE sungguhan (di VIP hanya latihan), sinyal, pasar, siaran langsung, dan lebih banyak kubus. Dari Silver ke Gold bisa langsung: sisa Silver diubah menjadi hari Gold. Dari Gold ke Silver hanya setelah Gold berakhir.",
   "Реакции показывают автору, что пост понравился. CUBE за них не начисляются: платятся посты и комментарии от 10 тысяч просмотров. Лайков в сутки можно поставить до 500.":
     "Reaksi menunjukkan ke pembuat bahwa kamu suka postingannya. Reaksi tidak memberi CUBE: yang dibayar adalah postingan dan komentar sejak 10.000 tayangan. Kamu bisa memberi hingga 500 suka per hari.",

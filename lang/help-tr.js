@@ -61,7 +61,7 @@ CW.словарь('tr', {
   'Предметы бывают не только кубами: кристалл, треугольник, октаэдр, шар, пирамида, призма, звезда, икосаэдр, кольцо, доллар, евро, юань. Можно поставить свою картинку или своё видео до 15 секунд, вертикальное 9:16 обрежется по центру в квадрат.':
     'Nesneler yalnızca küp değildir: kristal, üçgen, sekiz yüzlü, küre, piramit, prizma, yıldız, yirmi yüzlü, halka, dolar, euro, yuan. Kendi resmini ya da 15 saniyeye kadar kendi videonu koyabilirsin; dikey 9:16 olan ortadan kare olarak kırpılır.',
   'В игре есть восемь персонажей: кот, сосед, пёс, робот, призрак, панда, лягушка и пришелец. Их можно гладить, щекотать и тормошить, они отвечают голосом и движением. Своё действие добавляется кнопкой: название, команда, описание и чем выполнять, рукой, ногой, головой или всем телом.':
-    'Oyunda sekiz karakter var: kedi, komşu, köpek, robot, hayalet, panda, kurbağa ve uzaylı. Onları okşayabilir, gıdıklayabilir ve sarsabilirsin, sesle ve hareketle cevap verirler. Kendi hareketin bir düğmeyle eklenir: ad, komut, açıklama ve neyle yapılacağı — el, ayak, baş ya da tüm beden.',
+    'Oyunda sekiz karakter var: kedi, komşu, köpek, robot, hayalet, panda, kurbağa ve uzaylı. Onları okşayabilir, gıdıklayabilir ve sarsabilirsin, sesle ve hareketle cevap verirler. Kendi hareketin bir düğmeyle eklenir: ad, komut, açıklama ve neyle yapılacağı (el, ayak, baş ya da tüm beden).',
   'Оформление меняет цвет и прозрачность окон: Цвет 1, шапки и строки, Цвет 2, само окно, Цвет 3, обложка и рамка портфолио. Обои для переписки выбираются там же, можно поставить свои в 9:16.':
     'Görünüm, pencerelerin rengini ve saydamlığını değiştirir: Renk 1 başlıklar ve çubuklar, Renk 2 pencerenin kendisi, Renk 3 portföyün kapağı ve çerçevesi. Yazışma duvar kâğıtları aynı yerden seçilir, kendi resmini 9:16 koyabilirsin.',
   'Голосом работает почти всё: разделы, игра, формы, персонажи, больше девяноста команд. Полный список на всех двадцати языках, на странице «Голосовые команды»: открывается из «Оформления» или голосом «голосовые команды». Там же переключатель, отвечать вслух или молча.':
@@ -142,11 +142,11 @@ CW.словарь('tr', {
     'Free temel, Silver geniş, Gold daha çok küp ve istatistik verir. Anahtar, Anahtar mağazasında CUBE ile yükseltilir.',
   'Что даёт Premium?':
     'Premium ne verir?',
-  'Долю в фонде наград, эфиры, свои сигналы, аналитику куба, создание файлов, продажу на маркетплейсе, чаевые и подарки, больше кубов и больше места под файлы. Полный список — в «Документах».':
+  'Долю в фонде наград, эфиры, свои сигналы, аналитику куба, создание файлов, продажу на маркетплейсе, чаевые и подарки, больше кубов и больше места под файлы. Полный список в «Документах».':
     'Ödül fonundan pay, canlı yayın, kendi sinyallerin, küp çözümlemesi, dosya oluşturma, pazarda satış, bahşiş ve hediyeler, daha çok küp ve daha çok yer. Tam liste «Belgeler»de.',
   'Сколько стоит подписка?':
     'Abonelik ne kadar?',
-  'Сильвер — 14 CUBE в месяц или 120 CUBE за год. Голд — 30 CUBE в месяц или 252 CUBE за год. Точные цифры всегда в окне подписки.':
+  'Сильвер: 14 CUBE в месяц или 120 CUBE за год. Голд: 30 CUBE в месяц или 252 CUBE за год. Точные цифры всегда в окне подписки.':
     'Gümüş ayda 14 CUBE ya da yılda 120 CUBE. Altın ayda 30 CUBE ya da yılda 252 CUBE. Kesin sayılar her zaman abonelik penceresinde.',
   'Как отменить подписку?':
     'Aboneliği nasıl iptal ederim?',
@@ -239,7 +239,7 @@ CW.словарь('tr', {
   'Как добавить своё действие?':
     'Kendi hareketimi nasıl eklerim?',
   'Кнопкой в разделе персонажей: название, команда, описание и чем выполнять, рукой, ногой, головой или всем телом. Само действие выбирается из шестнадцати готовых эффектов.':
-    'Karakterler bölümündeki düğmeyle: ad, komut, açıklama ve neyle yapılacağı — el, ayak, baş ya da tüm beden. Hareketin kendisi on altı hazır etkiden seçilir.',
+    'Karakterler bölümündeki düğmeyle: ad, komut, açıklama ve neyle yapılacağı (el, ayak, baş ya da tüm beden). Hareketin kendisi on altı hazır etkiden seçilir.',
   'Как крутятся предметы?':
     'Nesneler nasıl döner?',
   'Пять режимов: по оси, против оси, через верх, через низ и вразнос. Раскрут от броска добавляется поверх выбранного режима.':
@@ -566,17 +566,17 @@ CW.словарь('tr', {
     '«{что}» hakkında bir cevabım yok. Bildiğim şey platform: CUBE ve kazançlar, sınırlar, swap, cüzdan, anahtarlar, sinyaller, küpler ve gruplar, küp oyunu, yayınlar, görünüm ve sesli komutlar.',
 
   /* ── v=919 · исправленные ответы ── */
-  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки — в «Заработать».":
+  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки в «Заработать».":
     "Ödüller Silver ve Gold’da günde bir kez CUBE olarak gelir; VIP’de yalnızca alıştırmadır: çevrimiçi aktif bir gün, 10.000 görüntülemeden itibaren kendi gönderilerin ve yorumların, abonelik ödeyen davetliler ve üst üste bir hafta, bir ay ve bir yıl için bonuslar. Tam oranlar «Kazan» bölümündedir.",
-  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: упёрся — действие просто не засчитывается, наказания за это нет.":
+  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: если упёрся, действие просто не засчитывается, наказания за это нет.":
     "Yeni sohbet 20, gönderi 50, yorum 50, beğeni 500, takip 500. Görüntülemeler hiç şişirilemez. Sayım UTC günlerine göre yapılır: sınıra gelince işlem sadece sayılmaz, ceza yoktur.",
   "Через свайп: меняешь заработанные CUBE на крипту и указываешь свой адрес. Заявка от $5, до $2000 в сутки, комиссию сети платит получатель. Проверяем вручную и отправляем, обычно в течение рабочего дня. Выплат в долларах на карту нет.":
     "Swap üzerinden: kazandığın CUBE’u kriptoya çevirir ve adresini yazarsın. Talep başına 5 $’dan, günde 2000 $’a kadar; ağ ücretini alıcı öder. Elle kontrol edip göndeririz, genellikle bir iş günü içinde. Karta dolar ödemesi yoktur.",
-  "Вип — бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер — 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд — 30 CUBE в месяц: 33 куба и всё сразу.":
+  "Вип бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер стоит 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд стоит 30 CUBE в месяц: 33 куба и всё сразу.":
     "VIP ücretsizdir: 3 küp, akış, oyunlar, sohbetler ve gruplar. Silver ayda 14 CUBE: 11 küp, sinyaller, pazar, yayınlar ve CUBE ödülleri. Gold ayda 30 CUBE: 33 küp ve her şey bir arada.",
   "Что даёт подписка?":
     "Abonelik ne sağlar?",
-  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер — когда Голд закончится.":
+  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер можно перейти, когда Голд закончится.":
     "Silver ve Gold gerçek CUBE ödüllerini (VIP’de alıştırmadır), sinyalleri, pazarı, yayınları ve daha fazla küpü açar. Silver’dan Gold’a hemen geçebilirsin: Silver’ın kalanı Gold günlerine çevrilir. Gold’dan Silver’a ancak Gold bitince.",
   "Реакции показывают автору, что пост понравился. CUBE за них не начисляются: платятся посты и комментарии от 10 тысяч просмотров. Лайков в сутки можно поставить до 500.":
     "Tepkiler yazara gönderiyi beğendiğini gösterir. CUBE kazandırmazlar: 10.000 görüntülemeden itibaren gönderiler ve yorumlar ödenir. Günde en fazla 500 beğeni verebilirsin.",

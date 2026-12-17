@@ -61,7 +61,7 @@ CW.словарь('cs', {
   'Предметы бывают не только кубами: кристалл, треугольник, октаэдр, шар, пирамида, призма, звезда, икосаэдр, кольцо, доллар, евро, юань. Можно поставить свою картинку или своё видео до 15 секунд, вертикальное 9:16 обрежется по центру в квадрат.':
     'Předměty nejsou jen kostky: krystal, trojúhelník, osmistěn, koule, pyramida, hranol, hvězda, dvacetistěn, prsten, dolar, euro, jüan. Můžeš dát vlastní obrázek nebo vlastní video do 15 sekund; svislé 9:16 se ořízne ze středu na čtverec.',
   'В игре есть восемь персонажей: кот, сосед, пёс, робот, призрак, панда, лягушка и пришелец. Их можно гладить, щекотать и тормошить, они отвечают голосом и движением. Своё действие добавляется кнопкой: название, команда, описание и чем выполнять, рукой, ногой, головой или всем телом.':
-    'Ve hře je osm postav: kočka, soused, pes, robot, duch, panda, žába a mimozemšťan. Dají se hladit, lechtat a třást s nimi, odpovídají hlasem i pohybem. Vlastní akci přidáš tlačítkem: jméno, příkaz, popis a čím se provádí — rukou, nohou, hlavou nebo celým tělem.',
+    'Ve hře je osm postav: kočka, soused, pes, robot, duch, panda, žába a mimozemšťan. Dají se hladit, lechtat a třást s nimi, odpovídají hlasem i pohybem. Vlastní akci přidáš tlačítkem: jméno, příkaz, popis a čím se provádí (rukou, nohou, hlavou nebo celým tělem).',
   'Оформление меняет цвет и прозрачность окон: Цвет 1, шапки и строки, Цвет 2, само окно, Цвет 3, обложка и рамка портфолио. Обои для переписки выбираются там же, можно поставить свои в 9:16.':
     'Vzhled mění barvu a průhlednost oken: Barva 1 jsou záhlaví a lišty, Barva 2 je samo okno, Barva 3 je obálka a rámeček portfolia. Pozadí pro konverzace se vybírá na stejném místě, vlastní jde dát v 9:16.',
   'Голосом работает почти всё: разделы, игра, формы, персонажи, больше девяноста команд. Полный список на всех двадцати языках, на странице «Голосовые команды»: открывается из «Оформления» или голосом «голосовые команды». Там же переключатель, отвечать вслух или молча.':
@@ -142,11 +142,11 @@ CW.словарь('cs', {
     'Free je základ, Silver je rozšíření, Gold dává víc kostek a statistiky. Klíč se zvyšuje za CUBE v Obchodu s klíči.',
   'Что даёт Premium?':
     'Co dává Premium?',
-  'Долю в фонде наград, эфиры, свои сигналы, аналитику куба, создание файлов, продажу на маркетплейсе, чаевые и подарки, больше кубов и больше места под файлы. Полный список — в «Документах».':
+  'Долю в фонде наград, эфиры, свои сигналы, аналитику куба, создание файлов, продажу на маркетплейсе, чаевые и подарки, больше кубов и больше места под файлы. Полный список в «Документах».':
     'Podíl na fondu odměn, přenosy, vlastní signály, analytiku kostky, zakládání souborů, prodej na tržišti, dýška a dárky, víc kostek a víc místa. Celý seznam je v «Dokumentech».',
   'Сколько стоит подписка?':
     'Kolik stojí předplatné?',
-  'Сильвер — 14 CUBE в месяц или 120 CUBE за год. Голд — 30 CUBE в месяц или 252 CUBE за год. Точные цифры всегда в окне подписки.':
+  'Сильвер: 14 CUBE в месяц или 120 CUBE за год. Голд: 30 CUBE в месяц или 252 CUBE за год. Точные цифры всегда в окне подписки.':
     'Stříbro stojí 14 CUBE měsíčně nebo 120 CUBE za rok. Zlato 30 CUBE měsíčně nebo 252 CUBE za rok. Přesná čísla jsou vždy v okně předplatného.',
   'Как отменить подписку?':
     'Jak zrušit předplatné?',
@@ -239,7 +239,7 @@ CW.словарь('cs', {
   'Как добавить своё действие?':
     'Jak přidat vlastní akci?',
   'Кнопкой в разделе персонажей: название, команда, описание и чем выполнять, рукой, ногой, головой или всем телом. Само действие выбирается из шестнадцати готовых эффектов.':
-    'Tlačítkem v sekci postav: jméno, příkaz, popis a čím se provádí — rukou, nohou, hlavou nebo celým tělem. Samotná akce se vybírá ze šestnácti hotových efektů.',
+    'Tlačítkem v sekci postav: jméno, příkaz, popis a čím se provádí (rukou, nohou, hlavou nebo celým tělem). Samotná akce se vybírá ze šestnácti hotových efektů.',
   'Как крутятся предметы?':
     'Jak se předměty otáčejí?',
   'Пять режимов: по оси, против оси, через верх, через низ и вразнос. Раскрут от броска добавляется поверх выбранного режима.':
@@ -566,17 +566,17 @@ CW.словарь('cs', {
     'Na «{что}» odpověď nemám. Znám platformu: CUBE a odměny, limity, swap, peněženku, klíče, signály, kostky a skupiny, hru s kostkami, vysílání, vzhled a hlasové příkazy.',
 
   /* ── v=919 · исправленные ответы ── */
-  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки — в «Заработать».":
+  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки в «Заработать».":
     "Odměny chodí v CUBE jednou denně se Silver a Gold; s VIP jsou jen cvičné: aktivní den online, vlastní příspěvky a komentáře od 10 000 zhlédnutí, pozvaní, kteří zaplatili předplatné, a bonusy za týden, měsíc a rok v řadě. Přesné sazby jsou v „Vydělat“.",
-  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: упёрся — действие просто не засчитывается, наказания за это нет.":
+  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: если упёрся, действие просто не засчитывается, наказания за это нет.":
     "Nové konverzace 20, příspěvky 50, komentáře 50, lajky 500, sledování 500. Zhlédnutí nafouknout nejde. Počítá se po dnech UTC: narazíš na limit a akce se prostě nezapočítá, trest není.",
   "Через свайп: меняешь заработанные CUBE на крипту и указываешь свой адрес. Заявка от $5, до $2000 в сутки, комиссию сети платит получатель. Проверяем вручную и отправляем, обычно в течение рабочего дня. Выплат в долларах на карту нет.":
     "Přes swap: vyměníš vydělané CUBE za kryptoměnu a zadáš svou adresu. Žádost od 5 $, do 2000 $ denně; poplatek sítě platí příjemce. Kontrolujeme ručně a posíláme, obvykle do jednoho pracovního dne. Výplaty v dolarech na kartu nejsou.",
-  "Вип — бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер — 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд — 30 CUBE в месяц: 33 куба и всё сразу.":
+  "Вип бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер стоит 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд стоит 30 CUBE в месяц: 33 куба и всё сразу.":
     "VIP je zdarma: 3 kostky, feed, hry, chaty a skupiny. Silver stojí 14 CUBE měsíčně: 11 kostek, signály, trh, přenosy a odměny v CUBE. Gold stojí 30 CUBE měsíčně: 33 kostek a vše najednou.",
   "Что даёт подписка?":
     "Co dává předplatné?",
-  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер — когда Голд закончится.":
+  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер можно перейти, когда Голд закончится.":
     "Silver a Gold odemykají skutečné odměny v CUBE (s VIP jsou cvičné), signály, trh, přenosy a víc kostek. Ze Silver na Gold lze přejít hned: zbytek Silver se přepočte na dny Gold. Z Gold na Silver až po skončení Gold.",
   "Реакции показывают автору, что пост понравился. CUBE за них не начисляются: платятся посты и комментарии от 10 тысяч просмотров. Лайков в сутки можно поставить до 500.":
     "Reakce ukazují autorovi, že se ti příspěvek líbil. CUBE za ně nejsou: platí se příspěvky a komentáře od 10 000 zhlédnutí. Denně můžeš dát až 500 lajků.",

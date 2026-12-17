@@ -261,7 +261,7 @@ CW.модаль('games', function (данные) {
       if (!треки.length) {
         var пусто = document.createElement('div');
         пусто.className = 'зи-ждём';
-        пусто.textContent = музВкладка === 'mine' ? Т('Своих треков пока нет') : Т('Треков пока нет — сделай первый');
+        пусто.textContent = музВкладка === 'mine' ? Т('Своих треков пока нет') : Т('Треков пока нет, сделай первый');
         сетка.appendChild(пусто);
       }
       треки.forEach(function (т) {

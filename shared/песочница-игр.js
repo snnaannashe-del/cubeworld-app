@@ -457,7 +457,7 @@
 
   var ЗАГОТОВКИ = {
     js: function () { return [
-      '// ' + строка('Холст #screen растянут на всю игру. cube.score(n) — показать очки.'),
+      '// ' + строка('Холст #screen растянут на всю игру. cube.score(n) показывает очки.'),
       'const c = document.getElementById("screen");',
       'const g = c.getContext("2d");',
       'let x = 60, y = 60, dx = 3, dy = 2, score = 0;',
@@ -476,13 +476,13 @@
     ].join('\n'); },
     python: function () { return [
       '# Python ' + CW.питонВерсия + ' · ' + строка('print() пишет на экран.'),
-      '# ' + строка('Холст тот же: from js import document. cube.score(n) — очки.'),
+      '# ' + строка('Холст тот же: from js import document. cube.score(n) показывает очки.'),
       'import asyncio, random',
       'from js import document, cube',
       '',
       'c = document.getElementById("screen")',
       'g = c.getContext("2d")',
-      'print(' + стр('Случайные числа от 1 до 10 — смотри, как считает Python') + ')',
+      'print(' + стр('Случайные числа от 1 до 10: смотри, как считает Python') + ')',
       'for i in range(10):',
       '    n = random.randint(1, 10)',
       '    g.fillStyle = "#070812"; g.fillRect(0, 0, c.width, c.height)',
