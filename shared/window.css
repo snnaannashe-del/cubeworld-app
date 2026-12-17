@@ -8228,3 +8228,15 @@ textarea.сс-пост{ padding-right:118px !important; }
 .цн-смена{ display:flex; flex-direction:column; align-items:flex-start; gap:10px; margin:10px 0;
   padding:12px; border-radius:14px; border:1px solid var(--край); }
 .арт-рамка.цн-закрыто img{ filter:blur(14px); transform:scale(1.06); }
+
+/* v=1201 · коллекции вещей для аватара */
+.ав-разделы .ав-коллекции{ color:#fbbf24; border-color:rgba(251,191,36,.45); }
+.ав-разделы .ав-коллекции.выбрана{ color:#fbbf24; border-color:rgba(251,191,36,.7); background:rgba(251,191,36,.12); }
+.ав-коллекции-текст{ margin:2px 0 8px; }
+.ав-ранг{ font-size:0.6rem; font-weight:700; letter-spacing:.02em; padding:1px 7px; border-radius:999px;
+  border:1px solid currentColor; color:#94a3b8; white-space:nowrap; }
+.ав-мастер-шапка .ав-ранг{ margin-left:auto; }
+.ав-ранг-mini{ color:#a5b4fc; } .ав-ранг-basic{ color:#94a3b8; } .ав-ранг-plus{ color:#34d399; }
+.ав-ранг-rare{ color:#38bdf8; } .ав-ранг-epic{ color:#c084fc; } .ав-ранг-legendary{ color:#fbbf24; }
+.ав-ранг-mythic{ color:#f472b6; text-shadow:0 0 8px rgba(244,114,182,.6); }
+.ав-линейки{ grid-template-columns:repeat(auto-fill, minmax(104px, 1fr)); }
