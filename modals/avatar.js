@@ -508,7 +508,9 @@ CW.модаль('avatar', function (данные) {
     нет.onclick = function () { п.remove(); };
     да.onclick = function () {
       да.disabled = true;
-      CW.спросить('/uwear/' + в.id + '/buy', { способ: 'POST', сроком: 20000 }).then(function (о) {
+      /* v=1239 · цена с кнопки: если автор успел её поменять, сервер откажет (409). */
+      CW.спросить('/uwear/' + в.id + '/buy?price=' + encodeURIComponent(Number(в.price) || 0),
+                  { способ: 'POST', сроком: 20000 }).then(function (о) {
         var р = (о && о.wear) || в;
         А.надеть(вид, 'u' + в.id, null, р.design, р.title);
         обновить();

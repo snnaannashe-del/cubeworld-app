@@ -1750,7 +1750,9 @@
       кн.textContent = Т.с('Купить за {н} CUBE', { н: числоЦены(Number(р.price) || 0) });
       кн.onclick = function () {
         кн.disabled = true;
-        CW.спросить(путь + '/buy', { способ: 'POST', сроком: 20000 }).then(function (о) {
+        /* v=1239 · цена с кнопки: если автор успел её поменять, сервер откажет (409). */
+        CW.спросить(путь + '/buy?price=' + encodeURIComponent(Number(р.price) || 0),
+                    { способ: 'POST', сроком: 20000 }).then(function (о) {
           CW.сказать(Т('Куплено'), 2500);
           if (готово) готово(о);
         }).catch(function (е) {

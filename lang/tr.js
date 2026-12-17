@@ -2178,6 +2178,7 @@ CW.словарь('tr', {
   'На сегодня по этой стороне осталось ${осталось}': 'Bugün bu tarafta ${осталось} kaldı',
   'Вывести можно только заработанное: доступно {сколько} CUBE. Наградные CUBE тратятся внутри площадки.': 'Yalnızca kazandığın çekilebilir: kullanılabilir {сколько} CUBE. Ödül CUBE\'leri platform içinde harcanır.',
   'Не хватает CUBE: нужно {нужно}, есть {есть}. Пополнить можно в кошельке.': 'CUBE yetmiyor: {нужно} gerekiyor, sende {есть} var. Cüzdandan yükleyebilirsin.',
+  'Цена изменилась: теперь {цена} CUBE. Посмотри и купи заново.': 'Fiyat değişti: şimdi {цена} CUBE. Göz at ve yeniden satın al.',
   'Больше {предел} карточек одновременно держать нельзя': 'Aynı anda {предел} taneden fazla kart tutulamaz',
   'Больше {предел} товаров одновременно в продаже держать нельзя': 'Aynı anda {предел} taneden fazla ürün satışta tutulamaz',
   'Столько нет: осталось {сколько} шт': 'O kadar yok: {сколько} kaldı',

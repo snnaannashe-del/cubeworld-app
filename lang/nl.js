@@ -2178,6 +2178,7 @@ CW.словарь('nl', {
   'На сегодня по этой стороне осталось ${осталось}': 'Vandaag is er aan deze kant nog ${осталось}',
   'Вывести можно только заработанное: доступно {сколько} CUBE. Наградные CUBE тратятся внутри площадки.': 'Alleen wat je verdiend hebt kun je opnemen: {сколько} CUBE beschikbaar. Beloningspunten in CUBE geef je binnen het platform uit.',
   'Не хватает CUBE: нужно {нужно}, есть {есть}. Пополнить можно в кошельке.': 'Niet genoeg CUBE: nodig is {нужно}, je hebt {есть}. Opwaarderen kan in de portemonnee.',
+  'Цена изменилась: теперь {цена} CUBE. Посмотри и купи заново.': 'De prijs is gewijzigd: nu {цена} CUBE. Bekijk het en koop opnieuw.',
   'Больше {предел} карточек одновременно держать нельзя': 'Je kunt niet meer dan {предел} kaarten tegelijk hebben',
   'Больше {предел} товаров одновременно в продаже держать нельзя': 'Je kunt niet meer dan {предел} artikelen tegelijk te koop hebben',
   'Столько нет: осталось {сколько} шт': 'Zoveel zijn er niet: er zijn er nog {сколько}',
