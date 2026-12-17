@@ -4848,4 +4848,6 @@ CW.словарь('hu', {
   "проверяю файлы…": "fájlok ellenőrzése…",
   "Не прошло проверку:": "Nem ment át az ellenőrzésen:",
   "не принят": "nem elfogadva",
+  /* v=1236 · проверка безопасности: имена */
+  "выдаёт себя за поддержку или известную компанию": "ügyfélszolgálatnak vagy ismert cégnek adja ki magát",
 });

@@ -4963,4 +4963,6 @@ CW.словарь('en', {
   "проверяю файлы…": "checking files…",
   "Не прошло проверку:": "Did not pass the check:",
   "не принят": "not accepted",
+  /* v=1236 · проверка безопасности: имена */
+  "выдаёт себя за поддержку или известную компанию": "pretends to be support or a well-known company",
 });

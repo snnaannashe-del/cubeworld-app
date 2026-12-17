@@ -4848,4 +4848,6 @@ CW.словарь('da', {
   "проверяю файлы…": "tjekker filer…",
   "Не прошло проверку:": "Bestod ikke tjekket:",
   "не принят": "ikke godkendt",
+  /* v=1236 · проверка безопасности: имена */
+  "выдаёт себя за поддержку или известную компанию": "udgiver sig for at være support eller en kendt virksomhed",
 });

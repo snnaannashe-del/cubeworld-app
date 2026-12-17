@@ -407,4 +407,6 @@ CW.словарь('pt-BR', {
   "проверяю файлы…": "verificando arquivos…",
   "Не прошло проверку:": "Não passou na verificação:",
   "не принят": "não aceito",
+  /* v=1236 · проверка безопасности: имена */
+  "выдаёт себя за поддержку или известную компанию": "se passa pelo suporte ou por uma empresa conhecida",
 });
