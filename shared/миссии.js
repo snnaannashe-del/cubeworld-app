@@ -1019,7 +1019,7 @@
          потому всё время смотрит на тебя. */
       '.дх-внутри{position:absolute;inset:6%;background:center 60%/contain no-repeat;pointer-events:none;}',
       '.дх-внутри.свет{inset:28%;border-radius:50%;background:radial-gradient(circle,#fff 0,var(--дух-кромка) 45%,transparent 72%);}',
-      '.дх-летун{position:fixed;left:16px;bottom:calc(22px + var(--низ-край,env(safe-area-inset-bottom,0px)));z-index:34;padding:6px;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:дх-плыть 7s ease-in-out infinite;}',
+      '.дх-летун{position:fixed;left:16px;bottom:calc(104px + var(--низ-край,env(safe-area-inset-bottom,0px)));z-index:2147482000;padding:6px;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:дх-плыть 7s ease-in-out infinite;}',
       '@keyframes дх-плыть{0%,100%{translate:0 0;}25%{translate:10px -12px;}50%{translate:22px -4px;}75%{translate:8px -16px;}}',
       'body:has(.дх-меню) .дх-летун{visibility:hidden;}',
       '.дх-меню{position:fixed;inset:0;z-index:2147483000;background:rgba(3,4,16,0);transition:background .2s;}',
