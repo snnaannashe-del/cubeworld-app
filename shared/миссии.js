@@ -1201,7 +1201,13 @@
       /* v=1232 · Свёрнутое окно (кубик «Соцсетей», свёрнутый эфир) ничего
          не закрывает: при нём дух летает. Анни: «включаю соцсети —
          пропадает дух». */
-      'body:has(.ок-подложка.видно:not(.своя-страница):not(.свёрнут)) .дх-летун{visibility:hidden;}',
+      /* v=1240 · Анни: «открываю Юниверс или Танцы с кубами, а дух
+         пропадает; он работал на всех окнах». Дух больше не прячется:
+         пока поверх страницы открыто окно, он отходит к правому краю,
+         пониже середины, и становится чуть меньше, чтобы не закрывать
+         то, ради чего окно открыли. Закрыли окно, и дух возвращается
+         на своё место. */
+      'body:has(.ок-подложка.видно:not(.своя-страница):not(.свёрнут)) .дх-летун{left:auto!important;right:4px!important;top:auto!important;bottom:calc(22vh + var(--низ-край,env(safe-area-inset-bottom,0px)))!important;scale:.78;transform-origin:right bottom;}',
       '.дх-меню{position:fixed;inset:0;z-index:2147483000;background:rgba(3,4,16,0);transition:background .2s;}',
       '.дх-меню.открыто{background:rgba(3,4,16,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);}',
       '.дх-центр{position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;}',
