@@ -4722,4 +4722,7 @@ CW.словарь('ro', {
   "Портфолио: лицо или аноним": "Portofoliu: chip sau anonim",
   "А это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или останься анонимным: это твой выбор, уровень засчитается в обоих случаях.": "Iar acesta ești tu ca om. Pune o poză sau un video în profil ca să fii recunoscut, sau rămâi anonim: e alegerea ta, nivelul se socotește în ambele cazuri.",
   "Остаться анонимным": "Rămâi anonim",
+  /* v=1205 · карта миссий: Kvarc */
+  "Тренажёр Kvarc": "Antrenor Kvarc",
+  "Симулятор криптобиржи в «Заработать». Открой Kvarc и пройди обучение: дальше он ведёт сам.": "Un simulator de bursă cripto în „Câștigă”. Deschide Kvarc și parcurge instruirea: de acolo te ghidează el.",
 });

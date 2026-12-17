@@ -4725,4 +4725,7 @@ CW.словарь('fr', {
   "Портфолио: лицо или аноним": "Portfolio : visage ou anonyme",
   "А это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или останься анонимным: это твой выбор, уровень засчитается в обоих случаях.": "Et ça, c'est toi en tant que personne. Mets une photo ou une vidéo sur ton profil pour qu'on te reconnaisse, ou reste anonyme : c'est ton choix, le niveau compte dans les deux cas.",
   "Остаться анонимным": "Rester anonyme",
+  /* v=1205 · карта миссий: Kvarc */
+  "Тренажёр Kvarc": "Entraîneur Kvarc",
+  "Симулятор криптобиржи в «Заработать». Открой Kvarc и пройди обучение: дальше он ведёт сам.": "Un simulateur de plateforme crypto dans « Gagner ». Ouvre Kvarc et suis la formation : il te guide ensuite.",
 });

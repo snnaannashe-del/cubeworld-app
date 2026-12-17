@@ -4722,4 +4722,7 @@ CW.словарь('hu', {
   "Портфолио: лицо или аноним": "Portfólió: arc vagy névtelenség",
   "А это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или останься анонимным: это твой выбор, уровень засчитается в обоих случаях.": "Ez pedig te vagy emberként. Tegyél fotót vagy videót a profilodba, hogy felismerjenek, vagy maradj névtelen: a te döntésed, a szint mindkét esetben számít.",
   "Остаться анонимным": "Maradj névtelen",
+  /* v=1205 · карта миссий: Kvarc */
+  "Тренажёр Kvarc": "Kvarc-tréner",
+  "Симулятор криптобиржи в «Заработать». Открой Kvarc и пройди обучение: дальше он ведёт сам.": "Kriptotőzsde-szimulátor a „Kereset” részben. Nyisd meg a Kvarcot, és végezd el a képzést: onnan ő vezet.",
 });
