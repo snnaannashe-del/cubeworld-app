@@ -1591,8 +1591,8 @@ CW.словарь('hu', {
   'ждёт': 'vár',
   'онлайн': 'online',
   'XP растёт от того же, за что идут награды:': 'Az XP ugyanattól nő, amiért a jutalmak járnak:',
-  '{закрытых} закрытых · {процент}% в плюс · при равной ставке {сумма} · худшая серия убытков {серия}': '{закрытых} lezárt · {процент}% pluszban · azonos tét mellett',
-  '{закрытых} закрытых · процент покажем после {всего} (осталось {надо})': '{закрытых} lezárt · a százalékot {всего} után mutatjuk meg',
+  '{закрытых} закрытых · {процент}% в плюс · при равной ставке {сумма} · худшая серия убытков {серия}': '{закрытых} lezárt · {процент}% pluszban · azonos tét mellett {сумма} · legrosszabb vesztessorozat {серия}',
+  '{закрытых} закрытых · процент покажем после {всего} (осталось {надо})': '{закрытых} lezárt · a százalékot {всего} után mutatjuk meg (még {надо})',
   '{н} чел.': '{н} fő',
   'Без описания': 'Leírás nélkül',
   'Больше не сообщаю о нём': 'Már nem szólok róla',
@@ -4799,4 +4799,6 @@ CW.словарь('hu', {
   "Питомец": "Háziállat",
   "Пока ты без ключа, вид хранится в этом браузере. Получишь ключ — он перейдёт в аккаунт.": "Amíg nincs kulcsod, a kinézeted ebben a böngészőben tárolódik. Ha kapsz kulcsot, átkerül a fiókodba.",
   "Меню": "Menü",
+  "на полке": "a polcon",
+  "Запись уйдёт в назначенное время, если CubeWorld открыт хотя бы в одной вкладке. Закрыт: уйдёт при первом открытии после срока. Отправки с выключенным устройством сервер пока не умеет.": "A bejegyzés a megadott időben megy ki, ha a CubeWorld legalább egy lapon nyitva van. Ha zárva van, az idő utáni első megnyitáskor megy ki. Kikapcsolt eszközről a szerver egyelőre nem tud küldeni.",
 });

@@ -1591,8 +1591,8 @@ CW.словарь('id', {
   'ждёт': 'menunggu',
   'онлайн': 'daring',
   'XP растёт от того же, за что идут награды:': 'XP tumbuh dari hal yang sama dengan hadiah:',
-  '{закрытых} закрытых · {процент}% в плюс · при равной ставке {сумма} · худшая серия убытков {серия}': '{закрытых} ditutup · {процент}% di atas · pada taruhan yang sama',
-  '{закрытых} закрытых · процент покажем после {всего} (осталось {надо})': '{закрытых} ditutup · persennya kami tampilkan setelah {всего}',
+  '{закрытых} закрытых · {процент}% в плюс · при равной ставке {сумма} · худшая серия убытков {серия}': '{закрытых} ditutup · {процент}% di atas · pada taruhan yang sama {сумма} · rentetan rugi terburuk {серия}',
+  '{закрытых} закрытых · процент покажем после {всего} (осталось {надо})': '{закрытых} ditutup · persennya kami tampilkan setelah {всего} (tinggal {надо})',
   '{н} чел.': '{н} org',
   'Без описания': 'Tanpa keterangan',
   'Больше не сообщаю о нём': 'Aku tidak lagi memberi tahu tentang dia',
@@ -4799,4 +4799,6 @@ CW.словарь('id', {
   "Питомец": "Hewan peliharaan",
   "Пока ты без ключа, вид хранится в этом браузере. Получишь ключ — он перейдёт в аккаунт.": "Selama belum punya kunci, tampilanmu disimpan di browser ini. Begitu dapat kunci, tampilan pindah ke akunmu.",
   "Меню": "Menu",
+  "на полке": "di rak",
+  "Запись уйдёт в назначенное время, если CubeWorld открыт хотя бы в одной вкладке. Закрыт: уйдёт при первом открытии после срока. Отправки с выключенным устройством сервер пока не умеет.": "Postingan terkirim pada waktu yang ditentukan jika CubeWorld terbuka di setidaknya satu tab. Jika tertutup, terkirim saat pertama kali dibuka setelah waktunya. Server belum bisa mengirim saat perangkat mati.",
 });

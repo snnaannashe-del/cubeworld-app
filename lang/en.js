@@ -4914,4 +4914,6 @@ CW.словарь('en', {
   "Питомец": "Pet",
   "Пока ты без ключа, вид хранится в этом браузере. Получишь ключ — он перейдёт в аккаунт.": "Until you get a key, your look is saved in this browser. Once you get a key, it moves to your account.",
   "Меню": "Menu",
+  "на полке": "on the shelf",
+  "Запись уйдёт в назначенное время, если CubeWorld открыт хотя бы в одной вкладке. Закрыт: уйдёт при первом открытии после срока. Отправки с выключенным устройством сервер пока не умеет.": "The post goes out at the set time if CubeWorld is open in at least one tab. If it is closed, the post goes out the first time you open it after that time. The server cannot yet send posts while your device is off.",
 });

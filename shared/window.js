@@ -397,6 +397,10 @@
        Поэтому здесь окно встаёт сразу. */
     var своя = CW.вОкне && !вКадре;
     if (своя) подложка.style.animation = 'none';
+    /* v=1229 · Метка «это и есть страница»: по ней летающий дух
+       (shared/миссии.js) отличает страницу-окно от окна поверх
+       страницы. Поверх окна дух прячется, на странице-окне летает. */
+    if (своя) подложка.classList.add('своя-страница');
     /* v=938 · и само окно не выплывает снизу: на своей странице его
        прозрачный первый кадр показывал оболочку под ним. */
     if (своя) окноУзел.style.animation = 'none';
@@ -428,6 +432,16 @@
         return (м && м.getAttribute('content')) || '';
       } catch (е) { return ''; }
     }
+    /* v=1229 · СНИМОК ТОЛЬКО СВОЕГО ЯЗЫКА.
+       Проверка после 1227: сменил язык — и каждое окно (уведомления,
+       избранное, поиск, документы, профиль…) секунду показывало снимок
+       на прежнем языке, а потом перерисовывалось на новом. Тот самый
+       «сначала один экран, через секунду другой». Теперь снимок помечен
+       языком (cw_ui_lang), и строчка в начале страницы окна рисует его,
+       только если язык тот же. */
+    function языкСнимка() {
+      try { return окно.localStorage.getItem('cw_ui_lang') || ''; } catch (е) { return ''; }
+    }
     var первоеОкно = своя && !СТОПКА.length;
     function запомнитьШапку() {
       if (!первоеОкно || !открыто || !естьШапка) return;
@@ -438,7 +452,8 @@
         окно.localStorage.setItem(КЛЮЧ_ШАПКИ, JSON.stringify({
           h: шапка.innerHTML, l: р.left, t: р.top, w: р.width, v: р.height,
           с: сборкаСтраницы(),
-          b: фон, ш: окно.innerWidth, т: документ.documentElement.getAttribute('data-тема') || ''
+          b: фон, ш: окно.innerWidth, т: документ.documentElement.getAttribute('data-тема') || '',
+          я: языкСнимка()
         }));
       } catch (е) {}
       запомнитьОкно();
@@ -527,7 +542,8 @@
                         var л = parseFloat(с.lineHeight), р = parseFloat(с.fontSize);
                         return (л && р) ? (л / р).toFixed(3) : 'normal'; })() + ';color:' + с.color +
                       ';letter-spacing:' + с.letterSpacing + ';-webkit-font-smoothing:antialiased'; })(),
-          ш: окно.innerWidth, т: документ.documentElement.getAttribute('data-тема') || ''
+          ш: окно.innerWidth, т: документ.documentElement.getAttribute('data-тема') || '',
+          я: языкСнимка()
         }));
       } catch (е) {
         try { окно.localStorage.removeItem(КЛЮЧ_ОКНА); } catch (о) {}
