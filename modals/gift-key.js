@@ -50,6 +50,7 @@ CW.модаль('gift-key', function (данные) {
       способ: 'POST', сроком: 25000, тело: { tier: Ф.взять('вид') }
     }).then(function (о) {
       М.занят(false);
+      if (CW.послеОплаты) CW.послеОплаты(о);
       показать((о && (о.key || о.gift_key)) || '');
     }).catch(function (е) {
       М.занят(false);

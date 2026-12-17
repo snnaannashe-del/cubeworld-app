@@ -284,7 +284,8 @@ CW.модаль('avatar', function (данные) {
     };
     да.onclick = function () {
       да.disabled = true;
-      CW.спросить('/avatar/shop/buy', { способ: 'POST', тело: { id: в.id }, сроком: 20000 }).then(function () {
+      CW.спросить('/avatar/shop/buy', { способ: 'POST', тело: { id: в.id }, сроком: 20000 }).then(function (о) {
+        if (CW.послеОплаты) CW.послеОплаты(о);
         в.owned = true;
         л.owned = (л.owned || 0) + 1;
         А.надеть(вид, в.id, null, в.design, л.name + ' · ' + имя);
@@ -511,6 +512,7 @@ CW.модаль('avatar', function (данные) {
       /* v=1239 · цена с кнопки: если автор успел её поменять, сервер откажет (409). */
       CW.спросить('/uwear/' + в.id + '/buy?price=' + encodeURIComponent(Number(в.price) || 0),
                   { способ: 'POST', сроком: 20000 }).then(function (о) {
+        if (CW.послеОплаты) CW.послеОплаты(о);
         var р = (о && о.wear) || в;
         А.надеть(вид, 'u' + в.id, null, р.design, р.title);
         обновить();
