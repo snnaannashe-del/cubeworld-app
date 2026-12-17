@@ -654,7 +654,7 @@ CW.словарь('pt', {
     "Posso reencaminhar uma mensagem para os meus Guardados?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Sim. Na janela Reencaminhar a primeira linha é sempre Guardados, o teu bloco de notas pessoal.",
-  /* ── Мой аватар (v=1201) ── */
+  /* ── Мой аватар (v=1202) ── */
   "Мой аватар":
     "Meu avatar",
   "Что такое «Мой аватар»?":

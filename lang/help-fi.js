@@ -654,7 +654,7 @@ CW.словарь('fi', {
     "Voinko välittää viestin Tallennettuihin?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Voit. Välitä-ikkunassa ensimmäinen rivi on aina Tallennetut, oma muistikirjasi.",
-  /* ── Мой аватар (v=1201) ── */
+  /* ── Мой аватар (v=1202) ── */
   "Мой аватар":
     "Oma avatar",
   "Что такое «Мой аватар»?":

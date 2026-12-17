@@ -654,7 +654,7 @@ CW.словарь('sv', {
     "Kan jag vidarebefordra ett meddelande till mitt Sparat?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Ja. I fönstret Vidarebefordra är första raden alltid Sparat, din personliga anteckningsbok.",
-  /* ── Мой аватар (v=1201) ── */
+  /* ── Мой аватар (v=1202) ── */
   "Мой аватар":
     "Min avatar",
   "Что такое «Мой аватар»?":

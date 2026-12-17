@@ -654,7 +654,7 @@ CW.словарь('fr', {
     "Puis-je transférer un message dans mes Enregistrés ?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Oui. Dans la fenêtre Transférer, la première ligne est toujours Enregistrés, ton carnet personnel.",
-  /* ── Мой аватар (v=1201) ── */
+  /* ── Мой аватар (v=1202) ── */
   "Мой аватар":
     "Mon avatar",
   "Что такое «Мой аватар»?":

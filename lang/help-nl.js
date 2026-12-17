@@ -654,7 +654,7 @@ CW.словарь('nl', {
     "Kan ik een bericht naar mijn Bewaard doorsturen?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Ja. In het venster Doorsturen is de eerste rij altijd Bewaard, je persoonlijke notitieboek.",
-  /* ── Мой аватар (v=1201) ── */
+  /* ── Мой аватар (v=1202) ── */
   "Мой аватар":
     "Mijn avatar",
   "Что такое «Мой аватар»?":

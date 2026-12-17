@@ -654,7 +654,7 @@ CW.словарь('nb', {
     "Kan jeg videresende en melding til mine Lagrede?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Ja. I vinduet Videresend er første rad alltid Lagrede, din personlige notatbok.",
-  /* ── Мой аватар (v=1201) ── */
+  /* ── Мой аватар (v=1202) ── */
   "Мой аватар":
     "Min avatar",
   "Что такое «Мой аватар»?":

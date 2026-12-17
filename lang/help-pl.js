@@ -654,7 +654,7 @@ CW.словарь('pl', {
     "Czy mogę przesłać wiadomość do swoich Zapisanych?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Tak. W oknie Przesłać pierwszy wiersz to zawsze Zapisane, twój osobisty notatnik.",
-  /* ── Мой аватар (v=1201) ── */
+  /* ── Мой аватар (v=1202) ── */
   "Мой аватар":
     "Mój awatar",
   "Что такое «Мой аватар»?":

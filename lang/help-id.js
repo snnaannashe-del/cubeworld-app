@@ -654,7 +654,7 @@ CW.словарь('id', {
     "Bisakah aku meneruskan pesan ke Tersimpan?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Bisa. Di jendela Teruskan, baris pertama selalu Tersimpan, buku catatan pribadimu.",
-  /* ── Мой аватар (v=1201) ── */
+  /* ── Мой аватар (v=1202) ── */
   "Мой аватар":
     "Avatarku",
   "Что такое «Мой аватар»?":

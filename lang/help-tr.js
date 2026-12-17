@@ -654,7 +654,7 @@ CW.словарь('tr', {
     "Bir mesajı Kaydedilenler'e iletebilir miyim?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Evet. İlet penceresinde ilk satır her zaman Kaydedilenler, kişisel defterin.",
-  /* ── Мой аватар (v=1201) ── */
+  /* ── Мой аватар (v=1202) ── */
   "Мой аватар":
     "Avatarım",
   "Что такое «Мой аватар»?":

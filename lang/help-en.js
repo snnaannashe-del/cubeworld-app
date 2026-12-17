@@ -657,7 +657,7 @@ CW.словарь('en', {
     "Can I forward a message to my Saved?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Yes. In the Forward window the first row is always Saved, your personal notebook.",
-  /* ── Мой аватар (v=1201) ── */
+  /* ── Мой аватар (v=1202) ── */
   "Мой аватар":
     "My avatar",
   "Что такое «Мой аватар»?":

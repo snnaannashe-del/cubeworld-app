@@ -654,7 +654,7 @@ CW.словарь('ro', {
     "Pot redirecționa un mesaj în Salvate?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Da. În fereastra Redirecționează primul rând este mereu Salvate, carnetul tău personal.",
-  /* ── Мой аватар (v=1201) ── */
+  /* ── Мой аватар (v=1202) ── */
   "Мой аватар":
     "Avatarul meu",
   "Что такое «Мой аватар»?":

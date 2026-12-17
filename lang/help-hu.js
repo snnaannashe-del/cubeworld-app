@@ -654,7 +654,7 @@ CW.словарь('hu', {
     "Továbbíthatok üzenetet a Mentettek közé?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Igen. A Továbbítás ablakban az első sor mindig a Mentettek, a személyes jegyzetfüzeted.",
-  /* ── Мой аватар (v=1201) ── */
+  /* ── Мой аватар (v=1202) ── */
   "Мой аватар":
     "Az avatarom",
   "Что такое «Мой аватар»?":

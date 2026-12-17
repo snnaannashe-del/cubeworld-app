@@ -654,7 +654,7 @@ CW.словарь('de', {
     "Kann ich eine Nachricht an meine „Gespeichert“ weiterleiten?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Ja. Im Fenster „Weiterleiten“ steht in der ersten Zeile immer „Gespeichert“, dein persönliches Notizbuch.",
-  /* ── Мой аватар (v=1201) ── */
+  /* ── Мой аватар (v=1202) ── */
   "Мой аватар":
     "Mein Avatar",
   "Что такое «Мой аватар»?":
