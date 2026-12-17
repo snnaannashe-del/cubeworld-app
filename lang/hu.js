@@ -4725,4 +4725,7 @@ CW.словарь('hu', {
   /* v=1205 · карта миссий: Kvarc */
   "Тренажёр Kvarc": "Kvarc-tréner",
   "Симулятор криптобиржи в «Заработать». Открой Kvarc и пройди обучение: дальше он ведёт сам.": "Kriptotőzsde-szimulátor a „Kereset” részben. Nyisd meg a Kvarcot, és végezd el a képzést: onnan ő vezet.",
+  /* v=1206 · дух на всех страницах */
+  "Духа можно перетащить пальцем или мышью в любое место": "A szellemet ujjal vagy egérrel bárhová húzhatod",
+  "Сначала получи ключ": "Előbb szerezd meg a kulcsod",
 });

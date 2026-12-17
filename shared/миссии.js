@@ -496,11 +496,15 @@
   var ДУХ_ЦВЕТ = 190, ДУХ_ПРОЗРАЧНОСТЬ = 0.35;
   var ПАМЯТЬ_ЛЕТАЕТ = 'cw_дух_летает';
 
+  /* v=1206 · Анна: «и можно было выбирать другие фигуры». */
+  var ФОРМЫ = ['куб', 'шар', 'пирамида', 'кристалл'];
+
   function духПолный(д) {
     д = д || дух() || {};
     var ц = Number(д.цвет), п = Number(д.прозрачность);
     return {
       вид: д.вид === 'куб' ? 'куб' : 'аватар',
+      форма: ФОРМЫ.indexOf(д.форма) >= 0 ? д.форма : 'куб',
       цвет: isFinite(ц) && д.цвет != null ? Math.max(0, Math.min(360, ц)) : ДУХ_ЦВЕТ,
       прозрачность: isFinite(п) && д.прозрачность != null ? Math.max(0.05, Math.min(1, п)) : ДУХ_ПРОЗРАЧНОСТЬ
     };
@@ -524,23 +528,63 @@
     покрасить(место, д);
     var куб = document.createElement('div');
     куб.className = 'дх-куб';
-    ['перед', 'право', 'зад', 'лево', 'верх', 'низ'].forEach(function (с) {
-      var г = document.createElement('i');
-      г.className = 'дх-грань ' + с;
-      куб.appendChild(г);
-    });
+    собратьФорму(куб, д.форма);
+    /* Шар стекла и аватар — не в вертящейся фигуре, а поверх неё: они
+       всегда смотрят на тебя, и никакие повороты их не сбивают. */
+    место.setAttribute('data-форма', д.форма);
+    var сфера = document.createElement('i');
+    сфера.className = 'дх-сфера';
+    место.appendChild(сфера);
     var внутри = document.createElement('b');
     внутри.className = 'дх-внутри';
-    куб.appendChild(внутри);
     место.appendChild(куб);
+    место.appendChild(внутри);
     одетьВнутри(внутри, д);
     место.духОбновить = function (н) {
-      var был = д.вид;
+      var был = д.вид, былаФорма = д.форма;
       д = духПолный(н);
       покрасить(место, д);
+      if (д.форма !== былаФорма) {
+        Array.prototype.slice.call(куб.querySelectorAll('.дх-грань')).forEach(function (г) { куб.removeChild(г); });
+        собратьФорму(куб, д.форма);
+        место.setAttribute('data-форма', д.форма);
+      }
       if (д.вид !== был) одетьВнутри(внутри, д);
     };
     return место;
+  }
+
+  /* Грани фигуры. Куб — шесть квадратов; пирамида — четыре треугольника
+     и дно; кристалл — две пирамиды остриями вверх и вниз; шар — круг
+     стекла, который всегда смотрит на тебя, и кольцо экватора, которое
+     вертится вместе с фигурой. Треугольники — тот же квадрат, обрезанный
+     clip-path и наклонённый к вершине. */
+  function собратьФорму(куб, форма) {
+    куб.setAttribute('data-форма', форма);
+    function грань(кл, стиль) {
+      var г = document.createElement('i');
+      г.className = 'дх-грань ' + кл;
+      if (стиль) г.style.cssText = стиль;
+      куб.insertBefore(г, куб.firstChild);
+    }
+    if (форма === 'шар') { грань('экватор'); return; }
+    if (форма === 'пирамида') {
+      /* основание s, высота .95s: угол наклона грани atan(.5/.95) ≈ 27.8° */
+      [0, 90, 180, 270].forEach(function (у) {
+        грань('тр верх', 'transform:rotateY(' + у + 'deg) translateZ(calc(var(--р) / 2)) rotateX(27.8deg);');
+      });
+      грань('низ');
+      return;
+    }
+    if (форма === 'кристалл') {
+      /* ромб: основание .72s, половина высоты .5s: atan(.36/.5) ≈ 35.8° */
+      [45, 135, 225, 315].forEach(function (у) {
+        грань('тр крист-в', 'transform:rotateY(' + у + 'deg) translateZ(calc(var(--р) * .36)) rotateX(35.8deg);');
+        грань('тр крист-н', 'transform:rotateY(' + у + 'deg) translateZ(calc(var(--р) * .36)) rotateX(-35.8deg);');
+      });
+      return;
+    }
+    ['перед', 'право', 'зад', 'лево', 'верх', 'низ'].forEach(function (с) { грань(с); });
   }
 
   function одетьВнутри(внутри, д) {
@@ -598,12 +642,17 @@
     стилиДуха();
     var старое = document.querySelector('.дх-меню');
     if (старое) старое.parentNode.removeChild(старое);
+    /* v=1206 · Анна: «на странице индекс портфолио не откроется, так как
+       его нет, если аккаунт ещё не создали». Гостю пункты, которым нужен
+       аккаунт, видны, но тусклые: нажал — подсказка «Сначала получи ключ».
+       Карта миссий у гостя открывается в гостевом виде. */
+    var гость = !CW.токен || !CW.токен();
     var пункты = [
-      { зн: 'ракета',  имя: Т('Карта миссий'),        цвет: '#f59e0b', делать: function () { CW.открыть('missions'); }, нет: что.вКарте },
-      { зн: 'человек', имя: Т('Одеть аватара'),       цвет: '#e879f9', делать: function () { CW.открыть('avatar'); } },
+      { зн: 'ракета',  имя: Т('Карта миссий'),        цвет: '#f59e0b', делать: function () { CW.открыть('missions', гость ? { гость: true } : undefined); }, нет: что.вКарте },
+      { зн: 'человек', имя: Т('Одеть аватара'),       цвет: '#e879f9', делать: function () { CW.открыть('avatar'); }, аккаунт: true },
       { зн: 'палитра', имя: Т('Цвет и прозрачность'), цвет: '#22d3ee', делать: function () { выборДуха(что.послеВыбора); } },
-      { зн: 'портфель', имя: Т('Портфолио'),           цвет: '#34d399', делать: function () { CW.уйти(CW.окно('profile')); } },
-      { зн: 'камера',  имя: Т('Начать эфир'),         цвет: '#f87171', делать: function () { CW.открыть('create-live'); } },
+      { зн: 'портфель', имя: Т('Портфолио'),           цвет: '#34d399', делать: function () { CW.уйти(CW.окно('profile')); }, аккаунт: true },
+      { зн: 'камера',  имя: Т('Начать эфир'),         цвет: '#f87171', делать: function () { CW.открыть('create-live'); }, аккаунт: true },
       летает()
         ? { зн: 'глазнет', имя: Т('Спрятать духа'), цвет: '#94a3b8', делать: function () { летатьВключить(false); } }
         : { зн: 'глаз',     имя: Т('Пусть летает'),  цвет: '#94a3b8', делать: function () { летатьВключить(true); } }
@@ -634,9 +683,12 @@
       б.style.setProperty('--у', Math.round(Math.sin(угол) * R) + 'px');
       б.style.setProperty('--цвет', п.цвет);
       б.style.transitionDelay = (и * 35) + 'ms';
+      if (гость && п.аккаунт) б.classList.add('нет');
       б.innerHTML = '<span class="круг">' + CW.значок(п.зн, 22) + '</span><span class="подпись">' + CW.безопасно(п.имя) + '</span>';
       б.onclick = function (е) {
-        е.stopPropagation(); закрыть();
+        е.stopPropagation();
+        if (гость && п.аккаунт) { CW.сказать(Т('Сначала получи ключ')); return; }
+        закрыть();
         /* Палитра открывается поверх; остальное уводит в другое окно. */
         if (п.зн !== 'палитра' && п.зн !== 'глаз' && п.зн !== 'глазнет' && typeof что.передДелом === 'function') что.передДелом();
         п.делать();
@@ -664,14 +716,20 @@
       имя: 'missions-spirit',
       знак: 'призрак',
       знакЦвет: '#22d3ee',
-      заголовок: Т('Твой дух-куб'),
-      подзаголовок: Т('Аватар внутри куба, который летает по вселенной')
+      заголовок: Т('Твой дух'),
+      подзаголовок: Т('Духа можно перетащить пальцем или мышью в любое место')
     });
     В.тело.innerHTML =
         '<div class="дх-сцена"></div>'
       + '<div class="дх-выбор">'
       +   '<button type="button" data-вид="аватар"><span>' + CW.значок('человек', 20) + '</span>' + CW.безопасно(Т('Мой аватар внутри')) + '</button>'
       +   '<button type="button" data-вид="куб"><span>' + CW.значок('куб', 20) + '</span>' + CW.безопасно(Т('Просто свет')) + '</button>'
+      + '</div>'
+      + '<div class="дх-формы-имя">' + CW.безопасно(Т('Форма')) + '</div>'
+      + '<div class="дх-формы">'
+      +   ФОРМЫ.map(function (ф) {
+            return '<button type="button" data-форма="' + ф + '"></button>';
+          }).join('')
       + '</div>'
       + '<label class="дх-ползунок"><span>' + CW.безопасно(Т('Цвет')) + '</span>'
       +   '<input type="range" min="0" max="360" step="1" class="дх-цвет"></label>'
@@ -694,11 +752,25 @@
       Array.prototype.forEach.call(В.тело.querySelectorAll('[data-вид]'), function (б) {
         б.classList.toggle('выбран', б.getAttribute('data-вид') === д.вид);
       });
+      Array.prototype.forEach.call(В.тело.querySelectorAll('.дх-формы [data-форма]'), function (б) {
+        б.classList.toggle('выбран', б.getAttribute('data-форма') === д.форма);
+        var м = б.querySelector('.дх');
+        if (м) покрасить(м, { цвет: д.цвет, прозрачность: 0.5 });
+      });
     }
+    var ИМЕНА_ФОРМ = { 'куб': Т('Куб'), 'шар': Т('Шар'), 'пирамида': Т('Пирамида'), 'кристалл': Т('Кристалл') };
+    Array.prototype.forEach.call(В.тело.querySelectorAll('.дх-формы [data-форма]'), function (б) {
+      var ф = б.getAttribute('data-форма');
+      var мини = кубДуха(34, { вид: 'куб', форма: ф, цвет: д.цвет, прозрачность: 0.5 });
+      б.appendChild(мини);
+      var п = document.createElement('span'); п.textContent = ИМЕНА_ФОРМ[ф]; б.appendChild(п);
+      б.onclick = function () { д.форма = ф; обновить(); };
+    });
     цвет.oninput = обновить; прозр.oninput = обновить;
     Array.prototype.forEach.call(В.тело.querySelectorAll('[data-вид]'), function (б) {
       б.onclick = function () { д.вид = б.getAttribute('data-вид'); обновить(); };
     });
+    if (!CW.токен || !CW.токен()) В.тело.querySelector('.дх-одеть').style.display = 'none';
     В.тело.querySelector('.дх-одеть').onclick = function () {
       духЗапомнить(д);
       В.закрыть();
@@ -731,8 +803,9 @@
       CW.сказать(Т('Дух спрятан. Вернуть можно из карты миссий.'));
     }
   }
-  function летать(где) {
-    if (!CW.токен || !CW.токен()) return;
+  function летать(где, как) {
+    /* На титульной дух летает и у гостя: так видно, что тебя ждёт. */
+    if (!(как && как.гость) && (!CW.токен || !CW.токен())) return;
     if (!летает()) return;
     стилиДуха();
     где = где || document.body;
@@ -743,9 +816,73 @@
     л.title = Т('Твой дух');
     л.setAttribute('aria-label', Т('Твой дух'));
     л.appendChild(кубДуха(54));
-    л.onclick = function () { меню(л); };
+    /* v=1206 · Анна: «дух на всех страницах может летать, и ты пальцем
+       сам его двигаешь, куда поставить». Короткое нажатие — меню; повёл
+       дальше 6 точек — тащишь, и место запоминается (в долях экрана,
+       чтобы на другом размере окна дух не уехал за край). */
+    var место = местоЛетуна();
+    if (место) поставить(л, место.x * окно.innerWidth, место.y * окно.innerHeight);
+    var тащим = null;
+    л.addEventListener('pointerdown', function (е) {
+      if (е.button !== undefined && е.button !== 0) return;
+      var р = л.getBoundingClientRect();
+      тащим = { x: е.clientX, y: е.clientY, dx: е.clientX - р.left, dy: е.clientY - р.top, повёл: false, ид: е.pointerId };
+    });
+    л.addEventListener('pointermove', function (е) {
+      if (!тащим || е.pointerId !== тащим.ид) return;
+      if (!тащим.повёл && Math.abs(е.clientX - тащим.x) + Math.abs(е.clientY - тащим.y) < 6) return;
+      if (!тащим.повёл) {
+        тащим.повёл = true;
+        л.classList.add('тащат');
+        try { л.setPointerCapture(е.pointerId); } catch (о) {}
+      }
+      е.preventDefault();
+      поставить(л, е.clientX - тащим.dx, е.clientY - тащим.dy);
+    });
+    function отпустить(е) {
+      if (!тащим) return;
+      var был = тащим; тащим = null;
+      л.classList.remove('тащат');
+      if (!был.повёл) return;
+      var р = л.getBoundingClientRect();
+      try {
+        окно.localStorage.setItem(ПАМЯТЬ_МЕСТО, JSON.stringify({
+          x: +(р.left / окно.innerWidth).toFixed(4), y: +(р.top / окно.innerHeight).toFixed(4)
+        }));
+      } catch (о) {}
+      л.тащили = Date.now();
+    }
+    л.addEventListener('pointerup', отпустить);
+    л.addEventListener('pointercancel', отпустить);
+    л.onclick = function () {
+      if (л.тащили && Date.now() - л.тащили < 400) return;
+      меню(л);
+    };
+    if (!летать.слушает) {
+      летать.слушает = true;
+      окно.addEventListener('resize', function () {
+        var лл = document.querySelector('.дх-летун'), м = местоЛетуна();
+        if (лл && м) поставить(лл, м.x * окно.innerWidth, м.y * окно.innerHeight);
+      });
+    }
     где.appendChild(л);
   }
+  var ПАМЯТЬ_МЕСТО = 'cw_дух_место';
+  function местоЛетуна() {
+    try {
+      var м = JSON.parse(окно.localStorage.getItem(ПАМЯТЬ_МЕСТО) || 'null');
+      if (м && isFinite(м.x) && isFinite(м.y)) return м;
+    } catch (е) {}
+    return null;
+  }
+  function поставить(л, x, y) {
+    var ш = л.offsetWidth || 66, в = л.offsetHeight || 66;
+    x = Math.max(0, Math.min(окно.innerWidth - ш, x));
+    y = Math.max(0, Math.min(окно.innerHeight - в, y));
+    л.style.left = x + 'px'; л.style.top = y + 'px';
+    л.style.bottom = 'auto'; л.style.right = 'auto';
+  }
+
   function обновитьЛетуна() {
     var л = document.querySelector('.дх-летун');
     if (!л) return;
@@ -759,7 +896,7 @@
     var с = document.createElement('style');
     с.id = 'дх-стили';
     с.textContent = [
-      '.дх{width:var(--р);height:var(--р);perspective:calc(var(--р) * 5);flex:0 0 auto;}',
+      '.дх{position:relative;width:var(--р);height:var(--р);perspective:calc(var(--р) * 5);flex:0 0 auto;}',
       '.дх-куб{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:дх-вертеть 10s linear infinite;}',
       '@keyframes дх-вертеть{from{transform:rotateX(-16deg) rotateY(0);}to{transform:rotateX(-16deg) rotateY(360deg);}}',
       '.дх-грань{position:absolute;inset:0;border-radius:16%;background:var(--дух-стекло);border:2px solid var(--дух-кромка);box-shadow:inset 0 0 calc(var(--р) * .22) var(--дух-свет),0 0 calc(var(--р) * .12) var(--дух-свет);}',
@@ -771,8 +908,7 @@
       '.дх-грань.низ{transform:rotateX(-90deg) translateZ(calc(var(--р) / 2));}',
       /* Фигурка внутри крутится назад ровно так же, как куб вперёд, и
          потому всё время смотрит на тебя. */
-      '.дх-внутри{position:absolute;inset:6%;background:center 60%/contain no-repeat;animation:дх-назад 10s linear infinite;}',
-      '@keyframes дх-назад{from{transform:rotateY(0) rotateX(16deg);}to{transform:rotateY(-360deg) rotateX(16deg);}}',
+      '.дх-внутри{position:absolute;inset:6%;background:center 60%/contain no-repeat;pointer-events:none;}',
       '.дх-внутри.свет{inset:28%;border-radius:50%;background:radial-gradient(circle,#fff 0,var(--дух-кромка) 45%,transparent 72%);}',
       '.дх-летун{position:fixed;left:16px;bottom:calc(22px + var(--низ-край,env(safe-area-inset-bottom,0px)));z-index:34;padding:6px;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:дх-плыть 7s ease-in-out infinite;}',
       '@keyframes дх-плыть{0%,100%{translate:0 0;}25%{translate:10px -12px;}50%{translate:22px -4px;}75%{translate:8px -16px;}}',
@@ -799,6 +935,27 @@
       '.дх-одеть,.дх-готово{width:100%;height:44px;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;}',
       '.дх-одеть{border:1px solid #e879f9;background:rgba(232,121,249,.1);color:inherit;}',
       '.дх-готово{border:0;color:#1a1300;background:linear-gradient(90deg,#fde68a,#f59e0b);font-weight:800;}',
+      '.дх-летун{touch-action:none;user-select:none;-webkit-user-select:none;}',
+      '.дх-летун.тащат{animation:none;cursor:grabbing;}',
+      '.дх-пункт.нет{filter:grayscale(1);opacity:.45!important;}',
+      '.дх-летун.тащат .дх{transform:scale(1.12);transition:transform .15s;}',
+      /* треугольные грани: квадрат со стороной р, низ стоит на ребре основания */
+      '.дх-грань.тр{border:0;border-radius:0;box-shadow:none;}',
+      '.дх-грань.тр.верх{top:auto;bottom:0;height:calc(var(--р) * 1.07);transform-origin:50% 100%;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(to top,var(--дух-кромка) 0 4%,var(--дух-стекло) 4% 100%);}',
+      '.дх-куб[data-форма="пирамида"] .дх-грань.тр.верх{bottom:0;}',
+      '.дх-куб[data-форма="пирамида"] .дх-грань.низ{background:var(--дух-стекло);}',
+      '.дх-грань.крист-в,.дх-грань.крист-н{left:14%;right:14%;width:auto;height:calc(var(--р) * .62);top:auto;bottom:50%;transform-origin:50% 100%;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(to top,var(--дух-кромка) 0 4%,var(--дух-стекло) 4% 100%);}',
+      '.дх-грань.крист-н{bottom:auto;top:50%;transform-origin:50% 0;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(to bottom,var(--дух-кромка) 0 4%,var(--дух-стекло) 4% 100%);}',
+      '.дх-сфера{position:absolute;inset:2%;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.55),var(--дух-стекло) 38%,var(--дух-стекло) 70%,var(--дух-кромка) 100%);box-shadow:0 0 calc(var(--р) * .15) var(--дух-свет);}',
+      '.дх:not([data-форма="шар"]) .дх-сфера{display:none;}',
+      '.дх-грань.экватор{border-radius:50%;inset:2%;background:none;box-shadow:0 0 8px var(--дух-свет);border:2px solid var(--дух-кромка);transform:rotateX(90deg);}',
+      '.дх[data-форма="пирамида"] .дх-внутри{inset:22% 18% 0;}',
+      '.дх[data-форма="кристалл"] .дх-внутри{inset:18%;}',
+      '.дх[data-форма="шар"] .дх-внутри{inset:14%;}',
+      '.дх-формы-имя{font-size:13px;font-weight:600;opacity:.8;margin:2px 0 6px;}',
+      '.дх-формы{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;}',
+      '.дх-формы button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 8px;border-radius:12px;border:1px solid rgba(127,127,127,.3);background:rgba(127,127,127,.08);color:inherit;font-size:12px;font-weight:600;cursor:pointer;}',
+      '.дх-формы button.выбран{border-color:#22d3ee;background:rgba(34,211,238,.14);}',
       '@media (prefers-reduced-motion:reduce){.дх-куб,.дх-внутри,.дх-летун{animation:none;}}'
     ].join('\n');
     document.head.appendChild(с);

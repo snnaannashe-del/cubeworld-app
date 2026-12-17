@@ -4725,4 +4725,7 @@ CW.словарь('ro', {
   /* v=1205 · карта миссий: Kvarc */
   "Тренажёр Kvarc": "Antrenor Kvarc",
   "Симулятор криптобиржи в «Заработать». Открой Kvarc и пройди обучение: дальше он ведёт сам.": "Un simulator de bursă cripto în „Câștigă”. Deschide Kvarc și parcurge instruirea: de acolo te ghidează el.",
+  /* v=1206 · дух на всех страницах */
+  "Духа можно перетащить пальцем или мышью в любое место": "Trage spiritul oriunde cu degetul sau mouse-ul",
+  "Сначала получи ключ": "Mai întâi obține-ți cheia",
 });

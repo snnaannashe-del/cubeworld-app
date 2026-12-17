@@ -4725,4 +4725,7 @@ CW.словарь('vi', {
   /* v=1205 · карта миссий: Kvarc */
   "Тренажёр Kvarc": "Trình luyện Kvarc",
   "Симулятор криптобиржи в «Заработать». Открой Kvarc и пройди обучение: дальше он ведёт сам.": "Trình mô phỏng sàn crypto trong «Kiếm tiền». Mở Kvarc và hoàn thành phần hướng dẫn: từ đó nó tự dẫn bạn.",
+  /* v=1206 · дух на всех страницах */
+  "Духа можно перетащить пальцем или мышью в любое место": "Kéo linh hồn đến bất kỳ đâu bằng ngón tay hoặc chuột",
+  "Сначала получи ключ": "Hãy lấy chìa khóa trước",
 });
