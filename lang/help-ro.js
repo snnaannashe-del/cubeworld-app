@@ -654,4 +654,63 @@ CW.словарь('ro', {
     "Pot redirecționa un mesaj în Salvate?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Da. În fereastra Redirecționează primul rând este mereu Salvate, carnetul tău personal.",
+  /* ── Мой аватар (v=1201) ── */
+  "Мой аватар":
+    "Avatarul meu",
+  "Что такое «Мой аватар»?":
+    "Ce este „Avatarul meu”?",
+  "Твоя фигурка из кубиков. Выбираешь тело и одеваешь её: 84 вещи шкафа бесплатны, вещи из «Коллекций» и от авторов можно купить, а свою вещь можно сделать самому.":
+    "Figurina ta din cuburi. Alegi un corp și îl îmbraci: cele 84 de obiecte din garderobă sunt gratuite, obiectele din „Colecții” și de la creatori se pot cumpăra, iar propriul obiect îl poți face singur.",
+  "Где открыть «Мой аватар»?":
+    "Unde deschid „Avatarul meu”?",
+  "Окно «Игры», первая иконка с человечком в ряду вкладок. Откроется окно «Я в виртуальном мире»: слева фигурка, справа шкаф.":
+    "Fereastra „Jocuri”, prima pictogramă cu un omuleț din rândul de file. Se deschide „Eu în lumea virtuală”: în stânga figurina, în dreapta garderoba.",
+  "Как одеть аватара?":
+    "Cum îmi îmbrac avatarul?",
+  "Выбери раздел шкафа и нажми вещь: она надета. Нажми ещё раз: снята. На одном месте одна вещь. У надетой вещи есть краски и «Свой цвет».":
+    "Alege o secțiune din garderobă și atinge un obiect: e îmbrăcat. Atinge-l din nou: scos. Un loc ține un obiect. Obiectul îmbrăcat are culori și „Culoare proprie”.",
+  "Как поменять тело, кожу, глаза и лицо?":
+    "Cum schimb corpul, pielea, ochii și fața?",
+  "Раздел «Тело»: мужской или женский персонаж, 11 цветов кожи, 7 цветов глаз, 6 выражений лица и румянец.":
+    "Secțiunea „Corp”: personaj masculin sau feminin, 11 culori de piele, 7 de ochi, 6 expresii și Fard.",
+  "Что делают кубик и «Начать заново»?":
+    "Ce fac cubul și „Ia-o de la capăt”?",
+  "Кубик наверху собирает случайный образ из вещей шкафа. «Начать заново» возвращает вид по умолчанию.":
+    "Cubul de sus compune un look aleatoriu din garderobă. „Ia-o de la capăt” readuce aspectul implicit.",
+  "Сохраняется ли мой аватар?":
+    "Se salvează avatarul meu?",
+  "Да, сам, при каждом изменении. Вид лежит и в браузере, и на сервере, поэтому на телефоне и на компьютере аватар одинаковый.":
+    "Da, singur, la fiecare schimbare. Aspectul stă în browser și pe server, așa că avatarul e la fel pe telefon și pe computer.",
+  "Сколько вещей в шкафу и они бесплатные?":
+    "Câte obiecte are garderoba și sunt gratuite?",
+  "84 вещи в восьми разделах: волосы, шапки, лицо, верх, низ, обувь, аксессуары и в руках. Все бесплатные и подходят и мужскому, и женскому персонажу.":
+    "84 de obiecte în opt secțiuni: păr, pălării, față, sus, jos, încălțăminte, accesorii și în mâini. Toate gratuite și se potrivesc personajului masculin și celui feminin.",
+  "Что такое «Коллекции»?":
+    "Ce sunt „Colecții”?",
+  "Раздел перед «От авторов»: 30 линеек по 28 вещей, всего 840 платных. Ранги от «Мелочи» до «Мифической», цены от 0.2 до 10 000 CUBE. Деньги идут площадке.":
+    "O secțiune înainte de „De la creatori”: 30 de linii a câte 28 de obiecte, 840 plătite. Ranguri de la Mini la Mitică, prețuri de la 0.2 la 10 000 CUBE. Banii merg la platformă.",
+  "Как купить вещь для аватара?":
+    "Cum cumpăr un obiect pentru avatar?",
+  "Нажми вещь, затем «Примерить», чтобы посмотреть бесплатно, или «Купить за N CUBE». Купленная вещь остаётся навсегда, на ней написано «Куплено».":
+    "Atinge obiectul, apoi „Probează” ca să-l vezi gratuit, sau „Cumpără cu N CUBE”. Obiectul cumpărat rămâne pentru totdeauna și scrie pe el „Cumpărat”.",
+  "Как создать свою вещь?":
+    "Cum îmi creez propriul obiect?",
+  "«От авторов», «Создать вещь». Выбери основу, основной цвет, второй цвет и узор, нарисуй значок 10×10, дай название и цену. «Надеть себе» оставляет её тебе, «Выложить в магазин» показывает всем.":
+    "„De la creatori”, „Creează un obiect”. Alege baza, culoarea principală, a doua culoare și modelul, desenează un ecuson 10×10, dă-i nume și preț. „Îmbracă-l” îl păstrează pentru tine, „Publică în magazin” îl arată tuturor.",
+  "Как поставить цену своей вещи?":
+    "Cum pun preț obiectului meu?",
+  "При выкладке выбери «Бесплатно» или «За CUBE», от 1 до 100 000. Потом цену меняет кнопка с монетой на карточке во вкладке «Мои».":
+    "La publicare alege „Gratuit” sau „Pe CUBE”, de la 1 la 100 000. Mai târziu prețul îl schimbă butonul cu monedă de pe card, în fila „Ale mele”.",
+  "Сколько вещей можно выкладывать в сутки?":
+    "Câte obiecte pot publica pe zi?",
+  "Вип 3, Сильвер 10, Голд 20 вещей в сутки. Счёт идёт по суткам UTC и обнуляется в полночь.":
+    "Vip 3, Silver 10, Gold 20 de obiecte pe zi. Numărătoarea merge pe zile UTC și se resetează la miezul nopții.",
+  "Кому идут деньги за вещи?":
+    "Cine primește banii pentru obiecte?",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
+    "Pentru obiectele de la creatori, jumătate-jumătate: jumătate creatorului, jumătate platformei. La fel bacșișurile și cadourile. Pentru Colecții totul merge la platformă.",
+  "Что будет, если на вещь пожалуются?":
+    "Ce se întâmplă dacă un obiect e raportat?",
+  "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
+    "5 raportări de la oameni diferiți ascund obiectul: îl vede doar creatorul. Propriul obiect îl poți șterge cu butonul coș.",
 });

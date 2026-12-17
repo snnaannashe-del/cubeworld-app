@@ -654,4 +654,63 @@ CW.словарь('id', {
     "Bisakah aku meneruskan pesan ke Tersimpan?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Bisa. Di jendela Teruskan, baris pertama selalu Tersimpan, buku catatan pribadimu.",
+  /* ── Мой аватар (v=1201) ── */
+  "Мой аватар":
+    "Avatarku",
+  "Что такое «Мой аватар»?":
+    "Apa itu “Avatarku”?",
+  "Твоя фигурка из кубиков. Выбираешь тело и одеваешь её: 84 вещи шкафа бесплатны, вещи из «Коллекций» и от авторов можно купить, а свою вещь можно сделать самому.":
+    "Figurmu dari kubus. Kamu memilih tubuh lalu mendandaninya: 84 item lemari gratis, item dari “Koleksi” dan dari kreator bisa dibeli, dan item sendiri bisa kamu buat.",
+  "Где открыть «Мой аватар»?":
+    "Di mana membuka “Avatarku”?",
+  "Окно «Игры», первая иконка с человечком в ряду вкладок. Откроется окно «Я в виртуальном мире»: слева фигурка, справа шкаф.":
+    "Jendela “Permainan”, ikon pertama bergambar orang di baris tab. Terbuka “Aku di dunia virtual”: figur di kiri, lemari di kanan.",
+  "Как одеть аватара?":
+    "Bagaimana mendandani avatarku?",
+  "Выбери раздел шкафа и нажми вещь: она надета. Нажми ещё раз: снята. На одном месте одна вещь. У надетой вещи есть краски и «Свой цвет».":
+    "Pilih bagian lemari dan ketuk item: terpakai. Ketuk lagi: dilepas. Satu tempat untuk satu item. Item yang dipakai punya warna dan “Warna sendiri”.",
+  "Как поменять тело, кожу, глаза и лицо?":
+    "Bagaimana mengubah tubuh, kulit, mata, dan wajah?",
+  "Раздел «Тело»: мужской или женский персонаж, 11 цветов кожи, 7 цветов глаз, 6 выражений лица и румянец.":
+    "Bagian “Tubuh”: karakter laki-laki atau perempuan, 11 warna kulit, 7 warna mata, 6 ekspresi wajah, dan Perona pipi.",
+  "Что делают кубик и «Начать заново»?":
+    "Apa fungsi kubus dan “Mulai lagi”?",
+  "Кубик наверху собирает случайный образ из вещей шкафа. «Начать заново» возвращает вид по умолчанию.":
+    "Kubus di atas menyusun gaya acak dari lemari. “Mulai lagi” mengembalikan tampilan bawaan.",
+  "Сохраняется ли мой аватар?":
+    "Apakah avatarku tersimpan?",
+  "Да, сам, при каждом изменении. Вид лежит и в браузере, и на сервере, поэтому на телефоне и на компьютере аватар одинаковый.":
+    "Ya, otomatis, setiap kali berubah. Tampilan ada di browser dan di server, jadi avatarmu sama di ponsel dan komputer.",
+  "Сколько вещей в шкафу и они бесплатные?":
+    "Berapa item di lemari, dan apakah gratis?",
+  "84 вещи в восьми разделах: волосы, шапки, лицо, верх, низ, обувь, аксессуары и в руках. Все бесплатные и подходят и мужскому, и женскому персонажу.":
+    "84 item dalam delapan bagian: rambut, topi, wajah, atasan, bawahan, sepatu, aksesori, dan di tangan. Semuanya gratis dan cocok untuk karakter laki-laki maupun perempuan.",
+  "Что такое «Коллекции»?":
+    "Apa itu “Koleksi”?",
+  "Раздел перед «От авторов»: 30 линеек по 28 вещей, всего 840 платных. Ранги от «Мелочи» до «Мифической», цены от 0.2 до 10 000 CUBE. Деньги идут площадке.":
+    "Bagian sebelum “Dari kreator”: 30 seri berisi 28 item, 840 item berbayar. Peringkat dari Mini sampai Mitis, harga dari 0.2 sampai 10 000 CUBE. Uangnya masuk ke platform.",
+  "Как купить вещь для аватара?":
+    "Bagaimana membeli item untuk avatar?",
+  "Нажми вещь, затем «Примерить», чтобы посмотреть бесплатно, или «Купить за N CUBE». Купленная вещь остаётся навсегда, на ней написано «Куплено».":
+    "Ketuk item, lalu “Coba” untuk melihat gratis, atau “Beli seharga N CUBE”. Item yang dibeli tetap selamanya dan bertuliskan “Dibeli”.",
+  "Как создать свою вещь?":
+    "Bagaimana membuat item sendiri?",
+  "«От авторов», «Создать вещь». Выбери основу, основной цвет, второй цвет и узор, нарисуй значок 10×10, дай название и цену. «Надеть себе» оставляет её тебе, «Выложить в магазин» показывает всем.":
+    "“Dari kreator”, “Buat item”. Pilih dasar, warna utama, warna kedua, dan motif, gambar emblem 10×10, beri nama dan harga. “Pakai sendiri” menyimpannya untukmu, “Terbitkan ke toko” menampilkannya ke semua orang.",
+  "Как поставить цену своей вещи?":
+    "Bagaimana memberi harga pada itemku?",
+  "При выкладке выбери «Бесплатно» или «За CUBE», от 1 до 100 000. Потом цену меняет кнопка с монетой на карточке во вкладке «Мои».":
+    "Saat menerbitkan, pilih “Gratis” atau “Dengan CUBE”, dari 1 sampai 100 000. Nanti harga diubah dengan tombol koin di kartu pada tab “Milikku”.",
+  "Сколько вещей можно выкладывать в сутки?":
+    "Berapa item yang bisa kuterbitkan per hari?",
+  "Вип 3, Сильвер 10, Голд 20 вещей в сутки. Счёт идёт по суткам UTC и обнуляется в полночь.":
+    "Vip 3, Silver 10, Gold 20 item per hari. Hitungan berjalan per hari UTC dan direset tengah malam.",
+  "Кому идут деньги за вещи?":
+    "Siapa yang menerima uang dari item?",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
+    "Untuk item dari kreator dibagi dua: setengah untuk kreator, setengah untuk platform. Begitu juga tip dan hadiah. Untuk Koleksi semuanya masuk ke platform.",
+  "Что будет, если на вещь пожалуются?":
+    "Apa yang terjadi jika item dilaporkan?",
+  "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
+    "5 laporan dari orang yang berbeda menyembunyikan item: hanya kreator yang melihatnya. Itemmu sendiri bisa dihapus dengan tombol tempat sampah.",
 });

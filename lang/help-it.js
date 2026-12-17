@@ -654,4 +654,63 @@ CW.словарь('it', {
     "Posso inoltrare un messaggio nei miei Salvati?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Sì. Nella finestra Inoltrare la prima riga è sempre Salvati, il tuo taccuino personale.",
+  /* ── Мой аватар (v=1201) ── */
+  "Мой аватар":
+    "Il mio avatar",
+  "Что такое «Мой аватар»?":
+    "Che cos’è «Il mio avatar»?",
+  "Твоя фигурка из кубиков. Выбираешь тело и одеваешь её: 84 вещи шкафа бесплатны, вещи из «Коллекций» и от авторов можно купить, а свою вещь можно сделать самому.":
+    "La tua figura fatta di cubi. Scegli un corpo e lo vesti: gli 84 capi dell’armadio sono gratis, quelli di «Collezionismo» e dei creator si comprano, e un capo tuo lo puoi creare.",
+  "Где открыть «Мой аватар»?":
+    "Dove apro «Il mio avatar»?",
+  "Окно «Игры», первая иконка с человечком в ряду вкладок. Откроется окно «Я в виртуальном мире»: слева фигурка, справа шкаф.":
+    "Finestra «Giochi», prima icona con un omino nella fila di schede. Si apre «Io nel mondo virtuale»: la figura a sinistra, l’armadio a destra.",
+  "Как одеть аватара?":
+    "Come vesto il mio avatar?",
+  "Выбери раздел шкафа и нажми вещь: она надета. Нажми ещё раз: снята. На одном месте одна вещь. У надетой вещи есть краски и «Свой цвет».":
+    "Scegli una sezione dell’armadio e tocca un capo: indossato. Toccalo di nuovo: tolto. Un posto regge un capo. Il capo indossato ha i colori e «Colore personale».",
+  "Как поменять тело, кожу, глаза и лицо?":
+    "Come cambio corpo, pelle, occhi e viso?",
+  "Раздел «Тело»: мужской или женский персонаж, 11 цветов кожи, 7 цветов глаз, 6 выражений лица и румянец.":
+    "Sezione «Corpo»: personaggio maschile o femminile, 11 colori di pelle, 7 degli occhi, 6 espressioni e il Fard.",
+  "Что делают кубик и «Начать заново»?":
+    "Cosa fanno il cubo e «Ricomincia»?",
+  "Кубик наверху собирает случайный образ из вещей шкафа. «Начать заново» возвращает вид по умолчанию.":
+    "Il cubo in alto compone un look casuale con l’armadio. «Ricomincia» riporta il look predefinito.",
+  "Сохраняется ли мой аватар?":
+    "Il mio avatar viene salvato?",
+  "Да, сам, при каждом изменении. Вид лежит и в браузере, и на сервере, поэтому на телефоне и на компьютере аватар одинаковый.":
+    "Sì, da solo, a ogni modifica. Il look resta nel browser e sul server, quindi l’avatar è uguale su telefono e computer.",
+  "Сколько вещей в шкафу и они бесплатные?":
+    "Quanti capi ha l’armadio, e sono gratis?",
+  "84 вещи в восьми разделах: волосы, шапки, лицо, верх, низ, обувь, аксессуары и в руках. Все бесплатные и подходят и мужскому, и женскому персонажу.":
+    "84 capi in otto sezioni: capelli, cappelli, viso, sopra, sotto, scarpe, accessori e in mano. Tutti gratis, vanno bene al personaggio maschile e a quello femminile.",
+  "Что такое «Коллекции»?":
+    "Cos’è «Collezionismo»?",
+  "Раздел перед «От авторов»: 30 линеек по 28 вещей, всего 840 платных. Ранги от «Мелочи» до «Мифической», цены от 0.2 до 10 000 CUBE. Деньги идут площадке.":
+    "Una sezione prima di «Dai creator»: 30 linee da 28 capi, 840 a pagamento. Ranghi da Mini a Mitica, prezzi da 0.2 a 10 000 CUBE. I soldi vanno alla piattaforma.",
+  "Как купить вещь для аватара?":
+    "Come compro un capo per l’avatar?",
+  "Нажми вещь, затем «Примерить», чтобы посмотреть бесплатно, или «Купить за N CUBE». Купленная вещь остаётся навсегда, на ней написано «Куплено».":
+    "Tocca il capo, poi «Prova» per vederlo gratis, o «Compra per N CUBE». Il capo comprato resta per sempre e dice «Acquistato».",
+  "Как создать свою вещь?":
+    "Come creo un capo mio?",
+  "«От авторов», «Создать вещь». Выбери основу, основной цвет, второй цвет и узор, нарисуй значок 10×10, дай название и цену. «Надеть себе» оставляет её тебе, «Выложить в магазин» показывает всем.":
+    "«Dai creator», «Crea un capo». Scegli base, colore principale, secondo colore e fantasia, disegna uno stemma 10×10, dai nome e prezzo. «Indossalo» lo tiene per te, «Pubblica nel negozio» lo mostra a tutti.",
+  "Как поставить цену своей вещи?":
+    "Come metto un prezzo al mio capo?",
+  "При выкладке выбери «Бесплатно» или «За CUBE», от 1 до 100 000. Потом цену меняет кнопка с монетой на карточке во вкладке «Мои».":
+    "Quando pubblichi, scegli «Gratis» o «A CUBE», da 1 a 100 000. Dopo, il pulsante moneta sulla scheda nella scheda «I miei» cambia il prezzo.",
+  "Сколько вещей можно выкладывать в сутки?":
+    "Quanti capi posso pubblicare al giorno?",
+  "Вип 3, Сильвер 10, Голд 20 вещей в сутки. Счёт идёт по суткам UTC и обнуляется в полночь.":
+    "Vip 3, Silver 10, Gold 20 capi al giorno. Il conto va per giorni UTC e si azzera a mezzanotte.",
+  "Кому идут деньги за вещи?":
+    "A chi vanno i soldi dei capi?",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
+    "Per i capi dei creator, metà e metà: metà al creator, metà alla piattaforma. Lo stesso per mance e regali. Per il Collezionismo va tutto alla piattaforma.",
+  "Что будет, если на вещь пожалуются?":
+    "Cosa succede se un capo viene segnalato?",
+  "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
+    "5 segnalazioni da persone diverse nascondono il capo: lo vede solo il creator. Il tuo capo lo puoi eliminare con il pulsante cestino.",
 });

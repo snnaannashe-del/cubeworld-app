@@ -654,4 +654,63 @@ CW.словарь('de', {
     "Kann ich eine Nachricht an meine „Gespeichert“ weiterleiten?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Ja. Im Fenster „Weiterleiten“ steht in der ersten Zeile immer „Gespeichert“, dein persönliches Notizbuch.",
+  /* ── Мой аватар (v=1201) ── */
+  "Мой аватар":
+    "Mein Avatar",
+  "Что такое «Мой аватар»?":
+    "Was ist „Mein Avatar“?",
+  "Твоя фигурка из кубиков. Выбираешь тело и одеваешь её: 84 вещи шкафа бесплатны, вещи из «Коллекций» и от авторов можно купить, а свою вещь можно сделать самому.":
+    "Deine Figur aus Würfeln. Du wählst einen Körper und ziehst ihn an: Die 84 Teile im Schrank sind kostenlos, Teile aus „Sammlerstücke“ und von Creators kann man kaufen, und ein eigenes Teil kannst du selbst machen.",
+  "Где открыть «Мой аватар»?":
+    "Wo öffne ich „Mein Avatar“?",
+  "Окно «Игры», первая иконка с человечком в ряду вкладок. Откроется окно «Я в виртуальном мире»: слева фигурка, справа шкаф.":
+    "Im Fenster „Spiele“, erstes Symbol mit einem Männchen in der Reihe der Tabs. Es öffnet sich „Ich in der virtuellen Welt“: links die Figur, rechts der Schrank.",
+  "Как одеть аватара?":
+    "Wie ziehe ich meinen Avatar an?",
+  "Выбери раздел шкафа и нажми вещь: она надета. Нажми ещё раз: снята. На одном месте одна вещь. У надетой вещи есть краски и «Свой цвет».":
+    "Wähle einen Bereich im Schrank und tippe ein Teil an: Es ist angezogen. Noch einmal tippen: ausgezogen. Ein Platz trägt ein Teil. Beim angezogenen Teil gibt es Farben und „Eigene Farbe“.",
+  "Как поменять тело, кожу, глаза и лицо?":
+    "Wie ändere ich Körper, Haut, Augen und Gesicht?",
+  "Раздел «Тело»: мужской или женский персонаж, 11 цветов кожи, 7 цветов глаз, 6 выражений лица и румянец.":
+    "Bereich „Körper“: männliche oder weibliche Figur, 11 Hautfarben, 7 Augenfarben, 6 Gesichtsausdrücke und Rouge.",
+  "Что делают кубик и «Начать заново»?":
+    "Was machen der Würfel und „Neu anfangen“?",
+  "Кубик наверху собирает случайный образ из вещей шкафа. «Начать заново» возвращает вид по умолчанию.":
+    "Der Würfel oben stellt einen zufälligen Look aus den Teilen im Schrank zusammen. „Neu anfangen“ bringt den Standard-Look zurück.",
+  "Сохраняется ли мой аватар?":
+    "Wird mein Avatar gespeichert?",
+  "Да, сам, при каждом изменении. Вид лежит и в браузере, и на сервере, поэтому на телефоне и на компьютере аватар одинаковый.":
+    "Ja, von selbst, bei jeder Änderung. Der Look liegt im Browser und auf dem Server, darum ist dein Avatar am Handy und am Computer gleich.",
+  "Сколько вещей в шкафу и они бесплатные?":
+    "Wie viele Teile hat der Schrank, und sind sie kostenlos?",
+  "84 вещи в восьми разделах: волосы, шапки, лицо, верх, низ, обувь, аксессуары и в руках. Все бесплатные и подходят и мужскому, и женскому персонажу.":
+    "84 Teile in acht Bereichen: Haare, Mützen, Gesicht, Oberteil, Unterteil, Schuhe, Zubehör und In den Händen. Alle sind kostenlos und passen der männlichen und der weiblichen Figur.",
+  "Что такое «Коллекции»?":
+    "Was sind „Sammlerstücke“?",
+  "Раздел перед «От авторов»: 30 линеек по 28 вещей, всего 840 платных. Ранги от «Мелочи» до «Мифической», цены от 0.2 до 10 000 CUBE. Деньги идут площадке.":
+    "Ein Bereich vor „Von Creators“: 30 Linien zu 28 Teilen, insgesamt 840 kostenpflichtige. Ränge von Mini bis Mythisch, Preise von 0.2 bis 10 000 CUBE. Das Geld geht an die Plattform.",
+  "Как купить вещь для аватара?":
+    "Wie kaufe ich ein Teil für den Avatar?",
+  "Нажми вещь, затем «Примерить», чтобы посмотреть бесплатно, или «Купить за N CUBE». Купленная вещь остаётся навсегда, на ней написано «Куплено».":
+    "Tippe das Teil an, dann „Anprobieren“, um es kostenlos anzusehen, oder „Für N CUBE kaufen“. Ein gekauftes Teil bleibt für immer, darauf steht „Gekauft“.",
+  "Как создать свою вещь?":
+    "Wie erstelle ich ein eigenes Teil?",
+  "«От авторов», «Создать вещь». Выбери основу, основной цвет, второй цвет и узор, нарисуй значок 10×10, дай название и цену. «Надеть себе» оставляет её тебе, «Выложить в магазин» показывает всем.":
+    "„Von Creators“, „Teil erstellen“. Wähle Grundform, Hauptfarbe, zweite Farbe und Muster, zeichne ein Abzeichen 10×10, gib Name und Preis. „Selbst anziehen“ behält es für dich, „Im Shop veröffentlichen“ zeigt es allen.",
+  "Как поставить цену своей вещи?":
+    "Wie lege ich einen Preis für mein Teil fest?",
+  "При выкладке выбери «Бесплатно» или «За CUBE», от 1 до 100 000. Потом цену меняет кнопка с монетой на карточке во вкладке «Мои».":
+    "Beim Veröffentlichen „Kostenlos“ oder „Für CUBE“ wählen, von 1 bis 100 000. Später ändert der Münzknopf auf der Karte im Tab „Meine“ den Preis.",
+  "Сколько вещей можно выкладывать в сутки?":
+    "Wie viele Teile kann ich pro Tag veröffentlichen?",
+  "Вип 3, Сильвер 10, Голд 20 вещей в сутки. Счёт идёт по суткам UTC и обнуляется в полночь.":
+    "Vip 3, Silver 10, Gold 20 Teile pro Tag. Gezählt wird nach UTC-Tagen, um Mitternacht beginnt es neu.",
+  "Кому идут деньги за вещи?":
+    "Wer bekommt das Geld für Teile?",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
+    "Bei Teilen von Creators halbe-halbe: die Hälfte an den Creator, die Hälfte an die Plattform. Genauso Trinkgeld und Geschenke für Teile. Bei Sammlerstücken geht alles an die Plattform.",
+  "Что будет, если на вещь пожалуются?":
+    "Was passiert, wenn ein Teil gemeldet wird?",
+  "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
+    "5 Meldungen von verschiedenen Personen blenden das Teil aus: Nur der Creator sieht es. Dein eigenes Teil kannst du mit dem Papierkorb-Knopf löschen.",
 });

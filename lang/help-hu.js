@@ -654,4 +654,63 @@ CW.словарь('hu', {
     "Továbbíthatok üzenetet a Mentettek közé?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Igen. A Továbbítás ablakban az első sor mindig a Mentettek, a személyes jegyzetfüzeted.",
+  /* ── Мой аватар (v=1201) ── */
+  "Мой аватар":
+    "Az avatarom",
+  "Что такое «Мой аватар»?":
+    "Mi az „Az avatarom”?",
+  "Твоя фигурка из кубиков. Выбираешь тело и одеваешь её: 84 вещи шкафа бесплатны, вещи из «Коллекций» и от авторов можно купить, а свою вещь можно сделать самому.":
+    "A kockákból álló figurád. Kiválasztasz egy testet és felöltözteted: a szekrény 84 tárgya ingyenes, a „Gyűjtemények” és az alkotók tárgyai megvehetők, saját tárgyat pedig te magad készíthetsz.",
+  "Где открыть «Мой аватар»?":
+    "Hol nyitom meg az „Az avatarom”-ot?",
+  "Окно «Игры», первая иконка с человечком в ряду вкладок. Откроется окно «Я в виртуальном мире»: слева фигурка, справа шкаф.":
+    "A „Játékok” ablakban, a fülek sorában az első, emberkés ikon. Megnyílik az „Én a virtuális világban”: balra a figura, jobbra a szekrény.",
+  "Как одеть аватара?":
+    "Hogyan öltöztetem fel az avatart?",
+  "Выбери раздел шкафа и нажми вещь: она надета. Нажми ещё раз: снята. На одном месте одна вещь. У надетой вещи есть краски и «Свой цвет».":
+    "Válassz egy szekrényrészt, és érints meg egy tárgyat: rajtad van. Érintsd meg újra: lekerül. Egy helyen egy tárgy lehet. A viselt tárgynak vannak színei és „Saját szín”.",
+  "Как поменять тело, кожу, глаза и лицо?":
+    "Hogyan változtatom meg a testet, bőrt, szemet és arcot?",
+  "Раздел «Тело»: мужской или женский персонаж, 11 цветов кожи, 7 цветов глаз, 6 выражений лица и румянец.":
+    "A „Test” rész: férfi vagy női karakter, 11 bőrszín, 7 szemszín, 6 arckifejezés és Pirosító.",
+  "Что делают кубик и «Начать заново»?":
+    "Mit csinál a kocka és az „Újrakezdés”?",
+  "Кубик наверху собирает случайный образ из вещей шкафа. «Начать заново» возвращает вид по умолчанию.":
+    "A felső kocka véletlen stílust rak össze a szekrényből. Az „Újrakezdés” visszahozza az alapkinézetet.",
+  "Сохраняется ли мой аватар?":
+    "Mentődik az avatarom?",
+  "Да, сам, при каждом изменении. Вид лежит и в браузере, и на сервере, поэтому на телефоне и на компьютере аватар одинаковый.":
+    "Igen, magától, minden változásnál. A kinézet a böngészőben és a szerveren is megvan, ezért telefonon és számítógépen ugyanolyan.",
+  "Сколько вещей в шкафу и они бесплатные?":
+    "Hány tárgy van a szekrényben, és ingyenesek?",
+  "84 вещи в восьми разделах: волосы, шапки, лицо, верх, низ, обувь, аксессуары и в руках. Все бесплатные и подходят и мужскому, и женскому персонажу.":
+    "84 tárgy nyolc részben: haj, sapkák, arc, felső, alsó, cipők, kiegészítők és kézben. Mind ingyenes, és a férfi meg a női karakterre is jó.",
+  "Что такое «Коллекции»?":
+    "Mik azok a „Gyűjtemények”?",
+  "Раздел перед «От авторов»: 30 линеек по 28 вещей, всего 840 платных. Ранги от «Мелочи» до «Мифической», цены от 0.2 до 10 000 CUBE. Деньги идут площадке.":
+    "Az „Alkotóktól” előtti rész: 30 sorozat, mindegyikben 28 tárgy, 840 fizetős. Rangok a Minitől a Mitikusig, árak 0.2-től 10 000 CUBE-ig. A pénz a platformé.",
+  "Как купить вещь для аватара?":
+    "Hogyan veszek tárgyat az avatarhoz?",
+  "Нажми вещь, затем «Примерить», чтобы посмотреть бесплатно, или «Купить за N CUBE». Купленная вещь остаётся навсегда, на ней написано «Куплено».":
+    "Érintsd meg a tárgyat, majd „Felpróbálom”, hogy ingyen megnézd, vagy „Megveszem N CUBE-ért”. A megvett tárgy örökre megmarad, rajta „Megvásárolva” áll.",
+  "Как создать свою вещь?":
+    "Hogyan készítek saját tárgyat?",
+  "«От авторов», «Создать вещь». Выбери основу, основной цвет, второй цвет и узор, нарисуй значок 10×10, дай название и цену. «Надеть себе» оставляет её тебе, «Выложить в магазин» показывает всем.":
+    "„Alkotóktól”, „Tárgy készítése”. Válassz alapot, fő színt, második színt és mintát, rajzolj 10×10-es kitűzőt, adj nevet és árat. A „Felveszem” neked tartja meg, a „Közzététel a boltban” mindenkinek megmutatja.",
+  "Как поставить цену своей вещи?":
+    "Hogyan adok árat a tárgyamnak?",
+  "При выкладке выбери «Бесплатно» или «За CUBE», от 1 до 100 000. Потом цену меняет кнопка с монетой на карточке во вкладке «Мои».":
+    "Közzétételkor válaszd az „Ingyen” vagy a „CUBE-ért” lehetőséget, 1 és 100 000 között. Később az árat a „Sajátok” fülön a kártya érme gombja módosítja.",
+  "Сколько вещей можно выкладывать в сутки?":
+    "Hány tárgyat tehetek közzé naponta?",
+  "Вип 3, Сильвер 10, Голд 20 вещей в сутки. Счёт идёт по суткам UTC и обнуляется в полночь.":
+    "Vip 3, Silver 10, Gold 20 tárgy naponta. A számlálás UTC-napok szerint megy, éjfélkor nullázódik.",
+  "Кому идут деньги за вещи?":
+    "Ki kapja a pénzt a tárgyakért?",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
+    "Az alkotók tárgyainál fele-fele: fele az alkotóé, fele a platformé. Ugyanígy a borravaló és az ajándék. A Gyűjteményeknél minden a platformé.",
+  "Что будет, если на вещь пожалуются?":
+    "Mi történik, ha bejelentenek egy tárgyat?",
+  "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
+    "5 bejelentés különböző emberektől elrejti a tárgyat: csak az alkotó látja. A saját tárgyadat a kuka gombbal törölheted.",
 });

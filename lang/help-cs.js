@@ -654,4 +654,63 @@ CW.словарь('cs', {
     "Můžu přeposlat zprávu do svých Uložených?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Ano. V okně Přeposlat je prvním řádkem vždy Uložené, tvůj osobní zápisník.",
+  /* ── Мой аватар (v=1201) ── */
+  "Мой аватар":
+    "Můj avatar",
+  "Что такое «Мой аватар»?":
+    "Co je „Můj avatar“?",
+  "Твоя фигурка из кубиков. Выбираешь тело и одеваешь её: 84 вещи шкафа бесплатны, вещи из «Коллекций» и от авторов можно купить, а свою вещь можно сделать самому.":
+    "Tvoje postavička z kostiček. Vybereš tělo a oblékneš ho: 84 věcí šatníku je zdarma, věci ze „Sbírek“ a od tvůrců se dají koupit a vlastní věc si můžeš udělat sám.",
+  "Где открыть «Мой аватар»?":
+    "Kde otevřu „Můj avatar“?",
+  "Окно «Игры», первая иконка с человечком в ряду вкладок. Откроется окно «Я в виртуальном мире»: слева фигурка, справа шкаф.":
+    "Okno „Hry“, první ikona s panáčkem v řadě záložek. Otevře se „Já ve virtuálním světě“: vlevo postavička, vpravo šatník.",
+  "Как одеть аватара?":
+    "Jak obléknu avatara?",
+  "Выбери раздел шкафа и нажми вещь: она надета. Нажми ещё раз: снята. На одном месте одна вещь. У надетой вещи есть краски и «Свой цвет».":
+    "Vyber oddíl šatníku a klepni na věc: je na tobě. Klepni znovu: sundaná. Na jednom místě je jedna věc. Oblečená věc má barvy a „Vlastní barva“.",
+  "Как поменять тело, кожу, глаза и лицо?":
+    "Jak změním tělo, pleť, oči a obličej?",
+  "Раздел «Тело»: мужской или женский персонаж, 11 цветов кожи, 7 цветов глаз, 6 выражений лица и румянец.":
+    "Oddíl „Tělo“: mužská nebo ženská postava, 11 barev pleti, 7 barev očí, 6 výrazů obličeje a tvářenka.",
+  "Что делают кубик и «Начать заново»?":
+    "Co dělají kostka a „Začít znovu“?",
+  "Кубик наверху собирает случайный образ из вещей шкафа. «Начать заново» возвращает вид по умолчанию.":
+    "Kostka nahoře složí náhodný vzhled ze šatníku. „Začít znovu“ vrátí výchozí vzhled.",
+  "Сохраняется ли мой аватар?":
+    "Ukládá se můj avatar?",
+  "Да, сам, при каждом изменении. Вид лежит и в браузере, и на сервере, поэтому на телефоне и на компьютере аватар одинаковый.":
+    "Ano, sám, při každé změně. Vzhled je v prohlížeči i na serveru, takže avatar je stejný na telefonu i na počítači.",
+  "Сколько вещей в шкафу и они бесплатные?":
+    "Kolik věcí je v šatníku a jsou zdarma?",
+  "84 вещи в восьми разделах: волосы, шапки, лицо, верх, низ, обувь, аксессуары и в руках. Все бесплатные и подходят и мужскому, и женскому персонажу.":
+    "84 věcí v osmi oddílech: vlasy, čepice a klobouky, obličej, vršek, spodek, obuv, příslušenství a v rukou. Všechny zdarma a sedí mužské i ženské postavě.",
+  "Что такое «Коллекции»?":
+    "Co jsou „Sbírky“?",
+  "Раздел перед «От авторов»: 30 линеек по 28 вещей, всего 840 платных. Ранги от «Мелочи» до «Мифической», цены от 0.2 до 10 000 CUBE. Деньги идут площадке.":
+    "Oddíl před „Od tvůrců“: 30 řad po 28 věcech, 840 placených. Hodnosti od Drobné po Mýtickou, ceny od 0.2 do 10 000 CUBE. Peníze jdou platformě.",
+  "Как купить вещь для аватара?":
+    "Jak koupím věc pro avatara?",
+  "Нажми вещь, затем «Примерить», чтобы посмотреть бесплатно, или «Купить за N CUBE». Купленная вещь остаётся навсегда, на ней написано «Куплено».":
+    "Klepni na věc, pak „Vyzkoušet“ pro náhled zdarma, nebo „Koupit za N CUBE“. Koupená věc zůstává navždy a je na ní „Koupeno“.",
+  "Как создать свою вещь?":
+    "Jak vytvořím vlastní věc?",
+  "«От авторов», «Создать вещь». Выбери основу, основной цвет, второй цвет и узор, нарисуй значок 10×10, дай название и цену. «Надеть себе» оставляет её тебе, «Выложить в магазин» показывает всем.":
+    "„Od tvůrců“, „Vytvořit věc“. Vyber základ, hlavní barvu, druhou barvu a vzor, nakresli nášivku 10×10, dej název a cenu. „Obléct si“ ji nechá tobě, „Zveřejnit v obchodě“ ji ukáže všem.",
+  "Как поставить цену своей вещи?":
+    "Jak nastavím cenu své věci?",
+  "При выкладке выбери «Бесплатно» или «За CUBE», от 1 до 100 000. Потом цену меняет кнопка с монетой на карточке во вкладке «Мои».":
+    "Při zveřejnění vyber „Zdarma“ nebo „Za CUBE“, od 1 do 100 000. Později cenu změní tlačítko s mincí na kartě v záložce „Moje“.",
+  "Сколько вещей можно выкладывать в сутки?":
+    "Kolik věcí můžu zveřejnit za den?",
+  "Вип 3, Сильвер 10, Голд 20 вещей в сутки. Счёт идёт по суткам UTC и обнуляется в полночь.":
+    "Vip 3, Silver 10, Gold 20 věcí za den. Počítá se po dnech UTC a o půlnoci se nuluje.",
+  "Кому идут деньги за вещи?":
+    "Kdo dostane peníze za věci?",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
+    "Za věci od tvůrců napůl: polovina tvůrci, polovina platformě. Stejně spropitné a dárky za věci. Za Sbírky jde vše platformě.",
+  "Что будет, если на вещь пожалуются?":
+    "Co se stane, když někdo věc nahlásí?",
+  "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
+    "5 nahlášení od různých lidí věc skryje: vidí ji jen tvůrce. Svou věc můžeš smazat tlačítkem s košem.",
 });

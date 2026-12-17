@@ -654,4 +654,63 @@ CW.словарь('da', {
     "Kan jeg videresende en besked til mine Gemte?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Ja. I vinduet Videresend er første række altid Gemte, din personlige notesbog.",
+  /* ── Мой аватар (v=1201) ── */
+  "Мой аватар":
+    "Min avatar",
+  "Что такое «Мой аватар»?":
+    "Hvad er „Min avatar“?",
+  "Твоя фигурка из кубиков. Выбираешь тело и одеваешь её: 84 вещи шкафа бесплатны, вещи из «Коллекций» и от авторов можно купить, а свою вещь можно сделать самому.":
+    "Din figur af klodser. Du vælger en krop og klæder den på: garderobens 84 ting er gratis, ting fra „Samleobjekter“ og fra skabere kan købes, og din egen ting kan du selv lave.",
+  "Где открыть «Мой аватар»?":
+    "Hvor åbner jeg „Min avatar“?",
+  "Окно «Игры», первая иконка с человечком в ряду вкладок. Откроется окно «Я в виртуальном мире»: слева фигурка, справа шкаф.":
+    "Vinduet „Spil“, det første ikon med en lille figur i rækken af faner. „Mig i den virtuelle verden“ åbner: figuren til venstre, garderoben til højre.",
+  "Как одеть аватара?":
+    "Hvordan klæder jeg min avatar på?",
+  "Выбери раздел шкафа и нажми вещь: она надета. Нажми ещё раз: снята. На одном месте одна вещь. У надетой вещи есть краски и «Свой цвет».":
+    "Vælg et afsnit i garderoben og tryk på en ting: den er på. Tryk igen: af. Ét sted har én ting. Tingen, du har på, har farver og „Egen farve“.",
+  "Как поменять тело, кожу, глаза и лицо?":
+    "Hvordan ændrer jeg krop, hud, øjne og ansigt?",
+  "Раздел «Тело»: мужской или женский персонаж, 11 цветов кожи, 7 цветов глаз, 6 выражений лица и румянец.":
+    "Afsnittet „Krop“: mandlig eller kvindelig figur, 11 hudfarver, 7 øjenfarver, 6 ansigtsudtryk og Rouge.",
+  "Что делают кубик и «Начать заново»?":
+    "Hvad gør klodsen og „Start forfra“?",
+  "Кубик наверху собирает случайный образ из вещей шкафа. «Начать заново» возвращает вид по умолчанию.":
+    "Klodsen øverst sætter et tilfældigt look sammen fra garderoben. „Start forfra“ henter standardlooket tilbage.",
+  "Сохраняется ли мой аватар?":
+    "Bliver min avatar gemt?",
+  "Да, сам, при каждом изменении. Вид лежит и в браузере, и на сервере, поэтому на телефоне и на компьютере аватар одинаковый.":
+    "Ja, af sig selv, ved hver ændring. Looket ligger i browseren og på serveren, så din avatar er den samme på telefon og computer.",
+  "Сколько вещей в шкафу и они бесплатные?":
+    "Hvor mange ting er der i garderoben, og er de gratis?",
+  "84 вещи в восьми разделах: волосы, шапки, лицо, верх, низ, обувь, аксессуары и в руках. Все бесплатные и подходят и мужскому, и женскому персонажу.":
+    "84 ting i otte afsnit: hår, huer, ansigt, overdel, underdel, sko, tilbehør og i hænderne. Alle er gratis og passer både til den mandlige og den kvindelige figur.",
+  "Что такое «Коллекции»?":
+    "Hvad er „Samleobjekter“?",
+  "Раздел перед «От авторов»: 30 линеек по 28 вещей, всего 840 платных. Ранги от «Мелочи» до «Мифической», цены от 0.2 до 10 000 CUBE. Деньги идут площадке.":
+    "Et afsnit før „Fra skabere“: 30 serier med 28 ting, 840 betalte. Rang fra Mini til Mytisk, priser fra 0.2 til 10 000 CUBE. Pengene går til platformen.",
+  "Как купить вещь для аватара?":
+    "Hvordan køber jeg en ting til min avatar?",
+  "Нажми вещь, затем «Примерить», чтобы посмотреть бесплатно, или «Купить за N CUBE». Купленная вещь остаётся навсегда, на ней написано «Куплено».":
+    "Tryk på tingen, derefter „Prøv“ for at se den gratis, eller „Køb for N CUBE“. En købt ting bliver for altid og viser „Købt“.",
+  "Как создать свою вещь?":
+    "Hvordan laver jeg min egen ting?",
+  "«От авторов», «Создать вещь». Выбери основу, основной цвет, второй цвет и узор, нарисуй значок 10×10, дай название и цену. «Надеть себе» оставляет её тебе, «Выложить в магазин» показывает всем.":
+    "„Fra skabere“, „Lav en ting“. Vælg grundform, hovedfarve, anden farve og mønster, tegn et mærke på 10×10, giv navn og pris. „Tag den på“ beholder den til dig, „Udgiv i butikken“ viser den for alle.",
+  "Как поставить цену своей вещи?":
+    "Hvordan sætter jeg pris på min ting?",
+  "При выкладке выбери «Бесплатно» или «За CUBE», от 1 до 100 000. Потом цену меняет кнопка с монетой на карточке во вкладке «Мои».":
+    "Ved udgivelse vælger du „Gratis“ eller „For CUBE“, fra 1 til 100 000. Senere ændrer mønt-knappen på kortet under fanen „Mine“ prisen.",
+  "Сколько вещей можно выкладывать в сутки?":
+    "Hvor mange ting kan jeg udgive pr. døgn?",
+  "Вип 3, Сильвер 10, Голд 20 вещей в сутки. Счёт идёт по суткам UTC и обнуляется в полночь.":
+    "Vip 3, Silver 10, Gold 20 ting pr. døgn. Der tælles i UTC-døgn, og tælleren nulstilles ved midnat.",
+  "Кому идут деньги за вещи?":
+    "Hvem får pengene for ting?",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
+    "For ting fra skabere halv-halv: halvdelen til skaberen, halvdelen til platformen. Det samme med drikkepenge og gaver. For Samleobjekter går alt til platformen.",
+  "Что будет, если на вещь пожалуются?":
+    "Hvad sker der, hvis en ting bliver anmeldt?",
+  "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
+    "5 anmeldelser fra forskellige personer skjuler tingen: kun skaberen ser den. Din egen ting kan du slette med skraldespandsknappen.",
 });
