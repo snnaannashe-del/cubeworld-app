@@ -4690,7 +4690,7 @@ CW.словарь('id', {
   "Карта не загрузилась": "Peta tidak termuat",
   "Пройдено {н} из {всего}": "{н} dari {всего} selesai",
   "личный уровень {н}": "level pribadi {н}",
-  "Добро пожаловать в CubeWorld! Это твоя карта: пройди все уровни, узнай вселенную и стань Хозяином CubeWorld.": "Selamat datang di CubeWorld! Ini petamu: selesaikan semua level, kenali semesta, dan jadilah Penguasa CubeWorld.",
+  "Добро пожаловать в CubeWorld! Это твоя карта: пройди все уровни, узнай вселенную и стань Духом и Разумом в теле человека во вселенной CubeWorldSpace.": "Selamat datang di CubeWorld! Ini petamu: selesaikan semua level, kenali semesta, dan jadilah Jiwa dan Pikiran dalam tubuh manusia di semesta CubeWorldSpace.",
   "Каждый уровень даёт 40 XP. Что уже умеешь — засчитается само, а знакомое можно пропустить.": "Setiap level memberi 40 XP. Yang sudah kamu kuasai dihitung otomatis, dan yang sudah dikenal bisa dilewati.",
   "Зона {н}": "Zona {н}",
   "Уровень {н}": "Level {н}",

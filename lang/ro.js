@@ -4690,7 +4690,7 @@ CW.словарь('ro', {
   "Карта не загрузилась": "Harta nu s-a încărcat",
   "Пройдено {н} из {всего}": "{н} din {всего} trecute",
   "личный уровень {н}": "nivel personal {н}",
-  "Добро пожаловать в CubeWorld! Это твоя карта: пройди все уровни, узнай вселенную и стань Хозяином CubeWorld.": "Bine ai venit în CubeWorld! Aceasta e harta ta: trece toate nivelurile, cunoaște universul și devino Stăpânul CubeWorld.",
+  "Добро пожаловать в CubeWorld! Это твоя карта: пройди все уровни, узнай вселенную и стань Духом и Разумом в теле человека во вселенной CubeWorldSpace.": "Bun venit în CubeWorld! Aceasta este harta ta: treci toate nivelurile, cunoaște universul și devino Spiritul și Rațiunea într-un corp omenesc în universul CubeWorldSpace.",
   "Каждый уровень даёт 40 XP. Что уже умеешь — засчитается само, а знакомое можно пропустить.": "Fiecare nivel dă 40 XP. Ce știi deja se numără singur, iar ce cunoști poți sări.",
   "Зона {н}": "Zona {н}",
   "Уровень {н}": "Nivelul {н}",

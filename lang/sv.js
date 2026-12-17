@@ -4690,7 +4690,7 @@ CW.словарь('sv', {
   "Карта не загрузилась": "Kartan laddades inte",
   "Пройдено {н} из {всего}": "{н} av {всего} klara",
   "личный уровень {н}": "personlig nivå {н}",
-  "Добро пожаловать в CubeWorld! Это твоя карта: пройди все уровни, узнай вселенную и стань Хозяином CubeWorld.": "Välkommen till CubeWorld! Det här är din karta: klara alla nivåer, lär känna universumet och bli Härskare över CubeWorld.",
+  "Добро пожаловать в CubeWorld! Это твоя карта: пройди все уровни, узнай вселенную и стань Духом и Разумом в теле человека во вселенной CubeWorldSpace.": "Välkommen till CubeWorld! Det här är din karta: klara alla nivåer, lär känna universumet och bli Anden och Förnuftet i en människokropp i universumet CubeWorldSpace.",
   "Каждый уровень даёт 40 XP. Что уже умеешь — засчитается само, а знакомое можно пропустить.": "Varje nivå ger 40 XP. Det du redan kan räknas av sig självt, och det du känner till kan du hoppa över.",
   "Зона {н}": "Zon {н}",
   "Уровень {н}": "Nivå {н}",

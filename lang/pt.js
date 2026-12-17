@@ -4693,7 +4693,7 @@ CW.словарь('pt', {
   "Карта не загрузилась": "O mapa não carregou",
   "Пройдено {н} из {всего}": "{н} de {всего} concluídos",
   "личный уровень {н}": "nível pessoal {н}",
-  "Добро пожаловать в CubeWorld! Это твоя карта: пройди все уровни, узнай вселенную и стань Хозяином CubeWorld.": "Bem-vindo ao CubeWorld! Este é o teu mapa: conclui todos os níveis, conhece o universo e torna-te o Dono do CubeWorld.",
+  "Добро пожаловать в CubeWorld! Это твоя карта: пройди все уровни, узнай вселенную и стань Духом и Разумом в теле человека во вселенной CubeWorldSpace.": "Bem-vindo ao CubeWorld! Este é o teu mapa: passa todos os níveis, conhece o universo e torna-te o Espírito e a Mente num corpo humano no universo CubeWorldSpace.",
   "Каждый уровень даёт 40 XP. Что уже умеешь — засчитается само, а знакомое можно пропустить.": "Cada nível dá 40 XP. O que já sabes conta sozinho, e o que conheces podes saltar.",
   "Зона {н}": "Zona {н}",
   "Уровень {н}": "Nível {н}",
