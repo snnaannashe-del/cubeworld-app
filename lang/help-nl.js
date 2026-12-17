@@ -654,4 +654,63 @@ CW.словарь('nl', {
     "Kan ik een bericht naar mijn Bewaard doorsturen?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Ja. In het venster Doorsturen is de eerste rij altijd Bewaard, je persoonlijke notitieboek.",
+  /* ── Мой аватар (v=1202) ── */
+  "Мой аватар":
+    "Mijn avatar",
+  "Что такое «Мой аватар»?":
+    "Wat is ‘Mijn avatar’?",
+  "Твоя фигурка из кубиков. Выбираешь тело и одеваешь её: 84 вещи шкафа бесплатны, вещи из «Коллекций» и от авторов можно купить, а свою вещь можно сделать самому.":
+    "Je figuur van blokjes. Je kiest een lichaam en kleedt het aan: de 84 items uit de kast zijn gratis, items uit ‘Verzamelingen’ en van makers kun je kopen, en een eigen item maak je zelf.",
+  "Где открыть «Мой аватар»?":
+    "Waar open ik ‘Mijn avatar’?",
+  "Окно «Игры», первая иконка с человечком в ряду вкладок. Откроется окно «Я в виртуальном мире»: слева фигурка, справа шкаф.":
+    "Venster ‘Spellen’, het eerste icoon met een poppetje in de rij tabbladen. ‘Ik in de virtuele wereld’ opent: links de figuur, rechts de kast.",
+  "Как одеть аватара?":
+    "Hoe kleed ik mijn avatar aan?",
+  "Выбери раздел шкафа и нажми вещь: она надета. Нажми ещё раз: снята. На одном месте одна вещь. У надетой вещи есть краски и «Свой цвет».":
+    "Kies een onderdeel van de kast en tik op een item: aan. Nog eens tikken: uit. Eén plek draagt één item. Een gedragen item heeft kleuren en ‘Eigen kleur’.",
+  "Как поменять тело, кожу, глаза и лицо?":
+    "Hoe verander ik lichaam, huid, ogen en gezicht?",
+  "Раздел «Тело»: мужской или женский персонаж, 11 цветов кожи, 7 цветов глаз, 6 выражений лица и румянец.":
+    "Onderdeel ‘Lichaam’: mannelijk of vrouwelijk personage, 11 huidkleuren, 7 oogkleuren, 6 uitdrukkingen en Blos.",
+  "Что делают кубик и «Начать заново»?":
+    "Wat doen het blokje en ‘Opnieuw beginnen’?",
+  "Кубик наверху собирает случайный образ из вещей шкафа. «Начать заново» возвращает вид по умолчанию.":
+    "Het blokje bovenaan stelt een willekeurige look samen uit de kast. ‘Opnieuw beginnen’ zet de standaardlook terug.",
+  "Сохраняется ли мой аватар?":
+    "Wordt mijn avatar opgeslagen?",
+  "Да, сам, при каждом изменении. Вид лежит и в браузере, и на сервере, поэтому на телефоне и на компьютере аватар одинаковый.":
+    "Ja, vanzelf, bij elke wijziging. De look staat in de browser en op de server, dus je avatar is op telefoon en computer hetzelfde.",
+  "Сколько вещей в шкафу и они бесплатные?":
+    "Hoeveel items heeft de kast, en zijn ze gratis?",
+  "84 вещи в восьми разделах: волосы, шапки, лицо, верх, низ, обувь, аксессуары и в руках. Все бесплатные и подходят и мужскому, и женскому персонажу.":
+    "84 items in acht onderdelen: haar, mutsen, gezicht, boven, onder, schoenen, accessoires en in de handen. Allemaal gratis en passend bij het mannelijke en het vrouwelijke personage.",
+  "Что такое «Коллекции»?":
+    "Wat zijn ‘Verzamelingen’?",
+  "Раздел перед «От авторов»: 30 линеек по 28 вещей, всего 840 платных. Ранги от «Мелочи» до «Мифической», цены от 0.2 до 10 000 CUBE. Деньги идут площадке.":
+    "Een onderdeel vóór ‘Van makers’: 30 lijnen van 28 items, 840 betaalde. Rangen van Mini tot Mythisch, prijzen van 0.2 tot 10 000 CUBE. Het geld gaat naar het platform.",
+  "Как купить вещь для аватара?":
+    "Hoe koop ik een item voor mijn avatar?",
+  "Нажми вещь, затем «Примерить», чтобы посмотреть бесплатно, или «Купить за N CUBE». Купленная вещь остаётся навсегда, на ней написано «Куплено».":
+    "Tik op het item en dan op ‘Passen’ om het gratis te bekijken, of ‘Kopen voor N CUBE’. Een gekocht item blijft voor altijd en toont ‘Gekocht’.",
+  "Как создать свою вещь?":
+    "Hoe maak ik een eigen item?",
+  "«От авторов», «Создать вещь». Выбери основу, основной цвет, второй цвет и узор, нарисуй значок 10×10, дай название и цену. «Надеть себе» оставляет её тебе, «Выложить в магазин» показывает всем.":
+    "‘Van makers’, ‘Item maken’. Kies basis, hoofdkleur, tweede kleur en patroon, teken een badge van 10×10, geef naam en prijs. ‘Zelf aantrekken’ houdt het voor jou, ‘Publiceren in de winkel’ toont het aan iedereen.",
+  "Как поставить цену своей вещи?":
+    "Hoe geef ik mijn item een prijs?",
+  "При выкладке выбери «Бесплатно» или «За CUBE», от 1 до 100 000. Потом цену меняет кнопка с монетой на карточке во вкладке «Мои».":
+    "Kies bij het publiceren ‘Gratis’ of ‘Voor CUBE’, van 1 tot 100 000. Later wijzigt de muntknop op de kaart in tabblad ‘Mijn’ de prijs.",
+  "Сколько вещей можно выкладывать в сутки?":
+    "Hoeveel items kan ik per dag publiceren?",
+  "Вип 3, Сильвер 10, Голд 20 вещей в сутки. Счёт идёт по суткам UTC и обнуляется в полночь.":
+    "Vip 3, Silver 10, Gold 20 items per dag. Er wordt geteld per UTC-dag; om middernacht begint het opnieuw.",
+  "Кому идут деньги за вещи?":
+    "Wie krijgt het geld voor items?",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
+    "Bij items van makers half-half: de helft naar de maker, de helft naar het platform. Zo ook fooien en cadeaus. Bij Verzamelingen gaat alles naar het platform.",
+  "Что будет, если на вещь пожалуются?":
+    "Wat gebeurt er als een item wordt gemeld?",
+  "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
+    "5 meldingen van verschillende mensen verbergen het item: alleen de maker ziet het. Je eigen item kun je verwijderen met de prullenbakknop.",
 });

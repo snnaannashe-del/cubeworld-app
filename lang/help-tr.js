@@ -654,4 +654,63 @@ CW.словарь('tr', {
     "Bir mesajı Kaydedilenler'e iletebilir miyim?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Evet. İlet penceresinde ilk satır her zaman Kaydedilenler, kişisel defterin.",
+  /* ── Мой аватар (v=1202) ── */
+  "Мой аватар":
+    "Avatarım",
+  "Что такое «Мой аватар»?":
+    "“Avatarım” nedir?",
+  "Твоя фигурка из кубиков. Выбираешь тело и одеваешь её: 84 вещи шкафа бесплатны, вещи из «Коллекций» и от авторов можно купить, а свою вещь можно сделать самому.":
+    "Küplerden yapılmış figürün. Bir vücut seçer ve giydirirsin: gardıroptaki 84 eşya ücretsiz, “Koleksiyonlar” ve üreticilerin eşyaları satın alınabilir, kendi eşyanı da kendin yapabilirsin.",
+  "Где открыть «Мой аватар»?":
+    "“Avatarım”ı nereden açarım?",
+  "Окно «Игры», первая иконка с человечком в ряду вкладок. Откроется окно «Я в виртуальном мире»: слева фигурка, справа шкаф.":
+    "“Oyunlar” penceresi, sekme sırasındaki ilk insan simgesi. “Sanal dünyada ben” açılır: solda figür, sağda gardırop.",
+  "Как одеть аватара?":
+    "Avatarımı nasıl giydiririm?",
+  "Выбери раздел шкафа и нажми вещь: она надета. Нажми ещё раз: снята. На одном месте одна вещь. У надетой вещи есть краски и «Свой цвет».":
+    "Gardıroptan bir bölüm seç ve bir eşyaya dokun: giyildi. Tekrar dokun: çıkarıldı. Bir yerde bir eşya olur. Giyilen eşyanın renkleri ve “Kendi rengin” vardır.",
+  "Как поменять тело, кожу, глаза и лицо?":
+    "Vücudu, teni, gözleri ve yüzü nasıl değiştiririm?",
+  "Раздел «Тело»: мужской или женский персонаж, 11 цветов кожи, 7 цветов глаз, 6 выражений лица и румянец.":
+    "“Vücut” bölümü: erkek ya da kadın karakter, 11 ten rengi, 7 göz rengi, 6 yüz ifadesi ve Allık.",
+  "Что делают кубик и «Начать заново»?":
+    "Küp ve “Baştan başla” ne işe yarar?",
+  "Кубик наверху собирает случайный образ из вещей шкафа. «Начать заново» возвращает вид по умолчанию.":
+    "Üstteki küp gardıroptan rastgele bir görünüm kurar. “Baştan başla” varsayılan görünümü geri getirir.",
+  "Сохраняется ли мой аватар?":
+    "Avatarım kaydediliyor mu?",
+  "Да, сам, при каждом изменении. Вид лежит и в браузере, и на сервере, поэтому на телефоне и на компьютере аватар одинаковый.":
+    "Evet, kendiliğinden, her değişiklikte. Görünüm tarayıcıda ve sunucuda durur, bu yüzden telefonda ve bilgisayarda aynıdır.",
+  "Сколько вещей в шкафу и они бесплатные?":
+    "Gardıropta kaç eşya var, ücretsiz mi?",
+  "84 вещи в восьми разделах: волосы, шапки, лицо, верх, низ, обувь, аксессуары и в руках. Все бесплатные и подходят и мужскому, и женскому персонажу.":
+    "Sekiz bölümde 84 eşya: saç, şapkalar, yüz, üst, alt, ayakkabı, aksesuarlar ve elde. Hepsi ücretsiz, erkek ve kadın karaktere uyar.",
+  "Что такое «Коллекции»?":
+    "“Koleksiyonlar” nedir?",
+  "Раздел перед «От авторов»: 30 линеек по 28 вещей, всего 840 платных. Ранги от «Мелочи» до «Мифической», цены от 0.2 до 10 000 CUBE. Деньги идут площадке.":
+    "“Üreticilerden”in önündeki bölüm: 28’er eşyalık 30 seri, 840 ücretli eşya. Mini’den Mitik’e dereceler, 0.2 ile 10 000 CUBE arası fiyatlar. Para platforma gider.",
+  "Как купить вещь для аватара?":
+    "Avatar için eşya nasıl satın alırım?",
+  "Нажми вещь, затем «Примерить», чтобы посмотреть бесплатно, или «Купить за N CUBE». Купленная вещь остаётся навсегда, на ней написано «Куплено».":
+    "Eşyaya dokun, sonra ücretsiz görmek için “Dene” ya da “N CUBE’a satın al”. Satın alınan eşya sonsuza dek kalır, üzerinde “Satın alındı” yazar.",
+  "Как создать свою вещь?":
+    "Kendi eşyamı nasıl yaparım?",
+  "«От авторов», «Создать вещь». Выбери основу, основной цвет, второй цвет и узор, нарисуй значок 10×10, дай название и цену. «Надеть себе» оставляет её тебе, «Выложить в магазин» показывает всем.":
+    "“Üreticilerden”, “Eşya oluştur”. Temel, ana renk, ikinci renk ve desen seç, 10×10 bir arma çiz, ad ve fiyat ver. “Üstüme giy” sende tutar, “Mağazada yayınla” herkese gösterir.",
+  "Как поставить цену своей вещи?":
+    "Eşyama nasıl fiyat koyarım?",
+  "При выкладке выбери «Бесплатно» или «За CUBE», от 1 до 100 000. Потом цену меняет кнопка с монетой на карточке во вкладке «Мои».":
+    "Yayınlarken “Ücretsiz” ya da “CUBE karşılığı” seç, 1 ile 100 000 arası. Sonra “Benimkiler” sekmesindeki karttaki madeni para düğmesi fiyatı değiştirir.",
+  "Сколько вещей можно выкладывать в сутки?":
+    "Günde kaç eşya yayınlayabilirim?",
+  "Вип 3, Сильвер 10, Голд 20 вещей в сутки. Счёт идёт по суткам UTC и обнуляется в полночь.":
+    "Vip 3, Silver 10, Gold 20 eşya. Sayım UTC günlerine göre yapılır ve gece yarısı sıfırlanır.",
+  "Кому идут деньги за вещи?":
+    "Eşyaların parası kime gider?",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
+    "Üreticilerin eşyalarında yarı yarıya: yarısı üreticiye, yarısı platforma. Bahşiş ve hediyeler de öyle. Koleksiyonlarda hepsi platforma gider.",
+  "Что будет, если на вещь пожалуются?":
+    "Bir eşya şikâyet edilirse ne olur?",
+  "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
+    "Farklı kişilerden 5 şikâyet eşyayı gizler: yalnızca üretici görür. Kendi eşyanı çöp kutusu düğmesiyle silebilirsin.",
 });

@@ -654,4 +654,63 @@ CW.словарь('fi', {
     "Voinko välittää viestin Tallennettuihin?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Voit. Välitä-ikkunassa ensimmäinen rivi on aina Tallennetut, oma muistikirjasi.",
+  /* ── Мой аватар (v=1202) ── */
+  "Мой аватар":
+    "Oma avatar",
+  "Что такое «Мой аватар»?":
+    "Mikä on ”Oma avatar”?",
+  "Твоя фигурка из кубиков. Выбираешь тело и одеваешь её: 84 вещи шкафа бесплатны, вещи из «Коллекций» и от авторов можно купить, а свою вещь можно сделать самому.":
+    "Kuutioista tehty hahmosi. Valitset kehon ja puet sen: vaatekaapin 84 vaatetta ovat ilmaisia, ”Keräily”-osion ja tekijöiden vaatteita voi ostaa, ja oman vaatteen voit tehdä itse.",
+  "Где открыть «Мой аватар»?":
+    "Mistä avaan ”Oma avatar”?",
+  "Окно «Игры», первая иконка с человечком в ряду вкладок. Откроется окно «Я в виртуальном мире»: слева фигурка, справа шкаф.":
+    "Ikkuna ”Pelit”, välilehtirivin ensimmäinen ukkelikuvake. Avautuu ”Minä virtuaalimaailmassa”: vasemmalla hahmo, oikealla vaatekaappi.",
+  "Как одеть аватара?":
+    "Miten puen avatarini?",
+  "Выбери раздел шкафа и нажми вещь: она надета. Нажми ещё раз: снята. На одном месте одна вещь. У надетой вещи есть краски и «Свой цвет».":
+    "Valitse vaatekaapin osio ja napauta vaatetta: päällä. Napauta uudelleen: pois. Yhdessä paikassa on yksi vaate. Päällä olevalla vaatteella on värit ja ”Oma väri”.",
+  "Как поменять тело, кожу, глаза и лицо?":
+    "Miten vaihdan kehon, ihon, silmät ja kasvot?",
+  "Раздел «Тело»: мужской или женский персонаж, 11 цветов кожи, 7 цветов глаз, 6 выражений лица и румянец.":
+    "Osio ”Keho”: mies- tai naishahmo, 11 ihonväriä, 7 silmienväriä, 6 ilmettä ja Poskipuna.",
+  "Что делают кубик и «Начать заново»?":
+    "Mitä kuutio ja ”Aloita alusta” tekevät?",
+  "Кубик наверху собирает случайный образ из вещей шкафа. «Начать заново» возвращает вид по умолчанию.":
+    "Ylhäällä oleva kuutio kokoaa satunnaisen tyylin vaatekaapista. ”Aloita alusta” palauttaa oletusulkonäön.",
+  "Сохраняется ли мой аватар?":
+    "Tallentuuko avatarini?",
+  "Да, сам, при каждом изменении. Вид лежит и в браузере, и на сервере, поэтому на телефоне и на компьютере аватар одинаковый.":
+    "Kyllä, itsestään, jokaisella muutoksella. Ulkonäkö on selaimessa ja palvelimella, joten avatar on sama puhelimessa ja tietokoneella.",
+  "Сколько вещей в шкафу и они бесплатные?":
+    "Montako vaatetta kaapissa on, ja ovatko ne ilmaisia?",
+  "84 вещи в восьми разделах: волосы, шапки, лицо, верх, низ, обувь, аксессуары и в руках. Все бесплатные и подходят и мужскому, и женскому персонажу.":
+    "84 vaatetta kahdeksassa osiossa: hiukset, hatut, kasvot, yläosa, alaosa, kengät, tarvikkeet ja käsissä. Kaikki ilmaisia ja sopivat sekä mies- että naishahmolle.",
+  "Что такое «Коллекции»?":
+    "Mikä on ”Keräily”?",
+  "Раздел перед «От авторов»: 30 линеек по 28 вещей, всего 840 платных. Ранги от «Мелочи» до «Мифической», цены от 0.2 до 10 000 CUBE. Деньги идут площадке.":
+    "Osio ennen ”Tekijöiltä”-osiota: 30 sarjaa à 28 vaatetta, 840 maksullista. Arvot Ministä Myyttiseen, hinnat 0.2–10 000 CUBEa. Rahat menevät alustalle.",
+  "Как купить вещь для аватара?":
+    "Miten ostan vaatteen avatarille?",
+  "Нажми вещь, затем «Примерить», чтобы посмотреть бесплатно, или «Купить за N CUBE». Купленная вещь остаётся навсегда, на ней написано «Куплено».":
+    "Napauta vaatetta ja sitten ”Kokeile”, niin näet sen ilmaiseksi, tai ”Osta N CUBEn hintaan”. Ostettu vaate pysyy ikuisesti, ja siinä lukee ”Ostettu”.",
+  "Как создать свою вещь?":
+    "Miten teen oman vaatteen?",
+  "«От авторов», «Создать вещь». Выбери основу, основной цвет, второй цвет и узор, нарисуй значок 10×10, дай название и цену. «Надеть себе» оставляет её тебе, «Выложить в магазин» показывает всем.":
+    "”Tekijöiltä”, ”Luo vaate”. Valitse pohja, pääväri, toinen väri ja kuvio, piirrä 10×10-merkki, anna nimi ja hinta. ”Pue itselle” pitää sen sinulla, ”Julkaise kaupassa” näyttää sen kaikille.",
+  "Как поставить цену своей вещи?":
+    "Miten asetan vaatteelleni hinnan?",
+  "При выкладке выбери «Бесплатно» или «За CUBE», от 1 до 100 000. Потом цену меняет кнопка с монетой на карточке во вкладке «Мои».":
+    "Julkaistessa valitse ”Ilmainen” tai ”CUBE-hintaan”, 1–100 000. Myöhemmin hinnan vaihtaa kortin kolikkonappi välilehdellä ”Omat”.",
+  "Сколько вещей можно выкладывать в сутки?":
+    "Montako vaatetta voin julkaista vuorokaudessa?",
+  "Вип 3, Сильвер 10, Голд 20 вещей в сутки. Счёт идёт по суткам UTC и обнуляется в полночь.":
+    "Vip 3, Silver 10, Gold 20 vaatetta vuorokaudessa. Laskenta kulkee UTC-vuorokausittain ja nollautuu keskiyöllä.",
+  "Кому идут деньги за вещи?":
+    "Kuka saa rahat vaatteista?",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
+    "Tekijöiden vaatteista puoliksi: puolet tekijälle, puolet alustalle. Samoin juomarahat ja lahjat. Keräilyn vaatteista kaikki menee alustalle.",
+  "Что будет, если на вещь пожалуются?":
+    "Mitä tapahtuu, jos vaatteesta ilmoitetaan?",
+  "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
+    "5 ilmoitusta eri ihmisiltä piilottaa vaatteen: vain tekijä näkee sen. Oman vaatteesi voit poistaa roskakorinapilla.",
 });

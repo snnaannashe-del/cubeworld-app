@@ -654,4 +654,63 @@ CW.словарь('sv', {
     "Kan jag vidarebefordra ett meddelande till mitt Sparat?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Ja. I fönstret Vidarebefordra är första raden alltid Sparat, din personliga anteckningsbok.",
+  /* ── Мой аватар (v=1202) ── */
+  "Мой аватар":
+    "Min avatar",
+  "Что такое «Мой аватар»?":
+    "Vad är ”Min avatar”?",
+  "Твоя фигурка из кубиков. Выбираешь тело и одеваешь её: 84 вещи шкафа бесплатны, вещи из «Коллекций» и от авторов можно купить, а свою вещь можно сделать самому.":
+    "Din figur av kuber. Du väljer en kropp och klär den: garderobens 84 plagg är gratis, plagg från ”Samlarobjekt” och från kreatörer kan köpas, och ett eget plagg kan du göra själv.",
+  "Где открыть «Мой аватар»?":
+    "Var öppnar jag ”Min avatar”?",
+  "Окно «Игры», первая иконка с человечком в ряду вкладок. Откроется окно «Я в виртуальном мире»: слева фигурка, справа шкаф.":
+    "Fönstret ”Spel”, den första ikonen med en liten figur i raden av flikar. ”Jag i den virtuella världen” öppnas: figuren till vänster, garderoben till höger.",
+  "Как одеть аватара?":
+    "Hur klär jag min avatar?",
+  "Выбери раздел шкафа и нажми вещь: она надета. Нажми ещё раз: снята. На одном месте одна вещь. У надетой вещи есть краски и «Свой цвет».":
+    "Välj en avdelning i garderoben och tryck på ett plagg: det är på. Tryck igen: av. En plats har ett plagg. Plagget du har på dig har färger och ”Egen färg”.",
+  "Как поменять тело, кожу, глаза и лицо?":
+    "Hur ändrar jag kropp, hud, ögon och ansikte?",
+  "Раздел «Тело»: мужской или женский персонаж, 11 цветов кожи, 7 цветов глаз, 6 выражений лица и румянец.":
+    "Avdelningen ”Kropp”: manlig eller kvinnlig figur, 11 hudfärger, 7 ögonfärger, 6 ansiktsuttryck och Rouge.",
+  "Что делают кубик и «Начать заново»?":
+    "Vad gör kuben och ”Börja om”?",
+  "Кубик наверху собирает случайный образ из вещей шкафа. «Начать заново» возвращает вид по умолчанию.":
+    "Kuben högst upp sätter ihop en slumpad look ur garderoben. ”Börja om” tar tillbaka standardlooken.",
+  "Сохраняется ли мой аватар?":
+    "Sparas min avatar?",
+  "Да, сам, при каждом изменении. Вид лежит и в браузере, и на сервере, поэтому на телефоне и на компьютере аватар одинаковый.":
+    "Ja, av sig själv, vid varje ändring. Looken ligger i webbläsaren och på servern, så din avatar är densamma på telefon och dator.",
+  "Сколько вещей в шкафу и они бесплатные?":
+    "Hur många plagg finns i garderoben, och är de gratis?",
+  "84 вещи в восьми разделах: волосы, шапки, лицо, верх, низ, обувь, аксессуары и в руках. Все бесплатные и подходят и мужскому, и женскому персонажу.":
+    "84 plagg i åtta avdelningar: hår, mössor, ansikte, överdel, underdel, skor, tillbehör och i händerna. Alla är gratis och passar både den manliga och den kvinnliga figuren.",
+  "Что такое «Коллекции»?":
+    "Vad är ”Samlarobjekt”?",
+  "Раздел перед «От авторов»: 30 линеек по 28 вещей, всего 840 платных. Ранги от «Мелочи» до «Мифической», цены от 0.2 до 10 000 CUBE. Деньги идут площадке.":
+    "En avdelning före ”Från kreatörer”: 30 serier med 28 plagg, 840 betalplagg. Rang från Mini till Mytisk, priser från 0.2 till 10 000 CUBE. Pengarna går till plattformen.",
+  "Как купить вещь для аватара?":
+    "Hur köper jag ett plagg till avataren?",
+  "Нажми вещь, затем «Примерить», чтобы посмотреть бесплатно, или «Купить за N CUBE». Купленная вещь остаётся навсегда, на ней написано «Куплено».":
+    "Tryck på plagget och sedan ”Prova” för att se det gratis, eller ”Köp för N CUBE”. Ett köpt plagg stannar för alltid och visar ”Köpt”.",
+  "Как создать свою вещь?":
+    "Hur gör jag ett eget plagg?",
+  "«От авторов», «Создать вещь». Выбери основу, основной цвет, второй цвет и узор, нарисуй значок 10×10, дай название и цену. «Надеть себе» оставляет её тебе, «Выложить в магазин» показывает всем.":
+    "”Från kreatörer”, ”Skapa plagg”. Välj grund, huvudfärg, andra färg och mönster, rita ett märke på 10×10, ge namn och pris. ”Ta på mig” behåller det åt dig, ”Publicera i butiken” visar det för alla.",
+  "Как поставить цену своей вещи?":
+    "Hur sätter jag pris på mitt plagg?",
+  "При выкладке выбери «Бесплатно» или «За CUBE», от 1 до 100 000. Потом цену меняет кнопка с монетой на карточке во вкладке «Мои».":
+    "Vid publicering väljer du ”Gratis” eller ”För CUBE”, från 1 till 100 000. Senare ändrar myntknappen på kortet under fliken ”Mina” priset.",
+  "Сколько вещей можно выкладывать в сутки?":
+    "Hur många plagg kan jag publicera per dygn?",
+  "Вип 3, Сильвер 10, Голд 20 вещей в сутки. Счёт идёт по суткам UTC и обнуляется в полночь.":
+    "Vip 3, Silver 10, Gold 20 plagg per dygn. Räkningen går per UTC-dygn och nollställs vid midnatt.",
+  "Кому идут деньги за вещи?":
+    "Vem får pengarna för plagg?",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
+    "För plagg från kreatörer hälften var: hälften till kreatören, hälften till plattformen. Likadant dricks och gåvor. För Samlarobjekt går allt till plattformen.",
+  "Что будет, если на вещь пожалуются?":
+    "Vad händer om ett plagg anmäls?",
+  "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
+    "5 anmälningar från olika personer döljer plagget: bara kreatören ser det. Ditt eget plagg kan du radera med papperskorgsknappen.",
 });

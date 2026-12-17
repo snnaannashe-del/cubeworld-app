@@ -657,4 +657,63 @@ CW.словарь('en', {
     "Can I forward a message to my Saved?",
   "Да. В окне «Переслать» первой строкой всегда стоит «Избранное», твой личный блокнот.":
     "Yes. In the Forward window the first row is always Saved, your personal notebook.",
+  /* ── Мой аватар (v=1202) ── */
+  "Мой аватар":
+    "My avatar",
+  "Что такое «Мой аватар»?":
+    "What is “My avatar”?",
+  "Твоя фигурка из кубиков. Выбираешь тело и одеваешь её: 84 вещи шкафа бесплатны, вещи из «Коллекций» и от авторов можно купить, а свою вещь можно сделать самому.":
+    "Your figure made of cubes. You choose a body and dress it: the 84 wardrobe items are free, items from Collectibles and from creators can be bought, and you can make your own item.",
+  "Где открыть «Мой аватар»?":
+    "Where do I open “My avatar”?",
+  "Окно «Игры», первая иконка с человечком в ряду вкладок. Откроется окно «Я в виртуальном мире»: слева фигурка, справа шкаф.":
+    "The Games window, the first icon with a little person in the row of tabs. The window “Me in the virtual world” opens: the figure on the left, the wardrobe on the right.",
+  "Как одеть аватара?":
+    "How do I dress my avatar?",
+  "Выбери раздел шкафа и нажми вещь: она надета. Нажми ещё раз: снята. На одном месте одна вещь. У надетой вещи есть краски и «Свой цвет».":
+    "Pick a wardrobe section and tap an item: it is on. Tap it again: it is off. One place holds one item. A worn item has paints and Custom color.",
+  "Как поменять тело, кожу, глаза и лицо?":
+    "How do I change the body, skin, eyes and face?",
+  "Раздел «Тело»: мужской или женский персонаж, 11 цветов кожи, 7 цветов глаз, 6 выражений лица и румянец.":
+    "The Body section: a male or female character, 11 skin colors, 7 eye colors, 6 facial expressions and Blush.",
+  "Что делают кубик и «Начать заново»?":
+    "What do the cube and Start over do?",
+  "Кубик наверху собирает случайный образ из вещей шкафа. «Начать заново» возвращает вид по умолчанию.":
+    "The cube at the top builds a random look from the wardrobe items. Start over brings back the default look.",
+  "Сохраняется ли мой аватар?":
+    "Is my avatar saved?",
+  "Да, сам, при каждом изменении. Вид лежит и в браузере, и на сервере, поэтому на телефоне и на компьютере аватар одинаковый.":
+    "Yes, by itself, on every change. The look is kept both in the browser and on the server, so your avatar is the same on your phone and your computer.",
+  "Сколько вещей в шкафу и они бесплатные?":
+    "How many items are in the wardrobe, and are they free?",
+  "84 вещи в восьми разделах: волосы, шапки, лицо, верх, низ, обувь, аксессуары и в руках. Все бесплатные и подходят и мужскому, и женскому персонажу.":
+    "84 items in eight sections: hair, hats, face, top, bottom, shoes, accessories and in hands. All are free and fit both the male and the female character.",
+  "Что такое «Коллекции»?":
+    "What are Collectibles?",
+  "Раздел перед «От авторов»: 30 линеек по 28 вещей, всего 840 платных. Ранги от «Мелочи» до «Мифической», цены от 0.2 до 10 000 CUBE. Деньги идут площадке.":
+    "A section before From creators: 30 lines of 28 items, 840 paid items in all. Ranks from Mini to Mythic, prices from 0.2 to 10,000 CUBE. The money goes to the platform.",
+  "Как купить вещь для аватара?":
+    "How do I buy an avatar item?",
+  "Нажми вещь, затем «Примерить», чтобы посмотреть бесплатно, или «Купить за N CUBE». Купленная вещь остаётся навсегда, на ней написано «Куплено».":
+    "Tap the item, then Try on to see it for free, or Buy for N CUBE. A bought item stays forever and says Bought.",
+  "Как создать свою вещь?":
+    "How do I create my own item?",
+  "«От авторов», «Создать вещь». Выбери основу, основной цвет, второй цвет и узор, нарисуй значок 10×10, дай название и цену. «Надеть себе» оставляет её тебе, «Выложить в магазин» показывает всем.":
+    "From creators, Create an item. Choose a base, main color, second color and pattern, draw a 10×10 badge, give it a name and a price. Wear it myself keeps it to you; Publish to the shop shows it to everyone.",
+  "Как поставить цену своей вещи?":
+    "How do I set a price for my item?",
+  "При выкладке выбери «Бесплатно» или «За CUBE», от 1 до 100 000. Потом цену меняет кнопка с монетой на карточке во вкладке «Мои».":
+    "When publishing, choose Free or For CUBE, from 1 to 100,000. Later the coin button on the card in the Mine tab changes the price.",
+  "Сколько вещей можно выкладывать в сутки?":
+    "How many items can I publish a day?",
+  "Вип 3, Сильвер 10, Голд 20 вещей в сутки. Счёт идёт по суткам UTC и обнуляется в полночь.":
+    "Vip 3, Silver 10, Gold 20 items a day. The count runs by UTC days and resets at midnight.",
+  "Кому идут деньги за вещи?":
+    "Who gets the money for items?",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
+    "For items from creators, half and half: half to the creator, half to the platform. Same for tips and gifts for items. For Collectibles everything goes to the platform.",
+  "Что будет, если на вещь пожалуются?":
+    "What happens if an item is reported?",
+  "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
+    "5 reports from different people hide the item: only the creator sees it. You can delete your own item with the bin button.",
 });
