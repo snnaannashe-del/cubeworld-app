@@ -4690,7 +4690,7 @@ CW.словарь('hu', {
   "Карта не загрузилась": "A térkép nem töltődött be",
   "Пройдено {н} из {всего}": "{н}/{всего} teljesítve",
   "личный уровень {н}": "saját szint: {н}",
-  "Добро пожаловать в CubeWorld! Это твоя карта: пройди все уровни, узнай вселенную и стань Хозяином CubeWorld.": "Üdv a CubeWorldben! Ez a térképed: teljesítsd az összes szintet, ismerd meg az univerzumot, és légy a CubeWorld ura.",
+  "Добро пожаловать в CubeWorld! Это твоя карта: пройди все уровни, узнай вселенную и стань Духом и Разумом в теле человека во вселенной CubeWorldSpace.": "Üdv a CubeWorldben! Ez a térképed: teljesítsd az összes szintet, ismerd meg az univerzumot, és légy a Szellem és az Értelem egy emberi testben a CubeWorldSpace univerzumban.",
   "Каждый уровень даёт 40 XP. Что уже умеешь — засчитается само, а знакомое можно пропустить.": "Minden szint 40 XP-t ad. Amit már tudsz, magától beszámít, az ismerőst pedig átugorhatod.",
   "Зона {н}": "{н}. zóna",
   "Уровень {н}": "{н}. szint",

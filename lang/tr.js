@@ -4690,7 +4690,7 @@ CW.словарь('tr', {
   "Карта не загрузилась": "Harita yüklenmedi",
   "Пройдено {н} из {всего}": "{всего} seviyeden {н} tamam",
   "личный уровень {н}": "kişisel seviye {н}",
-  "Добро пожаловать в CubeWorld! Это твоя карта: пройди все уровни, узнай вселенную и стань Хозяином CubeWorld.": "CubeWorld’e hoş geldin! Bu senin haritan: tüm seviyeleri geç, evreni tanı ve CubeWorld’ün efendisi ol.",
+  "Добро пожаловать в CubeWorld! Это твоя карта: пройди все уровни, узнай вселенную и стань Духом и Разумом в теле человека во вселенной CubeWorldSpace.": "CubeWorld’e hoş geldin! Bu senin haritan: tüm seviyeleri geç, evreni tanı ve CubeWorldSpace evreninde insan bedenindeki Ruh ve Akıl ol.",
   "Каждый уровень даёт 40 XP. Что уже умеешь — засчитается само, а знакомое можно пропустить.": "Her seviye 40 XP verir. Zaten bildiklerin kendiliğinden sayılır, tanıdıklarını atlayabilirsin.",
   "Зона {н}": "{н}. bölge",
   "Уровень {н}": "{н}. seviye",

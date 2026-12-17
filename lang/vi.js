@@ -4690,7 +4690,7 @@ CW.словарь('vi', {
   "Карта не загрузилась": "Bản đồ không tải được",
   "Пройдено {н} из {всего}": "Đã qua {н}/{всего}",
   "личный уровень {н}": "cấp cá nhân {н}",
-  "Добро пожаловать в CubeWorld! Это твоя карта: пройди все уровни, узнай вселенную и стань Хозяином CubeWorld.": "Chào mừng đến CubeWorld! Đây là bản đồ của bạn: vượt qua mọi cấp, khám phá vũ trụ và trở thành Chủ nhân CubeWorld.",
+  "Добро пожаловать в CubeWorld! Это твоя карта: пройди все уровни, узнай вселенную и стань Духом и Разумом в теле человека во вселенной CubeWorldSpace.": "Chào mừng đến với CubeWorld! Đây là bản đồ của bạn: vượt qua mọi cấp độ, khám phá vũ trụ và trở thành Linh hồn và Trí tuệ trong thân xác con người ở vũ trụ CubeWorldSpace.",
   "Каждый уровень даёт 40 XP. Что уже умеешь — засчитается само, а знакомое можно пропустить.": "Mỗi cấp cho 40 XP. Những gì bạn đã biết sẽ tự được tính, và điều quen thuộc có thể bỏ qua.",
   "Зона {н}": "Vùng {н}",
   "Уровень {н}": "Cấp {н}",
