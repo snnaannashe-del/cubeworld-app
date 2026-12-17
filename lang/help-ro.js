@@ -826,4 +826,7 @@ CW.словарь('ro', {
     "Cum îmi pun avatarul în „Dansuri cu cuburi”?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "„Dansuri cu cuburi” → „Personaj” → prima pătrățică „Avatarul meu”. Stă în mijlocul lumii în locul ursului panda, cu cuburile zburând în jur. Mângâie, gâdilă, lovește, gesturi, acțiunile tale și vocea merg, se vede în 2D, 3D și în transmisiune.",
+  /* v=1219 · чаевые автору теперь тоже 50/50 */
+  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
+    "Trimite CUBE autorului: jumătate autorului, jumătate platformei, ca toți banii de la oameni. Suma 1, 5, 10, 25 sau proprie.",
 });

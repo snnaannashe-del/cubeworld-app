@@ -826,4 +826,7 @@ CW.словарь('vi', {
     "Đưa avatar của tôi vào «Nhảy cùng khối» thế nào?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "«Nhảy cùng khối» → «Nhân vật» → ô đầu tiên «Avatar của tôi». Nó đứng giữa thế giới thay cho gấu trúc, các khối bay quanh. Vuốt ve, cù, đánh, cử chỉ, hành động riêng và giọng nói đều hoạt động, hiện trong 2D, 3D và khi phát trực tiếp.",
+  /* v=1219 · чаевые автору теперь тоже 50/50 */
+  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
+    "Gửi CUBE cho tác giả: một nửa cho tác giả, một nửa cho nền tảng, như mọi khoản tiền từ mọi người. Số tiền 1, 5, 10, 25 hoặc tự nhập.",
 });

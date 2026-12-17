@@ -826,4 +826,7 @@ CW.словарь('tr', {
     "Avatarımı “Küplerle dans”a nasıl koyarım?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "“Küplerle dans” → “Karakter” → ilk kutu “Avatarım”. Pandanın yerine dünyanın ortasında durur, küpler etrafında uçar. Sevme, gıdıklama, vurma, el hareketleri, kendi eylemlerin ve ses çalışır; 2B, 3B ve yayında görünür.",
+  /* v=1219 · чаевые автору теперь тоже 50/50 */
+  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
+    "Yazara CUBE gönderir: insanlardan gelen tüm paralar gibi yarısı yazara, yarısı platforma. Tutar 1, 5, 10, 25 veya kendi tutarın.",
 });

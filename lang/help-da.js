@@ -826,4 +826,7 @@ CW.словарь('da', {
     "Hvordan sætter jeg min avatar i »Dans med terninger«?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "»Dans med terninger« → »Figur« → første felt »Min avatar«. Den står midt i verden i stedet for pandaen, med terningerne omkring. Ae, kilde, slå, håndbevægelser, egne handlinger og stemme virker, og den ses i 2D, 3D og i udsendelser.",
+  /* v=1219 · чаевые автору теперь тоже 50/50 */
+  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
+    "Sender CUBE til forfatteren: halvdelen til forfatteren, halvdelen til platformen, som med alle penge fra folk. Beløb 1, 5, 10, 25 eller dit eget.",
 });

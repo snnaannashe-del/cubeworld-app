@@ -826,4 +826,7 @@ CW.словарь('pt', {
     "Como ponho o meu avatar em «Danças com os cubos»?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "«Danças com os cubos» → «Personagem» → primeiro bloco «Meu avatar». Fica no meio do mundo em vez do panda, com os cubos a voar à volta. Festas, cócegas, bater, gestos, as tuas ações e a voz funcionam, e vê-se em 2D, 3D e no direto.",
+  /* v=1219 · чаевые автору теперь тоже 50/50 */
+  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
+    "Envia CUBE ao autor: metade ao autor, metade à plataforma, como todo o dinheiro das pessoas. Valor 1, 5, 10, 25 ou o teu.",
 });
