@@ -4798,4 +4798,5 @@ CW.словарь('nl', {
   "На щёки": "Op de wangen",
   "Питомец": "Huisdier",
   "Пока ты без ключа, вид хранится в этом браузере. Получишь ключ — он перейдёт в аккаунт.": "Zolang je geen sleutel hebt, wordt je look in deze browser bewaard. Zodra je een sleutel hebt, gaat hij naar je account.",
+  "Меню": "Menu",
 });

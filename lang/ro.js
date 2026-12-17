@@ -4798,4 +4798,5 @@ CW.словарь('ro', {
   "На щёки": "Pe obraji",
   "Питомец": "Animăluț",
   "Пока ты без ключа, вид хранится в этом браузере. Получишь ключ — он перейдёт в аккаунт.": "Până primești o cheie, aspectul se păstrează în acest browser. Când primești cheia, trece în contul tău.",
+  "Меню": "Meniu",
 });

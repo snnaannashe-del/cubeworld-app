@@ -4798,4 +4798,5 @@ CW.словарь('nb', {
   "На щёки": "På kinnene",
   "Питомец": "Kjæledyr",
   "Пока ты без ключа, вид хранится в этом браузере. Получишь ключ — он перейдёт в аккаунт.": "Til du får en nøkkel, lagres utseendet ditt i denne nettleseren. Når du får en nøkkel, flyttes det til kontoen din.",
+  "Меню": "Meny",
 });

@@ -4807,4 +4807,5 @@ CW.словарь('de', {
   "На щёки": "Auf die Wangen",
   "Питомец": "Haustier",
   "Пока ты без ключа, вид хранится в этом браузере. Получишь ключ — он перейдёт в аккаунт.": "Solange du keinen Schlüssel hast, wird dein Look in diesem Browser gespeichert. Sobald du einen Schlüssel hast, wandert er in dein Konto.",
+  "Меню": "Menü",
 });

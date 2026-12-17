@@ -4913,4 +4913,5 @@ CW.словарь('en', {
   "На щёки": "On cheeks",
   "Питомец": "Pet",
   "Пока ты без ключа, вид хранится в этом браузере. Получишь ключ — он перейдёт в аккаунт.": "Until you get a key, your look is saved in this browser. Once you get a key, it moves to your account.",
+  "Меню": "Menu",
 });

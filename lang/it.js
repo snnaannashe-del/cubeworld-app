@@ -4798,4 +4798,5 @@ CW.словарь('it', {
   "На щёки": "Sulle guance",
   "Питомец": "Animale",
   "Пока ты без ключа, вид хранится в этом браузере. Получишь ключ — он перейдёт в аккаунт.": "Finché non hai una chiave, il look resta in questo browser. Appena hai una chiave passa al tuo account.",
+  "Меню": "Menu",
 });

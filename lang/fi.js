@@ -4798,4 +4798,5 @@ CW.словарь('fi', {
   "На щёки": "Poskille",
   "Питомец": "Lemmikki",
   "Пока ты без ключа, вид хранится в этом браузере. Получишь ключ — он перейдёт в аккаунт.": "Kunnes saat avaimen, ulkonäkösi tallentuu tähän selaimeen. Kun saat avaimen, se siirtyy tilillesi.",
+  "Меню": "Valikko",
 });
