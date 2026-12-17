@@ -4801,4 +4801,6 @@ CW.словарь('fi', {
   "Меню": "Valikko",
   "на полке": "hyllyssä",
   "Запись уйдёт в назначенное время, если CubeWorld открыт хотя бы в одной вкладке. Закрыт: уйдёт при первом открытии после срока. Отправки с выключенным устройством сервер пока не умеет.": "Julkaisu lähtee asetettuna aikana, jos CubeWorld on auki vähintään yhdessä välilehdessä. Jos se on kiinni, julkaisu lähtee, kun avaat sen ajan jälkeen ensimmäisen kerran. Palvelin ei vielä osaa lähettää laitteen ollessa pois päältä.",
+  /* v=1234 · карта миссий: уровень 1 — сначала бесплатный ключ */
+  "Первый шаг — бесплатный ключ: без почты и телефона. На титульной странице в карточке VIP нажми «Получить бесплатно» и сохрани ключ. Потом нажми кнопку входа и вставь его. Вошёл — уровень пройден.": "Ensimmäinen askel: ilmainen avain ilman sähköpostia ja puhelinta. Napauta etusivun VIP-kortissa ”Hae ilmainen avain” ja tallenna avain. Napauta sitten kirjautumispainiketta ja liitä avain. Kun pääset sisään, taso on läpäisty.",
 });

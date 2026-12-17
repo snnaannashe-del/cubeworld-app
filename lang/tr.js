@@ -4801,4 +4801,6 @@ CW.словарь('tr', {
   "Меню": "Menü",
   "на полке": "rafta",
   "Запись уйдёт в назначенное время, если CubeWorld открыт хотя бы в одной вкладке. Закрыт: уйдёт при первом открытии после срока. Отправки с выключенным устройством сервер пока не умеет.": "Gönderi, CubeWorld en az bir sekmede açıksa belirlenen saatte çıkar. Kapalıysa, o saatten sonraki ilk açılışta çıkar. Cihaz kapalıyken göndermeyi sunucu henüz bilmiyor.",
+  /* v=1234 · карта миссий: уровень 1 — сначала бесплатный ключ */
+  "Первый шаг — бесплатный ключ: без почты и телефона. На титульной странице в карточке VIP нажми «Получить бесплатно» и сохрани ключ. Потом нажми кнопку входа и вставь его. Вошёл — уровень пройден.": "İlk adım: e-posta ve telefon gerektirmeyen ücretsiz bir anahtar. Ana sayfada VIP kartındaki “Ücretsiz al”a dokun ve anahtarını kaydet. Sonra giriş düğmesine dokun ve anahtarı yapıştır. Girdiğinde seviye tamamlanır.",
 });

@@ -4801,4 +4801,6 @@ CW.словарь('ro', {
   "Меню": "Meniu",
   "на полке": "pe raft",
   "Запись уйдёт в назначенное время, если CubeWorld открыт хотя бы в одной вкладке. Закрыт: уйдёт при первом открытии после срока. Отправки с выключенным устройством сервер пока не умеет.": "Postarea pleacă la ora stabilită dacă CubeWorld e deschis în cel puțin o filă. Dacă e închis, pleacă la prima deschidere după acea oră. Serverul încă nu poate trimite cu dispozitivul oprit.",
+  /* v=1234 · карта миссий: уровень 1 — сначала бесплатный ключ */
+  "Первый шаг — бесплатный ключ: без почты и телефона. На титульной странице в карточке VIP нажми «Получить бесплатно» и сохрани ключ. Потом нажми кнопку входа и вставь его. Вошёл — уровень пройден.": "Primul pas: o cheie gratuită, fără e-mail sau telefon. Pe pagina principală, atinge „Cheie gratuită” pe cardul VIP și salvează-ți cheia. Apoi atinge butonul de intrare și lipește-o. Odată intrat, nivelul e trecut.",
 });

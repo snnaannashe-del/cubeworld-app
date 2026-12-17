@@ -4801,4 +4801,6 @@ CW.словарь('cs', {
   "Меню": "Menu",
   "на полке": "v polici",
   "Запись уйдёт в назначенное время, если CubeWorld открыт хотя бы в одной вкладке. Закрыт: уйдёт при первом открытии после срока. Отправки с выключенным устройством сервер пока не умеет.": "Příspěvek odejde v nastavený čas, pokud je CubeWorld otevřený aspoň v jedné kartě. Když je zavřený, odejde při prvním otevření po tomto čase. Odesílat při vypnutém zařízení server zatím neumí.",
+  /* v=1234 · карта миссий: уровень 1 — сначала бесплатный ключ */
+  "Первый шаг — бесплатный ключ: без почты и телефона. На титульной странице в карточке VIP нажми «Получить бесплатно» и сохрани ключ. Потом нажми кнопку входа и вставь его. Вошёл — уровень пройден.": "První krok: klíč zdarma, bez e-mailu a telefonu. Na úvodní stránce na kartě VIP klepni na „Získat klíč zdarma“ a klíč si ulož. Pak klepni na tlačítko přihlášení a vlož ho. Jakmile jsi uvnitř, úroveň je splněná.",
 });
