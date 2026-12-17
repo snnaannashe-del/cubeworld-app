@@ -4709,8 +4709,6 @@ CW.словарь('id', {
   "Это ты в цифровой вселенной. Выбери мужского или женского аватара и сразу одень его в бесплатные вещи. Не хочешь сейчас — пропусти.": "Ini kamu di semesta digital. Pilih avatar pria atau wanita dan langsung dandani dengan barang gratis. Nanti saja? Lewati.",
   "Твой дух-куб": "Kubus rohmu",
   "Твой аватар живёт внутри куба и летает по вселенной. Ползунками выбери цвет и прозрачность куба, а нажми на куб — откроется меню.": "Avatarmu tinggal di dalam kubus dan terbang di semesta. Pilih warna dan transparansi kubus dengan penggeser, lalu ketuk kubus untuk membuka menu.",
-  "Портфолио: покажи лицо": "Portofolio: tunjukkan wajahmu",
-  "А это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали.": "Dan ini kamu sebagai manusia. Pasang foto atau video di profil agar orang mengenalimu.",
   "Одеть аватара": "Dandani avatar",
   "Цвет и прозрачность": "Warna dan transparansi",
   "Спрятать духа": "Sembunyikan roh",
@@ -4720,4 +4718,8 @@ CW.словарь('id', {
   "Просто свет": "Cahaya saja",
   "Дух спрятан. Вернуть можно из карты миссий.": "Roh disembunyikan. Kamu bisa memunculkannya lagi dari peta misi.",
   "Пропустить": "Lewati",
+  /* v=1204 · портфолио: лицо или аноним */
+  "Портфолио: лицо или аноним": "Portofolio: wajah atau anonim",
+  "А это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или останься анонимным: это твой выбор, уровень засчитается в обоих случаях.": "Dan ini kamu sebagai manusia. Pasang foto atau video di profil agar orang mengenalimu, atau tetap anonim: pilihanmu, level tetap dihitung.",
+  "Остаться анонимным": "Tetap anonim",
 });

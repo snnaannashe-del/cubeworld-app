@@ -4712,8 +4712,6 @@ CW.словарь('es', {
   "Это ты в цифровой вселенной. Выбери мужского или женского аватара и сразу одень его в бесплатные вещи. Не хочешь сейчас — пропусти.": "Este eres tú en el universo digital. Elige un avatar masculino o femenino y vístelo ya con ropa gratis. ¿Ahora no? Sáltalo.",
   "Твой дух-куб": "Tu cubo espíritu",
   "Твой аватар живёт внутри куба и летает по вселенной. Ползунками выбери цвет и прозрачность куба, а нажми на куб — откроется меню.": "Tu avatar vive dentro de un cubo y vuela por el universo. Con los controles elige el color y la transparencia del cubo; toca el cubo para abrir el menú.",
-  "Портфолио: покажи лицо": "Portafolio: muestra tu cara",
-  "А это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали.": "Y este eres tú como persona. Pon una foto o un video en tu perfil para que te reconozcan.",
   "Одеть аватара": "Vestir al avatar",
   "Цвет и прозрачность": "Color y transparencia",
   "Спрятать духа": "Ocultar espíritu",
@@ -4723,4 +4721,8 @@ CW.словарь('es', {
   "Просто свет": "Solo luz",
   "Дух спрятан. Вернуть можно из карты миссий.": "Espíritu oculto. Puedes recuperarlo desde el mapa de misiones.",
   "Пропустить": "Saltar",
+  /* v=1204 · портфолио: лицо или аноним */
+  "Портфолио: лицо или аноним": "Portafolio: cara o anónimo",
+  "А это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или останься анонимным: это твой выбор, уровень засчитается в обоих случаях.": "Y este eres tú como persona. Pon una foto o un video en tu perfil para que te reconozcan, o quédate anónimo: tú eliges, el nivel cuenta en ambos casos.",
+  "Остаться анонимным": "Seguir anónimo",
 });

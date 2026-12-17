@@ -4709,8 +4709,6 @@ CW.словарь('da', {
   "Это ты в цифровой вселенной. Выбери мужского или женского аватара и сразу одень его в бесплатные вещи. Не хочешь сейчас — пропусти.": "Det her er dig i det digitale univers. Vælg en mandlig eller kvindelig avatar og klæd den på i gratis ting med det samme. Ikke nu? Spring over.",
   "Твой дух-куб": "Din åndeterning",
   "Твой аватар живёт внутри куба и летает по вселенной. Ползунками выбери цвет и прозрачность куба, а нажми на куб — откроется меню.": "Din avatar bor i en terning og flyver gennem universet. Vælg terningens farve og gennemsigtighed med skyderne, og tryk på terningen for at åbne menuen.",
-  "Портфолио: покажи лицо": "Portfolio: vis dit ansigt",
-  "А это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали.": "Og det her er dig som menneske. Sæt et foto eller en video på profilen, så folk kan genkende dig.",
   "Одеть аватара": "Klæd avataren på",
   "Цвет и прозрачность": "Farve og gennemsigtighed",
   "Спрятать духа": "Skjul ånden",
@@ -4720,4 +4718,8 @@ CW.словарь('da', {
   "Просто свет": "Bare lys",
   "Дух спрятан. Вернуть можно из карты миссий.": "Ånden er skjult. Du kan hente den tilbage fra missionskortet.",
   "Пропустить": "Spring over",
+  /* v=1204 · портфолио: лицо или аноним */
+  "Портфолио: лицо или аноним": "Portfolio: ansigt eller anonym",
+  "А это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или останься анонимным: это твой выбор, уровень засчитается в обоих случаях.": "Og det her er dig som menneske. Sæt et foto eller en video på profilen, så folk genkender dig, eller forbliv anonym: det er dit valg, niveauet tæller i begge tilfælde.",
+  "Остаться анонимным": "Forbliv anonym",
 });

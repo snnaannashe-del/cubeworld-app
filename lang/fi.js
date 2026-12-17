@@ -4709,8 +4709,6 @@ CW.словарь('fi', {
   "Это ты в цифровой вселенной. Выбери мужского или женского аватара и сразу одень его в бесплатные вещи. Не хочешь сейчас — пропусти.": "Tämä olet sinä digitaalisessa universumissa. Valitse mies- tai naisavatar ja pue se heti ilmaisiin vaatteisiin. Ei nyt? Ohita.",
   "Твой дух-куб": "Henkikuutiosi",
   "Твой аватар живёт внутри куба и летает по вселенной. Ползунками выбери цвет и прозрачность куба, а нажми на куб — откроется меню.": "Avatarisi asuu kuution sisällä ja lentää universumissa. Valitse liukusäätimillä kuution väri ja läpinäkyvyys, ja napauta kuutiota avataksesi valikon.",
-  "Портфолио: покажи лицо": "Portfolio: näytä kasvosi",
-  "А это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали.": "Ja tämä olet sinä ihmisenä. Lisää profiiliin kuva tai video, jotta sinut tunnistetaan.",
   "Одеть аватара": "Pue avatar",
   "Цвет и прозрачность": "Väri ja läpinäkyvyys",
   "Спрятать духа": "Piilota henki",
@@ -4720,4 +4718,8 @@ CW.словарь('fi', {
   "Просто свет": "Pelkkä valo",
   "Дух спрятан. Вернуть можно из карты миссий.": "Henki piilotettu. Saat sen takaisin tehtäväkartalta.",
   "Пропустить": "Ohita",
+  /* v=1204 · портфолио: лицо или аноним */
+  "Портфолио: лицо или аноним": "Portfolio: kasvot tai anonyymi",
+  "А это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или останься анонимным: это твой выбор, уровень засчитается в обоих случаях.": "Ja tämä olet sinä ihmisenä. Lisää profiiliin kuva tai video, jotta sinut tunnistetaan, tai pysy anonyymina: valinta on sinun, taso lasketaan kummassakin tapauksessa.",
+  "Остаться анонимным": "Pysy anonyymina",
 });

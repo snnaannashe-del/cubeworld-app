@@ -4709,8 +4709,6 @@ CW.словарь('pl', {
   "Это ты в цифровой вселенной. Выбери мужского или женского аватара и сразу одень его в бесплатные вещи. Не хочешь сейчас — пропусти.": "To ty w cyfrowym wszechświecie. Wybierz awatara męskiego lub żeńskiego i od razu ubierz go w darmowe rzeczy. Nie teraz? Pomiń.",
   "Твой дух-куб": "Twój duch-sześcian",
   "Твой аватар живёт внутри куба и летает по вселенной. Ползунками выбери цвет и прозрачность куба, а нажми на куб — откроется меню.": "Twój awatar mieszka w sześcianie i lata po wszechświecie. Suwakami wybierz kolor i przezroczystość sześcianu, a dotknij go, aby otworzyć menu.",
-  "Портфолио: покажи лицо": "Portfolio: pokaż twarz",
-  "А это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали.": "A to ty jako człowiek. Dodaj zdjęcie lub wideo do profilu, żeby cię rozpoznawano.",
   "Одеть аватара": "Ubierz awatara",
   "Цвет и прозрачность": "Kolor i przezroczystość",
   "Спрятать духа": "Ukryj ducha",
@@ -4720,4 +4718,8 @@ CW.словарь('pl', {
   "Просто свет": "Tylko światło",
   "Дух спрятан. Вернуть можно из карты миссий.": "Duch ukryty. Przywrócisz go z mapy misji.",
   "Пропустить": "Pomiń",
+  /* v=1204 · портфолио: лицо или аноним */
+  "Портфолио: лицо или аноним": "Portfolio: twarz albo anonim",
+  "А это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или останься анонимным: это твой выбор, уровень засчитается в обоих случаях.": "A to ty jako człowiek. Dodaj zdjęcie lub wideo do profilu, żeby cię rozpoznawano, albo zostań anonimowy: to twój wybór, poziom zalicza się w obu przypadkach.",
+  "Остаться анонимным": "Zostań anonimowy",
 });
