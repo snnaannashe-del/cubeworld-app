@@ -4737,4 +4737,13 @@ CW.словарь('de', {
   /* v=1206 · дух на всех страницах */
   "Духа можно перетащить пальцем или мышью в любое место": "Zieh deinen Geist mit Finger oder Maus an jede Stelle",
   "Сначала получи ключ": "Hol dir zuerst deinen Schlüssel",
+  /* v=1207 · 20 форм духа */
+  "Тетраэдр": "Tetraeder",
+  "Шестигранник": "Sechseck",
+  "Восьмигранник": "Achteck",
+  "Веретено": "Spindel",
+  "Башня": "Turm",
+  "Атом": "Atom",
+  "Планета": "Planet",
+  "Самоцвет": "Edelstein",
 });
