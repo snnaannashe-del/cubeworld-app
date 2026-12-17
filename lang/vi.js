@@ -4722,4 +4722,7 @@ CW.словарь('vi', {
   "Портфолио: лицо или аноним": "Hồ sơ: lộ mặt hoặc ẩn danh",
   "А это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или останься анонимным: это твой выбор, уровень засчитается в обоих случаях.": "Còn đây là bạn với tư cách một con người. Thêm ảnh hoặc video vào hồ sơ để mọi người nhận ra bạn, hoặc giữ ẩn danh: tùy bạn chọn, cấp độ vẫn được tính.",
   "Остаться анонимным": "Giữ ẩn danh",
+  /* v=1205 · карта миссий: Kvarc */
+  "Тренажёр Kvarc": "Trình luyện Kvarc",
+  "Симулятор криптобиржи в «Заработать». Открой Kvarc и пройди обучение: дальше он ведёт сам.": "Trình mô phỏng sàn crypto trong «Kiếm tiền». Mở Kvarc và hoàn thành phần hướng dẫn: từ đó nó tự dẫn bạn.",
 });

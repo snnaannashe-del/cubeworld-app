@@ -15,7 +15,7 @@
 
    ── Как выглядит ───────────────────────────────────────────────────
    Сверху — твой дух (куб, который вертится) и звание. Ниже — путь через
-   космос: 21 зона по пять планет-уровней, 105 уровней — от ключа на
+   космос: 21 зона, 106 планет-уровней — от ключа на
    титулке до «Хозяина CubeWorld». Пройденные — золотые с галочкой,
    текущий — светится, и над ним висит дух; пропущенные — серые.
    Замков нет: любой уровень можно начать сразу. Открыв карту, дух перелетает с прошлого уровня на текущий.
@@ -180,7 +180,14 @@ CW.модаль('missions', function (данные) {
       var прош = function (у) { return у.готов || у.мимо; };
       var пройден = прош(а.у) && (прош(б.у) || б.у === (Р.уровни[Р.текущий] || {}));
       л.setAttribute('class', пройден ? 'пройден' : 'впереди');
-      if (пройден) л.style.stroke = б.цвет;
+      if (пройден) {
+        л.style.stroke = б.цвет;
+        /* Свечение — широкая полупрозрачная линия под основной, а не
+           фильтр тени: фильтр на длинной картинке тормозил прокрутку. */
+        var с = л.cloneNode();
+        с.setAttribute('class', 'свет');
+        svg.appendChild(с);
+      }
       svg.appendChild(л);
     }
     путь.insertBefore(svg, путь.firstChild);
@@ -188,13 +195,11 @@ CW.модаль('missions', function (данные) {
     /* Звёзды — один раз, фоном пути. */
     var небо = document.createElement('div');
     небо.className = 'мс-звёзды';
-    var звёзды = [];
-    for (var к = 0; к < 70; к++) {
-      var r = (Math.random() * 1.6 + 0.6).toFixed(1);
-      звёзды.push('radial-gradient(' + r + 'px ' + r + 'px at ' + (Math.random() * 100).toFixed(1) + '% '
-                  + (Math.random() * 100).toFixed(1) + '%, rgba(255,255,255,' + (Math.random() * 0.6 + 0.25).toFixed(2) + '), transparent)');
-    }
-    небо.style.backgroundImage = звёзды.join(',');
+    /* v=1205 · Анна: «на компе слайдер висит, не крутит, потом дёргается».
+       Звёзды были 70 градиентами на всю высоту пути (больше 10 000 точек),
+       и браузер перерисовывал их при каждой прокрутке. Теперь — одна
+       маленькая картинка, нарисованная один раз и повторённая плиткой. */
+    небо.style.backgroundImage = 'url("' + плиткаЗвёзд() + '")';
     путь.insertBefore(небо, путь.firstChild);
 
     /* Дух над текущим уровнем (или над последним, если пройдено всё). */
@@ -236,6 +241,22 @@ CW.модаль('missions', function (данные) {
      Что сделать и одна главная кнопка. Под ней — «Пропустить, уже
      знаю»: Анна: «ты можешь проходить, а можешь пользоваться, если уже
      знаешь». Пропуск двигает путь дальше, но опыта за него нет. */
+  var плиткаГотова = '';
+  function плиткаЗвёзд() {
+    if (плиткаГотова) return плиткаГотова;
+    var х = document.createElement('canvas');
+    х.width = 360; х.height = 480;
+    var к = х.getContext('2d');
+    for (var и = 0; и < 26; и++) {
+      к.fillStyle = 'rgba(255,255,255,' + (Math.random() * 0.6 + 0.25).toFixed(2) + ')';
+      к.beginPath();
+      к.arc(Math.random() * 360, Math.random() * 480, Math.random() * 0.9 + 0.4, 0, Math.PI * 2);
+      к.fill();
+    }
+    плиткаГотова = х.toDataURL('image/png');
+    return плиткаГотова;
+  }
+
   function карточка(и) {
     var к = М.тело.querySelector('.мс-карточка');
     if (!к) return;
@@ -364,7 +385,7 @@ CW.модаль('missions', function (данные) {
     с.id = 'мс-стили';
     с.textContent = [
       '.мс{padding:0!important;background:radial-gradient(120% 60% at 50% 0%,#1c1f4a 0%,#0b0d22 55%,#05060f 100%);color:#e8ecff;}',
-      '.мс-верх{display:flex;align-items:center;gap:14px;padding:16px 16px 12px;position:sticky;top:0;z-index:5;background:linear-gradient(#141737f2,#141737d9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06);}',
+      '.мс-верх{display:flex;align-items:center;gap:14px;padding:16px 16px 12px;position:sticky;top:0;z-index:5;background:#141737;border-bottom:1px solid rgba(255,255,255,.06);}',
       '.мс-дух-место{cursor:pointer;flex:0 0 auto;padding:6px;}',
       '.мс-кто{flex:1;min-width:0;}',
       '.мс-звание{font-weight:800;font-size:17px;background:linear-gradient(90deg,#fde68a,#f59e0b,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent;}',
@@ -372,12 +393,13 @@ CW.модаль('missions', function (данные) {
       '.мс-полоса{height:7px;border-radius:7px;background:rgba(255,255,255,.1);overflow:hidden;}',
       '.мс-полоса i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#22d3ee,#a78bfa,#f59e0b);transition:width .8s;}',
       '.мс-привет{margin:12px 16px 0;padding:12px 14px;border-radius:14px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);font-size:14px;line-height:1.4;}',
-      '.мс-путь{position:relative;margin:0 6px;}',
-      '.мс-звёзды{position:absolute;inset:0;pointer-events:none;opacity:.9;}',
+      '.мс-путь{position:relative;margin:0 6px;contain:layout paint;}',
+      '.мс-звёзды{position:absolute;inset:0;pointer-events:none;opacity:.9;background-repeat:repeat;background-size:360px 480px;}',
       '.мс-линия{position:absolute;left:0;top:0;pointer-events:none;}',
       '.мс-линия path{fill:none;stroke-width:5;stroke-linecap:round;}',
       '.мс-линия path.впереди{stroke:rgba(255,255,255,.18);stroke-dasharray:2 11;}',
-      '.мс-линия path.пройден{filter:drop-shadow(0 0 6px currentColor);opacity:.9;}',
+      '.мс-линия path.пройден{opacity:.9;}',
+      '.мс-линия path.свет{stroke-width:13;opacity:.22;}',
       '.мс-зона{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--цвет);background:rgba(10,12,30,.85);border:1px solid var(--цвет);box-shadow:0 0 18px -6px var(--цвет);z-index:2;}',
       '.мс-зона .зн{display:flex;}',
       '.мс-планета{position:absolute;transform:translate(-50%,-50%);width:64px;height:64px;padding:0;border:0;background:none;color:#fff;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent;}',
@@ -387,14 +409,15 @@ CW.модаль('missions', function (данные) {
       '.мс-планета .галка{position:absolute;right:-4px;top:-4px;width:22px;height:22px;border-radius:50%;background:#f59e0b;color:#1a1300;display:flex;align-items:center;justify-content:center;box-shadow:0 0 10px #f59e0b;}',
       '.мс-планета .имя{position:absolute;top:70px;left:50%;transform:translateX(-50%);width:130px;font-size:12px;font-weight:600;line-height:1.2;text-align:center;text-shadow:0 1px 4px #000;}',
       '.мс-планета.готов .шар{box-shadow:0 0 0 3px #f59e0b,0 0 22px -2px #f59e0b;}',
-      '.мс-планета.сейчас .шар{animation:мс-пульс 1.6s ease-in-out infinite;}',
+      '.мс-планета.сейчас .шар{box-shadow:0 0 0 3px #fff,0 0 22px 4px var(--цвет);}',
+      '.мс-планета.сейчас .шар::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid #fff8;box-shadow:0 0 26px 8px var(--цвет);animation:мс-пульс 1.6s ease-in-out infinite;will-change:transform,opacity;pointer-events:none;}',
       '.мс-планета.впереди .шар{filter:saturate(.45) brightness(.8);}',
       '.мс-планета.впереди .имя{opacity:.7;}',
       '.мс-планета.мимо .шар{background:radial-gradient(circle at 32% 28%,#fff3 0,#3a3f63 35%,#0b0d22 100%);box-shadow:0 0 0 2px rgba(255,255,255,.18);color:#ffffffaa;}',
       '.мс-планета.мимо .имя{opacity:.55;}',
       '.мс-планета.финал{width:78px;height:78px;}',
       '.мс-планета.финал .имя{top:84px;}',
-      '@keyframes мс-пульс{0%,100%{box-shadow:0 0 0 3px #fff,0 0 18px 2px var(--цвет);}50%{box-shadow:0 0 0 6px #fff6,0 0 34px 10px var(--цвет);}}',
+      '@keyframes мс-пульс{0%,100%{transform:scale(.9);opacity:.15;}50%{transform:scale(1.08);opacity:.9;}}',
       '.мс-летун{position:absolute;left:0;top:0;z-index:4;pointer-events:none;}',
       '.мс-летун.летит{transition:transform 1.4s cubic-bezier(.45,0,.2,1);}',
       '.мс-летун .дх{animation:мс-парит 2.4s ease-in-out infinite;}',
@@ -415,7 +438,7 @@ CW.модаль('missions', function (данные) {
       '.мс-к-тихо{margin-top:12px;font-size:13px;opacity:.7;}',
       '.мс-к-начать.тихая{background:rgba(255,255,255,.1);color:inherit;font-weight:600;}',
       '.мс-победа{position:absolute;left:16px;right:16px;bottom:6px;text-align:center;font-weight:800;color:#fbbf24;}',
-      '@media (prefers-reduced-motion:reduce){.мс-летун .дх,.мс-планета.сейчас .шар{animation:none;}.мс-летун.летит{transition:none;}}'
+      '@media (prefers-reduced-motion:reduce){.мс-летун .дх,.мс-планета.сейчас .шар::after{animation:none;}.мс-летун.летит{transition:none;}}'
     ].join('\n');
     document.head.appendChild(с);
   }
