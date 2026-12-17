@@ -61,7 +61,7 @@ CW.словарь('ro', {
   'Предметы бывают не только кубами: кристалл, треугольник, октаэдр, шар, пирамида, призма, звезда, икосаэдр, кольцо, доллар, евро, юань. Можно поставить свою картинку или своё видео до 15 секунд, вертикальное 9:16 обрежется по центру в квадрат.':
     'Obiectele nu sunt doar cuburi: cristal, triunghi, octaedru, sferă, piramidă, prismă, stea, icosaedru, inel, dolar, euro, yuan. Poți pune imaginea ta sau un videoclip al tău de până la 15 secunde; cel vertical 9:16 se taie din centru în pătrat.',
   'В игре есть восемь персонажей: кот, сосед, пёс, робот, призрак, панда, лягушка и пришелец. Их можно гладить, щекотать и тормошить, они отвечают голосом и движением. Своё действие добавляется кнопкой: название, команда, описание и чем выполнять, рукой, ногой, головой или всем телом.':
-    'În joc sunt opt personaje: pisică, vecin, câine, robot, fantomă, panda, broască și extraterestru. Pot fi mângâiate, gâdilate și scuturate, și răspund prin voce și mișcare. Acțiunea ta se adaugă cu un buton: nume, comandă, descriere și cu ce se face — cu mâna, piciorul, capul sau tot corpul.',
+    'În joc sunt opt personaje: pisică, vecin, câine, robot, fantomă, panda, broască și extraterestru. Pot fi mângâiate, gâdilate și scuturate, și răspund prin voce și mișcare. Acțiunea ta se adaugă cu un buton: nume, comandă, descriere și cu ce se face (cu mâna, piciorul, capul sau tot corpul).',
   'Оформление меняет цвет и прозрачность окон: Цвет 1, шапки и строки, Цвет 2, само окно, Цвет 3, обложка и рамка портфолио. Обои для переписки выбираются там же, можно поставить свои в 9:16.':
     'Aspectul schimbă culoarea și transparența ferestrelor: Culoarea 1 sunt titlurile și barele, Culoarea 2 este fereastra însăși, Culoarea 3 este coperta și rama portofoliului. Fundalurile conversațiilor se aleg în același loc, ale tale pot fi puse în 9:16.',
   'Голосом работает почти всё: разделы, игра, формы, персонажи, больше девяноста команд. Полный список на всех двадцати языках, на странице «Голосовые команды»: открывается из «Оформления» или голосом «голосовые команды». Там же переключатель, отвечать вслух или молча.':
@@ -142,12 +142,12 @@ CW.словарь('ro', {
     'Free este baza, Silver este extins, Gold dă mai multe cuburi și statistici. Cheia se ridică cu CUBE în Magazinul de chei.',
   'Что даёт Premium?':
     'Ce dă Premium?',
-  'Долю в фонде наград, эфиры, свои сигналы, аналитику куба, создание файлов, продажу на маркетплейсе, чаевые и подарки, больше кубов и больше места под файлы. Полный список — в «Документах».':
+  'Долю в фонде наград, эфиры, свои сигналы, аналитику куба, создание файлов, продажу на маркетплейсе, чаевые и подарки, больше кубов и больше места под файлы. Полный список в «Документах».':
     'O parte din fondul de premii, transmisiuni, semnalele tale, analiza cubului, crearea de fișiere, vânzarea în piață, bacșiș și cadouri, mai multe cuburi și mai mult loc. Lista întreagă este în «Documente».',
   'Сколько стоит подписка?':
     'Cât costă abonamentul?',
-  'Сильвер — 14 CUBE в месяц или 120 CUBE за год. Голд — 30 CUBE в месяц или 252 CUBE за год. Точные цифры всегда в окне подписки.':
-    'Argint costă 14 CUBE pe lună sau 120 CUBE pe an. Aur — 30 CUBE pe lună sau 252 CUBE pe an. Cifrele exacte sunt mereu în fereastra abonamentului.',
+  'Сильвер: 14 CUBE в месяц или 120 CUBE за год. Голд: 30 CUBE в месяц или 252 CUBE за год. Точные цифры всегда в окне подписки.':
+    'Argint costă 14 CUBE pe lună sau 120 CUBE pe an. Aur: 30 CUBE pe lună sau 252 CUBE pe an. Cifrele exacte sunt mereu în fereastra abonamentului.',
   'Как отменить подписку?':
     'Cum anulez abonamentul?',
   'В любой момент: она доработает оплаченный срок и не продлится. Оплаченное за текущий срок не возвращается, кроме случаев, когда возврат требует закон.':
@@ -239,7 +239,7 @@ CW.словарь('ro', {
   'Как добавить своё действие?':
     'Cum adaug acțiunea mea?',
   'Кнопкой в разделе персонажей: название, команда, описание и чем выполнять, рукой, ногой, головой или всем телом. Само действие выбирается из шестнадцати готовых эффектов.':
-    'Cu un buton în secțiunea personajelor: nume, comandă, descriere și cu ce se face — cu mâna, piciorul, capul sau tot corpul. Acțiunea în sine se alege din șaisprezece efecte gata făcute.',
+    'Cu un buton în secțiunea personajelor: nume, comandă, descriere și cu ce se face (cu mâna, piciorul, capul sau tot corpul). Acțiunea în sine se alege din șaisprezece efecte gata făcute.',
   'Как крутятся предметы?':
     'Cum se rotesc obiectele?',
   'Пять режимов: по оси, против оси, через верх, через низ и вразнос. Раскрут от броска добавляется поверх выбранного режима.':
@@ -566,17 +566,17 @@ CW.словарь('ro', {
     'Despre «{что}» nu am un răspuns. Ce cunosc este platforma: CUBE și recompensele, limitele, swapul, portofelul, cheile, semnalele, cuburile și grupurile, jocul cu cuburi, transmisiunile, aspectul și comenzile vocale.',
 
   /* ── v=919 · исправленные ответы ── */
-  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки — в «Заработать».":
+  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки в «Заработать».":
     "Recompensele vin în CUBE o dată pe zi cu Silver și Gold; cu VIP sunt doar de exercițiu: o zi activă online, postările și comentariile tale de la 10 000 de vizualizări, invitații care au plătit abonament și bonusuri pentru o săptămână, o lună și un an la rând. Ratele exacte sunt în „Câștigă”.",
-  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: упёрся — действие просто не засчитывается, наказания за это нет.":
+  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: если упёрся, действие просто не засчитывается, наказания за это нет.":
     "Conversații noi 20, postări 50, comentarii 50, aprecieri 500, urmăriri 500. Vizualizările nu pot fi umflate deloc. Numărătoarea merge pe zile UTC: ai atins limita, acțiunea pur și simplu nu se numără, fără pedeapsă.",
   "Через свайп: меняешь заработанные CUBE на крипту и указываешь свой адрес. Заявка от $5, до $2000 в сутки, комиссию сети платит получатель. Проверяем вручную и отправляем, обычно в течение рабочего дня. Выплат в долларах на карту нет.":
     "Prin swap: schimbi CUBE câștigați pe cripto și indici adresa ta. Cerere de la 5 $, până la 2000 $ pe zi; comisionul rețelei îl plătește destinatarul. Verificăm manual și trimitem, de obicei într-o zi lucrătoare. Plăți în dolari pe card nu există.",
-  "Вип — бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер — 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд — 30 CUBE в месяц: 33 куба и всё сразу.":
+  "Вип бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер стоит 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд стоит 30 CUBE в месяц: 33 куба и всё сразу.":
     "VIP e gratuit: 3 cuburi, flux, jocuri, chaturi și grupuri. Silver costă 14 CUBE pe lună: 11 cuburi, semnale, piață, transmisiuni și recompense CUBE. Gold costă 30 CUBE pe lună: 33 de cuburi și totul deodată.",
   "Что даёт подписка?":
     "Ce oferă un abonament?",
-  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер — когда Голд закончится.":
+  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер можно перейти, когда Голд закончится.":
     "Silver și Gold deschid recompense CUBE reale (cu VIP sunt de exercițiu), semnale, piața, transmisiuni și mai multe cuburi. De la Silver la Gold poți trece imediat: restul de Silver se transformă în zile de Gold. De la Gold la Silver doar când se termină Gold.",
   "Реакции показывают автору, что пост понравился. CUBE за них не начисляются: платятся посты и комментарии от 10 тысяч просмотров. Лайков в сутки можно поставить до 500.":
     "Reacțiile îi arată autorului că ți-a plăcut postarea. Nu aduc CUBE: se plătesc postările și comentariile de la 10 000 de vizualizări. Poți da până la 500 de aprecieri pe zi.",

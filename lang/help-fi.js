@@ -61,7 +61,7 @@ CW.словарь('fi', {
   'Предметы бывают не только кубами: кристалл, треугольник, октаэдр, шар, пирамида, призма, звезда, икосаэдр, кольцо, доллар, евро, юань. Можно поставить свою картинку или своё видео до 15 секунд, вертикальное 9:16 обрежется по центру в квадрат.':
     'Esineet eivät ole vain kuutioita: kristalli, kolmio, oktaedri, pallo, pyramidi, prisma, tähti, ikosaedri, rengas, dollari, euro, juan. Voit laittaa oman kuvan tai oman videon enintään 15 sekuntia; pystysuora 9:16 rajataan keskeltä neliöksi.',
   'В игре есть восемь персонажей: кот, сосед, пёс, робот, призрак, панда, лягушка и пришелец. Их можно гладить, щекотать и тормошить, они отвечают голосом и движением. Своё действие добавляется кнопкой: название, команда, описание и чем выполнять, рукой, ногой, головой или всем телом.':
-    'Pelissä on kahdeksan hahmoa: kissa, naapuri, koira, robotti, haamu, panda, sammakko ja avaruusolento. Niitä voi silittää, kutittaa ja ravistella, ja ne vastaavat äänellä ja liikkeellä. Oman tekosi lisäät napista: nimi, komento, kuvaus ja millä se tehdään — kädellä, jalalla, päällä vai koko keholla.',
+    'Pelissä on kahdeksan hahmoa: kissa, naapuri, koira, robotti, haamu, panda, sammakko ja avaruusolento. Niitä voi silittää, kutittaa ja ravistella, ja ne vastaavat äänellä ja liikkeellä. Oman tekosi lisäät napista: nimi, komento, kuvaus ja millä se tehdään (kädellä, jalalla, päällä vai koko keholla).',
   'Оформление меняет цвет и прозрачность окон: Цвет 1, шапки и строки, Цвет 2, само окно, Цвет 3, обложка и рамка портфолио. Обои для переписки выбираются там же, можно поставить свои в 9:16.':
     'Ulkoasu muuttaa ikkunoiden väriä ja läpinäkyvyyttä: Väri 1 on otsikot ja palkit, Väri 2 on itse ikkuna, Väri 3 on kansi ja profiilin kehys. Keskustelujen taustat valitaan samasta paikasta, omat laitetaan 9:16.',
   'Голосом работает почти всё: разделы, игра, формы, персонажи, больше девяноста команд. Полный список на всех двадцати языках, на странице «Голосовые команды»: открывается из «Оформления» или голосом «голосовые команды». Там же переключатель, отвечать вслух или молча.':
@@ -142,11 +142,11 @@ CW.словарь('fi', {
     'Free on perusta, Silver on laajennettu, Gold antaa enemmän kuutioita ja analytiikkaa. Avain päivitetään CUBEilla avainkaupassa.',
   'Что даёт Premium?':
     'Mitä Premium antaa?',
-  'Долю в фонде наград, эфиры, свои сигналы, аналитику куба, создание файлов, продажу на маркетплейсе, чаевые и подарки, больше кубов и больше места под файлы. Полный список — в «Документах».':
+  'Долю в фонде наград, эфиры, свои сигналы, аналитику куба, создание файлов, продажу на маркетплейсе, чаевые и подарки, больше кубов и больше места под файлы. Полный список в «Документах».':
     'Osuuden palkkiorahastosta, lähetykset, omat signaalit, kuution analyysin, tiedostojen luonnin, myynnin torilla, tipit ja lahjat, enemmän kuutioita ja enemmän tilaa. Koko lista on «Asiakirjoissa».',
   'Сколько стоит подписка?':
     'Paljonko tilaus maksaa?',
-  'Сильвер — 14 CUBE в месяц или 120 CUBE за год. Голд — 30 CUBE в месяц или 252 CUBE за год. Точные цифры всегда в окне подписки.':
+  'Сильвер: 14 CUBE в месяц или 120 CUBE за год. Голд: 30 CUBE в месяц или 252 CUBE за год. Точные цифры всегда в окне подписки.':
     'Hopea on 14 CUBE kuussa tai 120 CUBE vuodessa. Kulta 30 CUBE kuussa tai 252 CUBE vuodessa. Tarkat luvut näkyvät aina tilausikkunassa.',
   'Как отменить подписку?':
     'Miten peruutan tilauksen?',
@@ -239,7 +239,7 @@ CW.словарь('fi', {
   'Как добавить своё действие?':
     'Miten lisään oman tekoni?',
   'Кнопкой в разделе персонажей: название, команда, описание и чем выполнять, рукой, ногой, головой или всем телом. Само действие выбирается из шестнадцати готовых эффектов.':
-    'Napista hahmojen osiossa: nimi, komento, kuvaus ja millä se tehdään — kädellä, jalalla, päällä vai koko keholla. Itse teko valitaan kuudestatoista valmiista tehosteesta.',
+    'Napista hahmojen osiossa: nimi, komento, kuvaus ja millä se tehdään (kädellä, jalalla, päällä vai koko keholla). Itse teko valitaan kuudestatoista valmiista tehosteesta.',
   'Как крутятся предметы?':
     'Miten esineet pyörivät?',
   'Пять режимов: по оси, против оси, через верх, через низ и вразнос. Раскрут от броска добавляется поверх выбранного режима.':
@@ -333,7 +333,7 @@ CW.словарь('fi', {
   'Как проложить маршрут на карте?':
     'Miten piirrän reitin kartalle?',
   'Нажми по карте начало, потом конец, и выбери одну из двадцати дорог. По большому кругу и локсодрома, как летают и ходят по-настоящему. Только по суше и только по воде, настоящий поиск пути по материкам, ни шагу в чужую стихию. По тени и по свету, вдоль ночной стороны. Мимо кубов, эфиров и людей, через наши метки. Путь по улицам считает внешний движок OSRM; не ответил, так и скажем.':
-    'Kosketa alkua kartalla, sitten loppua, ja valitse yksi kahdestakymmenestä tiestä. Isoympyrä ja loksodromi — niin kuin todella lennetään ja purjehditaan. Vain maata ja vain vettä: oikea tienhaku mannerten läpi ilman yhtäkään askelta toisessa elementissä. Varjoa pitkin ja valoa pitkin: yön puolta pitkin. Kuutioiden, lähetysten ja ihmisten ohi: meidän nuppineulojemme kautta. Katuja pitkin kulkevan reitin laskee ulkoinen kone OSRM; jos se ei vastaa, sanomme sen.',
+    'Kosketa alkua kartalla, sitten loppua, ja valitse yksi kahdestakymmenestä tiestä. Isoympyrä ja loksodromi, niin kuin todella lennetään ja purjehditaan. Vain maata ja vain vettä: oikea tienhaku mannerten läpi ilman yhtäkään askelta toisessa elementissä. Varjoa pitkin ja valoa pitkin: yön puolta pitkin. Kuutioiden, lähetysten ja ihmisten ohi: meidän nuppineulojemme kautta. Katuja pitkin kulkevan reitin laskee ulkoinen kone OSRM; jos se ei vastaa, sanomme sen.',
   'Видно ли меня на карте?':
     'Näynkö minä kartalla?',
   'Только если ты сам поставил метку «Я здесь». Она живёт полчаса и стирается сама, координаты округляются до километра ещё до отправки на сервер, а «убрать себя с карты» удаляет строку, а не прячет её. Без этой метки тебя на карте нет вовсе.':
@@ -535,7 +535,7 @@ CW.словарь('fi', {
   'Что делает «В избранное»?':
     'Mitä «Tallenna suosikkeihin» tekee?',
   'Кладёт сообщение в «Избранное», твой личный блокнот с заметками и сохранённым.':
-    'Se panee viestin kohtaan Tallennetut — omaan muistikirjaasi, jossa ovat muistiinpanot ja talteen pannut asiat.',
+    'Se panee viestin kohtaan Tallennetut, omaan muistikirjaasi, jossa ovat muistiinpanot ja talteen pannut asiat.',
   'Как найти сообщение в переписке?':
     'Miten löydän viestin keskustelusta?',
   'Лупа в шапке переписки: ищет по тексту и прыгает стрелками между совпадениями. Там же полка с фото, видео, аудио и ссылками.':
@@ -566,17 +566,17 @@ CW.словарь('fi', {
     'Aiheesta «{что}» minulla ei ole vastausta. Se, minkä osaan, on alusta: CUBE ja palkkiot, rajat, swap, lompakko, avaimet, signaalit, kuutiot ja ryhmät, peli kuutioilla, lähetykset, ulkoasu ja äänikomennot.',
 
   /* ── v=919 · исправленные ответы ── */
-  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки — в «Заработать».":
+  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки в «Заработать».":
     "Palkkiot tulevat CUBEina kerran vuorokaudessa Silverissä ja Goldissa; VIP:ssä ne ovat vain harjoitusta: aktiivinen päivä verkossa, omat julkaisut ja kommentit 10 000 katselusta alkaen, kutsutut, jotka maksoivat tilauksen, ja bonukset viikon, kuukauden ja vuoden putkesta. Tarkat summat ovat kohdassa ”Ansaitse”.",
-  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: упёрся — действие просто не засчитывается, наказания за это нет.":
+  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: если упёрся, действие просто не засчитывается, наказания за это нет.":
     "Uusia keskusteluja 20, julkaisuja 50, kommentteja 50, tykkäyksiä 500, seurauksia 500. Katseluja ei voi paisuttaa. Laskenta menee UTC-vuorokausittain: kun raja tulee vastaan, toimintoa ei vain lasketa, rangaistusta ei ole.",
   "Через свайп: меняешь заработанные CUBE на крипту и указываешь свой адрес. Заявка от $5, до $2000 в сутки, комиссию сети платит получатель. Проверяем вручную и отправляем, обычно в течение рабочего дня. Выплат в долларах на карту нет.":
     "Swapin kautta: vaihdat ansaitut CUBEt kryptoon ja annat osoitteesi. Pyyntö alkaen 5 $, enintään 2000 $ vuorokaudessa; verkkomaksun maksaa vastaanottaja. Tarkistamme käsin ja lähetämme, yleensä työpäivän sisällä. Dollarimaksuja kortille ei ole.",
-  "Вип — бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер — 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд — 30 CUBE в месяц: 33 куба и всё сразу.":
+  "Вип бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер стоит 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд стоит 30 CUBE в месяц: 33 куба и всё сразу.":
     "VIP on ilmainen: 3 kuutiota, syöte, pelit, chatit ja ryhmät. Silver maksaa 14 CUBE kuussa: 11 kuutiota, signaalit, kauppa, lähetykset ja CUBE-palkkiot. Gold maksaa 30 CUBE kuussa: 33 kuutiota ja kaikki kerralla.",
   "Что даёт подписка?":
     "Mitä tilaus antaa?",
-  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер — когда Голд закончится.":
+  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер можно перейти, когда Голд закончится.":
     "Silver ja Gold avaavat oikeat CUBE-palkkiot (VIP:ssä ne ovat harjoitusta), signaalit, kaupan, lähetykset ja lisää kuutioita. Silveristä Goldiin voi siirtyä heti: Silverin loppuosa muutetaan Gold-päiviksi. Goldista Silveriin vasta, kun Gold päättyy.",
   "Реакции показывают автору, что пост понравился. CUBE за них не начисляются: платятся посты и комментарии от 10 тысяч просмотров. Лайков в сутки можно поставить до 500.":
     "Reaktiot kertovat tekijälle, että pidit julkaisusta. Niistä ei saa CUBEja: maksetaan julkaisuista ja kommenteista 10 000 katselusta alkaen. Päivässä voi antaa enintään 500 tykkäystä.",

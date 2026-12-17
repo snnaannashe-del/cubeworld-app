@@ -201,7 +201,7 @@ CW.модаль('utrack', function (данные) {
   function вПлеер() {
     CW.нужен('shared/музыка.js').then(function () {
       if (!CW.музыка) throw new Error('');
-      CW.музыка.добавить({ имя: т.title + ((т.author && т.author.name) ? ' — ' + т.author.name : ''),
+      CW.музыка.добавить({ имя: т.title + ((т.author && т.author.name) ? ' · ' + т.author.name : ''),
                            адрес: т.audio_url, сколько: Math.round(т.duration || 0) });
       CW.сказать(Т('Трек лежит в твоём плеере'), 2500);
     }).catch(function () { CW.сказать(Т('Плеер не открылся'), 3000); });

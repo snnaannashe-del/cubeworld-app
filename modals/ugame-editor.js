@@ -143,7 +143,7 @@ CW.модаль('ugame-editor', function (данные) {
   пипПоле.onkeydown = function (е) { if (е.key === 'Enter') { е.preventDefault(); пипЗаписать(); } };
   пип.appendChild(пипПоле);
   var пипНамёк = CW.эл('div', 'уи-пип-намёк');
-  пипНамёк.textContent = Т('numpy, pandas, matplotlib, pygame-ce подключаются сами по import. Сюда — другие пакеты PyPI через запятую.');
+  пипНамёк.textContent = Т('numpy, pandas, matplotlib, pygame-ce подключаются сами по import. Сюда впиши другие пакеты PyPI через запятую.');
   пип.appendChild(пипНамёк);
   лево.appendChild(пип);
 
@@ -251,7 +251,7 @@ CW.модаль('ugame-editor', function (данные) {
   /* Анна: «а где пип забивать?» — кнопка в пульте ведёт к полю. */
   ряд.appendChild(клетка('ящик', 'pip', function () {
     if (!/\.py$/i.test(главный || '')) {
-      CW.сказать(Т('pip — для проектов на Python: слева в «Начать с:» выбери Python'), 5000);
+      CW.сказать(Т('pip нужен для проектов на Python: слева в «Начать с:» выбери Python'), 5000);
       return;
     }
     try { пип.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (е) {}

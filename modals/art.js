@@ -70,7 +70,7 @@ CW.модаль('art', function (данные) {
     if (р.parent) {
       var п = CW.эл('button', 'арт-ссылка');
       п.type = 'button';
-      п.textContent = Т('Версия другой работы — открыть оригинал');
+      п.textContent = Т('Версия другой работы. Открыть оригинал');
       п.onclick = function () { М.закрыть(); CW.открыть('art', { ид: р.parent }); };
       о.appendChild(п);
     }

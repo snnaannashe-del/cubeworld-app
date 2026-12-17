@@ -61,7 +61,7 @@ CW.словарь('nb', {
   'Предметы бывают не только кубами: кристалл, треугольник, октаэдр, шар, пирамида, призма, звезда, икосаэдр, кольцо, доллар, евро, юань. Можно поставить свою картинку или своё видео до 15 секунд, вертикальное 9:16 обрежется по центру в квадрат.':
     'Gjenstandene er ikke bare kuber: krystall, trekant, oktaeder, kule, pyramide, prisme, stjerne, ikosaeder, ring, dollar, euro, yuan. Du kan legge inn eget bilde eller egen video på opptil 15 sekunder; et stående 9:16 beskjæres fra midten til et kvadrat.',
   'В игре есть восемь персонажей: кот, сосед, пёс, робот, призрак, панда, лягушка и пришелец. Их можно гладить, щекотать и тормошить, они отвечают голосом и движением. Своё действие добавляется кнопкой: название, команда, описание и чем выполнять, рукой, ногой, головой или всем телом.':
-    'I spillet finnes åtte figurer: katt, nabo, hund, robot, spøkelse, panda, frosk og romvesen. Du kan klappe dem, kile dem og riste dem, og de svarer med stemme og bevegelse. Din egen handling legger du til med en knapp: navn, kommando, beskrivelse og hva den gjøres med — hånden, foten, hodet eller hele kroppen.',
+    'I spillet finnes åtte figurer: katt, nabo, hund, robot, spøkelse, panda, frosk og romvesen. Du kan klappe dem, kile dem og riste dem, og de svarer med stemme og bevegelse. Din egen handling legger du til med en knapp: navn, kommando, beskrivelse og hva den gjøres med (hånden, foten, hodet eller hele kroppen).',
   'Оформление меняет цвет и прозрачность окон: Цвет 1, шапки и строки, Цвет 2, само окно, Цвет 3, обложка и рамка портфолио. Обои для переписки выбираются там же, можно поставить свои в 9:16.':
     'Utseendet endrer farge og gjennomsiktighet på vinduene: Farge 1 er titlene og radene, Farge 2 er selve vinduet, Farge 3 er forsiden og rammen i profilen. Bakgrunnene til chattene velges på samme sted, egne legges inn i 9:16.',
   'Голосом работает почти всё: разделы, игра, формы, персонажи, больше девяноста команд. Полный список на всех двадцати языках, на странице «Голосовые команды»: открывается из «Оформления» или голосом «голосовые команды». Там же переключатель, отвечать вслух или молча.':
@@ -142,11 +142,11 @@ CW.словарь('nb', {
     'Free er grunnlaget, Silver er utvidet, Gold gir flere kuber og analyse. Nøkkelen oppgraderes med CUBE i nøkkelbutikken.',
   'Что даёт Premium?':
     'Hva gir Premium?',
-  'Долю в фонде наград, эфиры, свои сигналы, аналитику куба, создание файлов, продажу на маркетплейсе, чаевые и подарки, больше кубов и больше места под файлы. Полный список — в «Документах».':
+  'Долю в фонде наград, эфиры, свои сигналы, аналитику куба, создание файлов, продажу на маркетплейсе, чаевые и подарки, больше кубов и больше места под файлы. Полный список в «Документах».':
     'En andel i belønningsfondet, sendinger, egne signaler, kubeanalyse, å lage filer, salg på torget, tips og gaver, flere kuber og mer plass. Hele lista står i «Dokumenter».',
   'Сколько стоит подписка?':
     'Hva koster abonnementet?',
-  'Сильвер — 14 CUBE в месяц или 120 CUBE за год. Голд — 30 CUBE в месяц или 252 CUBE за год. Точные цифры всегда в окне подписки.':
+  'Сильвер: 14 CUBE в месяц или 120 CUBE за год. Голд: 30 CUBE в месяц или 252 CUBE за год. Точные цифры всегда в окне подписки.':
     'Sølv koster 14 CUBE i måneden eller 120 CUBE i året. Gull 30 CUBE i måneden eller 252 CUBE i året. De nøyaktige tallene står alltid i abonnementsvinduet.',
   'Как отменить подписку?':
     'Hvordan sier jeg opp abonnementet?',
@@ -239,7 +239,7 @@ CW.словарь('nb', {
   'Как добавить своё действие?':
     'Hvordan legger jeg til min egen handling?',
   'Кнопкой в разделе персонажей: название, команда, описание и чем выполнять, рукой, ногой, головой или всем телом. Само действие выбирается из шестнадцати готовых эффектов.':
-    'Med en knapp i avsnittet for figurene: navn, kommando, beskrivelse og hva den gjøres med — hånden, foten, hodet eller hele kroppen. Selve handlingen velges blant seksten ferdige effekter.',
+    'Med en knapp i avsnittet for figurene: navn, kommando, beskrivelse og hva den gjøres med (hånden, foten, hodet eller hele kroppen). Selve handlingen velges blant seksten ferdige effekter.',
   'Как крутятся предметы?':
     'Hvordan roterer gjenstandene?',
   'Пять режимов: по оси, против оси, через верх, через низ и вразнос. Раскрут от броска добавляется поверх выбранного режима.':
@@ -333,7 +333,7 @@ CW.словарь('nb', {
   'Как проложить маршрут на карте?':
     'Hvordan tegner jeg en rute på kartet?',
   'Нажми по карте начало, потом конец, и выбери одну из двадцати дорог. По большому кругу и локсодрома, как летают и ходят по-настоящему. Только по суше и только по воде, настоящий поиск пути по материкам, ни шагу в чужую стихию. По тени и по свету, вдоль ночной стороны. Мимо кубов, эфиров и людей, через наши метки. Путь по улицам считает внешний движок OSRM; не ответил, так и скажем.':
-    'Trykk på starten på kartet, så på slutten, og velg en av tjue veier. Storsirkelen og loksodromen — slik man virkelig flyr og seiler. Bare over land og bare over vann: et ekte veisøk gjennom kontinentene uten et eneste skritt i det andre elementet. Langs skyggen og langs lyset: langs nattsiden. Forbi kuber, sendinger og folk: gjennom nålene våre. Ruten langs gatene regnes ut av den eksterne motoren OSRM; svarer den ikke, sier vi det.',
+    'Trykk på starten på kartet, så på slutten, og velg en av tjue veier. Storsirkelen og loksodromen, slik man virkelig flyr og seiler. Bare over land og bare over vann: et ekte veisøk gjennom kontinentene uten et eneste skritt i det andre elementet. Langs skyggen og langs lyset: langs nattsiden. Forbi kuber, sendinger og folk: gjennom nålene våre. Ruten langs gatene regnes ut av den eksterne motoren OSRM; svarer den ikke, sier vi det.',
   'Видно ли меня на карте?':
     'Er jeg synlig på kartet?',
   'Только если ты сам поставил метку «Я здесь». Она живёт полчаса и стирается сама, координаты округляются до километра ещё до отправки на сервер, а «убрать себя с карты» удаляет строку, а не прячет её. Без этой метки тебя на карте нет вовсе.':
@@ -535,7 +535,7 @@ CW.словарь('nb', {
   'Что делает «В избранное»?':
     'Hva gjør Lagre i favoritter?',
   'Кладёт сообщение в «Избранное», твой личный блокнот с заметками и сохранённым.':
-    'Det legger meldingen i Lagret — din egen notatbok med notater og lagrede ting.',
+    'Det legger meldingen i Lagret, din egen notatbok med notater og lagrede ting.',
   'Как найти сообщение в переписке?':
     'Hvordan finner jeg en melding i en chat?',
   'Лупа в шапке переписки: ищет по тексту и прыгает стрелками между совпадениями. Там же полка с фото, видео, аудио и ссылками.':
@@ -566,17 +566,17 @@ CW.словарь('nb', {
     'Om «{что}» har jeg ikke noe svar. Det jeg kan, er plattformen: CUBE og belønninger, grenser, swappen, lommeboken, nøklene, signalene, kubene og gruppene, spillet med kubene, sendingene, utseendet og stemmekommandoene.',
 
   /* ── v=919 · исправленные ответы ── */
-  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки — в «Заработать».":
+  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки в «Заработать».":
     "Belønninger kommer i CUBE én gang i døgnet med Silver og Gold; med VIP er de bare for øvelse: en aktiv dag på nett, egne innlegg og kommentarer fra 10 000 visninger, inviterte som har betalt abonnement, og bonuser for en uke, en måned og et år på rad. Nøyaktige satser står under «Tjen».",
-  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: упёрся — действие просто не засчитывается, наказания за это нет.":
+  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: если упёрся, действие просто не засчитывается, наказания за это нет.":
     "Nye samtaler 20, innlegg 50, kommentarer 50, likerklikk 500, følginger 500. Visninger kan ikke blåses opp. Det telles i UTC-døgn: når du når grensen, teller handlingen bare ikke, det er ingen straff.",
   "Через свайп: меняешь заработанные CUBE на крипту и указываешь свой адрес. Заявка от $5, до $2000 в сутки, комиссию сети платит получатель. Проверяем вручную и отправляем, обычно в течение рабочего дня. Выплат в долларах на карту нет.":
     "Via swappen: du bytter opptjente CUBE til krypto og oppgir adressen din. Fra 5 $ per forespørsel, opptil 2000 $ i døgnet; nettverksgebyret betales av mottakeren. Vi sjekker manuelt og sender, vanligvis innen en arbeidsdag. Det finnes ingen dollarutbetalinger til kort.",
-  "Вип — бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер — 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд — 30 CUBE в месяц: 33 куба и всё сразу.":
+  "Вип бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер стоит 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд стоит 30 CUBE в месяц: 33 куба и всё сразу.":
     "VIP er gratis: 3 kuber, feed, spill, chatter og grupper. Silver koster 14 CUBE i måneden: 11 kuber, signaler, marked, direktesendinger og CUBE-belønninger. Gold koster 30 CUBE i måneden: 33 kuber og alt på én gang.",
   "Что даёт подписка?":
     "Hva gir et abonnement?",
-  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер — когда Голд закончится.":
+  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер можно перейти, когда Голд закончится.":
     "Silver og Gold åpner ekte CUBE-belønninger (med VIP er de for øvelse), signaler, markedet, direktesendinger og flere kuber. Fra Silver til Gold kan du bytte med en gang: resten av Silver gjøres om til Gold-dager. Fra Gold til Silver først når Gold går ut.",
   "Реакции показывают автору, что пост понравился. CUBE за них не начисляются: платятся посты и комментарии от 10 тысяч просмотров. Лайков в сутки можно поставить до 500.":
     "Reaksjoner viser forfatteren at du likte innlegget. De gir ikke CUBE: innlegg og kommentarer betales fra 10 000 visninger. Du kan gi opptil 500 likerklikk om dagen.",

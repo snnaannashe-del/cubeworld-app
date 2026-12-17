@@ -145,11 +145,11 @@ CW.словарь('en', {
     'Free is the basics, Silver is extended, Gold gives more cubes and analytics. A key is upgraded with CUBE in the Key shop.',
   'Что даёт Premium?':
     'What does Premium give?',
-  'Долю в фонде наград, эфиры, свои сигналы, аналитику куба, создание файлов, продажу на маркетплейсе, чаевые и подарки, больше кубов и больше места под файлы. Полный список — в «Документах».':
+  'Долю в фонде наград, эфиры, свои сигналы, аналитику куба, создание файлов, продажу на маркетплейсе, чаевые и подарки, больше кубов и больше места под файлы. Полный список в «Документах».':
     'A share of the reward fund, live streams, your own signals, cube analytics, file creation, selling on the marketplace, tips and gifts, more cubes and more room for files. The full list is in «Documents».',
   'Сколько стоит подписка?':
     'How much is the subscription?',
-  'Сильвер — 14 CUBE в месяц или 120 CUBE за год. Голд — 30 CUBE в месяц или 252 CUBE за год. Точные цифры всегда в окне подписки.':
+  'Сильвер: 14 CUBE в месяц или 120 CUBE за год. Голд: 30 CUBE в месяц или 252 CUBE за год. Точные цифры всегда в окне подписки.':
     'Silver is 14 CUBE a month or 120 CUBE for a year. Gold is 30 CUBE a month or 252 CUBE for a year. The exact figures are always in the subscription window.',
   'Как отменить подписку?':
     'How do I cancel the subscription?',
@@ -569,17 +569,17 @@ CW.словарь('en', {
     'I have no answer about “{что}”. What I know is the platform: CUBE and rewards, limits, the swap, the wallet, keys, signals, cubes and groups, the cube game, streams, appearance and voice commands.',
 
   /* ── v=919 · исправленные ответы ── */
-  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки — в «Заработать».":
+  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки в «Заработать».":
     "Rewards come in CUBE once a day on Silver and Gold; on VIP they are practice only: an active day online, your posts and comments from 10,000 views, invited friends who paid for a subscription, and bonuses for a week, a month and a year in a row. Exact rates are in “Earn”.",
-  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: упёрся — действие просто не засчитывается, наказания за это нет.":
+  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: если упёрся, действие просто не засчитывается, наказания за это нет.":
     "New chats 20, posts 50, comments 50, likes 500, follows 500. Views cannot be inflated at all. The count runs by UTC days: hit a limit and the action simply isn’t counted, there is no penalty.",
   "Через свайп: меняешь заработанные CUBE на крипту и указываешь свой адрес. Заявка от $5, до $2000 в сутки, комиссию сети платит получатель. Проверяем вручную и отправляем, обычно в течение рабочего дня. Выплат в долларах на карту нет.":
     "Through the swap: you exchange earned CUBE for crypto and enter your address. From $5 per request, up to $2000 a day; the network fee is paid by the recipient. We check by hand and send, usually within a working day. There are no dollar payouts to a card.",
-  "Вип — бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер — 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд — 30 CUBE в месяц: 33 куба и всё сразу.":
+  "Вип бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер стоит 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд стоит 30 CUBE в месяц: 33 куба и всё сразу.":
     "VIP is free: 3 cubes, feed, games, chats and groups. Silver is 14 CUBE a month: 11 cubes, signals, market, streams and CUBE rewards. Gold is 30 CUBE a month: 33 cubes and everything at once.",
   "Что даёт подписка?":
     "What does a subscription give?",
-  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер — когда Голд закончится.":
+  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер можно перейти, когда Голд закончится.":
     "Silver and Gold unlock real CUBE rewards (on VIP they are practice only), signals, the market, streams and more cubes. You can move from Silver to Gold right away: the rest of Silver turns into Gold days. From Gold to Silver only when Gold ends.",
   "Реакции показывают автору, что пост понравился. CUBE за них не начисляются: платятся посты и комментарии от 10 тысяч просмотров. Лайков в сутки можно поставить до 500.":
     "Reactions show the author that you liked the post. They don’t earn CUBE: posts and comments are paid from 10,000 views. You can give up to 500 likes a day.",

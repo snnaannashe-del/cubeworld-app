@@ -61,7 +61,7 @@ CW.словарь('hu', {
   'Предметы бывают не только кубами: кристалл, треугольник, октаэдр, шар, пирамида, призма, звезда, икосаэдр, кольцо, доллар, евро, юань. Можно поставить свою картинку или своё видео до 15 секунд, вертикальное 9:16 обрежется по центру в квадрат.':
     'A tárgyak nem csak kockák: kristály, háromszög, oktaéder, gömb, piramis, prizma, csillag, ikozaéder, gyűrű, dollár, euró, jüan. Tehetsz rá saját képet vagy legfeljebb 15 másodperces saját videót; az álló 9:16-os a közepéből négyzetre vágódik.',
   'В игре есть восемь персонажей: кот, сосед, пёс, робот, призрак, панда, лягушка и пришелец. Их можно гладить, щекотать и тормошить, они отвечают голосом и движением. Своё действие добавляется кнопкой: название, команда, описание и чем выполнять, рукой, ногой, головой или всем телом.':
-    'A játékban nyolc figura van: macska, szomszéd, kutya, robot, szellem, panda, béka és földönkívüli. Simogathatók, csiklandozhatók és rázhatók, hanggal és mozgással válaszolnak. A saját műveletedet gombbal adod hozzá: név, parancs, leírás és hogy mivel történjen — kézzel, lábbal, fejjel vagy az egész testtel.',
+    'A játékban nyolc figura van: macska, szomszéd, kutya, robot, szellem, panda, béka és földönkívüli. Simogathatók, csiklandozhatók és rázhatók, hanggal és mozgással válaszolnak. A saját műveletedet gombbal adod hozzá: név, parancs, leírás és hogy mivel történjen (kézzel, lábbal, fejjel vagy az egész testtel).',
   'Оформление меняет цвет и прозрачность окон: Цвет 1, шапки и строки, Цвет 2, само окно, Цвет 3, обложка и рамка портфолио. Обои для переписки выбираются там же, можно поставить свои в 9:16.':
     'A megjelenés az ablakok színét és átlátszóságát változtatja: az 1. szín a fejlécek és a sávok, a 2. szín maga az ablak, a 3. szín a profil borítója és kerete. A beszélgetések háttere ugyanitt választható, sajátot 9:16-ban tehetsz fel.',
   'Голосом работает почти всё: разделы, игра, формы, персонажи, больше девяноста команд. Полный список на всех двадцати языках, на странице «Голосовые команды»: открывается из «Оформления» или голосом «голосовые команды». Там же переключатель, отвечать вслух или молча.':
@@ -142,11 +142,11 @@ CW.словарь('hu', {
     'A Free az alap, a Silver bővített, a Gold több kockát és statisztikát ad. A kulcs CUBE-ért emelhető a Kulcsboltban.',
   'Что даёт Premium?':
     'Mit ad a Premium?',
-  'Долю в фонде наград, эфиры, свои сигналы, аналитику куба, создание файлов, продажу на маркетплейсе, чаевые и подарки, больше кубов и больше места под файлы. Полный список — в «Документах».':
+  'Долю в фонде наград, эфиры, свои сигналы, аналитику куба, создание файлов, продажу на маркетплейсе, чаевые и подарки, больше кубов и больше места под файлы. Полный список в «Документах».':
     'Részesedést a jutalomalapból, élő adásokat, saját jelzéseket, kockaelemzést, fájlok létrehozását, eladást a piactéren, borravalót és ajándékot, több kockát és több helyet. A teljes lista a «Dokumentumok» között van.',
   'Сколько стоит подписка?':
     'Mennyibe kerül az előfizetés?',
-  'Сильвер — 14 CUBE в месяц или 120 CUBE за год. Голд — 30 CUBE в месяц или 252 CUBE за год. Точные цифры всегда в окне подписки.':
+  'Сильвер: 14 CUBE в месяц или 120 CUBE за год. Голд: 30 CUBE в месяц или 252 CUBE за год. Точные цифры всегда в окне подписки.':
     'Az Ezüst havi 14 CUBE vagy évi 120 CUBE. Az Arany havi 30 CUBE vagy évi 252 CUBE. A pontos számok mindig az előfizetés ablakában vannak.',
   'Как отменить подписку?':
     'Hogyan mondom le az előfizetést?',
@@ -239,7 +239,7 @@ CW.словарь('hu', {
   'Как добавить своё действие?':
     'Hogyan adok hozzá saját műveletet?',
   'Кнопкой в разделе персонажей: название, команда, описание и чем выполнять, рукой, ногой, головой или всем телом. Само действие выбирается из шестнадцати готовых эффектов.':
-    'A figurák részében egy gombbal: név, parancs, leírás és hogy mivel történjen — kézzel, lábbal, fejjel vagy az egész testtel. Magát a műveletet tizenhat kész hatás közül választod.',
+    'A figurák részében egy gombbal: név, parancs, leírás és hogy mivel történjen (kézzel, lábbal, fejjel vagy az egész testtel). Magát a műveletet tizenhat kész hatás közül választod.',
   'Как крутятся предметы?':
     'Hogyan forognak a tárgyak?',
   'Пять режимов: по оси, против оси, через верх, через низ и вразнос. Раскрут от броска добавляется поверх выбранного режима.':
@@ -566,17 +566,17 @@ CW.словарь('hu', {
     '«{что}» kérdésre nincs válaszom. Amit ismerek, az a platform: CUBE és jutalmak, korlátok, swap, tárca, kulcsok, jelzések, kockák és csoportok, a kockajáték, az adások, a megjelenés és a hangparancsok.',
 
   /* ── v=919 · исправленные ответы ── */
-  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки — в «Заработать».":
+  "Начисления приходят в CUBE раз в сутки на Сильвере и Голде, на Випе они тренировочные: активный день в сети, свои посты и комментарии от 10 тысяч просмотров, приглашённые, оплатившие подписку, и надбавки за неделю, месяц и год подряд. Точные ставки в «Заработать».":
     "A jutalmak CUBE-ban jönnek naponta egyszer Silver és Gold esetén; VIP-nél csak gyakorlásként: aktív nap online, saját posztok és hozzászólások 10 000 megtekintéstől, meghívottak, akik fizettek előfizetést, és bónuszok egy hét, egy hónap és egy év folyamatosságért. A pontos díjak a „Keress” részben vannak.",
-  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: упёрся — действие просто не засчитывается, наказания за это нет.":
+  "Новых переписок 20, публикаций 50, комментариев 50, лайков 500, подписок 500. Просмотры не накручиваются вовсе. Счёт идёт по суткам UTC: если упёрся, действие просто не засчитывается, наказания за это нет.":
     "Új beszélgetés 20, poszt 50, hozzászólás 50, kedvelés 500, követés 500. A megtekintéseket nem lehet felfújni. A számlálás UTC-napok szerint megy: ha eléred a korlátot, a művelet egyszerűen nem számít, büntetés nincs.",
   "Через свайп: меняешь заработанные CUBE на крипту и указываешь свой адрес. Заявка от $5, до $2000 в сутки, комиссию сети платит получатель. Проверяем вручную и отправляем, обычно в течение рабочего дня. Выплат в долларах на карту нет.":
     "A swapon keresztül: a megkeresett CUBE-ot kriptóra váltod, és megadod a címedet. Igénylés 5 $-tól, napi 2000 $-ig; a hálózati díjat a címzett fizeti. Kézzel ellenőrizzük és küldjük, általában egy munkanapon belül. Dollárkifizetés kártyára nincs.",
-  "Вип — бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер — 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд — 30 CUBE в месяц: 33 куба и всё сразу.":
+  "Вип бесплатный: 3 куба, лента, игры, чаты и группы. Сильвер стоит 14 CUBE в месяц: 11 кубов, сигналы, маркет, эфиры и начисления CUBE. Голд стоит 30 CUBE в месяц: 33 куба и всё сразу.":
     "A VIP ingyenes: 3 kocka, hírfolyam, játékok, csevegések és csoportok. A Silver havi 14 CUBE: 11 kocka, jelzések, piac, élő adások és CUBE-jutalmak. A Gold havi 30 CUBE: 33 kocka és minden egyszerre.",
   "Что даёт подписка?":
     "Mit ad az előfizetés?",
-  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер — когда Голд закончится.":
+  "Сильвер и Голд открывают настоящие начисления CUBE (на Випе они тренировочные), сигналы, маркет, эфиры и больше кубов. С Сильвера на Голд можно перейти сразу: остаток Сильвера пересчитается в дни Голда. С Голда на Сильвер можно перейти, когда Голд закончится.":
     "A Silver és a Gold valódi CUBE-jutalmakat nyit meg (VIP-nél ezek gyakorlásként mennek), jelzéseket, a piacot, élő adásokat és több kockát. Silverről Goldra azonnal lehet váltani: a Silver maradéka Gold-napokra számolódik át. Goldról Silverre csak a Gold lejárta után.",
   "Реакции показывают автору, что пост понравился. CUBE за них не начисляются: платятся посты и комментарии от 10 тысяч просмотров. Лайков в сутки можно поставить до 500.":
     "A reakciók megmutatják a szerzőnek, hogy tetszett a poszt. CUBE nem jár értük: a posztokat és hozzászólásokat 10 000 megtekintéstől fizetjük. Naponta legfeljebb 500 kedvelés adható.",
