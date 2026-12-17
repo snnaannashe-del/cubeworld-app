@@ -4848,4 +4848,6 @@ CW.словарь('nl', {
   "проверяю файлы…": "bestanden controleren…",
   "Не прошло проверку:": "Niet door de controle:",
   "не принят": "niet geaccepteerd",
+  /* v=1236 · проверка безопасности: имена */
+  "выдаёт себя за поддержку или известную компанию": "doet zich voor als support of een bekend bedrijf",
 });

@@ -4848,4 +4848,6 @@ CW.словарь('tr', {
   "проверяю файлы…": "dosyalar kontrol ediliyor…",
   "Не прошло проверку:": "Kontrolden geçmedi:",
   "не принят": "kabul edilmedi",
+  /* v=1236 · проверка безопасности: имена */
+  "выдаёт себя за поддержку или известную компанию": "destek ekibi ya da tanınmış bir şirket gibi davranıyor",
 });
