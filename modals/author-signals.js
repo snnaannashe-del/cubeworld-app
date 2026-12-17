@@ -112,7 +112,8 @@ CW.модаль('author-signals', function (данные) {
   function оплатить(б) {
     б.disabled = true;
     CW.спросить('/signals/authors/' + КТО + '/subscribe', { способ: 'POST', сроком: 20000 })
-      .then(function () {
+      .then(function (о) {
+        if (CW.послеОплаты) CW.послеОплаты(о);
         CW.сказать(Т('Подписка оформлена: сигналы автора открыты'), 3500);
         if (данные.потом) { try { данные.потом(); } catch (е) {} }
         взять();
