@@ -867,11 +867,11 @@
       + '<div class="дх-формы-имя">' + CW.безопасно(Т('Форма')) + '</div>'
       + '<div class="дх-формы-ряд">'
       +   '<button type="button" class="дх-стрелка влево" aria-label="‹">' + CW.значок('влево', 16) + '</button>'
-      +   '<div class="дх-формы">'
+      +   '<div class="дх-формы"><div class="дх-ход">'
       +     ФОРМЫ.map(function (ф) {
               return '<button type="button" data-форма="' + ф + '"></button>';
             }).join('')
-      +   '</div>'
+      +   '</div></div>'
       +   '<button type="button" class="дх-стрелка вправо" aria-label="›">' + CW.значок('вправо', 16) + '</button>'
       + '</div>'
       + '<label class="дх-ползунок"><span>' + CW.безопасно(Т('Цвет')) + '</span>'
@@ -910,12 +910,77 @@
       'сердце': Т('Сердце'), 'молния': Т('Молния')
     };
     /* Ряд форм — слайдер: листается пальцем, колесом мыши и стрелками. */
+    /* v=1236 · Анни: «на айфоне всё равно тяжко идёт, дёргается». Safari
+       на iPhone прокручивал ленту с двадцатью объёмными фигурками через
+       перерисовку, а привязка к карточке дёргала её в конце броска.
+       Теперь лента не прокручивается, а едет целиком одним слоем
+       (translate3d): палец тянет, после броска она катится с затуханием и
+       мягко упирается в края. Фигурки не перерисовываются вовсе. */
     var лента = В.тело.querySelector('.дх-формы');
-    В.тело.querySelector('.дх-стрелка.влево').onclick = function () { лента.scrollBy({ left: -270, behavior: 'smooth' }); };
-    В.тело.querySelector('.дх-стрелка.вправо').onclick = function () { лента.scrollBy({ left: 270, behavior: 'smooth' }); };
+    var ход = лента.querySelector('.дх-ход');
+    var поз = 0, катим = 0;
+    function предел() { return Math.max(0, ход.scrollWidth - лента.clientWidth); }
+    function поставить(x, плавно) {
+      поз = Math.max(0, Math.min(предел(), x));
+      ход.style.transition = плавно ? 'transform .35s cubic-bezier(.2,.8,.2,1)' : 'none';
+      ход.style.transform = 'translate3d(' + (-поз) + 'px,0,0)';
+    }
+    function стоп() { if (катим) { cancelAnimationFrame(катим); катим = 0; } }
+    В.тело.querySelector('.дх-стрелка.влево').onclick = function () { стоп(); поставить(поз - 270, true); };
+    В.тело.querySelector('.дх-стрелка.вправо').onclick = function () { стоп(); поставить(поз + 270, true); };
     лента.addEventListener('wheel', function (е) {
-      if (Math.abs(е.deltaY) > Math.abs(е.deltaX)) { лента.scrollLeft += е.deltaY; е.preventDefault(); }
+      var д2 = Math.abs(е.deltaX) > Math.abs(е.deltaY) ? е.deltaX : е.deltaY;
+      if (!д2) return;
+      е.preventDefault(); стоп(); поставить(поз + д2, false);
     }, { passive: false });
+    var тяга = null, тянули = false;
+    лента.addEventListener('pointerdown', function (е) {
+      if (е.button !== undefined && е.button !== 0) return;
+      стоп();
+      тяга = { x: е.clientX, y: е.clientY, от: поз, ид: е.pointerId, след: [{ x: е.clientX, t: performance.now() }], идёт: false };
+      тянули = false;
+    });
+    лента.addEventListener('pointermove', function (е) {
+      if (!тяга || е.pointerId !== тяга.ид) return;
+      var dx = е.clientX - тяга.x, dy = е.clientY - тяга.y;
+      if (!тяга.идёт) {
+        if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return;
+        тяга.идёт = true; тянули = true;
+        try { лента.setPointerCapture(е.pointerId); } catch (о) {}
+      }
+      var x = тяга.от - dx, м = предел();
+      if (x < 0) x = x / 3; else if (x > м) x = м + (x - м) / 3;   /* тянется за край с упором */
+      поз = x;
+      ход.style.transition = 'none';
+      ход.style.transform = 'translate3d(' + (-x) + 'px,0,0)';
+      тяга.след.push({ x: е.clientX, t: performance.now() });
+      if (тяга.след.length > 6) тяга.след.shift();
+    });
+    function отпустить(е) {
+      if (!тяга || (е && е.pointerId !== тяга.ид)) return;
+      var т = тяга; тяга = null;
+      if (!т.идёт) return;
+      var а = т.след[0], б = т.след[т.след.length - 1];
+      var v = (б.t - а.t) > 0 ? -(б.x - а.x) / (б.t - а.t) : 0;   /* px за мс */
+      if (поз < 0 || поз > предел()) { поставить(поз, true); return; }
+      var было = performance.now();
+      (function катить() {
+        var сейчас = performance.now(), dt = Math.min(32, сейчас - было); было = сейчас;
+        v *= Math.pow(0.995, dt);
+        var x = поз + v * dt;
+        if (x < 0 || x > предел() || Math.abs(v) < 0.02) { поставить(x, Math.abs(v) >= 0.02); катим = 0; return; }
+        поз = x;
+        ход.style.transition = 'none';
+        ход.style.transform = 'translate3d(' + (-x) + 'px,0,0)';
+        катим = requestAnimationFrame(катить);
+      })();
+    }
+    лента.addEventListener('pointerup', отпустить);
+    лента.addEventListener('pointercancel', отпустить);
+    /* Протащил — это не нажатие: фигуру не выбираем. */
+    лента.addEventListener('click', function (е) {
+      if (тянули) { е.stopPropagation(); е.preventDefault(); тянули = false; }
+    }, true);
     Array.prototype.forEach.call(В.тело.querySelectorAll('.дх-формы [data-форма]'), function (б) {
       var ф = б.getAttribute('data-форма');
       var мини = кубДуха(34, { вид: 'куб', форма: ф, цвет: д.цвет, прозрачность: 0.5 });
@@ -945,7 +1010,7 @@
     В.открыть();
     setTimeout(function () {
       var в = лента.querySelector('button.выбран');
-      if (в) лента.scrollLeft = в.offsetLeft - (лента.clientWidth - в.offsetWidth) / 2;
+      if (в) поставить(в.offsetLeft - (лента.clientWidth - в.offsetWidth) / 2, false);
     }, 60);
     return В;
   }
@@ -1198,8 +1263,9 @@
          и жёсткая привязка к карточке. Теперь фигурки в ряду стоят
          неподвижно под углом, крутится только выбранная, прокрутка
          прямая, привязка мягкая. */
-      '.дх-формы{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:2px 2px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;}',
-      '.дх-формы button{flex:0 0 84px;scroll-snap-align:center;contain:layout paint;}',
+      '.дх-формы{overflow:hidden;touch-action:pan-y;padding:2px 2px 8px;-webkit-user-select:none;user-select:none;}',
+      '.дх-ход{display:flex;gap:8px;width:max-content;will-change:transform;transform:translate3d(0,0,0);}',
+      '.дх-формы button{flex:0 0 84px;contain:layout paint;-webkit-touch-callout:none;}',
       '.дх-формы .дх-куб{animation:none;transform:rotateX(-16deg) rotateY(-32deg);}',
       '.дх-формы button.выбран .дх-куб{animation:дх-вертеть 16s linear infinite;}',
       '.дх-формы .дх-грань{box-shadow:none;}',
