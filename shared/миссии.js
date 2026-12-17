@@ -497,7 +497,12 @@
   var ПАМЯТЬ_ЛЕТАЕТ = 'cw_дух_летает';
 
   /* v=1206 · Анна: «и можно было выбирать другие фигуры». */
-  var ФОРМЫ = ['куб', 'шар', 'пирамида', 'кристалл'];
+  /* v=1207 · Анна: «4 формы мало, 20, давай слайдер». */
+  var ФОРМЫ = ['куб', 'шар', 'пирамида', 'кристалл', 'тетраэдр', 'призма', 'шестигранник',
+               'восьмигранник', 'цилиндр', 'конус', 'веретено', 'алмаз', 'самоцвет', 'башня',
+               'монета', 'атом', 'планета', 'звезда', 'сердце', 'молния'];
+  /* Сфера стекла (круг поверх фигуры, всегда лицом к тебе) — у этих: */
+  var СО_СФЕРОЙ = { 'шар': 1, 'атом': 1, 'планета': 1 };
 
   function духПолный(д) {
     д = д || дух() || {};
@@ -532,6 +537,7 @@
     /* Шар стекла и аватар — не в вертящейся фигуре, а поверх неё: они
        всегда смотрят на тебя, и никакие повороты их не сбивают. */
     место.setAttribute('data-форма', д.форма);
+    место.toggleAttribute('data-сфера', !!СО_СФЕРОЙ[д.форма]);
     var сфера = document.createElement('i');
     сфера.className = 'дх-сфера';
     место.appendChild(сфера);
@@ -548,6 +554,7 @@
         Array.prototype.slice.call(куб.querySelectorAll('.дх-грань')).forEach(function (г) { куб.removeChild(г); });
         собратьФорму(куб, д.форма);
         место.setAttribute('data-форма', д.форма);
+        место.toggleAttribute('data-сфера', !!СО_СФЕРОЙ[д.форма]);
       }
       if (д.вид !== был) одетьВнутри(внутри, д);
     };
@@ -567,7 +574,87 @@
       if (стиль) г.style.cssText = стиль;
       куб.insertBefore(г, куб.firstChild);
     }
-    if (форма === 'шар') { грань('экватор'); return; }
+    function к(ч) { return 'calc(var(--р) * ' + (+ч).toFixed(4) + ')'; }
+    var ПИ = Math.PI;
+    /* Призма: n боковых прямоугольников вокруг оси и две крышки-многоугольника. */
+    function призма(n, r, h) {
+      var ап = r * Math.cos(ПИ / n), ш = 2 * r * Math.sin(ПИ / n) + 0.004;
+      for (var и = 0; и < n; и++) {
+        грань('бок', 'left:' + к(0.5 - ш / 2) + ';top:' + к(0.5 - h / 2) + ';width:' + к(ш) + ';height:' + к(h)
+          + ';transform:rotateY(' + (360 / n * и) + 'deg) translateZ(' + к(ап) + ');');
+      }
+      крышка(n, r, 'rotateX(90deg) translateZ(' + к(h / 2) + ')', true);
+      крышка(n, r, 'rotateX(-90deg) translateZ(' + к(h / 2) + ')');
+    }
+    /* Верхняя крышка (rotateX(90deg)) смотрит «вверх» назад, нижняя — вперёд:
+       у нечётных многоугольников верхнюю надо развернуть на пол-оборота. */
+    function крышка(n, r, т, верхняя) {
+      var т2 = [];
+      for (var и = 0; и < n; и++) {
+        var у = 2 * ПИ * и / n + ПИ / n + (верхняя ? ПИ : 0);
+        т2.push((50 + 50 * Math.sin(у)).toFixed(1) + '% ' + (50 - 50 * Math.cos(у)).toFixed(1) + '%');
+      }
+      грань('крышка', 'left:' + к(0.5 - r) + ';top:' + к(0.5 - r) + ';width:' + к(2 * r) + ';height:' + к(2 * r)
+        + ';clip-path:polygon(' + т2.join(',') + ');transform:' + т + ';');
+    }
+    /* Пирамида из n треугольников; вниз = остриём вниз (для веретена и алмазов). */
+    function шатёр(n, r, h, низ, сдвиг) {
+      var ап = r * Math.cos(ПИ / n), ш = 2 * r * Math.sin(ПИ / n) + 0.004;
+      var скат = Math.sqrt(h * h + ап * ап), угол = Math.atan(ап / h) * 180 / ПИ;
+      var y0 = 0.5 + (сдвиг || 0);
+      for (var и = 0; и < n; и++) {
+        var поз = 'left:' + к(0.5 - ш / 2) + ';width:' + к(ш) + ';height:' + к(скат) + ';';
+        поз += низ ? 'top:' + к(y0) + ';transform-origin:50% 0;'
+                   : 'top:' + к(y0 - скат) + ';transform-origin:50% 100%;';
+        грань(низ ? 'тр-н' : 'тр-в', поз + 'transform:rotateY(' + (360 / n * и) + 'deg) translateZ(' + к(ап) + ') rotateX(' + (низ ? -угол : угол) + 'deg);');
+      }
+    }
+    function кольцо(т, r) {
+      r = r || 0.48;
+      грань('экватор', 'inset:auto;left:' + к(0.5 - r) + ';top:' + к(0.5 - r) + ';width:' + к(2 * r) + ';height:' + к(2 * r) + ';transform:' + т + ';');
+    }
+    /* Плоская фигура из двух стёкол — вертится, как монетка. */
+    function пластина(точки) {
+      var cp = 'clip-path:polygon(' + точки.join(',') + ');';
+      грань('пласт', cp + 'transform:translateZ(' + к(0.04) + ');');
+      грань('пласт', cp + 'transform:translateZ(' + к(-0.04) + ');');
+    }
+    function звезда() {
+      var т = [];
+      for (var и = 0; и < 10; и++) {
+        var у = ПИ * и / 5, r = и % 2 ? 21 : 50;
+        т.push((50 + r * Math.sin(у)).toFixed(1) + '% ' + (52 - r * Math.cos(у)).toFixed(1) + '%');
+      }
+      return т;
+    }
+    function сердце() {
+      var т = [];
+      for (var и = 0; и < 36; и++) {
+        var t = 2 * ПИ * и / 36;
+        var x = 16 * Math.pow(Math.sin(t), 3), y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+        т.push((50 + x * 2.9).toFixed(1) + '% ' + (45 - y * 2.9).toFixed(1) + '%');
+      }
+      return т;
+    }
+    switch (форма) {
+      case 'шар': кольцо('rotateX(90deg)'); return;
+      case 'тетраэдр': шатёр(3, 0.5, 0.85, false, 0.38); крышка(3, 0.5, 'translateY(' + к(0.38) + ') rotateX(-90deg)'); return;
+      case 'призма': призма(3, 0.5, 0.9); return;
+      case 'шестигранник': призма(6, 0.46, 0.8); return;
+      case 'восьмигранник': призма(8, 0.46, 0.7); return;
+      case 'цилиндр': призма(20, 0.4, 0.9); return;
+      case 'конус': шатёр(20, 0.42, 0.9, false, 0.45); крышка(20, 0.42, 'translateY(' + к(0.45) + ') rotateX(-90deg)'); return;
+      case 'веретено': шатёр(20, 0.34, 0.5, false); шатёр(20, 0.34, 0.5, true); return;
+      case 'алмаз': шатёр(8, 0.48, 0.18, false, -0.12); шатёр(8, 0.48, 0.55, true, -0.12); крышка(8, 0.48, 'translateY(' + к(-0.12) + ') rotateX(90deg)', true); крышка(8, 0.3, 'translateY(' + к(-0.3) + ') rotateX(90deg)', true); return;
+      case 'самоцвет': шатёр(5, 0.42, 0.42, false); шатёр(5, 0.42, 0.42, true); return;
+      case 'башня': призма(4, 0.33, 1); return;
+      case 'монета': призма(24, 0.47, 0.14); return;
+      case 'атом': кольцо('rotateX(90deg)'); кольцо('rotateX(90deg) rotateY(60deg)'); кольцо('rotateX(90deg) rotateY(-60deg)'); return;
+      case 'планета': кольцо('rotateX(62deg) rotateY(-14deg)', 0.5); кольцо('rotateX(62deg) rotateY(-14deg)', 0.42); return;
+      case 'звезда': пластина(звезда()); return;
+      case 'сердце': пластина(сердце()); return;
+      case 'молния': пластина(['58% 0%', '18% 56%', '46% 56%', '36% 100%', '84% 40%', '56% 40%', '72% 0%']); return;
+    }
     if (форма === 'пирамида') {
       /* основание s, высота .95s: угол наклона грани atan(.5/.95) ≈ 27.8° */
       [0, 90, 180, 270].forEach(function (у) {
@@ -726,10 +813,14 @@
       +   '<button type="button" data-вид="куб"><span>' + CW.значок('куб', 20) + '</span>' + CW.безопасно(Т('Просто свет')) + '</button>'
       + '</div>'
       + '<div class="дх-формы-имя">' + CW.безопасно(Т('Форма')) + '</div>'
-      + '<div class="дх-формы">'
-      +   ФОРМЫ.map(function (ф) {
-            return '<button type="button" data-форма="' + ф + '"></button>';
-          }).join('')
+      + '<div class="дх-формы-ряд">'
+      +   '<button type="button" class="дх-стрелка влево" aria-label="‹">' + CW.значок('влево', 16) + '</button>'
+      +   '<div class="дх-формы">'
+      +     ФОРМЫ.map(function (ф) {
+              return '<button type="button" data-форма="' + ф + '"></button>';
+            }).join('')
+      +   '</div>'
+      +   '<button type="button" class="дх-стрелка вправо" aria-label="›">' + CW.значок('вправо', 16) + '</button>'
       + '</div>'
       + '<label class="дх-ползунок"><span>' + CW.безопасно(Т('Цвет')) + '</span>'
       +   '<input type="range" min="0" max="360" step="1" class="дх-цвет"></label>'
@@ -758,7 +849,21 @@
         if (м) покрасить(м, { цвет: д.цвет, прозрачность: 0.5 });
       });
     }
-    var ИМЕНА_ФОРМ = { 'куб': Т('Куб'), 'шар': Т('Шар'), 'пирамида': Т('Пирамида'), 'кристалл': Т('Кристалл') };
+    var ИМЕНА_ФОРМ = {
+      'куб': Т('Куб'), 'шар': Т('Шар'), 'пирамида': Т('Пирамида'), 'кристалл': Т('Кристалл'),
+      'тетраэдр': Т('Тетраэдр'), 'призма': Т('Призма'), 'шестигранник': Т('Шестигранник'),
+      'восьмигранник': Т('Восьмигранник'), 'цилиндр': Т('Цилиндр'), 'конус': Т('Конус'),
+      'веретено': Т('Веретено'), 'алмаз': Т('Алмаз'), 'самоцвет': Т('Самоцвет'), 'башня': Т('Башня'),
+      'монета': Т('Монета'), 'атом': Т('Атом'), 'планета': Т('Планета'), 'звезда': Т('Звезда'),
+      'сердце': Т('Сердце'), 'молния': Т('Молния')
+    };
+    /* Ряд форм — слайдер: листается пальцем, колесом мыши и стрелками. */
+    var лента = В.тело.querySelector('.дх-формы');
+    В.тело.querySelector('.дх-стрелка.влево').onclick = function () { лента.scrollBy({ left: -270 }); };
+    В.тело.querySelector('.дх-стрелка.вправо').onclick = function () { лента.scrollBy({ left: 270 }); };
+    лента.addEventListener('wheel', function (е) {
+      if (Math.abs(е.deltaY) > Math.abs(е.deltaX)) { лента.scrollLeft += е.deltaY; е.preventDefault(); }
+    }, { passive: false });
     Array.prototype.forEach.call(В.тело.querySelectorAll('.дх-формы [data-форма]'), function (б) {
       var ф = б.getAttribute('data-форма');
       var мини = кубДуха(34, { вид: 'куб', форма: ф, цвет: д.цвет, прозрачность: 0.5 });
@@ -786,6 +891,10 @@
     };
     обновить();
     В.открыть();
+    setTimeout(function () {
+      var в = лента.querySelector('button.выбран');
+      if (в) лента.scrollLeft = в.offsetLeft - (лента.clientWidth - в.offsetWidth) / 2;
+    }, 60);
     return В;
   }
 
@@ -947,13 +1056,31 @@
       '.дх-грань.крист-в,.дх-грань.крист-н{left:14%;right:14%;width:auto;height:calc(var(--р) * .62);top:auto;bottom:50%;transform-origin:50% 100%;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(to top,var(--дух-кромка) 0 4%,var(--дух-стекло) 4% 100%);}',
       '.дх-грань.крист-н{bottom:auto;top:50%;transform-origin:50% 0;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(to bottom,var(--дух-кромка) 0 4%,var(--дух-стекло) 4% 100%);}',
       '.дх-сфера{position:absolute;inset:2%;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.55),var(--дух-стекло) 38%,var(--дух-стекло) 70%,var(--дух-кромка) 100%);box-shadow:0 0 calc(var(--р) * .15) var(--дух-свет);}',
-      '.дх:not([data-форма="шар"]) .дх-сфера{display:none;}',
+      '.дх:not([data-сфера]) .дх-сфера{display:none;}',
       '.дх-грань.экватор{border-radius:50%;inset:2%;background:none;box-shadow:0 0 8px var(--дух-свет);border:2px solid var(--дух-кромка);transform:rotateX(90deg);}',
       '.дх[data-форма="пирамида"] .дх-внутри{inset:22% 18% 0;}',
       '.дх[data-форма="кристалл"] .дх-внутри{inset:18%;}',
       '.дх[data-форма="шар"] .дх-внутри{inset:14%;}',
+      /* общие грани новых фигур: без рамки, ребро — светлой полосой */
+      '.дх-грань.бок,.дх-грань.крышка,.дх-грань.тр-в,.дх-грань.тр-н,.дх-грань.пласт{inset:auto;border:0;border-radius:0;box-shadow:none;}',
+      '.дх-грань.бок{background:linear-gradient(90deg,var(--дух-кромка) 0 3%,var(--дух-стекло) 3% 97%,var(--дух-кромка) 97%);}',
+      '.дх-грань.крышка{background:radial-gradient(circle,var(--дух-стекло) 55%,var(--дух-кромка) 100%);}',
+      '.дх-грань.тр-в{clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(to top,var(--дух-кромка) 0 4%,var(--дух-стекло) 4% 100%);}',
+      '.дх-грань.тр-н{clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(to bottom,var(--дух-кромка) 0 4%,var(--дух-стекло) 4% 100%);}',
+      '.дх-грань.пласт{left:4%;top:4%;width:92%;height:92%;background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.45),var(--дух-стекло) 45%,var(--дух-кромка) 100%);}',
+      '.дх[data-форма="планета"] .дх-сфера{inset:22%;}',
+      '.дх[data-форма="атом"] .дх-сфера{inset:30%;}',
+      '.дх[data-форма="планета"] .дх-внутри,.дх[data-форма="атом"] .дх-внутри{inset:24%;}',
+      '.дх[data-форма="монета"] .дх-внутри,.дх[data-форма="звезда"] .дх-внутри,.дх[data-форма="сердце"] .дх-внутри,.дх[data-форма="молния"] .дх-внутри{inset:20%;}',
+      '.дх[data-форма="тетраэдр"] .дх-внутри,.дх[data-форма="конус"] .дх-внутри{inset:30% 22% 4%;}',
       '.дх-формы-имя{font-size:13px;font-weight:600;opacity:.8;margin:2px 0 6px;}',
-      '.дх-формы{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;}',
+      '.дх-формы-ряд{position:relative;margin-bottom:12px;}',
+      '.дх-формы{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;}',
+      '.дх-формы button{flex:0 0 84px;scroll-snap-align:center;}',
+      '.дх-формы .дх-куб{animation-duration:16s;}',
+      '.дх-стрелка{position:absolute;top:30px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(127,127,127,.35);background:rgba(10,12,30,.85);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;}',
+      '.дх-стрелка.влево{left:-6px;}', '.дх-стрелка.вправо{right:-6px;}',
+      '@media (hover:none){.дх-стрелка{display:none;}}',
       '.дх-формы button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 8px;border-radius:12px;border:1px solid rgba(127,127,127,.3);background:rgba(127,127,127,.08);color:inherit;font-size:12px;font-weight:600;cursor:pointer;}',
       '.дх-формы button.выбран{border-color:#22d3ee;background:rgba(34,211,238,.14);}',
       '@media (prefers-reduced-motion:reduce){.дх-куб,.дх-внутри,.дх-летун{animation:none;}}'
@@ -962,7 +1089,7 @@
   }
 
   CW.миссии = {
-    ЗОНЫ: ЗОНЫ, СПИСОК: СПИСОК, ЗВАНИЯ: ЗВАНИЯ,
+    ЗОНЫ: ЗОНЫ, ФОРМЫ: ФОРМЫ, СПИСОК: СПИСОК, ЗВАНИЯ: ЗВАНИЯ,
     узнать: узнать, разобрать: разобрать, звание: звание,
     заглянул: заглянул, пропустить: пропустить,
     дух: дух, духЗапомнить: духЗапомнить, духПолный: духПолный,

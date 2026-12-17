@@ -4728,4 +4728,13 @@ CW.словарь('id', {
   /* v=1206 · дух на всех страницах */
   "Духа можно перетащить пальцем или мышью в любое место": "Seret rohmu ke mana saja dengan jari atau mouse",
   "Сначала получи ключ": "Dapatkan kuncimu dulu",
+  /* v=1207 · 20 форм духа */
+  "Тетраэдр": "Tetrahedron",
+  "Шестигранник": "Segi enam",
+  "Восьмигранник": "Segi delapan",
+  "Веретено": "Kumparan",
+  "Башня": "Menara",
+  "Атом": "Atom",
+  "Планета": "Planet",
+  "Самоцвет": "Permata",
 });

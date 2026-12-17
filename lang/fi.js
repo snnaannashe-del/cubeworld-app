@@ -4728,4 +4728,13 @@ CW.словарь('fi', {
   /* v=1206 · дух на всех страницах */
   "Духа можно перетащить пальцем или мышью в любое место": "Vedä henkeä sormella tai hiirellä minne haluat",
   "Сначала получи ключ": "Hanki ensin avaimesi",
+  /* v=1207 · 20 форм духа */
+  "Тетраэдр": "Tetraedri",
+  "Шестигранник": "Kuusikulmio",
+  "Восьмигранник": "Kahdeksankulmio",
+  "Веретено": "Värttinä",
+  "Башня": "Torni",
+  "Атом": "Atomi",
+  "Планета": "Planeetta",
+  "Самоцвет": "Jalokivi",
 });
