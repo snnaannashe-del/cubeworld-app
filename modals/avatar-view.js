@@ -34,6 +34,13 @@ CW.модаль('avatar-view', function (данные) {
   сцена.appendChild(холст);
   var низ = CW.эл('div', 'ав-просмотр-низ');
   var итог = CW.эл('div', 'ав-просмотр-итог');
+  /* v=1215 · Анна: «не хватает, какой у него уровень». В левом верхнем
+     углу над фигуркой — личный уровень и звание с карты миссий. Звание
+     считает та же карта (CW.миссии.звание) по числу пройденных уровней,
+     поэтому здесь и на карте оно одно и то же. */
+  var уровень = CW.эл('div', 'ав-уровень');
+  уровень.hidden = true;
+  сцена.appendChild(уровень);
   М.тело.appendChild(сцена);
   М.тело.appendChild(низ);
   М.тело.appendChild(итог);
@@ -43,8 +50,9 @@ CW.модаль('avatar-view', function (данные) {
   CW.нужен('shared/аватар.js').then(function () {
     var А = CW.аватар;
     var вид = свой ? А.мой() : null;
-    var откуда = свой ? Promise.resolve({ look: вид })
-                      : CW.спросить('/users/' + кто + '/look', { тихо: true });
+    var сервер = кто ? CW.спросить('/users/' + кто + '/look', { тихо: true }) : Promise.resolve(null);
+    сервер.then(показатьУровень).catch(function () {});
+    var откуда = свой ? Promise.resolve({ look: вид }) : сервер;
     return откуда.then(function (о) {
       var взгляд = о && о.look ? А.почистить(о.look) : А.поУмолчанию('m');
       return А.сцена(холст).then(function (сц) { С = сц; С.показать(взгляд); });
@@ -81,6 +89,18 @@ CW.модаль('avatar-view', function (данные) {
   function деньги(вид) {
     CW.открыть('ugame-money', { ид: кто, путь: '/users/' + кто, вид: вид, имя: данные.имя || '',
       человеку: true, готово: function (и) { if (и) { итоги = и; показатьИтог(); } } });
+  }
+
+  function показатьУровень(о) {
+    if (!о || о.level == null) return;
+    var грузим = CW.миссии ? Promise.resolve() : CW.нужен('shared/миссии.js');
+    грузим.catch(function () {}).then(function () {
+      var з = (CW.миссии && CW.миссии.звание && о.missions_done != null)
+        ? CW.миссии.звание(о.missions_done) : '';
+      уровень.innerHTML = '<b>' + CW.безопасно(Т.с('Уровень {н}', { н: о.level })) + '</b>'
+        + (з ? '<span>' + CW.безопасно(з) + '</span>' : '');
+      уровень.hidden = false;
+    });
   }
 
   function показатьИтог() {
