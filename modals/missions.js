@@ -232,7 +232,7 @@ CW.модаль('missions', function (данные) {
     if (Р.текущий < 0) {
       var финал = document.createElement('div');
       финал.className = 'мс-победа';
-      финал.textContent = Т('Весь путь пройден. Ты — Хозяин CubeWorld!');
+      финал.textContent = Т('Весь путь пройден. Ты — Разум и Дух CubeWorld!');
       путь.appendChild(финал);
     }
   }
