@@ -4421,4 +4421,8 @@ CW.словарь('es', {
   "Тело": "Cuerpo",
   "Шапки": "Gorros",
   "От авторов": "De creadores",
+  /* v=1195 · окно аватара: «Я в виртуальном мире», приближение */
+  "Я в виртуальном мире": "Yo en el mundo virtual",
+  "Крути пальцем, приближай двумя": "Arrastra para girar, pellizca para acercar",
+  "Крути мышью, колёсико приближает": "Arrastra para girar, la rueda acerca",
 });

@@ -4421,4 +4421,8 @@ CW.словарь('fr', {
   "Тело": "Corps",
   "Шапки": "Chapeaux",
   "От авторов": "Des créateurs",
+  /* v=1195 · окно аватара: «Я в виртуальном мире», приближение */
+  "Я в виртуальном мире": "Moi dans le monde virtuel",
+  "Крути пальцем, приближай двумя": "Glisse pour tourner, pince pour zoomer",
+  "Крути мышью, колёсико приближает": "Glisse pour tourner, la molette zoome",
 });

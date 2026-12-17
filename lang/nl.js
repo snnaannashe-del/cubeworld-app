@@ -4418,4 +4418,8 @@ CW.словарь('nl', {
   "Тело": "Lichaam",
   "Шапки": "Mutsen",
   "От авторов": "Van makers",
+  /* v=1195 · окно аватара: «Я в виртуальном мире», приближение */
+  "Я в виртуальном мире": "Ik in de virtuele wereld",
+  "Крути пальцем, приближай двумя": "Sleep om te draaien, knijp om te zoomen",
+  "Крути мышью, колёсико приближает": "Sleep om te draaien, scrollwiel zoomt",
 });
