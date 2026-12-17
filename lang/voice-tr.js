@@ -359,4 +359,6 @@ CW.словарь('tr', {
   "Создаём проект": "Proje oluşturuyoruz",
   "Открываю холст": "Tuvali açıyorum",
   "Открываю студию": "Stüdyoyu açıyorum",
+  /* v=1203 · карта миссий */
+  "Открываю карту миссий": "Görev haritasını açıyorum",
 });

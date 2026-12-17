@@ -359,4 +359,6 @@ CW.словарь('nl', {
   "Создаём проект": "We maken een project",
   "Открываю холст": "Ik open het doek",
   "Открываю студию": "Ik open de studio",
+  /* v=1203 · карта миссий */
+  "Открываю карту миссий": "Ik open de missiekaart",
 });

@@ -448,6 +448,12 @@ html.наливается .экран{ opacity:0; }
 /* v=926 · код языка больше не прячем: он с первой картинки верный
    (его вписывает строчка прямо в кнопке), и верх стоит неподвижно. */
 .язык{ transition:opacity .18s ease; }
+/* v=1202 · ракета карты миссий слева от языка */
+.шапка-право{ display:flex; align-items:center; gap:4px; }
+.миссии-кнопка{ display:flex; align-items:center; justify-content:center; width:34px; height:34px;
+  border:none; background:none; border-radius:10px; color:#f59e0b; cursor:pointer; }
+.миссии-кнопка:hover{ background:rgba(255,255,255,.07); }
+.миссии-кнопка svg{ width:18px; height:18px; }
 .экран{ transition:opacity .18s ease; }
 /* Вид окна ключа — в shared/ключ-окно.css, он общий с тарифом. */
 
@@ -544,12 +550,18 @@ html.наливается .экран{ opacity:0; }
     <div class="слово">Cube<span>World</span></div>
   </div>
 
+  <!-- v=1202 · Анна стрелкой: «куда добавить иконку, которая открывает
+       это всё» — ракета «Карта миссий» слева от языка. До входа карта
+       показывает путь целиком и первый урок — как войти по ключу. -->
+  <div class="шапка-право">
+  <button class="миссии-кнопка" id="кн-миссии" type="button" title="Карта миссий" aria-label="Карта миссий"></button>
   <div class="язык">
     <button class="язык-кнопка" id="язык-кнопка">
       <span id="язык-код"><script>/* v=926 · код языка сразу верный: прежде стояло RU и через миг менялось */(function(){var к='';try{к=localStorage.getItem('cw_ui_lang')||localStorage.getItem('cw_lang')||'';}catch(е){}document.write(((к||'en').split('-')[0]).toUpperCase().replace(/[^A-Z]/g,'').slice(0,3)||'EN');var с=document.currentScript;if(с)с.parentNode.removeChild(с);})();</script></span>
       <span class="уголок зн" data-знак="стрелка" data-размер="12"></span>
     </button>
     <div class="язык-список" id="язык-список"></div>
+  </div>
   </div>
 </div>
 
@@ -995,6 +1007,17 @@ document.querySelectorAll('.тариф').forEach(function (к) {
     весть('весть', Т('Тебя позвали к человеку. Войди своим ключом, '
                  + 'и я открою его страницу.'), 'ждём');
   }
+})();
+
+/* v=1202 · ракета «Карта миссий». До входа карта открывается гостем:
+   виден весь путь, а первый урок рассказывает, как войти по ключу. */
+(function () {
+  var кн = document.getElementById('кн-миссии');
+  if (!кн) return;
+  кн.innerHTML = CW.значок('ракета');
+  кн.title = Т('Карта миссий');
+  кн.setAttribute('aria-label', Т('Карта миссий'));
+  кн.onclick = function () { CW.открыть('missions', { гость: !CW.вошли() }); };
 })();
 
 CW.выборЯзыка.подключить({

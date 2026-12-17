@@ -359,4 +359,6 @@ CW.словарь('sv', {
   "Создаём проект": "Vi skapar ett projekt",
   "Открываю холст": "Öppnar duken",
   "Открываю студию": "Öppnar studion",
+  /* v=1203 · карта миссий */
+  "Открываю карту миссий": "Öppnar uppdragskartan",
 });
