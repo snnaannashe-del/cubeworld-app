@@ -1207,7 +1207,13 @@
          пониже середины, и становится чуть меньше, чтобы не закрывать
          то, ради чего окно открыли. Закрыли окно, и дух возвращается
          на своё место. */
-      'body:has(.ок-подложка.видно:not(.своя-страница):not(.свёрнут)) .дх-летун{left:auto!important;right:4px!important;top:auto!important;bottom:calc(22vh + var(--низ-край,env(safe-area-inset-bottom,0px)))!important;scale:.78;transform-origin:right bottom;}',
+      /* v=1243 · Анни: «когда я нажал Юниверс или Танцы с кубами, дух
+         меняет точку и там двигать нельзя; он просто должен быть на
+         своём месте, и всё». Отход к правому краю держался на !important,
+         и он же перебивал место, куда человек дух перетащил. Правило
+         убрано: при открытом окне дух стоит там, где стоял, и
+         перетаскивается как обычно. Поверх окна он виден и так: его
+         слой выше слоя окон. */
       '.дх-меню{position:fixed;inset:0;z-index:2147483000;background:rgba(3,4,16,0);transition:background .2s;}',
       '.дх-меню.открыто{background:rgba(3,4,16,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);}',
       '.дх-центр{position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;}',
