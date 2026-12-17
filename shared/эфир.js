@@ -105,7 +105,14 @@
     if (!з || !з.открыто) return;
     if (!CW.токен || !CW.токен()) return;
     if (документ.querySelector('.ок-подложка[data-окно="соцсети"]')) return;
-    if (CW.открыть) CW.открыть('social', { вернуть: з });
+    /* v=1233 · Сначала дух, потом кубик «Соцсетей» (shared/shell.js,
+       CW.духЕдет). Дух не приехал за полторы секунды — не ждём. */
+    var дух = CW.духЕдет || Promise.resolve();
+    var срок = new Promise(function (р) { окно.setTimeout(р, 1500); });
+    Promise.race([дух, срок]).then(function () {
+      if (документ.querySelector('.ок-подложка[data-окно="соцсети"]')) return;
+      if (CW.открыть) CW.открыть('social', { вернуть: з });
+    });
   }
 
   if (документ.readyState === 'loading') {
