@@ -359,4 +359,6 @@ CW.словарь('de', {
   "Создаём проект": "Wir erstellen ein Projekt",
   "Открываю холст": "Öffne die Leinwand",
   "Открываю студию": "Öffne das Studio",
+  /* v=1203 · карта миссий */
+  "Открываю карту миссий": "Ich öffne die Missionskarte",
 });

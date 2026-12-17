@@ -744,6 +744,16 @@
     микрофон.onclick = function () { if (CW.разбудитьРечь) CW.разбудитьРечь(); голос(true); };
     право.appendChild(микрофон);
 
+    /* ── РАКЕТА: КАРТА МИССИЙ (v=1202) ──
+       Анна стрелкой: между микрофоном и ключом. Путь по всему
+       CubeWorld уровень за уровнем — modals/missions.js. */
+    var миссии = э('button', 'об-круг');
+    миссии.innerHTML = CW.значок('ракета');
+    миссии.title = Т('Карта миссий');
+    миссии.style.color = '#f59e0b';
+    миссии.onclick = function () { CW.открыть('missions'); };
+    право.appendChild(миссии);
+
     function голос(переключить) {
       return CW.нужен('shared/голос.js').then(function () {
         CW.голос.следить(function () {

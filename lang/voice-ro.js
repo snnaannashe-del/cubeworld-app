@@ -359,4 +359,6 @@ CW.словарь('ro', {
   "Создаём проект": "Creăm un proiect",
   "Открываю холст": "Deschid pânza",
   "Открываю студию": "Deschid studioul",
+  /* v=1203 · карта миссий */
+  "Открываю карту миссий": "Deschid harta misiunilor",
 });

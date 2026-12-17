@@ -243,4 +243,6 @@ CW.словарь('en', {
   "Создаём проект": "Creating a project",
   "Открываю холст": "Opening the canvas",
   "Открываю студию": "Opening the studio",
+  /* v=1203 · карта миссий */
+  "Открываю карту миссий": "Opening the mission map",
 });

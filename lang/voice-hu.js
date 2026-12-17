@@ -359,4 +359,6 @@ CW.словарь('hu', {
   "Создаём проект": "Projektet hozunk létre",
   "Открываю холст": "Megnyitom a vásznat",
   "Открываю студию": "Megnyitom a stúdiót",
+  /* v=1203 · карта миссий */
+  "Открываю карту миссий": "Megnyitom a küldetéstérképet",
 });
