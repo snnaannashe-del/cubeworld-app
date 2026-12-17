@@ -1591,8 +1591,8 @@ CW.словарь('nl', {
   'ждёт': 'wacht',
   'онлайн': 'online',
   'XP растёт от того же, за что идут награды:': 'XP groeit van hetzelfde waarvoor de beloningen komen:',
-  '{закрытых} закрытых · {процент}% в плюс · при равной ставке {сумма} · худшая серия убытков {серия}': '{закрытых} gesloten · {процент}% in de plus · bij gelijke inzet',
-  '{закрытых} закрытых · процент покажем после {всего} (осталось {надо})': '{закрытых} gesloten · het percentage laten we zien na {всего}',
+  '{закрытых} закрытых · {процент}% в плюс · при равной ставке {сумма} · худшая серия убытков {серия}': '{закрытых} gesloten · {процент}% in de plus · bij gelijke inzet {сумма} · slechtste verliesreeks {серия}',
+  '{закрытых} закрытых · процент покажем после {всего} (осталось {надо})': '{закрытых} gesloten · het percentage laten we zien na {всего} (nog {надо})',
   '{н} чел.': '{н} pers.',
   'Без описания': 'Zonder omschrijving',
   'Больше не сообщаю о нём': 'Ik meld je niets meer over hem',
@@ -4799,4 +4799,6 @@ CW.словарь('nl', {
   "Питомец": "Huisdier",
   "Пока ты без ключа, вид хранится в этом браузере. Получишь ключ — он перейдёт в аккаунт.": "Zolang je geen sleutel hebt, wordt je look in deze browser bewaard. Zodra je een sleutel hebt, gaat hij naar je account.",
   "Меню": "Menu",
+  "на полке": "op de plank",
+  "Запись уйдёт в назначенное время, если CubeWorld открыт хотя бы в одной вкладке. Закрыт: уйдёт при первом открытии после срока. Отправки с выключенным устройством сервер пока не умеет.": "Het bericht gaat op het gekozen tijdstip uit als CubeWorld in minstens één tabblad open is. Is het gesloten, dan gaat het uit zodra je het daarna opent. Versturen terwijl je apparaat uit staat, kan de server nog niet.",
 });

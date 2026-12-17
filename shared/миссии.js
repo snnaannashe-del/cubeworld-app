@@ -1128,13 +1128,21 @@
       '.дх-летун{position:fixed;left:16px;bottom:calc(104px + var(--низ-край,env(safe-area-inset-bottom,0px)));z-index:2147482000;padding:6px;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:дх-плыть 7s ease-in-out infinite;}',
       '@keyframes дх-плыть{0%,100%{translate:0 0;}25%{translate:10px -12px;}50%{translate:22px -4px;}75%{translate:8px -16px;}}',
       'body:has(.дх-меню) .дх-летун{visibility:hidden;}',
+      /* v=1228 · Проверка после 1227: дух стоял поверх любого открытого
+         окна (z-index выше всех) и закрывал то, ради чего окно открыли:
+         цвета кожи в «Мой аватар», фигурку в окне аватара, кружки уровней
+         в карте миссий, ленту редактора историй. Пока поверх страницы
+         открыто окно, дух прячется; закрыли окно — он снова на месте. */
+      'body:has(.ок-подложка.видно:not(.своя-страница)) .дх-летун{visibility:hidden;}',
       '.дх-меню{position:fixed;inset:0;z-index:2147483000;background:rgba(3,4,16,0);transition:background .2s;}',
       '.дх-меню.открыто{background:rgba(3,4,16,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);}',
       '.дх-центр{position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;}',
       '.дх-пункт{position:absolute;transform:translate(-50%,-50%);border:0;background:none;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0;transition:transform .26s cubic-bezier(.3,1.4,.5,1),opacity .2s;}',
       '.дх-меню.открыто .дх-пункт{opacity:1;transform:translate(calc(-50% + var(--х)),calc(-50% + var(--у)));}',
       '.дх-пункт .круг{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--цвет);background:rgba(12,14,36,.92);border:2px solid var(--цвет);box-shadow:0 0 18px -4px var(--цвет);}',
-      '.дх-пункт .подпись{font-size:11.5px;font-weight:700;white-space:nowrap;text-shadow:0 1px 4px #000;max-width:116px;overflow:hidden;text-overflow:ellipsis;}',
+      /* v=1228 · Подпись в две строки, а не с многоточием: на немецком
+         было «Farbe und Transp…», на японском «アバターを着せ替…». */
+      '.дх-пункт .подпись{font-size:11.5px;font-weight:700;line-height:1.15;text-align:center;white-space:normal;overflow-wrap:anywhere;text-shadow:0 1px 4px #000;width:max-content;max-width:116px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}',
       '.дх-сцена{display:flex;justify-content:center;padding:18px 0 22px;border-radius:16px;background:radial-gradient(circle at 50% 40%,#1c1f4a,#05060f);margin-bottom:12px;}',
       '.дх-выбор{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}',
       '.дх-выбор button{display:flex;align-items:center;justify-content:center;gap:6px;height:42px;border-radius:12px;border:1px solid rgba(127,127,127,.3);background:rgba(127,127,127,.08);color:inherit;font-weight:600;cursor:pointer;}',

@@ -1591,8 +1591,8 @@ CW.словарь('fi', {
   'ждёт': 'odottaa',
   'онлайн': 'verkossa',
   'XP растёт от того же, за что идут награды:': 'XP kasvaa samasta, mistä palkkiotkin tulevat:',
-  '{закрытых} закрытых · {процент}% в плюс · при равной ставке {сумма} · худшая серия убытков {серия}': '{закрытых} suljettua · {процент}% plussalla · samalla panoksella',
-  '{закрытых} закрытых · процент покажем после {всего} (осталось {надо})': '{закрытых} suljettua · prosentin näytämme {всего} jälkeen',
+  '{закрытых} закрытых · {процент}% в плюс · при равной ставке {сумма} · худшая серия убытков {серия}': '{закрытых} suljettua · {процент}% plussalla · samalla panoksella {сумма} · pahin tappioputki {серия}',
+  '{закрытых} закрытых · процент покажем после {всего} (осталось {надо})': '{закрытых} suljettua · prosentin näytämme {всего} jälkeen ({надо} jäljellä)',
   '{н} чел.': '{н} hlö',
   'Без описания': 'Ilman kuvausta',
   'Больше не сообщаю о нём': 'En enää ilmoita hänestä',
@@ -4799,4 +4799,6 @@ CW.словарь('fi', {
   "Питомец": "Lemmikki",
   "Пока ты без ключа, вид хранится в этом браузере. Получишь ключ — он перейдёт в аккаунт.": "Kunnes saat avaimen, ulkonäkösi tallentuu tähän selaimeen. Kun saat avaimen, se siirtyy tilillesi.",
   "Меню": "Valikko",
+  "на полке": "hyllyssä",
+  "Запись уйдёт в назначенное время, если CubeWorld открыт хотя бы в одной вкладке. Закрыт: уйдёт при первом открытии после срока. Отправки с выключенным устройством сервер пока не умеет.": "Julkaisu lähtee asetettuna aikana, jos CubeWorld on auki vähintään yhdessä välilehdessä. Jos se on kiinni, julkaisu lähtee, kun avaat sen ajan jälkeen ensimmäisen kerran. Palvelin ei vielä osaa lähettää laitteen ollessa pois päältä.",
 });

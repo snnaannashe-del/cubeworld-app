@@ -1452,7 +1452,7 @@ function нарисоватьОписание(куда, т) {
   if (т.brand) куда.appendChild(ок('div', 'бренд', CW.безопасно(т.brand)));
 
   var з = document.createElement('h2');
-  з.textContent = т.title || 'Без названия';
+  з.textContent = т.title || Т('Без названия');
   куда.appendChild(з);
 
   /* ── ИМЯ ПРОДАВЦА — ДВЕРЬ ──
