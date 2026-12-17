@@ -361,4 +361,8 @@ CW.словарь('hu', {
   "Открываю студию": "Megnyitom a stúdiót",
   /* v=1203 · карта миссий */
   "Открываю карту миссий": "Megnyitom a küldetéstérképet",
+  /* v=1212 · аватар, коллекции и дух голосом */
+  "Открываю аватара": "Megnyitom az avatarodat",
+  "Открываю коллекции": "Megnyitom a gyűjteményeket",
+  "Открываю духа": "Megnyitom a szellemedet",
 });

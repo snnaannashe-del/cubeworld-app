@@ -361,4 +361,8 @@ CW.словарь('nl', {
   "Открываю студию": "Ik open de studio",
   /* v=1203 · карта миссий */
   "Открываю карту миссий": "Ik open de missiekaart",
+  /* v=1212 · аватар, коллекции и дух голосом */
+  "Открываю аватара": "Ik open je avatar",
+  "Открываю коллекции": "Ik open de verzamelingen",
+  "Открываю духа": "Ik open je geest",
 });

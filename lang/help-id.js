@@ -713,4 +713,117 @@ CW.словарь('id', {
     "Apa yang terjadi jika item dilaporkan?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
     "5 laporan dari orang yang berbeda menyembunyikan item: hanya kreator yang melihatnya. Itemmu sendiri bisa dihapus dengan tombol tempat sampah.",
+  /* ── Истории, цены, карта миссий, дух (v=1212) ── */
+  "Истории и музыка":
+    "Cerita dan musik",
+  "Цены у авторов":
+    "Harga kreator",
+  "Карта миссий":
+    "Peta misi",
+  "Дух":
+    "Roh",
+  "Как сделать историю?":
+    "Bagaimana cara membuat cerita?",
+  "Плюс в полосе историй или голосом «история». Откроется кадр 9:16 на весь экран: справа «Текст», «Стикеры», «Аудио», «Упомянуть», «Рисовать», «Скачать», внизу подпись, «Ваша история» или «Близкие друзья» и стрелка. История живёт сутки.":
+    "Tanda plus di bilah cerita atau dengan suara “cerita”. Terbuka bingkai 9:16 layar penuh: di kanan “Teks”, “Stiker”, “Audio”, “Sebut”, “Menggambar”, “Unduh”, di bawah keterangan, “Cerita Anda” atau “Teman dekat” dan panah. Cerita hidup sehari.",
+  "Как добавить музыку к истории?":
+    "Bagaimana menambahkan musik ke cerita?",
+  "Кнопка «Аудио»: поиск и настроения, ползунком выбираешь отрезок. Трек можно не искать, он сам подбирается под цвета снимка. «Без музыки» убирает его.":
+    "Tombol “Audio”: pencarian dan suasana hati, dengan penggeser kamu memilih bagian. Tidak perlu mencari, lagu dipilih sesuai warna foto. “Tanpa musik” menghapusnya.",
+  "Что такое «Близкие друзья»?":
+    "Apa itu “Teman dekat”?",
+  "История только для людей из твоего списка. В первый раз кнопка предложит выбрать людей, дальше «Изменить список». У них такая история с меткой «Близкие друзья» и зелёным ободком.":
+    "Cerita hanya untuk orang di daftarmu. Pertama kali tombol meminta kamu memilih orang, lalu “Ubah daftar”. Bagi mereka cerita berlabel “Teman dekat” dan cincin hijau.",
+  "Как отметить человека в истории?":
+    "Bagaimana menyebut seseorang di cerita?",
+  "Кнопка «Упомянуть», до десяти отметок на историю. Кто смотрит, нажимает на отметку и попадает к этому человеку.":
+    "Tombol “Sebut”, hingga sepuluh sebutan per cerita. Penonton mengetuknya dan sampai ke orang itu.",
+  "Можно ли сохранить свою историю себе?":
+    "Bisakah saya menyimpan cerita sendiri?",
+  "Да, кнопка «Скачать» в редакторе сохраняет готовый кадр на устройство.":
+    "Ya, tombol “Unduh” di editor menyimpan gambar jadi ke perangkat.",
+  "Как добавить музыку к посту или шорту?":
+    "Bagaimana menambahkan musik ke postingan atau short?",
+  "При создании поста или шорта кнопка «Музыка», то же окно, что у историй. В ленте трек играет вместе с постом.":
+    "Saat membuat postingan atau short, tombol “Musik”, jendela yang sama dengan cerita. Di beranda lagu diputar bersama postingan.",
+  "Можно ли продавать свою игру, арт или трек?":
+    "Bisakah saya menjual game, seni, atau lagu saya?",
+  "Да. При выкладке выбери «Бесплатно» или «За CUBE», от 1 до 100 000. Тариф не нужен, на Випе тоже можно.":
+    "Bisa. Saat memublikasikan pilih “Gratis” atau “Dengan CUBE”, dari 1 hingga 100.000. Tidak perlu langganan, di Vip juga bisa.",
+  "Почему работа размыта или не играет?":
+    "Mengapa karya buram atau tidak berbunyi?",
+  "Это платная работа. Арт до покупки размыт, у трека закрыт звук, игра не запускается. Кнопка «Купить за N CUBE» открывает её тебе насовсем.":
+    "Itu karya berbayar. Seni buram sampai dibeli, lagu tanpa suara, game tidak berjalan. Tombol “Beli seharga N CUBE” membukanya untukmu selamanya.",
+  "Как поменять цену своей работы?":
+    "Bagaimana mengubah harga karya saya?",
+  "Арт и трек: кнопкой с ценой в окне своей работы. Игра или приложение: в редакторе. Кто уже купил, у того работа остаётся.":
+    "Seni dan lagu: dengan tombol harga di jendela karyamu. Game dan aplikasi: di editor. Yang sudah membeli tetap menyimpannya.",
+  "Кому идут деньги за покупку работы?":
+    "Siapa yang menerima uang saat karya dibeli?",
+  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
+    "Separuh-separuh: separuh untuk kreator, separuh untuk platform. Tip dan hadiah untuk karya dibagi sama.",
+  "Что такое карта миссий?":
+    "Apa itu peta misi?",
+  "Пошаговое знакомство с CubeWorld, как прохождение игры: 106 уровней-планет в 21 зоне, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
+    "Perkenalan CubeWorld langkah demi langkah, seperti menamatkan game: 106 level-planet di 21 zona, dari kunci sampai pangkat “Pikiran dan Jiwa CubeWorld”. Setiap level punya penjelasan dan tombol “Mulai” yang langsung membawamu ke sana.",
+  "Где открыть карту миссий?":
+    "Di mana membuka peta misi?",
+  "Ракета на титульной странице, ракета в мире между глобусом и «Играми», шапка разделов, меню духа или голосом «миссии». После ключа карта открывается сама.":
+    "Roket di halaman depan, roket di dunia antara globe dan “Permainan”, kepala bagian, menu roh, atau dengan suara “misi”. Setelah kunci, peta terbuka sendiri.",
+  "Как засчитывается уровень?":
+    "Bagaimana level dihitung?",
+  "Сервер видит само дело: пост, группу, эфир, трек. Уровни-знакомства засчитываются, когда заглянул по кнопке «Начать», уроки кнопкой «Понятно». Сделанное раньше засчитывается само.":
+    "Server melihat tindakannya sendiri: postingan, grup, siaran, lagu. Level perkenalan dihitung saat kamu melihat lewat “Mulai”, pelajaran dengan “Mengerti”. Yang sudah kamu lakukan sebelumnya dihitung sendiri.",
+  "Можно ли пропустить уровень?":
+    "Bisakah saya melewati level?",
+  "Да, «Пропустить, уже знаю». Путь пойдёт дальше, но опыта и золота за пропуск нет. Сделаешь дело потом, и уровень засчитается.":
+    "Bisa, “Lewati, sudah tahu”. Jalur berlanjut, tetapi tanpa pengalaman dan emas. Lakukan nanti, dan level dihitung.",
+  "Какие есть звания?":
+    "Pangkat apa saja yang ada?",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 106 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
+    "Percikan dari 0 level, Tamu dari 5, Roh dari 15, Warga dari 30, Ahli dari 45, Kreator dari 60, Bintang dari 75, Legenda dari 90. Semua 106 level memberi pangkat “Pikiran dan Jiwa CubeWorld”. Setiap level memberi 40 XP.",
+  "Что значит «Портфолио: лицо или аноним»?":
+    "Apa arti “Portofolio: wajah atau anonim”?",
+  "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":
+    "Itulah kamu sebagai manusia. Pasang foto atau video di profil agar dikenali, atau tekan “Tetap anonim”. Kedua jalan menghitung level.",
+  "Что за уровень «Тренажёр Kvarc»?":
+    "Apa itu level “Pelatih Kvarc”?",
+  "Kvarc: симулятор криптобиржи в «Заработать». Открой его и пройди обучение, дальше он ведёт сам.":
+    "Kvarc adalah simulator bursa kripto di “Dapatkan”. Buka dan ikuti tutorialnya, setelah itu ia memandumu sendiri.",
+  "Что такое дух?":
+    "Apa itu roh?",
+  "Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
+    "Avatarmu di dalam bentuk kaca. Ia terbang di semua halaman dan di atas jendela, ketukan membuka menunya. Tamu tanpa kunci melihatnya di halaman depan.",
+  "Как поменять форму духа?":
+    "Bagaimana mengubah bentuk roh?",
+  "Меню духа → «Цвет и прозрачность». Там 20 форм в слайдере: от куба и шара до сердца и молнии. Внутри «Мой аватар внутри» или «Просто свет».":
+    "Menu roh → “Warna dan transparansi”. Ada 20 bentuk dalam penggeser, dari kubus dan bola sampai hati dan petir. Di dalam “Avatarku di dalam” atau “Cahaya saja”.",
+  "Как поменять цвет и прозрачность духа?":
+    "Bagaimana mengubah warna dan transparansi roh?",
+  "Меню духа → «Цвет и прозрачность», два ползунка, «Готово». Выбор хранится и на сервере, на другом устройстве дух тот же.":
+    "Menu roh → “Warna dan transparansi”, dua penggeser, “Selesai”. Pilihan juga disimpan di server, roh sama di perangkat lain.",
+  "Как передвинуть духа?":
+    "Bagaimana memindahkan roh?",
+  "Перетащи его пальцем или мышью в любое место. Место запоминается.":
+    "Seret dengan jari atau mouse ke mana saja. Tempatnya diingat.",
+  "Что в меню духа?":
+    "Apa isi menu roh?",
+  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Начать эфир», «Спрятать духа». Гостю открыты карта и цвет.":
+    "Ketuk roh: “Peta misi”, “Dandani avatar”, “Warna dan transparansi”, “Portofolio”, “Mulai siaran”, “Sembunyikan roh”. Tamu bisa memakai peta dan warna.",
+  "Как спрятать или вернуть духа?":
+    "Bagaimana menyembunyikan atau mengembalikan roh?",
+  "«Спрятать духа» в его меню. Вернуть: открой карту миссий, нажми на духа вверху и выбери «Пусть летает».":
+    "“Sembunyikan roh” di menunya. Untuk mengembalikan: buka peta misi, ketuk roh di atas, dan pilih “Biarkan terbang”.",
+  "Что за иконка аватара в профиле?":
+    "Apa ikon avatar di profil?",
+  "Первая иконка в шапке профиля. Открывает объёмную фигурку человека, её можно крутить. В своём профиле там кнопка «Изменить аватар».":
+    "Ikon pertama di kepala profil. Membuka figur 3D orang itu yang bisa diputar. Di profilmu sendiri ada tombol “Ubah avatar”.",
+  "Можно ли дать чаевые или подарок человеку просто так?":
+    "Bisakah saya memberi tip atau hadiah kepada seseorang begitu saja?",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
+    "Bisa: di profil orang lain, ikon avatar → “Tip” atau “Hadiah”. Bukan untuk postingan atau karya, begitu saja. Separuh untuk orang itu, separuh untuk platform.",
+  "Как поставить свой аватар в «Танцах с кубами»?":
+    "Bagaimana memasang avatar saya di “Tarian dengan kubus”?",
+  "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
+    "“Tarian dengan kubus” → “Karakter” → petak pertama “Avatarku”. Ia berdiri di tengah dunia menggantikan panda, kubus beterbangan di sekitarnya. Elus, gelitik, pukul, gerakan tangan, aksi sendiri, dan suara bekerja, dan ia terlihat di 2D, 3D, dan siaran.",
 });

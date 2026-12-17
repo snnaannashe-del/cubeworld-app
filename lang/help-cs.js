@@ -713,4 +713,117 @@ CW.словарь('cs', {
     "Co se stane, když někdo věc nahlásí?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
     "5 nahlášení od různých lidí věc skryje: vidí ji jen tvůrce. Svou věc můžeš smazat tlačítkem s košem.",
+  /* ── Истории, цены, карта миссий, дух (v=1212) ── */
+  "Истории и музыка":
+    "Příběhy a hudba",
+  "Цены у авторов":
+    "Ceny autorů",
+  "Карта миссий":
+    "Mapa misí",
+  "Дух":
+    "Duch",
+  "Как сделать историю?":
+    "Jak udělat příběh?",
+  "Плюс в полосе историй или голосом «история». Откроется кадр 9:16 на весь экран: справа «Текст», «Стикеры», «Аудио», «Упомянуть», «Рисовать», «Скачать», внизу подпись, «Ваша история» или «Близкие друзья» и стрелка. История живёт сутки.":
+    "Plus v pruhu příběhů nebo hlasem „příběh“. Otevře se snímek 9:16 přes celou obrazovku: vpravo „Text“, „Samolepky“, „Zvuk“, „Označit“, „Kreslit“, „Stáhnout“, dole popisek, „Tvůj příběh“ nebo „Blízcí přátelé“ a šipka. Příběh žije den.",
+  "Как добавить музыку к истории?":
+    "Jak přidat hudbu k příběhu?",
+  "Кнопка «Аудио»: поиск и настроения, ползунком выбираешь отрезок. Трек можно не искать, он сам подбирается под цвета снимка. «Без музыки» убирает его.":
+    "Tlačítko „Zvuk“: hledání a nálady, posuvníkem vybereš úsek. Hledat nemusíš, skladba se sama vybere podle barev fotky. „Bez hudby“ ji odebere.",
+  "Что такое «Близкие друзья»?":
+    "Co jsou „Blízcí přátelé“?",
+  "История только для людей из твоего списка. В первый раз кнопка предложит выбрать людей, дальше «Изменить список». У них такая история с меткой «Близкие друзья» и зелёным ободком.":
+    "Příběh jen pro lidi z tvého seznamu. Poprvé tlačítko vyzve k výběru lidí, pak „Upravit seznam“. U nich má takový příběh štítek „Blízcí přátelé“ a zelený kroužek.",
+  "Как отметить человека в истории?":
+    "Jak označit člověka v příběhu?",
+  "Кнопка «Упомянуть», до десяти отметок на историю. Кто смотрит, нажимает на отметку и попадает к этому человеку.":
+    "Tlačítko „Označit“, až deset označení na příběh. Kdo se dívá, klepne na označení a dostane se k tomu člověku.",
+  "Можно ли сохранить свою историю себе?":
+    "Můžu si svůj příběh uložit?",
+  "Да, кнопка «Скачать» в редакторе сохраняет готовый кадр на устройство.":
+    "Ano, tlačítko „Stáhnout“ v editoru uloží hotový snímek do zařízení.",
+  "Как добавить музыку к посту или шорту?":
+    "Jak přidat hudbu k příspěvku nebo shortu?",
+  "При создании поста или шорта кнопка «Музыка», то же окно, что у историй. В ленте трек играет вместе с постом.":
+    "Při tvorbě příspěvku nebo shortu tlačítko „Hudba“, stejné okno jako u příběhů. V kanálu hraje skladba spolu s příspěvkem.",
+  "Можно ли продавать свою игру, арт или трек?":
+    "Můžu prodávat svou hru, umění nebo skladbu?",
+  "Да. При выкладке выбери «Бесплатно» или «За CUBE», от 1 до 100 000. Тариф не нужен, на Випе тоже можно.":
+    "Ano. Při zveřejnění vyber „Zdarma“ nebo „Za CUBE“, od 1 do 100 000. Tarif není potřeba, jde to i na Vipu.",
+  "Почему работа размыта или не играет?":
+    "Proč je dílo rozmazané nebo nehraje?",
+  "Это платная работа. Арт до покупки размыт, у трека закрыт звук, игра не запускается. Кнопка «Купить за N CUBE» открывает её тебе насовсем.":
+    "Je to placené dílo. Umění je do koupě rozmazané, skladba nemá zvuk, hra se nespustí. Tlačítko „Koupit za N CUBE“ ti ho otevře navždy.",
+  "Как поменять цену своей работы?":
+    "Jak změnit cenu svého díla?",
+  "Арт и трек: кнопкой с ценой в окне своей работы. Игра или приложение: в редакторе. Кто уже купил, у того работа остаётся.":
+    "Umění a skladby: tlačítkem s cenou v okně svého díla. Hry a aplikace: v editoru. Kdo už koupil, tomu zůstane.",
+  "Кому идут деньги за покупку работы?":
+    "Komu jdou peníze za koupi díla?",
+  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
+    "Napůl: polovina autorovi, polovina platformě. Stejně se dělí spropitné a dárky k dílům.",
+  "Что такое карта миссий?":
+    "Co je mapa misí?",
+  "Пошаговое знакомство с CubeWorld, как прохождение игры: 106 уровней-планет в 21 зоне, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
+    "Postupné seznámení s CubeWorld, jako procházení hry: 106 úrovní-planet ve 21 zónách, od klíče k hodnosti „Mysl a Duch CubeWorld“. Každá úroveň má vysvětlení a tlačítko „Začít“, které tě tam vezme.",
+  "Где открыть карту миссий?":
+    "Kde otevřít mapu misí?",
+  "Ракета на титульной странице, ракета в мире между глобусом и «Играми», шапка разделов, меню духа или голосом «миссии». После ключа карта открывается сама.":
+    "Raketa na titulní stránce, raketa ve světě mezi glóbusem a „Hry“, záhlaví sekcí, nabídka ducha nebo hlasem „mise“. Po klíči se mapa otevře sama.",
+  "Как засчитывается уровень?":
+    "Jak se úroveň započítá?",
+  "Сервер видит само дело: пост, группу, эфир, трек. Уровни-знакомства засчитываются, когда заглянул по кнопке «Начать», уроки кнопкой «Понятно». Сделанное раньше засчитывается само.":
+    "Server vidí samotný čin: příspěvek, skupinu, vysílání, skladbu. Seznamovací úrovně se počítají, když nahlédneš tlačítkem „Začít“, lekce tlačítkem „Rozumím“. Co jsi udělal dřív, se započítá samo.",
+  "Можно ли пропустить уровень?":
+    "Můžu úroveň přeskočit?",
+  "Да, «Пропустить, уже знаю». Путь пойдёт дальше, но опыта и золота за пропуск нет. Сделаешь дело потом, и уровень засчитается.":
+    "Ano, „Přeskočit, znám to“. Cesta půjde dál, ale bez zkušeností a zlata. Uděláš to později, a úroveň se započítá.",
+  "Какие есть звания?":
+    "Jaké jsou hodnosti?",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 106 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
+    "Jiskra od 0 úrovní, Host od 5, Duch od 15, Obyvatel od 30, Mistr od 45, Tvůrce od 60, Hvězda od 75, Legenda od 90. Za všech 106 úrovní hodnost „Mysl a Duch CubeWorld“. Každá úroveň dává 40 XP.",
+  "Что значит «Портфолио: лицо или аноним»?":
+    "Co znamená „Portfolio: tvář, nebo anonym“?",
+  "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":
+    "To jsi ty jako člověk. Dej si do profilu fotku nebo video, aby tě poznali, nebo stiskni „Zůstat anonymní“. Obě cesty úroveň započítají.",
+  "Что за уровень «Тренажёр Kvarc»?":
+    "Co je úroveň „Trenažér Kvarc“?",
+  "Kvarc: симулятор криптобиржи в «Заработать». Открой его и пройди обучение, дальше он ведёт сам.":
+    "Kvarc je simulátor kryptoburzy ve „Vydělat“. Otevři ho a projdi výuku, dál tě vede sám.",
+  "Что такое дух?":
+    "Co je duch?",
+  "Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
+    "Tvůj avatar uvnitř skleněného tvaru. Létá po všech stránkách a nad okny, klepnutí otevře nabídku. Host bez klíče ho vidí na titulní stránce.",
+  "Как поменять форму духа?":
+    "Jak změnit tvar ducha?",
+  "Меню духа → «Цвет и прозрачность». Там 20 форм в слайдере: от куба и шара до сердца и молнии. Внутри «Мой аватар внутри» или «Просто свет».":
+    "Nabídka ducha → „Barva a průhlednost“. Je tam 20 tvarů v posuvníku, od kostky a koule po srdce a blesk. Uvnitř „Můj avatar uvnitř“ nebo „Jen světlo“.",
+  "Как поменять цвет и прозрачность духа?":
+    "Jak změnit barvu a průhlednost ducha?",
+  "Меню духа → «Цвет и прозрачность», два ползунка, «Готово». Выбор хранится и на сервере, на другом устройстве дух тот же.":
+    "Nabídka ducha → „Barva a průhlednost“, dva posuvníky, „Hotovo“. Volba se ukládá i na serveru, na jiném zařízení je duch stejný.",
+  "Как передвинуть духа?":
+    "Jak ducha přesunout?",
+  "Перетащи его пальцем или мышью в любое место. Место запоминается.":
+    "Přetáhni ho prstem nebo myší kamkoli. Místo se zapamatuje.",
+  "Что в меню духа?":
+    "Co je v nabídce ducha?",
+  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Начать эфир», «Спрятать духа». Гостю открыты карта и цвет.":
+    "Klepni na ducha: „Mapa misí“, „Obléct avatara“, „Barva a průhlednost“, „Portfolio“, „Spustit vysílání“, „Skrýt ducha“. Host může používat mapu a barvu.",
+  "Как спрятать или вернуть духа?":
+    "Jak ducha skrýt nebo vrátit?",
+  "«Спрятать духа» в его меню. Вернуть: открой карту миссий, нажми на духа вверху и выбери «Пусть летает».":
+    "„Skrýt ducha“ v jeho nabídce. Vrátit: otevři mapu misí, klepni na ducha nahoře a vyber „Ať létá“.",
+  "Что за иконка аватара в профиле?":
+    "Co je ikona avatara v profilu?",
+  "Первая иконка в шапке профиля. Открывает объёмную фигурку человека, её можно крутить. В своём профиле там кнопка «Изменить аватар».":
+    "První ikona v záhlaví profilu. Otevře prostorovou postavu člověka, kterou lze otáčet. Ve vlastním profilu je tam tlačítko „Upravit avatara“.",
+  "Можно ли дать чаевые или подарок человеку просто так?":
+    "Můžu někomu dát spropitné nebo dárek jen tak?",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
+    "Ano: v cizím profilu ikona avatara → „Spropitné“ nebo „Dárek“. Ne za příspěvek ani dílo, jen tak. Polovina tomu člověku, polovina platformě.",
+  "Как поставить свой аватар в «Танцах с кубами»?":
+    "Jak dát svého avatara do „Tanců s kostkami“?",
+  "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
+    "„Tance s kostkami“ → „Postava“ → první dlaždice „Můj avatar“. Stane uprostřed světa místo pandy a kostky létají kolem. Pohladit, polechtat, praštit, gesta, vlastní akce i hlas fungují, je vidět ve 2D, 3D i ve vysílání.",
 });

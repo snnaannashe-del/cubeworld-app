@@ -361,4 +361,8 @@ CW.словарь('ro', {
   "Открываю студию": "Deschid studioul",
   /* v=1203 · карта миссий */
   "Открываю карту миссий": "Deschid harta misiunilor",
+  /* v=1212 · аватар, коллекции и дух голосом */
+  "Открываю аватара": "Deschid avatarul tău",
+  "Открываю коллекции": "Deschid colecțiile",
+  "Открываю духа": "Deschid spiritul tău",
 });

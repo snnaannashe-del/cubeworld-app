@@ -713,4 +713,117 @@ CW.словарь('ro', {
     "Ce se întâmplă dacă un obiect e raportat?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
     "5 raportări de la oameni diferiți ascund obiectul: îl vede doar creatorul. Propriul obiect îl poți șterge cu butonul coș.",
+  /* ── Истории, цены, карта миссий, дух (v=1212) ── */
+  "Истории и музыка":
+    "Povești și muzică",
+  "Цены у авторов":
+    "Prețurile autorilor",
+  "Карта миссий":
+    "Harta misiunilor",
+  "Дух":
+    "Spirit",
+  "Как сделать историю?":
+    "Cum fac o poveste?",
+  "Плюс в полосе историй или голосом «история». Откроется кадр 9:16 на весь экран: справа «Текст», «Стикеры», «Аудио», «Упомянуть», «Рисовать», «Скачать», внизу подпись, «Ваша история» или «Близкие друзья» и стрелка. История живёт сутки.":
+    "Plusul din bara de povești sau vocal „poveste”. Se deschide un cadru 9:16 pe tot ecranul: în dreapta „Text”, „Abțibilduri”, „Audio”, „Menționează”, „Desenează”, „Descarcă”, jos o descriere, „Povestea ta” sau „Prieteni apropiați” și o săgeată. O poveste trăiește o zi.",
+  "Как добавить музыку к истории?":
+    "Cum adaug muzică la o poveste?",
+  "Кнопка «Аудио»: поиск и настроения, ползунком выбираешь отрезок. Трек можно не искать, он сам подбирается под цвета снимка. «Без музыки» убирает его.":
+    "Butonul „Audio”: căutare și stări, cu un glisor alegi fragmentul. Nu trebuie să cauți, piesa se alege singură după culorile fotografiei. „Fără muzică” o scoate.",
+  "Что такое «Близкие друзья»?":
+    "Ce înseamnă „Prieteni apropiați”?",
+  "История только для людей из твоего списка. В первый раз кнопка предложит выбрать людей, дальше «Изменить список». У них такая история с меткой «Близкие друзья» и зелёным ободком.":
+    "O poveste doar pentru oamenii din lista ta. Prima dată butonul îți cere să-i alegi, apoi „Editează lista”. La ei povestea are eticheta „Prieteni apropiați” și un cerc verde.",
+  "Как отметить человека в истории?":
+    "Cum menționez pe cineva într-o poveste?",
+  "Кнопка «Упомянуть», до десяти отметок на историю. Кто смотрит, нажимает на отметку и попадает к этому человеку.":
+    "Butonul „Menționează”, până la zece mențiuni pe poveste. Cine privește atinge mențiunea și ajunge la acea persoană.",
+  "Можно ли сохранить свою историю себе?":
+    "Îmi pot salva povestea pentru mine?",
+  "Да, кнопка «Скачать» в редакторе сохраняет готовый кадр на устройство.":
+    "Da, butonul „Descarcă” din editor salvează cadrul gata făcut pe dispozitiv.",
+  "Как добавить музыку к посту или шорту?":
+    "Cum adaug muzică la o postare sau un short?",
+  "При создании поста или шорта кнопка «Музыка», то же окно, что у историй. В ленте трек играет вместе с постом.":
+    "Când creezi o postare sau un short, butonul „Muzică”, aceeași fereastră ca la povești. În flux piesa cântă împreună cu postarea.",
+  "Можно ли продавать свою игру, арт или трек?":
+    "Îmi pot vinde jocul, arta sau piesa?",
+  "Да. При выкладке выбери «Бесплатно» или «За CUBE», от 1 до 100 000. Тариф не нужен, на Випе тоже можно.":
+    "Da. La publicare alege „Gratuit” sau „Pe CUBE”, de la 1 la 100 000. Nu e nevoie de abonament, merge și pe Vip.",
+  "Почему работа размыта или не играет?":
+    "De ce o lucrare e încețoșată sau nu cântă?",
+  "Это платная работа. Арт до покупки размыт, у трека закрыт звук, игра не запускается. Кнопка «Купить за N CUBE» открывает её тебе насовсем.":
+    "E o lucrare plătită. Arta e încețoșată până la cumpărare, piesa nu are sunet, jocul nu pornește. Butonul „Cumpără cu N CUBE” ți-o deschide pentru totdeauna.",
+  "Как поменять цену своей работы?":
+    "Cum schimb prețul lucrării mele?",
+  "Арт и трек: кнопкой с ценой в окне своей работы. Игра или приложение: в редакторе. Кто уже купил, у того работа остаётся.":
+    "Artă și piese: cu butonul de preț din fereastra lucrării tale. Jocuri și aplicații: în editor. Cine a cumpărat deja o păstrează.",
+  "Кому идут деньги за покупку работы?":
+    "Cine primește banii când se cumpără o lucrare?",
+  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
+    "Jumătate-jumătate: jumătate autorului, jumătate platformei. Bacșișurile și cadourile pentru lucrări se împart la fel.",
+  "Что такое карта миссий?":
+    "Ce este harta misiunilor?",
+  "Пошаговое знакомство с CubeWorld, как прохождение игры: 106 уровней-планет в 21 зоне, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
+    "O cunoaștere pas cu pas a CubeWorld, ca parcurgerea unui joc: 106 niveluri-planetă în 21 de zone, de la cheie la rangul „Mintea și Spiritul CubeWorld”. Fiecare nivel are o explicație și butonul „Începe”, care te duce direct acolo.",
+  "Где открыть карту миссий?":
+    "Unde deschid harta misiunilor?",
+  "Ракета на титульной странице, ракета в мире между глобусом и «Играми», шапка разделов, меню духа или голосом «миссии». После ключа карта открывается сама.":
+    "Racheta de pe pagina de start, racheta din lume între glob și „Jocuri”, antetul secțiunilor, meniul spiritului sau vocal „misiuni”. După cheie harta se deschide singură.",
+  "Как засчитывается уровень?":
+    "Cum se ia în calcul un nivel?",
+  "Сервер видит само дело: пост, группу, эфир, трек. Уровни-знакомства засчитываются, когда заглянул по кнопке «Начать», уроки кнопкой «Понятно». Сделанное раньше засчитывается само.":
+    "Serverul vede fapta însăși: o postare, un grup, o transmisiune, o piesă. Nivelurile de cunoaștere se iau în calcul când arunci o privire cu „Începe”, lecțiile cu „Am înțeles”. Ce ai făcut înainte se ia în calcul singur.",
+  "Можно ли пропустить уровень?":
+    "Pot sări peste un nivel?",
+  "Да, «Пропустить, уже знаю». Путь пойдёт дальше, но опыта и золота за пропуск нет. Сделаешь дело потом, и уровень засчитается.":
+    "Da, „Sari, știu deja”. Drumul merge mai departe, dar fără experiență și aur. Dacă faci fapta mai târziu, nivelul se ia în calcul.",
+  "Какие есть звания?":
+    "Ce ranguri există?",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 106 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
+    "Scânteie de la 0 niveluri, Oaspete de la 5, Spirit de la 15, Locuitor de la 30, Maestru de la 45, Creator de la 60, Stea de la 75, Legendă de la 90. Toate cele 106 niveluri dau rangul „Mintea și Spiritul CubeWorld”. Fiecare nivel dă 40 XP.",
+  "Что значит «Портфолио: лицо или аноним»?":
+    "Ce înseamnă „Portofoliu: chip sau anonim”?",
+  "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":
+    "Ești tu ca om. Pune o fotografie sau un video în profil ca să fii recunoscut, sau apasă „Rămâi anonim”. Ambele căi iau în calcul nivelul.",
+  "Что за уровень «Тренажёр Kvarc»?":
+    "Ce este nivelul „Antrenor Kvarc”?",
+  "Kvarc: симулятор криптобиржи в «Заработать». Открой его и пройди обучение, дальше он ведёт сам.":
+    "Kvarc e un simulator de bursă cripto în „Câștigă”. Deschide-l și parcurge tutorialul, apoi te ghidează singur.",
+  "Что такое дух?":
+    "Ce este spiritul?",
+  "Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
+    "Avatarul tău într-o formă de sticlă. Zboară pe toate paginile și deasupra ferestrelor, o atingere îi deschide meniul. Un oaspete fără cheie îl vede pe pagina de start.",
+  "Как поменять форму духа?":
+    "Cum schimb forma spiritului?",
+  "Меню духа → «Цвет и прозрачность». Там 20 форм в слайдере: от куба и шара до сердца и молнии. Внутри «Мой аватар внутри» или «Просто свет».":
+    "Meniul spiritului → „Culoare și transparență”. Acolo sunt 20 de forme într-un glisor, de la cub și sferă la inimă și fulger. Înăuntru „Avatarul meu înăuntru” sau „Doar lumină”.",
+  "Как поменять цвет и прозрачность духа?":
+    "Cum schimb culoarea și transparența spiritului?",
+  "Меню духа → «Цвет и прозрачность», два ползунка, «Готово». Выбор хранится и на сервере, на другом устройстве дух тот же.":
+    "Meniul spiritului → „Culoare și transparență”, două glisoare, „Gata”. Alegerea se păstrează și pe server, pe alt dispozitiv spiritul e același.",
+  "Как передвинуть духа?":
+    "Cum mut spiritul?",
+  "Перетащи его пальцем или мышью в любое место. Место запоминается.":
+    "Trage-l cu degetul sau cu mouse-ul oriunde. Locul e reținut.",
+  "Что в меню духа?":
+    "Ce e în meniul spiritului?",
+  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Начать эфир», «Спрятать духа». Гостю открыты карта и цвет.":
+    "Atinge spiritul: „Harta misiunilor”, „Îmbracă avatarul”, „Culoare și transparență”, „Portofoliu”, „Începe transmisiunea”, „Ascunde spiritul”. Un oaspete poate folosi harta și culoarea.",
+  "Как спрятать или вернуть духа?":
+    "Cum ascund sau aduc înapoi spiritul?",
+  "«Спрятать духа» в его меню. Вернуть: открой карту миссий, нажми на духа вверху и выбери «Пусть летает».":
+    "„Ascunde spiritul” din meniul lui. Ca să-l aduci înapoi: deschide harta misiunilor, atinge spiritul de sus și alege „Lasă-l să zboare”.",
+  "Что за иконка аватара в профиле?":
+    "Ce e pictograma de avatar din profil?",
+  "Первая иконка в шапке профиля. Открывает объёмную фигурку человека, её можно крутить. В своём профиле там кнопка «Изменить аватар».":
+    "Prima pictogramă din antetul profilului. Deschide figura 3D a persoanei, pe care o poți roti. În profilul tău e acolo butonul „Editează avatarul”.",
+  "Можно ли дать чаевые или подарок человеку просто так?":
+    "Pot da cuiva bacșiș sau un cadou pur și simplu?",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
+    "Da: în profilul altcuiva, pictograma de avatar → „Bacșiș” sau „Cadou”. Nu pentru o postare sau o lucrare, pur și simplu. Jumătate persoanei, jumătate platformei.",
+  "Как поставить свой аватар в «Танцах с кубами»?":
+    "Cum îmi pun avatarul în „Dansuri cu cuburi”?",
+  "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
+    "„Dansuri cu cuburi” → „Personaj” → prima pătrățică „Avatarul meu”. Stă în mijlocul lumii în locul ursului panda, cu cuburile zburând în jur. Mângâie, gâdilă, lovește, gesturi, acțiunile tale și vocea merg, se vede în 2D, 3D și în transmisiune.",
 });
