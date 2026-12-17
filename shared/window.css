@@ -6167,6 +6167,26 @@ canvas.фл-клетка{
 .пд-дар:hover{ border-color:var(--синий); }
 .пд-дар .знак{ display:flex; align-items:center; justify-content:center; height:28px; }
 .пд-дар .знак svg{ width:26px; height:26px; }
+/* Сборка 1223. Цветные картинки подарков (shared/подарки.js): крупнее
+   значка, а под каждой мягкое свечение цвета подарка. При наведении
+   картинка чуть подпрыгивает, при нажатии приседает. */
+.пд-дар .знак.цвет{ position:relative; width:48px; height:44px; }
+.пд-дар .знак.цвет::before{
+  content:''; position:absolute; inset:-6px;
+  background:radial-gradient(closest-side, var(--пд-цвет), transparent);
+  opacity:.32; pointer-events:none;
+}
+.пд-дар .знак.цвет svg{
+  position:relative; width:40px; height:40px;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));
+  transition:transform .18s ease;
+}
+.пд-дар:hover .знак.цвет svg{ transform:translateY(-2px) scale(1.08); }
+.пд-дар:active .знак.цвет svg{ transform:scale(.94); }
+@media (prefers-reduced-motion: reduce){
+  .пд-дар .знак.цвет svg{ transition:none; }
+  .пд-дар:hover .знак.цвет svg{ transform:none; }
+}
 .пд-дар .имя{ font-size:0.7333rem; color:var(--текст2); text-align:center; }
 .пд-дар .цена{ font-size:0.7333rem; font-weight:700; color:var(--жёлтый); }
 

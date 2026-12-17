@@ -579,9 +579,7 @@ CW.модаль('story', function (данные) {
         список.forEach(function (п) {
           var б = CW.эл('button', 'пд-дар');
           б.type = 'button';
-          var вид = CW.подарки.вид(п.key);
-          б.innerHTML = '<span class="знак" style="color:' + вид.цвет + '">'
-                      + CW.значок(вид.зн, 26) + '</span>'
+          б.innerHTML = CW.подарки.плитка(п.key)
                       + '<span class="имя">'
                       + CW.безопасно(п.имя ? Т(п.имя) : '') + '</span>'
                       + '<span class="цена">' + (п.цена || 0) + ' CUBE</span>';
