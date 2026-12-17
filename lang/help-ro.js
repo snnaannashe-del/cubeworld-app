@@ -808,8 +808,8 @@ CW.словарь('ro', {
     "Trage-l cu degetul sau cu mouse-ul oriunde. Locul e reținut.",
   "Что в меню духа?":
     "Ce e în meniul spiritului?",
-  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Начать эфир», «Спрятать духа». Гостю открыты карта и цвет.":
-    "Atinge spiritul: „Harta misiunilor”, „Îmbracă avatarul”, „Culoare și transparență”, „Portofoliu”, „Începe transmisiunea”, „Ascunde spiritul”. Un oaspete poate folosi harta și culoarea.",
+  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Музыка», «Спрятать духа». Гостю открыты карта, цвет и музыка.":
+    "Atinge spiritul: „Harta misiunilor”, „Îmbracă avatarul”, „Culoare și transparență”, „Portofoliu”, „Muzică”, „Ascunde spiritul”. Un oaspete poate folosi harta, culoarea și muzica.",
   "Как спрятать или вернуть духа?":
     "Cum ascund sau aduc înapoi spiritul?",
   "«Спрятать духа» в его меню. Вернуть: открой карту миссий, нажми на духа вверху и выбери «Пусть летает».":

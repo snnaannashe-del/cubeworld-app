@@ -811,8 +811,8 @@ CW.словарь('en', {
     "Drag it with a finger or the mouse anywhere. The spot is remembered.",
   "Что в меню духа?":
     "What is in the spirit's menu?",
-  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Начать эфир», «Спрятать духа». Гостю открыты карта и цвет.":
-    "Tap the spirit: “Mission map”, “Dress your avatar”, “Color and transparency”, “Portfolio”, “Go live”, “Hide spirit”. A guest can use the map and the color.",
+  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Музыка», «Спрятать духа». Гостю открыты карта, цвет и музыка.":
+    "Tap the spirit: “Mission map”, “Dress your avatar”, “Color and transparency”, “Portfolio”, “Music”, “Hide spirit”. A guest can use the map, the color and the music.",
   "Как спрятать или вернуть духа?":
     "How do I hide or bring back the spirit?",
   "«Спрятать духа» в его меню. Вернуть: открой карту миссий, нажми на духа вверху и выбери «Пусть летает».":

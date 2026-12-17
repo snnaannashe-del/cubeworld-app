@@ -808,8 +808,8 @@ CW.словарь('tr', {
     "Parmakla ya da fareyle istediğin yere sürükle. Yeri hatırlanır.",
   "Что в меню духа?":
     "Ruhun menüsünde ne var?",
-  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Начать эфир», «Спрятать духа». Гостю открыты карта и цвет.":
-    "Ruha dokun: “Görev haritası”, “Avatarı giydir”, “Renk ve şeffaflık”, “Portföy”, “Canlıya başla”, “Ruhu gizle”. Misafir haritayı ve rengi kullanabilir.",
+  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Музыка», «Спрятать духа». Гостю открыты карта, цвет и музыка.":
+    "Ruha dokun: “Görev haritası”, “Avatarı giydir”, “Renk ve şeffaflık”, “Portföy”, “Müzik”, “Ruhu gizle”. Misafir haritayı, rengi ve müziği kullanabilir.",
   "Как спрятать или вернуть духа?":
     "Ruhu nasıl gizler ya da geri getiririm?",
   "«Спрятать духа» в его меню. Вернуть: открой карту миссий, нажми на духа вверху и выбери «Пусть летает».":

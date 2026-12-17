@@ -808,8 +808,8 @@ CW.словарь('nl', {
     "Sleep hem met je vinger of de muis waar je wilt. De plek wordt onthouden.",
   "Что в меню духа?":
     "Wat zit er in het menu van de geest?",
-  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Начать эфир», «Спрятать духа». Гостю открыты карта и цвет.":
-    "Tik op de geest: „Missiekaart”, „Avatar aankleden”, „Kleur en transparantie”, „Portfolio”, „Live gaan”, „Geest verbergen”. Een gast kan de kaart en de kleur gebruiken.",
+  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Музыка», «Спрятать духа». Гостю открыты карта, цвет и музыка.":
+    "Tik op de geest: „Missiekaart”, „Avatar aankleden”, „Kleur en transparantie”, „Portfolio”, „Muziek”, „Geest verbergen”. Een gast kan de kaart, de kleur en de muziek gebruiken.",
   "Как спрятать или вернуть духа?":
     "Hoe verberg ik de geest of haal ik hem terug?",
   "«Спрятать духа» в его меню. Вернуть: открой карту миссий, нажми на духа вверху и выбери «Пусть летает».":

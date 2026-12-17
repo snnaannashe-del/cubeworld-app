@@ -808,8 +808,8 @@ CW.словарь('id', {
     "Seret dengan jari atau mouse ke mana saja. Tempatnya diingat.",
   "Что в меню духа?":
     "Apa isi menu roh?",
-  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Начать эфир», «Спрятать духа». Гостю открыты карта и цвет.":
-    "Ketuk roh: “Peta misi”, “Dandani avatar”, “Warna dan transparansi”, “Portofolio”, “Mulai siaran”, “Sembunyikan roh”. Tamu bisa memakai peta dan warna.",
+  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Музыка», «Спрятать духа». Гостю открыты карта, цвет и музыка.":
+    "Ketuk roh: “Peta misi”, “Dandani avatar”, “Warna dan transparansi”, “Portofolio”, “Musik”, “Sembunyikan roh”. Tamu bisa memakai peta, warna, dan musik.",
   "Как спрятать или вернуть духа?":
     "Bagaimana menyembunyikan atau mengembalikan roh?",
   "«Спрятать духа» в его меню. Вернуть: открой карту миссий, нажми на духа вверху и выбери «Пусть летает».":

@@ -808,8 +808,8 @@ CW.словарь('da', {
     "Træk den med fingeren eller musen, hvorhen du vil. Stedet huskes.",
   "Что в меню духа?":
     "Hvad er der i åndens menu?",
-  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Начать эфир», «Спрятать духа». Гостю открыты карта и цвет.":
-    "Tryk på ånden: »Missionskort«, »Klæd avataren på«, »Farve og gennemsigtighed«, »Portefølje«, »Start udsendelsen«, »Skjul ånden«. En gæst kan bruge kortet og farven.",
+  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Музыка», «Спрятать духа». Гостю открыты карта, цвет и музыка.":
+    "Tryk på ånden: »Missionskort«, »Klæd avataren på«, »Farve og gennemsigtighed«, »Portefølje«, »Musik«, »Skjul ånden«. En gæst kan bruge kortet, farven og musikken.",
   "Как спрятать или вернуть духа?":
     "Hvordan skjuler jeg ånden eller henter den tilbage?",
   "«Спрятать духа» в его меню. Вернуть: открой карту миссий, нажми на духа вверху и выбери «Пусть летает».":

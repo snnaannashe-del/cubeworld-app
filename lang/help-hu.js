@@ -808,8 +808,8 @@ CW.словарь('hu', {
     "Húzd ujjal vagy egérrel bárhová. A hely megmarad.",
   "Что в меню духа?":
     "Mi van a szellem menüjében?",
-  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Начать эфир», «Спрятать духа». Гостю открыты карта и цвет.":
-    "Koppints a szellemre: „Küldetéstérkép”, „Avatar öltöztetése”, „Szín és átlátszóság”, „Portfólió”, „Élő adás indítása”, „Szellem elrejtése”. A vendég a térképet és a színt használhatja.",
+  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Музыка», «Спрятать духа». Гостю открыты карта, цвет и музыка.":
+    "Koppints a szellemre: „Küldetéstérkép”, „Avatar öltöztetése”, „Szín és átlátszóság”, „Portfólió”, „Zene”, „Szellem elrejtése”. A vendég a térképet, a színt és a zenét használhatja.",
   "Как спрятать или вернуть духа?":
     "Hogyan rejtem el vagy hozom vissza a szellemet?",
   "«Спрятать духа» в его меню. Вернуть: открой карту миссий, нажми на духа вверху и выбери «Пусть летает».":

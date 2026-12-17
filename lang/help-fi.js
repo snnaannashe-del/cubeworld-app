@@ -808,8 +808,8 @@ CW.словарь('fi', {
     "Vedä sitä sormella tai hiirellä minne haluat. Paikka muistetaan.",
   "Что в меню духа?":
     "Mitä hengen valikossa on?",
-  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Начать эфир», «Спрятать духа». Гостю открыты карта и цвет.":
-    "Napauta henkeä: ”Tehtäväkartta”, ”Pue avatar”, ”Väri ja läpinäkyvyys”, ”Portfolio”, ”Aloita lähetys”, ”Piilota henki”. Vieras voi käyttää karttaa ja väriä.",
+  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Музыка», «Спрятать духа». Гостю открыты карта, цвет и музыка.":
+    "Napauta henkeä: ”Tehtäväkartta”, ”Pue avatar”, ”Väri ja läpinäkyvyys”, ”Portfolio”, ”Musiikki”, ”Piilota henki”. Vieras voi käyttää karttaa, väriä ja musiikkia.",
   "Как спрятать или вернуть духа?":
     "Miten piilotan hengen tai palautan sen?",
   "«Спрятать духа» в его меню. Вернуть: открой карту миссий, нажми на духа вверху и выбери «Пусть летает».":

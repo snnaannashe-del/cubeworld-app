@@ -808,8 +808,8 @@ CW.словарь('it', {
     "Trascinalo con il dito o con il mouse dove vuoi. Il punto viene ricordato.",
   "Что в меню духа?":
     "Cosa c’è nel menu dello spirito?",
-  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Начать эфир», «Спрятать духа». Гостю открыты карта и цвет.":
-    "Tocca lo spirito: «Mappa delle missioni», «Vesti l'avatar», «Colore e trasparenza», «Portfolio», «Inizia la diretta», «Nascondi lo spirito». Un ospite può usare la mappa e il colore.",
+  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Музыка», «Спрятать духа». Гостю открыты карта, цвет и музыка.":
+    "Tocca lo spirito: «Mappa delle missioni», «Vesti l'avatar», «Colore e trasparenza», «Portfolio», «Musica», «Nascondi lo spirito». Un ospite può usare la mappa, il colore e la musica.",
   "Как спрятать или вернуть духа?":
     "Come nascondo o richiamo lo spirito?",
   "«Спрятать духа» в его меню. Вернуть: открой карту миссий, нажми на духа вверху и выбери «Пусть летает».":
