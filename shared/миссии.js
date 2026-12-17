@@ -1009,6 +1009,7 @@
        чтобы на другом размере окна дух не уехал за край). */
     var место = местоЛетуна();
     if (место) поставить(л, место.x * окно.innerWidth, место.y * окно.innerHeight);
+    else посередине(л);
     var тащим = null;
     л.addEventListener('pointerdown', function (е) {
       if (е.button !== undefined && е.button !== 0) return;
@@ -1050,6 +1051,7 @@
       окно.addEventListener('resize', function () {
         var лл = document.querySelector('.дх-летун'), м = местоЛетуна();
         if (лл && м) поставить(лл, м.x * окно.innerWidth, м.y * окно.innerHeight);
+        else if (лл) посередине(лл);
       });
     }
     где.appendChild(л);
@@ -1061,6 +1063,24 @@
       if (м && isFinite(м.x) && isFinite(м.y)) return м;
     } catch (е) {}
     return null;
+  }
+  /* v=1220 · Анна: «чтобы стоял с самого начала, когда я зашёл первый
+     раз, а не сбоку в углу слева». Пока человек сам не переставил духа,
+     он стоит по середине экрана, в нижней трети: над ним текст и кнопки
+     страницы, под ним — нижняя панель. Перетащил — место запоминается,
+     как раньше. */
+  function посередине(л) {
+    var ш = л.offsetWidth || 66, в = л.offsetHeight || 66;
+    var y = окно.innerHeight * 0.72 - в / 2;
+    /* На титульной — в просвет между тарифами и счётчиками, как на
+       снимке Анны: там он ничего не закрывает. */
+    var т = document.querySelector('.тарифы'), с = document.querySelector('.счётчики');
+    if (т && с) {
+      var низТ = т.getBoundingClientRect().bottom, верхС = с.getBoundingClientRect().top;
+      if (верхС - низТ >= в * 0.8 && низТ > 0 && верхС < окно.innerHeight) y = (низТ + верхС - в) / 2;
+      else if (низТ > 0 && низТ + в + 8 < окно.innerHeight) y = низТ + 8;
+    }
+    поставить(л, (окно.innerWidth - ш) / 2, y);
   }
   function поставить(л, x, y) {
     var ш = л.offsetWidth || 66, в = л.offsetHeight || 66;
