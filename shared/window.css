@@ -4961,6 +4961,11 @@ select.кб-строка{ cursor:pointer; }
    Вкладки зала, окно игры автора (modals/ugame.js) и редактор
    (modals/ugame-editor.js). Игра идёт в рамке-песочнице. */
 .зи-вкладки{ margin-bottom:10px; }
+/* v=1197 · вкладки зала одним рядом-слайдером: листаются вбок */
+.зи-вкладки{ flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; scrollbar-width:none;
+  -ms-overflow-style:none; -webkit-overflow-scrolling:touch; }
+.зи-вкладки::-webkit-scrollbar{ display:none; }
+.зи-вкладки .ок-фишка{ flex:0 0 auto; white-space:nowrap; }
 .зи-ждём{ grid-column:1/-1; text-align:center; font-size:0.7333rem;
   color:var(--текст3); padding:8px 0; }
 .уи-поле{ position:relative; padding:8px 10px 0; }
@@ -8085,7 +8090,8 @@ textarea.сс-пост{ padding-right:118px !important; }
    шкаф. На телефоне — фигурка сверху, шкаф под ней.
    ═══════════════════════════════════════════════════════════════════════ */
 .зи-аватар{ color:#22d3ee; border-color:rgba(34,211,238,.45); }
-.зи-аватар svg{ width:14px; height:14px; }
+.зи-аватар svg{ width:16px; height:16px; display:block; }
+.зи-вкладки .зи-аватар{ display:flex; align-items:center; justify-content:center; padding:6px 10px; }
 .зи-аватар:hover{ background:rgba(34,211,238,.1); color:#67e8f9; }
 
 .ав-окно .ок-окно{ max-height:calc(100vh - 36px); height:100%; }
@@ -8183,6 +8189,12 @@ textarea.сс-пост{ padding-right:118px !important; }
 .ав-название{ width:100%; box-sizing:border-box; padding:9px 12px; border-radius:10px; font:inherit;
   font-size:0.8667rem; border:1px solid var(--край); background:var(--поле); color:var(--текст); }
 .ав-мастер-низ{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+/* v=1197 · цена вещи: выбор при создании и панель «купить / сменить цену» */
+.ав-панель{ grid-column:1/-1; display:flex; flex-direction:column; gap:8px; padding:10px 12px;
+  border-radius:14px; border:1px solid rgba(244,114,182,.5); background:rgba(244,114,182,.08); }
+.ав-панель-текст{ font-size:0.8rem; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ав-панель-ряд{ display:flex; gap:8px; flex-wrap:wrap; }
+.ав-панель-ряд .ав-кн{ flex:1 1 auto; }
 .ав-кн{ padding:10px 12px; border-radius:12px; font:inherit; font-size:0.8rem; cursor:pointer;
   border:1px solid var(--край); background:var(--поле); color:var(--текст); }
 .ав-кн.главная{ border-color:rgba(244,114,182,.7); background:rgba(244,114,182,.18); color:#fbcfe8; font-weight:600; }
@@ -8195,3 +8207,24 @@ textarea.сс-пост{ padding-right:118px !important; }
   .ав-пол{ top:18px; left:12px; }
   .ав-сетка{ grid-template-columns:repeat(auto-fill, minmax(80px, 1fr)); }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   ЦЕНЫ РАБОТ АВТОРОВ (v=1197) · CW.цены в shared/window.js
+   ═══════════════════════════════════════════════════════════════════════ */
+.цн-выбор{ display:flex; flex-direction:column; gap:8px; margin:6px 0 4px; }
+.цн-ряд .ок-фишка.выбрана{ color:#fbbf24; border-color:rgba(251,191,36,.6); background:rgba(251,191,36,.12); }
+.цн-поле{ max-width:220px; box-sizing:border-box; padding:9px 12px; border-radius:10px; font:inherit;
+  font-size:0.8667rem; border:1px solid var(--край); background:var(--поле); color:var(--текст); }
+.цн-мелко{ font-size:0.6667rem; color:var(--текст2); }
+.цн-панель{ display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center;
+  padding:22px 16px; margin:10px 0; border-radius:16px;
+  border:1px solid rgba(251,191,36,.45); background:rgba(251,191,36,.07); }
+.цн-текст{ font-size:0.8667rem; color:var(--текст2); max-width:320px; }
+.цн-купить{ padding:11px 22px; border-radius:12px; font:inherit; font-weight:600; font-size:0.9rem; cursor:pointer;
+  border:1px solid rgba(251,191,36,.7); background:rgba(251,191,36,.18); color:#fde68a; }
+.цн-купить:disabled{ opacity:.55; cursor:default; }
+.цн-метка{ font-size:0.6333rem; color:#34d399; }
+.цн-метка.платно{ color:#fbbf24; }
+.цн-смена{ display:flex; flex-direction:column; align-items:flex-start; gap:10px; margin:10px 0;
+  padding:12px; border-radius:14px; border:1px solid var(--край); }
+.арт-рамка.цн-закрыто img{ filter:blur(14px); transform:scale(1.06); }

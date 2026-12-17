@@ -4449,4 +4449,17 @@ CW.словарь('hu', {
   "Энергия": "Energia",
   "Эпик": "Epikus",
   "Этот стикер не накладывается, выбери другой": "Ez a matrica nem helyezhető el, válassz másikat",
+  /* v=1197 · цены работ авторов: бесплатно или за CUBE */
+  "6. Цена": "6. Ár",
+  "За CUBE": "CUBE-ért",
+  "Цена в CUBE, от 1": "Ár CUBE-ban, 1-től",
+  "Половина цены приходит тебе, половина остаётся площадке.": "Az ár fele téged illet, a fele a platformnál marad.",
+  "Вещь увидят все в разделе «От авторов».": "Mindenki látni fogja az „Alkotóktól” részben.",
+  "Изменить цену": "Ár módosítása",
+  "Купить за {н} CUBE": "Megveszem {н} CUBE-ért",
+  "Вещь куплена и надета": "A tárgy megvéve és felvéve",
+  "Цена сохранена": "Ár elmentve",
+  "Цена — от 1 до 100 000 CUBE": "Ár: 1 és 100 000 CUBE között",
+  "Сохранить цену": "Ár mentése",
+  "Это платная работа. Купи её один раз — и она твоя навсегда.": "Ez egy fizetős alkotás. Vedd meg egyszer, és örökre a tiéd.",
 });

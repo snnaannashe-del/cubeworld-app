@@ -4449,4 +4449,17 @@ CW.словарь('pl', {
   "Энергия": "Energia",
   "Эпик": "Epickie",
   "Этот стикер не накладывается, выбери другой": "Tej naklejki nie da się nałożyć, wybierz inną",
+  /* v=1197 · цены работ авторов: бесплатно или за CUBE */
+  "6. Цена": "6. Cena",
+  "За CUBE": "Za CUBE",
+  "Цена в CUBE, от 1": "Cena w CUBE, od 1",
+  "Половина цены приходит тебе, половина остаётся площадке.": "Połowa ceny trafia do ciebie, połowa zostaje na platformie.",
+  "Вещь увидят все в разделе «От авторов».": "Wszyscy zobaczą ją w sekcji „Od twórców”.",
+  "Изменить цену": "Zmień cenę",
+  "Купить за {н} CUBE": "Kup za {н} CUBE",
+  "Вещь куплена и надета": "Rzecz kupiona i założona",
+  "Цена сохранена": "Cena zapisana",
+  "Цена — от 1 до 100 000 CUBE": "Cena: od 1 do 100 000 CUBE",
+  "Сохранить цену": "Zapisz cenę",
+  "Это платная работа. Купи её один раз — и она твоя навсегда.": "To płatne dzieło. Kup je raz, a będzie twoje na zawsze.",
 });

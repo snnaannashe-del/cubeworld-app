@@ -1639,4 +1639,122 @@
     });
   }
 
+
+  /* ═════════════════════════════════════════════════════════════════
+     ЦЕНЫ РАБОТ АВТОРОВ (v=1197)
+     Анна: «добавлять бесплатно или цену нужно во всём блоке при
+     создании всего». Один выбор для игр, приложений, арта, треков и
+     вещей аватара. Сервер: price при выкладке, /…/{id}/myprice — сменить,
+     /…/{id}/buy — купить; в ответах price, bought, owned, locked.
+
+       var с = { цена: 0 };                        состояние выбора
+       узел.appendChild(CW.цены.выбор(с));         «Бесплатно» | «За CUBE» + поле
+       CW.цены.значение(с)  → 0, цена или -1 (ввели не то, уже сказали)
+       CW.цены.подпись(р)   → «Бесплатно» | «25 CUBE» | «Куплено»
+       CW.цены.панель(куда, р, путь, готово)       «Купить за N CUBE»
+     ═════════════════════════════════════════════════════════════════ */
+  function числоЦены(н) { return CW.число ? CW.число(н) : н; }
+  CW.цены = {
+    подпись: function (р) {
+      var ц = Number(р && р.price) || 0;
+      if (ц <= 0) return Т('Бесплатно');
+      if (р.bought) return Т('Куплено');
+      return Т.с('{н} CUBE', { н: числоЦены(ц) });
+    },
+    выбор: function (с) {
+      if (с.платно == null) с.платно = Number(с.цена) > 0;
+      var узел = документ.createElement('div');
+      узел.className = 'цн-выбор';
+      var ряд = документ.createElement('div');
+      ряд.className = 'ок-фишки цн-ряд';
+      var бесп = документ.createElement('button');
+      бесп.type = 'button'; бесп.className = 'ок-фишка'; бесп.textContent = Т('Бесплатно');
+      var плат = документ.createElement('button');
+      плат.type = 'button'; плат.className = 'ок-фишка'; плат.textContent = Т('За CUBE');
+      var поле = документ.createElement('input');
+      поле.type = 'number'; поле.inputMode = 'decimal';
+      поле.min = '1'; поле.max = '100000'; поле.step = '1';
+      поле.className = 'цн-поле';
+      поле.placeholder = Т('Цена в CUBE, от 1');
+      if (Number(с.цена) > 0) поле.value = с.цена;
+      поле.oninput = function () { с.цена = Number(поле.value) || 0; };
+      var под = документ.createElement('div');
+      под.className = 'цн-мелко';
+      под.textContent = Т('Половина цены приходит тебе, половина остаётся площадке.');
+      function показать() {
+        бесп.classList.toggle('выбрана', !с.платно);
+        плат.classList.toggle('выбрана', !!с.платно);
+        поле.style.display = с.платно ? '' : 'none';
+        под.style.display = с.платно ? '' : 'none';
+      }
+      бесп.onclick = function () { с.платно = false; показать(); };
+      плат.onclick = function () { с.платно = true; показать(); try { поле.focus(); } catch (е) {} };
+      ряд.appendChild(бесп); ряд.appendChild(плат);
+      узел.appendChild(ряд); узел.appendChild(поле); узел.appendChild(под);
+      показать();
+      return узел;
+    },
+    значение: function (с) {
+      if (!с || !с.платно) return 0;
+      var ц = Math.round(Number(с.цена) * 100) / 100;
+      if (!(ц >= 1 && ц <= 100000)) { CW.сказать(Т('Цена — от 1 до 100 000 CUBE'), 3500); return -1; }
+      return ц;
+    },
+    /* Панель покупки: что за работа, цена и кнопка. готово(ответ) —
+       после оплаты: окно перечитывает работу и открывает её. */
+    панель: function (куда, р, путь, готово) {
+      var п = документ.createElement('div');
+      п.className = 'цн-панель';
+      var текст = документ.createElement('div');
+      текст.className = 'цн-текст';
+      текст.textContent = Т('Это платная работа. Купи её один раз — и она твоя навсегда.');
+      var кн = документ.createElement('button');
+      кн.type = 'button';
+      кн.className = 'цн-купить';
+      кн.textContent = Т.с('Купить за {н} CUBE', { н: числоЦены(Number(р.price) || 0) });
+      кн.onclick = function () {
+        кн.disabled = true;
+        CW.спросить(путь + '/buy', { способ: 'POST', сроком: 20000 }).then(function (о) {
+          CW.сказать(Т('Куплено'), 2500);
+          if (готово) готово(о);
+        }).catch(function (е) {
+          кн.disabled = false;
+          CW.сказать(е && е.сеть ? Т('Нет связи с сервером') : ((е && е.message) || Т('Не получилось')), 5000);
+        });
+      };
+      п.appendChild(текст);
+      п.appendChild(кн);
+      куда.appendChild(п);
+      return п;
+    },
+    /* Автор меняет цену своей работы: выбор и «Сохранить цену».
+       готово(цена) — после ответа сервера. */
+    сменить: function (куда, р, путь, готово) {
+      var п = документ.createElement('div');
+      п.className = 'цн-смена';
+      var с = { цена: Number(р.price) || 0 };
+      п.appendChild(CW.цены.выбор(с));
+      var кн = документ.createElement('button');
+      кн.type = 'button';
+      кн.className = 'цн-купить';
+      кн.textContent = Т('Сохранить цену');
+      кн.onclick = function () {
+        var ц = CW.цены.значение(с);
+        if (ц < 0) return;
+        кн.disabled = true;
+        CW.спросить(путь + '/myprice', { способ: 'POST', тело: { price: ц } }).then(function () {
+          CW.сказать(Т('Цена сохранена'), 3000);
+          р.price = ц;
+          if (готово) готово(ц);
+        }).catch(function (е) {
+          кн.disabled = false;
+          CW.сказать((е && е.message) || Т('Не получилось'), 4500);
+        });
+      };
+      п.appendChild(кн);
+      куда.appendChild(п);
+      return п;
+    }
+  };
+
 })(window, document);

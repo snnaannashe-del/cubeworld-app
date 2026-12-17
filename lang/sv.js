@@ -4449,4 +4449,17 @@ CW.словарь('sv', {
   "Энергия": "Energi",
   "Эпик": "Episk",
   "Этот стикер не накладывается, выбери другой": "Det här klistermärket kan inte placeras, välj ett annat",
+  /* v=1197 · цены работ авторов: бесплатно или за CUBE */
+  "6. Цена": "6. Pris",
+  "За CUBE": "För CUBE",
+  "Цена в CUBE, от 1": "Pris i CUBE, från 1",
+  "Половина цены приходит тебе, половина остаётся площадке.": "Hälften av priset går till dig, hälften stannar hos plattformen.",
+  "Вещь увидят все в разделе «От авторов».": "Alla ser den under ”Från skapare”.",
+  "Изменить цену": "Ändra pris",
+  "Купить за {н} CUBE": "Köp för {н} CUBE",
+  "Вещь куплена и надета": "Köpt och påtagen",
+  "Цена сохранена": "Priset sparat",
+  "Цена — от 1 до 100 000 CUBE": "Pris: 1 till 100 000 CUBE",
+  "Сохранить цену": "Spara pris",
+  "Это платная работа. Купи её один раз — и она твоя навсегда.": "Det här är ett betalt verk. Köp det en gång så är det ditt för alltid.",
 });
