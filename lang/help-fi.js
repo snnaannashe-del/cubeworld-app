@@ -713,4 +713,117 @@ CW.словарь('fi', {
     "Mitä tapahtuu, jos vaatteesta ilmoitetaan?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
     "5 ilmoitusta eri ihmisiltä piilottaa vaatteen: vain tekijä näkee sen. Oman vaatteesi voit poistaa roskakorinapilla.",
+  /* ── Истории, цены, карта миссий, дух (v=1212) ── */
+  "Истории и музыка":
+    "Tarinat ja musiikki",
+  "Цены у авторов":
+    "Tekijöiden hinnat",
+  "Карта миссий":
+    "Tehtäväkartta",
+  "Дух":
+    "Henki",
+  "Как сделать историю?":
+    "Miten teen tarinan?",
+  "Плюс в полосе историй или голосом «история». Откроется кадр 9:16 на весь экран: справа «Текст», «Стикеры», «Аудио», «Упомянуть», «Рисовать», «Скачать», внизу подпись, «Ваша история» или «Близкие друзья» и стрелка. История живёт сутки.":
+    "Plus tarinapalkissa tai äänellä ”tarina”. Avautuu koko näytön 9:16-kuva: oikealla ”Teksti”, ”Tarrat”, ”Ääni”, ”Mainitse”, ”Piirtää”, ”Lataa”, alhaalla kuvateksti, ”Oma tarinasi” tai ”Läheiset ystävät” ja nuoli. Tarina elää vuorokauden.",
+  "Как добавить музыку к истории?":
+    "Miten lisään musiikkia tarinaan?",
+  "Кнопка «Аудио»: поиск и настроения, ползунком выбираешь отрезок. Трек можно не искать, он сам подбирается под цвета снимка. «Без музыки» убирает его.":
+    "Painike ”Ääni”: haku ja tunnelmat, säätimellä valitset kohdan. Hakea ei tarvitse, kappale valitaan kuvan värien mukaan. ”Ei musiikkia” poistaa sen.",
+  "Что такое «Близкие друзья»?":
+    "Mitä ovat ”Läheiset ystävät”?",
+  "История только для людей из твоего списка. В первый раз кнопка предложит выбрать людей, дальше «Изменить список». У них такая история с меткой «Близкие друзья» и зелёным ободком.":
+    "Tarina vain listasi ihmisille. Ensimmäisellä kerralla painike pyytää valitsemaan ihmiset, sitten ”Muokkaa listaa”. Heillä tarinassa on merkintä ”Läheiset ystävät” ja vihreä rengas.",
+  "Как отметить человека в истории?":
+    "Miten mainitsen jonkun tarinassa?",
+  "Кнопка «Упомянуть», до десяти отметок на историю. Кто смотрит, нажимает на отметку и попадает к этому человеку.":
+    "Painike ”Mainitse”, enintään kymmenen mainintaa tarinaa kohden. Katsoja napauttaa sitä ja pääsee henkilön luo.",
+  "Можно ли сохранить свою историю себе?":
+    "Voinko tallentaa tarinani itselleni?",
+  "Да, кнопка «Скачать» в редакторе сохраняет готовый кадр на устройство.":
+    "Kyllä, editorin painike ”Lataa” tallentaa valmiin kuvan laitteelle.",
+  "Как добавить музыку к посту или шорту?":
+    "Miten lisään musiikkia julkaisuun tai shortiin?",
+  "При создании поста или шорта кнопка «Музыка», то же окно, что у историй. В ленте трек играет вместе с постом.":
+    "Julkaisua tai shortia luodessa painike ”Musiikki”, sama ikkuna kuin tarinoissa. Virrassa kappale soi julkaisun mukana.",
+  "Можно ли продавать свою игру, арт или трек?":
+    "Voinko myydä pelini, taiteeni tai kappaleeni?",
+  "Да. При выкладке выбери «Бесплатно» или «За CUBE», от 1 до 100 000. Тариф не нужен, на Випе тоже можно.":
+    "Kyllä. Valitse julkaistessa ”Ilmainen” tai ”CUBE-hintaan”, 1–100 000. Tilausta ei tarvita, Vipilläkin onnistuu.",
+  "Почему работа размыта или не играет?":
+    "Miksi teos on sumea tai ei soi?",
+  "Это платная работа. Арт до покупки размыт, у трека закрыт звук, игра не запускается. Кнопка «Купить за N CUBE» открывает её тебе насовсем.":
+    "Se on maksullinen teos. Taide on sumea ostoon asti, kappaleessa ei ole ääntä, peli ei käynnisty. Painike ”Osta hintaan N CUBE” avaa sen sinulle pysyvästi.",
+  "Как поменять цену своей работы?":
+    "Miten muutan teokseni hintaa?",
+  "Арт и трек: кнопкой с ценой в окне своей работы. Игра или приложение: в редакторе. Кто уже купил, у того работа остаётся.":
+    "Taide ja kappaleet: hintapainikkeella teoksen ikkunassa. Pelit ja sovellukset: editorissa. Jo ostanut saa pitää sen.",
+  "Кому идут деньги за покупку работы?":
+    "Kuka saa rahat, kun teos ostetaan?",
+  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
+    "Puoliksi: puolet tekijälle, puolet alustalle. Juomarahat ja lahjat teoksille jaetaan samoin.",
+  "Что такое карта миссий?":
+    "Mikä on tehtäväkartta?",
+  "Пошаговое знакомство с CubeWorld, как прохождение игры: 106 уровней-планет в 21 зоне, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
+    "Vaiheittainen johdatus CubeWorldiin, kuin pelin läpipeluu: 106 planeettatasoa 21 vyöhykkeellä, avaimesta arvonimeen ”CubeWorldin Mieli ja Henki”. Jokaisella tasolla on selitys ja ”Aloita”-painike, joka vie suoraan perille.",
+  "Где открыть карту миссий?":
+    "Mistä avaan tehtäväkartan?",
+  "Ракета на титульной странице, ракета в мире между глобусом и «Играми», шапка разделов, меню духа или голосом «миссии». После ключа карта открывается сама.":
+    "Raketti aloitussivulla, raketti maailmassa maapallon ja ”Pelit”-kohdan välissä, osioiden yläpalkki, hengen valikko tai äänellä ”tehtävät”. Avaimen jälkeen kartta aukeaa itsestään.",
+  "Как засчитывается уровень?":
+    "Miten taso lasketaan?",
+  "Сервер видит само дело: пост, группу, эфир, трек. Уровни-знакомства засчитываются, когда заглянул по кнопке «Начать», уроки кнопкой «Понятно». Сделанное раньше засчитывается само.":
+    "Palvelin näkee itse teon: julkaisun, ryhmän, lähetyksen, kappaleen. Tutustumistasot lasketaan, kun kurkistat ”Aloita”-painikkeella, oppitunnit painikkeella ”Selvä”. Aiemmin tehty lasketaan itsestään.",
+  "Можно ли пропустить уровень?":
+    "Voinko ohittaa tason?",
+  "Да, «Пропустить, уже знаю». Путь пойдёт дальше, но опыта и золота за пропуск нет. Сделаешь дело потом, и уровень засчитается.":
+    "Kyllä, ”Ohita, osaan jo”. Polku jatkuu, mutta ilman kokemusta ja kultaa. Jos teet asian myöhemmin, taso lasketaan.",
+  "Какие есть звания?":
+    "Mitä arvonimiä on?",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 106 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
+    "Kipinä 0 tasosta, Vieras 5:stä, Henki 15:stä, Asukas 30:stä, Mestari 45:stä, Luoja 60:stä, Tähti 75:stä, Legenda 90:stä. Kaikista 106 tasosta arvonimi ”CubeWorldin Mieli ja Henki”. Jokainen taso antaa 40 XP.",
+  "Что значит «Портфолио: лицо или аноним»?":
+    "Mitä tarkoittaa ”Portfolio: kasvot tai anonyymi”?",
+  "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":
+    "Se olet sinä ihmisenä. Lisää profiiliin kuva tai video, jotta sinut tunnistetaan, tai paina ”Pysy anonyymina”. Kumpikin tapa laskee tason.",
+  "Что за уровень «Тренажёр Kvarc»?":
+    "Mikä on taso ”Kvarc-valmentaja”?",
+  "Kvarc: симулятор криптобиржи в «Заработать». Открой его и пройди обучение, дальше он ведёт сам.":
+    "Kvarc on kryptopörssisimulaattori kohdassa ”Ansaitse”. Avaa se ja käy opastus läpi, sen jälkeen se ohjaa itse.",
+  "Что такое дух?":
+    "Mikä henki on?",
+  "Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
+    "Avatarisi lasisen muodon sisällä. Se lentää kaikilla sivuilla ja ikkunoiden päällä, napautus avaa valikon. Vieras ilman avainta näkee sen aloitussivulla.",
+  "Как поменять форму духа?":
+    "Miten muutan hengen muotoa?",
+  "Меню духа → «Цвет и прозрачность». Там 20 форм в слайдере: от куба и шара до сердца и молнии. Внутри «Мой аватар внутри» или «Просто свет».":
+    "Hengen valikko → ”Väri ja läpinäkyvyys”. Siellä on 20 muotoa liukusäätimessä, kuutiosta ja pallosta sydämeen ja salamaan. Sisällä ”Oma avatar sisällä” tai ”Pelkkä valo”.",
+  "Как поменять цвет и прозрачность духа?":
+    "Miten muutan hengen väriä ja läpinäkyvyyttä?",
+  "Меню духа → «Цвет и прозрачность», два ползунка, «Готово». Выбор хранится и на сервере, на другом устройстве дух тот же.":
+    "Hengen valikko → ”Väri ja läpinäkyvyys”, kaksi säädintä, ”Valmis”. Valinta tallentuu myös palvelimelle, toisella laitteella henki on sama.",
+  "Как передвинуть духа?":
+    "Miten siirrän henkeä?",
+  "Перетащи его пальцем или мышью в любое место. Место запоминается.":
+    "Vedä sitä sormella tai hiirellä minne haluat. Paikka muistetaan.",
+  "Что в меню духа?":
+    "Mitä hengen valikossa on?",
+  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Музыка», «Спрятать духа». Гостю открыты карта, цвет и музыка.":
+    "Napauta henkeä: ”Tehtäväkartta”, ”Pue avatar”, ”Väri ja läpinäkyvyys”, ”Portfolio”, ”Musiikki”, ”Piilota henki”. Vieras voi käyttää karttaa, väriä ja musiikkia.",
+  "Как спрятать или вернуть духа?":
+    "Miten piilotan hengen tai palautan sen?",
+  "«Спрятать духа» в его меню. Вернуть: открой карту миссий, нажми на духа вверху и выбери «Пусть летает».":
+    "”Piilota henki” sen valikosta. Palauttaminen: avaa tehtäväkartta, napauta ylhäällä olevaa henkeä ja valitse ”Anna lentää”.",
+  "Что за иконка аватара в профиле?":
+    "Mikä on avatarkuvake profiilissa?",
+  "Первая иконка в шапке профиля. Открывает объёмную фигурку человека, её можно крутить. В своём профиле там кнопка «Изменить аватар».":
+    "Profiilin yläosan ensimmäinen kuvake. Se avaa henkilön 3D-hahmon, jota voi pyörittää. Omassa profiilissa siinä on painike ”Muokkaa avataria”.",
+  "Можно ли дать чаевые или подарок человеку просто так?":
+    "Voinko antaa jollekulle juomarahaa tai lahjan muuten vain?",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
+    "Kyllä: toisen profiilissa avatarkuvake → ”Juomaraha” tai ”Lahja”. Ei julkaisusta eikä teoksesta, muuten vain. Puolet henkilölle, puolet alustalle.",
+  "Как поставить свой аватар в «Танцах с кубами»?":
+    "Miten laitan avatarini ”Tanssit kuutioiden kanssa” -osioon?",
+  "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
+    "”Tanssit kuutioiden kanssa” → ”Hahmo” → ensimmäinen ruutu ”Oma avatar”. Se nousee maailman keskelle pandan paikalle, ja kuutiot lentävät ympärillä. Silitys, kutitus, lyönti, eleet, omat toiminnot ja ääni toimivat, ja se näkyy 2D:ssä, 3D:ssä ja lähetyksessä.",
 });

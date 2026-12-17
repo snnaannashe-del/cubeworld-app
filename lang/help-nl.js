@@ -713,4 +713,117 @@ CW.словарь('nl', {
     "Wat gebeurt er als een item wordt gemeld?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
     "5 meldingen van verschillende mensen verbergen het item: alleen de maker ziet het. Je eigen item kun je verwijderen met de prullenbakknop.",
+  /* ── Истории, цены, карта миссий, дух (v=1212) ── */
+  "Истории и музыка":
+    "Verhalen en muziek",
+  "Цены у авторов":
+    "Prijzen van makers",
+  "Карта миссий":
+    "Missiekaart",
+  "Дух":
+    "Geest",
+  "Как сделать историю?":
+    "Hoe maak ik een verhaal?",
+  "Плюс в полосе историй или голосом «история». Откроется кадр 9:16 на весь экран: справа «Текст», «Стикеры», «Аудио», «Упомянуть», «Рисовать», «Скачать», внизу подпись, «Ваша история» или «Близкие друзья» и стрелка. История живёт сутки.":
+    "Het plusje in de verhalenbalk of met je stem „verhaal”. Er opent een 9:16-beeld op volledig scherm: rechts „Tekst”, „Stickers”, „Audio”, „Vermelden”, „Tekenen”, „Downloaden”, onderaan een onderschrift, „Jouw verhaal” of „Goede vrienden” en een pijl. Een verhaal leeft een dag.",
+  "Как добавить музыку к истории?":
+    "Hoe voeg ik muziek toe aan een verhaal?",
+  "Кнопка «Аудио»: поиск и настроения, ползунком выбираешь отрезок. Трек можно не искать, он сам подбирается под цвета снимка. «Без музыки» убирает его.":
+    "De knop „Audio”: zoeken en stemmingen, met een schuif kies je het stuk. Zoeken hoeft niet, er wordt een track gekozen die past bij de kleuren van de foto. „Geen muziek” haalt hem weg.",
+  "Что такое «Близкие друзья»?":
+    "Wat is „Goede vrienden”?",
+  "История только для людей из твоего списка. В первый раз кнопка предложит выбрать людей, дальше «Изменить список». У них такая история с меткой «Близкие друзья» и зелёным ободком.":
+    "Een verhaal alleen voor mensen op je lijst. De eerste keer vraagt de knop je mensen te kiezen, daarna „Lijst bewerken”. Bij hen heeft het verhaal het label „Goede vrienden” en een groene ring.",
+  "Как отметить человека в истории?":
+    "Hoe vermeld ik iemand in een verhaal?",
+  "Кнопка «Упомянуть», до десяти отметок на историю. Кто смотрит, нажимает на отметку и попадает к этому человеку.":
+    "De knop „Vermelden”, tot tien vermeldingen per verhaal. Wie kijkt, tikt erop en komt bij die persoon.",
+  "Можно ли сохранить свою историю себе?":
+    "Kan ik mijn verhaal voor mezelf bewaren?",
+  "Да, кнопка «Скачать» в редакторе сохраняет готовый кадр на устройство.":
+    "Ja, de knop „Downloaden” in de editor bewaart het kant-en-klare beeld op je apparaat.",
+  "Как добавить музыку к посту или шорту?":
+    "Hoe voeg ik muziek toe aan een bericht of short?",
+  "При создании поста или шорта кнопка «Музыка», то же окно, что у историй. В ленте трек играет вместе с постом.":
+    "Bij het maken van een bericht of short de knop „Muziek”, hetzelfde venster als bij verhalen. In de feed speelt de track samen met het bericht.",
+  "Можно ли продавать свою игру, арт или трек?":
+    "Kan ik mijn game, kunst of track verkopen?",
+  "Да. При выкладке выбери «Бесплатно» или «За CUBE», от 1 до 100 000. Тариф не нужен, на Випе тоже можно.":
+    "Ja. Kies bij het plaatsen „Gratis” of „Voor CUBE”, van 1 tot 100.000. Geen abonnement nodig, ook met Vip.",
+  "Почему работа размыта или не играет?":
+    "Waarom is een werk wazig of speelt het niet?",
+  "Это платная работа. Арт до покупки размыт, у трека закрыт звук, игра не запускается. Кнопка «Купить за N CUBE» открывает её тебе насовсем.":
+    "Het is een betaald werk. Kunst is wazig tot je koopt, een track heeft geen geluid, een game start niet. De knop „Kopen voor N CUBE” zet het voorgoed voor je open.",
+  "Как поменять цену своей работы?":
+    "Hoe wijzig ik de prijs van mijn werk?",
+  "Арт и трек: кнопкой с ценой в окне своей работы. Игра или приложение: в редакторе. Кто уже купил, у того работа остаётся.":
+    "Kunst en tracks: met de prijsknop in het venster van je werk. Games en apps: in de editor. Wie al kocht, houdt het.",
+  "Кому идут деньги за покупку работы?":
+    "Wie krijgt het geld als een werk gekocht wordt?",
+  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
+    "Half om half: de helft naar de maker, de helft naar het platform. Fooien en cadeaus bij werken worden net zo verdeeld.",
+  "Что такое карта миссий?":
+    "Wat is de missiekaart?",
+  "Пошаговое знакомство с CubeWorld, как прохождение игры: 106 уровней-планет в 21 зоне, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
+    "Een stapsgewijze kennismaking met CubeWorld, zoals het uitspelen van een game: 106 planeet-levels in 21 zones, van de sleutel tot de rang „Geest en Ziel van CubeWorld”. Elk level heeft uitleg en een knop „Start” die je er meteen heen brengt.",
+  "Где открыть карту миссий?":
+    "Waar open ik de missiekaart?",
+  "Ракета на титульной странице, ракета в мире между глобусом и «Играми», шапка разделов, меню духа или голосом «миссии». После ключа карта открывается сама.":
+    "De raket op de startpagina, de raket in de wereld tussen de globe en „Spellen”, de kop van de onderdelen, het menu van de geest of met je stem „missies”. Na de sleutel opent de kaart vanzelf.",
+  "Как засчитывается уровень?":
+    "Hoe telt een level?",
+  "Сервер видит само дело: пост, группу, эфир, трек. Уровни-знакомства засчитываются, когда заглянул по кнопке «Начать», уроки кнопкой «Понятно». Сделанное раньше засчитывается само.":
+    "De server ziet de daad zelf: een bericht, een groep, een livestream, een track. Kennismakings-levels tellen zodra je via „Start” kijkt, lessen met „Begrepen”. Wat je eerder al deed, telt vanzelf.",
+  "Можно ли пропустить уровень?":
+    "Kan ik een level overslaan?",
+  "Да, «Пропустить, уже знаю». Путь пойдёт дальше, но опыта и золота за пропуск нет. Сделаешь дело потом, и уровень засчитается.":
+    "Ja, „Overslaan, ken ik al”. Het pad gaat verder, maar zonder ervaring en goud. Doe je het later, dan telt het level.",
+  "Какие есть звания?":
+    "Welke rangen zijn er?",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 106 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
+    "Vonk vanaf 0 levels, Gast vanaf 5, Geest vanaf 15, Bewoner vanaf 30, Meester vanaf 45, Maker vanaf 60, Ster vanaf 75, Legende vanaf 90. Alle 106 levels geven de rang „Geest en Ziel van CubeWorld”. Elk level geeft 40 XP.",
+  "Что значит «Портфолио: лицо или аноним»?":
+    "Wat betekent „Portfolio: gezicht of anoniem”?",
+  "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":
+    "Dat ben jij als mens. Zet een foto of video in je profiel zodat mensen je herkennen, of druk op „Anoniem blijven”. Allebei tellen ze het level.",
+  "Что за уровень «Тренажёр Kvarc»?":
+    "Wat is het level „Kvarc-trainer”?",
+  "Kvarc: симулятор криптобиржи в «Заработать». Открой его и пройди обучение, дальше он ведёт сам.":
+    "Kvarc is een cryptobeurs-simulator onder „Verdienen”. Open hem en volg zijn uitleg, daarna leidt hij je zelf.",
+  "Что такое дух?":
+    "Wat is de geest?",
+  "Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
+    "Je avatar in een glazen vorm. Hij vliegt over alle pagina's en boven vensters, een tik opent zijn menu. Een gast zonder sleutel ziet hem op de startpagina.",
+  "Как поменять форму духа?":
+    "Hoe verander ik de vorm van de geest?",
+  "Меню духа → «Цвет и прозрачность». Там 20 форм в слайдере: от куба и шара до сердца и молнии. Внутри «Мой аватар внутри» или «Просто свет».":
+    "Menu van de geest → „Kleur en transparantie”. Daar staan 20 vormen in een schuifbalk, van kubus en bol tot hart en bliksem. Binnenin „Mijn avatar erin” of „Alleen licht”.",
+  "Как поменять цвет и прозрачность духа?":
+    "Hoe verander ik de kleur en doorzichtigheid van de geest?",
+  "Меню духа → «Цвет и прозрачность», два ползунка, «Готово». Выбор хранится и на сервере, на другом устройстве дух тот же.":
+    "Menu van de geest → „Kleur en transparantie”, twee schuiven, „Klaar”. De keuze wordt ook op de server bewaard, op een ander apparaat is de geest dezelfde.",
+  "Как передвинуть духа?":
+    "Hoe verplaats ik de geest?",
+  "Перетащи его пальцем или мышью в любое место. Место запоминается.":
+    "Sleep hem met je vinger of de muis waar je wilt. De plek wordt onthouden.",
+  "Что в меню духа?":
+    "Wat zit er in het menu van de geest?",
+  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Музыка», «Спрятать духа». Гостю открыты карта, цвет и музыка.":
+    "Tik op de geest: „Missiekaart”, „Avatar aankleden”, „Kleur en transparantie”, „Portfolio”, „Muziek”, „Geest verbergen”. Een gast kan de kaart, de kleur en de muziek gebruiken.",
+  "Как спрятать или вернуть духа?":
+    "Hoe verberg ik de geest of haal ik hem terug?",
+  "«Спрятать духа» в его меню. Вернуть: открой карту миссий, нажми на духа вверху и выбери «Пусть летает».":
+    "„Geest verbergen” in zijn menu. Terughalen: open de missiekaart, tik bovenaan op de geest en kies „Laat vliegen”.",
+  "Что за иконка аватара в профиле?":
+    "Wat is het avatar-icoon in een profiel?",
+  "Первая иконка в шапке профиля. Открывает объёмную фигурку человека, её можно крутить. В своём профиле там кнопка «Изменить аватар».":
+    "Het eerste icoon in de kop van het profiel. Het opent de 3D-figuur van de persoon, die je kunt draaien. In je eigen profiel staat daar de knop „Avatar bewerken”.",
+  "Можно ли дать чаевые или подарок человеку просто так?":
+    "Kan ik iemand zomaar een fooi of cadeau geven?",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
+    "Ja: in iemands profiel avatar-icoon → „Fooi” of „Cadeau”. Niet voor een bericht of werk, gewoon zomaar. De helft voor de persoon, de helft voor het platform.",
+  "Как поставить свой аватар в «Танцах с кубами»?":
+    "Hoe zet ik mijn avatar in „Dansen met kubussen”?",
+  "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
+    "„Dansen met kubussen” → „Personage” → eerste tegel „Mijn avatar”. Hij staat midden in de wereld in plaats van de panda, met de kubussen eromheen. Aaien, kietelen, slaan, gebaren, eigen acties en stem werken, en hij is te zien in 2D, 3D en in een livestream.",
 });

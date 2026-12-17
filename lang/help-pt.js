@@ -713,4 +713,117 @@ CW.словарь('pt', {
     "O que acontece se uma peça for denunciada?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
     "5 denúncias de pessoas diferentes ocultam a peça: só o criador a vê. Você pode excluir sua peça com o botão da lixeira.",
+  /* ── Истории, цены, карта миссий, дух (v=1212) ── */
+  "Истории и музыка":
+    "Stories e música",
+  "Цены у авторов":
+    "Preços dos autores",
+  "Карта миссий":
+    "Mapa de missões",
+  "Дух":
+    "Espírito",
+  "Как сделать историю?":
+    "Como faço uma story?",
+  "Плюс в полосе историй или голосом «история». Откроется кадр 9:16 на весь экран: справа «Текст», «Стикеры», «Аудио», «Упомянуть», «Рисовать», «Скачать», внизу подпись, «Ваша история» или «Близкие друзья» и стрелка. История живёт сутки.":
+    "O mais na barra de stories ou por voz «story». Abre-se um quadro 9:16 em ecrã inteiro: à direita «Texto», «Autocolantes», «Áudio», «Mencionar», «Desenhar», «Transferir», em baixo uma legenda, «A tua história» ou «Melhores amigos» e uma seta. Uma story dura um dia.",
+  "Как добавить музыку к истории?":
+    "Como adiciono música a uma story?",
+  "Кнопка «Аудио»: поиск и настроения, ползунком выбираешь отрезок. Трек можно не искать, он сам подбирается под цвета снимка. «Без музыки» убирает его.":
+    "O botão «Áudio»: pesquisa e estados de espírito, e um controlo para escolher o trecho. Não é preciso procurar, a faixa é escolhida conforme as cores da foto. «Sem música» retira-a.",
+  "Что такое «Близкие друзья»?":
+    "O que é «Melhores amigos»?",
+  "История только для людей из твоего списка. В первый раз кнопка предложит выбрать людей, дальше «Изменить список». У них такая история с меткой «Близкие друзья» и зелёным ободком.":
+    "Uma story só para as pessoas da tua lista. Na primeira vez o botão pede para as escolheres, depois «Editar lista». Para elas a story tem a etiqueta «Melhores amigos» e um anel verde.",
+  "Как отметить человека в истории?":
+    "Como menciono alguém numa story?",
+  "Кнопка «Упомянуть», до десяти отметок на историю. Кто смотрит, нажимает на отметку и попадает к этому человеку.":
+    "O botão «Mencionar», até dez menções por story. Quem vê toca na menção e vai ter a essa pessoa.",
+  "Можно ли сохранить свою историю себе?":
+    "Posso guardar a minha story para mim?",
+  "Да, кнопка «Скачать» в редакторе сохраняет готовый кадр на устройство.":
+    "Sim, o botão «Transferir» no editor guarda a imagem final no dispositivo.",
+  "Как добавить музыку к посту или шорту?":
+    "Como adiciono música a um post ou short?",
+  "При создании поста или шорта кнопка «Музыка», то же окно, что у историй. В ленте трек играет вместе с постом.":
+    "Ao criar um post ou short, o botão «Música», a mesma janela das stories. No feed a faixa toca com o post.",
+  "Можно ли продавать свою игру, арт или трек?":
+    "Posso vender o meu jogo, arte ou faixa?",
+  "Да. При выкладке выбери «Бесплатно» или «За CUBE», от 1 до 100 000. Тариф не нужен, на Випе тоже можно.":
+    "Sim. Ao publicar escolhe «Grátis» ou «Por CUBE», de 1 a 100 000. Não é preciso plano, também no Vip.",
+  "Почему работа размыта или не играет?":
+    "Porque é que uma obra está desfocada ou não toca?",
+  "Это платная работа. Арт до покупки размыт, у трека закрыт звук, игра не запускается. Кнопка «Купить за N CUBE» открывает её тебе насовсем.":
+    "É uma obra paga. A arte fica desfocada até à compra, uma faixa não tem som, um jogo não arranca. O botão «Comprar por N CUBE» abre-a para ti para sempre.",
+  "Как поменять цену своей работы?":
+    "Como mudo o preço da minha obra?",
+  "Арт и трек: кнопкой с ценой в окне своей работы. Игра или приложение: в редакторе. Кто уже купил, у того работа остаётся.":
+    "Arte e faixas: com o botão do preço na janela da tua obra. Jogos e apps: no editor. Quem já comprou fica com ela.",
+  "Кому идут деньги за покупку работы?":
+    "Quem recebe o dinheiro quando uma obra é comprada?",
+  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
+    "Metade-metade: metade para o autor, metade para a plataforma. Gorjetas e presentes para obras dividem-se igual.",
+  "Что такое карта миссий?":
+    "O que é o mapa de missões?",
+  "Пошаговое знакомство с CubeWorld, как прохождение игры: 106 уровней-планет в 21 зоне, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
+    "Uma introdução ao CubeWorld passo a passo, como avançar num jogo: 106 níveis-planeta em 21 zonas, da chave até à patente «Mente e Espírito do CubeWorld». Cada nível tem uma explicação e um botão «Começar» que te leva lá.",
+  "Где открыть карту миссий?":
+    "Onde abro o mapa de missões?",
+  "Ракета на титульной странице, ракета в мире между глобусом и «Играми», шапка разделов, меню духа или голосом «миссии». После ключа карта открывается сама.":
+    "O foguete na página inicial, o foguete no mundo entre o globo e «Jogos», o cabeçalho das secções, o menu do espírito ou por voz «missões». Depois da chave o mapa abre-se sozinho.",
+  "Как засчитывается уровень?":
+    "Como é contado um nível?",
+  "Сервер видит само дело: пост, группу, эфир, трек. Уровни-знакомства засчитываются, когда заглянул по кнопке «Начать», уроки кнопкой «Понятно». Сделанное раньше засчитывается само.":
+    "O servidor vê a ação em si: um post, um grupo, um direto, uma faixa. Os níveis de apresentação contam quando espreitas com «Começar», as lições com «Percebi». O que já fizeste antes conta sozinho.",
+  "Можно ли пропустить уровень?":
+    "Posso saltar um nível?",
+  "Да, «Пропустить, уже знаю». Путь пойдёт дальше, но опыта и золота за пропуск нет. Сделаешь дело потом, и уровень засчитается.":
+    "Sim, «Saltar, já sei». O caminho continua, mas sem experiência nem ouro. Se fizeres a ação depois, o nível conta.",
+  "Какие есть звания?":
+    "Que patentes existem?",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 106 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
+    "Faísca a partir de 0 níveis, Convidado a partir de 5, Espírito de 15, Habitante de 30, Mestre de 45, Criador de 60, Estrela de 75, Lenda de 90. Os 106 níveis dão a patente «Mente e Espírito do CubeWorld». Cada nível dá 40 XP.",
+  "Что значит «Портфолио: лицо или аноним»?":
+    "O que quer dizer «Portfólio: rosto ou anônimo»?",
+  "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":
+    "És tu como pessoa. Põe uma foto ou vídeo no perfil para te reconhecerem, ou carrega em «Ficar anônimo». Os dois caminhos contam o nível.",
+  "Что за уровень «Тренажёр Kvarc»?":
+    "O que é o nível «Treinador Kvarc»?",
+  "Kvarc: симулятор криптобиржи в «Заработать». Открой его и пройди обучение, дальше он ведёт сам.":
+    "O Kvarc é um simulador de corretora de criptomoedas em «Ganhar». Abre-o e faz o tutorial; a partir daí ele guia-te sozinho.",
+  "Что такое дух?":
+    "O que é o espírito?",
+  "Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
+    "O teu avatar dentro de uma forma de vidro. Voa por todas as páginas e por cima das janelas, e um toque abre o menu. Um convidado sem chave vê-o na página inicial.",
+  "Как поменять форму духа?":
+    "Como mudo a forma do espírito?",
+  "Меню духа → «Цвет и прозрачность». Там 20 форм в слайдере: от куба и шара до сердца и молнии. Внутри «Мой аватар внутри» или «Просто свет».":
+    "Menu do espírito → «Cor e transparência». Há 20 formas num carrossel, do cubo e da esfera até ao coração e ao relâmpago. Dentro, «Meu avatar dentro» ou «Só luz».",
+  "Как поменять цвет и прозрачность духа?":
+    "Como mudo a cor e a transparência do espírito?",
+  "Меню духа → «Цвет и прозрачность», два ползунка, «Готово». Выбор хранится и на сервере, на другом устройстве дух тот же.":
+    "Menu do espírito → «Cor e transparência», dois controlos, «Pronto». A escolha fica também no servidor, o espírito é o mesmo noutro dispositivo.",
+  "Как передвинуть духа?":
+    "Como mudo o espírito de sítio?",
+  "Перетащи его пальцем или мышью в любое место. Место запоминается.":
+    "Arrasta-o com o dedo ou o rato para onde quiseres. O sítio fica guardado.",
+  "Что в меню духа?":
+    "O que há no menu do espírito?",
+  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Музыка», «Спрятать духа». Гостю открыты карта, цвет и музыка.":
+    "Toca no espírito: «Mapa de missões», «Vestir o avatar», «Cor e transparência», «Portefólio», «Música», «Esconder espírito». Um convidado pode usar o mapa, a cor e a música.",
+  "Как спрятать или вернуть духа?":
+    "Como escondo ou trago de volta o espírito?",
+  "«Спрятать духа» в его меню. Вернуть: открой карту миссий, нажми на духа вверху и выбери «Пусть летает».":
+    "«Esconder espírito» no menu dele. Para o trazer de volta: abre o mapa de missões, toca no espírito lá em cima e escolhe «Deixar voar».",
+  "Что за иконка аватара в профиле?":
+    "O que é o ícone do avatar no perfil?",
+  "Первая иконка в шапке профиля. Открывает объёмную фигурку человека, её можно крутить. В своём профиле там кнопка «Изменить аватар».":
+    "O primeiro ícone no cabeçalho do perfil. Abre a figura 3D da pessoa, que podes girar. No teu perfil há o botão «Editar avatar».",
+  "Можно ли дать чаевые или подарок человеку просто так?":
+    "Posso dar uma gorjeta ou um presente a alguém só porque sim?",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
+    "Sim: no perfil de outra pessoa, ícone do avatar → «Gorjeta» ou «Presente». Não por um post nem por uma obra, só porque sim. Metade para a pessoa, metade para a plataforma.",
+  "Как поставить свой аватар в «Танцах с кубами»?":
+    "Como ponho o meu avatar em «Danças com os cubos»?",
+  "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
+    "«Danças com os cubos» → «Personagem» → primeiro bloco «Meu avatar». Fica no meio do mundo em vez do panda, com os cubos a voar à volta. Festas, cócegas, bater, gestos, as tuas ações e a voz funcionam, e vê-se em 2D, 3D e no direto.",
 });

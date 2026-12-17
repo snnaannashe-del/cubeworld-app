@@ -713,4 +713,117 @@ CW.словарь('tr', {
     "Bir eşya şikâyet edilirse ne olur?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
     "Farklı kişilerden 5 şikâyet eşyayı gizler: yalnızca üretici görür. Kendi eşyanı çöp kutusu düğmesiyle silebilirsin.",
+  /* ── Истории, цены, карта миссий, дух (v=1212) ── */
+  "Истории и музыка":
+    "Hikâyeler ve müzik",
+  "Цены у авторов":
+    "Yazar fiyatları",
+  "Карта миссий":
+    "Görev haritası",
+  "Дух":
+    "Ruh",
+  "Как сделать историю?":
+    "Hikâye nasıl yapılır?",
+  "Плюс в полосе историй или голосом «история». Откроется кадр 9:16 на весь экран: справа «Текст», «Стикеры», «Аудио», «Упомянуть», «Рисовать», «Скачать», внизу подпись, «Ваша история» или «Близкие друзья» и стрелка. История живёт сутки.":
+    "Hikâye şeridindeki artı ya da sesle “hikaye”. Tam ekran 9:16 kare açılır: sağda “Metin”, “Çıkartmalar”, “Ses”, “Etiketle”, “Çizmek”, “İndir”, altta açıklama, “Hikayen” ya da “Yakın arkadaşlar” ve bir ok. Hikâye bir gün yaşar.",
+  "Как добавить музыку к истории?":
+    "Hikâyeye nasıl müzik eklerim?",
+  "Кнопка «Аудио»: поиск и настроения, ползунком выбираешь отрезок. Трек можно не искать, он сам подбирается под цвета снимка. «Без музыки» убирает его.":
+    "“Ses” düğmesi: arama ve ruh hâlleri, kaydırıcıyla kısmı seçersin. Aramana gerek yok, parça fotoğrafın renklerine göre seçilir. “Müziksiz” kaldırır.",
+  "Что такое «Близкие друзья»?":
+    "“Yakın arkadaşlar” nedir?",
+  "История только для людей из твоего списка. В первый раз кнопка предложит выбрать людей, дальше «Изменить список». У них такая история с меткой «Близкие друзья» и зелёным ободком.":
+    "Yalnızca listendeki kişilere bir hikâye. İlk seferde düğme kişileri seçmeni ister, sonra “Listeyi düzenle”. Onlarda hikâyede “Yakın arkadaşlar” etiketi ve yeşil halka olur.",
+  "Как отметить человека в истории?":
+    "Hikâyede birini nasıl etiketlerim?",
+  "Кнопка «Упомянуть», до десяти отметок на историю. Кто смотрит, нажимает на отметку и попадает к этому человеку.":
+    "“Etiketle” düğmesi, hikâye başına en fazla on etiket. İzleyen etikete dokunur ve o kişiye gider.",
+  "Можно ли сохранить свою историю себе?":
+    "Hikâyemi kendime kaydedebilir miyim?",
+  "Да, кнопка «Скачать» в редакторе сохраняет готовый кадр на устройство.":
+    "Evet, düzenleyicideki “İndir” düğmesi hazır kareyi cihaza kaydeder.",
+  "Как добавить музыку к посту или шорту?":
+    "Gönderiye ya da shorta nasıl müzik eklerim?",
+  "При создании поста или шорта кнопка «Музыка», то же окно, что у историй. В ленте трек играет вместе с постом.":
+    "Gönderi ya da short oluştururken “Müzik” düğmesi, hikâyelerdeki pencerenin aynısı. Akışta parça gönderiyle birlikte çalar.",
+  "Можно ли продавать свою игру, арт или трек?":
+    "Oyunumu, sanatımı ya da parçamı satabilir miyim?",
+  "Да. При выкладке выбери «Бесплатно» или «За CUBE», от 1 до 100 000. Тариф не нужен, на Випе тоже можно.":
+    "Evet. Yayınlarken “Ücretsiz” ya da “CUBE karşılığı”nı seç, 1 ile 100.000 arası. Abonelik gerekmez, Vip'te de olur.",
+  "Почему работа размыта или не играет?":
+    "Bir eser neden bulanık ya da çalmıyor?",
+  "Это платная работа. Арт до покупки размыт, у трека закрыт звук, игра не запускается. Кнопка «Купить за N CUBE» открывает её тебе насовсем.":
+    "Bu ücretli bir eser. Sanat satın alınana kadar bulanık, parçanın sesi kapalı, oyun açılmaz. “N CUBE’e satın al” düğmesi onu sana sonsuza kadar açar.",
+  "Как поменять цену своей работы?":
+    "Eserimin fiyatını nasıl değiştiririm?",
+  "Арт и трек: кнопкой с ценой в окне своей работы. Игра или приложение: в редакторе. Кто уже купил, у того работа остаётся.":
+    "Sanat ve parçalar: eserinin penceresindeki fiyat düğmesiyle. Oyunlar ve uygulamalar: düzenleyicide. Zaten satın alan korur.",
+  "Кому идут деньги за покупку работы?":
+    "Bir eser satın alındığında para kime gider?",
+  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
+    "Yarı yarıya: yarısı yazara, yarısı platforma. Eserlere bahşiş ve hediyeler de aynı şekilde bölünür.",
+  "Что такое карта миссий?":
+    "Görev haritası nedir?",
+  "Пошаговое знакомство с CubeWorld, как прохождение игры: 106 уровней-планет в 21 зоне, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
+    "CubeWorld'ü adım adım tanıtma, bir oyunu bitirmek gibi: 21 bölgede 106 gezegen seviye, anahtardan “CubeWorld’ün Aklı ve Ruhu” rütbesine kadar. Her seviyede bir açıklama ve seni doğrudan oraya götüren “Başla” düğmesi var.",
+  "Где открыть карту миссий?":
+    "Görev haritasını nereden açarım?",
+  "Ракета на титульной странице, ракета в мире между глобусом и «Играми», шапка разделов, меню духа или голосом «миссии». После ключа карта открывается сама.":
+    "Giriş sayfasındaki roket, dünyada küre ile “Oyunlar” arasındaki roket, bölümlerin başlığı, ruhun menüsü ya da sesle “görevler”. Anahtardan sonra harita kendiliğinden açılır.",
+  "Как засчитывается уровень?":
+    "Seviye nasıl sayılır?",
+  "Сервер видит само дело: пост, группу, эфир, трек. Уровни-знакомства засчитываются, когда заглянул по кнопке «Начать», уроки кнопкой «Понятно». Сделанное раньше засчитывается само.":
+    "Sunucu işin kendisini görür: gönderi, grup, yayın, parça. Tanışma seviyeleri “Başla” ile göz attığında, dersler “Anladım” ile sayılır. Daha önce yaptıkların kendiliğinden sayılır.",
+  "Можно ли пропустить уровень?":
+    "Bir seviyeyi atlayabilir miyim?",
+  "Да, «Пропустить, уже знаю». Путь пойдёт дальше, но опыта и золота за пропуск нет. Сделаешь дело потом, и уровень засчитается.":
+    "Evet, “Atla, biliyorum”. Yol devam eder ama deneyim ve altın olmadan. İşi sonra yaparsan seviye sayılır.",
+  "Какие есть звания?":
+    "Hangi rütbeler var?",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 106 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
+    "0 seviyeden Kıvılcım, 5'ten Misafir, 15'ten Ruh, 30'dan Sakin, 45'ten Usta, 60'tan Yaratıcı, 75'ten Yıldız, 90'dan Efsane. 106 seviyenin hepsi “CubeWorld’ün Aklı ve Ruhu” rütbesini verir. Her seviye 40 XP verir.",
+  "Что значит «Портфолио: лицо или аноним»?":
+    "“Portfolyo: yüz ya da anonim” ne demek?",
+  "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":
+    "İnsan olarak sensin. Tanınmak için profiline fotoğraf ya da video koy veya “Anonim kal”a bas. İki yol da seviyeyi saydırır.",
+  "Что за уровень «Тренажёр Kvarc»?":
+    "“Kvarc eğitmeni” seviyesi nedir?",
+  "Kvarc: симулятор криптобиржи в «Заработать». Открой его и пройди обучение, дальше он ведёт сам.":
+    "Kvarc, “Kazan” bölümündeki bir kripto borsa simülatörüdür. Aç ve eğitimini tamamla, sonra seni kendisi yönlendirir.",
+  "Что такое дух?":
+    "Ruh nedir?",
+  "Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
+    "Cam bir şeklin içindeki avatarın. Tüm sayfalarda ve pencerelerin üstünde uçar, dokunuş menüsünü açar. Anahtarı olmayan misafir onu giriş sayfasında görür.",
+  "Как поменять форму духа?":
+    "Ruhun şeklini nasıl değiştiririm?",
+  "Меню духа → «Цвет и прозрачность». Там 20 форм в слайдере: от куба и шара до сердца и молнии. Внутри «Мой аватар внутри» или «Просто свет».":
+    "Ruhun menüsü → “Renk ve şeffaflık”. Kaydırıcıda küp ve küreden kalp ve şimşeğe kadar 20 şekil var. İçinde “Avatarım içeride” ya da “Sadece ışık”.",
+  "Как поменять цвет и прозрачность духа?":
+    "Ruhun rengini ve saydamlığını nasıl değiştiririm?",
+  "Меню духа → «Цвет и прозрачность», два ползунка, «Готово». Выбор хранится и на сервере, на другом устройстве дух тот же.":
+    "Ruhun menüsü → “Renk ve şeffaflık”, iki kaydırıcı, “Tamam”. Seçim sunucuda da saklanır, başka cihazda ruh aynıdır.",
+  "Как передвинуть духа?":
+    "Ruhu nasıl taşırım?",
+  "Перетащи его пальцем или мышью в любое место. Место запоминается.":
+    "Parmakla ya da fareyle istediğin yere sürükle. Yeri hatırlanır.",
+  "Что в меню духа?":
+    "Ruhun menüsünde ne var?",
+  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Музыка», «Спрятать духа». Гостю открыты карта, цвет и музыка.":
+    "Ruha dokun: “Görev haritası”, “Avatarı giydir”, “Renk ve şeffaflık”, “Portföy”, “Müzik”, “Ruhu gizle”. Misafir haritayı, rengi ve müziği kullanabilir.",
+  "Как спрятать или вернуть духа?":
+    "Ruhu nasıl gizler ya da geri getiririm?",
+  "«Спрятать духа» в его меню. Вернуть: открой карту миссий, нажми на духа вверху и выбери «Пусть летает».":
+    "Menüsünde “Ruhu gizle”. Geri getirmek için: görev haritasını aç, üstteki ruha dokun ve “Uçsun”u seç.",
+  "Что за иконка аватара в профиле?":
+    "Profildeki avatar simgesi nedir?",
+  "Первая иконка в шапке профиля. Открывает объёмную фигурку человека, её можно крутить. В своём профиле там кнопка «Изменить аватар».":
+    "Profil başlığındaki ilk simge. Kişinin döndürülebilen 3B figürünü açar. Kendi profilinde orada “Avatarı düzenle” düğmesi var.",
+  "Можно ли дать чаевые или подарок человеку просто так?":
+    "Birine sadece öyle bahşiş ya da hediye verebilir miyim?",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
+    "Evet: başkasının profilinde avatar simgesi → “Bahşiş” ya da “Hediye”. Gönderi ya da eser için değil, sadece öyle. Yarısı kişiye, yarısı platforma.",
+  "Как поставить свой аватар в «Танцах с кубами»?":
+    "Avatarımı “Küplerle dans”a nasıl koyarım?",
+  "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
+    "“Küplerle dans” → “Karakter” → ilk kutu “Avatarım”. Pandanın yerine dünyanın ortasında durur, küpler etrafında uçar. Sevme, gıdıklama, vurma, el hareketleri, kendi eylemlerin ve ses çalışır; 2B, 3B ve yayında görünür.",
 });

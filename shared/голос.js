@@ -451,7 +451,7 @@
       делать: function () { CW.открыть('download'); return 'Открываю'; } },
 
     { к: 'story', раздел: 'Создать', имя: 'Добавить историю',
-      слова: { ru: ['истори', 'сторис'], en: ['story', 'stories'] },
+      слова: { ru:['истори','сторис'], en:['story','stories'], uk:['історі','сторіс'], de:['story','storys'], fr:['story','stories'], es:['historia','historias'], it:['storia','storie'], pt:['story','stories','história'], pl:['relacj','story'], tr:['hikaye','hikâye'], ar:['قصة','القصص'], vi:['story','đăng tin'], zh:['快拍','故事'], ja:['ストーリー'], ko:['스토리'], hi:['स्टोरी','कहानी'] },
       делать: function () { CW.открыть('create-story'); return 'Добавляем историю'; } },
 
     { к: 'sellItem', раздел: 'Создать', имя: 'Выставить вещь',
@@ -582,7 +582,29 @@
       делать: function () { CW.открыть('art-canvas'); return 'Открываю холст'; } },
     { к: 'studio', раздел: 'Создать', имя: 'Создать трек',
       слова: { ru:['создать трек','студия','сделать минус','записать песню','новый трек'], en:['create track','studio','make a beat','record a song','new track'], uk:['створити трек','студія','записати пісню'], de:['track erstellen','studio','beat machen','song aufnehmen'], fr:['créer un morceau','studio','faire un beat','enregistrer une chanson'], es:['crear pista','estudio','hacer un beat','grabar canción'], it:['crea brano','studio','fare un beat','registra canzone'], pt:['criar faixa','estúdio','fazer um beat','gravar música'], pl:['stwórz utwór','studio','nagraj piosenkę'], tr:['parça oluştur','stüdyo','beat yap','şarkı kaydet'], ar:['أنشئ مقطع','استوديو','سجل أغنية'], vi:['tạo bài nhạc','phòng thu','thu âm bài hát'], zh:['创建曲目','录音室','录歌','做伴奏'], ja:['曲を作る','スタジオ','ビートを作る','歌を録る'], ko:['트랙 만들기','스튜디오','비트 만들기','노래 녹음'], hi:['ट्रैक बनाओ','स्टूडियो','गाना रिकॉर्ड करो'] },
-      делать: function () { CW.открыть('music-studio'); return 'Открываю студию'; } }
+      делать: function () { CW.открыть('music-studio'); return 'Открываю студию'; } },
+
+    /* ── АВАТАР, КОЛЛЕКЦИИ И ДУХ (v=1212) ──
+       Анна: «голосовые команды все ли есть? на всех языках». Окно
+       аватара, «Коллекции» в шкафу и выбор духа: слова сразу на всех
+       двадцати восьми языках, ЕЩЁ для них не нужно. «Мой аватар»
+       ведёт в шкаф; аватар-персонаж в «Танцах» зовётся словами
+       длиннее (СЛОВА_ГЕРОЕВ ниже), поэтому они не спорят. */
+    { к: 'avatar', раздел: 'Окна', имя: 'Одеть аватара',
+      слова: { ru:['мой аватар','одеть аватар','аватар','гардероб','шкаф'], en:['my avatar','dress avatar','avatar','wardrobe'], uk:['мій аватар','одягнути аватар','аватар','гардероб'], de:['mein avatar','avatar anziehen','avatar','kleiderschrank'], fr:['mon avatar','habiller avatar','avatar','garde-robe'], es:['mi avatar','vestir avatar','avatar','armario'], it:['mio avatar','vesti avatar','avatar','guardaroba'], pt:['meu avatar','vestir avatar','avatar','guarda-roupa'], pl:['mój awatar','ubierz awatar','awatar','szafa'], tr:['avatarım','avatarı giydir','avatar','gardırop'], ar:['صورتي الرمزية','الصورة الرمزية','أفاتار','خزانة الملابس'], vi:['avatar của tôi','mặc đồ cho avatar','avatar','tủ đồ'], zh:['我的形象','装扮角色','虚拟形象','衣柜'], ja:['マイアバター','アバター','着せ替え','クローゼット'], ko:['내 아바타','아바타 꾸미기','아바타','옷장'], hi:['मेरा अवतार','अवतार','अलमारी'],
+               nl:['mijn avatar','avatar aankleden','avatar','kledingkast'], cs:['můj avatar','obléct avatar','avatar','šatník'], hu:['avatarom','avatar öltöztetése','avatar','ruhatár'], ro:['avatarul meu','îmbracă avatarul','avatar','garderob'], bg:['моят аватар','облечи аватар','аватар','гардероб'], el:['το avatar μου','άβαταρ','avatar','ντουλάπα'], sv:['min avatar','klä avataren','avatar','garderob'], nb:['min avatar','kle avataren','avatar','garderobe'], da:['min avatar','klæd avataren','avatar','garderobe'], fi:['oma avatar','pue avatar','avatar','vaatekaappi'], id:['avatarku','dandani avatar','avatar','lemari'], zht:['我的形象','裝扮角色','虛擬形象','衣櫃'] },
+      делать: function () { CW.открыть('avatar'); return 'Открываю аватара'; } },
+    { к: 'collections', раздел: 'Окна', имя: 'Коллекции',
+      слова: { ru:['коллекци','вещи для аватар'], en:['collectibles','collections'], uk:['колекці'], de:['sammlerstücke','kollektionen'], fr:['collections'], es:['colecciones'], it:['collezionismo','collezioni'], pt:['coleções'], pl:['kolekcje'], tr:['koleksiyon'], ar:['مجموعات','المجموعات'], vi:['sưu tầm','bộ sưu tập'], zh:['收藏品','系列'], ja:['コレクション'], ko:['컬렉션'], hi:['संग्रह','कलेक्शन'],
+               nl:['verzamelingen','collecties'], cs:['sbírky','kolekce'], hu:['gyűjtemények','kollekciók'], ro:['colecții','colectii'], bg:['колекции'], el:['συλλογές'], sv:['samlarobjekt','kollektioner'], nb:['samleobjekter','kolleksjoner'], da:['samleobjekter','kollektioner'], fi:['keräily','kokoelmat'], id:['koleksi'], zht:['收藏品','系列'] },
+      делать: function () { CW.открыть('avatar', { раздел: 'коллекции' }); return 'Открываю коллекции'; } },
+    { к: 'spirit', раздел: 'Окна', имя: 'Твой дух',
+      слова: { ru:['мой дух','дух','форма духа','цвет духа'], en:['my spirit','spirit'], uk:['мій дух','дух'], de:['mein geist','geist'], fr:['mon esprit','esprit'], es:['mi espíritu','espíritu'], it:['mio spirito','spirito'], pt:['meu espírito','espírito'], pl:['mój duch','duch'], tr:['ruhum','ruh'], ar:['روحي','الروح','روح'], vi:['linh hồn'], zh:['我的灵魂','灵魂'], ja:['スピリット'], ko:['영혼','스피릿'], hi:['आत्मा','स्पिरिट'],
+               nl:['mijn geest','geest'], cs:['můj duch','duch'], hu:['szellemem','szellem'], ro:['spiritul meu','spirit'], bg:['моят дух','дух'], el:['πνεύμα'], sv:['min ande','ande'], nb:['min ånd','ånd'], da:['min ånd','ånd'], fi:['oma henki','henki'], id:['roh saya','roh'], zht:['我的靈魂','靈魂'] },
+      делать: function () {
+        CW.нужен('shared/миссии.js').then(function () { CW.миссии.выборДуха(); }).catch(function () {});
+        return 'Открываю духа';
+      } }
   ];
 
   /* ── СЛОВА ЕЩЁ ДВЕНАДЦАТИ ЯЗЫКОВ ── v=964 · Анни: «в голосовых
@@ -594,6 +616,9 @@
      традиционные иероглифы (Тайвань): там другие знаки, и упрощённые
      распознавание zh-TW не вернёт. */
   var ЕЩЁ = {
+    /* v=1212 · карта миссий и истории — их слов у двенадцати языков не было. */
+    missions:  { nl:['missies','missiekaart'], cs:['mise','mapa misí'], hu:['küldetések','küldetéstérkép'], ro:['misiuni','harta misiunilor'], bg:['мисии','карта на мисиите'], el:['αποστολές','χάρτης αποστολών'], sv:['uppdrag','uppdragskarta'], nb:['oppdrag','oppdragskart'], da:['missioner','missionskort'], fi:['tehtävät','tehtäväkartta'], id:['misi','peta misi'], zht:['任務','任務地圖'] },
+    story:     { nl:['verhaal','verhalen','story'], cs:['příběh','story'], hu:['történet','story'], ro:['poveste','povești','story'], bg:['истори','стори'], el:['ιστορία','ιστορίες','story'], sv:['berättelse','story'], nb:['historie','story'], da:['historie','story'], fi:['tarina','story'], id:['cerita','story'], zht:['快拍','限時動態'] },
     feed:      { nl:['feed','nieuws','startpagina'], cs:['feed','novinky','zprávy'], hu:['hírfolyam','hírek','főoldal'], ro:['flux','noutăți','știri'], bg:['поток','новини','начало'], el:['ροή','ειδήσεις','αρχική'], sv:['flöde','nyheter','startsida'], nb:['feed','nyheter','forside'], da:['feed','nyheder','forside'], fi:['syöte','uutiset','etusivu'], id:['beranda','berita','feed'], zht:['動態','資訊','首頁'] },
     chat:      { nl:['chat','bericht'], cs:['chat','zpráv'], hu:['csevegés','üzenet','chat'], ro:['chat','mesaj','conversați'], bg:['чат','съобщени'], el:['συνομιλ','μηνύμα','chat'], sv:['chatt','meddelande'], nb:['chat','melding'], da:['chat','besked'], fi:['chat','viesti','keskustelu'], id:['obrolan','pesan','chat'], zht:['聊天','訊息'] },
     groups:    { nl:['groep','community'], cs:['skupin','komunit'], hu:['csoport','közösség'], ro:['grup','comunitat'], bg:['груп','общност'], el:['ομάδ','κοινότητ'], sv:['grupp','gemenskap'], nb:['grupp','fellesskap'], da:['grupp','fællesskab'], fi:['ryhm','yhteisö'], id:['grup','komunitas'], zht:['群組','社群'] },
@@ -1545,7 +1570,11 @@
         'призрак':  { ru: ['призрак', 'привидение'], en: ['ghost'] },
         'панда':    { ru: ['панда'], en: ['panda'] },
         'лягушка':  { ru: ['лягушк', 'жаб'], en: ['frog'] },
-        'пришелец': { ru: ['пришелец', 'инопланетян'], en: ['alien'] }
+        'пришелец': { ru: ['пришелец', 'инопланетян'], en: ['alien'] },
+        /* v=1212 · «Мой аватар» в «Персонаже» (v=1211). Слова длиннее, чем у
+           команды шкафа «мой аватар», и самое длинное совпадение побеждает. */
+        'аватар':   { ru:['аватар в центр','персонаж аватар','позови аватар','аватар танцуй'], en:['avatar character','call my avatar','avatar dance'], uk:['персонаж аватар','аватар у центр'], de:['avatar als figur','avatar tanzen'], fr:['avatar personnage','avatar danse'], es:['avatar personaje','avatar baila'], it:['avatar personaggio','avatar balla'], pt:['avatar personagem','avatar dança'], pl:['awatar postać','awatar tańcz'], tr:['avatar karakter','avatar dans'], ar:['الصورة الرمزية شخصية','أفاتار يرقص'], vi:['nhân vật avatar','avatar nhảy'], zh:['形象当角色','形象跳舞'], ja:['アバターをキャラに','アバターダンス'], ko:['아바타 캐릭터','아바타 춤'], hi:['अवतार किरदार','अवतार नाचो'],
+                      nl:['avatar als figuur','avatar dans'], cs:['avatar jako postava','avatar tanči'], hu:['avatar karakter','avatar táncolj'], ro:['avatar personaj','avatar dansează'], bg:['аватар персонаж','аватар танцувай'], el:['avatar χαρακτήρας','avatar χόρεψε'], sv:['avatar som figur','avatar dansa'], nb:['avatar som figur','avatar dans'], da:['avatar som figur','avatar dans'], fi:['avatar hahmoksi','avatar tanssi'], id:['avatar jadi karakter','avatar menari'], zht:['形象當角色','形象跳舞'] }
       };
       CW.персонаж.СПИСОК.forEach(function (п) {
         var с = СЛОВА_ГЕРОЕВ[п.к];

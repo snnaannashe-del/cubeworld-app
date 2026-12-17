@@ -713,4 +713,117 @@ CW.словарь('vi', {
     "Điều gì xảy ra nếu món đồ bị báo cáo?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
     "5 báo cáo từ những người khác nhau ẩn món đồ: chỉ người làm thấy. Bạn có thể xóa món của mình bằng nút thùng rác.",
+  /* ── Истории, цены, карта миссий, дух (v=1212) ── */
+  "Истории и музыка":
+    "Tin và nhạc",
+  "Цены у авторов":
+    "Giá của tác giả",
+  "Карта миссий":
+    "Bản đồ nhiệm vụ",
+  "Дух":
+    "Linh hồn",
+  "Как сделать историю?":
+    "Làm tin thế nào?",
+  "Плюс в полосе историй или голосом «история». Откроется кадр 9:16 на весь экран: справа «Текст», «Стикеры», «Аудио», «Упомянуть», «Рисовать», «Скачать», внизу подпись, «Ваша история» или «Близкие друзья» и стрелка. История живёт сутки.":
+    "Dấu cộng trên thanh tin hoặc nói «story». Khung 9:16 toàn màn hình mở ra: bên phải «Văn bản», «Nhãn dán», «Âm thanh», «Nhắc đến», «Vẽ», «Tải xuống», bên dưới chú thích, «Tin của bạn» hoặc «Bạn thân» và mũi tên. Tin tồn tại một ngày.",
+  "Как добавить музыку к истории?":
+    "Thêm nhạc vào tin thế nào?",
+  "Кнопка «Аудио»: поиск и настроения, ползунком выбираешь отрезок. Трек можно не искать, он сам подбирается под цвета снимка. «Без музыки» убирает его.":
+    "Nút «Âm thanh»: tìm kiếm và tâm trạng, dùng thanh trượt chọn đoạn. Không cần tìm, bản nhạc tự được chọn theo màu ảnh. «Không nhạc» bỏ nhạc.",
+  "Что такое «Близкие друзья»?":
+    "«Bạn thân» là gì?",
+  "История только для людей из твоего списка. В первый раз кнопка предложит выбрать людей, дальше «Изменить список». У них такая история с меткой «Близкие друзья» и зелёным ободком.":
+    "Tin chỉ dành cho những người trong danh sách của bạn. Lần đầu nút sẽ đề nghị chọn người, sau đó «Sửa danh sách». Với họ, tin có nhãn «Bạn thân» và viền xanh lá.",
+  "Как отметить человека в истории?":
+    "Nhắc đến ai đó trong tin thế nào?",
+  "Кнопка «Упомянуть», до десяти отметок на историю. Кто смотрит, нажимает на отметку и попадает к этому человеку.":
+    "Nút «Nhắc đến», tối đa mười thẻ mỗi tin. Người xem chạm vào thẻ và tới trang người đó.",
+  "Можно ли сохранить свою историю себе?":
+    "Tôi có thể lưu tin của mình không?",
+  "Да, кнопка «Скачать» в редакторе сохраняет готовый кадр на устройство.":
+    "Có, nút «Tải xuống» trong trình chỉnh sửa lưu khung hoàn chỉnh vào thiết bị.",
+  "Как добавить музыку к посту или шорту?":
+    "Thêm nhạc vào bài đăng hoặc short thế nào?",
+  "При создании поста или шорта кнопка «Музыка», то же окно, что у историй. В ленте трек играет вместе с постом.":
+    "Khi tạo bài đăng hoặc short, nút «Nhạc», cùng cửa sổ như ở tin. Trên bảng tin, bản nhạc phát cùng bài đăng.",
+  "Можно ли продавать свою игру, арт или трек?":
+    "Tôi có thể bán trò chơi, nghệ thuật hay bản nhạc của mình không?",
+  "Да. При выкладке выбери «Бесплатно» или «За CUBE», от 1 до 100 000. Тариф не нужен, на Випе тоже можно.":
+    "Có. Khi đăng chọn «Miễn phí» hoặc «Bán bằng CUBE», từ 1 đến 100.000. Không cần gói thuê bao, gói Vip cũng được.",
+  "Почему работа размыта или не играет?":
+    "Vì sao tác phẩm bị mờ hoặc không phát?",
+  "Это платная работа. Арт до покупки размыт, у трека закрыт звук, игра не запускается. Кнопка «Купить за N CUBE» открывает её тебе насовсем.":
+    "Đó là tác phẩm trả phí. Nghệ thuật mờ đến khi mua, bản nhạc không có tiếng, trò chơi không chạy. Nút «Mua với N CUBE» mở nó cho bạn mãi mãi.",
+  "Как поменять цену своей работы?":
+    "Đổi giá tác phẩm của tôi thế nào?",
+  "Арт и трек: кнопкой с ценой в окне своей работы. Игра или приложение: в редакторе. Кто уже купил, у того работа остаётся.":
+    "Nghệ thuật và bản nhạc: bằng nút giá trong cửa sổ tác phẩm. Trò chơi và ứng dụng: trong trình chỉnh sửa. Ai đã mua vẫn giữ.",
+  "Кому идут деньги за покупку работы?":
+    "Ai nhận tiền khi tác phẩm được mua?",
+  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
+    "Chia đôi: một nửa cho tác giả, một nửa cho nền tảng. Tip và quà cho tác phẩm cũng chia như vậy.",
+  "Что такое карта миссий?":
+    "Bản đồ nhiệm vụ là gì?",
+  "Пошаговое знакомство с CubeWorld, как прохождение игры: 106 уровней-планет в 21 зоне, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
+    "Giới thiệu CubeWorld từng bước, như chơi hết một trò chơi: 106 cấp-hành tinh trong 21 vùng, từ chìa khóa đến danh hiệu «Trí tuệ và Linh hồn CubeWorld». Mỗi cấp có giải thích và nút «Bắt đầu» đưa bạn thẳng tới đó.",
+  "Где открыть карту миссий?":
+    "Mở bản đồ nhiệm vụ ở đâu?",
+  "Ракета на титульной странице, ракета в мире между глобусом и «Играми», шапка разделов, меню духа или голосом «миссии». После ключа карта открывается сама.":
+    "Tên lửa trên trang chủ, tên lửa trong thế giới giữa quả địa cầu và «Trò chơi», đầu các mục, menu linh hồn hoặc nói «nhiệm vụ». Sau khi có chìa khóa, bản đồ tự mở.",
+  "Как засчитывается уровень?":
+    "Cấp được tính thế nào?",
+  "Сервер видит само дело: пост, группу, эфир, трек. Уровни-знакомства засчитываются, когда заглянул по кнопке «Начать», уроки кнопкой «Понятно». Сделанное раньше засчитывается само.":
+    "Máy chủ thấy chính việc làm: bài đăng, nhóm, buổi phát, bản nhạc. Cấp làm quen được tính khi bạn ghé xem qua «Bắt đầu», bài học bằng «Đã hiểu». Việc bạn làm trước đó tự được tính.",
+  "Можно ли пропустить уровень?":
+    "Tôi có thể bỏ qua một cấp không?",
+  "Да, «Пропустить, уже знаю». Путь пойдёт дальше, но опыта и золота за пропуск нет. Сделаешь дело потом, и уровень засчитается.":
+    "Có, «Bỏ qua, tôi biết rồi». Con đường đi tiếp nhưng không có kinh nghiệm và vàng. Làm việc đó sau thì cấp được tính.",
+  "Какие есть звания?":
+    "Có những danh hiệu nào?",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 106 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
+    "Tia lửa từ 0 cấp, Khách từ 5, Linh hồn từ 15, Cư dân từ 30, Bậc thầy từ 45, Nhà sáng tạo từ 60, Ngôi sao từ 75, Huyền thoại từ 90. Cả 106 cấp cho danh hiệu «Trí tuệ và Linh hồn CubeWorld». Mỗi cấp cho 40 XP.",
+  "Что значит «Портфолио: лицо или аноним»?":
+    "«Hồ sơ: lộ mặt hoặc ẩn danh» nghĩa là gì?",
+  "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":
+    "Đó là bạn với tư cách một con người. Đặt ảnh hoặc video vào hồ sơ để mọi người nhận ra, hoặc bấm «Giữ ẩn danh». Cả hai cách đều tính cấp.",
+  "Что за уровень «Тренажёр Kvarc»?":
+    "Cấp «Trình luyện Kvarc» là gì?",
+  "Kvarc: симулятор криптобиржи в «Заработать». Открой его и пройди обучение, дальше он ведёт сам.":
+    "Kvarc là trình mô phỏng sàn tiền mã hóa trong «Kiếm tiền». Mở nó và học phần hướng dẫn, sau đó nó tự dẫn bạn.",
+  "Что такое дух?":
+    "Linh hồn là gì?",
+  "Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
+    "Avatar của bạn bên trong một hình bằng kính. Nó bay trên mọi trang và phía trên cửa sổ, chạm vào là mở menu. Khách chưa có chìa khóa thấy nó trên trang chủ.",
+  "Как поменять форму духа?":
+    "Đổi hình dạng linh hồn thế nào?",
+  "Меню духа → «Цвет и прозрачность». Там 20 форм в слайдере: от куба и шара до сердца и молнии. Внутри «Мой аватар внутри» или «Просто свет».":
+    "Menu linh hồn → «Màu và độ trong suốt». Có 20 hình dạng trong thanh trượt, từ lập phương và cầu tới trái tim và tia chớp. Bên trong «Avatar của tôi bên trong» hoặc «Chỉ ánh sáng».",
+  "Как поменять цвет и прозрачность духа?":
+    "Đổi màu và độ trong của linh hồn thế nào?",
+  "Меню духа → «Цвет и прозрачность», два ползунка, «Готово». Выбор хранится и на сервере, на другом устройстве дух тот же.":
+    "Menu linh hồn → «Màu và độ trong suốt», hai thanh trượt, «Xong». Lựa chọn cũng lưu trên máy chủ, thiết bị khác vẫn cùng linh hồn.",
+  "Как передвинуть духа?":
+    "Di chuyển linh hồn thế nào?",
+  "Перетащи его пальцем или мышью в любое место. Место запоминается.":
+    "Kéo nó bằng ngón tay hoặc chuột tới đâu tùy ý. Vị trí được ghi nhớ.",
+  "Что в меню духа?":
+    "Menu linh hồn có gì?",
+  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Музыка», «Спрятать духа». Гостю открыты карта, цвет и музыка.":
+    "Chạm vào linh hồn: «Bản đồ nhiệm vụ», «Mặc đồ cho avatar», «Màu và độ trong suốt», «Hồ sơ năng lực», «Nhạc», «Ẩn linh hồn». Khách dùng được bản đồ, màu và nhạc.",
+  "Как спрятать или вернуть духа?":
+    "Ẩn hoặc gọi lại linh hồn thế nào?",
+  "«Спрятать духа» в его меню. Вернуть: открой карту миссий, нажми на духа вверху и выбери «Пусть летает».":
+    "«Ẩn linh hồn» trong menu của nó. Gọi lại: mở bản đồ nhiệm vụ, chạm linh hồn ở trên cùng và chọn «Cho bay».",
+  "Что за иконка аватара в профиле?":
+    "Biểu tượng avatar trong hồ sơ là gì?",
+  "Первая иконка в шапке профиля. Открывает объёмную фигурку человека, её можно крутить. В своём профиле там кнопка «Изменить аватар».":
+    "Biểu tượng đầu tiên ở đầu hồ sơ. Nó mở hình 3D của người đó, có thể xoay. Trong hồ sơ của bạn có nút «Sửa avatar».",
+  "Можно ли дать чаевые или подарок человеку просто так?":
+    "Tôi có thể tặng tip hoặc quà cho ai đó chỉ vì muốn thế không?",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
+    "Có: trong hồ sơ người khác, biểu tượng avatar → «Tip» hoặc «Quà». Không phải cho bài đăng hay tác phẩm, chỉ vì muốn thế. Một nửa cho người đó, một nửa cho nền tảng.",
+  "Как поставить свой аватар в «Танцах с кубами»?":
+    "Đưa avatar của tôi vào «Nhảy cùng khối» thế nào?",
+  "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
+    "«Nhảy cùng khối» → «Nhân vật» → ô đầu tiên «Avatar của tôi». Nó đứng giữa thế giới thay cho gấu trúc, các khối bay quanh. Vuốt ve, cù, đánh, cử chỉ, hành động riêng và giọng nói đều hoạt động, hiện trong 2D, 3D và khi phát trực tiếp.",
 });

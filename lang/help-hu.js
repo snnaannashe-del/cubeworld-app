@@ -713,4 +713,117 @@ CW.словарь('hu', {
     "Mi történik, ha bejelentenek egy tárgyat?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
     "5 bejelentés különböző emberektől elrejti a tárgyat: csak az alkotó látja. A saját tárgyadat a kuka gombbal törölheted.",
+  /* ── Истории, цены, карта миссий, дух (v=1212) ── */
+  "Истории и музыка":
+    "Történetek és zene",
+  "Цены у авторов":
+    "Alkotói árak",
+  "Карта миссий":
+    "Küldetéstérkép",
+  "Дух":
+    "Szellem",
+  "Как сделать историю?":
+    "Hogyan készítek történetet?",
+  "Плюс в полосе историй или голосом «история». Откроется кадр 9:16 на весь экран: справа «Текст», «Стикеры», «Аудио», «Упомянуть», «Рисовать», «Скачать», внизу подпись, «Ваша история» или «Близкие друзья» и стрелка. История живёт сутки.":
+    "Plusz a történetsávban vagy hanggal „történet”. Megnyílik egy 9:16-os teljes képernyős kép: jobbra „Szöveg”, „Matricák”, „Hang”, „Megjelölés”, „Rajzolni”, „Letöltés”, lent felirat, „Saját történet” vagy „Közeli barátok” és egy nyíl. A történet egy napig él.",
+  "Как добавить музыку к истории?":
+    "Hogyan teszek zenét a történethez?",
+  "Кнопка «Аудио»: поиск и настроения, ползунком выбираешь отрезок. Трек можно не искать, он сам подбирается под цвета снимка. «Без музыки» убирает его.":
+    "A „Hang” gomb: keresés és hangulatok, csúszkával választod ki a részt. Keresni nem kell, a szám magától a fotó színeihez igazodik. A „Zene nélkül” eltávolítja.",
+  "Что такое «Близкие друзья»?":
+    "Mi az a „Közeli barátok”?",
+  "История только для людей из твоего списка. В первый раз кнопка предложит выбрать людей, дальше «Изменить список». У них такая история с меткой «Близкие друзья» и зелёным ободком.":
+    "Történet csak a listádon szereplőknek. Először a gomb embereket kér választani, utána „Lista szerkesztése”. Náluk a történet „Közeli barátok” címkét és zöld keretet kap.",
+  "Как отметить человека в истории?":
+    "Hogyan jelölök meg valakit egy történetben?",
+  "Кнопка «Упомянуть», до десяти отметок на историю. Кто смотрит, нажимает на отметку и попадает к этому человеку.":
+    "A „Megjelölés” gomb, történetenként legfeljebb tíz jelölés. A néző rákoppint, és az illetőhöz jut.",
+  "Можно ли сохранить свою историю себе?":
+    "Elmenthetem magamnak a történetemet?",
+  "Да, кнопка «Скачать» в редакторе сохраняет готовый кадр на устройство.":
+    "Igen, a szerkesztő „Letöltés” gombja a kész képet az eszközre menti.",
+  "Как добавить музыку к посту или шорту?":
+    "Hogyan teszek zenét bejegyzéshez vagy shorthoz?",
+  "При создании поста или шорта кнопка «Музыка», то же окно, что у историй. В ленте трек играет вместе с постом.":
+    "Bejegyzés vagy short készítésekor a „Zene” gomb, ugyanaz az ablak, mint a történeteknél. A hírfolyamban a szám a bejegyzéssel együtt szól.",
+  "Можно ли продавать свою игру, арт или трек?":
+    "Eladhatom a játékomat, művemet vagy számomat?",
+  "Да. При выкладке выбери «Бесплатно» или «За CUBE», от 1 до 100 000. Тариф не нужен, на Випе тоже можно.":
+    "Igen. Közzétételkor válaszd az „Ingyen” vagy a „CUBE-ért” lehetőséget, 1 és 100 000 között. Előfizetés nem kell, Vippel is lehet.",
+  "Почему работа размыта или не играет?":
+    "Miért elmosódott egy mű, vagy miért nem szól?",
+  "Это платная работа. Арт до покупки размыт, у трека закрыт звук, игра не запускается. Кнопка «Купить за N CUBE» открывает её тебе насовсем.":
+    "Ez fizetős mű. A művészet vásárlásig elmosódott, a számnak nincs hangja, a játék nem indul el. A „Megveszem N CUBE-ért” gomb örökre megnyitja neked.",
+  "Как поменять цену своей работы?":
+    "Hogyan módosítom a művem árát?",
+  "Арт и трек: кнопкой с ценой в окне своей работы. Игра или приложение: в редакторе. Кто уже купил, у того работа остаётся.":
+    "Művészet és számok: a mű ablakában az ár gombbal. Játékok és alkalmazások: a szerkesztőben. Aki már megvette, megtartja.",
+  "Кому идут деньги за покупку работы?":
+    "Ki kapja a pénzt, ha megvesznek egy művet?",
+  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
+    "Fele-fele: fele az alkotóé, fele a platformé. A művekhez adott borravaló és ajándék ugyanígy oszlik.",
+  "Что такое карта миссий?":
+    "Mi a küldetéstérkép?",
+  "Пошаговое знакомство с CubeWorld, как прохождение игры: 106 уровней-планет в 21 зоне, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
+    "A CubeWorld lépésről lépésre bemutatása, mint egy játék végigjátszása: 106 bolygószint 21 zónában, a kulcstól „A CubeWorld Elméje és Szelleme” rangig. Minden szinten van magyarázat és „Kezdés” gomb, amely egyenesen oda visz.",
+  "Где открыть карту миссий?":
+    "Hol nyitom meg a küldetéstérképet?",
+  "Ракета на титульной странице, ракета в мире между глобусом и «Играми», шапка разделов, меню духа или голосом «миссии». После ключа карта открывается сама.":
+    "A rakéta a kezdőlapon, a rakéta a világban a földgömb és a „Játékok” között, a részek fejléce, a szellem menüje vagy hanggal „küldetések”. A kulcs után a térkép magától megnyílik.",
+  "Как засчитывается уровень?":
+    "Hogyan számít egy szint?",
+  "Сервер видит само дело: пост, группу, эфир, трек. Уровни-знакомства засчитываются, когда заглянул по кнопке «Начать», уроки кнопкой «Понятно». Сделанное раньше засчитывается само.":
+    "A szerver magát a tettet látja: bejegyzést, csoportot, adást, számot. Az ismerkedő szintek a „Kezdés” gombbal való benézéskor számítanak, a leckék az „Értem” gombbal. Amit korábban megcsináltál, magától számít.",
+  "Можно ли пропустить уровень?":
+    "Átugorhatok egy szintet?",
+  "Да, «Пропустить, уже знаю». Путь пойдёт дальше, но опыта и золота за пропуск нет. Сделаешь дело потом, и уровень засчитается.":
+    "Igen, „Átugrom, ismerem”. Az út megy tovább, de tapasztalat és arany nélkül. Ha később megcsinálod, a szint számít.",
+  "Какие есть звания?":
+    "Milyen rangok vannak?",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 106 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
+    "Szikra 0 szinttől, Vendég 5-től, Szellem 15-től, Lakó 30-tól, Mester 45-től, Alkotó 60-tól, Csillag 75-től, Legenda 90-től. Mind a 106 szintért „A CubeWorld Elméje és Szelleme” rang jár. Minden szint 40 XP-t ad.",
+  "Что значит «Портфолио: лицо или аноним»?":
+    "Mit jelent a „Portfólió: arc vagy névtelenség”?",
+  "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":
+    "Ez vagy te emberként. Tegyél fotót vagy videót a profilodba, hogy felismerjenek, vagy nyomd meg a „Maradj névtelen” gombot. Mindkét út elszámolja a szintet.",
+  "Что за уровень «Тренажёр Kvarc»?":
+    "Mi a „Kvarc-tréner” szint?",
+  "Kvarc: симулятор криптобиржи в «Заработать». Открой его и пройди обучение, дальше он ведёт сам.":
+    "A Kvarc egy kriptotőzsde-szimulátor a „Keresés” részben. Nyisd meg és végezd el a bemutatóját, onnan magától vezet.",
+  "Что такое дух?":
+    "Mi a szellem?",
+  "Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
+    "Az avatarod egy üvegformában. Minden oldalon és az ablakok felett repül, koppintásra megnyílik a menüje. A kulcs nélküli vendég a kezdőlapon látja.",
+  "Как поменять форму духа?":
+    "Hogyan változtatom meg a szellem formáját?",
+  "Меню духа → «Цвет и прозрачность». Там 20 форм в слайдере: от куба и шара до сердца и молнии. Внутри «Мой аватар внутри» или «Просто свет».":
+    "A szellem menüje → „Szín és átlátszóság”. Ott 20 forma van egy csúszkán, a kockától és gömbtől a szívig és villámig. Belül „Az avatarom benne” vagy „Csak fény”.",
+  "Как поменять цвет и прозрачность духа?":
+    "Hogyan változtatom meg a szellem színét és átlátszóságát?",
+  "Меню духа → «Цвет и прозрачность», два ползунка, «Готово». Выбор хранится и на сервере, на другом устройстве дух тот же.":
+    "A szellem menüje → „Szín és átlátszóság”, két csúszka, „Kész”. A választás a szerveren is megmarad, másik eszközön is ugyanaz a szellem.",
+  "Как передвинуть духа?":
+    "Hogyan mozgatom a szellemet?",
+  "Перетащи его пальцем или мышью в любое место. Место запоминается.":
+    "Húzd ujjal vagy egérrel bárhová. A hely megmarad.",
+  "Что в меню духа?":
+    "Mi van a szellem menüjében?",
+  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Музыка», «Спрятать духа». Гостю открыты карта, цвет и музыка.":
+    "Koppints a szellemre: „Küldetéstérkép”, „Avatar öltöztetése”, „Szín és átlátszóság”, „Portfólió”, „Zene”, „Szellem elrejtése”. A vendég a térképet, a színt és a zenét használhatja.",
+  "Как спрятать или вернуть духа?":
+    "Hogyan rejtem el vagy hozom vissza a szellemet?",
+  "«Спрятать духа» в его меню. Вернуть: открой карту миссий, нажми на духа вверху и выбери «Пусть летает».":
+    "„Szellem elrejtése” a menüjében. Visszahozás: nyisd meg a küldetéstérképet, koppints fent a szellemre, és válaszd a „Hadd repüljön” lehetőséget.",
+  "Что за иконка аватара в профиле?":
+    "Mi az avatar ikon a profilban?",
+  "Первая иконка в шапке профиля. Открывает объёмную фигурку человека, её можно крутить. В своём профиле там кнопка «Изменить аватар».":
+    "Az első ikon a profil fejlécében. Megnyitja az illető térbeli figuráját, amit forgatni lehet. A saját profilodban ott az „Avatar szerkesztése” gomb van.",
+  "Можно ли дать чаевые или подарок человеку просто так?":
+    "Adhatok valakinek borravalót vagy ajándékot csak úgy?",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
+    "Igen: más profiljában avatar ikon → „Borravaló” vagy „Ajándék”. Nem bejegyzésért vagy műért, csak úgy. Fele az illetőé, fele a platformé.",
+  "Как поставить свой аватар в «Танцах с кубами»?":
+    "Hogyan teszem az avataromat a „Tánc a kockákkal” részbe?",
+  "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
+    "„Tánc a kockákkal” → „Figura” → első csempe „Az avatarom”. A panda helyett a világ közepén áll, körülötte repülnek a kockák. Simogatás, csiklandozás, ütés, kézmozdulatok, saját műveletek és hang működnek, látszik 2D-ben, 3D-ben és élő adásban.",
 });

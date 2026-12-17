@@ -713,4 +713,117 @@ CW.словарь('da', {
     "Hvad sker der, hvis en ting bliver anmeldt?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
     "5 anmeldelser fra forskellige personer skjuler tingen: kun skaberen ser den. Din egen ting kan du slette med skraldespandsknappen.",
+  /* ── Истории, цены, карта миссий, дух (v=1212) ── */
+  "Истории и музыка":
+    "Historier og musik",
+  "Цены у авторов":
+    "Forfatteres priser",
+  "Карта миссий":
+    "Missionskort",
+  "Дух":
+    "Ånd",
+  "Как сделать историю?":
+    "Hvordan laver jeg en historie?",
+  "Плюс в полосе историй или голосом «история». Откроется кадр 9:16 на весь экран: справа «Текст», «Стикеры», «Аудио», «Упомянуть», «Рисовать», «Скачать», внизу подпись, «Ваша история» или «Близкие друзья» и стрелка. История живёт сутки.":
+    "Plusset i historiebjælken eller med stemmen »historie«. Et 9:16-billede åbnes i fuld skærm: til højre »Tekst«, »Klistermærker«, »Lyd«, »Nævn«, »Tegne«, »Hent«, nederst en billedtekst, »Din historie« eller »Nære venner« og en pil. En historie lever et døgn.",
+  "Как добавить музыку к истории?":
+    "Hvordan lægger jeg musik på en historie?",
+  "Кнопка «Аудио»: поиск и настроения, ползунком выбираешь отрезок. Трек можно не искать, он сам подбирается под цвета снимка. «Без музыки» убирает его.":
+    "Knappen »Lyd«: søgning og stemninger, med en skyder vælger du delen. Du behøver ikke søge, et nummer vælges efter fotoets farver. »Ingen musik« fjerner det.",
+  "Что такое «Близкие друзья»?":
+    "Hvad er »Nære venner«?",
+  "История только для людей из твоего списка. В первый раз кнопка предложит выбрать людей, дальше «Изменить список». У них такая история с меткой «Близкие друзья» и зелёным ободком.":
+    "En historie kun for personer på din liste. Første gang beder knappen dig vælge personer, derefter »Rediger liste«. Hos dem har historien mærket »Nære venner« og en grøn ring.",
+  "Как отметить человека в истории?":
+    "Hvordan nævner jeg nogen i en historie?",
+  "Кнопка «Упомянуть», до десяти отметок на историю. Кто смотрит, нажимает на отметку и попадает к этому человеку.":
+    "Knappen »Nævn«, op til ti pr. historie. Den, der ser, trykker på den og kommer til personen.",
+  "Можно ли сохранить свою историю себе?":
+    "Kan jeg gemme min historie selv?",
+  "Да, кнопка «Скачать» в редакторе сохраняет готовый кадр на устройство.":
+    "Ja, knappen »Hent« i editoren gemmer det færdige billede på enheden.",
+  "Как добавить музыку к посту или шорту?":
+    "Hvordan lægger jeg musik på et opslag eller en short?",
+  "При создании поста или шорта кнопка «Музыка», то же окно, что у историй. В ленте трек играет вместе с постом.":
+    "Når du laver et opslag eller en short, knappen »Musik«, samme vindue som ved historier. I strømmen spiller nummeret med opslaget.",
+  "Можно ли продавать свою игру, арт или трек?":
+    "Kan jeg sælge mit spil, min kunst eller mit nummer?",
+  "Да. При выкладке выбери «Бесплатно» или «За CUBE», от 1 до 100 000. Тариф не нужен, на Випе тоже можно.":
+    "Ja. Vælg ved udgivelse »Gratis« eller »For CUBE«, fra 1 til 100.000. Der kræves intet abonnement, det virker også med Vip.",
+  "Почему работа размыта или не играет?":
+    "Hvorfor er et værk sløret eller spiller ikke?",
+  "Это платная работа. Арт до покупки размыт, у трека закрыт звук, игра не запускается. Кнопка «Купить за N CUBE» открывает её тебе насовсем.":
+    "Det er et betalt værk. Kunst er sløret, indtil den er købt, et nummer har ingen lyd, et spil starter ikke. Knappen »Køb for N CUBE« åbner det for dig for altid.",
+  "Как поменять цену своей работы?":
+    "Hvordan ændrer jeg prisen på mit værk?",
+  "Арт и трек: кнопкой с ценой в окне своей работы. Игра или приложение: в редакторе. Кто уже купил, у того работа остаётся.":
+    "Kunst og numre: med prisknappen i værkets vindue. Spil og apps: i editoren. Den, der allerede har købt, beholder det.",
+  "Кому идут деньги за покупку работы?":
+    "Hvem får pengene, når et værk købes?",
+  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
+    "Halvt om halvt: halvdelen til forfatteren, halvdelen til platformen. Drikkepenge og gaver til værker deles ens.",
+  "Что такое карта миссий?":
+    "Hvad er missionskortet?",
+  "Пошаговое знакомство с CubeWorld, как прохождение игры: 106 уровней-планет в 21 зоне, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
+    "En trinvis introduktion til CubeWorld, som at spille et spil igennem: 106 planetniveauer i 21 zoner, fra nøglen til rangtitlen »CubeWorlds Sind og Ånd«. Hvert niveau har en forklaring og en »Start«-knap, der fører dig derhen.",
+  "Где открыть карту миссий?":
+    "Hvor åbner jeg missionskortet?",
+  "Ракета на титульной странице, ракета в мире между глобусом и «Играми», шапка разделов, меню духа или голосом «миссии». После ключа карта открывается сама.":
+    "Raketten på forsiden, raketten i verden mellem globussen og »Spil«, toppen af sektionerne, åndens menu eller med stemmen »missioner«. Efter nøglen åbner kortet sig selv.",
+  "Как засчитывается уровень?":
+    "Hvordan tælles et niveau?",
+  "Сервер видит само дело: пост, группу, эфир, трек. Уровни-знакомства засчитываются, когда заглянул по кнопке «Начать», уроки кнопкой «Понятно». Сделанное раньше засчитывается само.":
+    "Serveren ser selve handlingen: et opslag, en gruppe, en udsendelse, et nummer. Introduktionsniveauer tæller, når du har kigget ind via »Start«, lektioner med »Forstået«. Det, du har gjort før, tæller af sig selv.",
+  "Можно ли пропустить уровень?":
+    "Kan jeg springe et niveau over?",
+  "Да, «Пропустить, уже знаю». Путь пойдёт дальше, но опыта и золота за пропуск нет. Сделаешь дело потом, и уровень засчитается.":
+    "Ja, »Spring over, kender det«. Vejen fortsætter, men uden erfaring og guld. Gør du handlingen senere, tælles niveauet.",
+  "Какие есть звания?":
+    "Hvilke rangtitler findes der?",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 106 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
+    "Gnist fra 0 niveauer, Gæst fra 5, Ånd fra 15, Beboer fra 30, Mester fra 45, Skaber fra 60, Stjerne fra 75, Legende fra 90. Alle 106 niveauer giver rangtitlen »CubeWorlds Sind og Ånd«. Hvert niveau giver 40 XP.",
+  "Что значит «Портфолио: лицо или аноним»?":
+    "Hvad betyder »Portfolio: ansigt eller anonym«?",
+  "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":
+    "Det er dig som menneske. Læg et foto eller en video i profilen, så folk kan genkende dig, eller tryk »Forbliv anonym«. Begge veje tæller niveauet.",
+  "Что за уровень «Тренажёр Kvarc»?":
+    "Hvad er niveauet »Kvarc-træner«?",
+  "Kvarc: симулятор криптобиржи в «Заработать». Открой его и пройди обучение, дальше он ведёт сам.":
+    "Kvarc er en kryptobørssimulator under »Tjen«. Åbn den og gå gennem introduktionen, så guider den dig selv.",
+  "Что такое дух?":
+    "Hvad er ånden?",
+  "Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
+    "Din avatar inde i en glasform. Den flyver over alle sider og over vinduer, et tryk åbner menuen. En gæst uden nøgle ser den på forsiden.",
+  "Как поменять форму духа?":
+    "Hvordan ændrer jeg åndens form?",
+  "Меню духа → «Цвет и прозрачность». Там 20 форм в слайдере: от куба и шара до сердца и молнии. Внутри «Мой аватар внутри» или «Просто свет».":
+    "Åndens menu → »Farve og gennemsigtighed«. Der er 20 former i en skyder, fra kube og kugle til hjerte og lyn. Indeni »Min avatar indeni« eller »Bare lys«.",
+  "Как поменять цвет и прозрачность духа?":
+    "Hvordan ændrer jeg åndens farve og gennemsigtighed?",
+  "Меню духа → «Цвет и прозрачность», два ползунка, «Готово». Выбор хранится и на сервере, на другом устройстве дух тот же.":
+    "Åndens menu → »Farve og gennemsigtighed«, to skydere, »Færdig«. Valget gemmes også på serveren, ånden er den samme på en anden enhed.",
+  "Как передвинуть духа?":
+    "Hvordan flytter jeg ånden?",
+  "Перетащи его пальцем или мышью в любое место. Место запоминается.":
+    "Træk den med fingeren eller musen, hvorhen du vil. Stedet huskes.",
+  "Что в меню духа?":
+    "Hvad er der i åndens menu?",
+  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Музыка», «Спрятать духа». Гостю открыты карта, цвет и музыка.":
+    "Tryk på ånden: »Missionskort«, »Klæd avataren på«, »Farve og gennemsigtighed«, »Portefølje«, »Musik«, »Skjul ånden«. En gæst kan bruge kortet, farven og musikken.",
+  "Как спрятать или вернуть духа?":
+    "Hvordan skjuler jeg ånden eller henter den tilbage?",
+  "«Спрятать духа» в его меню. Вернуть: открой карту миссий, нажми на духа вверху и выбери «Пусть летает».":
+    "»Skjul ånden« i dens menu. Hent tilbage: åbn missionskortet, tryk på ånden øverst og vælg »Lad den flyve«.",
+  "Что за иконка аватара в профиле?":
+    "Hvad er avatarikonet i en profil?",
+  "Первая иконка в шапке профиля. Открывает объёмную фигурку человека, её можно крутить. В своём профиле там кнопка «Изменить аватар».":
+    "Det første ikon i toppen af profilen. Det åbner personens 3D-figur, som du kan dreje. I din egen profil er knappen »Rediger avatar« der.",
+  "Можно ли дать чаевые или подарок человеку просто так?":
+    "Kan jeg give nogen drikkepenge eller en gave bare sådan?",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
+    "Ja: i en andens profil, avatarikonet → »Drikkepenge« eller »Gave«. Ikke for et opslag eller værk, bare sådan. Halvdelen til personen, halvdelen til platformen.",
+  "Как поставить свой аватар в «Танцах с кубами»?":
+    "Hvordan sætter jeg min avatar i »Dans med terninger«?",
+  "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
+    "»Dans med terninger« → »Figur« → første felt »Min avatar«. Den står midt i verden i stedet for pandaen, med terningerne omkring. Ae, kilde, slå, håndbevægelser, egne handlinger og stemme virker, og den ses i 2D, 3D og i udsendelser.",
 });

@@ -361,4 +361,8 @@ CW.словарь('fr', {
   "Открываю студию": "J'ouvre le studio",
   /* v=1203 · карта миссий */
   "Открываю карту миссий": "J’ouvre la carte des missions",
+  /* v=1212 · аватар, коллекции и дух голосом */
+  "Открываю аватара": "J’ouvre ton avatar",
+  "Открываю коллекции": "J’ouvre les collections",
+  "Открываю духа": "J’ouvre ton esprit",
 });

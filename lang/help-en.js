@@ -716,4 +716,117 @@ CW.словарь('en', {
     "What happens if an item is reported?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
     "5 reports from different people hide the item: only the creator sees it. You can delete your own item with the bin button.",
+  /* ── Истории, цены, карта миссий, дух (v=1212) ── */
+  "Истории и музыка":
+    "Stories and music",
+  "Цены у авторов":
+    "Author prices",
+  "Карта миссий":
+    "Mission map",
+  "Дух":
+    "Spirit",
+  "Как сделать историю?":
+    "How do I make a story?",
+  "Плюс в полосе историй или голосом «история». Откроется кадр 9:16 на весь экран: справа «Текст», «Стикеры», «Аудио», «Упомянуть», «Рисовать», «Скачать», внизу подпись, «Ваша история» или «Близкие друзья» и стрелка. История живёт сутки.":
+    "Tap the plus in the stories bar or say “story”. A full-screen 9:16 frame opens: on the right “Text”, “Stickers”, “Audio”, “Mention”, “Draw”, “Download”, at the bottom a caption, “Your story” or “Close friends” and an arrow. A story lives for one day.",
+  "Как добавить музыку к истории?":
+    "How do I add music to a story?",
+  "Кнопка «Аудио»: поиск и настроения, ползунком выбираешь отрезок. Трек можно не искать, он сам подбирается под цвета снимка. «Без музыки» убирает его.":
+    "The “Audio” button: search and moods, and a slider to pick the segment. You don't have to search: a track is picked to match the colors of the photo. “No music” removes it.",
+  "Что такое «Близкие друзья»?":
+    "What is “Close friends”?",
+  "История только для людей из твоего списка. В первый раз кнопка предложит выбрать людей, дальше «Изменить список». У них такая история с меткой «Близкие друзья» и зелёным ободком.":
+    "A story only for people on your list. The first time, the button asks you to choose people; after that use “Edit list”. For them the story has a “Close friends” label and a green ring.",
+  "Как отметить человека в истории?":
+    "How do I tag someone in a story?",
+  "Кнопка «Упомянуть», до десяти отметок на историю. Кто смотрит, нажимает на отметку и попадает к этому человеку.":
+    "The “Mention” button, up to ten tags per story. A viewer taps the tag and goes to that person.",
+  "Можно ли сохранить свою историю себе?":
+    "Can I save my story for myself?",
+  "Да, кнопка «Скачать» в редакторе сохраняет готовый кадр на устройство.":
+    "Yes, the “Download” button in the editor saves the finished frame to your device.",
+  "Как добавить музыку к посту или шорту?":
+    "How do I add music to a post or a short?",
+  "При создании поста или шорта кнопка «Музыка», то же окно, что у историй. В ленте трек играет вместе с постом.":
+    "When creating a post or a short, use the “Music” button, the same window as for stories. In the feed the track plays together with the post.",
+  "Можно ли продавать свою игру, арт или трек?":
+    "Can I sell my game, art or track?",
+  "Да. При выкладке выбери «Бесплатно» или «За CUBE», от 1 до 100 000. Тариф не нужен, на Випе тоже можно.":
+    "Yes. When publishing, choose “Free” or “For CUBE”, from 1 to 100,000. No plan is needed, it works on Vip too.",
+  "Почему работа размыта или не играет?":
+    "Why is a work blurred or not playing?",
+  "Это платная работа. Арт до покупки размыт, у трека закрыт звук, игра не запускается. Кнопка «Купить за N CUBE» открывает её тебе насовсем.":
+    "It is a paid work. Art is blurred until bought, a track has its sound locked, a game does not start. The “Buy for N CUBE” button opens it to you for good.",
+  "Как поменять цену своей работы?":
+    "How do I change the price of my work?",
+  "Арт и трек: кнопкой с ценой в окне своей работы. Игра или приложение: в редакторе. Кто уже купил, у того работа остаётся.":
+    "Art and tracks: with the price button in your work's window. Games and apps: in the editor. Anyone who already bought it keeps it.",
+  "Кому идут деньги за покупку работы?":
+    "Who gets the money when a work is bought?",
+  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
+    "Half and half: half to the author, half to the platform. Tips and gifts for works are split the same way.",
+  "Что такое карта миссий?":
+    "What is the mission map?",
+  "Пошаговое знакомство с CubeWorld, как прохождение игры: 106 уровней-планет в 21 зоне, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
+    "A step-by-step introduction to CubeWorld, like playing through a game: 106 planet levels in 21 zones, from your key to the rank “Mind and Spirit of CubeWorld”. Each level has an explanation and a “Start” button that takes you straight there.",
+  "Где открыть карту миссий?":
+    "Where do I open the mission map?",
+  "Ракета на титульной странице, ракета в мире между глобусом и «Играми», шапка разделов, меню духа или голосом «миссии». После ключа карта открывается сама.":
+    "The rocket on the title page, the rocket in the world between the globe and “Games”, the section header, the spirit's menu or the voice command “missions”. After you get a key, the map opens by itself.",
+  "Как засчитывается уровень?":
+    "How is a level counted?",
+  "Сервер видит само дело: пост, группу, эфир, трек. Уровни-знакомства засчитываются, когда заглянул по кнопке «Начать», уроки кнопкой «Понятно». Сделанное раньше засчитывается само.":
+    "The server sees the actual deed: a post, a group, a stream, a track. Introduction levels count once you look in through “Start”, lessons with “Got it”. Things you did earlier count by themselves.",
+  "Можно ли пропустить уровень?":
+    "Can I skip a level?",
+  "Да, «Пропустить, уже знаю». Путь пойдёт дальше, но опыта и золота за пропуск нет. Сделаешь дело потом, и уровень засчитается.":
+    "Yes, “Skip, I know this”. The path moves on, but a skip gives no experience and no gold. Do the deed later and the level counts.",
+  "Какие есть звания?":
+    "What ranks are there?",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 106 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
+    "Spark from 0 levels, Guest from 5, Spirit from 15, Resident from 30, Master from 45, Creator from 60, Star from 75, Legend from 90. All 106 levels give the rank “Mind and Spirit of CubeWorld”. Each level gives 40 XP.",
+  "Что значит «Портфолио: лицо или аноним»?":
+    "What does “Portfolio: face or anonymous” mean?",
+  "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":
+    "This is you as a person. Put a photo or video in your profile so people recognise you, or press “Stay anonymous”. Either way counts the level.",
+  "Что за уровень «Тренажёр Kvarc»?":
+    "What is the “Kvarc trainer” level?",
+  "Kvarc: симулятор криптобиржи в «Заработать». Открой его и пройди обучение, дальше он ведёт сам.":
+    "Kvarc is a crypto exchange simulator in “Earn”. Open it and go through its tutorial; from there it guides you itself.",
+  "Что такое дух?":
+    "What is the spirit?",
+  "Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
+    "Your avatar inside a glass shape. It flies across every page and above windows, and a tap opens its menu. A guest without a key sees it on the title page.",
+  "Как поменять форму духа?":
+    "How do I change the spirit's shape?",
+  "Меню духа → «Цвет и прозрачность». Там 20 форм в слайдере: от куба и шара до сердца и молнии. Внутри «Мой аватар внутри» или «Просто свет».":
+    "Spirit menu → “Color and transparency”. There are 20 shapes in a slider, from cube and ball to heart and lightning. Inside, “My avatar inside” or “Just light”.",
+  "Как поменять цвет и прозрачность духа?":
+    "How do I change the spirit's color and transparency?",
+  "Меню духа → «Цвет и прозрачность», два ползунка, «Готово». Выбор хранится и на сервере, на другом устройстве дух тот же.":
+    "Spirit menu → “Color and transparency”, two sliders, “Done”. The choice is stored on the server too, so your spirit is the same on another device.",
+  "Как передвинуть духа?":
+    "How do I move the spirit?",
+  "Перетащи его пальцем или мышью в любое место. Место запоминается.":
+    "Drag it with a finger or the mouse anywhere. The spot is remembered.",
+  "Что в меню духа?":
+    "What is in the spirit's menu?",
+  "Нажми на духа: «Карта миссий», «Одеть аватара», «Цвет и прозрачность», «Портфолио», «Музыка», «Спрятать духа». Гостю открыты карта, цвет и музыка.":
+    "Tap the spirit: “Mission map”, “Dress your avatar”, “Color and transparency”, “Portfolio”, “Music”, “Hide spirit”. A guest can use the map, the color and the music.",
+  "Как спрятать или вернуть духа?":
+    "How do I hide or bring back the spirit?",
+  "«Спрятать духа» в его меню. Вернуть: открой карту миссий, нажми на духа вверху и выбери «Пусть летает».":
+    "“Hide spirit” in its menu. To bring it back, open the mission map, tap the spirit at the top and choose “Let it fly”.",
+  "Что за иконка аватара в профиле?":
+    "What is the avatar icon in a profile?",
+  "Первая иконка в шапке профиля. Открывает объёмную фигурку человека, её можно крутить. В своём профиле там кнопка «Изменить аватар».":
+    "The first icon in the profile header. It opens the person's 3D figure, which you can spin. In your own profile it has an “Edit avatar” button.",
+  "Можно ли дать чаевые или подарок человеку просто так?":
+    "Can I give someone a tip or a gift just because?",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
+    "Yes: in someone's profile, avatar icon → “Tip” or “Gift”. Not for a post or a work, just because. Half goes to the person, half to the platform.",
+  "Как поставить свой аватар в «Танцах с кубами»?":
+    "How do I put my avatar in “Dances with cubes”?",
+  "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
+    "“Dances with cubes” → “Character” → the first tile, “My avatar”. It stands in the middle of the world instead of the panda, with the cubes flying around. Pet, tickle, hit, gestures, your own actions and voice all work, and it is visible in 2D, 3D and on a live stream.",
 });
