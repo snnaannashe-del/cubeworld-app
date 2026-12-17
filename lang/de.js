@@ -4857,4 +4857,6 @@ CW.словарь('de', {
   "проверяю файлы…": "Dateien werden geprüft…",
   "Не прошло проверку:": "Prüfung nicht bestanden:",
   "не принят": "nicht angenommen",
+  /* v=1236 · проверка безопасности: имена */
+  "выдаёт себя за поддержку или известную компанию": "gibt sich als Support oder bekannte Firma aus",
 });

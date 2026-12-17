@@ -4848,4 +4848,6 @@ CW.словарь('ro', {
   "проверяю файлы…": "verific fișierele…",
   "Не прошло проверку:": "Nu a trecut verificarea:",
   "не принят": "neacceptat",
+  /* v=1236 · проверка безопасности: имена */
+  "выдаёт себя за поддержку или известную компанию": "se dă drept suport sau o companie cunoscută",
 });

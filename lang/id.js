@@ -4848,4 +4848,6 @@ CW.словарь('id', {
   "проверяю файлы…": "memeriksa file…",
   "Не прошло проверку:": "Tidak lolos pemeriksaan:",
   "не принят": "tidak diterima",
+  /* v=1236 · проверка безопасности: имена */
+  "выдаёт себя за поддержку или известную компанию": "menyamar sebagai dukungan atau perusahaan terkenal",
 });

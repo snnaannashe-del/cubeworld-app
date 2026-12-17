@@ -4848,4 +4848,6 @@ CW.словарь('fi', {
   "проверяю файлы…": "tarkistetaan tiedostoja…",
   "Не прошло проверку:": "Ei läpäissyt tarkistusta:",
   "не принят": "ei hyväksytty",
+  /* v=1236 · проверка безопасности: имена */
+  "выдаёт себя за поддержку или известную компанию": "esiintyy tukena tai tunnettuna yrityksenä",
 });
