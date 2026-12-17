@@ -1089,6 +1089,14 @@
 
       var фигура = null, части = {};
       var угол = 0.3, наклон = 0.12, крутим = false, тянет = null, живой = true, время = 0;
+      /* v=1195 · Анна: «чтобы можно было приближать и отдалять аватар как
+         кубы». Колесо мыши и щипок двумя пальцами, как в «Мире». 1 — вся
+         фигурка в кадре; меньше — ближе (к лицу), больше — дальше. */
+      var ЗУМ_БЛИЖЕ = 0.45, ЗУМ_ДАЛЬШЕ = 1.8;
+      var зум = 1, зумЦель = 1;
+      function приблизить(во) {
+        зумЦель = Math.max(ЗУМ_БЛИЖЕ, Math.min(ЗУМ_ДАЛЬШЕ, зумЦель * во));
+      }
       var тикИд = 0;
 
       function построить(вид, только) {
@@ -1127,10 +1135,17 @@
 
       function поставитьКамеру() {
         /* Влезть целиком: по высоте 40 кубиков (фигурка с подставкой),
-           по ширине 30 — на узком телефонном холсте решает ширина. */
+           по ширине 30 — на узком телефонном холсте решает ширина.
+           v=1195 · На телефоне голова упиралась в шапку окна: там кадр
+           выше (46 кубиков) и смотрим чуть выше, чтобы фигурка стояла ниже
+           и над головой оставался воздух. */
         var тг = Math.tan(кам.fov * Math.PI / 360);
-        var даль = Math.max(20 / тг, 14 / (тг * (кам.aspect || 1)));
-        var цель = new THREE.Vector3(0, 13, 0);
+        var тел = телефон();
+        var пол = тел ? 23 : 20, низ = тел ? 15.5 : 13;
+        var даль = Math.max(пол / тг, 14 / (тг * (кам.aspect || 1))) * зум;
+        /* Чем ближе, тем выше смотрим: вблизи в кадре лицо, а не пояс. */
+        var кЛицу = зум < 1 ? (1 - зум) / (1 - ЗУМ_БЛИЖЕ) : 0;
+        var цель = new THREE.Vector3(0, низ + (24 - низ) * кЛицу, 0);
         кам.position.set(Math.sin(угол) * Math.cos(наклон) * даль, цель.y + Math.sin(наклон) * даль,
                          Math.cos(угол) * Math.cos(наклон) * даль);
         кам.lookAt(цель);
@@ -1142,6 +1157,7 @@
         if (документСпрятан()) return;
         время += 1 / 60;
         if (!крутим && !тянет) угол += 0.0035;
+        зум += (зумЦель - зум) * 0.2;
         if (фигура) {
           var в = Math.sin(время * 2.2);
           части.рл.rotation.x = в * 0.08; части.рп.rotation.x = -в * 0.08;
@@ -1154,21 +1170,53 @@
         рис.render(С, кам);
       }
       function документСпрятан() { return document.hidden; }
+      function телефон() {
+        return !!(окно.matchMedia && окно.matchMedia('(max-width: 720px)').matches);
+      }
 
-      /* Крутить пальцем/мышью. */
+      /* Крутить пальцем/мышью. Два пальца — щипок: ближе и дальше. */
       холст.style.touchAction = 'none';
+      var пальцы = {}, щипок = 0;
+      function междуПальцами() {
+        var к = Object.keys(пальцы);
+        if (к.length < 2) return 0;
+        var а = пальцы[к[0]], б = пальцы[к[1]];
+        return Math.hypot(а.x - б.x, а.y - б.y);
+      }
       холст.addEventListener('pointerdown', function (е) {
-        тянет = { x: е.clientX, y: е.clientY, у: угол, н: наклон };
+        пальцы[е.pointerId] = { x: е.clientX, y: е.clientY };
         try { холст.setPointerCapture(е.pointerId); } catch (_) {}
+        if (Object.keys(пальцы).length >= 2) { тянет = null; щипок = междуПальцами(); return; }
+        тянет = { x: е.clientX, y: е.clientY, у: угол, н: наклон };
       });
       холст.addEventListener('pointermove', function (е) {
+        if (пальцы[е.pointerId]) пальцы[е.pointerId] = { x: е.clientX, y: е.clientY };
+        if (Object.keys(пальцы).length >= 2) {
+          var теперь = междуПальцами();
+          if (щипок > 0 && теперь > 0) приблизить(щипок / теперь);
+          щипок = теперь;
+          return;
+        }
         if (!тянет) return;
         угол = тянет.у - (е.clientX - тянет.x) * 0.012;
         наклон = Math.max(-0.15, Math.min(0.7, тянет.н + (е.clientY - тянет.y) * 0.006));
       });
-      function отпустить() { тянет = null; }
+      function отпустить(е) {
+        if (е) delete пальцы[е.pointerId];
+        щипок = 0;
+        var к = Object.keys(пальцы);
+        /* Убрали один палец из двух — оставшийся снова крутит, без скачка. */
+        тянет = к.length === 1 ? { x: пальцы[к[0]].x, y: пальцы[к[0]].y, у: угол, н: наклон } : null;
+      }
       холст.addEventListener('pointerup', отпустить);
       холст.addEventListener('pointercancel', отпустить);
+      холст.addEventListener('wheel', function (е) {
+        е.preventDefault();
+        var d = Math.max(-120, Math.min(120, е.deltaY));
+        приблизить(Math.exp(d * 0.0016));
+      }, { passive: false });
+      /* Двойной тап/щелчок — снова вся фигурка. */
+      холст.addEventListener('dblclick', function () { зумЦель = 1; });
 
       var наблюдатель = окно.ResizeObserver ? new ResizeObserver(размер) : null;
       if (наблюдатель) наблюдатель.observe(холст); else окно.addEventListener('resize', размер);
@@ -1218,6 +1266,7 @@
         },
         картинка: картинка,
         повернуть: function (у) { угол = у; },
+        приблизить: приблизить,
         снимок: function () { try { return холст.toDataURL('image/png'); } catch (е) { return ''; } },
         стоп: function () {
           живой = false;

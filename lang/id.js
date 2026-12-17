@@ -4418,4 +4418,8 @@ CW.словарь('id', {
   "Тело": "Tubuh",
   "Шапки": "Topi",
   "От авторов": "Dari kreator",
+  /* v=1195 · окно аватара: «Я в виртуальном мире», приближение */
+  "Я в виртуальном мире": "Aku di dunia virtual",
+  "Крути пальцем, приближай двумя": "Geser untuk memutar, cubit untuk zoom",
+  "Крути мышью, колёсико приближает": "Geser untuk memutar, roda untuk zoom",
 });

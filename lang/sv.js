@@ -4418,4 +4418,8 @@ CW.словарь('sv', {
   "Тело": "Kropp",
   "Шапки": "Mössor",
   "От авторов": "Från kreatörer",
+  /* v=1195 · окно аватара: «Я в виртуальном мире», приближение */
+  "Я в виртуальном мире": "Jag i den virtuella världen",
+  "Крути пальцем, приближай двумя": "Dra för att snurra, nyp för att zooma",
+  "Крути мышью, колёсико приближает": "Dra för att snurra, hjulet zoomar",
 });

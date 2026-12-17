@@ -4418,4 +4418,8 @@ CW.словарь('tr', {
   "Тело": "Vücut",
   "Шапки": "Şapkalar",
   "От авторов": "Üreticilerden",
+  /* v=1195 · окно аватара: «Я в виртуальном мире», приближение */
+  "Я в виртуальном мире": "Sanal dünyada ben",
+  "Крути пальцем, приближай двумя": "Döndürmek için sürükle, iki parmakla yakınlaştır",
+  "Крути мышью, колёсико приближает": "Fareyle döndür, tekerlek yakınlaştırır",
 });

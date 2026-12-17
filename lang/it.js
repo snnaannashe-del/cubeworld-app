@@ -4418,4 +4418,8 @@ CW.словарь('it', {
   "Тело": "Corpo",
   "Шапки": "Cappelli",
   "От авторов": "Dai creator",
+  /* v=1195 · окно аватара: «Я в виртуальном мире», приближение */
+  "Я в виртуальном мире": "Io nel mondo virtuale",
+  "Крути пальцем, приближай двумя": "Trascina per ruotare, pizzica per zoomare",
+  "Крути мышью, колёсико приближает": "Trascina per ruotare, la rotella zooma",
 });

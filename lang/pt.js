@@ -4421,4 +4421,8 @@ CW.словарь('pt', {
   "Тело": "Corpo",
   "Шапки": "Chapéus",
   "От авторов": "De criadores",
+  /* v=1195 · окно аватара: «Я в виртуальном мире», приближение */
+  "Я в виртуальном мире": "Eu no mundo virtual",
+  "Крути пальцем, приближай двумя": "Arraste para girar, pince para aproximar",
+  "Крути мышью, колёсико приближает": "Arraste para girar, a roda aproxima",
 });

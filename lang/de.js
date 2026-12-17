@@ -4427,4 +4427,8 @@ CW.словарь('de', {
   "Тело": "Körper",
   "Шапки": "Mützen",
   "От авторов": "Von Creators",
+  /* v=1195 · окно аватара: «Я в виртуальном мире», приближение */
+  "Я в виртуальном мире": "Ich in der virtuellen Welt",
+  "Крути пальцем, приближай двумя": "Zum Drehen ziehen, mit zwei Fingern zoomen",
+  "Крути мышью, колёсико приближает": "Mit der Maus drehen, Mausrad zoomt",
 });
