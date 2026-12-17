@@ -4801,4 +4801,6 @@ CW.словарь('hu', {
   "Меню": "Menü",
   "на полке": "a polcon",
   "Запись уйдёт в назначенное время, если CubeWorld открыт хотя бы в одной вкладке. Закрыт: уйдёт при первом открытии после срока. Отправки с выключенным устройством сервер пока не умеет.": "A bejegyzés a megadott időben megy ki, ha a CubeWorld legalább egy lapon nyitva van. Ha zárva van, az idő utáni első megnyitáskor megy ki. Kikapcsolt eszközről a szerver egyelőre nem tud küldeni.",
+  /* v=1234 · карта миссий: уровень 1 — сначала бесплатный ключ */
+  "Первый шаг — бесплатный ключ: без почты и телефона. На титульной странице в карточке VIP нажми «Получить бесплатно» и сохрани ключ. Потом нажми кнопку входа и вставь его. Вошёл — уровень пройден.": "Első lépés: ingyenes kulcs, e-mail és telefon nélkül. A kezdőlapon a VIP kártyán koppints az „Ingyenes kulcs” gombra, és mentsd el a kulcsot. Aztán koppints a belépés gombra, és illeszd be. Ha bent vagy, a szint teljesítve.",
 });

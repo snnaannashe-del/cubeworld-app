@@ -4801,4 +4801,6 @@ CW.словарь('id', {
   "Меню": "Menu",
   "на полке": "di rak",
   "Запись уйдёт в назначенное время, если CubeWorld открыт хотя бы в одной вкладке. Закрыт: уйдёт при первом открытии после срока. Отправки с выключенным устройством сервер пока не умеет.": "Postingan terkirim pada waktu yang ditentukan jika CubeWorld terbuka di setidaknya satu tab. Jika tertutup, terkirim saat pertama kali dibuka setelah waktunya. Server belum bisa mengirim saat perangkat mati.",
+  /* v=1234 · карта миссий: уровень 1 — сначала бесплатный ключ */
+  "Первый шаг — бесплатный ключ: без почты и телефона. На титульной странице в карточке VIP нажми «Получить бесплатно» и сохрани ключ. Потом нажми кнопку входа и вставь его. Вошёл — уровень пройден.": "Langkah pertama: kunci gratis, tanpa email dan telepon. Di halaman utama, ketuk “Dapatkan kunci gratis” di kartu VIP dan simpan kuncimu. Lalu ketuk tombol masuk dan tempel kuncinya. Begitu masuk, level selesai.",
 });
