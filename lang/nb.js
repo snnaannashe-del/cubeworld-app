@@ -4725,4 +4725,7 @@ CW.словарь('nb', {
   /* v=1205 · карта миссий: Kvarc */
   "Тренажёр Kvarc": "Kvarc-trener",
   "Симулятор криптобиржи в «Заработать». Открой Kvarc и пройди обучение: дальше он ведёт сам.": "En kryptobørssimulator under «Tjen». Åpne Kvarc og fullfør opplæringen: derfra veileder den deg selv.",
+  /* v=1206 · дух на всех страницах */
+  "Духа можно перетащить пальцем или мышью в любое место": "Dra ånden hvor du vil med fingeren eller musen",
+  "Сначала получи ключ": "Skaff deg nøkkelen først",
 });
