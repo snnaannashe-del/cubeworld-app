@@ -4462,4 +4462,5 @@ CW.словарь('tr', {
   "Цена — от 1 до 100 000 CUBE": "Fiyat: 1 ile 100.000 CUBE arası",
   "Сохранить цену": "Fiyatı kaydet",
   "Это платная работа. Купи её один раз — и она твоя навсегда.": "Bu ücretli bir eser. Bir kez satın al, sonsuza dek senin olsun.",
+  "Этот трек не играет, выбери другой": "Bu parça çalmıyor, başka birini seç",
 });

@@ -163,10 +163,15 @@
     if (з.readyState >= 1) вНачало();
     else з.addEventListener('loadedmetadata', вНачало, { once: true });
     if (сторож) clearInterval(сторож);
+    /* v=1199 · Анна: «почему плей не включает трек». Сторож прыгал на
+       начало отрезка, пока трек ещё грузился (currentTime = 0 < с): на
+       iPhone каждая такая перемотка сбрасывает загрузку, и звук не
+       начинается никогда. Теперь он ждёт, пока трек узнает свою длину
+       и закончит прошлую перемотку. */
     сторож = setInterval(function () {
-      if (з.paused) return;
+      if (з.paused || з.readyState < 1 || з.seeking) return;
       if (з.currentTime >= с + д || з.currentTime < с - 1) вНачало();
-    }, 120);
+    }, 250);
     з.onended = function () { вНачало(); з.play().catch(function () {}); };
     var п = з.play();
     return (п && п.then) ? п.then(function () { return true; }, function () { return false; })
@@ -336,8 +341,18 @@
           е.stopPropagation();
           if (играет === с) { стоп(); слушать.innerHTML = '▶'; играет = null; return; }
           [].forEach.call(список.querySelectorAll('.песни-слушать'), function (кн) { кн.innerHTML = '▶'; });
-          играет = с; слушать.innerHTML = '❚❚';
-          играть(вТрек(в, начальная(в.сек), 30));
+          играет = с; слушать.innerHTML = '…';
+          var з = взятьЗвук();
+          var ок = function () { if (играет === с) слушать.innerHTML = '❚❚'; убрать(); };
+          var плохо = function () {
+            if (играет !== с) return;
+            слушать.innerHTML = '▶'; играет = null; убрать();
+            CW.сказать(Т('Этот трек не играет, выбери другой'));
+          };
+          var убрать = function () { з.removeEventListener('playing', ок); з.removeEventListener('error', плохо); };
+          з.addEventListener('playing', ок);
+          з.addEventListener('error', плохо);
+          играть(вТрек(в, начальная(в.сек), 30)).then(function (пошло) { if (!пошло) плохо(); });
         };
         с.appendChild(обл); с.appendChild(про); с.appendChild(слушать);
         с.onclick = function () { отрезок(в); };
