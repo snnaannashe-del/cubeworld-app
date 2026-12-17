@@ -38,6 +38,7 @@ CW.модаль('story', function (данные) {
   var СВОЯ = !!ЧЕЛОВЕК.mine;
 
   var часы = null;        /* отсчёт показа кадра */
+  var ЗАКРЫТО = false;
   var начало = 0;         /* когда начали показывать кадр */
   var держим = false;     /* стоим: открыт лист или палец на экране */
 
@@ -47,6 +48,9 @@ CW.модаль('story', function (данные) {
     поля: false,
     при_закрытии: function () {
       стоп();
+      ЗАКРЫТО = true;
+      if (CW.песни) CW.песни.стоп();
+      window.removeEventListener('resize', отметкиНаМесто);
       if (данные.потом) данные.потом();
     }
   });
@@ -63,7 +67,8 @@ CW.модаль('story', function (данные) {
   var полоски = CW.кусок('ст-полоски');
   var шапка = CW.кусок('ст-шапка',
       '<span class="лицо мал cw-кружок"></span>'
-    + '<span class="кто"><span class="имя"></span><span class="когда"></span></span>');
+    + '<span class="кто"><span class="имя"></span><span class="когда"></span>'
+    + '<span class="ст-песня"></span></span>');
   var крест = CW.эл('button', 'ст-крест');
   крест.type = 'button';
   крест.title = Т('Закрыть');
@@ -194,6 +199,7 @@ CW.модаль('story', function (данные) {
     };
     кадр.appendChild(показ);
     if (видео) пустить(показ);
+    поверх(шт, показ);
 
     подпись.textContent = шт.caption || '';
     подпись.style.display = шт.caption ? '' : 'none';
@@ -247,6 +253,76 @@ CW.модаль('story', function (данные) {
     }, 60);
   }
 
+  /* ── ЧТО ПОВЕРХ КАДРА. v=1197 ──
+     Редактор историй (modals/create-story.js) кладёт в extra:
+       layer     — надписи и стикеры поверх ролика, прозрачной картинкой
+       mentions  — кого отметили: нажатие по плашке открывает человека
+       music     — трек и его отрезок: играет, пока идёт кадр
+     А «close» — история для близких друзей: зелёная метка в шапке. */
+  function поверх(шт, показ) {
+    var ещё = шт.extra || {};
+    var песня = шапка.querySelector('.ст-песня');
+    песня.innerHTML = '';
+    if (шт.audience === 'close') {
+      var бл = CW.эл('span', 'ст-близкие');
+      бл.textContent = '★ ' + Т('Близкие друзья');
+      песня.appendChild(бл);
+    }
+    if (ещё.layer) {
+      var сл = document.createElement('img');
+      сл.className = 'ст-слой';
+      сл.alt = '';
+      сл.src = /^https?:/.test(ещё.layer) ? ещё.layer : CW.адрес + ещё.layer;
+      кадр.appendChild(сл);
+    }
+    (ещё.mentions || []).forEach(function (о) {
+      var б = CW.эл('button', 'ст-отметка');
+      б.type = 'button';
+      б.title = '@' + (о.n || о.id);
+      б.dataset.x = о.x; б.dataset.y = о.y;
+      б.onclick = function (е) {
+        е.stopPropagation();
+        if (CW.вПортфолио) CW.вПортфолио(о.id);
+      };
+      кадр.appendChild(б);
+    });
+    отметкиНаМесто();
+    if (ещё.music && ещё.music.u) {
+      CW.нужен('shared/музыка-подбор.js').then(function () {
+        if (ЗАКРЫТО || этот() !== шт) return;
+        var п = CW.песни.плашка(ещё.music);
+        if (ещё.music.l) {
+          /* Автора трека подписываем и ведём на его страницу:
+             так велят CC BY и условия библиотек. */
+          п.style.cursor = 'pointer';
+          п.onclick = function (е) { е.stopPropagation(); window.open(ещё.music.l, '_blank', 'noopener'); };
+        }
+        песня.appendChild(п);
+        CW.песни.играть(ещё.music).then(function (пошло) {
+          if (!пошло) песняЖдёт = ещё.music;
+        });
+        if (держим) CW.песни.пауза(true);
+      }).catch(function () {});
+    } else if (CW.песни) {
+      CW.песни.стоп();
+    }
+  }
+  var песняЖдёт = null;
+  /* Отметки лежат в долях кадра 9:16, а окно истории может быть
+     другой формы: стоячий кадр в нём заливается «по большей стороне»
+     (cover), и отметки пересчитываем так же. */
+  function отметкиНаМесто() {
+    var все = кадр.querySelectorAll('.ст-отметка');
+    if (!все.length) return;
+    var Ш = кадр.clientWidth, В = кадр.clientHeight;
+    var м = Math.max(Ш / 9, В / 16), w = 9 * м, h = 16 * м;
+    [].forEach.call(все, function (б) {
+      б.style.left = ((Ш - w) / 2 + Number(б.dataset.x) * w) + 'px';
+      б.style.top = ((В - h) / 2 + Number(б.dataset.y) * h) + 'px';
+    });
+  }
+  window.addEventListener('resize', отметкиНаМесто);
+
   function стоп() {
     if (часы) { clearInterval(часы); часы = null; }
     var в = кадр.querySelector('video');
@@ -263,6 +339,7 @@ CW.модаль('story', function (данные) {
   /* Пока открыт лист — показ стоит. Возвращаемся — идёт дальше. */
   function замереть(как) {
     держим = !!как;
+    if (CW.песни) CW.песни.пауза(!!как);
     var в = кадр.querySelector('video');
     if (!в) return;
     try { if (как) в.pause(); else пустить(в); } catch (е) {}
@@ -281,6 +358,12 @@ CW.модаль('story', function (данные) {
     });
   }
   экран.addEventListener('pointerdown', function () {
+    /* Браузер не дал музыке начаться без касания — вот оно. */
+    if (песняЖдёт && CW.песни) {
+      var п = песняЖдёт; песняЖдёт = null;
+      var шт = этот();
+      if (шт && шт.extra && шт.extra.music === п) CW.песни.играть(п);
+    }
     if (СО_ЗВУКОМ) return;
     СО_ЗВУКОМ = true;
     var в = кадр.querySelector('video');

@@ -1483,6 +1483,12 @@ textarea.вщ-строка{ resize:vertical; min-height:88px; line-height:1.5; }
 .нп-строка:focus{ border-color:var(--синий); }
 .нп-строка::placeholder{ color:var(--текст3); }
 textarea.нп-строка{ resize:vertical; min-height:92px; line-height:1.5; }
+/* v=1197 · Музыка поста — кнопка, открывающая окно «Аудио». */
+.нп-музыка-кн{ display:flex; align-items:center; gap:10px; text-align:start; cursor:pointer; color:var(--текст3); }
+.нп-музыка-кн.есть{ color:var(--текст); }
+.нп-музыка-зн{ flex:0 0 auto; font-size:1.05rem; }
+.нп-музыка-кн.есть .нп-музыка-зн{ color:#ec4899; }
+.нп-музыка-имя{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .нп-ряд + .нп-строка{ margin-top:12px; }
 
 .нп-беда{
@@ -6073,6 +6079,20 @@ canvas.фл-клетка{
 /* v=1046 · стоячий кадр - во всё окно, как в своей камере телефона. */
 .ст-показ.стоячий{ width:100%; height:100%; object-fit:cover; }
 .ст-беда{ color:var(--красный); font-size:0.9rem; padding:24px; text-align:center; }
+/* v=1197 · Что поверх кадра (modals/create-story.js): надписи и
+   стикеры поверх ролика, отметки людей, музыка, «Близкие друзья». */
+.ст-слой{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+.ст-отметка{
+  position:absolute; z-index:3; width:28%; height:6%; transform:translate(-50%,-50%);
+  background:none; border:none; cursor:pointer; padding:0;
+}
+.ст-песня{ display:flex; align-items:center; gap:6px; margin-top:4px; min-width:0; flex-wrap:wrap; }
+.ст-песня:empty{ display:none; }
+.ст-песня .песня-плашка{ font-size:0.75rem; padding:3px 10px 3px 8px; max-width:200px; }
+.ст-близкие{
+  font-size:0.7rem; font-weight:700; color:#fff; background:#22c55e;
+  border-radius:999px; padding:2px 8px;
+}
 
 /* Полоски: сколько кадров у человека и какой идёт сейчас. */
 .ст-полоски{

@@ -23,18 +23,18 @@
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
 <link rel="preconnect" href="https://api.cube-world.space" crossorigin>
 <link rel="dns-prefetch" href="https://api.cube-world.space">
-<link rel="icon" href="icons/favicon.svg?v=20261217-1197" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg?v=20261217-1199" type="image/svg+xml">
 <!-- Поиск Google берёт квадратную картинку, кратную 48; Safari на
      айфоне - apple-touch-icon; старые браузеры и Яндекс - favicon.ico
      из корня сайта. Без этих трёх строк каждый подбирал сам. v=844. -->
-<link rel="icon" href="icons/favicon-96.png?v=20261217-1197" sizes="96x96" type="image/png">
+<link rel="icon" href="icons/favicon-96.png?v=20261217-1199" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261217-1197">
-<link rel="stylesheet" href="shared/style.css?v=20261217-1197">
-<link rel="stylesheet" href="shared/window.css?v=20261217-1197">
-<link rel="stylesheet" href="shared/account.css?v=20261217-1197">
-<script src="shared/theme.js?v=20261217-1197"></script>
-<link rel="stylesheet" href="shared/shell.css?v=20261217-1197">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261217-1199">
+<link rel="stylesheet" href="shared/style.css?v=20261217-1199">
+<link rel="stylesheet" href="shared/window.css?v=20261217-1199">
+<link rel="stylesheet" href="shared/account.css?v=20261217-1199">
+<script src="shared/theme.js?v=20261217-1199"></script>
+<link rel="stylesheet" href="shared/shell.css?v=20261217-1199">
 <!--
   ЛЕНТА.
 
@@ -853,6 +853,13 @@ html.эфир-в-ленте .вкладки{ visibility:hidden !important; }
 .про.раскрыт .теги{ display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
 .про.раскрыт .нота{ display:flex; align-items:center; gap:6px;
   font-size:0.8rem; color:rgba(255,255,255,.9); margin-top:6px; }
+/* v=1197 · трек из библиотеки виден всегда, бегущей строкой под именем */
+.про .нота.трек{ display:flex; align-items:center; gap:6px; max-width:240px;
+  font-size:0.8rem; color:rgba(255,255,255,.92); margin-top:6px;
+  text-shadow:0 1px 5px rgba(0,0,0,.8); }
+.нота-бег{ overflow:hidden; white-space:nowrap; flex:1; min-width:0; }
+.нота-бег span{ display:inline-block; animation:нота-бег 10s linear infinite; }
+@keyframes нота-бег{ from{ transform:translateX(0) } to{ transform:translateX(-50%) } }
 .тег{ font-size:0.7333rem; color:#4a9eff; background:rgba(0,149,246,.14);
   border-radius:8px; padding:2px 7px; }
 
@@ -954,21 +961,21 @@ html.эфир-в-ленте .вкладки{ visibility:hidden !important; }
 </head>
 <body>
 
-<script src="shared/api.js?v=20261217-1197"></script>
-<script src="shared/ui.js?v=20261217-1197"></script>
-<script src="shared/смайлы.js?v=20261217-1197"></script>
-<script src="shared/лица.js?v=20261217-1197"></script>
-<script src="shared/эфир.js?v=20261217-1197"></script>
-<script src="shared/icons.js?v=20261217-1197"></script>
-<script src="shared/window.js?v=20261217-1197"></script>
-<script src="shared/без-копий.js?v=20261217-1197"></script>
-<script src="shared/time.js?v=20261217-1197"></script>
-<script src="shared/auth.js?v=20261217-1197"></script>
-<script src="shared/lang.js?v=20261217-1197"></script>
-<script src="shared/account.js?v=20261217-1197"></script>
-<script src="shared/shell.js?v=20261217-1197"></script>
-<script src="shared/shelf.js?v=20261217-1197"></script>
-<script src="shared/кадр-ролика.js?v=20261217-1197"></script>
+<script src="shared/api.js?v=20261217-1199"></script>
+<script src="shared/ui.js?v=20261217-1199"></script>
+<script src="shared/смайлы.js?v=20261217-1199"></script>
+<script src="shared/лица.js?v=20261217-1199"></script>
+<script src="shared/эфир.js?v=20261217-1199"></script>
+<script src="shared/icons.js?v=20261217-1199"></script>
+<script src="shared/window.js?v=20261217-1199"></script>
+<script src="shared/без-копий.js?v=20261217-1199"></script>
+<script src="shared/time.js?v=20261217-1199"></script>
+<script src="shared/auth.js?v=20261217-1199"></script>
+<script src="shared/lang.js?v=20261217-1199"></script>
+<script src="shared/account.js?v=20261217-1199"></script>
+<script src="shared/shell.js?v=20261217-1199"></script>
+<script src="shared/shelf.js?v=20261217-1199"></script>
+<script src="shared/кадр-ролика.js?v=20261217-1199"></script>
 <script>
 'use strict';
 
@@ -2770,9 +2777,66 @@ function вспомнитьВкладку() {
 /* ═══════════════════════════════════════════════════════════════════════
    КАДР
    ═══════════════════════════════════════════════════════════════════════ */
+/* ── МУЗЫКА ЗАПИСИ. v=1197 ──
+   Анна: «и сразу добавить, когда мы выставляем пост или шорт, чтобы
+   там тоже была». В music теперь может лежать трек JSON-ом
+   ({t, a, u, s, d, o}, shared/музыка-подбор.js). Такой трек играет,
+   пока запись на экране, по кругу своим отрезком; звук ролика при
+   этом молчит, если автор не оставил его («o»). Старая строка
+   «♪ что-то» показывается как раньше. */
+function трекЗаписи(п) {
+  var с = String((п && п.music) || '');
+  if (с.charAt(0) !== '{') return null;
+  try { var т = JSON.parse(с); return т && т.u ? т : null; } catch (е) { return null; }
+}
+function нотаЗаписи(п) {
+  var т = трекЗаписи(п);
+  if (т) {
+    var имя = (т.t || Т('Музыка')) + (т.a ? ' · ' + т.a : '');
+    return '<div class="нота трек"><span class="нота-зн">♪</span><span class="нота-бег"><span>'
+         + CW.безопасно(имя) + '\u2003\u2003' + CW.безопасно(имя) + '\u2003\u2003</span></span></div>';
+  }
+  return п.music ? '<div class="нота">♪ ' + CW.безопасно(п.music) + '</div>' : '';
+}
+var ПЕСНЯКАДРА = null;     /* номер записи, чья музыка сейчас звучит */
+var ПЕСНЯЖДЁТ = false;     /* браузер не дал начать без касания */
+function песняВстала(кадр) {
+  var т = кадр.__трек;
+  if (!т) { if (ПЕСНЯКАДРА) песняУшла(); return; }
+  var ролик = кадр.querySelector('video');
+  if (ролик && !т.o && !ролик.__безЗвука) {
+    /* Звук ролика уступает музыке: всё, что в ленте включает звук, его
+       включит, а мы тут же выключим обратно. */
+    ролик.__безЗвука = true;
+    ролик.muted = true;
+    ролик.addEventListener('volumechange', function () { if (!ролик.muted) ролик.muted = true; });
+    ролик.addEventListener('pause', function () { if (ПЕСНЯКАДРА === кадр.dataset.номер && CW.песни) CW.песни.пауза(true); });
+    ролик.addEventListener('play', function () { if (ПЕСНЯКАДРА === кадр.dataset.номер && CW.песни) CW.песни.пауза(false); });
+  }
+  ПЕСНЯКАДРА = кадр.dataset.номер;
+  CW.нужен('shared/музыка-подбор.js').then(function () {
+    if (ПЕСНЯКАДРА !== кадр.dataset.номер) return;
+    CW.песни.играть(т, { тихо: С.тихо }).then(function (пошло) { ПЕСНЯЖДЁТ = !пошло; });
+  }).catch(function () {});
+}
+function песняУшла(кадр) {
+  if (кадр && ПЕСНЯКАДРА !== кадр.dataset.номер) return;
+  ПЕСНЯКАДРА = null;
+  ПЕСНЯЖДЁТ = false;
+  if (CW.песни) CW.песни.стоп();
+}
+document.addEventListener('pointerdown', function () {
+  if (!ПЕСНЯЖДЁТ || !ПЕСНЯКАДРА || !CW.песни) return;
+  var к = полоса.querySelector('.кадр[data-номер="' + ПЕСНЯКАДРА + '"]');
+  if (!к || !к.__трек) return;
+  ПЕСНЯЖДЁТ = false;
+  CW.песни.играть(к.__трек, { тихо: С.тихо });
+}, true);
+
 function сделатьКадр(п) {
   var к = сделать('div', 'кадр');
   к.dataset.номер = String(п.id);
+  к.__трек = трекЗаписи(п);
   к.dataset.автор = String(п.user_id || '');
 
   к.innerHTML = медиа(п)
@@ -2788,7 +2852,7 @@ function сделатьКадр(п) {
     +     '</span></div>'
     +     (п.title ? '<div class="заглавие">' + CW.безопасно(п.title) + '</div>' : '')
     +     '<div class="текст">' + CW.безопасно(п.description || '') + '</div>'
-    +     (п.music ? '<div class="нота">♪ ' + CW.безопасно(п.music) + '</div>' : '')
+    +     нотаЗаписи(п)
     +     теги(п)
     +   '</div>'
     /* Три кнопки, как в боевой: комментарии, сердце и синяя стрелка.
@@ -3708,6 +3772,7 @@ function потокСпросить(кадр) {
 function встал(кадр) {
   var номер = кадр.dataset.номер;
   С.текущий = номер;
+  песняВстала(кадр);
   номерВАдрес(номер);
 
   готовить(кадр);
@@ -3792,6 +3857,7 @@ function встал(кадр) {
 }
 
 function ушёл(кадр) {
+  песняУшла(кадр);
   var ролик = кадр.querySelector('video');
   if (ролик) { ролик.pause(); ролик.currentTime = 0; }
   кадр.classList.remove('идёт');     /* v=974 · вернулись - сначала превью */
@@ -3958,6 +4024,7 @@ function переключитьЗвук() {
   /* Музыка уступает звуку ленты и возвращается, когда звук выключили.
      Два звука разом это не выбор человека, а недосмотр. v=754. */
   музыкеСказать(!С.тихо);
+  if (CW.песни) CW.песни.тихо(С.тихо);
   нарисоватьЗвук();
   var кадр = полоса.querySelector('.кадр[data-номер="' + С.текущий + '"]');
   var ролик = кадр && кадр.querySelector('video');
