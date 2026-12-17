@@ -826,4 +826,7 @@ CW.словарь('cs', {
     "Jak dát svého avatara do „Tanců s kostkami“?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "„Tance s kostkami“ → „Postava“ → první dlaždice „Můj avatar“. Stane uprostřed světa místo pandy a kostky létají kolem. Pohladit, polechtat, praštit, gesta, vlastní akce i hlas fungují, je vidět ve 2D, 3D i ve vysílání.",
+  /* v=1219 · чаевые автору теперь тоже 50/50 */
+  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
+    "Pošle CUBE autorovi: polovina autorovi, polovina platformě, jako u všech peněz od lidí. Částka 1, 5, 10, 25 nebo vlastní.",
 });

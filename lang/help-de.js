@@ -826,4 +826,7 @@ CW.словарь('de', {
     "Wie stelle ich meinen Avatar in „Tanz mit Würfeln“?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "„Tanz mit Würfeln“ → „Figur“ → erste Kachel „Mein Avatar“. Er steht statt des Pandas mitten in der Welt, die Würfel fliegen um ihn herum. Streicheln, kitzeln, hauen, Gesten, eigene Aktionen und Stimme funktionieren, zu sehen in 2D, 3D und im Livestream.",
+  /* v=1219 · чаевые автору теперь тоже 50/50 */
+  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
+    "Sendet CUBE an den Autor: die Hälfte an den Autor, die Hälfte an die Plattform, wie bei allem Geld von Menschen. Betrag 1, 5, 10, 25 oder eigener.",
 });

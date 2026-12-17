@@ -826,4 +826,7 @@ CW.словарь('fi', {
     "Miten laitan avatarini ”Tanssit kuutioiden kanssa” -osioon?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "”Tanssit kuutioiden kanssa” → ”Hahmo” → ensimmäinen ruutu ”Oma avatar”. Se nousee maailman keskelle pandan paikalle, ja kuutiot lentävät ympärillä. Silitys, kutitus, lyönti, eleet, omat toiminnot ja ääni toimivat, ja se näkyy 2D:ssä, 3D:ssä ja lähetyksessä.",
+  /* v=1219 · чаевые автору теперь тоже 50/50 */
+  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
+    "Lähettää CUBE-rahaa tekijälle: puolet tekijälle, puolet alustalle, kuten kaikki raha ihmisiltä. Summa 1, 5, 10, 25 tai oma.",
 });

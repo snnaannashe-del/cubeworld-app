@@ -171,6 +171,27 @@
   border:1px solid rgba(74,158,255,.22); border-radius:7px; padding:2px 7px;
 }
 .дк-текст ul{ margin:0 0 13px; padding-inline-start:20px; }
+/* v=1219 · Выноска: строки с «> » в начале. Анна: правило 50/50 должно
+   быть видно сразу, «красиво выделенным». Зелёная рамка с золотом —
+   цвета денег в кошельке. */
+.дк-выноска{
+  position:relative; margin:4px 0 20px; padding:16px 18px 6px;
+  border-radius:16px; color:var(--текст);
+  background:linear-gradient(135deg, rgba(34,197,94,.14), rgba(251,191,36,.10));
+  border:1px solid rgba(34,197,94,.38);
+  box-shadow:0 6px 22px rgba(34,197,94,.10);
+}
+.дк-выноска p:first-child{
+  font-size:1.06rem; font-weight:800; color:var(--текст); margin-bottom:10px;
+}
+.дк-выноска b{ color:#fbbf24; }
+.дк-выноска ul{ list-style:none; padding-inline-start:0; }
+.дк-выноска li{ position:relative; padding-inline-start:22px; }
+.дк-выноска li::before{
+  content:'50/50'; position:absolute; inset-inline-start:-4px; top:4px;
+  font-size:0; width:12px; height:12px; border-radius:50%;
+  background:linear-gradient(90deg, #22c55e 50%, #fbbf24 50%);
+}
 .дк-текст li{ margin-bottom:6px; }
 .дк-текст table{
   width:100%; border-collapse:separate; border-spacing:0; margin:6px 0 18px;
@@ -349,7 +370,7 @@ function показать() {
    ═══════════════════════════════════════════════════════════════════════ */
 function разметка(текст) {
   var строки = String(текст || '').split('\n');
-  var куски = [], абзац = [], таблица = [], список = [];
+  var куски = [], абзац = [], таблица = [], список = [], выноска = [];
 
   function закрытьАбзац() {
     if (абзац.length) { куски.push('<p>' + абзац.join(' ') + '</p>'); абзац = []; }
@@ -375,10 +396,23 @@ function разметка(текст) {
     куски.push(html + '</table>');
     таблица = [];
   }
-  function закрытьВсё() { закрытьАбзац(); закрытьСписок(); закрытьТаблицу(); }
+  /* v=1219 · строки «> …» подряд — выноска; внутри та же разметка. */
+  function закрытьВыноску() {
+    if (выноска.length) {
+      куски.push('<div class="дк-выноска">' + разметка(выноска.join('\n')) + '</div>');
+      выноска = [];
+    }
+  }
+  function закрытьВсё() { закрытьАбзац(); закрытьСписок(); закрытьТаблицу(); закрытьВыноску(); }
 
   строки.forEach(function (с) {
     var ч = с.trim();
+    if (ч.charAt(0) === '>') {
+      закрытьАбзац(); закрытьСписок(); закрытьТаблицу();
+      выноска.push(ч.replace(/^>\s?/, ''));
+      return;
+    }
+    закрытьВыноску();
     if (!ч) { закрытьВсё(); return; }
 
     if (ч.charAt(0) === '|') { закрытьАбзац(); закрытьСписок(); таблица.push(ч); return; }

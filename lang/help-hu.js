@@ -826,4 +826,7 @@ CW.словарь('hu', {
     "Hogyan teszem az avataromat a „Tánc a kockákkal” részbe?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "„Tánc a kockákkal” → „Figura” → első csempe „Az avatarom”. A panda helyett a világ közepén áll, körülötte repülnek a kockák. Simogatás, csiklandozás, ütés, kézmozdulatok, saját műveletek és hang működnek, látszik 2D-ben, 3D-ben és élő adásban.",
+  /* v=1219 · чаевые автору теперь тоже 50/50 */
+  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
+    "CUBE-ot küld a szerzőnek: fele a szerzőé, fele a platformé, mint minden pénz az emberektől. Összeg 1, 5, 10, 25 vagy saját.",
 });

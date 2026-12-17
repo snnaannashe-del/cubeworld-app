@@ -826,4 +826,7 @@ CW.словарь('id', {
     "Bagaimana memasang avatar saya di “Tarian dengan kubus”?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "“Tarian dengan kubus” → “Karakter” → petak pertama “Avatarku”. Ia berdiri di tengah dunia menggantikan panda, kubus beterbangan di sekitarnya. Elus, gelitik, pukul, gerakan tangan, aksi sendiri, dan suara bekerja, dan ia terlihat di 2D, 3D, dan siaran.",
+  /* v=1219 · чаевые автору теперь тоже 50/50 */
+  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
+    "Mengirim CUBE ke pembuat: setengah untuk pembuat, setengah untuk platform, seperti semua uang dari orang. Jumlah 1, 5, 10, 25 atau sendiri.",
 });
