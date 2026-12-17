@@ -514,8 +514,11 @@
 
   function духПолный(д) {
     д = д || дух() || {};
-    var ц = Number(д.цвет), п = Number(д.прозрачность);
+    var ц = Number(д.цвет), п = Number(д.прозрачность), р = Number(д.размер);
     return {
+      /* v=1247 · Анна: «духу ползунок размера: нынешний — по умолчанию,
+         можно меньше или больше, максимум в 3 раза». От 0,5 до 3. */
+      размер: isFinite(р) && д.размер != null ? Math.max(0.5, Math.min(3, р)) : 1,
       вид: д.вид === 'куб' ? 'куб' : 'аватар',
       форма: ФОРМЫ.indexOf(д.форма) >= 0 ? д.форма : 'куб',
       цвет: isFinite(ц) && д.цвет != null ? Math.max(0, Math.min(360, ц)) : ДУХ_ЦВЕТ,
@@ -878,6 +881,8 @@
       +   '<input type="range" min="0" max="360" step="1" class="дх-цвет"></label>'
       + '<label class="дх-ползунок"><span>' + CW.безопасно(Т('Прозрачность')) + '</span>'
       +   '<input type="range" min="5" max="100" step="1" class="дх-прозр"></label>'
+      + '<label class="дх-ползунок дх-размер-ряд"><span>' + CW.безопасно(Т('Размер')) + '</span>'
+      +   '<input type="range" min="50" max="300" step="5" class="дх-размер"><b class="дх-размер-число"></b></label>'
       + '<button type="button" class="дх-одеть">' + CW.значок('человек', 18) + ' ' + CW.безопасно(Т('Одеть аватара')) + '</button>'
       + '<button type="button" class="дх-готово">' + CW.безопасно(Т('Готово')) + '</button>';
     var сцена = В.тело.querySelector('.дх-сцена');
@@ -885,11 +890,17 @@
     сцена.appendChild(куб);
     var цвет = В.тело.querySelector('.дх-цвет'), прозр = В.тело.querySelector('.дх-прозр');
     цвет.value = д.цвет;
+    var размер = В.тело.querySelector('.дх-размер'), размерЧисло = В.тело.querySelector('.дх-размер-число');
+    размер.value = Math.round(д.размер * 100);
     /* Шкала прозрачности: вправо — прозрачнее, как у поля мира. */
     прозр.value = Math.round((1.05 - д.прозрачность) * 100);
     function обновить() {
       д.цвет = Number(цвет.value);
       д.прозрачность = Math.max(0.05, Math.min(1, 1.05 - Number(прозр.value) / 100));
+      д.размер = Math.max(0.5, Math.min(3, Number(размер.value) / 100));
+      размерЧисло.textContent = '×' + (Math.round(д.размер * 100) / 100);
+      /* Размер виден сразу на самом духе, который летает по странице. */
+      обновитьЛетуна(д);
       прозр.style.setProperty('--дх-ц', д.цвет);
       куб.духОбновить(д);
       Array.prototype.forEach.call(В.тело.querySelectorAll('[data-вид]'), function (б) {
@@ -988,7 +999,10 @@
       var п = document.createElement('span'); п.textContent = ИМЕНА_ФОРМ[ф]; б.appendChild(п);
       б.onclick = function () { д.форма = ф; обновить(); };
     });
-    цвет.oninput = обновить; прозр.oninput = обновить;
+    цвет.oninput = обновить; прозр.oninput = обновить; размер.oninput = обновить;
+    /* Закрыли без «Готово» — дух возвращается к сохранённому размеру. */
+    var закрытьБыло = В.закрыть;
+    В.закрыть = function () { var р = закрытьБыло.apply(this, arguments); обновитьЛетуна(); return р; };
     Array.prototype.forEach.call(В.тело.querySelectorAll('[data-вид]'), function (б) {
       б.onclick = function () { д.вид = б.getAttribute('data-вид'); обновить(); };
     });
@@ -1075,7 +1089,7 @@
     л.className = 'дх-летун';
     л.title = Т('Твой дух');
     л.setAttribute('aria-label', Т('Твой дух'));
-    л.appendChild(кубДуха(54));
+    л.appendChild(кубДуха(Math.round(РОСТ_ЛЕТУНА * духПолный().размер)));
     /* v=1206 · Анна: «дух на всех страницах может летать, и ты пальцем
        сам его двигаешь, куда поставить». Короткое нажатие — меню; повёл
        дальше 6 точек — тащишь, и место запоминается (в долях экрана,
@@ -1163,12 +1177,20 @@
     л.style.bottom = 'auto'; л.style.right = 'auto';
   }
 
-  function обновитьЛетуна() {
+  var РОСТ_ЛЕТУНА = 54;
+  function обновитьЛетуна(д) {
     var л = document.querySelector('.дх-летун');
     if (!л) return;
-    var д = духПолный();
+    д = духПолный(д);
     var к = л.querySelector('.дх');
     if (к && к.духОбновить) к.духОбновить(д);
+    /* Размер: тот же дух, только крупнее или мельче. Подросший дух не
+       должен уйти за край экрана — ставим его заново в пределах окна. */
+    if (к) {
+      к.style.setProperty('--р', Math.round(РОСТ_ЛЕТУНА * д.размер) + 'px');
+      var р = л.getBoundingClientRect();
+      поставить(л, р.left, р.top);
+    }
   }
 
   function стилиДуха() {
@@ -1230,6 +1252,9 @@
       '.дх-выбор button.выбран{border-color:#22d3ee;background:rgba(34,211,238,.14);}',
       '.дх-ползунок{display:block;margin:6px 0 12px;font-size:13px;font-weight:600;}',
       '.дх-ползунок span{display:block;margin-bottom:6px;opacity:.8;}',
+      '.дх-размер-ряд{position:relative;}',
+      '.дх-размер-ряд .дх-размер-число{position:absolute;right:0;top:0;font-size:12px;opacity:.85;}',
+      '.дх-ползунок input.дх-размер{background:linear-gradient(90deg,rgba(148,163,184,.35),rgba(34,211,238,.85));}',
       '.дх-ползунок input{width:100%;height:14px;border-radius:7px;-webkit-appearance:none;appearance:none;outline:none;}',
       '.дх-цвет{background:linear-gradient(90deg,hsl(0,85%,60%),hsl(60,85%,60%),hsl(120,85%,60%),hsl(180,85%,60%),hsl(240,85%,60%),hsl(300,85%,60%),hsl(360,85%,60%));}',
       '.дх-прозр{--дх-ц:190;background:linear-gradient(90deg,hsl(var(--дх-ц),85%,60%),hsla(var(--дх-ц),85%,60%,.06)),repeating-conic-gradient(#8884 0 25%,transparent 0 50%) 0 0/12px 12px;}',
