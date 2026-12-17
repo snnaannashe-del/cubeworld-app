@@ -971,6 +971,15 @@
     document.head.appendChild(с);
   }
 
+  /* v=1217 · Язык сменили на лету (титулка): подписи духа — на новом. */
+  окно.addEventListener('cw-язык', function () {
+    словарьВезли = false;
+    var л = document.querySelector('.дх-летун');
+    if (л) { л.title = Т('Твой дух'); л.setAttribute('aria-label', Т('Твой дух')); }
+    var м = document.querySelector('.дх-меню');
+    if (м) м.parentNode.removeChild(м);
+  });
+
   function летать(где, как) {
     словарьСвежий();
     /* На титульной дух летает и у гостя: так видно, что тебя ждёт. */
