@@ -541,7 +541,13 @@ html[data-значки-цвет="свой"] .столбик .рука.горит
     <!-- v=1207 · Анна стрелкой: ракета за глобусом, между ним и «Играми». -->
     <button class="круг-верх миссии" id="кн-миссии" data-намёк="Карта миссий" title="Карта миссий"></button>
     <button class="пилюля игры" id="кн-игры"><span class="слово" data-слово="Игры">Игры</span></button>
-    <button class="пилюля кубы" id="кн-баланс"><span id="баланс">0</span> <span class="слово">CUBE</span></button>
+    <button class="пилюля кубы" id="кн-баланс"><span id="баланс"></span> <span class="слово">CUBE</span></button>
+<script>
+/* v=1245 · Баланс сразу из памяти разделов, а не «0»: прежде при входе
+   в мир шапка на четверть секунды показывала «0 CUBE». */
+try { (function () { var д = JSON.parse(sessionStorage.getItem('cw_оболочка') || 'null');
+  if (д && д.я && д.я.cube_balance != null) document.getElementById('баланс').textContent = Math.round(Number(д.я.cube_balance) || 0); })(); } catch (е) {}
+</script>
   </div>
 </div>
 
