@@ -4709,8 +4709,6 @@ CW.словарь('cs', {
   "Это ты в цифровой вселенной. Выбери мужского или женского аватара и сразу одень его в бесплатные вещи. Не хочешь сейчас — пропусти.": "Tohle jsi ty v digitálním vesmíru. Vyber mužského nebo ženského avatara a hned ho obleč do věcí zdarma. Teď ne? Přeskoč.",
   "Твой дух-куб": "Tvoje duch-kostka",
   "Твой аватар живёт внутри куба и летает по вселенной. Ползунками выбери цвет и прозрачность куба, а нажми на куб — откроется меню.": "Tvůj avatar žije v kostce a létá vesmírem. Posuvníky vyber barvu a průhlednost kostky, klepnutím na kostku otevřeš menu.",
-  "Портфолио: покажи лицо": "Portfolio: ukaž tvář",
-  "А это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали.": "A tohle jsi ty jako člověk. Dej si do profilu fotku nebo video, ať tě poznají.",
   "Одеть аватара": "Obléct avatara",
   "Цвет и прозрачность": "Barva a průhlednost",
   "Спрятать духа": "Skrýt ducha",
@@ -4720,4 +4718,8 @@ CW.словарь('cs', {
   "Просто свет": "Jen světlo",
   "Дух спрятан. Вернуть можно из карты миссий.": "Duch skryt. Vrátíš ho z mapy misí.",
   "Пропустить": "Přeskočit",
+  /* v=1204 · портфолио: лицо или аноним */
+  "Портфолио: лицо или аноним": "Portfolio: tvář, nebo anonym",
+  "А это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или останься анонимным: это твой выбор, уровень засчитается в обоих случаях.": "A tohle jsi ty jako člověk. Dej do profilu fotku nebo video, ať tě poznají, nebo zůstaň anonymní: je to tvá volba, úroveň se započítá v obou případech.",
+  "Остаться анонимным": "Zůstat anonymní",
 });

@@ -4709,8 +4709,6 @@ CW.словарь('hu', {
   "Это ты в цифровой вселенной. Выбери мужского или женского аватара и сразу одень его в бесплатные вещи. Не хочешь сейчас — пропусти.": "Ez vagy te a digitális univerzumban. Válassz férfi vagy női avatart, és rögtön öltöztesd ingyenes ruhákba. Most nem? Hagyd ki.",
   "Твой дух-куб": "A szellemkockád",
   "Твой аватар живёт внутри куба и летает по вселенной. Ползунками выбери цвет и прозрачность куба, а нажми на куб — откроется меню.": "Az avatarod egy kockában él, és az univerzumban repül. A csúszkákkal válaszd ki a kocka színét és átlátszóságát, a kockára koppintva megnyílik a menü.",
-  "Портфолио: покажи лицо": "Portfólió: mutasd az arcod",
-  "А это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали.": "Ez pedig te vagy emberként. Tegyél fotót vagy videót a profilodba, hogy felismerjenek.",
   "Одеть аватара": "Avatar öltöztetése",
   "Цвет и прозрачность": "Szín és átlátszóság",
   "Спрятать духа": "Szellem elrejtése",
@@ -4720,4 +4718,8 @@ CW.словарь('hu', {
   "Просто свет": "Csak fény",
   "Дух спрятан. Вернуть можно из карты миссий.": "Szellem elrejtve. A küldetéstérképről visszahozhatod.",
   "Пропустить": "Kihagyás",
+  /* v=1204 · портфолио: лицо или аноним */
+  "Портфолио: лицо или аноним": "Portfólió: arc vagy névtelenség",
+  "А это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или останься анонимным: это твой выбор, уровень засчитается в обоих случаях.": "Ez pedig te vagy emberként. Tegyél fotót vagy videót a profilodba, hogy felismerjenek, vagy maradj névtelen: a te döntésed, a szint mindkét esetben számít.",
+  "Остаться анонимным": "Maradj névtelen",
 });

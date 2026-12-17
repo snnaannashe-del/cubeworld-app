@@ -4709,8 +4709,6 @@ CW.словарь('ro', {
   "Это ты в цифровой вселенной. Выбери мужского или женского аватара и сразу одень его в бесплатные вещи. Не хочешь сейчас — пропусти.": "Acesta ești tu în universul digital. Alege un avatar masculin sau feminin și îmbracă-l imediat cu haine gratuite. Nu acum? Sari peste.",
   "Твой дух-куб": "Cubul tău spirit",
   "Твой аватар живёт внутри куба и летает по вселенной. Ползунками выбери цвет и прозрачность куба, а нажми на куб — откроется меню.": "Avatarul tău trăiește într-un cub și zboară prin univers. Cu glisoarele alege culoarea și transparența cubului; atinge cubul ca să deschizi meniul.",
-  "Портфолио: покажи лицо": "Portofoliu: arată-ți fața",
-  "А это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали.": "Iar acesta ești tu ca om. Pune o poză sau un video în profil ca să fii recunoscut.",
   "Одеть аватара": "Îmbracă avatarul",
   "Цвет и прозрачность": "Culoare și transparență",
   "Спрятать духа": "Ascunde spiritul",
@@ -4720,4 +4718,8 @@ CW.словарь('ro', {
   "Просто свет": "Doar lumină",
   "Дух спрятан. Вернуть можно из карты миссий.": "Spirit ascuns. Îl poți readuce din harta misiunilor.",
   "Пропустить": "Sari peste",
+  /* v=1204 · портфолио: лицо или аноним */
+  "Портфолио: лицо или аноним": "Portofoliu: chip sau anonim",
+  "А это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или останься анонимным: это твой выбор, уровень засчитается в обоих случаях.": "Iar acesta ești tu ca om. Pune o poză sau un video în profil ca să fii recunoscut, sau rămâi anonim: e alegerea ta, nivelul se socotește în ambele cazuri.",
+  "Остаться анонимным": "Rămâi anonim",
 });

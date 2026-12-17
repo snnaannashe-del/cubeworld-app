@@ -4709,8 +4709,6 @@ CW.словарь('tr', {
   "Это ты в цифровой вселенной. Выбери мужского или женского аватара и сразу одень его в бесплатные вещи. Не хочешь сейчас — пропусти.": "Bu, dijital evrendeki sensin. Erkek ya da kadın avatar seç ve hemen ücretsiz kıyafetlerle giydir. Şimdi değil mi? Atla.",
   "Твой дух-куб": "Ruh küpün",
   "Твой аватар живёт внутри куба и летает по вселенной. Ползунками выбери цвет и прозрачность куба, а нажми на куб — откроется меню.": "Avatarın bir küpün içinde yaşar ve evrende uçar. Kaydırıcılarla küpün rengini ve şeffaflığını seç; menüyü açmak için küpe dokun.",
-  "Портфолио: покажи лицо": "Portfolyo: yüzünü göster",
-  "А это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали.": "Bu da insan olarak sensin. Tanınmak için profiline fotoğraf veya video ekle.",
   "Одеть аватара": "Avatarı giydir",
   "Цвет и прозрачность": "Renk ve şeffaflık",
   "Спрятать духа": "Ruhu gizle",
@@ -4720,4 +4718,8 @@ CW.словарь('tr', {
   "Просто свет": "Sadece ışık",
   "Дух спрятан. Вернуть можно из карты миссий.": "Ruh gizlendi. Görev haritasından geri getirebilirsin.",
   "Пропустить": "Atla",
+  /* v=1204 · портфолио: лицо или аноним */
+  "Портфолио: лицо или аноним": "Portfolyo: yüz ya da anonim",
+  "А это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или останься анонимным: это твой выбор, уровень засчитается в обоих случаях.": "Bu da insan olarak sensin. Tanınmak için profiline fotoğraf veya video ekle ya da anonim kal: seçim senin, seviye her iki durumda da sayılır.",
+  "Остаться анонимным": "Anonim kal",
 });
