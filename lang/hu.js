@@ -4798,4 +4798,5 @@ CW.словарь('hu', {
   "На щёки": "Az arcra",
   "Питомец": "Háziállat",
   "Пока ты без ключа, вид хранится в этом браузере. Получишь ключ — он перейдёт в аккаунт.": "Amíg nincs kulcsod, a kinézeted ebben a böngészőben tárolódik. Ha kapsz kulcsot, átkerül a fiókodba.",
+  "Меню": "Menü",
 });

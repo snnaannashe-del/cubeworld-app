@@ -4798,4 +4798,5 @@ CW.словарь('cs', {
   "На щёки": "Na tváře",
   "Питомец": "Mazlíček",
   "Пока ты без ключа, вид хранится в этом браузере. Получишь ключ — он перейдёт в аккаунт.": "Dokud nemáš klíč, vzhled se ukládá v tomto prohlížeči. Jakmile klíč získáš, přejde na tvůj účet.",
+  "Меню": "Menu",
 });

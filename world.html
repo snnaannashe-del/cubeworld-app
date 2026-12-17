@@ -2225,7 +2225,9 @@ function перемерить() {
     if (!М.тянем) return;
     М.тянем = false; о.classList.remove('тянем');
     if (Math.abs(М.ушлиX) + Math.abs(М.ушлиY) < 8) {
-      var т = где(е); нащупать(т.x, т.y, 1.4);
+      var т = где(е);
+      if (менюАватара(т.x, т.y)) return;
+      нащупать(т.x, т.y, 1.4);
       /* Дотронулись до куба — короткий щелчок, даже когда игра не идёт:
          на телефоне это единственное подтверждение, что палец попал
          именно в куб, а не в пустое небо. */
@@ -2353,6 +2355,7 @@ function перемерить() {
     М.тянем = false;
     if (пШёл < 12) {
       var р = о.getBoundingClientRect();
+      if (менюАватара(пX - р.left, пY - р.top)) return;
       нащупать(пX - р.left, пY - р.top, 1.8);
       if (!играем()) войтиВКуб();
     }
@@ -2364,6 +2367,121 @@ function перемерить() {
     М.тянем = false;
   });
 })();
+
+/* ── МЕНЮ ВОКРУГ АВАТАРА ──
+   v=1226. Анна: «как его сделать, чтобы через него и в главное меню
+   зайти, как через кубы». Пока аватар летает в мире, кубы спрятаны, и
+   дверь в разделы пропала вместе с ними. Теперь дверь — сам аватар:
+   коснулся его, он машет рукой, экран темнеет, и вокруг него веером
+   встают разделы главного меню. Середина — сам аватар: нажал на него
+   — попал в тот раздел, где был до мира, ровно как при касании куба.
+   Касание мимо меню закрывает его.
+
+   Работает и в игре: играют с аватаром жестами и рукой, а короткое
+   касание пальцем по нему значит одно — «открой меню». Тянуть мир
+   по-прежнему можно: меню открывается только на короткое касание. */
+var РАЗДЕЛЫ_АВАТАРА = [
+  { имя: 'feed',    зн: 'дом',       подпись: 'Лента',        цвет: '#4a9eff' },
+  { имя: 'chats',   зн: 'переписка', подпись: 'Чаты',         цвет: '#22d3ee' },
+  { имя: 'groups',  зн: 'люди',      подпись: 'Группы',       цвет: '#a78bfa' },
+  { имя: 'signals', зн: 'цель',      подпись: 'Сигналы',      цвет: '#60a5fa' },
+  { имя: 'market',  зн: 'сумка',     подпись: 'Маркетплейс',  цвет: '#f87171' },
+  { имя: 'earn',    зн: 'монета',    подпись: 'Заработать',   цвет: '#fbbf24' },
+  { имя: 'wallet',  зн: 'кошелёк',   подпись: 'Кошелёк',      цвет: '#34d399' },
+  { окно: 'avatar', зн: 'человек',   подпись: 'Одеть аватара', цвет: '#e879f9' }
+];
+
+function стилиМенюАватара() {
+  if (document.getElementById('ав-меню-стили')) return;
+  var с = document.createElement('style');
+  с.id = 'ав-меню-стили';
+  с.textContent = [
+    '.ав-меню{position:fixed;inset:0;z-index:2147483000;background:rgba(3,4,16,0);transition:background .2s;}',
+    '.ав-меню.открыто{background:rgba(3,4,16,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);}',
+    '.ав-меню-центр{position:absolute;transform:translate(-50%,-50%) scale(.6);border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;opacity:0;transition:transform .26s cubic-bezier(.3,1.4,.5,1),opacity .2s;}',
+    '.ав-меню.открыто .ав-меню-центр{opacity:1;transform:translate(-50%,-50%) scale(1);}',
+    '.ав-меню-центр canvas{filter:drop-shadow(0 0 14px rgba(34,211,238,.55));}',
+    '.ав-меню-центр .подпись{font-size:11.5px;font-weight:800;padding:2px 10px;border-radius:999px;background:rgba(34,211,238,.18);border:1px solid rgba(34,211,238,.6);text-shadow:0 1px 4px #000;}',
+    '.ав-меню-пункт{position:absolute;transform:translate(-50%,-50%);border:0;background:none;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0;padding:0;transition:transform .26s cubic-bezier(.3,1.4,.5,1),opacity .2s;}',
+    '.ав-меню.открыто .ав-меню-пункт{opacity:1;transform:translate(calc(-50% + var(--х)),calc(-50% + var(--у)));}',
+    '.ав-меню-пункт .круг{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--цвет);background:rgba(12,14,36,.92);border:2px solid var(--цвет);box-shadow:0 0 18px -4px var(--цвет);}',
+    '.ав-меню-пункт:hover .круг,.ав-меню-пункт:focus-visible .круг{background:rgba(30,34,70,.95);}',
+    '.ав-меню-пункт .подпись{font-size:11.5px;font-weight:700;white-space:nowrap;text-shadow:0 1px 4px #000;max-width:112px;overflow:hidden;text-overflow:ellipsis;}'
+  ].join('\n');
+  document.head.appendChild(с);
+}
+
+function менюАватара(x, y) {
+  if (!CW.персонаж || !CW.персонаж.аватарПод || !CW.персонаж.аватарПод(x, y)) return false;
+  if (document.querySelector('.ав-меню')) return true;
+  стилиМенюАватара();
+  if (CW.вибро) CW.вибро(1, 'тихо');
+  if (CW.персонаж.реакция) CW.персонаж.реакция('гладить');
+
+  var р = $('обёртка').getBoundingClientRect();
+  var ш = window.innerWidth, в = window.innerHeight;
+  var R = Math.max(104, Math.min(140, Math.min(ш, в) * 0.3)), поле = R + 52;
+  var cx = Math.max(поле, Math.min(ш - поле, р.left + x));
+  var cy = Math.max(поле, Math.min(в - поле, р.top + y));
+
+  var слой = document.createElement('div');
+  слой.className = 'ав-меню';
+  var центр = document.createElement('button');
+  центр.type = 'button';
+  центр.className = 'ав-меню-центр';
+  центр.style.left = cx + 'px'; центр.style.top = cy + 'px';
+  центр.setAttribute('aria-label', Т('Меню'));
+  var снимок = CW.персонаж.снимокАватара && CW.персонаж.снимокАватара(Math.round(R * 0.95));
+  if (снимок) центр.appendChild(снимок);
+  var пц = document.createElement('span'); пц.className = 'подпись'; пц.textContent = Т('Меню');
+  центр.appendChild(пц);
+  центр.onclick = function (е) { е.stopPropagation(); закрыть(); войтиЧерезАватара(); };
+  слой.appendChild(центр);
+
+  РАЗДЕЛЫ_АВАТАРА.forEach(function (п, и) {
+    var угол = -Math.PI / 2 + и * 2 * Math.PI / РАЗДЕЛЫ_АВАТАРА.length;
+    var б = document.createElement('button');
+    б.type = 'button';
+    б.className = 'ав-меню-пункт';
+    б.setAttribute('data-раздел', п.имя || п.окно);
+    б.style.left = cx + 'px'; б.style.top = cy + 'px';
+    б.style.setProperty('--х', Math.round(Math.cos(угол) * R) + 'px');
+    б.style.setProperty('--у', Math.round(Math.sin(угол) * R) + 'px');
+    б.style.setProperty('--цвет', п.цвет);
+    б.style.transitionDelay = (и * 30) + 'ms';
+    б.innerHTML = '<span class="круг">' + CW.значок(п.зн, 22) + '</span><span class="подпись">'
+                + CW.безопасно(Т(п.подпись)) + '</span>';
+    б.onclick = function (е) {
+      е.stopPropagation();
+      закрыть();
+      if (п.окно) { CW.открыть(п.окно); return; }
+      CW.уйти(CW.раздел(п.имя));
+    };
+    слой.appendChild(б);
+  });
+
+  function закрыть() {
+    слой.classList.remove('открыто');
+    document.removeEventListener('keydown', наКлавишу);
+    setTimeout(function () { if (слой.parentNode) слой.parentNode.removeChild(слой); }, 220);
+  }
+  function наКлавишу(е) { if (е.key === 'Escape') закрыть(); }
+  /* Палец, поднятый с холста, рождает ещё и «click» — уже по слою. Слой
+     появляется на этом же касании, поэтому первую полсекунды его щелчок
+     не закрывает. */
+  var родился = Date.now();
+  слой.onclick = function () { if (Date.now() - родился > 450) закрыть(); };
+  document.addEventListener('keydown', наКлавишу);
+  document.body.appendChild(слой);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { слой.classList.add('открыто'); }); });
+  return true;
+}
+
+/* Середина меню — как касание куба: туда, где человек был до мира. */
+function войтиЧерезАватара() {
+  var куда = (CW.последнийРаздел && CW.последнийРаздел()) || 'feed';
+  CW.уйти(CW.раздел(куда));
+}
 
 function войтиВКуб() {
   if (!М.подНосом) return;

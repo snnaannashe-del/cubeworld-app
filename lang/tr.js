@@ -4798,4 +4798,5 @@ CW.словарь('tr', {
   "На щёки": "Yanaklara",
   "Питомец": "Evcil hayvan",
   "Пока ты без ключа, вид хранится в этом браузере. Получишь ключ — он перейдёт в аккаунт.": "Anahtarın olana kadar görünümün bu tarayıcıda saklanır. Anahtar alınca hesabına taşınır.",
+  "Меню": "Menü",
 });

@@ -4798,4 +4798,5 @@ CW.словарь('id', {
   "На щёки": "Di pipi",
   "Питомец": "Hewan peliharaan",
   "Пока ты без ключа, вид хранится в этом браузере. Получишь ключ — он перейдёт в аккаунт.": "Selama belum punya kunci, tampilanmu disimpan di browser ini. Begitu dapat kunci, tampilan pindah ke akunmu.",
+  "Меню": "Menu",
 });

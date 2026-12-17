@@ -4798,4 +4798,5 @@ CW.словарь('vi', {
   "На щёки": "Trên má",
   "Питомец": "Thú cưng",
   "Пока ты без ключа, вид хранится в этом браузере. Получишь ключ — он перейдёт в аккаунт.": "Khi chưa có khóa, ngoại hình được lưu trong trình duyệt này. Khi có khóa, nó sẽ chuyển sang tài khoản của bạn.",
+  "Меню": "Menu",
 });

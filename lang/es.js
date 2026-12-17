@@ -4801,4 +4801,5 @@ CW.словарь('es', {
   "На щёки": "En las mejillas",
   "Питомец": "Mascota",
   "Пока ты без ключа, вид хранится в этом браузере. Получишь ключ — он перейдёт в аккаунт.": "Mientras no tengas llave, tu aspecto se guarda en este navegador. Cuando consigas una llave, pasará a tu cuenta.",
+  "Меню": "Menú",
 });

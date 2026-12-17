@@ -4798,4 +4798,5 @@ CW.словарь('pl', {
   "На щёки": "Na policzki",
   "Питомец": "Zwierzak",
   "Пока ты без ключа, вид хранится в этом браузере. Получишь ключ — он перейдёт в аккаунт.": "Dopóki nie masz klucza, wygląd zapisuje się w tej przeglądarce. Gdy dostaniesz klucz, przejdzie na twoje konto.",
+  "Меню": "Menu",
 });
