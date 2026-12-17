@@ -1591,8 +1591,8 @@ CW.словарь('da', {
   'ждёт': 'venter',
   'онлайн': 'online',
   'XP растёт от того же, за что идут награды:': 'XP vokser af det samme, som belønningerne kommer af:',
-  '{закрытых} закрытых · {процент}% в плюс · при равной ставке {сумма} · худшая серия убытков {серия}': '{закрытых} lukkede · {процент}% i plus · ved lige indsats',
-  '{закрытых} закрытых · процент покажем после {всего} (осталось {надо})': '{закрытых} lukkede · procenten viser vi efter {всего}',
+  '{закрытых} закрытых · {процент}% в плюс · при равной ставке {сумма} · худшая серия убытков {серия}': '{закрытых} lukkede · {процент}% i plus · ved lige indsats {сумма} · værste taberække {серия}',
+  '{закрытых} закрытых · процент покажем после {всего} (осталось {надо})': '{закрытых} lukkede · procenten viser vi efter {всего} ({надо} tilbage)',
   '{н} чел.': '{н} pers.',
   'Без описания': 'Uden beskrivelse',
   'Больше не сообщаю о нём': 'Jeg siger ikke længere til om ham',
@@ -4799,4 +4799,6 @@ CW.словарь('da', {
   "Питомец": "Kæledyr",
   "Пока ты без ключа, вид хранится в этом браузере. Получишь ключ — он перейдёт в аккаунт.": "Indtil du får en nøgle, gemmes dit look i denne browser. Når du får en nøgle, flytter det til din konto.",
   "Меню": "Menu",
+  "на полке": "på hylden",
+  "Запись уйдёт в назначенное время, если CubeWorld открыт хотя бы в одной вкладке. Закрыт: уйдёт при первом открытии после срока. Отправки с выключенным устройством сервер пока не умеет.": "Opslaget går ud på det valgte tidspunkt, hvis CubeWorld er åbent i mindst én fane. Er det lukket, går det ud første gang du åbner det efter tidspunktet. Serveren kan endnu ikke sende, når enheden er slukket.",
 });

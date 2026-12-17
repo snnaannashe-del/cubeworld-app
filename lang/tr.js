@@ -1591,8 +1591,8 @@ CW.словарь('tr', {
   'ждёт': 'bekliyor',
   'онлайн': 'çevrimiçi',
   'XP растёт от того же, за что идут награды:': 'XP, ödüllerin geldiği şeylerden büyür:',
-  '{закрытых} закрытых · {процент}% в плюс · при равной ставке {сумма} · худшая серия убытков {серия}': '{закрытых} kapalı · {процент}% artıda · eşit tutarla',
-  '{закрытых} закрытых · процент покажем после {всего} (осталось {надо})': '{закрытых} kapalı · yüzdeyi {всего} sonra göstereceğiz',
+  '{закрытых} закрытых · {процент}% в плюс · при равной ставке {сумма} · худшая серия убытков {серия}': '{закрытых} kapalı · {процент}% artıda · eşit tutarla {сумма} · en kötü zarar serisi {серия}',
+  '{закрытых} закрытых · процент покажем после {всего} (осталось {надо})': '{закрытых} kapalı · yüzdeyi {всего} sonra göstereceğiz ({надо} kaldı)',
   '{н} чел.': '{н} kişi',
   'Без описания': 'Açıklamasız',
   'Больше не сообщаю о нём': 'Artık onun hakkında haber vermiyorum',
@@ -4799,4 +4799,6 @@ CW.словарь('tr', {
   "Питомец": "Evcil hayvan",
   "Пока ты без ключа, вид хранится в этом браузере. Получишь ключ — он перейдёт в аккаунт.": "Anahtarın olana kadar görünümün bu tarayıcıda saklanır. Anahtar alınca hesabına taşınır.",
   "Меню": "Menü",
+  "на полке": "rafta",
+  "Запись уйдёт в назначенное время, если CubeWorld открыт хотя бы в одной вкладке. Закрыт: уйдёт при первом открытии после срока. Отправки с выключенным устройством сервер пока не умеет.": "Gönderi, CubeWorld en az bir sekmede açıksa belirlenen saatte çıkar. Kapalıysa, o saatten sonraki ilk açılışta çıkar. Cihaz kapalıyken göndermeyi sunucu henüz bilmiyor.",
 });

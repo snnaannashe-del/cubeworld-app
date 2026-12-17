@@ -1591,8 +1591,8 @@ CW.словарь('ro', {
   'ждёт': 'așteaptă',
   'онлайн': 'online',
   'XP растёт от того же, за что идут награды:': 'XP crește din aceleași lucruri pentru care vin recompensele:',
-  '{закрытых} закрытых · {процент}% в плюс · при равной ставке {сумма} · худшая серия убытков {серия}': '{закрытых} închise · {процент}% pe plus · la mize egale',
-  '{закрытых} закрытых · процент покажем после {всего} (осталось {надо})': '{закрытых} închise · procentul îl arătăm după {всего}',
+  '{закрытых} закрытых · {процент}% в плюс · при равной ставке {сумма} · худшая серия убытков {серия}': '{закрытых} închise · {процент}% pe plus · la mize egale {сумма} · cea mai proastă serie de pierderi {серия}',
+  '{закрытых} закрытых · процент покажем после {всего} (осталось {надо})': '{закрытых} închise · procentul îl arătăm după {всего} (mai sunt {надо})',
   '{н} чел.': '{н} pers.',
   'Без описания': 'Fără descriere',
   'Больше не сообщаю о нём': 'Nu mai anunț despre el',
@@ -4799,4 +4799,6 @@ CW.словарь('ro', {
   "Питомец": "Animăluț",
   "Пока ты без ключа, вид хранится в этом браузере. Получишь ключ — он перейдёт в аккаунт.": "Până primești o cheie, aspectul se păstrează în acest browser. Când primești cheia, trece în contul tău.",
   "Меню": "Meniu",
+  "на полке": "pe raft",
+  "Запись уйдёт в назначенное время, если CubeWorld открыт хотя бы в одной вкладке. Закрыт: уйдёт при первом открытии после срока. Отправки с выключенным устройством сервер пока не умеет.": "Postarea pleacă la ora stabilită dacă CubeWorld e deschis în cel puțin o filă. Dacă e închis, pleacă la prima deschidere după acea oră. Serverul încă nu poate trimite cu dispozitivul oprit.",
 });
