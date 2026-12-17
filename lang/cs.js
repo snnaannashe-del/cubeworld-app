@@ -2178,6 +2178,7 @@ CW.словарь('cs', {
   'На сегодня по этой стороне осталось ${осталось}': 'Na dnešek na této straně zbývá ${осталось}',
   'Вывести можно только заработанное: доступно {сколько} CUBE. Наградные CUBE тратятся внутри площадки.': 'Vybrat lze jen vydělané: k dispozici {сколько} CUBE. Odměnové CUBE se utrácejí uvnitř platformy.',
   'Не хватает CUBE: нужно {нужно}, есть {есть}. Пополнить можно в кошельке.': 'Nedostatek CUBE: je potřeba {нужно}, máš {есть}. Dobít můžeš v peněžence.',
+  'Цена изменилась: теперь {цена} CUBE. Посмотри и купи заново.': 'Cena se změnila: teď je {цена} CUBE. Podívej se a kup znovu.',
   'Больше {предел} карточек одновременно держать нельзя': 'Víc než {предел} karet najednou mít nelze',
   'Больше {предел} товаров одновременно в продаже держать нельзя': 'Víc než {предел} zboží v prodeji najednou mít nelze',
   'Столько нет: осталось {сколько} шт': 'Tolik jich není: zbývá {сколько}',

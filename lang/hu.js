@@ -2178,6 +2178,7 @@ CW.словарь('hu', {
   'На сегодня по этой стороне осталось ${осталось}': 'Mára ezen az oldalon ${осталось} maradt',
   'Вывести можно только заработанное: доступно {сколько} CUBE. Наградные CUBE тратятся внутри площадки.': 'Csak a megkeresett összeg vehető ki: elérhető {сколько} CUBE. A jutalom-CUBE a platformon belül költhető el.',
   'Не хватает CUBE: нужно {нужно}, есть {есть}. Пополнить можно в кошельке.': 'Nincs elég CUBE: {нужно} kell, neked {есть} van. Feltölteni a tárcában tudsz.',
+  'Цена изменилась: теперь {цена} CUBE. Посмотри и купи заново.': 'Az ár megváltozott: most {цена} CUBE. Nézd meg, és vásárold meg újra.',
   'Больше {предел} карточек одновременно держать нельзя': 'Egyszerre {предел}-nál több kártyát nem lehet tartani',
   'Больше {предел} товаров одновременно в продаже держать нельзя': 'Egyszerre {предел}-nál több terméket nem lehet eladásban tartani',
   'Столько нет: осталось {сколько} шт': 'Ennyi nincs: {сколько} maradt',

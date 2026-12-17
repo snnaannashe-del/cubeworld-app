@@ -2178,6 +2178,7 @@ CW.словарь('fi', {
   'На сегодня по этой стороне осталось ${осталось}': 'Tälle päivälle tällä puolella on jäljellä ${осталось}',
   'Вывести можно только заработанное: доступно {сколько} CUBE. Наградные CUBE тратятся внутри площадки.': 'Nostaa voi vain ansaitun: käytettävissä {сколько} CUBE. Palkkio-CUBE käytetään alustan sisällä.',
   'Не хватает CUBE: нужно {нужно}, есть {есть}. Пополнить можно в кошельке.': 'CUBE ei riitä: tarvitaan {нужно}, sinulla on {есть}. Voit ladata lompakossa.',
+  'Цена изменилась: теперь {цена} CUBE. Посмотри и купи заново.': 'Hinta muuttui: nyt {цена} CUBE. Katso ja osta uudelleen.',
   'Больше {предел} карточек одновременно держать нельзя': 'Kerralla ei voi pitää enempää kuin {предел} korttia',
   'Больше {предел} товаров одновременно в продаже держать нельзя': 'Myynnissä ei voi pitää enempää kuin {предел} tuotetta kerralla',
   'Столько нет: осталось {сколько} шт': 'Niin monta ei ole: jäljellä {сколько}',

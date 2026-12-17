@@ -2178,6 +2178,7 @@ CW.словарь('ro', {
   'На сегодня по этой стороне осталось ${осталось}': 'Pentru azi pe partea asta au rămas ${осталось}',
   'Вывести можно только заработанное: доступно {сколько} CUBE. Наградные CUBE тратятся внутри площадки.': 'Se poate retrage doar ce ai câștigat: disponibil {сколько} CUBE. CUBE de recompensă se cheltuie în interiorul platformei.',
   'Не хватает CUBE: нужно {нужно}, есть {есть}. Пополнить можно в кошельке.': 'Nu ajung CUBE: sunt necesari {нужно}, ai {есть}. Poți alimenta din portofel.',
+  'Цена изменилась: теперь {цена} CUBE. Посмотри и купи заново.': 'Prețul s-a schimbat: acum este {цена} CUBE. Verifică și cumpără din nou.',
   'Больше {предел} карточек одновременно держать нельзя': 'Nu poți ține mai mult de {предел} fișe deodată',
   'Больше {предел} товаров одновременно в продаже держать нельзя': 'Nu poți ține mai mult de {предел} produse la vânzare deodată',
   'Столько нет: осталось {сколько} шт': 'Nu sunt atâtea: au mai rămas {сколько}',

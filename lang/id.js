@@ -2178,6 +2178,7 @@ CW.словарь('id', {
   'На сегодня по этой стороне осталось ${осталось}': 'Hari ini di sisi ini tersisa ${осталось}',
   'Вывести можно только заработанное: доступно {сколько} CUBE. Наградные CUBE тратятся внутри площадки.': 'Yang bisa ditarik hanya yang kamu hasilkan: tersedia {сколько} CUBE. CUBE hadiah dipakai di dalam platform.',
   'Не хватает CUBE: нужно {нужно}, есть {есть}. Пополнить можно в кошельке.': 'CUBE tidak cukup: perlu {нужно}, kamu punya {есть}. Bisa diisi di dompet.',
+  'Цена изменилась: теперь {цена} CUBE. Посмотри и купи заново.': 'Harga berubah: sekarang {цена} CUBE. Lihat lagi dan beli ulang.',
   'Больше {предел} карточек одновременно держать нельзя': 'Tidak bisa menyimpan lebih dari {предел} kartu sekaligus',
   'Больше {предел} товаров одновременно в продаже держать нельзя': 'Tidak bisa menjual lebih dari {предел} barang sekaligus',
   'Столько нет: осталось {сколько} шт': 'Tidak sebanyak itu: tersisa {сколько}',
