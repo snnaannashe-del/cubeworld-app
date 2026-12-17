@@ -1133,7 +1133,10 @@
          цвета кожи в «Мой аватар», фигурку в окне аватара, кружки уровней
          в карте миссий, ленту редактора историй. Пока поверх страницы
          открыто окно, дух прячется; закрыли окно — он снова на месте. */
-      'body:has(.ок-подложка.видно:not(.своя-страница)) .дх-летун{visibility:hidden;}',
+      /* v=1232 · Свёрнутое окно (кубик «Соцсетей», свёрнутый эфир) ничего
+         не закрывает: при нём дух летает. Анни: «включаю соцсети —
+         пропадает дух». */
+      'body:has(.ок-подложка.видно:not(.своя-страница):not(.свёрнут)) .дх-летун{visibility:hidden;}',
       '.дх-меню{position:fixed;inset:0;z-index:2147483000;background:rgba(3,4,16,0);transition:background .2s;}',
       '.дх-меню.открыто{background:rgba(3,4,16,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);}',
       '.дх-центр{position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;}',
