@@ -4422,4 +4422,17 @@ CW.словарь('ro', {
   "Я в виртуальном мире": "Eu în lumea virtuală",
   "Крути пальцем, приближай двумя": "Trage ca să rotești, apropie cu două degete",
   "Крути мышью, колёсико приближает": "Trage ca să rotești, rotița apropie",
+  /* v=1197 · цены работ авторов: бесплатно или за CUBE */
+  "6. Цена": "6. Preț",
+  "За CUBE": "Pe CUBE",
+  "Цена в CUBE, от 1": "Preț în CUBE, de la 1",
+  "Половина цены приходит тебе, половина остаётся площадке.": "Jumătate din preț ajunge la tine, jumătate rămâne platformei.",
+  "Вещь увидят все в разделе «От авторов».": "Toată lumea o va vedea la „De la creatori”.",
+  "Изменить цену": "Schimbă prețul",
+  "Купить за {н} CUBE": "Cumpără cu {н} CUBE",
+  "Вещь куплена и надета": "Obiect cumpărat și îmbrăcat",
+  "Цена сохранена": "Preț salvat",
+  "Цена — от 1 до 100 000 CUBE": "Preț: de la 1 la 100.000 CUBE",
+  "Сохранить цену": "Salvează prețul",
+  "Это платная работа. Купи её один раз — и она твоя навсегда.": "Aceasta e o lucrare cu plată. Cumpăr-o o dată și e a ta pentru totdeauna.",
 });

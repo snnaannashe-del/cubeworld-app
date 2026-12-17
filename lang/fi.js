@@ -4422,4 +4422,17 @@ CW.словарь('fi', {
   "Я в виртуальном мире": "Minä virtuaalimaailmassa",
   "Крути пальцем, приближай двумя": "Pyöritä sormella, zoomaa kahdella",
   "Крути мышью, колёсико приближает": "Pyöritä hiirellä, rulla zoomaa",
+  /* v=1197 · цены работ авторов: бесплатно или за CUBE */
+  "6. Цена": "6. Hinta",
+  "За CUBE": "CUBE-hintaan",
+  "Цена в CUBE, от 1": "Hinta CUBEina, vähintään 1",
+  "Половина цены приходит тебе, половина остаётся площадке.": "Puolet hinnasta tulee sinulle, puolet jää alustalle.",
+  "Вещь увидят все в разделе «От авторов».": "Kaikki näkevät sen kohdassa ”Tekijöiltä”.",
+  "Изменить цену": "Muuta hintaa",
+  "Купить за {н} CUBE": "Osta hintaan {н} CUBE",
+  "Вещь куплена и надета": "Esine ostettu ja puettu",
+  "Цена сохранена": "Hinta tallennettu",
+  "Цена — от 1 до 100 000 CUBE": "Hinta: 1–100 000 CUBE",
+  "Сохранить цену": "Tallenna hinta",
+  "Это платная работа. Купи её один раз — и она твоя навсегда.": "Tämä on maksullinen teos. Osta se kerran, niin se on sinun ikuisesti.",
 });

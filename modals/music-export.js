@@ -106,6 +106,10 @@ CW.модаль('music-export', function (данные) {
     });
     М.тело.appendChild(видРяд);
 
+    /* v=1197 · бесплатно или за CUBE — как во всём блоке авторов. */
+    var ЦЕНА = { цена: 0 };
+    М.тело.appendChild(CW.цены.выбор(ЦЕНА));
+
     var ряд = CW.кусок('вып-кнопки');
     function кн(зн, текст, класс, делать) {
       var б = document.createElement('button');
@@ -153,13 +157,15 @@ CW.модаль('music-export', function (данные) {
     function опубликовать() {
       var н = название();
       if (!н) return;
+      var цена = CW.цены.значение(ЦЕНА);
+      if (цена < 0) return;
       М.занят(true);
       залить().then(function (адрес) {
         return CW.спросить('/utracks', { способ: 'POST', сроком: 30000, тело: {
           title: н, descr: String(Ф.взять('описание') || '').trim(), kind: вид,
           audio_url: адрес, duration: Math.round(сведено.duration * 10) / 10, bpm: п.темп,
           color: вид === 'song' ? '#a78bfa' : '#f472b6',
-          project: С.дляСервера(п), remix_of: данные.основа || null
+          project: С.дляСервера(п), remix_of: данные.основа || null, price: цена
         } });
       }).then(function (о) {
         М.занят(false);

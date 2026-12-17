@@ -4422,4 +4422,17 @@ CW.словарь('tr', {
   "Я в виртуальном мире": "Sanal dünyada ben",
   "Крути пальцем, приближай двумя": "Döndürmek için sürükle, iki parmakla yakınlaştır",
   "Крути мышью, колёсико приближает": "Fareyle döndür, tekerlek yakınlaştırır",
+  /* v=1197 · цены работ авторов: бесплатно или за CUBE */
+  "6. Цена": "6. Fiyat",
+  "За CUBE": "CUBE karşılığı",
+  "Цена в CUBE, от 1": "CUBE cinsinden fiyat, en az 1",
+  "Половина цены приходит тебе, половина остаётся площадке.": "Fiyatın yarısı sana, yarısı platforma kalır.",
+  "Вещь увидят все в разделе «От авторов».": "Herkes onu «Üreticilerden» bölümünde görecek.",
+  "Изменить цену": "Fiyatı değiştir",
+  "Купить за {н} CUBE": "{н} CUBE’e satın al",
+  "Вещь куплена и надета": "Eşya satın alındı ve giyildi",
+  "Цена сохранена": "Fiyat kaydedildi",
+  "Цена — от 1 до 100 000 CUBE": "Fiyat: 1 ile 100.000 CUBE arası",
+  "Сохранить цену": "Fiyatı kaydet",
+  "Это платная работа. Купи её один раз — и она твоя навсегда.": "Bu ücretli bir eser. Bir kez satın al, sonsuza dek senin olsun.",
 });

@@ -4422,4 +4422,17 @@ CW.словарь('nb', {
   "Я в виртуальном мире": "Meg i den virtuelle verden",
   "Крути пальцем, приближай двумя": "Dra for å snu, zoom med to fingre",
   "Крути мышью, колёсико приближает": "Dra for å snu, hjulet zoomer",
+  /* v=1197 · цены работ авторов: бесплатно или за CUBE */
+  "6. Цена": "6. Pris",
+  "За CUBE": "For CUBE",
+  "Цена в CUBE, от 1": "Pris i CUBE, fra 1",
+  "Половина цены приходит тебе, половина остаётся площадке.": "Halvparten av prisen går til deg, halvparten blir hos plattformen.",
+  "Вещь увидят все в разделе «От авторов».": "Alle ser den under «Fra skapere».",
+  "Изменить цену": "Endre pris",
+  "Купить за {н} CUBE": "Kjøp for {н} CUBE",
+  "Вещь куплена и надета": "Kjøpt og tatt på",
+  "Цена сохранена": "Prisen er lagret",
+  "Цена — от 1 до 100 000 CUBE": "Pris: 1 til 100 000 CUBE",
+  "Сохранить цену": "Lagre pris",
+  "Это платная работа. Купи её один раз — и она твоя навсегда.": "Dette er et betalt verk. Kjøp det én gang, så er det ditt for alltid.",
 });

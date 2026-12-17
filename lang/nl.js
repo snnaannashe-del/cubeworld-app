@@ -4422,4 +4422,17 @@ CW.словарь('nl', {
   "Я в виртуальном мире": "Ik in de virtuele wereld",
   "Крути пальцем, приближай двумя": "Sleep om te draaien, knijp om te zoomen",
   "Крути мышью, колёсико приближает": "Sleep om te draaien, scrollwiel zoomt",
+  /* v=1197 · цены работ авторов: бесплатно или за CUBE */
+  "6. Цена": "6. Prijs",
+  "За CUBE": "Voor CUBE",
+  "Цена в CUBE, от 1": "Prijs in CUBE, vanaf 1",
+  "Половина цены приходит тебе, половина остаётся площадке.": "De helft van de prijs gaat naar jou, de helft blijft bij het platform.",
+  "Вещь увидят все в разделе «От авторов».": "Iedereen ziet het onder ‘Van makers’.",
+  "Изменить цену": "Prijs wijzigen",
+  "Купить за {н} CUBE": "Kopen voor {н} CUBE",
+  "Вещь куплена и надета": "Gekocht en aangetrokken",
+  "Цена сохранена": "Prijs opgeslagen",
+  "Цена — от 1 до 100 000 CUBE": "Prijs: 1 tot 100.000 CUBE",
+  "Сохранить цену": "Prijs opslaan",
+  "Это платная работа. Купи её один раз — и она твоя навсегда.": "Dit is betaald werk. Koop het één keer en het is voor altijd van jou.",
 });

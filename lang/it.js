@@ -4422,4 +4422,17 @@ CW.словарь('it', {
   "Я в виртуальном мире": "Io nel mondo virtuale",
   "Крути пальцем, приближай двумя": "Trascina per ruotare, pizzica per zoomare",
   "Крути мышью, колёсико приближает": "Trascina per ruotare, la rotella zooma",
+  /* v=1197 · цены работ авторов: бесплатно или за CUBE */
+  "6. Цена": "6. Prezzo",
+  "За CUBE": "A CUBE",
+  "Цена в CUBE, от 1": "Prezzo in CUBE, da 1",
+  "Половина цены приходит тебе, половина остаётся площадке.": "Metà del prezzo va a te, metà resta alla piattaforma.",
+  "Вещь увидят все в разделе «От авторов».": "Tutti lo vedranno in «Dai creator».",
+  "Изменить цену": "Cambia prezzo",
+  "Купить за {н} CUBE": "Compra per {н} CUBE",
+  "Вещь куплена и надета": "Oggetto comprato e indossato",
+  "Цена сохранена": "Prezzo salvato",
+  "Цена — от 1 до 100 000 CUBE": "Prezzo: da 1 a 100.000 CUBE",
+  "Сохранить цену": "Salva prezzo",
+  "Это платная работа. Купи её один раз — и она твоя навсегда.": "Questa è un’opera a pagamento. Comprala una volta ed è tua per sempre.",
 });

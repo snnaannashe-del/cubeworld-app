@@ -45,9 +45,19 @@ CW.модаль('ugame', function (данные) {
 
   CW.нужен('shared/песочница-игр.js').then(function () {
     return CW.спросить('/ugames/' + ид);
-  }).then(function (г) {
+  }).then(function открытьИгру(г) {
     игра = г || игра;
     М.имя(игра.title || '', '');
+    /* v=1197 · платная игра: пока не куплена, сервер не отдаёт код —
+       вместо игры панель «Купить за N CUBE». */
+    if (игра.locked) {
+      поле.innerHTML = '';
+      CW.цены.панель(поле, игра, '/ugames/' + ид, function () {
+        поле.innerHTML = '';
+        CW.спросить('/ugames/' + ид).then(открытьИгру).catch(function () {});
+      });
+      return;
+    }
     пустить();
     CW.спросить('/ugames/' + ид + '/play', { способ: 'POST', тихо: true }).catch(function () {});
     рисоватьНиз();
