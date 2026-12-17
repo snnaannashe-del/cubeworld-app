@@ -993,9 +993,18 @@
     try { с = JSON.parse(окно.localStorage.getItem(КЛЮЧ) || 'null'); } catch (е) { с = null; }
     return почистить(с || поУмолчанию('m'));
   }
+  /* v=1212 · Анна: «меняю аватар — и сразу не меняется». Дух во
+     вселенной снимал фигурку один раз, когда появлялся, и про новый вид
+     не знал. Теперь каждое сохранение кричит «cw:аватар» на этой
+     странице, а другие вкладки и окна-рамки узнают сами, по событию
+     storage на ключе cw_аватар. Слушают дух и персонаж в «Танцах». */
+  function сменился() {
+    try { окно.dispatchEvent(new CustomEvent('cw:аватар')); } catch (е) {}
+  }
   function запомнить(вид) {
     var ч = почистить(вид);
     try { окно.localStorage.setItem(КЛЮЧ, JSON.stringify(ч)); } catch (е) {}
+    сменился();
     clearTimeout(часы);
     часы = setTimeout(function () {
       if (!CW.спросить) return;
@@ -1018,6 +1027,7 @@
         if (!с) return мой();
         var вид = почистить(typeof с === 'string' ? JSON.parse(с) : с);
         try { окно.localStorage.setItem(КЛЮЧ, JSON.stringify(вид)); } catch (е) {}
+        сменился();
         return вид;
       })
       .catch(function () { return мой(); });

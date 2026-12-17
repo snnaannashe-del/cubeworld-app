@@ -677,10 +677,44 @@
   function одетьВнутри(внутри, д) {
     внутри.style.backgroundImage = '';
     внутри.classList.remove('свет', 'снимок');
+    внутри._дух = д;
+    var раз = внутри._раз = (внутри._раз || 0) + 1;
     if (д.вид === 'куб') { внутри.classList.add('свет'); return; }
+    слушатьАватар();
     снимокАватара().then(function (url) {
+      /* Пока снимали, вид мог смениться ещё раз: старый снимок не ставим. */
+      if (раз !== внутри._раз) return;
       if (!url) { внутри.classList.add('свет'); return; }
       внутри.style.backgroundImage = 'url("' + url + '")';
+      внутри.classList.add('снимок');
+    });
+  }
+
+  /* v=1212 · Переоделся — все духи на странице снимаются заново. Не на
+     каждый щелчок в шкафу, а через полсекунды тишины: снимок — это
+     целая видеокарта на миг. Старый холст при этом не гасим: он висит,
+     пока не готов новый, чтобы дух не мигал пустым. */
+  var слушаем = false, переснять = null;
+  function слушатьАватар() {
+    if (слушаем) return;
+    слушаем = true;
+    function освежить() {
+      clearTimeout(переснять);
+      переснять = setTimeout(function () {
+        [].slice.call(document.querySelectorAll('.дх-внутри')).forEach(function (в) {
+          if (в._дух && в._дух.вид !== 'куб' && в.isConnected) переодеть(в);
+        });
+      }, 500);
+    }
+    окно.addEventListener('cw:аватар', освежить);
+    окно.addEventListener('storage', function (е) { if (е.key === 'cw_аватар') освежить(); });
+  }
+  function переодеть(внутри) {
+    var раз = внутри._раз = (внутри._раз || 0) + 1;
+    снимокАватара().then(function (url) {
+      if (раз !== внутри._раз || !url) return;
+      внутри.style.backgroundImage = 'url("' + url + '")';
+      внутри.classList.remove('свет');
       внутри.classList.add('снимок');
     });
   }
