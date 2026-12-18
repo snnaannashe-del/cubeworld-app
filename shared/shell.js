@@ -105,6 +105,12 @@
     } catch (е) { return null; }
   }
 
+  /* v=1262 · ?плюс=1 в адресе: карта миссий просит показать «+». */
+  CW.зовутКПлюсу = function () {
+    try { return new окно.URLSearchParams(окно.location.search).get('плюс') === '1'; }
+    catch (е) { return false; }
+  };
+
   CW.какойКуб = function () {
     var из = null;
     try { из = new окно.URLSearchParams(окно.location.search).get('id'); } catch (е) {}
@@ -1003,7 +1009,10 @@
         б.setAttribute('aria-label', Т('Добавить'));
         /* Та же кнопка, что и в ленте: в ней переключатель SHORT/POST,
            и это единственное «добавить», которое нужно чаще всего. */
-        б.onclick = function () { CW.открыть('create-post'); };
+        б.onclick = function () { б.classList.remove('указка'); CW.открыть('create-post'); };
+        /* v=1262 · Карта миссий привела сюда за постом (?плюс=1):
+           подсвечиваем плюс, чтобы было видно, куда жать. */
+        if (CW.зовутКПлюсу()) б.classList.add('указка');
         низ.appendChild(б);
         return;
       }
