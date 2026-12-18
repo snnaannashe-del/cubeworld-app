@@ -764,8 +764,8 @@ CW.словарь('hu', {
     "Fele-fele: fele az alkotóé, fele a platformé. A művekhez adott borravaló és ajándék ugyanígy oszlik.",
   "Что такое карта миссий?":
     "Mi a küldetéstérkép?",
-  "Пошаговое знакомство с CubeWorld, как прохождение игры: 106 уровней-планет в 21 зоне, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
-    "A CubeWorld lépésről lépésre bemutatása, mint egy játék végigjátszása: 106 bolygószint 21 zónában, a kulcstól „A CubeWorld Elméje és Szelleme” rangig. Minden szinten van magyarázat és „Kezdés” gomb, amely egyenesen oda visz.",
+  "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
+    "A CubeWorld lépésről lépésre bemutatása, mint egy játék végigjátszása: 125 bolygószint 25 zónában, a kulcstól „A CubeWorld Elméje és Szelleme” rangig. Minden szinten van magyarázat és „Kezdés” gomb, amely egyenesen oda visz.",
   "Где открыть карту миссий?":
     "Hol nyitom meg a küldetéstérképet?",
   "Ракета на титульной странице, ракета в мире между глобусом и «Играми», шапка разделов, меню духа или голосом «миссии». После ключа карта открывается сама.":
@@ -780,8 +780,8 @@ CW.словарь('hu', {
     "Igen, „Átugrom, ismerem”. Az út megy tovább, de tapasztalat és arany nélkül. Ha később megcsinálod, a szint számít.",
   "Какие есть звания?":
     "Milyen rangok vannak?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 106 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "Szikra 0 szinttől, Vendég 5-től, Szellem 15-től, Lakó 30-tól, Mester 45-től, Alkotó 60-tól, Csillag 75-től, Legenda 90-től. Mind a 106 szintért „A CubeWorld Elméje és Szelleme” rang jár. Minden szint 40 XP-t ad.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
+    "Szikra 0 szinttől, Vendég 5-től, Szellem 15-től, Lakó 30-tól, Mester 45-től, Alkotó 60-tól, Csillag 75-től, Legenda 90-től. Mind a 125 szintért „A CubeWorld Elméje és Szelleme” rang jár. Minden szint 40 XP-t ad.",
   "Что значит «Портфолио: лицо или аноним»?":
     "Mit jelent a „Portfólió: arc vagy névtelenség”?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":

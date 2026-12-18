@@ -764,8 +764,8 @@ CW.словарь('pt', {
     "Metade-metade: metade para o autor, metade para a plataforma. Gorjetas e presentes para obras dividem-se igual.",
   "Что такое карта миссий?":
     "O que é o mapa de missões?",
-  "Пошаговое знакомство с CubeWorld, как прохождение игры: 106 уровней-планет в 21 зоне, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
-    "Uma introdução ao CubeWorld passo a passo, como avançar num jogo: 106 níveis-planeta em 21 zonas, da chave até à patente «Mente e Espírito do CubeWorld». Cada nível tem uma explicação e um botão «Começar» que te leva lá.",
+  "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
+    "Uma introdução ao CubeWorld passo a passo, como avançar num jogo: 125 níveis-planeta em 25 zonas, da chave até à patente «Mente e Espírito do CubeWorld». Cada nível tem uma explicação e um botão «Começar» que te leva lá.",
   "Где открыть карту миссий?":
     "Onde abro o mapa de missões?",
   "Ракета на титульной странице, ракета в мире между глобусом и «Играми», шапка разделов, меню духа или голосом «миссии». После ключа карта открывается сама.":
@@ -780,8 +780,8 @@ CW.словарь('pt', {
     "Sim, «Saltar, já sei». O caminho continua, mas sem experiência nem ouro. Se fizeres a ação depois, o nível conta.",
   "Какие есть звания?":
     "Que patentes existem?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 106 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "Faísca a partir de 0 níveis, Convidado a partir de 5, Espírito de 15, Habitante de 30, Mestre de 45, Criador de 60, Estrela de 75, Lenda de 90. Os 106 níveis dão a patente «Mente e Espírito do CubeWorld». Cada nível dá 40 XP.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
+    "Faísca a partir de 0 níveis, Convidado a partir de 5, Espírito de 15, Habitante de 30, Mestre de 45, Criador de 60, Estrela de 75, Lenda de 90. Os 125 níveis dão a patente «Mente e Espírito do CubeWorld». Cada nível dá 40 XP.",
   "Что значит «Портфолио: лицо или аноним»?":
     "O que quer dizer «Portfólio: rosto ou anônimo»?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":

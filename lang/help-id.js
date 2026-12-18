@@ -764,8 +764,8 @@ CW.словарь('id', {
     "Separuh-separuh: separuh untuk kreator, separuh untuk platform. Tip dan hadiah untuk karya dibagi sama.",
   "Что такое карта миссий?":
     "Apa itu peta misi?",
-  "Пошаговое знакомство с CubeWorld, как прохождение игры: 106 уровней-планет в 21 зоне, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
-    "Perkenalan CubeWorld langkah demi langkah, seperti menamatkan game: 106 level-planet di 21 zona, dari kunci sampai pangkat “Pikiran dan Jiwa CubeWorld”. Setiap level punya penjelasan dan tombol “Mulai” yang langsung membawamu ke sana.",
+  "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
+    "Perkenalan CubeWorld langkah demi langkah, seperti menamatkan game: 125 level-planet di 25 zona, dari kunci sampai pangkat “Pikiran dan Jiwa CubeWorld”. Setiap level punya penjelasan dan tombol “Mulai” yang langsung membawamu ke sana.",
   "Где открыть карту миссий?":
     "Di mana membuka peta misi?",
   "Ракета на титульной странице, ракета в мире между глобусом и «Играми», шапка разделов, меню духа или голосом «миссии». После ключа карта открывается сама.":
@@ -780,8 +780,8 @@ CW.словарь('id', {
     "Bisa, “Lewati, sudah tahu”. Jalur berlanjut, tetapi tanpa pengalaman dan emas. Lakukan nanti, dan level dihitung.",
   "Какие есть звания?":
     "Pangkat apa saja yang ada?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 106 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "Percikan dari 0 level, Tamu dari 5, Roh dari 15, Warga dari 30, Ahli dari 45, Kreator dari 60, Bintang dari 75, Legenda dari 90. Semua 106 level memberi pangkat “Pikiran dan Jiwa CubeWorld”. Setiap level memberi 40 XP.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
+    "Percikan dari 0 level, Tamu dari 5, Roh dari 15, Warga dari 30, Ahli dari 45, Kreator dari 60, Bintang dari 75, Legenda dari 90. Semua 125 level memberi pangkat “Pikiran dan Jiwa CubeWorld”. Setiap level memberi 40 XP.",
   "Что значит «Портфолио: лицо или аноним»?":
     "Apa arti “Portofolio: wajah atau anonim”?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":

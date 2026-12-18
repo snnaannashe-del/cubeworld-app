@@ -764,8 +764,8 @@ CW.словарь('cs', {
     "Napůl: polovina autorovi, polovina platformě. Stejně se dělí spropitné a dárky k dílům.",
   "Что такое карта миссий?":
     "Co je mapa misí?",
-  "Пошаговое знакомство с CubeWorld, как прохождение игры: 106 уровней-планет в 21 зоне, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
-    "Postupné seznámení s CubeWorld, jako procházení hry: 106 úrovní-planet ve 21 zónách, od klíče k hodnosti „Mysl a Duch CubeWorld“. Každá úroveň má vysvětlení a tlačítko „Začít“, které tě tam vezme.",
+  "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
+    "Postupné seznámení s CubeWorld, jako procházení hry: 125 úrovní-planet ve 25 zónách, od klíče k hodnosti „Mysl a Duch CubeWorld“. Každá úroveň má vysvětlení a tlačítko „Začít“, které tě tam vezme.",
   "Где открыть карту миссий?":
     "Kde otevřít mapu misí?",
   "Ракета на титульной странице, ракета в мире между глобусом и «Играми», шапка разделов, меню духа или голосом «миссии». После ключа карта открывается сама.":
@@ -780,8 +780,8 @@ CW.словарь('cs', {
     "Ano, „Přeskočit, znám to“. Cesta půjde dál, ale bez zkušeností a zlata. Uděláš to později, a úroveň se započítá.",
   "Какие есть звания?":
     "Jaké jsou hodnosti?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 106 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "Jiskra od 0 úrovní, Host od 5, Duch od 15, Obyvatel od 30, Mistr od 45, Tvůrce od 60, Hvězda od 75, Legenda od 90. Za všech 106 úrovní hodnost „Mysl a Duch CubeWorld“. Každá úroveň dává 40 XP.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
+    "Jiskra od 0 úrovní, Host od 5, Duch od 15, Obyvatel od 30, Mistr od 45, Tvůrce od 60, Hvězda od 75, Legenda od 90. Za všech 125 úrovní hodnost „Mysl a Duch CubeWorld“. Každá úroveň dává 40 XP.",
   "Что значит «Портфолио: лицо или аноним»?":
     "Co znamená „Portfolio: tvář, nebo anonym“?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":

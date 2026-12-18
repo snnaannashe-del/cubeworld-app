@@ -764,8 +764,8 @@ CW.словарь('tr', {
     "Yarı yarıya: yarısı yazara, yarısı platforma. Eserlere bahşiş ve hediyeler de aynı şekilde bölünür.",
   "Что такое карта миссий?":
     "Görev haritası nedir?",
-  "Пошаговое знакомство с CubeWorld, как прохождение игры: 106 уровней-планет в 21 зоне, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
-    "CubeWorld'ü adım adım tanıtma, bir oyunu bitirmek gibi: 21 bölgede 106 gezegen seviye, anahtardan “CubeWorld’ün Aklı ve Ruhu” rütbesine kadar. Her seviyede bir açıklama ve seni doğrudan oraya götüren “Başla” düğmesi var.",
+  "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
+    "CubeWorld'ü adım adım tanıtma, bir oyunu bitirmek gibi: 25 bölgede 125 gezegen seviye, anahtardan “CubeWorld’ün Aklı ve Ruhu” rütbesine kadar. Her seviyede bir açıklama ve seni doğrudan oraya götüren “Başla” düğmesi var.",
   "Где открыть карту миссий?":
     "Görev haritasını nereden açarım?",
   "Ракета на титульной странице, ракета в мире между глобусом и «Играми», шапка разделов, меню духа или голосом «миссии». После ключа карта открывается сама.":
@@ -780,8 +780,8 @@ CW.словарь('tr', {
     "Evet, “Atla, biliyorum”. Yol devam eder ama deneyim ve altın olmadan. İşi sonra yaparsan seviye sayılır.",
   "Какие есть звания?":
     "Hangi rütbeler var?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 106 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "0 seviyeden Kıvılcım, 5'ten Misafir, 15'ten Ruh, 30'dan Sakin, 45'ten Usta, 60'tan Yaratıcı, 75'ten Yıldız, 90'dan Efsane. 106 seviyenin hepsi “CubeWorld’ün Aklı ve Ruhu” rütbesini verir. Her seviye 40 XP verir.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
+    "0 seviyeden Kıvılcım, 5'ten Misafir, 15'ten Ruh, 30'dan Sakin, 45'ten Usta, 60'tan Yaratıcı, 75'ten Yıldız, 90'dan Efsane. 125 seviyenin hepsi “CubeWorld’ün Aklı ve Ruhu” rütbesini verir. Her seviye 40 XP verir.",
   "Что значит «Портфолио: лицо или аноним»?":
     "“Portfolyo: yüz ya da anonim” ne demek?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":

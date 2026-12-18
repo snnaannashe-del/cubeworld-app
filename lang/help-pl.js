@@ -764,8 +764,8 @@ CW.словарь('pl', {
     "Po połowie: połowa dla autora, połowa dla platformy. Tak samo dzielą się napiwki i prezenty do prac.",
   "Что такое карта миссий?":
     "Co to jest mapa misji?",
-  "Пошаговое знакомство с CubeWorld, как прохождение игры: 106 уровней-планет в 21 зоне, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
-    "Krok po kroku wprowadzenie do CubeWorld, jak przechodzenie gry: 106 poziomów-planet w 21 strefach, od klucza do rangi „Umysł i Duch CubeWorld”. Każdy poziom ma wyjaśnienie i przycisk „Zacznij”, który prowadzi prosto tam.",
+  "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
+    "Krok po kroku wprowadzenie do CubeWorld, jak przechodzenie gry: 125 poziomów-planet w 25 strefach, od klucza do rangi „Umysł i Duch CubeWorld”. Każdy poziom ma wyjaśnienie i przycisk „Zacznij”, który prowadzi prosto tam.",
   "Где открыть карту миссий?":
     "Gdzie otworzyć mapę misji?",
   "Ракета на титульной странице, ракета в мире между глобусом и «Играми», шапка разделов, меню духа или голосом «миссии». После ключа карта открывается сама.":
@@ -780,8 +780,8 @@ CW.словарь('pl', {
     "Tak, „Pomiń, znam to”. Ścieżka pójdzie dalej, ale bez doświadczenia i złota. Zrobisz to później, i poziom się zaliczy.",
   "Какие есть звания?":
     "Jakie są rangi?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 106 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "Iskra od 0 poziomów, Gość od 5, Duch od 15, Mieszkaniec od 30, Mistrz od 45, Twórca od 60, Gwiazda od 75, Legenda od 90. Za wszystkie 106 poziomów ranga „Umysł i Duch CubeWorld”. Każdy poziom daje 40 XP.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
+    "Iskra od 0 poziomów, Gość od 5, Duch od 15, Mieszkaniec od 30, Mistrz od 45, Twórca od 60, Gwiazda od 75, Legenda od 90. Za wszystkie 125 poziomów ranga „Umysł i Duch CubeWorld”. Każdy poziom daje 40 XP.",
   "Что значит «Портфолио: лицо или аноним»?":
     "Co znaczy „Portfolio: twarz albo anonim”?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":
