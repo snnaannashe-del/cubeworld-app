@@ -156,9 +156,22 @@ CW.модаль('create-story', function (данные) {
     var я = CW.ясныйЯ && CW.ясныйЯ();
     if (я && CW.лицоЧеловека) CW.лицоЧеловека(кнВсем.querySelector('.рс-лицо'), я.id, я.avatar_ver);
   } catch (е) {}
-  кнВсем.onclick = function () { выложить('all'); };
-  кнДальше.onclick = function () { выложить('all'); };
+  /* v=1258 · Анни: «это окно не реагирует ни на что». Пока кадра нет,
+     нижний ряд был выключен целиком (pointer-events:none), и нажатие
+     на него не давало вообще ничего. Теперь без кадра «Ваша история» и
+     стрелка сразу открывают выбор снимка, «Близкие друзья» и «⋯» —
+     список близких (уровень карты «Близкие друзья» проходится и без
+     истории). */
+  function безКадра() {
+    if (файл) return false;
+    CW.сказать(Т('Сперва выбери снимок или ролик'));
+    поле.click();
+    return true;
+  }
+  кнВсем.onclick = function () { if (!безКадра()) выложить('all'); };
+  кнДальше.onclick = function () { if (!безКадра()) выложить('all'); };
   кнБлизким.onclick = function () {
+    if (!файл) { близкие(); return; }
     CW.спросить('/close-friends', { тихо: true }).then(function (о) {
       if (о && о.items && о.items.length) выложить('close');
       else близкие(function (есть) { if (есть) выложить('close'); });
@@ -170,6 +183,8 @@ CW.модаль('create-story', function (данные) {
   размер();
   window.addEventListener('resize', размер);
   if (данные.файл) принять(данные.файл); else готовность();
+  /* v=1258 · с карты миссий, уровень «Близкие друзья»: сразу список. */
+  if (данные.близкие) близкие();
 
   /* ── МЕРКА КАДРА ───────────────────────────────────────────────── */
   function размер() {
@@ -983,6 +998,10 @@ CW.модаль('create-story', function (данные) {
       '.рс-смайл{line-height:1}',
       '.рс-картинка img{width:100%;display:block;pointer-events:none}',
       '.рс-отметка{background:rgba(255,255,255,.95);color:#7c3aed;font-weight:700;padding:.3em .5em;border-radius:.35em;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}',
+      /* v=1258 · Пустой кадр лежал поверх крестика (z-index 6 против 5) и
+         глотал нажатие на него: окно без снимка нельзя было закрыть. Сам
+         пустой слой нажатий не ловит, ловят только его кнопки. */
+      '.рс-пусто{pointer-events:none}.рс-пусто>*{pointer-events:auto}',
       '.рс-пусто{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;z-index:6}',
       '.рс-большая{display:flex;align-items:center;gap:10px;width:min(280px,90%);justify-content:center;padding:14px;border-radius:14px;border:1px solid #2a3042;background:#1d2130;color:#e9edf6;font-size:15px;cursor:pointer}',
       '.рс-намёк{color:#8b93a7;font-size:13px;text-align:center}',
@@ -1004,7 +1023,7 @@ CW.модаль('create-story', function (данные) {
       '.рс-урна.видно{opacity:1}',
       '.рс-урна.над{transform:translateX(-50%) scale(1.15);background:#ef4444;border-color:#ef4444}',
       '.рс-низ{flex:0 0 auto;width:100%;max-width:520px;display:flex;align-items:center;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));box-sizing:border-box}',
-      '.рс-низ.нельзя{opacity:.4;pointer-events:none}',
+      '.рс-низ.нельзя .рс-кому:first-child,.рс-низ.нельзя .рс-дальше{opacity:.45}',
       '.рс-кому{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:0;background:#1d2130;color:#e9edf6;font-size:13px;cursor:pointer;white-space:nowrap;overflow:hidden}',
       '.рс-кому span:last-child{overflow:hidden;text-overflow:ellipsis}',
       '.рс-лицо{width:26px;height:26px;flex:0 0 26px;border-radius:50%;overflow:hidden;background:#2a3042;display:inline-flex}',
