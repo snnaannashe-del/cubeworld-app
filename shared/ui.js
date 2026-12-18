@@ -3074,4 +3074,93 @@
   if (документ.body) следить();
   else документ.addEventListener('DOMContentLoaded', следить);
 
+  /* ═══ КАРТА МИССИЙ: «ЗАГЛЯНУЛ» ЗАСЧИТЫВАЕТСЯ, ГДЕ БЫ ТЫ НИ ЗАШЁЛ ═══
+     v=1256 · Анни: «Язык приложения тоже не фиксирует прохождение после
+     смены», до этого — «Своё оформление». Уровни-знакомства (вид 'v')
+     засчитывались только по кнопке «Начать» на карте. Человек же
+     открывает раздел сам — из меню, из мира, голосом — и уровень стоял
+     незасчитанным.
+
+     Теперь отметка ставится там, где человек на самом деле побывал:
+     страница или окно открылись, модалка показалась, язык сменился.
+     CW.миссияСама(ключ) дописывает ключ в личную настройку «миссии_был»
+     (её же пишет карта) — сервер прочтёт её и засчитает уровень.
+
+     Без ключа входа — молчим: гостю на титулке засчитывать нечего.
+     Уже отмеченное помним в браузере и второй раз на сервер не ходим. */
+  var МИССИИ_ПАМЯТЬ = 'cw_миссии_сам';
+  var миссииОчередь = Promise.resolve();
+  function миссииОтмечено() {
+    try { return (окно.localStorage.getItem(МИССИИ_ПАМЯТЬ) || '').split(',').filter(Boolean); }
+    catch (е) { return []; }
+  }
+  /* Страница может уйти раньше, чем ответил сервер (смена языка
+     перезагружает её сразу). Поэтому ключ сначала ложится в «ждёт»,
+     а снимается оттуда только после ответа; следующая страница
+     дошлёт то, что не успела прежняя. */
+  var МИССИИ_ЖДЁТ = 'cw_миссии_ждёт';
+  function миссииЖдёт(ключ, убрать) {
+    var с = [];
+    try { с = (окно.localStorage.getItem(МИССИИ_ЖДЁТ) || '').split(',').filter(Boolean); } catch (е) {}
+    if (ключ) {
+      с = с.filter(function (х) { return х !== ключ; });
+      if (!убрать) с.push(ключ);
+      try { окно.localStorage.setItem(МИССИИ_ЖДЁТ, с.join(',')); } catch (е) {}
+    }
+    return с;
+  }
+  CW.миссияСама = function (ключ) {
+    if (!ключ || !CW.спросить || !CW.токен || !CW.токен()) return Promise.resolve();
+    var кто = String(CW.токен()).slice(-12);
+    var метка = кто + ':' + ключ;
+    if (миссииОтмечено().indexOf(метка) >= 0) return Promise.resolve();
+    миссииЖдёт(ключ);
+    миссииОчередь = миссииОчередь.then(function () {
+      return CW.спросить('/me/prefs?keys=миссии_был', { тихо: true }).then(function (д) {
+        var сырое = д && (д['миссии_был'] || (д.prefs && д.prefs['миссии_был']));
+        if (сырое && typeof сырое === 'object' && сырое.v !== undefined) сырое = сырое.v;
+        var был = String(сырое || '').split(',').filter(Boolean);
+        if (был.indexOf(ключ) < 0) {
+          был.push(ключ);
+          return CW.спросить('/me/prefs', { способ: 'POST', тихо: true,
+            тело: { prefs: { 'миссии_был': { v: был.join(','), t: Date.now() } } } });
+        }
+      }).then(function () {
+        миссииЖдёт(ключ, true);
+        var м = миссииОтмечено(); м.push(метка);
+        try { окно.localStorage.setItem(МИССИИ_ПАМЯТЬ, м.slice(-400).join(',')); } catch (е) {}
+      }).catch(function () { /* нет связи — отметим в следующий раз */ });
+    });
+    return миссииОчередь;
+  };
+
+  /* Страницы и окна, которые сами по себе — уровень карты. */
+  var МИССИИ_СТРАНИЦЫ = {
+    'feed.html': 'feed', 'market.html': 'market', 'signals.html': 'signals_open',
+    'wallet.html': 'wallet', 'earn.html': 'earn', 'tariff.html': 'tariff', 'refs.html': 'refs',
+    'windows/theme.html': 'theme', 'windows/favorites.html': 'favorites',
+    'windows/map.html': 'map', 'windows/voice.html': 'voice_cmds', 'windows/docs.html': 'docs',
+    'windows/notifications.html': 'notifications', 'windows/search.html': 'search',
+    'windows/dm.html': 'call', 'windows/call.html': 'call', 'windows/call-video.html': 'call'
+  };
+  function миссияСтраницы() {
+    миссииЖдёт().forEach(function (к) { setTimeout(function () { CW.миссияСама(к); }, 1500); });
+    /* Cloudflare отдаёт страницы и без «.html» (/feed вместо /feed.html). */
+    var п = decodeURIComponent(окно.location.pathname || '').replace(/\.html$/, '');
+    for (var к in МИССИИ_СТРАНИЦЫ) {
+      var без = '/' + к.replace(/\.html$/, '');
+      if (Object.prototype.hasOwnProperty.call(МИССИИ_СТРАНИЦЫ, к)
+          && (п === без || п.slice(-без.length) === без)) {
+        setTimeout(function (ключ) { return function () {
+          CW.миссияСама(ключ);
+          /* «Как платят за друзей» написано прямо на странице рефералов */
+          if (ключ === 'refs') CW.миссияСама('refs_how');
+        }; }(МИССИИ_СТРАНИЦЫ[к]), 1500);
+        return;
+      }
+    }
+  }
+  if (документ.readyState === 'loading') документ.addEventListener('DOMContentLoaded', миссияСтраницы);
+  else миссияСтраницы();
+
 })(window, document);

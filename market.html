@@ -743,6 +743,7 @@ function нарисоватьВерх() {
     return;
   }
   var своё = (С.вид === 'bought' || С.вид === 'sold');
+  if (своё && CW.миссияСама) CW.миссияСама('my_orders');   /* v=1256 · карта миссий */
   var заказы = своё && С.режим !== 'digital';
   поискряд.style.display = заказы ? 'none' : 'flex';
   катряд.style.display = заказы ? 'none' : 'flex';
