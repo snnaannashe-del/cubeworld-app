@@ -780,8 +780,8 @@ CW.словарь('nb', {
     "Ja, «Hopp over, kan det». Veien går videre, men uten erfaring og gull. Gjør du handlingen senere, telles nivået.",
   "Какие есть звания?":
     "Hvilke rangtitler finnes?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "Gnist fra 0 nivåer, Gjest fra 5, Ånd fra 15, Beboer fra 30, Mester fra 45, Skaper fra 60, Stjerne fra 75, Legende fra 90. Alle 125 nivåer gir rangtittelen «CubeWorlds Sinn og Ånd». Hvert nivå gir 40 XP.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld».":
+    "Gnist fra 0 nivåer, Gjest fra 5, Ånd fra 15, Beboer fra 30, Mester fra 45, Skaper fra 60, Stjerne fra 75, Legende fra 90. Alle 125 nivåer gir rangtittelen «CubeWorlds Sinn og Ånd».",
   "Что значит «Портфолио: лицо или аноним»?":
     "Hva betyr «Portefølje: ansikt eller anonym»?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":

@@ -780,8 +780,8 @@ CW.словарь('hu', {
     "Igen, „Átugrom, ismerem”. Az út megy tovább, de tapasztalat és arany nélkül. Ha később megcsinálod, a szint számít.",
   "Какие есть звания?":
     "Milyen rangok vannak?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "Szikra 0 szinttől, Vendég 5-től, Szellem 15-től, Lakó 30-tól, Mester 45-től, Alkotó 60-tól, Csillag 75-től, Legenda 90-től. Mind a 125 szintért „A CubeWorld Elméje és Szelleme” rang jár. Minden szint 40 XP-t ad.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld».":
+    "Szikra 0 szinttől, Vendég 5-től, Szellem 15-től, Lakó 30-tól, Mester 45-től, Alkotó 60-tól, Csillag 75-től, Legenda 90-től. Mind a 125 szintért „A CubeWorld Elméje és Szelleme” rang jár.",
   "Что значит «Портфолио: лицо или аноним»?":
     "Mit jelent a „Portfólió: arc vagy névtelenség”?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":

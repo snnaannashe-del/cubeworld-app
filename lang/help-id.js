@@ -780,8 +780,8 @@ CW.словарь('id', {
     "Bisa, “Lewati, sudah tahu”. Jalur berlanjut, tetapi tanpa pengalaman dan emas. Lakukan nanti, dan level dihitung.",
   "Какие есть звания?":
     "Pangkat apa saja yang ada?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "Percikan dari 0 level, Tamu dari 5, Roh dari 15, Warga dari 30, Ahli dari 45, Kreator dari 60, Bintang dari 75, Legenda dari 90. Semua 125 level memberi pangkat “Pikiran dan Jiwa CubeWorld”. Setiap level memberi 40 XP.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld».":
+    "Percikan dari 0 level, Tamu dari 5, Roh dari 15, Warga dari 30, Ahli dari 45, Kreator dari 60, Bintang dari 75, Legenda dari 90. Semua 125 level memberi pangkat “Pikiran dan Jiwa CubeWorld”.",
   "Что значит «Портфолио: лицо или аноним»?":
     "Apa arti “Portofolio: wajah atau anonim”?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":

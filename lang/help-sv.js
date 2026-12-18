@@ -780,8 +780,8 @@ CW.словарь('sv', {
     "Ja, ”Hoppa över, kan det”. Vägen går vidare, men utan erfarenhet och guld. Gör du handlingen senare räknas nivån.",
   "Какие есть звания?":
     "Vilka rang finns?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "Gnista från 0 nivåer, Gäst från 5, Ande från 15, Invånare från 30, Mästare från 45, Skapare från 60, Stjärna från 75, Legend från 90. Alla 125 nivåer ger rangen ”CubeWorlds Förnuft och Ande”. Varje nivå ger 40 XP.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld».":
+    "Gnista från 0 nivåer, Gäst från 5, Ande från 15, Invånare från 30, Mästare från 45, Skapare från 60, Stjärna från 75, Legend från 90. Alla 125 nivåer ger rangen ”CubeWorlds Förnuft och Ande”.",
   "Что значит «Портфолио: лицо или аноним»?":
     "Vad betyder ”Portfolio: ansikte eller anonym”?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":

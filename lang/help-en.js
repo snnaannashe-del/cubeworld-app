@@ -783,8 +783,8 @@ CW.словарь('en', {
     "Yes, “Skip, I know this”. The path moves on, but a skip gives no experience and no gold. Do the deed later and the level counts.",
   "Какие есть звания?":
     "What ranks are there?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "Spark from 0 levels, Guest from 5, Spirit from 15, Resident from 30, Master from 45, Creator from 60, Star from 75, Legend from 90. All 125 levels give the rank “Mind and Spirit of CubeWorld”. Each level gives 40 XP.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld».":
+    "Spark from 0 levels, Guest from 5, Spirit from 15, Resident from 30, Master from 45, Creator from 60, Star from 75, Legend from 90. All 125 levels give the rank “Mind and Spirit of CubeWorld”.",
   "Что значит «Портфолио: лицо или аноним»?":
     "What does “Portfolio: face or anonymous” mean?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":

@@ -780,8 +780,8 @@ CW.словарь('cs', {
     "Ano, „Přeskočit, znám to“. Cesta půjde dál, ale bez zkušeností a zlata. Uděláš to později, a úroveň se započítá.",
   "Какие есть звания?":
     "Jaké jsou hodnosti?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "Jiskra od 0 úrovní, Host od 5, Duch od 15, Obyvatel od 30, Mistr od 45, Tvůrce od 60, Hvězda od 75, Legenda od 90. Za všech 125 úrovní hodnost „Mysl a Duch CubeWorld“. Každá úroveň dává 40 XP.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld».":
+    "Jiskra od 0 úrovní, Host od 5, Duch od 15, Obyvatel od 30, Mistr od 45, Tvůrce od 60, Hvězda od 75, Legenda od 90. Za všech 125 úrovní hodnost „Mysl a Duch CubeWorld“.",
   "Что значит «Портфолио: лицо или аноним»?":
     "Co znamená „Portfolio: tvář, nebo anonym“?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":

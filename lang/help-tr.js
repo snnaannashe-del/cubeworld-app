@@ -780,8 +780,8 @@ CW.словарь('tr', {
     "Evet, “Atla, biliyorum”. Yol devam eder ama deneyim ve altın olmadan. İşi sonra yaparsan seviye sayılır.",
   "Какие есть звания?":
     "Hangi rütbeler var?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "0 seviyeden Kıvılcım, 5'ten Misafir, 15'ten Ruh, 30'dan Sakin, 45'ten Usta, 60'tan Yaratıcı, 75'ten Yıldız, 90'dan Efsane. 125 seviyenin hepsi “CubeWorld’ün Aklı ve Ruhu” rütbesini verir. Her seviye 40 XP verir.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld».":
+    "0 seviyeden Kıvılcım, 5'ten Misafir, 15'ten Ruh, 30'dan Sakin, 45'ten Usta, 60'tan Yaratıcı, 75'ten Yıldız, 90'dan Efsane. 125 seviyenin hepsi “CubeWorld’ün Aklı ve Ruhu” rütbesini verir.",
   "Что значит «Портфолио: лицо или аноним»?":
     "“Portfolyo: yüz ya da anonim” ne demek?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":

@@ -780,8 +780,8 @@ CW.словарь('pt', {
     "Sim, «Saltar, já sei». O caminho continua, mas sem experiência nem ouro. Se fizeres a ação depois, o nível conta.",
   "Какие есть звания?":
     "Que patentes existem?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "Faísca a partir de 0 níveis, Convidado a partir de 5, Espírito de 15, Habitante de 30, Mestre de 45, Criador de 60, Estrela de 75, Lenda de 90. Os 125 níveis dão a patente «Mente e Espírito do CubeWorld». Cada nível dá 40 XP.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld».":
+    "Faísca a partir de 0 níveis, Convidado a partir de 5, Espírito de 15, Habitante de 30, Mestre de 45, Criador de 60, Estrela de 75, Lenda de 90. Os 125 níveis dão a patente «Mente e Espírito do CubeWorld».",
   "Что значит «Портфолио: лицо или аноним»?":
     "O que quer dizer «Portfólio: rosto ou anônimo»?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":
