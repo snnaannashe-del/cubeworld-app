@@ -507,6 +507,7 @@ function кускомКварц() {
   у.querySelector('.цена').onclick = function () {
     var кн = у.querySelector('.цена');
     кн.disabled = true;
+    if (CW.миссияСама) CW.миссияСама('kvarc');   /* v=1256 · карта миссий */
     CW.спросить('/kvarc/ticket', { тихо: true, сроком: 20000 })
       .then(function (о) {
         кн.disabled = false;

@@ -1454,7 +1454,24 @@
 
   CW.модаль = function (имя, делать) { ЕСТЬ[имя] = делать; };
 
+  /* v=1256 · Окна, которые сами — уровень карты миссий: открыл хоть из
+     меню, хоть голосом — уровень засчитан (см. CW.миссияСама в ui.js). */
+  function миссияОкна(имя, д) {
+    д = д || {};
+    var к = {
+      'universe': 'universe', 'cube-play': 'dance_open', 'folders': 'files',
+      'archive': 'archive', 'devices': 'devices', 'storage': 'storage',
+      'social': 'social', 'qr': 'qr', 'add-account': 'add_account',
+      'download': 'download', 'music-studio': 'studio', 'ugame-editor': 'editor'
+    }[имя];
+    if (имя === 'join-by-key' && (д.род === 'куб' || !д.род)) к = 'cube_key';
+    if (имя === 'games') к = д.вкладка === 'art' ? 'art_open' : д.вкладка === 'music' ? 'music_open' : 'play';
+    if (имя === 'avatar' && д.раздел === 'авторы') к = 'authors_wear';
+    if (к && CW.миссияСама) CW.миссияСама(к);
+  }
+
   CW.открыть = function (имя, данные) {
+    try { миссияОкна(имя, данные); } catch (е) {}
     if (ЕСТЬ[имя]) return Promise.resolve(ЕСТЬ[имя](данные || {}));
 
     if (!ЕДЕТ[имя]) {
