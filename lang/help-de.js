@@ -780,8 +780,8 @@ CW.словарь('de', {
     "Ja, „Überspringen, kenne ich“. Der Weg geht weiter, aber es gibt weder Erfahrung noch Gold dafür. Erledigst du die Tat später, zählt das Level.",
   "Какие есть звания?":
     "Welche Ränge gibt es?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "Funke ab 0 Level, Gast ab 5, Geist ab 15, Bewohner ab 30, Meister ab 45, Schöpfer ab 60, Stern ab 75, Legende ab 90. Alle 125 Level geben den Rang „Geist und Seele von CubeWorld“. Jedes Level gibt 40 XP.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld».":
+    "Funke ab 0 Level, Gast ab 5, Geist ab 15, Bewohner ab 30, Meister ab 45, Schöpfer ab 60, Stern ab 75, Legende ab 90. Alle 125 Level geben den Rang „Geist und Seele von CubeWorld“.",
   "Что значит «Портфолио: лицо или аноним»?":
     "Was bedeutet „Portfolio: Gesicht oder anonym“?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":

@@ -780,8 +780,8 @@ CW.словарь('ro', {
     "Da, „Sari, știu deja”. Drumul merge mai departe, dar fără experiență și aur. Dacă faci fapta mai târziu, nivelul se ia în calcul.",
   "Какие есть звания?":
     "Ce ranguri există?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "Scânteie de la 0 niveluri, Oaspete de la 5, Spirit de la 15, Locuitor de la 30, Maestru de la 45, Creator de la 60, Stea de la 75, Legendă de la 90. Toate cele 125 niveluri dau rangul „Mintea și Spiritul CubeWorld”. Fiecare nivel dă 40 XP.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld».":
+    "Scânteie de la 0 niveluri, Oaspete de la 5, Spirit de la 15, Locuitor de la 30, Maestru de la 45, Creator de la 60, Stea de la 75, Legendă de la 90. Toate cele 125 niveluri dau rangul „Mintea și Spiritul CubeWorld”.",
   "Что значит «Портфолио: лицо или аноним»?":
     "Ce înseamnă „Portofoliu: chip sau anonim”?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":

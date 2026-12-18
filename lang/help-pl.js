@@ -780,8 +780,8 @@ CW.словарь('pl', {
     "Tak, „Pomiń, znam to”. Ścieżka pójdzie dalej, ale bez doświadczenia i złota. Zrobisz to później, i poziom się zaliczy.",
   "Какие есть звания?":
     "Jakie są rangi?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "Iskra od 0 poziomów, Gość od 5, Duch od 15, Mieszkaniec od 30, Mistrz od 45, Twórca od 60, Gwiazda od 75, Legenda od 90. Za wszystkie 125 poziomów ranga „Umysł i Duch CubeWorld”. Każdy poziom daje 40 XP.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld».":
+    "Iskra od 0 poziomów, Gość od 5, Duch od 15, Mieszkaniec od 30, Mistrz od 45, Twórca od 60, Gwiazda od 75, Legenda od 90. Za wszystkie 125 poziomów ranga „Umysł i Duch CubeWorld”.",
   "Что значит «Портфолио: лицо или аноним»?":
     "Co znaczy „Portfolio: twarz albo anonim”?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":

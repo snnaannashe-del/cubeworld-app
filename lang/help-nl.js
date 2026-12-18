@@ -780,8 +780,8 @@ CW.словарь('nl', {
     "Ja, „Overslaan, ken ik al”. Het pad gaat verder, maar zonder ervaring en goud. Doe je het later, dan telt het level.",
   "Какие есть звания?":
     "Welke rangen zijn er?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "Vonk vanaf 0 levels, Gast vanaf 5, Geest vanaf 15, Bewoner vanaf 30, Meester vanaf 45, Maker vanaf 60, Ster vanaf 75, Legende vanaf 90. Alle 125 levels geven de rang „Geest en Ziel van CubeWorld”. Elk level geeft 40 XP.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld».":
+    "Vonk vanaf 0 levels, Gast vanaf 5, Geest vanaf 15, Bewoner vanaf 30, Meester vanaf 45, Maker vanaf 60, Ster vanaf 75, Legende vanaf 90. Alle 125 levels geven de rang „Geest en Ziel van CubeWorld”.",
   "Что значит «Портфолио: лицо или аноним»?":
     "Wat betekent „Portfolio: gezicht of anoniem”?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":

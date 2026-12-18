@@ -780,8 +780,8 @@ CW.словарь('fi', {
     "Kyllä, ”Ohita, osaan jo”. Polku jatkuu, mutta ilman kokemusta ja kultaa. Jos teet asian myöhemmin, taso lasketaan.",
   "Какие есть звания?":
     "Mitä arvonimiä on?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "Kipinä 0 tasosta, Vieras 5:stä, Henki 15:stä, Asukas 30:stä, Mestari 45:stä, Luoja 60:stä, Tähti 75:stä, Legenda 90:stä. Kaikista 125 tasosta arvonimi ”CubeWorldin Mieli ja Henki”. Jokainen taso antaa 40 XP.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld».":
+    "Kipinä 0 tasosta, Vieras 5:stä, Henki 15:stä, Asukas 30:stä, Mestari 45:stä, Luoja 60:stä, Tähti 75:stä, Legenda 90:stä. Kaikista 125 tasosta arvonimi ”CubeWorldin Mieli ja Henki”.",
   "Что значит «Портфолио: лицо или аноним»?":
     "Mitä tarkoittaa ”Portfolio: kasvot tai anonyymi”?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":

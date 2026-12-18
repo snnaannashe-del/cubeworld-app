@@ -780,8 +780,8 @@ CW.словарь('vi', {
     "Có, «Bỏ qua, tôi biết rồi». Con đường đi tiếp nhưng không có kinh nghiệm và vàng. Làm việc đó sau thì cấp được tính.",
   "Какие есть звания?":
     "Có những danh hiệu nào?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "Tia lửa từ 0 cấp, Khách từ 5, Linh hồn từ 15, Cư dân từ 30, Bậc thầy từ 45, Nhà sáng tạo từ 60, Ngôi sao từ 75, Huyền thoại từ 90. Cả 125 cấp cho danh hiệu «Trí tuệ và Linh hồn CubeWorld». Mỗi cấp cho 40 XP.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld».":
+    "Tia lửa từ 0 cấp, Khách từ 5, Linh hồn từ 15, Cư dân từ 30, Bậc thầy từ 45, Nhà sáng tạo từ 60, Ngôi sao từ 75, Huyền thoại từ 90. Cả 125 cấp cho danh hiệu «Trí tuệ và Linh hồn CubeWorld».",
   "Что значит «Портфолио: лицо или аноним»?":
     "«Hồ sơ: lộ mặt hoặc ẩn danh» nghĩa là gì?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":
