@@ -764,8 +764,8 @@ CW.словарь('nl', {
     "Half om half: de helft naar de maker, de helft naar het platform. Fooien en cadeaus bij werken worden net zo verdeeld.",
   "Что такое карта миссий?":
     "Wat is de missiekaart?",
-  "Пошаговое знакомство с CubeWorld, как прохождение игры: 106 уровней-планет в 21 зоне, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
-    "Een stapsgewijze kennismaking met CubeWorld, zoals het uitspelen van een game: 106 planeet-levels in 21 zones, van de sleutel tot de rang „Geest en Ziel van CubeWorld”. Elk level heeft uitleg en een knop „Start” die je er meteen heen brengt.",
+  "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
+    "Een stapsgewijze kennismaking met CubeWorld, zoals het uitspelen van een game: 125 planeet-levels in 25 zones, van de sleutel tot de rang „Geest en Ziel van CubeWorld”. Elk level heeft uitleg en een knop „Start” die je er meteen heen brengt.",
   "Где открыть карту миссий?":
     "Waar open ik de missiekaart?",
   "Ракета на титульной странице, ракета в мире между глобусом и «Играми», шапка разделов, меню духа или голосом «миссии». После ключа карта открывается сама.":
@@ -780,8 +780,8 @@ CW.словарь('nl', {
     "Ja, „Overslaan, ken ik al”. Het pad gaat verder, maar zonder ervaring en goud. Doe je het later, dan telt het level.",
   "Какие есть звания?":
     "Welke rangen zijn er?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 106 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "Vonk vanaf 0 levels, Gast vanaf 5, Geest vanaf 15, Bewoner vanaf 30, Meester vanaf 45, Maker vanaf 60, Ster vanaf 75, Legende vanaf 90. Alle 106 levels geven de rang „Geest en Ziel van CubeWorld”. Elk level geeft 40 XP.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
+    "Vonk vanaf 0 levels, Gast vanaf 5, Geest vanaf 15, Bewoner vanaf 30, Meester vanaf 45, Maker vanaf 60, Ster vanaf 75, Legende vanaf 90. Alle 125 levels geven de rang „Geest en Ziel van CubeWorld”. Elk level geeft 40 XP.",
   "Что значит «Портфолио: лицо или аноним»?":
     "Wat betekent „Portfolio: gezicht of anoniem”?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":

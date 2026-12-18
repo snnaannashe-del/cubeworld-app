@@ -764,8 +764,8 @@ CW.словарь('nb', {
     "Halvt om halvt: halvparten til forfatteren, halvparten til plattformen. Tips og gaver til verk deles likt.",
   "Что такое карта миссий?":
     "Hva er oppdragskartet?",
-  "Пошаговое знакомство с CubeWorld, как прохождение игры: 106 уровней-планет в 21 зоне, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
-    "En trinnvis introduksjon til CubeWorld, som å spille gjennom et spill: 106 planetnivåer i 21 soner, fra nøkkelen til rangtittelen «CubeWorlds Sinn og Ånd». Hvert nivå har en forklaring og en «Start»-knapp som tar deg dit.",
+  "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
+    "En trinnvis introduksjon til CubeWorld, som å spille gjennom et spill: 125 planetnivåer i 25 soner, fra nøkkelen til rangtittelen «CubeWorlds Sinn og Ånd». Hvert nivå har en forklaring og en «Start»-knapp som tar deg dit.",
   "Где открыть карту миссий?":
     "Hvor åpner jeg oppdragskartet?",
   "Ракета на титульной странице, ракета в мире между глобусом и «Играми», шапка разделов, меню духа или голосом «миссии». После ключа карта открывается сама.":
@@ -780,8 +780,8 @@ CW.словарь('nb', {
     "Ja, «Hopp over, kan det». Veien går videre, men uten erfaring og gull. Gjør du handlingen senere, telles nivået.",
   "Какие есть звания?":
     "Hvilke rangtitler finnes?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 106 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "Gnist fra 0 nivåer, Gjest fra 5, Ånd fra 15, Beboer fra 30, Mester fra 45, Skaper fra 60, Stjerne fra 75, Legende fra 90. Alle 106 nivåer gir rangtittelen «CubeWorlds Sinn og Ånd». Hvert nivå gir 40 XP.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
+    "Gnist fra 0 nivåer, Gjest fra 5, Ånd fra 15, Beboer fra 30, Mester fra 45, Skaper fra 60, Stjerne fra 75, Legende fra 90. Alle 125 nivåer gir rangtittelen «CubeWorlds Sinn og Ånd». Hvert nivå gir 40 XP.",
   "Что значит «Портфолио: лицо или аноним»?":
     "Hva betyr «Portefølje: ansikt eller anonym»?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":

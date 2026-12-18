@@ -764,8 +764,8 @@ CW.словарь('vi', {
     "Chia đôi: một nửa cho tác giả, một nửa cho nền tảng. Tip và quà cho tác phẩm cũng chia như vậy.",
   "Что такое карта миссий?":
     "Bản đồ nhiệm vụ là gì?",
-  "Пошаговое знакомство с CubeWorld, как прохождение игры: 106 уровней-планет в 21 зоне, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
-    "Giới thiệu CubeWorld từng bước, như chơi hết một trò chơi: 106 cấp-hành tinh trong 21 vùng, từ chìa khóa đến danh hiệu «Trí tuệ và Linh hồn CubeWorld». Mỗi cấp có giải thích và nút «Bắt đầu» đưa bạn thẳng tới đó.",
+  "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
+    "Giới thiệu CubeWorld từng bước, như chơi hết một trò chơi: 125 cấp-hành tinh trong 25 vùng, từ chìa khóa đến danh hiệu «Trí tuệ và Linh hồn CubeWorld». Mỗi cấp có giải thích và nút «Bắt đầu» đưa bạn thẳng tới đó.",
   "Где открыть карту миссий?":
     "Mở bản đồ nhiệm vụ ở đâu?",
   "Ракета на титульной странице, ракета в мире между глобусом и «Играми», шапка разделов, меню духа или голосом «миссии». После ключа карта открывается сама.":
@@ -780,8 +780,8 @@ CW.словарь('vi', {
     "Có, «Bỏ qua, tôi biết rồi». Con đường đi tiếp nhưng không có kinh nghiệm và vàng. Làm việc đó sau thì cấp được tính.",
   "Какие есть звания?":
     "Có những danh hiệu nào?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 106 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "Tia lửa từ 0 cấp, Khách từ 5, Linh hồn từ 15, Cư dân từ 30, Bậc thầy từ 45, Nhà sáng tạo từ 60, Ngôi sao từ 75, Huyền thoại từ 90. Cả 106 cấp cho danh hiệu «Trí tuệ và Linh hồn CubeWorld». Mỗi cấp cho 40 XP.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
+    "Tia lửa từ 0 cấp, Khách từ 5, Linh hồn từ 15, Cư dân từ 30, Bậc thầy từ 45, Nhà sáng tạo từ 60, Ngôi sao từ 75, Huyền thoại từ 90. Cả 125 cấp cho danh hiệu «Trí tuệ và Linh hồn CubeWorld». Mỗi cấp cho 40 XP.",
   "Что значит «Портфолио: лицо или аноним»?":
     "«Hồ sơ: lộ mặt hoặc ẩn danh» nghĩa là gì?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":

@@ -764,8 +764,8 @@ CW.словарь('ro', {
     "Jumătate-jumătate: jumătate autorului, jumătate platformei. Bacșișurile și cadourile pentru lucrări se împart la fel.",
   "Что такое карта миссий?":
     "Ce este harta misiunilor?",
-  "Пошаговое знакомство с CubeWorld, как прохождение игры: 106 уровней-планет в 21 зоне, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
-    "O cunoaștere pas cu pas a CubeWorld, ca parcurgerea unui joc: 106 niveluri-planetă în 21 de zone, de la cheie la rangul „Mintea și Spiritul CubeWorld”. Fiecare nivel are o explicație și butonul „Începe”, care te duce direct acolo.",
+  "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
+    "O cunoaștere pas cu pas a CubeWorld, ca parcurgerea unui joc: 125 niveluri-planetă în 25 de zone, de la cheie la rangul „Mintea și Spiritul CubeWorld”. Fiecare nivel are o explicație și butonul „Începe”, care te duce direct acolo.",
   "Где открыть карту миссий?":
     "Unde deschid harta misiunilor?",
   "Ракета на титульной странице, ракета в мире между глобусом и «Играми», шапка разделов, меню духа или голосом «миссии». После ключа карта открывается сама.":
@@ -780,8 +780,8 @@ CW.словарь('ro', {
     "Da, „Sari, știu deja”. Drumul merge mai departe, dar fără experiență și aur. Dacă faci fapta mai târziu, nivelul se ia în calcul.",
   "Какие есть звания?":
     "Ce ranguri există?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 106 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "Scânteie de la 0 niveluri, Oaspete de la 5, Spirit de la 15, Locuitor de la 30, Maestru de la 45, Creator de la 60, Stea de la 75, Legendă de la 90. Toate cele 106 niveluri dau rangul „Mintea și Spiritul CubeWorld”. Fiecare nivel dă 40 XP.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
+    "Scânteie de la 0 niveluri, Oaspete de la 5, Spirit de la 15, Locuitor de la 30, Maestru de la 45, Creator de la 60, Stea de la 75, Legendă de la 90. Toate cele 125 niveluri dau rangul „Mintea și Spiritul CubeWorld”. Fiecare nivel dă 40 XP.",
   "Что значит «Портфолио: лицо или аноним»?":
     "Ce înseamnă „Portofoliu: chip sau anonim”?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":

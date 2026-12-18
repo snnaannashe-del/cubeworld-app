@@ -764,8 +764,8 @@ CW.словарь('sv', {
     "Hälften var: hälften till upphovsmannen, hälften till plattformen. Dricks och gåvor till verk delas likadant.",
   "Что такое карта миссий?":
     "Vad är uppdragskartan?",
-  "Пошаговое знакомство с CubeWorld, как прохождение игры: 106 уровней-планет в 21 зоне, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
-    "En steg-för-steg-introduktion till CubeWorld, som att spela igenom ett spel: 106 planetnivåer i 21 zoner, från nyckeln till rangen ”CubeWorlds Förnuft och Ande”. Varje nivå har en förklaring och en ”Starta”-knapp som tar dig dit.",
+  "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
+    "En steg-för-steg-introduktion till CubeWorld, som att spela igenom ett spel: 125 planetnivåer i 25 zoner, från nyckeln till rangen ”CubeWorlds Förnuft och Ande”. Varje nivå har en förklaring och en ”Starta”-knapp som tar dig dit.",
   "Где открыть карту миссий?":
     "Var öppnar jag uppdragskartan?",
   "Ракета на титульной странице, ракета в мире между глобусом и «Играми», шапка разделов, меню духа или голосом «миссии». После ключа карта открывается сама.":
@@ -780,8 +780,8 @@ CW.словарь('sv', {
     "Ja, ”Hoppa över, kan det”. Vägen går vidare, men utan erfarenhet och guld. Gör du handlingen senare räknas nivån.",
   "Какие есть звания?":
     "Vilka rang finns?",
-  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 106 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
-    "Gnista från 0 nivåer, Gäst från 5, Ande från 15, Invånare från 30, Mästare från 45, Skapare från 60, Stjärna från 75, Legend från 90. Alla 106 nivåer ger rangen ”CubeWorlds Förnuft och Ande”. Varje nivå ger 40 XP.",
+  "Искра с 0 уровней, Гость с 5, Дух с 15, Житель с 30, Мастер с 45, Творец с 60, Звезда с 75, Легенда с 90. За все 125 уровней звание «Разум и Дух CubeWorld». Каждый уровень даёт 40 XP.":
+    "Gnista från 0 nivåer, Gäst från 5, Ande från 15, Invånare från 30, Mästare från 45, Skapare från 60, Stjärna från 75, Legend från 90. Alla 125 nivåer ger rangen ”CubeWorlds Förnuft och Ande”. Varje nivå ger 40 XP.",
   "Что значит «Портфолио: лицо или аноним»?":
     "Vad betyder ”Portfolio: ansikte eller anonym”?",
   "Это ты как человек. Поставь фото или видео в профиль, чтобы тебя узнавали, или нажми «Остаться анонимным». Оба пути засчитывают уровень.":

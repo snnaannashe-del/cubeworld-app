@@ -56,4 +56,7 @@ CW.словарь('en-CA', {
   'Вернулись в плоский мир': 'Back to the flat world',
   'Этот браузер не умеет трёхмерный мир': 'This browser cannot do the 3D world',
   'Трёхмерный мир не завёлся, остаёмся в плоском': 'The 3D world did not start, staying flat',
+  /* v=1252 · карта миссий */
+  'Цвета под себя': 'Colours your way',
+  'Поменяй тему, основной цвет или цвет значков. Выбор сохранится и будет таким же на всех твоих устройствах.': 'Change the theme, the main colour or the icon colour. Your choice is saved and looks the same on all your devices.',
 });
