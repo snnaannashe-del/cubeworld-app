@@ -68,8 +68,8 @@ CW.словарь('ro', {
     'Cu vocea merge aproape tot: secțiunile, jocul, formele, personajele, peste nouăzeci de comenzi. Lista completă în toate cele douăzeci de limbi este pe pagina Comenzi vocale: se deschide din Aspect sau spunând «comenzi vocale». Comutatorul pentru răspuns cu voce sau în tăcere este tot acolo.',
   'Документы открываются из кабинета: меню аккаунта → «Документы». Их семь: пользовательское соглашение, политика конфиденциальности, правила сообщества, начисления и лимиты, свайп и платежи, подписка и ключи, камера и микрофон. Можно и голосом, скажи «документы».':
     'Documentele se deschid din meniul contului → Documente. Sunt șapte: condițiile de utilizare, politica de confidențialitate, regulile comunității, recompense și limite, swap și plăți, abonament și chei, cameră și microfon. Merge și cu vocea, spune «documente».',
-  'Приглашения дают CUBE, когда приглашённый оплачивает подписку. Своя ссылка, в разделе приглашений.':
-    'Invitațiile dau CUBE când cel invitat plătește abonamentul. Linkul tău este în secțiunea invitațiilor.',
+  "Пригласи друга по своей ссылке: когда он впервые войдёт, вы оба сразу получите бонус CUBE, а когда он оплатит подписку, CUBE придут и тебе. Ссылка в «Рефералах» и под кнопкой «Позвать друга».":
+    "Invită un prieten prin linkul tău: când intră prima dată, primiți amândoi pe loc un bonus în CUBE, iar când plătește abonamentul, primești și tu CUBE. Linkul e în „Invitații” și sub butonul „Invită un prieten”.",
   'Портфолио: витрина профиля: обложка, описание и работы. Оформление обложки и рамки меняется Цветом 3.':
     'Portofoliul este vitrina profilului: copertă, descriere și lucrări. Înfățișarea copertei și a ramei se schimbă cu Culoarea 3.',
   'Аналитика показывает, что происходит с кубами и постами: просмотры, реакции, приток людей.':

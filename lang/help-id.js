@@ -68,8 +68,8 @@ CW.словарь('id', {
     'Dengan suara hampir semuanya bisa: bagian-bagian, permainan, bentuk, karakter, lebih dari sembilan puluh perintah. Daftar lengkap dalam kedua puluh bahasa ada di halaman Perintah suara: dibuka dari Tampilan atau dengan mengucapkan «perintah suara». Sakelar menjawab bersuara atau diam juga ada di sana.',
   'Документы открываются из кабинета: меню аккаунта → «Документы». Их семь: пользовательское соглашение, политика конфиденциальности, правила сообщества, начисления и лимиты, свайп и платежи, подписка и ключи, камера и микрофон. Можно и голосом, скажи «документы».':
     'Dokumen dibuka dari menu akun → Dokumen. Ada tujuh: syarat penggunaan, kebijakan privasi, aturan komunitas, imbalan dan batas, swap dan pembayaran, langganan dan kunci, kamera dan mikrofon. Lewat suara juga bisa, ucapkan «dokumen».',
-  'Приглашения дают CUBE, когда приглашённый оплачивает подписку. Своя ссылка, в разделе приглашений.':
-    'Undangan memberi CUBE ketika orang yang diundang membayar langganan. Tautanmu sendiri ada di bagian undangan.',
+  "Пригласи друга по своей ссылке: когда он впервые войдёт, вы оба сразу получите бонус CUBE, а когда он оплатит подписку, CUBE придут и тебе. Ссылка в «Рефералах» и под кнопкой «Позвать друга».":
+    "Ajak teman lewat tautanmu: saat ia masuk pertama kali, kalian berdua langsung dapat bonus CUBE, dan saat ia membayar langganan, kamu juga dapat CUBE. Tautannya ada di «Undangan» dan di balik tombol «Ajak teman».",
   'Портфолио: витрина профиля: обложка, описание и работы. Оформление обложки и рамки меняется Цветом 3.':
     'Profil adalah etalase dirimu: sampul, keterangan, dan karya. Rupa sampul dan bingkainya diubah dengan Warna 3.',
   'Аналитика показывает, что происходит с кубами и постами: просмотры, реакции, приток людей.':

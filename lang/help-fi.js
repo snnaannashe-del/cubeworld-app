@@ -68,8 +68,8 @@ CW.словарь('fi', {
     'Äänellä toimii melkein kaikki: osiot, peli, muodot, hahmot, yli yhdeksänkymmentä komentoa. Koko lista kaikilla kahdellakymmenellä kielellä on sivulla Äänikomennot: se avautuu Ulkoasusta tai sanomalla «äänikomennot». Vaihtokytkin ääneen vastaamisen ja hiljaisen vastauksen välillä on sekin siellä.',
   'Документы открываются из кабинета: меню аккаунта → «Документы». Их семь: пользовательское соглашение, политика конфиденциальности, правила сообщества, начисления и лимиты, свайп и платежи, подписка и ключи, камера и микрофон. Можно и голосом, скажи «документы».':
     'Asiakirjat avautuvat tilin valikosta → Asiakirjat. Niitä on seitsemän: käyttöehdot, tietosuojakäytäntö, yhteisön säännöt, palkkiot ja rajat, swap ja maksut, tilaus ja avaimet, kamera ja mikrofoni. Se käy äänelläkin, sano «asiakirjat».',
-  'Приглашения дают CUBE, когда приглашённый оплачивает подписку. Своя ссылка, в разделе приглашений.':
-    'Kutsut antavat CUBEa, kun kutsuttu maksaa tilauksen. Oma linkkisi on kutsujen osiossa.',
+  "Пригласи друга по своей ссылке: когда он впервые войдёт, вы оба сразу получите бонус CUBE, а когда он оплатит подписку, CUBE придут и тебе. Ссылка в «Рефералах» и под кнопкой «Позвать друга».":
+    "Kutsu ystävä omalla linkilläsi: kun hän tulee ensimmäistä kertaa, saatte molemmat heti CUBE-bonuksen, ja kun hän maksaa tilauksen, saat CUBEja myös sinä. Linkki on kohdassa ”Kutsut” ja painikkeen ”Kutsu ystävä” takana.",
   'Портфолио: витрина профиля: обложка, описание и работы. Оформление обложки и рамки меняется Цветом 3.':
     'Profiili on näyteikkunasi: kansi, kuvaus ja työt. Kannen ja kehyksen ulkonäkö muuttuu Värillä 3.',
   'Аналитика показывает, что происходит с кубами и постами: просмотры, реакции, приток людей.':

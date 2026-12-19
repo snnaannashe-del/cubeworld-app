@@ -63,6 +63,16 @@ CW.модаль('invites', function (данные) {
     поле.appendChild(ряд);
     М.тело.appendChild(поле);
 
+    /* v=1275 · «Поделиться»: на телефоне — меню системы (мессенджеры),
+       где его нет — просто копируем. */
+    var делись = document.createElement('button');
+    делись.className = 'кнопка главная';
+    делись.style.cssText = 'width:100%;margin-top:10px';
+    делись.textContent = Т('Поделиться');
+    делись.onclick = function () { поделиться(ссылка); };
+    if (!код) { кн.disabled = true; делись.disabled = true; }
+    М.тело.appendChild(делись);
+
     /* ── что вышло ── */
     var счёты = document.createElement('div');
     счёты.className = 'оц-счёты';
@@ -77,16 +87,26 @@ CW.модаль('invites', function (данные) {
     });
     М.тело.appendChild(счёты);
 
-    if (Number(д.bonus_inviter || 0) || Number(д.bonus_friend || 0)) {
-      var п = document.createElement('div');
-      п.className = 'подсказ';
-      п.style.cssText = 'margin-top:12px;line-height:1.65';
-      п.textContent = Т.с('За каждого, кто придёт по ссылке и останется: '
-        + 'тебе {мне} CUBE, ему {ему} CUBE.',
-        { мне: Math.round(Number(д.bonus_inviter || 0)),
-          ему: Math.round(Number(д.bonus_friend || 0)) });
-      М.тело.appendChild(п);
+    /* v=1275 · Бонус за вход по приглашению: по N CUBE обоим, сразу.
+       Числа и остаток на сегодня приходят от сервера. */
+    var мне = Number(д.welcome_inviter || 0), ему = Number(д.welcome_friend || 0);
+    var про = document.createElement('div');
+    про.className = 'подсказ';
+    про.style.cssText = 'margin-top:12px;line-height:1.65';
+    var строки = [];
+    if (мне || ему) {
+      строки.push(Т.с('Друг впервые входит по твоей ссылке, и вы оба сразу получаете CUBE: тебе {мне}, другу {ему}.',
+                      { мне: число(мне), ему: число(ему) }));
     }
+    if (Number(д.paid_cube || 0)) {
+      строки.push(Т.с('А когда друг оплатит тариф, тебе придёт ещё {н} CUBE.', { н: число(д.paid_cube) }));
+    }
+    if (мне || ему) {
+      строки.push(Т.с('Бонусных приглашений на сегодня осталось: {н} из {всего}.',
+                      { н: Number(д.welcome_left || 0), всего: Number(д.welcome_per_day || 0) }));
+    }
+    про.textContent = строки.join(' ');
+    if (строки.length) М.тело.appendChild(про);
 
     /* ── кто пришёл ── */
     var друзья = д.friends || [];
@@ -105,7 +125,7 @@ CW.модаль('invites', function (данные) {
         var т = document.createElement('div');
         т.className = 'текст';
         т.innerHTML = '<b>' + CW.безопасно(CW.имяЧеловека(ч)) + '</b>'
-                    + '<span>' + (ч.active ? 'остался' : 'пока осматривается') + '</span>';
+                    + '<span>' + CW.безопасно(состояние(ч)) + '</span>';
         if (CW.лица) CW.лица.подписать(т.querySelector('b'), ч.id, CW.имяЧеловека(ч));
         с.appendChild(т);
         М.тело.appendChild(с);
@@ -115,6 +135,29 @@ CW.модаль('invites', function (данные) {
 
   function скопировать(текст) {
     CW.вбуфер(текст, Т('Ссылка скопирована'));
+  }
+
+  function поделиться(ссылка) {
+    var текст = Т('Заходи в CubeWorld по моей ссылке, нам обоим будет бонус CUBE.');
+    if (navigator.share) {
+      navigator.share({ title: 'CubeWorld', text: текст, url: ссылка })
+        .catch(function () {});
+    } else {
+      скопировать(ссылка);
+    }
+  }
+
+  function число(ч) {
+    return String(Math.round(Number(ч || 0) * 100) / 100);
+  }
+
+  /* Что с другом: бонус за вход, оплата тарифа, отсев. */
+  function состояние(ч) {
+    if (ч.subscribed === 1) return Т('тариф оплачен');
+    if (ч.welcome === 1) return Т('бонус получен');
+    if (ч.welcome === 2 || ч.blocked) return Т('не засчитано');
+    if (ч.welcome === 3) return Т('сверх предела на день');
+    return Т('ждёт оплаты');
   }
 
   return М;
