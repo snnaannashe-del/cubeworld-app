@@ -278,7 +278,13 @@ CW.модаль('social', function (данные) {
     слой.appendChild(описание);
     слой.appendChild(крест);
 
+    /* v=1268 · Открылась и закрылась — тот же звук, что у большого
+       аватара посреди мира (CW.звякнуть('меню'), shared/ui.js). */
+    var закрыто = false;
     function закрыть() {
+      if (закрыто) return;
+      закрыто = true;
+      if (CW.звякнуть) CW.звякнуть('меню');
       слой.classList.remove('открыто');
       window.removeEventListener('resize', разложить);
       document.removeEventListener('keydown', наКлавишу);
@@ -288,6 +294,7 @@ CW.модаль('social', function (данные) {
     слой.onclick = закрыть;               /* мимо кнопок и по глобусу */
     document.addEventListener('keydown', наКлавишу);
     document.body.appendChild(слой);
+    if (CW.звякнуть) CW.звякнуть('меню');
     requestAnimationFrame(function () { requestAnimationFrame(function () { слой.classList.add('открыто'); }); });
 
     /* Тариф ещё не знаем: узнаем и поставим замочки. */
