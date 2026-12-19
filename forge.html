@@ -162,11 +162,19 @@ th{ color:var(--текст3); font-weight:600; }
 .подменю .значок{ margin-inline-start:5px; }
 .подменю.внутри{ margin:10px 0 6px; }
 /* Широкая таблица листается сама, а не растягивает весь экран. */
-.лента{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+/* v=1266 · Анна прислала список людей на полсотни строк: «слайдер не
+   работает». Длинная таблица тянула за собой всю страницу, и листать
+   её можно было только общей полосой справа, уезжая от подменю. Теперь
+   у таблицы своя высота и своя полоса прокрутки, а шапка с названиями
+   столбцов стоит на месте, пока листаешь. */
+.лента{ overflow:auto; -webkit-overflow-scrolling:touch; max-height:min(62vh, 560px); }
 .лента table{ min-width:560px; }
+.лента th{ position:sticky; top:0; z-index:1; background:var(--поле); }
 @media (pointer:fine){
-  .лента::-webkit-scrollbar, .вкладки::-webkit-scrollbar{ display:block; height:6px; }
-  .лента::-webkit-scrollbar-thumb, .вкладки::-webkit-scrollbar-thumb{ background:var(--край); border-radius:999px; }
+  .лента::-webkit-scrollbar, .вкладки::-webkit-scrollbar{ display:block; height:6px; width:8px; }
+  .лента::-webkit-scrollbar-thumb, .вкладки::-webkit-scrollbar-thumb{ background:var(--текст3); border-radius:999px; }
+  .лента::-webkit-scrollbar-track{ background:var(--край); border-radius:999px; }
+  .лента{ scrollbar-width:thin; scrollbar-color:var(--текст3) var(--край); }
   .вкладки{ scrollbar-width:thin; }
 }
 /* Компактнее: меньше воздуха в карточках и плитках. */
