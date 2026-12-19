@@ -68,8 +68,8 @@ CW.словарь('nb', {
     'Med stemmen virker nesten alt: avsnittene, spillet, formene, figurene, over nitti kommandoer. Hele listen på alle tjue språk er på siden Stemmekommandoer: den åpnes fra Utseende eller ved å si «stemmekommandoer». Bryteren mellom svar høyt og svar stille er der også.',
   'Документы открываются из кабинета: меню аккаунта → «Документы». Их семь: пользовательское соглашение, политика конфиденциальности, правила сообщества, начисления и лимиты, свайп и платежи, подписка и ключи, камера и микрофон. Можно и голосом, скажи «документы».':
     'Dokumentene åpnes fra kontomenyen → Dokumenter. De er sju: vilkårene, personvernerklæringen, reglene for fellesskapet, belønninger og grenser, swap og betalinger, abonnement og nøkler, kamera og mikrofon. Det går med stemmen også, si «dokumenter».',
-  'Приглашения дают CUBE, когда приглашённый оплачивает подписку. Своя ссылка, в разделе приглашений.':
-    'Invitasjoner gir CUBE når den inviterte betaler for abonnement. Din egen lenke er i avsnittet for invitasjoner.',
+  "Пригласи друга по своей ссылке: когда он впервые войдёт, вы оба сразу получите бонус CUBE, а когда он оплатит подписку, CUBE придут и тебе. Ссылка в «Рефералах» и под кнопкой «Позвать друга».":
+    "Inviter en venn med lenken din: når vennen kommer inn for første gang, får dere begge en CUBE-bonus med en gang, og når vennen betaler et abonnement, får du også CUBE. Lenken ligger under «Invitasjoner» og bak knappen «Inviter en venn».",
   'Портфолио: витрина профиля: обложка, описание и работы. Оформление обложки и рамки меняется Цветом 3.':
     'Profilen er utstillingsvinduet ditt: forside, beskrivelse og arbeider. Utseendet på forsiden og rammen endres med Farge 3.',
   'Аналитика показывает, что происходит с кубами и постами: просмотры, реакции, приток людей.':

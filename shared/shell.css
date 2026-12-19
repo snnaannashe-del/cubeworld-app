@@ -409,6 +409,34 @@ body{ background:var(--вне-рамы); }
 .об-пункт.выход{ color:var(--красный); margin-top:4px; }
 .об-пункт.выход .зн{ color:var(--красный); }
 
+/* ── v=1275 · «Позвать друга» ──
+   Единственная яркая кнопка в меню: её и должно быть видно. Цвет тот
+   же розовый, что у значка «Рефералов», бонус — золотой пилюлей. */
+.об-позвать{
+  display:flex; align-items:center; gap:10px; width:100%;
+  margin:-2px 0 12px; padding:9px 12px; cursor:pointer; text-align:start;
+  border:none; border-radius:13px; color:#fff; font-weight:700;
+  font-size:0.9333rem; font-family:inherit;
+  background:linear-gradient(135deg,#ec4899,#a855f7);
+  box-shadow:0 4px 16px rgba(236,72,153,.35);
+  transition:transform .1s ease, filter .13s ease;
+}
+.об-позвать:hover{ filter:brightness(1.08); }
+.об-позвать:active{ transform:scale(.98); }
+.об-позвать .зн{ display:flex; flex:0 0 auto; }
+.об-позвать .зн svg{ width:18px; height:18px; }
+/* Подпись переносится, а не режется: «Позвать друга» в узком меню
+   с пилюлей рядом обрезалось до «Позвать др…», а на других языках
+   слова ещё длиннее. */
+.об-позвать .слова{ flex:1; min-width:0; line-height:1.25; overflow-wrap:anywhere; }
+.об-позвать .бонус{
+  flex:0 0 auto; font-size:0.7333rem; font-weight:800; padding:3px 8px;
+  border-radius:999px; background:#fbbf24; color:#3b2600; white-space:nowrap;
+  display:inline-flex; align-items:center; gap:3px;
+}
+.об-позвать .бонус svg{ width:12px; height:12px; }
+.об-позвать .бонус[hidden]{ display:none; }
+
 /* ── содержимое ──────────────────────────────────────────────────── */
 .об-место{
   flex:1; min-width:0; overflow-y:auto; overflow-x:hidden;
@@ -728,6 +756,9 @@ body{ background:var(--вне-рамы); }
   .об-меню .об-пункт[data-имя="stats"]{ order:6; }
   .об-меню .об-пункт[data-имя="theme"]{ order:7; }
   .об-меню .об-пункт[data-имя="stream"]{ order:8; display:flex; }
+  /* v=1275 · «Позвать друга» на полке — полосой во всю ширину под плитками. */
+  .об-меню .об-позвать{ order:9; grid-column:1 / -1; margin:2px 0 0; justify-content:center; padding:12px 14px; }
+  .об-меню .об-позвать .слова{ flex:0 1 auto; white-space:nowrap; }
   /* «Выйти» на полке нет: плиток ровно восемь, как на снимке. Выход с
      телефона теперь через мир - знак CubeWorld наверху полки ведёт
      туда, а там выход лежит под своим лицом. */

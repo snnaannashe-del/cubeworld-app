@@ -1645,6 +1645,67 @@ input.отметка{ width:18px; height:18px; margin:0; cursor:pointer; accent-
   }
 
   /* ══════════════════════════════════════════════════════════════
+     v=1275 · ПРИГЛАШЕНИЯ: бонус за вход по ссылке.
+     Друг вошёл по приглашению впервые — сразу по N CUBE ему и
+     пригласившему. Числа живут на сервере (ref_settings), здесь
+     их можно поменять без выкладки. Бонус наградной: тратить можно,
+     выводить нельзя. С того же устройства или сети не платится.
+     ══════════════════════════════════════════════════════════════ */
+  function картаПриглашения(рф) {
+    var н = рф['settings'] || {}, ст = рф['stats'] || {};
+    function поле(ид, имя, знач, шаг) {
+      return '<div><label>' + имя + '</label><input id="рф-' + ид + '" type="number" min="0" step="'
+           + шаг + '" inputmode="decimal" value="' + безопасно(String(знач == null ? '' : знач)) + '"></div>';
+    }
+    return карта('<b>Бонус за приглашённого друга</b>'
+      + '<div class="тихо">Друг вошёл по ссылке впервые: сразу CUBE и ему, и пригласившему. '
+      + 'С того же устройства или той же сети не засчитывается. Бонус наградной: '
+      + 'тратить можно, выводить нельзя. За оплату тарифа другом пригласивший '
+      + 'по-прежнему получает ' + деньги(рф['paid_cube']) + ' CUBE.</div>'
+      + '<div class="сетка" style="margin-top:12px">'
+      + плитка(String(ст['day'] || 0), 'бонусов за сутки')
+      + плитка(String(ст['total'] || 0), 'бонусов всего')
+      + плитка(деньги(ст['cube_total'] || 0), 'CUBE друзьям всего')
+      + плитка(String(ст['same'] || 0), 'отсеяно: своё устройство или сеть')
+      + плитка(String(ст['limit'] || 0), 'отсеяно: предел на сутки')
+      + '</div>'
+      + '<div class="сетка" style="margin-top:12px">'
+      + поле('inviter', 'CUBE пригласившему', н['inviter'], '0.01')
+      + поле('friend', 'CUBE другу', н['friend'], '0.01')
+      + поле('per_day', 'В сутки на одного', н['per_day'], '1')
+      + поле('day_total', 'В сутки на всю площадку', н['day_total'], '1')
+      + '</div>'
+      + '<div class="ряд" style="margin-top:12px">'
+      + '<button class="главная" id="рф-сохранить">Сохранить</button>'
+      + '<button id="рф-тумблер" data-вкл="' + (н['on'] ? '1' : '0') + '">'
+      + (н['on'] ? 'Выключить бонус' : 'Включить бонус') + '</button>'
+      + '<span class="тихо" id="рф-итог">' + (н['on'] ? 'бонус включён' : 'бонус выключен') + '</span></div>',
+      0, 'приглашения');
+  }
+
+  function приглашенияКнопки() {
+    var и = document.getElementById('рф-итог');
+    function отправить(тело) {
+      тело.secret = КЛЮЧ;
+      и.className = 'тихо'; и.textContent = 'сохраняю…';
+      return спрос('/admin/referral', { способ: 'POST', тело: тело })
+        .then(function () { открыть('казна'); })
+        .catch(function (е) { и.className = 'беда'; и.textContent = (е && е.message) || 'не вышло'; });
+    }
+    document.getElementById('рф-сохранить').onclick = function () {
+      var т = {};
+      ['inviter', 'friend', 'per_day', 'day_total'].forEach(function (к) {
+        var в = (document.getElementById('рф-' + к).value || '').replace(',', '.').trim();
+        if (в !== '' && !isNaN(Number(в))) т[к] = Number(в);
+      });
+      отправить(т);
+    };
+    document.getElementById('рф-тумблер').onclick = function () {
+      отправить({ on: this.getAttribute('data-вкл') !== '1' });
+    };
+  }
+
+  /* ══════════════════════════════════════════════════════════════
      КАЗНА
      CUBE на счетах людей это ОБЯЗАТЕЛЬСТВО площадки, а не её деньги.
      Эта вкладка существует, чтобы эту разницу было видно глазами.
@@ -1652,11 +1713,14 @@ input.отметка{ width:18px; height:18px; margin:0; cursor:pointer; accent-
   function вкладкаКазна(п) {
     /* v=1092 · автовывод: старый сервер этого адреса не знает — тогда без карточки. */
     Promise.all([спрос('/admin/treasury'), спрос('/admin/payouts?status=open'),
-                 спрос('/admin/autopayout').catch(function () { return null; })])
+                 спрос('/admin/autopayout').catch(function () { return null; }),
+                 /* v=1275 · бонус за вход по приглашению */
+                 спрос('/admin/referral').catch(function () { return null; })])
       .then(function (оба) {
         var к = (оба[0] || {})['treasury'] || {};
         var очередь = (оба[1] || {})['payouts'] || [];
         var ав = оба[2];
+        var рф = оба[3];
         п.innerHTML =
           (ав ? картаАвтовывод(ав) : '')
         + карта('<b>Касса</b>'
@@ -1709,9 +1773,12 @@ input.отметка{ width:18px; height:18px; margin:0; cursor:pointer; accent-
             + '<div class="ряд" style="margin-top:12px">'
             + '<button id="кч-оживить">Оживить ключ</button>'
             + '<button id="кч-поднять">Поднять тариф</button>'
-            + '<span class="тихо" id="кч-итог"></span></div>', 0, 'ключ');
+            + '<span class="тихо" id="кч-итог"></span></div>', 0, 'ключ')
+        + (рф ? картаПриглашения(рф) : '');
         подменю(п, [['касса', 'Касса'], ['очередь', 'Выплаты', очередь.length, очередь.length > 0]]
-                   .concat(ав ? [['авто', 'Автовывод']] : []).concat([['ключ', 'Ключ человека']]));
+                   .concat(ав ? [['авто', 'Автовывод']] : []).concat([['ключ', 'Ключ человека']])
+                   .concat(рф ? [['приглашения', 'Приглашения']] : []));
+        if (рф) приглашенияКнопки();
 
         var ак = document.getElementById('ав-тумблер');
         if (ак) ак.onclick = function () {

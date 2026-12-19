@@ -68,8 +68,8 @@ CW.словарь('de', {
     'Fast alles geht per Stimme: die Bereiche, das Spiel, die Formen, die Figuren, mehr als neunzig Befehle. Die vollständige Liste in allen zwanzig Sprachen steht auf der Seite Sprachbefehle: sie öffnet sich aus der Darstellung oder mit dem Satz „Sprachbefehle“. Der Schalter für Antwort laut oder still ist ebenfalls dort.',
   'Документы открываются из кабинета: меню аккаунта → «Документы». Их семь: пользовательское соглашение, политика конфиденциальности, правила сообщества, начисления и лимиты, свайп и платежи, подписка и ключи, камера и микрофон. Можно и голосом, скажи «документы».':
     'Die Dokumente öffnen sich aus dem Kontomenü → Dokumente. Es sind sieben: die Nutzungsbedingungen, die Datenschutzerklärung, die Gemeinschaftsregeln, Gutschriften und Grenzen, Swap und Zahlungen, Abo und Schlüssel, Kamera und Mikrofon. Auch per Stimme, sag einfach „Dokumente“.',
-  'Приглашения дают CUBE, когда приглашённый оплачивает подписку. Своя ссылка, в разделе приглашений.':
-    'Einladungen geben CUBE, wenn der Eingeladene ein Abo bezahlt. Dein eigener Link steht im Bereich der Einladungen.',
+  "Пригласи друга по своей ссылке: когда он впервые войдёт, вы оба сразу получите бонус CUBE, а когда он оплатит подписку, CUBE придут и тебе. Ссылка в «Рефералах» и под кнопкой «Позвать друга».":
+    "Lade einen Freund über deinen Link ein: Meldet er sich zum ersten Mal an, bekommt ihr beide sofort einen CUBE-Bonus, und wenn er ein Abo bezahlt, bekommst auch du CUBE. Der Link steht unter „Empfehlungen“ und hinter der Schaltfläche „Freund einladen“.",
   'Портфолио: витрина профиля: обложка, описание и работы. Оформление обложки и рамки меняется Цветом 3.':
     'Das Portfolio ist das Schaufenster des Profils: Titelbild, Beschreibung und Arbeiten. Das Aussehen von Titelbild und Rahmen ändert Farbe 3.',
   'Аналитика показывает, что происходит с кубами и постами: просмотры, реакции, приток людей.':
