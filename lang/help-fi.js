@@ -792,8 +792,8 @@ CW.словарь('fi', {
     "Kvarc on kryptopörssisimulaattori kohdassa ”Ansaitse”. Avaa se ja käy opastus läpi, sen jälkeen se ohjaa itse.",
   "Что такое дух?":
     "Mikä henki on?",
-  "Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
-    "Avatarisi lasisen muodon sisällä. Se lentää kaikilla sivuilla ja ikkunoiden päällä, napautus avaa valikon. Vieras ilman avainta näkee sen aloitussivulla.",
+  "Это твой ангел-хранитель. Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
+    "Se on suojelusenkelisi. Avatarisi lasisen muodon sisällä. Se lentää kaikilla sivuilla ja ikkunoiden päällä, napautus avaa valikon. Vieras ilman avainta näkee sen aloitussivulla.",
   "Как поменять форму духа?":
     "Miten muutan hengen muotoa?",
   "Меню духа → «Цвет и прозрачность». Там 20 форм в слайдере: от куба и шара до сердца и молнии. Внутри «Мой аватар внутри» или «Просто свет».":

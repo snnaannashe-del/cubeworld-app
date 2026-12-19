@@ -792,8 +792,8 @@ CW.словарь('vi', {
     "Kvarc là trình mô phỏng sàn tiền mã hóa trong «Kiếm tiền». Mở nó và học phần hướng dẫn, sau đó nó tự dẫn bạn.",
   "Что такое дух?":
     "Linh hồn là gì?",
-  "Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
-    "Avatar của bạn bên trong một hình bằng kính. Nó bay trên mọi trang và phía trên cửa sổ, chạm vào là mở menu. Khách chưa có chìa khóa thấy nó trên trang chủ.",
+  "Это твой ангел-хранитель. Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
+    "Đó là thiên thần hộ mệnh của bạn. Avatar của bạn bên trong một hình bằng kính. Nó bay trên mọi trang và phía trên cửa sổ, chạm vào là mở menu. Khách chưa có chìa khóa thấy nó trên trang chủ.",
   "Как поменять форму духа?":
     "Đổi hình dạng linh hồn thế nào?",
   "Меню духа → «Цвет и прозрачность». Там 20 форм в слайдере: от куба и шара до сердца и молнии. Внутри «Мой аватар внутри» или «Просто свет».":

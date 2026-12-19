@@ -792,8 +792,8 @@ CW.словарь('id', {
     "Kvarc adalah simulator bursa kripto di “Dapatkan”. Buka dan ikuti tutorialnya, setelah itu ia memandumu sendiri.",
   "Что такое дух?":
     "Apa itu roh?",
-  "Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
-    "Avatarmu di dalam bentuk kaca. Ia terbang di semua halaman dan di atas jendela, ketukan membuka menunya. Tamu tanpa kunci melihatnya di halaman depan.",
+  "Это твой ангел-хранитель. Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
+    "Ia adalah malaikat pelindungmu. Avatarmu di dalam bentuk kaca. Ia terbang di semua halaman dan di atas jendela, ketukan membuka menunya. Tamu tanpa kunci melihatnya di halaman depan.",
   "Как поменять форму духа?":
     "Bagaimana mengubah bentuk roh?",
   "Меню духа → «Цвет и прозрачность». Там 20 форм в слайдере: от куба и шара до сердца и молнии. Внутри «Мой аватар внутри» или «Просто свет».":

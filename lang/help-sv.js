@@ -792,8 +792,8 @@ CW.словарь('sv', {
     "Kvarc är en kryptobörssimulator under ”Tjäna”. Öppna den och gå igenom introduktionen, sedan guidar den dig själv.",
   "Что такое дух?":
     "Vad är anden?",
-  "Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
-    "Din avatar inuti en glasform. Den flyger över alla sidor och ovanför fönster, ett tryck öppnar menyn. En gäst utan nyckel ser den på startsidan.",
+  "Это твой ангел-хранитель. Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
+    "Den är din skyddsängel. Din avatar inuti en glasform. Den flyger över alla sidor och ovanför fönster, ett tryck öppnar menyn. En gäst utan nyckel ser den på startsidan.",
   "Как поменять форму духа?":
     "Hur ändrar jag andens form?",
   "Меню духа → «Цвет и прозрачность». Там 20 форм в слайдере: от куба и шара до сердца и молнии. Внутри «Мой аватар внутри» или «Просто свет».":

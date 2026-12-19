@@ -792,8 +792,8 @@ CW.словарь('tr', {
     "Kvarc, “Kazan” bölümündeki bir kripto borsa simülatörüdür. Aç ve eğitimini tamamla, sonra seni kendisi yönlendirir.",
   "Что такое дух?":
     "Ruh nedir?",
-  "Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
-    "Cam bir şeklin içindeki avatarın. Tüm sayfalarda ve pencerelerin üstünde uçar, dokunuş menüsünü açar. Anahtarı olmayan misafir onu giriş sayfasında görür.",
+  "Это твой ангел-хранитель. Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
+    "O senin koruyucu meleğin. Cam bir şeklin içindeki avatarın. Tüm sayfalarda ve pencerelerin üstünde uçar, dokunuş menüsünü açar. Anahtarı olmayan misafir onu giriş sayfasında görür.",
   "Как поменять форму духа?":
     "Ruhun şeklini nasıl değiştiririm?",
   "Меню духа → «Цвет и прозрачность». Там 20 форм в слайдере: от куба и шара до сердца и молнии. Внутри «Мой аватар внутри» или «Просто свет».":
