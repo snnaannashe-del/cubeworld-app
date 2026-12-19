@@ -707,8 +707,8 @@ CW.словарь('sv', {
     "Vip 3, Silver 10, Gold 20 plagg per dygn. Räkningen går per UTC-dygn och nollställs vid midnatt.",
   "Кому идут деньги за вещи?":
     "Vem får pengarna för plagg?",
-  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
-    "För plagg från kreatörer hälften var: hälften till kreatören, hälften till plattformen. Likadant dricks och gåvor. För Samlarobjekt går allt till plattformen.",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же подарки за вещи. Чаевые за вещь приходят автору целиком. За вещи из «Коллекций» всё идёт площадке.":
+    "För plagg från kreatörer hälften var: hälften till kreatören, hälften till plattformen. Likadant gåvor. Dricks för ett plagg går i sin helhet till kreatören. För Samlarobjekt går allt till plattformen.",
   "Что будет, если на вещь пожалуются?":
     "Vad händer om ett plagg anmäls?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
@@ -760,8 +760,8 @@ CW.словарь('sv', {
     "Konst och låtar: med prisknappen i verkets fönster. Spel och appar: i redigeraren. Den som redan köpt behåller det.",
   "Кому идут деньги за покупку работы?":
     "Vem får pengarna när ett verk köps?",
-  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
-    "Hälften var: hälften till upphovsmannen, hälften till plattformen. Dricks och gåvor till verk delas likadant.",
+  "Пополам: половина автору, половина площадке. Так же делятся подарки к работам. Чаевые приходят автору целиком.":
+    "Hälften var: hälften till upphovsmannen, hälften till plattformen. Gåvor till verk delas likadant. Dricks går i sin helhet till upphovsmannen.",
   "Что такое карта миссий?":
     "Vad är uppdragskartan?",
   "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
@@ -820,13 +820,13 @@ CW.словарь('sv', {
     "Den första ikonen i profilens sidhuvud. Den öppnar personens 3D-figur, som du kan snurra. I din egen profil finns knappen ”Redigera avatar” där.",
   "Можно ли дать чаевые или подарок человеку просто так?":
     "Kan jag ge någon dricks eller en gåva bara sådär?",
-  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
-    "Ja: i någon annans profil, avatarikonen → ”Dricks” eller ”Gåva”. Inte för ett inlägg eller verk, bara sådär. Hälften till personen, hälften till plattformen.",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Чаевые приходят человеку целиком, подарок делится пополам с площадкой.":
+    "Ja: i någon annans profil, avatarikonen → ”Dricks” eller ”Gåva”. Inte för ett inlägg eller verk, bara sådär. Dricks går i sin helhet till personen, en gåva delas lika med plattformen.",
   "Как поставить свой аватар в «Танцах с кубами»?":
     "Hur sätter jag min avatar i ”Dans med kuber”?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "”Dans med kuber” → ”Figur” → första rutan ”Min avatar”. Den står mitt i världen i stället för pandan, med kuberna runt omkring. Klappa, kittla, slå, gester, egna handlingar och röst fungerar, och den syns i 2D, 3D och i sändning.",
-  /* v=1219 · чаевые автору теперь тоже 50/50 */
-  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
-    "Skickar CUBE till skaparen: hälften till skaparen, hälften till plattformen, som med alla pengar från folk. Belopp 1, 5, 10, 25 eller eget.",
+  /* v=1264 · чаевые автору целиком, подарки 50/50 */
+  "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
+    "Skickar CUBE till skaparen. Dricks är en personlig betalning: den går i sin helhet till skaparen, plattformen tar ingenting. Belopp 1, 5, 10, 25 eller eget.",
 });

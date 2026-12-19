@@ -710,8 +710,8 @@ CW.словарь('en', {
     "Vip 3, Silver 10, Gold 20 items a day. The count runs by UTC days and resets at midnight.",
   "Кому идут деньги за вещи?":
     "Who gets the money for items?",
-  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
-    "For items from creators, half and half: half to the creator, half to the platform. Same for tips and gifts for items. For Collectibles everything goes to the platform.",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же подарки за вещи. Чаевые за вещь приходят автору целиком. За вещи из «Коллекций» всё идёт площадке.":
+    "For items from creators, half and half: half to the creator, half to the platform. Same for gifts for items. Tips for an item reach the creator in full. For Collectibles everything goes to the platform.",
   "Что будет, если на вещь пожалуются?":
     "What happens if an item is reported?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
@@ -763,8 +763,8 @@ CW.словарь('en', {
     "Art and tracks: with the price button in your work's window. Games and apps: in the editor. Anyone who already bought it keeps it.",
   "Кому идут деньги за покупку работы?":
     "Who gets the money when a work is bought?",
-  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
-    "Half and half: half to the author, half to the platform. Tips and gifts for works are split the same way.",
+  "Пополам: половина автору, половина площадке. Так же делятся подарки к работам. Чаевые приходят автору целиком.":
+    "Half and half: half to the author, half to the platform. Gifts for works are split the same way. Tips reach the author in full.",
   "Что такое карта миссий?":
     "What is the mission map?",
   "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
@@ -823,13 +823,13 @@ CW.словарь('en', {
     "The first icon in the profile header. It opens the person's 3D figure, which you can spin. In your own profile it has an “Edit avatar” button.",
   "Можно ли дать чаевые или подарок человеку просто так?":
     "Can I give someone a tip or a gift just because?",
-  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
-    "Yes: in someone's profile, avatar icon → “Tip” or “Gift”. Not for a post or a work, just because. Half goes to the person, half to the platform.",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Чаевые приходят человеку целиком, подарок делится пополам с площадкой.":
+    "Yes: in someone's profile, avatar icon → “Tip” or “Gift”. Not for a post or a work, just because. A tip reaches the person in full, a gift is split half and half with the platform.",
   "Как поставить свой аватар в «Танцах с кубами»?":
     "How do I put my avatar in “Dances with cubes”?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "“Dances with cubes” → “Character” → the first tile, “My avatar”. It stands in the middle of the world instead of the panda, with the cubes flying around. Pet, tickle, hit, gestures, your own actions and voice all work, and it is visible in 2D, 3D and on a live stream.",
-  /* v=1219 · чаевые автору теперь тоже 50/50 */
-  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
-    "Sends CUBE to the author: half to the author, half to the platform, as with all money from people. Amount 1, 5, 10, 25 or your own.",
+  /* v=1264 · чаевые автору целиком, подарки 50/50 */
+  "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
+    "Sends CUBE to the author. A tip is a personal payment: it reaches the author in full, the platform takes nothing from it. Amount 1, 5, 10, 25 or your own.",
 });

@@ -707,8 +707,8 @@ CW.словарь('id', {
     "Vip 3, Silver 10, Gold 20 item per hari. Hitungan berjalan per hari UTC dan direset tengah malam.",
   "Кому идут деньги за вещи?":
     "Siapa yang menerima uang dari item?",
-  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
-    "Untuk item dari kreator dibagi dua: setengah untuk kreator, setengah untuk platform. Begitu juga tip dan hadiah. Untuk Koleksi semuanya masuk ke platform.",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же подарки за вещи. Чаевые за вещь приходят автору целиком. За вещи из «Коллекций» всё идёт площадке.":
+    "Untuk item dari kreator dibagi dua: setengah untuk kreator, setengah untuk platform. Begitu juga hadiah. Tip untuk item sampai utuh ke kreator. Untuk Koleksi semuanya masuk ke platform.",
   "Что будет, если на вещь пожалуются?":
     "Apa yang terjadi jika item dilaporkan?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
@@ -760,8 +760,8 @@ CW.словарь('id', {
     "Seni dan lagu: dengan tombol harga di jendela karyamu. Game dan aplikasi: di editor. Yang sudah membeli tetap menyimpannya.",
   "Кому идут деньги за покупку работы?":
     "Siapa yang menerima uang saat karya dibeli?",
-  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
-    "Separuh-separuh: separuh untuk kreator, separuh untuk platform. Tip dan hadiah untuk karya dibagi sama.",
+  "Пополам: половина автору, половина площадке. Так же делятся подарки к работам. Чаевые приходят автору целиком.":
+    "Separuh-separuh: separuh untuk kreator, separuh untuk platform. Hadiah untuk karya dibagi sama. Tip sampai utuh ke kreator.",
   "Что такое карта миссий?":
     "Apa itu peta misi?",
   "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
@@ -820,13 +820,13 @@ CW.словарь('id', {
     "Ikon pertama di kepala profil. Membuka figur 3D orang itu yang bisa diputar. Di profilmu sendiri ada tombol “Ubah avatar”.",
   "Можно ли дать чаевые или подарок человеку просто так?":
     "Bisakah saya memberi tip atau hadiah kepada seseorang begitu saja?",
-  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
-    "Bisa: di profil orang lain, ikon avatar → “Tip” atau “Hadiah”. Bukan untuk postingan atau karya, begitu saja. Separuh untuk orang itu, separuh untuk platform.",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Чаевые приходят человеку целиком, подарок делится пополам с площадкой.":
+    "Bisa: di profil orang lain, ikon avatar → “Tip” atau “Hadiah”. Bukan untuk postingan atau karya, begitu saja. Tip sampai utuh ke orang itu, hadiah dibagi dua dengan platform.",
   "Как поставить свой аватар в «Танцах с кубами»?":
     "Bagaimana memasang avatar saya di “Tarian dengan kubus”?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "“Tarian dengan kubus” → “Karakter” → petak pertama “Avatarku”. Ia berdiri di tengah dunia menggantikan panda, kubus beterbangan di sekitarnya. Elus, gelitik, pukul, gerakan tangan, aksi sendiri, dan suara bekerja, dan ia terlihat di 2D, 3D, dan siaran.",
-  /* v=1219 · чаевые автору теперь тоже 50/50 */
-  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
-    "Mengirim CUBE ke pembuat: setengah untuk pembuat, setengah untuk platform, seperti semua uang dari orang. Jumlah 1, 5, 10, 25 atau sendiri.",
+  /* v=1264 · чаевые автору целиком, подарки 50/50 */
+  "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
+    "Mengirim CUBE ke pembuat. Tip adalah pembayaran pribadi: sampai utuh ke pembuat, platform tidak mengambil apa pun. Jumlah 1, 5, 10, 25 atau sendiri.",
 });

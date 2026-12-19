@@ -707,8 +707,8 @@ CW.словарь('nl', {
     "Vip 3, Silver 10, Gold 20 items per dag. Er wordt geteld per UTC-dag; om middernacht begint het opnieuw.",
   "Кому идут деньги за вещи?":
     "Wie krijgt het geld voor items?",
-  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
-    "Bij items van makers half-half: de helft naar de maker, de helft naar het platform. Zo ook fooien en cadeaus. Bij Verzamelingen gaat alles naar het platform.",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же подарки за вещи. Чаевые за вещь приходят автору целиком. За вещи из «Коллекций» всё идёт площадке.":
+    "Bij items van makers half-half: de helft naar de maker, de helft naar het platform. Zo ook cadeaus. Fooien voor een item gaan volledig naar de maker. Bij Verzamelingen gaat alles naar het platform.",
   "Что будет, если на вещь пожалуются?":
     "Wat gebeurt er als een item wordt gemeld?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
@@ -760,8 +760,8 @@ CW.словарь('nl', {
     "Kunst en tracks: met de prijsknop in het venster van je werk. Games en apps: in de editor. Wie al kocht, houdt het.",
   "Кому идут деньги за покупку работы?":
     "Wie krijgt het geld als een werk gekocht wordt?",
-  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
-    "Half om half: de helft naar de maker, de helft naar het platform. Fooien en cadeaus bij werken worden net zo verdeeld.",
+  "Пополам: половина автору, половина площадке. Так же делятся подарки к работам. Чаевые приходят автору целиком.":
+    "Half om half: de helft naar de maker, de helft naar het platform. Cadeaus bij werken worden net zo verdeeld. Fooien gaan volledig naar de maker.",
   "Что такое карта миссий?":
     "Wat is de missiekaart?",
   "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
@@ -820,13 +820,13 @@ CW.словарь('nl', {
     "Het eerste icoon in de kop van het profiel. Het opent de 3D-figuur van de persoon, die je kunt draaien. In je eigen profiel staat daar de knop „Avatar bewerken”.",
   "Можно ли дать чаевые или подарок человеку просто так?":
     "Kan ik iemand zomaar een fooi of cadeau geven?",
-  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
-    "Ja: in iemands profiel avatar-icoon → „Fooi” of „Cadeau”. Niet voor een bericht of werk, gewoon zomaar. De helft voor de persoon, de helft voor het platform.",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Чаевые приходят человеку целиком, подарок делится пополам с площадкой.":
+    "Ja: in iemands profiel avatar-icoon → „Fooi” of „Cadeau”. Niet voor een bericht of werk, gewoon zomaar. Een fooi gaat volledig naar de persoon, een cadeau wordt half om half met het platform gedeeld.",
   "Как поставить свой аватар в «Танцах с кубами»?":
     "Hoe zet ik mijn avatar in „Dansen met kubussen”?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "„Dansen met kubussen” → „Personage” → eerste tegel „Mijn avatar”. Hij staat midden in de wereld in plaats van de panda, met de kubussen eromheen. Aaien, kietelen, slaan, gebaren, eigen acties en stem werken, en hij is te zien in 2D, 3D en in een livestream.",
-  /* v=1219 · чаевые автору теперь тоже 50/50 */
-  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
-    "Stuurt CUBE naar de maker: de helft naar de maker, de helft naar het platform, zoals bij al het geld van mensen. Bedrag 1, 5, 10, 25 of eigen.",
+  /* v=1264 · чаевые автору целиком, подарки 50/50 */
+  "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
+    "Stuurt CUBE naar de maker. Een fooi is een persoonlijke betaling: die gaat volledig naar de maker, het platform houdt er niets van. Bedrag 1, 5, 10, 25 of eigen.",
 });

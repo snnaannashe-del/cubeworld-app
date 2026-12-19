@@ -707,8 +707,8 @@ CW.словарь('cs', {
     "Vip 3, Silver 10, Gold 20 věcí za den. Počítá se po dnech UTC a o půlnoci se nuluje.",
   "Кому идут деньги за вещи?":
     "Kdo dostane peníze za věci?",
-  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
-    "Za věci od tvůrců napůl: polovina tvůrci, polovina platformě. Stejně spropitné a dárky za věci. Za Sbírky jde vše platformě.",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же подарки за вещи. Чаевые за вещь приходят автору целиком. За вещи из «Коллекций» всё идёт площадке.":
+    "Za věci od tvůrců napůl: polovina tvůrci, polovina platformě. Stejně dárky za věci. Spropitné za věc dostane tvůrce celé. Za Sbírky jde vše platformě.",
   "Что будет, если на вещь пожалуются?":
     "Co se stane, když někdo věc nahlásí?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
@@ -760,8 +760,8 @@ CW.словарь('cs', {
     "Umění a skladby: tlačítkem s cenou v okně svého díla. Hry a aplikace: v editoru. Kdo už koupil, tomu zůstane.",
   "Кому идут деньги за покупку работы?":
     "Komu jdou peníze za koupi díla?",
-  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
-    "Napůl: polovina autorovi, polovina platformě. Stejně se dělí spropitné a dárky k dílům.",
+  "Пополам: половина автору, половина площадке. Так же делятся подарки к работам. Чаевые приходят автору целиком.":
+    "Napůl: polovina autorovi, polovina platformě. Stejně se dělí dárky k dílům. Spropitné dostane autor celé.",
   "Что такое карта миссий?":
     "Co je mapa misí?",
   "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
@@ -820,13 +820,13 @@ CW.словарь('cs', {
     "První ikona v záhlaví profilu. Otevře prostorovou postavu člověka, kterou lze otáčet. Ve vlastním profilu je tam tlačítko „Upravit avatara“.",
   "Можно ли дать чаевые или подарок человеку просто так?":
     "Můžu někomu dát spropitné nebo dárek jen tak?",
-  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
-    "Ano: v cizím profilu ikona avatara → „Spropitné“ nebo „Dárek“. Ne za příspěvek ani dílo, jen tak. Polovina tomu člověku, polovina platformě.",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Чаевые приходят человеку целиком, подарок делится пополам с площадкой.":
+    "Ano: v cizím profilu ikona avatara → „Spropitné“ nebo „Dárek“. Ne za příspěvek ani dílo, jen tak. Spropitné dostane ten člověk celé, dárek se dělí napůl s platformou.",
   "Как поставить свой аватар в «Танцах с кубами»?":
     "Jak dát svého avatara do „Tanců s kostkami“?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "„Tance s kostkami“ → „Postava“ → první dlaždice „Můj avatar“. Stane uprostřed světa místo pandy a kostky létají kolem. Pohladit, polechtat, praštit, gesta, vlastní akce i hlas fungují, je vidět ve 2D, 3D i ve vysílání.",
-  /* v=1219 · чаевые автору теперь тоже 50/50 */
-  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
-    "Pošle CUBE autorovi: polovina autorovi, polovina platformě, jako u všech peněz od lidí. Částka 1, 5, 10, 25 nebo vlastní.",
+  /* v=1264 · чаевые автору целиком, подарки 50/50 */
+  "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
+    "Pošle CUBE autorovi. Spropitné je osobní platba: dorazí autorovi celé, platforma si z něj nic nebere. Částka 1, 5, 10, 25 nebo vlastní.",
 });

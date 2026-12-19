@@ -707,8 +707,8 @@ CW.словарь('fi', {
     "Vip 3, Silver 10, Gold 20 vaatetta vuorokaudessa. Laskenta kulkee UTC-vuorokausittain ja nollautuu keskiyöllä.",
   "Кому идут деньги за вещи?":
     "Kuka saa rahat vaatteista?",
-  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
-    "Tekijöiden vaatteista puoliksi: puolet tekijälle, puolet alustalle. Samoin juomarahat ja lahjat. Keräilyn vaatteista kaikki menee alustalle.",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же подарки за вещи. Чаевые за вещь приходят автору целиком. За вещи из «Коллекций» всё идёт площадке.":
+    "Tekijöiden vaatteista puoliksi: puolet tekijälle, puolet alustalle. Samoin lahjat. Juomaraha vaatteesta menee kokonaan tekijälle. Keräilyn vaatteista kaikki menee alustalle.",
   "Что будет, если на вещь пожалуются?":
     "Mitä tapahtuu, jos vaatteesta ilmoitetaan?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
@@ -760,8 +760,8 @@ CW.словарь('fi', {
     "Taide ja kappaleet: hintapainikkeella teoksen ikkunassa. Pelit ja sovellukset: editorissa. Jo ostanut saa pitää sen.",
   "Кому идут деньги за покупку работы?":
     "Kuka saa rahat, kun teos ostetaan?",
-  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
-    "Puoliksi: puolet tekijälle, puolet alustalle. Juomarahat ja lahjat teoksille jaetaan samoin.",
+  "Пополам: половина автору, половина площадке. Так же делятся подарки к работам. Чаевые приходят автору целиком.":
+    "Puoliksi: puolet tekijälle, puolet alustalle. Lahjat teoksille jaetaan samoin. Juomaraha menee kokonaan tekijälle.",
   "Что такое карта миссий?":
     "Mikä on tehtäväkartta?",
   "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
@@ -820,13 +820,13 @@ CW.словарь('fi', {
     "Profiilin yläosan ensimmäinen kuvake. Se avaa henkilön 3D-hahmon, jota voi pyörittää. Omassa profiilissa siinä on painike ”Muokkaa avataria”.",
   "Можно ли дать чаевые или подарок человеку просто так?":
     "Voinko antaa jollekulle juomarahaa tai lahjan muuten vain?",
-  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
-    "Kyllä: toisen profiilissa avatarkuvake → ”Juomaraha” tai ”Lahja”. Ei julkaisusta eikä teoksesta, muuten vain. Puolet henkilölle, puolet alustalle.",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Чаевые приходят человеку целиком, подарок делится пополам с площадкой.":
+    "Kyllä: toisen profiilissa avatarkuvake → ”Juomaraha” tai ”Lahja”. Ei julkaisusta eikä teoksesta, muuten vain. Juomaraha menee kokonaan henkilölle, lahja jaetaan puoliksi alustan kanssa.",
   "Как поставить свой аватар в «Танцах с кубами»?":
     "Miten laitan avatarini ”Tanssit kuutioiden kanssa” -osioon?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "”Tanssit kuutioiden kanssa” → ”Hahmo” → ensimmäinen ruutu ”Oma avatar”. Se nousee maailman keskelle pandan paikalle, ja kuutiot lentävät ympärillä. Silitys, kutitus, lyönti, eleet, omat toiminnot ja ääni toimivat, ja se näkyy 2D:ssä, 3D:ssä ja lähetyksessä.",
-  /* v=1219 · чаевые автору теперь тоже 50/50 */
-  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
-    "Lähettää CUBE-rahaa tekijälle: puolet tekijälle, puolet alustalle, kuten kaikki raha ihmisiltä. Summa 1, 5, 10, 25 tai oma.",
+  /* v=1264 · чаевые автору целиком, подарки 50/50 */
+  "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
+    "Lähettää CUBE-rahaa tekijälle. Juomaraha on henkilökohtainen maksu: se menee kokonaan tekijälle, alusta ei ota siitä mitään. Summa 1, 5, 10, 25 tai oma.",
 });
