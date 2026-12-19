@@ -707,8 +707,8 @@ CW.словарь('nb', {
     "Vip 3, Silver 10, Gold 20 plagg per døgn. Tellingen går per UTC-døgn og nullstilles ved midnatt.",
   "Кому идут деньги за вещи?":
     "Hvem får pengene for plagg?",
-  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
-    "For plagg fra skapere halvt om halvt: halvparten til skaperen, halvparten til plattformen. Det samme med tips og gaver. For Samleobjekter går alt til plattformen.",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же подарки за вещи. Чаевые за вещь приходят автору целиком. За вещи из «Коллекций» всё идёт площадке.":
+    "For plagg fra skapere halvt om halvt: halvparten til skaperen, halvparten til plattformen. Det samme med gaver. Tips for et plagg går i sin helhet til skaperen. For Samleobjekter går alt til plattformen.",
   "Что будет, если на вещь пожалуются?":
     "Hva skjer hvis et plagg blir rapportert?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
@@ -760,8 +760,8 @@ CW.словарь('nb', {
     "Kunst og låter: med prisknappen i verkets vindu. Spill og apper: i redigereren. Den som allerede har kjøpt, beholder det.",
   "Кому идут деньги за покупку работы?":
     "Hvem får pengene når et verk kjøpes?",
-  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
-    "Halvt om halvt: halvparten til forfatteren, halvparten til plattformen. Tips og gaver til verk deles likt.",
+  "Пополам: половина автору, половина площадке. Так же делятся подарки к работам. Чаевые приходят автору целиком.":
+    "Halvt om halvt: halvparten til forfatteren, halvparten til plattformen. Gaver til verk deles likt. Tips går i sin helhet til forfatteren.",
   "Что такое карта миссий?":
     "Hva er oppdragskartet?",
   "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
@@ -820,13 +820,13 @@ CW.словарь('nb', {
     "Det første ikonet i toppen av profilen. Det åpner personens 3D-figur, som du kan snurre. I din egen profil er knappen «Rediger avatar» der.",
   "Можно ли дать чаевые или подарок человеку просто так?":
     "Kan jeg gi noen tips eller en gave bare sånn?",
-  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
-    "Ja: i en annens profil, avatarikonet → «Tips» eller «Gave». Ikke for et innlegg eller verk, bare sånn. Halvparten til personen, halvparten til plattformen.",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Чаевые приходят человеку целиком, подарок делится пополам с площадкой.":
+    "Ja: i en annens profil, avatarikonet → «Tips» eller «Gave». Ikke for et innlegg eller verk, bare sånn. Tips går i sin helhet til personen, en gave deles halvt med plattformen.",
   "Как поставить свой аватар в «Танцах с кубами»?":
     "Hvordan setter jeg avataren min i «Dans med kuber»?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "«Dans med kuber» → «Figur» → første rute «Min avatar». Den står midt i verden i stedet for pandaen, med kubene rundt. Klappe, kile, slå, håndbevegelser, egne handlinger og stemme virker, og den synes i 2D, 3D og i sending.",
-  /* v=1219 · чаевые автору теперь тоже 50/50 */
-  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
-    "Sender CUBE til forfatteren: halvparten til forfatteren, halvparten til plattformen, som med alle penger fra folk. Beløp 1, 5, 10, 25 eller eget.",
+  /* v=1264 · чаевые автору целиком, подарки 50/50 */
+  "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
+    "Sender CUBE til forfatteren. Tips er en personlig betaling: det går i sin helhet til forfatteren, plattformen tar ingenting. Beløp 1, 5, 10, 25 eller eget.",
 });

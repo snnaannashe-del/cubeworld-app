@@ -707,8 +707,8 @@ CW.словарь('ro', {
     "Vip 3, Silver 10, Gold 20 de obiecte pe zi. Numărătoarea merge pe zile UTC și se resetează la miezul nopții.",
   "Кому идут деньги за вещи?":
     "Cine primește banii pentru obiecte?",
-  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
-    "Pentru obiectele de la creatori, jumătate-jumătate: jumătate creatorului, jumătate platformei. La fel bacșișurile și cadourile. Pentru Colecții totul merge la platformă.",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же подарки за вещи. Чаевые за вещь приходят автору целиком. За вещи из «Коллекций» всё идёт площадке.":
+    "Pentru obiectele de la creatori, jumătate-jumătate: jumătate creatorului, jumătate platformei. La fel cadourile. Bacșișurile pentru un obiect ajung întregi la creator. Pentru Colecții totul merge la platformă.",
   "Что будет, если на вещь пожалуются?":
     "Ce se întâmplă dacă un obiect e raportat?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
@@ -760,8 +760,8 @@ CW.словарь('ro', {
     "Artă și piese: cu butonul de preț din fereastra lucrării tale. Jocuri și aplicații: în editor. Cine a cumpărat deja o păstrează.",
   "Кому идут деньги за покупку работы?":
     "Cine primește banii când se cumpără o lucrare?",
-  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
-    "Jumătate-jumătate: jumătate autorului, jumătate platformei. Bacșișurile și cadourile pentru lucrări se împart la fel.",
+  "Пополам: половина автору, половина площадке. Так же делятся подарки к работам. Чаевые приходят автору целиком.":
+    "Jumătate-jumătate: jumătate autorului, jumătate platformei. Cadourile pentru lucrări se împart la fel. Bacșișurile ajung întregi la autor.",
   "Что такое карта миссий?":
     "Ce este harta misiunilor?",
   "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
@@ -820,13 +820,13 @@ CW.словарь('ro', {
     "Prima pictogramă din antetul profilului. Deschide figura 3D a persoanei, pe care o poți roti. În profilul tău e acolo butonul „Editează avatarul”.",
   "Можно ли дать чаевые или подарок человеку просто так?":
     "Pot da cuiva bacșiș sau un cadou pur și simplu?",
-  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
-    "Da: în profilul altcuiva, pictograma de avatar → „Bacșiș” sau „Cadou”. Nu pentru o postare sau o lucrare, pur și simplu. Jumătate persoanei, jumătate platformei.",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Чаевые приходят человеку целиком, подарок делится пополам с площадкой.":
+    "Da: în profilul altcuiva, pictograma de avatar → „Bacșiș” sau „Cadou”. Nu pentru o postare sau o lucrare, pur și simplu. Bacșișul ajunge întreg la persoană, cadoul se împarte pe jumătate cu platforma.",
   "Как поставить свой аватар в «Танцах с кубами»?":
     "Cum îmi pun avatarul în „Dansuri cu cuburi”?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "„Dansuri cu cuburi” → „Personaj” → prima pătrățică „Avatarul meu”. Stă în mijlocul lumii în locul ursului panda, cu cuburile zburând în jur. Mângâie, gâdilă, lovește, gesturi, acțiunile tale și vocea merg, se vede în 2D, 3D și în transmisiune.",
-  /* v=1219 · чаевые автору теперь тоже 50/50 */
-  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
-    "Trimite CUBE autorului: jumătate autorului, jumătate platformei, ca toți banii de la oameni. Suma 1, 5, 10, 25 sau proprie.",
+  /* v=1264 · чаевые автору целиком, подарки 50/50 */
+  "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
+    "Trimite CUBE autorului. Bacșișul e o plată personală: ajunge întreg la autor, platforma nu păstrează nimic din el. Suma 1, 5, 10, 25 sau proprie.",
 });

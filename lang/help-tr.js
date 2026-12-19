@@ -707,8 +707,8 @@ CW.словарь('tr', {
     "Vip 3, Silver 10, Gold 20 eşya. Sayım UTC günlerine göre yapılır ve gece yarısı sıfırlanır.",
   "Кому идут деньги за вещи?":
     "Eşyaların parası kime gider?",
-  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
-    "Üreticilerin eşyalarında yarı yarıya: yarısı üreticiye, yarısı platforma. Bahşiş ve hediyeler de öyle. Koleksiyonlarda hepsi platforma gider.",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же подарки за вещи. Чаевые за вещь приходят автору целиком. За вещи из «Коллекций» всё идёт площадке.":
+    "Üreticilerin eşyalarında yarı yarıya: yarısı üreticiye, yarısı platforma. Hediyeler de öyle. Bir eşya için bahşişin tamamı üreticiye gider. Koleksiyonlarda hepsi platforma gider.",
   "Что будет, если на вещь пожалуются?":
     "Bir eşya şikâyet edilirse ne olur?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
@@ -760,8 +760,8 @@ CW.словарь('tr', {
     "Sanat ve parçalar: eserinin penceresindeki fiyat düğmesiyle. Oyunlar ve uygulamalar: düzenleyicide. Zaten satın alan korur.",
   "Кому идут деньги за покупку работы?":
     "Bir eser satın alındığında para kime gider?",
-  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
-    "Yarı yarıya: yarısı yazara, yarısı platforma. Eserlere bahşiş ve hediyeler de aynı şekilde bölünür.",
+  "Пополам: половина автору, половина площадке. Так же делятся подарки к работам. Чаевые приходят автору целиком.":
+    "Yarı yarıya: yarısı yazara, yarısı platforma. Eserlere hediyeler de aynı şekilde bölünür. Bahşişin tamamı yazara gider.",
   "Что такое карта миссий?":
     "Görev haritası nedir?",
   "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
@@ -820,13 +820,13 @@ CW.словарь('tr', {
     "Profil başlığındaki ilk simge. Kişinin döndürülebilen 3B figürünü açar. Kendi profilinde orada “Avatarı düzenle” düğmesi var.",
   "Можно ли дать чаевые или подарок человеку просто так?":
     "Birine sadece öyle bahşiş ya da hediye verebilir miyim?",
-  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
-    "Evet: başkasının profilinde avatar simgesi → “Bahşiş” ya da “Hediye”. Gönderi ya da eser için değil, sadece öyle. Yarısı kişiye, yarısı platforma.",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Чаевые приходят человеку целиком, подарок делится пополам с площадкой.":
+    "Evet: başkasının profilinde avatar simgesi → “Bahşiş” ya da “Hediye”. Gönderi ya da eser için değil, sadece öyle. Bahşişin tamamı kişiye gider, hediye platformla yarı yarıya bölünür.",
   "Как поставить свой аватар в «Танцах с кубами»?":
     "Avatarımı “Küplerle dans”a nasıl koyarım?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "“Küplerle dans” → “Karakter” → ilk kutu “Avatarım”. Pandanın yerine dünyanın ortasında durur, küpler etrafında uçar. Sevme, gıdıklama, vurma, el hareketleri, kendi eylemlerin ve ses çalışır; 2B, 3B ve yayında görünür.",
-  /* v=1219 · чаевые автору теперь тоже 50/50 */
-  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
-    "Yazara CUBE gönderir: insanlardan gelen tüm paralar gibi yarısı yazara, yarısı platforma. Tutar 1, 5, 10, 25 veya kendi tutarın.",
+  /* v=1264 · чаевые автору целиком, подарки 50/50 */
+  "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
+    "Yazara CUBE gönderir. Bahşiş kişisel bir ödemedir: tamamı yazara gider, platform ondan hiçbir şey almaz. Tutar 1, 5, 10, 25 veya kendi tutarın.",
 });

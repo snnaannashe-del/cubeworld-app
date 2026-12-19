@@ -707,8 +707,8 @@ CW.словарь('es', {
     "Vip 3, Silver 10, Gold 20 prendas al día. La cuenta va por días UTC y se reinicia a medianoche.",
   "Кому идут деньги за вещи?":
     "¿Para quién es el dinero de las prendas?",
-  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
-    "En las prendas de creadores, a medias: la mitad para el creador, la mitad para la plataforma. Igual con propinas y regalos. En las Colecciones todo va a la plataforma.",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же подарки за вещи. Чаевые за вещь приходят автору целиком. За вещи из «Коллекций» всё идёт площадке.":
+    "En las prendas de creadores, a medias: la mitad para el creador, la mitad para la plataforma. Igual con los regalos. Las propinas por una prenda llegan completas al creador. En las Colecciones todo va a la plataforma.",
   "Что будет, если на вещь пожалуются?":
     "¿Qué pasa si denuncian una prenda?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
@@ -760,8 +760,8 @@ CW.словарь('es', {
     "Arte y pistas: con el botón de precio en la ventana de tu obra. Juegos y apps: en el editor. Quien ya compró la conserva.",
   "Кому идут деньги за покупку работы?":
     "¿Quién recibe el dinero cuando se compra una obra?",
-  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
-    "A medias: la mitad para el autor, la mitad para la plataforma. Las propinas y regalos para obras se reparten igual.",
+  "Пополам: половина автору, половина площадке. Так же делятся подарки к работам. Чаевые приходят автору целиком.":
+    "A medias: la mitad para el autor, la mitad para la plataforma. Los regalos para obras se reparten igual. Las propinas llegan completas al autor.",
   "Что такое карта миссий?":
     "¿Qué es el mapa de misiones?",
   "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
@@ -820,13 +820,13 @@ CW.словарь('es', {
     "El primer icono de la cabecera del perfil. Abre la figura 3D de la persona, que puedes girar. En tu propio perfil está el botón «Editar avatar».",
   "Можно ли дать чаевые или подарок человеку просто так?":
     "¿Puedo dar una propina o un regalo a alguien porque sí?",
-  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
-    "Sí: en el perfil de otra persona, icono de avatar → «Propina» o «Regalo». No por una publicación ni por una obra, porque sí. La mitad para la persona, la mitad para la plataforma.",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Чаевые приходят человеку целиком, подарок делится пополам с площадкой.":
+    "Sí: en el perfil de otra persona, icono de avatar → «Propina» o «Regalo». No por una publicación ni por una obra, porque sí. La propina llega completa a la persona, el regalo se reparte a medias con la plataforma.",
   "Как поставить свой аватар в «Танцах с кубами»?":
     "¿Cómo pongo mi avatar en «Bailes con cubos»?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "«Bailes con cubos» → «Personaje» → primera casilla «Mi avatar». Se pone en medio del mundo en lugar del panda, con los cubos volando alrededor. Acariciar, cosquillas, golpear, gestos, tus acciones y la voz funcionan, y se ve en 2D, 3D y en directo.",
-  /* v=1219 · чаевые автору теперь тоже 50/50 */
-  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
-    "Envía CUBE al autor: la mitad al autor, la mitad a la plataforma, como todo el dinero de la gente. Cantidad 1, 5, 10, 25 o la tuya.",
+  /* v=1264 · чаевые автору целиком, подарки 50/50 */
+  "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
+    "Envía CUBE al autor. La propina es un pago personal: llega completa al autor, la plataforma no se queda nada. Cantidad 1, 5, 10, 25 o la tuya.",
 });
