@@ -4531,7 +4531,7 @@ CW.словарь('fr', {
   "Тебе ответили": "On t’a répondu",
   "Получи первый комментарий к своему посту.": "Reçois le premier commentaire sur ton post.",
   "Посмотри историю": "Regarde une story",
-  "Истории это кружки вверху ленты. Открой любую.": "Les stories sont les cercles en haut du fil. Ouvre-en une.",
+  "Истории это кружки вверху «Чатов». Открой любую.": "Les stories sont les cercles en haut de « Chats ». Ouvre-en une.",
   "Лайкни историю": "Aime une story",
   "Поставь сердце чужой истории.": "Mets un cœur à la story de quelqu’un.",
   "Ответь на историю": "Réponds à une story",

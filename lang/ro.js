@@ -4528,7 +4528,7 @@ CW.словарь('ro', {
   "Тебе ответили": "Ți-a răspuns cineva",
   "Получи первый комментарий к своему посту.": "Primește primul comentariu la postarea ta.",
   "Посмотри историю": "Vezi o poveste",
-  "Истории это кружки вверху ленты. Открой любую.": "Poveștile sunt cercurile din partea de sus a fluxului. Deschide oricare.",
+  "Истории это кружки вверху «Чатов». Открой любую.": "Poveștile sunt cercurile din partea de sus a „Chaturilor”. Deschide oricare.",
   "Лайкни историю": "Dă like unei povești",
   "Поставь сердце чужой истории.": "Dă o inimă poveștii cuiva.",
   "Ответь на историю": "Răspunde la o poveste",

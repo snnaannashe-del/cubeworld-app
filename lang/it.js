@@ -4528,7 +4528,7 @@ CW.словарь('it', {
   "Тебе ответили": "Ti hanno risposto",
   "Получи первый комментарий к своему посту.": "Ricevi il primo commento a un tuo post.",
   "Посмотри историю": "Guarda una storia",
-  "Истории это кружки вверху ленты. Открой любую.": "Le storie sono i cerchi in cima al feed. Aprine una.",
+  "Истории это кружки вверху «Чатов». Открой любую.": "Le storie sono i cerchi in cima a «Chat». Aprine una.",
   "Лайкни историю": "Metti mi piace a una storia",
   "Поставь сердце чужой истории.": "Metti un cuore alla storia di qualcuno.",
   "Ответь на историю": "Rispondi a una storia",

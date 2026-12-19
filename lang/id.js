@@ -4528,7 +4528,7 @@ CW.словарь('id', {
   "Тебе ответили": "Ada yang membalas",
   "Получи первый комментарий к своему посту.": "Dapatkan komentar pertama di postinganmu.",
   "Посмотри историю": "Tonton cerita",
-  "Истории это кружки вверху ленты. Открой любую.": "Cerita adalah lingkaran di atas feed. Buka mana saja.",
+  "Истории это кружки вверху «Чатов». Открой любую.": "Cerita adalah lingkaran di atas Obrolan. Buka mana saja.",
   "Лайкни историю": "Sukai cerita",
   "Поставь сердце чужой истории.": "Beri hati pada cerita orang lain.",
   "Ответь на историю": "Balas cerita",

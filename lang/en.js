@@ -4643,7 +4643,7 @@ CW.словарь('en', {
   "Тебе ответили": "Someone replied",
   "Получи первый комментарий к своему посту.": "Get your first comment on your post.",
   "Посмотри историю": "Watch a story",
-  "Истории это кружки вверху ленты. Открой любую.": "Stories are the circles at the top of the feed. Open any of them.",
+  "Истории это кружки вверху «Чатов». Открой любую.": "Stories are the circles at the top of Chats. Open any of them.",
   "Лайкни историю": "Like a story",
   "Поставь сердце чужой истории.": "Give someone's story a heart.",
   "Ответь на историю": "Reply to a story",

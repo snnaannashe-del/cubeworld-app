@@ -4528,7 +4528,7 @@ CW.словарь('nb', {
   "Тебе ответили": "Noen svarte",
   "Получи первый комментарий к своему посту.": "Få den første kommentaren på innlegget ditt.",
   "Посмотри историю": "Se en historie",
-  "Истории это кружки вверху ленты. Открой любую.": "Historier er sirklene øverst i feeden. Åpne hvilken som helst.",
+  "Истории это кружки вверху «Чатов». Открой любую.": "Historier er sirklene øverst i «Chatter». Åpne hvilken som helst.",
   "Лайкни историю": "Lik en historie",
   "Поставь сердце чужой истории.": "Gi andres historie et hjerte.",
   "Ответь на историю": "Svar på en historie",

@@ -4528,7 +4528,7 @@ CW.словарь('fi', {
   "Тебе ответили": "Sinulle vastattiin",
   "Получи первый комментарий к своему посту.": "Saa ensimmäinen kommentti julkaisuusi.",
   "Посмотри историю": "Katso tarina",
-  "Истории это кружки вверху ленты. Открой любую.": "Tarinat ovat ympyrät syötteen yläosassa. Avaa mikä tahansa.",
+  "Истории это кружки вверху «Чатов». Открой любую.": "Tarinat ovat ympyrät Chattien yläosassa. Avaa mikä tahansa.",
   "Лайкни историю": "Tykkää tarinasta",
   "Поставь сердце чужой истории.": "Anna sydän toisen tarinalle.",
   "Ответь на историю": "Vastaa tarinaan",
