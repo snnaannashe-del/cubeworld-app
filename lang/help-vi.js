@@ -707,8 +707,8 @@ CW.словарь('vi', {
     "Vip 3, Silver 10, Gold 20 món mỗi ngày. Bộ đếm tính theo ngày UTC và đặt lại lúc nửa đêm.",
   "Кому идут деньги за вещи?":
     "Tiền bán món đồ về tay ai?",
-  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
-    "Với đồ của nhà sáng tạo, chia đôi: một nửa cho người làm, một nửa cho nền tảng. Tip và quà cũng vậy. Với Sưu tầm, tất cả về nền tảng.",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же подарки за вещи. Чаевые за вещь приходят автору целиком. За вещи из «Коллекций» всё идёт площадке.":
+    "Với đồ của nhà sáng tạo, chia đôi: một nửa cho người làm, một nửa cho nền tảng. Quà cũng vậy. Tip cho món đồ đến tay người làm đầy đủ. Với Sưu tầm, tất cả về nền tảng.",
   "Что будет, если на вещь пожалуются?":
     "Điều gì xảy ra nếu món đồ bị báo cáo?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
@@ -760,8 +760,8 @@ CW.словарь('vi', {
     "Nghệ thuật và bản nhạc: bằng nút giá trong cửa sổ tác phẩm. Trò chơi và ứng dụng: trong trình chỉnh sửa. Ai đã mua vẫn giữ.",
   "Кому идут деньги за покупку работы?":
     "Ai nhận tiền khi tác phẩm được mua?",
-  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
-    "Chia đôi: một nửa cho tác giả, một nửa cho nền tảng. Tip và quà cho tác phẩm cũng chia như vậy.",
+  "Пополам: половина автору, половина площадке. Так же делятся подарки к работам. Чаевые приходят автору целиком.":
+    "Chia đôi: một nửa cho tác giả, một nửa cho nền tảng. Quà cho tác phẩm cũng chia như vậy. Tip đến tay tác giả đầy đủ.",
   "Что такое карта миссий?":
     "Bản đồ nhiệm vụ là gì?",
   "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
@@ -820,13 +820,13 @@ CW.словарь('vi', {
     "Biểu tượng đầu tiên ở đầu hồ sơ. Nó mở hình 3D của người đó, có thể xoay. Trong hồ sơ của bạn có nút «Sửa avatar».",
   "Можно ли дать чаевые или подарок человеку просто так?":
     "Tôi có thể tặng tip hoặc quà cho ai đó chỉ vì muốn thế không?",
-  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
-    "Có: trong hồ sơ người khác, biểu tượng avatar → «Tip» hoặc «Quà». Không phải cho bài đăng hay tác phẩm, chỉ vì muốn thế. Một nửa cho người đó, một nửa cho nền tảng.",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Чаевые приходят человеку целиком, подарок делится пополам с площадкой.":
+    "Có: trong hồ sơ người khác, biểu tượng avatar → «Tip» hoặc «Quà». Không phải cho bài đăng hay tác phẩm, chỉ vì muốn thế. Tip đến tay người đó đầy đủ, quà chia đôi với nền tảng.",
   "Как поставить свой аватар в «Танцах с кубами»?":
     "Đưa avatar của tôi vào «Nhảy cùng khối» thế nào?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "«Nhảy cùng khối» → «Nhân vật» → ô đầu tiên «Avatar của tôi». Nó đứng giữa thế giới thay cho gấu trúc, các khối bay quanh. Vuốt ve, cù, đánh, cử chỉ, hành động riêng và giọng nói đều hoạt động, hiện trong 2D, 3D và khi phát trực tiếp.",
-  /* v=1219 · чаевые автору теперь тоже 50/50 */
-  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
-    "Gửi CUBE cho tác giả: một nửa cho tác giả, một nửa cho nền tảng, như mọi khoản tiền từ mọi người. Số tiền 1, 5, 10, 25 hoặc tự nhập.",
+  /* v=1264 · чаевые автору целиком, подарки 50/50 */
+  "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
+    "Gửi CUBE cho tác giả. Tip là khoản trả riêng: đến tay tác giả đầy đủ, nền tảng không giữ lại gì. Số tiền 1, 5, 10, 25 hoặc tự nhập.",
 });

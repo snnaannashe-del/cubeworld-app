@@ -707,8 +707,8 @@ CW.словарь('da', {
     "Vip 3, Silver 10, Gold 20 ting pr. døgn. Der tælles i UTC-døgn, og tælleren nulstilles ved midnat.",
   "Кому идут деньги за вещи?":
     "Hvem får pengene for ting?",
-  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
-    "For ting fra skabere halv-halv: halvdelen til skaberen, halvdelen til platformen. Det samme med drikkepenge og gaver. For Samleobjekter går alt til platformen.",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же подарки за вещи. Чаевые за вещь приходят автору целиком. За вещи из «Коллекций» всё идёт площадке.":
+    "For ting fra skabere halv-halv: halvdelen til skaberen, halvdelen til platformen. Det samme med gaver. Drikkepenge for en ting går fuldt ud til skaberen. For Samleobjekter går alt til platformen.",
   "Что будет, если на вещь пожалуются?":
     "Hvad sker der, hvis en ting bliver anmeldt?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
@@ -760,8 +760,8 @@ CW.словарь('da', {
     "Kunst og numre: med prisknappen i værkets vindue. Spil og apps: i editoren. Den, der allerede har købt, beholder det.",
   "Кому идут деньги за покупку работы?":
     "Hvem får pengene, når et værk købes?",
-  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
-    "Halvt om halvt: halvdelen til forfatteren, halvdelen til platformen. Drikkepenge og gaver til værker deles ens.",
+  "Пополам: половина автору, половина площадке. Так же делятся подарки к работам. Чаевые приходят автору целиком.":
+    "Halvt om halvt: halvdelen til forfatteren, halvdelen til platformen. Gaver til værker deles ens. Drikkepenge går fuldt ud til forfatteren.",
   "Что такое карта миссий?":
     "Hvad er missionskortet?",
   "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
@@ -820,13 +820,13 @@ CW.словарь('da', {
     "Det første ikon i toppen af profilen. Det åbner personens 3D-figur, som du kan dreje. I din egen profil er knappen »Rediger avatar« der.",
   "Можно ли дать чаевые или подарок человеку просто так?":
     "Kan jeg give nogen drikkepenge eller en gave bare sådan?",
-  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
-    "Ja: i en andens profil, avatarikonet → »Drikkepenge« eller »Gave«. Ikke for et opslag eller værk, bare sådan. Halvdelen til personen, halvdelen til platformen.",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Чаевые приходят человеку целиком, подарок делится пополам с площадкой.":
+    "Ja: i en andens profil, avatarikonet → »Drikkepenge« eller »Gave«. Ikke for et opslag eller værk, bare sådan. Drikkepenge går fuldt ud til personen, en gave deles halvt med platformen.",
   "Как поставить свой аватар в «Танцах с кубами»?":
     "Hvordan sætter jeg min avatar i »Dans med terninger«?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "»Dans med terninger« → »Figur« → første felt »Min avatar«. Den står midt i verden i stedet for pandaen, med terningerne omkring. Ae, kilde, slå, håndbevægelser, egne handlinger og stemme virker, og den ses i 2D, 3D og i udsendelser.",
-  /* v=1219 · чаевые автору теперь тоже 50/50 */
-  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
-    "Sender CUBE til forfatteren: halvdelen til forfatteren, halvdelen til platformen, som med alle penge fra folk. Beløb 1, 5, 10, 25 eller dit eget.",
+  /* v=1264 · чаевые автору целиком, подарки 50/50 */
+  "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
+    "Sender CUBE til forfatteren. Drikkepenge er en personlig betaling: de går fuldt ud til forfatteren, platformen tager intet af dem. Beløb 1, 5, 10, 25 eller dit eget.",
 });

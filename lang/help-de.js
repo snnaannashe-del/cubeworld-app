@@ -707,8 +707,8 @@ CW.словарь('de', {
     "Vip 3, Silver 10, Gold 20 Teile pro Tag. Gezählt wird nach UTC-Tagen, um Mitternacht beginnt es neu.",
   "Кому идут деньги за вещи?":
     "Wer bekommt das Geld für Teile?",
-  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
-    "Bei Teilen von Creators halbe-halbe: die Hälfte an den Creator, die Hälfte an die Plattform. Genauso Trinkgeld und Geschenke für Teile. Bei Sammlerstücken geht alles an die Plattform.",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же подарки за вещи. Чаевые за вещь приходят автору целиком. За вещи из «Коллекций» всё идёт площадке.":
+    "Bei Teilen von Creators halbe-halbe: die Hälfte an den Creator, die Hälfte an die Plattform. Genauso Geschenke für Teile. Trinkgeld für ein Teil geht vollständig an den Creator. Bei Sammlerstücken geht alles an die Plattform.",
   "Что будет, если на вещь пожалуются?":
     "Was passiert, wenn ein Teil gemeldet wird?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
@@ -760,8 +760,8 @@ CW.словарь('de', {
     "Kunst und Tracks: mit dem Preis-Knopf im Fenster deines Werks. Spiele und Apps: im Editor. Wer schon gekauft hat, behält es.",
   "Кому идут деньги за покупку работы?":
     "Wer bekommt das Geld, wenn ein Werk gekauft wird?",
-  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
-    "Halbe-halbe: die Hälfte an den Creator, die Hälfte an die Plattform. Trinkgeld und Geschenke für Werke werden genauso geteilt.",
+  "Пополам: половина автору, половина площадке. Так же делятся подарки к работам. Чаевые приходят автору целиком.":
+    "Halbe-halbe: die Hälfte an den Creator, die Hälfte an die Plattform. Geschenke für Werke werden genauso geteilt. Trinkgeld geht vollständig an den Creator.",
   "Что такое карта миссий?":
     "Was ist die Missionskarte?",
   "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
@@ -820,13 +820,13 @@ CW.словарь('de', {
     "Das erste Symbol im Profilkopf. Es öffnet die 3D-Figur der Person, die du drehen kannst. Im eigenen Profil gibt es dort den Knopf „Avatar bearbeiten“.",
   "Можно ли дать чаевые или подарок человеку просто так?":
     "Kann ich jemandem einfach so Trinkgeld oder ein Geschenk geben?",
-  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
-    "Ja: in einem fremden Profil Avatar-Symbol → „Trinkgeld“ oder „Geschenk“. Nicht für einen Beitrag oder ein Werk, einfach so. Die Hälfte an die Person, die Hälfte an die Plattform.",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Чаевые приходят человеку целиком, подарок делится пополам с площадкой.":
+    "Ja: in einem fremden Profil Avatar-Symbol → „Trinkgeld“ oder „Geschenk“. Nicht für einen Beitrag oder ein Werk, einfach so. Trinkgeld geht vollständig an die Person, ein Geschenk wird halbe-halbe mit der Plattform geteilt.",
   "Как поставить свой аватар в «Танцах с кубами»?":
     "Wie stelle ich meinen Avatar in „Tanz mit Würfeln“?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "„Tanz mit Würfeln“ → „Figur“ → erste Kachel „Mein Avatar“. Er steht statt des Pandas mitten in der Welt, die Würfel fliegen um ihn herum. Streicheln, kitzeln, hauen, Gesten, eigene Aktionen und Stimme funktionieren, zu sehen in 2D, 3D und im Livestream.",
-  /* v=1219 · чаевые автору теперь тоже 50/50 */
-  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
-    "Sendet CUBE an den Autor: die Hälfte an den Autor, die Hälfte an die Plattform, wie bei allem Geld von Menschen. Betrag 1, 5, 10, 25 oder eigener.",
+  /* v=1264 · чаевые автору целиком, подарки 50/50 */
+  "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
+    "Sendet CUBE an den Autor. Trinkgeld ist eine persönliche Zahlung: Es kommt vollständig beim Autor an, die Plattform behält nichts davon. Betrag 1, 5, 10, 25 oder eigener.",
 });

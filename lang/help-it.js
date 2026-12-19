@@ -707,8 +707,8 @@ CW.словарь('it', {
     "Vip 3, Silver 10, Gold 20 capi al giorno. Il conto va per giorni UTC e si azzera a mezzanotte.",
   "Кому идут деньги за вещи?":
     "A chi vanno i soldi dei capi?",
-  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
-    "Per i capi dei creator, metà e metà: metà al creator, metà alla piattaforma. Lo stesso per mance e regali. Per il Collezionismo va tutto alla piattaforma.",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же подарки за вещи. Чаевые за вещь приходят автору целиком. За вещи из «Коллекций» всё идёт площадке.":
+    "Per i capi dei creator, metà e metà: metà al creator, metà alla piattaforma. Lo stesso per i regali. Le mance per un capo vanno per intero al creator. Per il Collezionismo va tutto alla piattaforma.",
   "Что будет, если на вещь пожалуются?":
     "Cosa succede se un capo viene segnalato?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
@@ -760,8 +760,8 @@ CW.словарь('it', {
     "Arte e brani: con il pulsante del prezzo nella finestra della tua opera. Giochi e app: nell’editor. Chi l’ha già comprata la tiene.",
   "Кому идут деньги за покупку работы?":
     "Chi riceve i soldi quando si compra un’opera?",
-  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
-    "Metà e metà: metà all’autore, metà alla piattaforma. Mance e regali per le opere si dividono allo stesso modo.",
+  "Пополам: половина автору, половина площадке. Так же делятся подарки к работам. Чаевые приходят автору целиком.":
+    "Metà e metà: metà all’autore, metà alla piattaforma. I regali per le opere si dividono allo stesso modo. Le mance vanno per intero all’autore.",
   "Что такое карта миссий?":
     "Cos’è la mappa delle missioni?",
   "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
@@ -820,13 +820,13 @@ CW.словарь('it', {
     "La prima icona nell’intestazione del profilo. Apre la figura 3D della persona, che puoi far girare. Nel tuo profilo c’è il pulsante «Modifica avatar».",
   "Можно ли дать чаевые или подарок человеку просто так?":
     "Posso dare una mancia o un regalo a qualcuno così, senza motivo?",
-  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
-    "Sì: nel profilo di un altro, icona dell’avatar → «Mancia» o «Regalo». Non per un post o un’opera, così. Metà alla persona, metà alla piattaforma.",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Чаевые приходят человеку целиком, подарок делится пополам с площадкой.":
+    "Sì: nel profilo di un altro, icona dell’avatar → «Mancia» o «Regalo». Non per un post o un’opera, così. La mancia va per intero alla persona, il regalo si divide a metà con la piattaforma.",
   "Как поставить свой аватар в «Танцах с кубами»?":
     "Come metto il mio avatar in «Balli con i cubi»?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "«Balli con i cubi» → «Personaggio» → prima casella «Il mio avatar». Compare in mezzo al mondo al posto del panda, con i cubi che volano intorno. Accarezzare, solletico, colpire, gesti, le tue azioni e la voce funzionano, e si vede in 2D, 3D e in diretta.",
-  /* v=1219 · чаевые автору теперь тоже 50/50 */
-  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
-    "Invia CUBE all’autore: metà all’autore, metà alla piattaforma, come tutti i soldi dalle persone. Importo 1, 5, 10, 25 o a scelta.",
+  /* v=1264 · чаевые автору целиком, подарки 50/50 */
+  "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
+    "Invia CUBE all’autore. La mancia è un pagamento personale: arriva per intero all’autore, la piattaforma non trattiene nulla. Importo 1, 5, 10, 25 o a scelta.",
 });

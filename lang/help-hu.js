@@ -707,8 +707,8 @@ CW.словарь('hu', {
     "Vip 3, Silver 10, Gold 20 tárgy naponta. A számlálás UTC-napok szerint megy, éjfélkor nullázódik.",
   "Кому идут деньги за вещи?":
     "Ki kapja a pénzt a tárgyakért?",
-  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
-    "Az alkotók tárgyainál fele-fele: fele az alkotóé, fele a platformé. Ugyanígy a borravaló és az ajándék. A Gyűjteményeknél minden a platformé.",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же подарки за вещи. Чаевые за вещь приходят автору целиком. За вещи из «Коллекций» всё идёт площадке.":
+    "Az alkotók tárgyainál fele-fele: fele az alkotóé, fele a platformé. Ugyanígy az ajándék. A tárgyért kapott borravaló teljes egészében az alkotóé. A Gyűjteményeknél minden a platformé.",
   "Что будет, если на вещь пожалуются?":
     "Mi történik, ha bejelentenek egy tárgyat?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
@@ -760,8 +760,8 @@ CW.словарь('hu', {
     "Művészet és számok: a mű ablakában az ár gombbal. Játékok és alkalmazások: a szerkesztőben. Aki már megvette, megtartja.",
   "Кому идут деньги за покупку работы?":
     "Ki kapja a pénzt, ha megvesznek egy művet?",
-  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
-    "Fele-fele: fele az alkotóé, fele a platformé. A művekhez adott borravaló és ajándék ugyanígy oszlik.",
+  "Пополам: половина автору, половина площадке. Так же делятся подарки к работам. Чаевые приходят автору целиком.":
+    "Fele-fele: fele az alkotóé, fele a platformé. A művekhez adott ajándék ugyanígy oszlik. A borravaló teljes egészében a szerzőé.",
   "Что такое карта миссий?":
     "Mi a küldetéstérkép?",
   "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
@@ -820,13 +820,13 @@ CW.словарь('hu', {
     "Az első ikon a profil fejlécében. Megnyitja az illető térbeli figuráját, amit forgatni lehet. A saját profilodban ott az „Avatar szerkesztése” gomb van.",
   "Можно ли дать чаевые или подарок человеку просто так?":
     "Adhatok valakinek borravalót vagy ajándékot csak úgy?",
-  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
-    "Igen: más profiljában avatar ikon → „Borravaló” vagy „Ajándék”. Nem bejegyzésért vagy műért, csak úgy. Fele az illetőé, fele a platformé.",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Чаевые приходят человеку целиком, подарок делится пополам с площадкой.":
+    "Igen: más profiljában avatar ikon → „Borravaló” vagy „Ajándék”. Nem bejegyzésért vagy műért, csak úgy. A borravaló teljes egészében az illetőé, az ajándék fele-fele oszlik a platformmal.",
   "Как поставить свой аватар в «Танцах с кубами»?":
     "Hogyan teszem az avataromat a „Tánc a kockákkal” részbe?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "„Tánc a kockákkal” → „Figura” → első csempe „Az avatarom”. A panda helyett a világ közepén áll, körülötte repülnek a kockák. Simogatás, csiklandozás, ütés, kézmozdulatok, saját műveletek és hang működnek, látszik 2D-ben, 3D-ben és élő adásban.",
-  /* v=1219 · чаевые автору теперь тоже 50/50 */
-  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
-    "CUBE-ot küld a szerzőnek: fele a szerzőé, fele a platformé, mint minden pénz az emberektől. Összeg 1, 5, 10, 25 vagy saját.",
+  /* v=1264 · чаевые автору целиком, подарки 50/50 */
+  "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
+    "CUBE-ot küld a szerzőnek. A borravaló személyes fizetés: teljes egészében a szerzőé, a platform semmit sem tart meg belőle. Összeg 1, 5, 10, 25 vagy saját.",
 });

@@ -707,8 +707,8 @@ CW.словарь('pl', {
     "Vip 3, Silver 10, Gold 20 rzeczy na dobę. Licznik idzie według dób UTC i zeruje się o północy.",
   "Кому идут деньги за вещи?":
     "Kto dostaje pieniądze za rzeczy?",
-  "За вещи от авторов пополам: половина автору, половина площадке. Так же чаевые и подарки за вещи. За вещи из «Коллекций» всё идёт площадке.":
-    "Za rzeczy od twórców po połowie: połowa dla twórcy, połowa dla platformy. Tak samo napiwki i prezenty. Za Kolekcje wszystko idzie do platformy.",
+  "За вещи от авторов пополам: половина автору, половина площадке. Так же подарки за вещи. Чаевые за вещь приходят автору целиком. За вещи из «Коллекций» всё идёт площадке.":
+    "Za rzeczy od twórców po połowie: połowa dla twórcy, połowa dla platformy. Tak samo prezenty. Napiwki za rzecz trafiają w całości do twórcy. Za Kolekcje wszystko idzie do platformy.",
   "Что будет, если на вещь пожалуются?":
     "Co się stanie, gdy ktoś zgłosi rzecz?",
   "5 жалоб от разных людей скрывают вещь: её видит только автор. Свою вещь можно удалить кнопкой с урной.":
@@ -760,8 +760,8 @@ CW.словарь('pl', {
     "Sztuka i utwory: przyciskiem z ceną w oknie swojej pracy. Gry i aplikacje: w edytorze. Kto już kupił, ten ją zachowuje.",
   "Кому идут деньги за покупку работы?":
     "Komu idą pieniądze za zakup pracy?",
-  "Пополам: половина автору, половина площадке. Так же делятся чаевые и подарки к работам.":
-    "Po połowie: połowa dla autora, połowa dla platformy. Tak samo dzielą się napiwki i prezenty do prac.",
+  "Пополам: половина автору, половина площадке. Так же делятся подарки к работам. Чаевые приходят автору целиком.":
+    "Po połowie: połowa dla autora, połowa dla platformy. Tak samo dzielą się prezenty do prac. Napiwki trafiają w całości do autora.",
   "Что такое карта миссий?":
     "Co to jest mapa misji?",
   "Пошаговое знакомство с CubeWorld, как прохождение игры: 125 уровней-планет в 25 зонах, от ключа до звания «Разум и Дух CubeWorld». У каждого уровня объяснение и кнопка «Начать», которая ведёт прямо туда.":
@@ -820,13 +820,13 @@ CW.словарь('pl', {
     "Pierwsza ikona w nagłówku profilu. Otwiera trójwymiarową postać osoby, którą można obracać. W twoim profilu jest tam przycisk „Edytuj awatara”.",
   "Можно ли дать чаевые или подарок человеку просто так?":
     "Czy mogę dać komuś napiwek albo prezent tak po prostu?",
-  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Половина человеку, половина площадке.":
-    "Tak: w cudzym profilu ikona awatara → „Napiwek” albo „Prezent”. Nie za post ani za pracę, tak po prostu. Połowa dla tej osoby, połowa dla platformy.",
+  "Да: в чужом профиле иконка аватара → «Чаевые» или «Подарок». Не за пост и не за работу, просто так. Чаевые приходят человеку целиком, подарок делится пополам с площадкой.":
+    "Tak: w cudzym profilu ikona awatara → „Napiwek” albo „Prezent”. Nie za post ani za pracę, tak po prostu. Napiwek trafia w całości do tej osoby, prezent dzieli się po połowie z platformą.",
   "Как поставить свой аватар в «Танцах с кубами»?":
     "Jak wstawić swojego awatara do „Tańców z kostkami”?",
   "«Танцы с кубами» → «Персонаж» → первая плитка «Мой аватар». Он встанет посреди мира вместо панды, кубы полетят вокруг. Погладить, пощекотать, побить, жесты, свои действия и голос работают, его видно в 2D, 3D и в эфире.":
     "„Tańce z kostkami” → „Postać” → pierwszy kafelek „Mój awatar”. Stanie na środku świata zamiast pandy, kostki polecą dookoła. Głaskanie, łaskotanie, uderzanie, gesty, własne akcje i głos działają, widać go w 2D, 3D i w transmisji.",
-  /* v=1219 · чаевые автору теперь тоже 50/50 */
-  "Отправляет CUBE автору: половина автору, половина площадке, как со всех денег от людей. Сумма 1, 5, 10, 25 или своя.":
-    "Wysyła CUBE autorowi: połowa autorowi, połowa platformie, jak wszystkie pieniądze od ludzi. Kwota 1, 5, 10, 25 lub własna.",
+  /* v=1264 · чаевые автору целиком, подарки 50/50 */
+  "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
+    "Wysyła CUBE autorowi. Napiwek to osobista płatność: trafia w całości do autora, platforma nic z niego nie bierze. Kwota 1, 5, 10, 25 lub własna.",
 });
