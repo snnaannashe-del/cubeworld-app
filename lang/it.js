@@ -5086,4 +5086,5 @@ CW.словарь('it', {
   "сверх предела на день": "oltre il limite del giorno",
   "Приглашение засчитывается только тому, кто входит впервые. Бонус за вход даётся не больше чем за {н} друзей в сутки.": "Un invito conta solo per chi entra per la prima volta. Il bonus d'ingresso si riceve per non più di {н} amici al giorno.",
   "Ключи выдаются анонимно. Приглашения с того же устройства или из той же сети не засчитываются. Бонусные CUBE можно тратить внутри CubeWorld, но не выводить.": "Le chiavi sono rilasciate in forma anonima. Gli inviti dallo stesso dispositivo o dalla stessa rete non contano. I CUBE bonus si possono spendere dentro CubeWorld, ma non prelevare.",
+  "А когда друг оплатит тариф, тебе придёт ещё {н}% от его оплаты.": "E quando il tuo amico paga un piano, ricevi anche il {н}% del suo pagamento.",
 });

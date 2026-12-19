@@ -5086,4 +5086,5 @@ CW.словарь('vi', {
   "сверх предела на день": "vượt giới hạn trong ngày",
   "Приглашение засчитывается только тому, кто входит впервые. Бонус за вход даётся не больше чем за {н} друзей в сутки.": "Lời mời chỉ được tính cho người vào lần đầu. Thưởng khi vào được trao cho tối đa {н} người bạn mỗi ngày.",
   "Ключи выдаются анонимно. Приглашения с того же устройства или из той же сети не засчитываются. Бонусные CUBE можно тратить внутри CubeWorld, но не выводить.": "Khóa được cấp ẩn danh. Lời mời từ cùng thiết bị hoặc cùng mạng không được tính. CUBE thưởng có thể tiêu trong CubeWorld nhưng không thể rút.",
+  "А когда друг оплатит тариф, тебе придёт ещё {н}% от его оплаты.": "Và khi người bạn trả tiền một gói, bạn nhận thêm {н}% số tiền họ trả.",
 });

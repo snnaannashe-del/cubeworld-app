@@ -5086,4 +5086,5 @@ CW.словарь('hu', {
   "сверх предела на день": "a napi korláton felül",
   "Приглашение засчитывается только тому, кто входит впервые. Бонус за вход даётся не больше чем за {н} друзей в сутки.": "A meghívás csak annak számít, aki először lép be. A belépési bónusz naponta legfeljebb {н} barát után jár.",
   "Ключи выдаются анонимно. Приглашения с того же устройства или из той же сети не засчитываются. Бонусные CUBE можно тратить внутри CubeWorld, но не выводить.": "A kulcsokat névtelenül adjuk ki. Az ugyanarról az eszközről vagy ugyanabból a hálózatból jövő meghívások nem számítanak. A bónusz CUBE a CubeWorldön belül elkölthető, de nem vehető fel.",
+  "А когда друг оплатит тариф, тебе придёт ещё {н}% от его оплаты.": "Amikor pedig a barátod kifizet egy csomagot, a fizetése {н}%-át is megkapod.",
 });

@@ -5086,4 +5086,5 @@ CW.словарь('ro', {
   "сверх предела на день": "peste limita zilei",
   "Приглашение засчитывается только тому, кто входит впервые. Бонус за вход даётся не больше чем за {н} друзей в сутки.": "O invitație se socotește doar pentru cine intră prima dată. Bonusul de intrare se dă pentru cel mult {н} prieteni pe zi.",
   "Ключи выдаются анонимно. Приглашения с того же устройства или из той же сети не засчитываются. Бонусные CUBE можно тратить внутри CubeWorld, но не выводить.": "Cheile se dau anonim. Invitațiile de pe același dispozitiv sau din aceeași rețea nu se socotesc. CUBE bonus se pot cheltui în CubeWorld, dar nu se pot retrage.",
+  "А когда друг оплатит тариф, тебе придёт ещё {н}% от его оплаты.": "Iar când prietenul plătește un plan, mai primești {н}% din plata lui.",
 });
