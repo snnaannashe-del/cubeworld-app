@@ -189,7 +189,12 @@ CW.модаль('social', function (данные) {
       '.сс-сп-пункт .подпись{position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);font-size:var(--ш);font-weight:700;line-height:1.1;white-space:nowrap;text-shadow:0 1px 4px #000;}',
       '.сс-сп-пункт.заперто .круг{opacity:.5;}',
       '.сс-сп-пункт.заперто .подпись{opacity:.6;}',
-      '.сс-сп-замок{position:absolute;top:-2px;inset-inline-end:-4px;font-size:calc(var(--р) * .26);line-height:1;filter:drop-shadow(0 1px 2px #000);}',
+      /* v=1282 · Анни: «иконка замочка — это обычный смайлик с раскладки?»
+         Был смайл 🔒: на iPhone, Android и Windows он разный и не в
+         стиле кнопок. Теперь наша линия из общего набора (значок
+         «замок»), золотой неон в тёмном кружке, одинаковый везде. */
+      '.сс-сп-замок{position:absolute;top:-3px;inset-inline-end:-5px;width:max(15px,calc(var(--р) * .36));height:max(15px,calc(var(--р) * .36));border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fbbf24;background:rgba(12,14,36,.95);border:1.5px solid #fbbf24;box-shadow:0 0 8px -1px #fbbf24;}',
+      '.сс-сп-замок svg{width:64%;height:64%;stroke-width:2.2;}',
       '.сс-сп-счёт{position:absolute;top:-3px;inset-inline-end:-5px;min-width:16px;height:16px;border-radius:8px;padding:0 4px;font-size:10.5px;font-weight:700;line-height:16px;background:#4a9eff;color:#fff;}',
       '.сс-сп-описание{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(440px,calc(100% - 32px));text-align:center;font-size:12px;line-height:1.4;color:rgba(255,255,255,.7);opacity:0;transition:opacity .3s;}',
       '.сс-сп.открыто .сс-сп-описание{opacity:1;}',
@@ -264,7 +269,9 @@ CW.модаль('social', function (данные) {
         var сколько = (СПИСОК[п.к] || []).length;
         б.classList.toggle('заперто', заперто(п));
         if (заперто(п)) {
-          б.appendChild(э('span', 'сс-сп-замок', '🔒'));
+          var замочек = э('span', 'сс-сп-замок');
+          замочек.innerHTML = CW.значок('замок');
+          б.appendChild(замочек);
           б.title = п.имя + ' · ' + Т('Выбрать тариф');
         } else {
           б.title = п.имя;
