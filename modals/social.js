@@ -83,7 +83,9 @@ CW.модаль('social', function (данные) {
       пример: 'blog.naver.com/id' },
     { к: 'kick',       имя: 'Kick',       цвет: '#53FC18', вид: 'рамка',
       пример: 'kick.com/name' },
-    { к: 'forbes',     имя: 'Forbes',     цвет: '#E5E5E5', вид: 'лента',
+    /* v=1268 · Анни: «жёлтого там не вижу, надо добавить цвет». Forbes
+       был серым, как X, Threads и GitHub; стал золотым. */
+    { к: 'forbes',     имя: 'Forbes',     цвет: '#FACC15', вид: 'лента',
       пример: '', сразу: true }
   ];
 
@@ -149,6 +151,38 @@ CW.модаль('social', function (данные) {
     return т;
   }
 
+  /* ── СВЁРНУТОЕ ХОДИТ ЗА ДУХОМ (v=1268) ──
+     Анни: «добавь кнопку сворачивать рядом с крестиком, как у нас было,
+     и чтобы она за ангелом ходила». Свёрнутый кубик «Соцсетей» стоит
+     рядом с духом (слева, а если там нет места — справа) и плывёт
+     вместе с ним: дух качается, его тащат пальцем — кубик следом.
+     Духа нет (спрятан, не приехал) — кубик стоит, где стоял.
+     узел: что двигать; ставить(x, y): как его поставить. Отдаёт
+     функцию «хватит». */
+  function заДухом(узел, ставить) {
+    var идёт = true, былоX = null, былоY = null;
+    function шаг() {
+      if (!идёт || !узел.isConnected) return;
+      var л = document.querySelector('.дх-летун');
+      if (л) {
+        var р = л.getBoundingClientRect(), к = узел.getBoundingClientRect();
+        var ш = к.width || 92, в = к.height || 92;
+        if (р.width) {
+          var x = р.left - ш - 6;
+          if (x < 6) x = р.right + 6;
+          x = Math.min(Math.max(6, x), innerWidth - ш - 6);
+          var y = Math.min(Math.max(6, р.top + р.height / 2 - в / 2), innerHeight - в - 6);
+          x = Math.round(x); y = Math.round(y);
+          if (x !== былоX || y !== былоY) { ставить(x, y); былоX = x; былоY = y; }
+        }
+      }
+      requestAnimationFrame(шаг);
+    }
+    requestAnimationFrame(шаг);
+    return function () { идёт = false; };
+  }
+  function естьДух() { return !!document.querySelector('.дх-летун'); }
+
   function стильСпирали() {
     if (document.getElementById('сс-спираль-вид')) return;
     var ст = document.createElement('style');
@@ -158,6 +192,17 @@ CW.модаль('social', function (данные) {
       '.сс-сп.открыто{background:rgba(3,4,16,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);}',
       '.сс-сп-крест{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-end:14px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(12,14,36,.85);color:#f472b6;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .2s;}',
       '.сс-сп-крест svg{width:20px;height:20px;}',
+      '.сс-сп-свернуть{inset-inline-end:64px;color:#a5b4fc;}',
+      '.сс-сп-свернуть svg{width:18px;height:18px;}',
+      '.сс-сп-свернуть:hover{border-color:#a5b4fc;}',
+      /* Свёрнутая спираль — кубик 92 на 92, как у окна площадки. */
+      '.сс-сп-кубик{position:fixed;left:0;top:0;z-index:2147481990;width:92px;height:92px;padding:0;border-radius:20px;border:1px solid rgba(255,255,255,.14);background:rgba(12,14,36,.92);color:rgba(255,255,255,.75);cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.45);transform:translate3d(var(--x,calc(100vw - 106px)),var(--y,calc(100vh - 190px)),0);}',
+      '.сс-сп-кубик .сс-кубик-стрелка,.сс-сп-кубик .сс-кубик-лицо,.сс-сп-кубик .сс-кубик-имя{position:absolute;transform:translate(-50%,-50%);}',
+      '.сс-сп-кубик .сс-кубик-стрелка{left:17px;top:17px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;}',
+      '.сс-сп-кубик .сс-кубик-стрелка svg{width:15px;height:15px;}',
+      '.сс-сп-кубик .сс-кубик-лицо{left:46px;top:44px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#4a9eff,#a78bfa);}',
+      '.сс-сп-кубик .сс-кубик-лицо svg{width:24px;height:24px;}',
+      '.сс-сп-кубик .сс-кубик-имя{left:46px;top:80px;max-width:84px;font-size:10px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
       '.сс-сп-крест:hover{border-color:#f472b6;}',
       '.сс-сп.открыто .сс-сп-крест{opacity:1;}',
       '.сс-сп-центр{position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;}',
@@ -181,10 +226,14 @@ CW.модаль('social', function (данные) {
     document.head.appendChild(ст);
   }
 
-  function спираль() {
+  function спираль(свёрнутой) {
     стильСпирали();
     var старое = document.querySelector('.сс-сп');
     if (старое) старое.parentNode.removeChild(старое);
+    var старыйКубик = document.querySelector('.сс-сп-кубик');
+    if (старыйКубик) старыйКубик.parentNode.removeChild(старыйКубик);
+    if (свёрнутой) { свернутьСпираль(); return; }
+    try { sessionStorage.removeItem(ПАМЯТЬ); } catch (е) {}
 
     var список = ПОРЯДОК.map(function (к) {
       return ПЛОЩАДКИ.filter(function (п) { return п.к === к; })[0];
@@ -200,6 +249,13 @@ CW.модаль('social', function (данные) {
     крест.setAttribute('aria-label', Т('Закрыть'));
     крест.innerHTML = CW.рисунок('M6 6 18 18M18 6 6 18');
     крест.onclick = function (е) { е.stopPropagation(); закрыть(); };
+    /* v=1268 · «Свернуть» рядом с крестиком, как было у окна. */
+    var свернуть = э('button', 'сс-сп-крест сс-сп-свернуть');
+    свернуть.type = 'button';
+    свернуть.title = Т('Свернуть');
+    свернуть.setAttribute('aria-label', Т('Свернуть'));
+    свернуть.innerHTML = CW.значок('свернуть');
+    свернуть.onclick = function (е) { е.stopPropagation(); закрыть(); свернутьСпираль(); };
     var описание = э('div', 'сс-сп-описание',
       Т('Подключай любые виджеты со своими социальными сетями и смотри только свой контент без рекламы.'));
     описание.onclick = function (е) { е.stopPropagation(); };
@@ -248,17 +304,20 @@ CW.модаль('social', function (данные) {
 
     function разложить() {
       var Ш = window.innerWidth, В = window.innerHeight;
-      var Б = 44;
+      /* v=1268 · Анни: «сделай ещё меньше иконки, а то крупные, для всех,
+         моб и комп». Было 44 и растяжка до ×1.15; стало 32 на компьютере
+         и 26 на телефоне, и больше своего размера спираль не растёт. */
+      var Б = Ш < 520 ? 26 : 32;
       var т = раскладка(список.length, Б);
       /* Рамка спирали вместе с подписями, чтобы вписать её в экран. */
       var л = -Б, п = Б, в = -Б, н = Б * 1.3;
       т.forEach(function (т1) {
-        var ширПодп = Math.max(т1.s, 64 + т1.д * 24);
+        var ширПодп = Math.max(т1.s, 56 + т1.д * 20);
         л = Math.min(л, т1.x - ширПодп / 2); п = Math.max(п, т1.x + ширПодп / 2);
         в = Math.min(в, т1.y - т1.s / 2); н = Math.max(н, т1.y + т1.s / 2 + 18);
       });
       var верхПоле = 64, низПоле = Ш < 520 ? 74 : 58;
-      var к = Math.min(1.15, (Ш - 16) / (п - л), (В - верхПоле - низПоле) / (н - в));
+      var к = Math.min(1, (Ш - 16) / (п - л), (В - верхПоле - низПоле) / (н - в));
       var cx = Ш / 2 - (л + п) / 2 * к;
       var cy = верхПоле + (В - верхПоле - низПоле) / 2 - (в + н) / 2 * к;
       центр.style.left = cx + 'px'; центр.style.top = cy + 'px';
@@ -269,13 +328,14 @@ CW.модаль('social', function (данные) {
         б.style.setProperty('--х', Math.round(т1.x * к) + 'px');
         б.style.setProperty('--у', Math.round(т1.y * к) + 'px');
         б.style.setProperty('--р', Math.round(т1.s * к) + 'px');
-        б.style.setProperty('--ш', Math.max(9, Math.round((10 + т1.д * 3) * Math.max(к, 0.8))) + 'px');
+        б.style.setProperty('--ш', Math.max(9, Math.round((9.5 + т1.д * 2.5) * Math.max(к, 0.85))) + 'px');
       });
     }
     разложить();
     window.addEventListener('resize', разложить);
 
     слой.appendChild(описание);
+    слой.appendChild(свернуть);
     слой.appendChild(крест);
 
     function закрыть() {
@@ -303,6 +363,32 @@ CW.модаль('social', function (данные) {
       }).catch(function () {});
   }
 
+  /* Свёрнутая спираль: кубик «Соцсети» рядом с духом. Нажал — спираль
+     раскрылась снова. Переживает переход между страницами, как окно:
+     пишет себя в ту же память вкладки (shared/эфир.js её читает). */
+  function свернутьСпираль() {
+    стильСпирали();
+    var кубик = э('button', 'сс-сп-кубик');
+    кубик.type = 'button';
+    кубик.title = Т('Развернуть');
+    кубик.setAttribute('aria-label', Т('Развернуть'));
+    кубик.innerHTML = '<span class="сс-кубик-стрелка">' + CW.рисунок('M6.5 9.5 12 15l5.5-5.5') + '</span>'
+      + '<span class="сс-кубик-лицо">' + CW.значок('глобус') + '</span>'
+      + '<span class="сс-кубик-имя"></span>';
+    кубик.querySelector('.сс-кубик-имя').textContent = Т('Соцсети');
+    var хватит = заДухом(кубик, function (x, y) {
+      кубик.style.setProperty('--x', x + 'px');
+      кубик.style.setProperty('--y', y + 'px');
+    });
+    кубик.onclick = function () {
+      хватит();
+      if (кубик.parentNode) кубик.parentNode.removeChild(кубик);
+      спираль();
+    };
+    document.body.appendChild(кубик);
+    try { sessionStorage.setItem(ПАМЯТЬ, JSON.stringify({ открыто: 1, спираль: 1 })); } catch (е) {}
+  }
+
   /* Какую площадку показать в окне. Нет её — раскрываем спираль, а
      окно не открываем совсем. Возврат со страницы на страницу без
      площадки (её не бывает, но вдруг) ничего не показывает. */
@@ -311,6 +397,7 @@ CW.модаль('social', function (данные) {
   })[0];
   if (!первая) {
     if (!(данные && данные.вернуть)) спираль();
+    else if (данные.вернуть.спираль) спираль(true);
     return;
   }
 
@@ -358,6 +445,7 @@ CW.модаль('social', function (данные) {
      пропадают, страница под ними снова жмётся. Нажатие по шапке
      разворачивает обратно. Классы те же, что у эфира (.свёрнут). */
   var свёрнуто = false;
+  var заДухомСтоп = null;          /* свёрнутый кубик окна идёт за духом */
 
   function шапка(ш) {
     ш.кнопки = [{ имя: 'свернуть', зн: свёрнуто ? 'развернуть' : 'свернуть',
@@ -417,6 +505,7 @@ CW.модаль('social', function (данные) {
 
     function ведём(е) {
       if (!тащим) return;
+      if (заДухомСтоп && естьДух()) return;   /* стоит у духа: едет вместе с ним */
       if (!ехало && Math.abs(е.clientX - взялиX) + Math.abs(е.clientY - взялиY) < 4) return;
       if (!ехало) { ехало = true; поставитьТуда(начX, начY); }
       кудаX = Math.min(Math.max(6, е.clientX - сдвигX), innerWidth - ш - 6);
@@ -457,6 +546,12 @@ CW.модаль('social', function (данные) {
     /* Развернули — окно встаёт на своё место посередине; свернули —
        кубик возвращается туда, куда его утащили в прошлый раз. */
     М.окно.style.transform = '';
+    if (заДухомСтоп) { заДухомСтоп(); заДухомСтоп = null; }
+    if (свёрнуто) {
+      /* Дух появится позже (переход на другую страницу) — кубик
+         встанет к нему, как только он прилетит. */
+      заДухомСтоп = заДухом(М.окно, поставитьТуда);
+    }
     if (!свёрнуто) {
       М.окно.classList.remove('перенесён');
       М.окно.style.left = ''; М.окно.style.top = '';
