@@ -950,6 +950,36 @@
       };
       слой.appendChild(б);
     });
+    /* v=1276 · Анни: «у главного меню в центре кнопка „Меню“, а тут надо
+       добавить 2 кнопки: просто точка широкая, цвет Главный и цвет
+       иконки, и перевод на страницу world и последняя страница, где ты
+       был в главном меню». Под духом две капсулы без надписи: левая
+       красится основным цветом из «Оформления» и ведёт в мир, правая —
+       цветом значков и ведёт в тот раздел главного меню (Лента, Чаты…
+       Аналитика), где человек был последним, как середина меню вокруг
+       аватара в мире. Гостю без ключа обе тусклые, как пункты, которым
+       нужен аккаунт. */
+    [
+      { класс: 'мир',    имя: Т('Мир'),  куда: function () { return 'world'; } },
+      { класс: 'раздел', имя: Т('Меню'), куда: function () { return (CW.последнийРаздел && CW.последнийРаздел()) || 'feed'; } }
+    ].forEach(function (т, и) {
+      var б = document.createElement('button');
+      б.type = 'button';
+      б.className = 'дх-точка ' + т.класс + (гость ? ' нет' : '');
+      б.style.left = (cx + (и ? 17 : -17)) + 'px';
+      б.style.top = (cy + 56) + 'px';
+      б.setAttribute('aria-label', т.имя);
+      б.title = т.имя;
+      б.innerHTML = '<span class="капля"></span>';
+      б.onclick = function (е) {
+        е.stopPropagation();
+        if (гость) { CW.сказать(Т('Сначала получи ключ')); return; }
+        закрыть();
+        if (typeof что.передДелом === 'function') что.передДелом();
+        CW.уйти(CW.раздел(т.куда()));
+      };
+      слой.appendChild(б);
+    });
     /* v=1268 · Анни: «при открытии и закрытии все дают звук как большая
        кнопка». Открылось и закрылось — тот же звук, что у аватара
        посреди мира (CW.звякнуть('меню'), shared/ui.js). Один раз на
@@ -1389,6 +1419,17 @@
       '.дх-летун{touch-action:none;user-select:none;-webkit-user-select:none;}',
       '.дх-летун.тащат{animation:none;cursor:grabbing;}',
       '.дх-пункт.нет{filter:grayscale(1);opacity:.45!important;}',
+      /* v=1276 · Две широкие точки под духом: мир и последний раздел.
+         Кнопка больше капли, чтобы по ней было легко попасть пальцем. */
+      '.дх-точка{position:absolute;width:32px;height:24px;transform:translate(-50%,-50%) scale(.4);border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:transform .26s cubic-bezier(.3,1.4,.5,1) .12s,opacity .2s .12s;-webkit-tap-highlight-color:transparent;}',
+      '.дх-меню.открыто .дх-точка{opacity:1;transform:translate(-50%,-50%) scale(1);}',
+      '.дх-точка .капля{display:block;width:24px;height:8px;border-radius:999px;background:var(--цвет-точки);box-shadow:0 0 10px -1px var(--цвет-точки);transition:transform .15s,box-shadow .15s;}',
+      '.дх-точка:hover .капля,.дх-точка:focus-visible .капля{transform:scaleX(1.18);box-shadow:0 0 14px 1px var(--цвет-точки);}',
+      '.дх-точка.мир{--цвет-точки:var(--синий,#4a9eff);}',
+      '.дх-точка.раздел{--цвет-точки:var(--значок-цвет,var(--синий,#4a9eff));}',
+      /* Свой цвет значков не выбран — у значков цвет кнопок, и точка тоже. */
+      'html[data-значки-цвет="нет"] .дх-точка.раздел,html:not([data-значки-цвет]) .дх-точка.раздел{--цвет-точки:var(--синий,#4a9eff);}',
+      '.дх-меню.открыто .дх-точка.нет{opacity:.45;filter:grayscale(1);}',
       '.дх-летун.тащат .дх{transform:scale(1.12);transition:transform .15s;}',
       /* треугольные грани: квадрат со стороной р, низ стоит на ребре основания */
       '.дх-грань.тр{border:0;border-radius:0;box-shadow:none;}',
