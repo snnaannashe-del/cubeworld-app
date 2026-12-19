@@ -394,11 +394,13 @@ CW.модаль('social', function (данные) {
       if (!тащим) return;
       тащим = false;
       кубик.classList.remove('тащим');
-      if (!ехало) {
-        if (кубик.parentNode) кубик.parentNode.removeChild(кубик);
-        спираль();
-        return;
-      }
+      /* v=1272 · Анни: «на андроиде разрывается». Раскрывали прямо на
+         отпускании пальца, а следом телефон досылает «нажатие» в ту же
+         точку — уже по новой спирали, и она тут же закрывалась как
+         «нажатие мимо». Теперь раскрываем по самому нажатию (click
+         ниже), а после перетаскивания это нажатие пропускаем. */
+      if (!ехало) return;
+      тащили = true;
       кубик.style.transform = '';
       поставить(Math.round(кудаX), Math.round(кудаY));
       try { localStorage.setItem(МЕСТО, JSON.stringify({ x: Math.round(кудаX), y: Math.round(кудаY) })); } catch (е) {}
@@ -409,10 +411,10 @@ CW.модаль('social', function (данные) {
       if (!ехало) { тащим = false; return; }
       отпустили();
     });
-    /* Клавиатура: Enter и пробел раскрывают спираль. */
-    кубик.addEventListener('keydown', function (е) {
-      if (е.key !== 'Enter' && е.key !== ' ') return;
-      е.preventDefault();
+    var тащили = false;
+    кубик.addEventListener('click', function (е) {
+      е.stopPropagation();
+      if (тащили) { тащили = false; return; }
       if (кубик.parentNode) кубик.parentNode.removeChild(кубик);
       спираль();
     });
