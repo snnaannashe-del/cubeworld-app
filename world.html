@@ -2477,7 +2477,14 @@ function менюАватара(x, y) {
     слой.appendChild(б);
   });
 
+  /* v=1268 · Открываясь, меню звучит смехом аватара (реакция выше), а
+     закрываясь — тем же звуком (CW.звякнуть('меню')). Один раз: Escape
+     и нажатие могут прийти друг за другом. */
+  var закрыто = false;
   function закрыть() {
+    if (закрыто) return;
+    закрыто = true;
+    if (CW.звякнуть) CW.звякнуть('меню');
     слой.classList.remove('открыто');
     document.removeEventListener('keydown', наКлавишу);
     setTimeout(function () { if (слой.parentNode) слой.parentNode.removeChild(слой); }, 220);

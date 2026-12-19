@@ -908,7 +908,15 @@
       };
       слой.appendChild(б);
     });
+    /* v=1268 · Анни: «при открытии и закрытии все дают звук как большая
+       кнопка». Открылось и закрылось — тот же звук, что у аватара
+       посреди мира (CW.звякнуть('меню'), shared/ui.js). Один раз на
+       закрытие: Escape и нажатие могут прийти друг за другом. */
+    var закрыто = false;
     function закрыть() {
+      if (закрыто) return;
+      закрыто = true;
+      if (CW.звякнуть) CW.звякнуть('меню');
       слой.classList.remove('открыто');
       setTimeout(function () { if (слой.parentNode) слой.parentNode.removeChild(слой); }, 220);
       document.removeEventListener('keydown', наКлавишу);
@@ -917,6 +925,7 @@
     слой.onclick = закрыть;
     document.addEventListener('keydown', наКлавишу);
     document.body.appendChild(слой);
+    if (CW.звякнуть) CW.звякнуть('меню');
     requestAnimationFrame(function () { requestAnimationFrame(function () { слой.classList.add('открыто'); }); });
     return { закрыть: закрыть };
   }
