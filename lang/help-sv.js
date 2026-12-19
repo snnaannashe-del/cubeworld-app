@@ -68,8 +68,8 @@ CW.словарь('sv', {
     'Med rösten fungerar nästan allt: avsnitten, spelet, formerna, figurerna, över nittio kommandon. Hela listan på alla tjugo språk finns på sidan Röstkommandon: den öppnas från Utseende eller genom att säga ”röstkommandon”. Omkopplaren mellan svar högt och svar tyst finns där också.',
   'Документы открываются из кабинета: меню аккаунта → «Документы». Их семь: пользовательское соглашение, политика конфиденциальности, правила сообщества, начисления и лимиты, свайп и платежи, подписка и ключи, камера и микрофон. Можно и голосом, скажи «документы».':
     'Dokumenten öppnas från kontomenyn → Dokument. De är sju: användarvillkoren, integritetspolicyn, gemenskapens regler, belöningar och gränser, swap och betalningar, abonnemang och nycklar, kamera och mikrofon. Det går med rösten också, säg ”dokument”.',
-  'Приглашения дают CUBE, когда приглашённый оплачивает подписку. Своя ссылка, в разделе приглашений.':
-    'Inbjudningar ger CUBE när den inbjudna betalar för ett abonnemang. Din egen länk finns i avsnittet för inbjudningar.',
+  "Пригласи друга по своей ссылке: когда он впервые войдёт, вы оба сразу получите бонус CUBE, а когда он оплатит подписку, CUBE придут и тебе. Ссылка в «Рефералах» и под кнопкой «Позвать друга».":
+    "Bjud in en vän med din länk: när vännen kommer in för första gången får ni båda en CUBE-bonus direkt, och när vännen betalar en prenumeration får du också CUBE. Länken finns under ”Inbjudningar” och bakom knappen ”Bjud in en vän”.",
   'Портфолио: витрина профиля: обложка, описание и работы. Оформление обложки и рамки меняется Цветом 3.':
     'Profilen är ditt skyltfönster: omslag, beskrivning och arbeten. Omslagets och ramens utseende ändras med Färg 3.',
   'Аналитика показывает, что происходит с кубами и постами: просмотры, реакции, приток людей.':

@@ -68,8 +68,8 @@ CW.словарь('cs', {
     'Hlasem funguje skoro všechno: sekce, hra, tvary, postavy, víc než devadesát příkazů. Úplný seznam ve všech dvaceti jazycích je na stránce Hlasové příkazy: otevře se ze Vzhledu nebo slovy «hlasové příkazy». Přepínač odpovídat nahlas nebo potichu je tam také.',
   'Документы открываются из кабинета: меню аккаунта → «Документы». Их семь: пользовательское соглашение, политика конфиденциальности, правила сообщества, начисления и лимиты, свайп и платежи, подписка и ключи, камера и микрофон. Можно и голосом, скажи «документы».':
     'Dokumenty se otevírají z nabídky účtu → Dokumenty. Je jich sedm: podmínky užívání, zásady soukromí, pravidla komunity, odměny a limity, swap a platby, předplatné a klíče, kamera a mikrofon. Jde to i hlasem, řekni «dokumenty».',
-  'Приглашения дают CUBE, когда приглашённый оплачивает подписку. Своя ссылка, в разделе приглашений.':
-    'Pozvánky dávají CUBE, když pozvaný zaplatí předplatné. Vlastní odkaz je v sekci pozvánek.',
+  "Пригласи друга по своей ссылке: когда он впервые войдёт, вы оба сразу получите бонус CUBE, а когда он оплатит подписку, CUBE придут и тебе. Ссылка в «Рефералах» и под кнопкой «Позвать друга».":
+    "Pozvi přítele přes svůj odkaz: až poprvé vstoupí, oba hned dostanete bonus CUBE, a až zaplatí předplatné, CUBE přijdou i tobě. Odkaz je v „Pozvánkách“ a pod tlačítkem „Pozvat přítele“.",
   'Портфолио: витрина профиля: обложка, описание и работы. Оформление обложки и рамки меняется Цветом 3.':
     'Portfolio je výkladní skříň profilu: obálka, popis a práce. Vzhled obálky a rámečku se mění Barvou 3.',
   'Аналитика показывает, что происходит с кубами и постами: просмотры, реакции, приток людей.':

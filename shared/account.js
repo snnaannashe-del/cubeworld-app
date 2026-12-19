@@ -265,6 +265,17 @@
           if (п.username !== undefined) я.username = п.username;
           он.кто(я);
         });
+        /* v=1275 · друг вошёл по твоему приглашению — бонус пришёл. */
+        if (!CW._слышимРеферала) {
+          CW._слышимРеферала = true;
+          CW.сокет.слушать('referral_reward', function (п) {
+            if (!п || !Number(п.amount) || !CW.сказать) return;
+            var н = Math.round(Number(п.amount) * 100) / 100;
+            CW.сказать(п.welcome
+              ? Т.с('{кто} пришёл по твоему приглашению: +{н} CUBE', { кто: п.friend || '', н: н })
+              : Т.с('+{н} CUBE за приглашённого друга', { н: н }), 5000);
+          });
+        }
       }).catch(function () {});
     }
     return он;

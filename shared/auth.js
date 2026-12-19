@@ -215,7 +215,14 @@
       CW.убрать('cw_ref_code');
       return CW.спросить('/me/referral/attach', { способ: 'POST', тихо: true, сроком: 8000,
                                                   тело: { code: String(реф) } })
-        .then(function () { return д; }, function () { return д; });
+        .then(function (о) {
+          /* v=1275 · бонус за вход по приглашению. Сразу после входа
+             страница уходит в мир, поэтому весть кладём в память, а
+             показывает её ui.js на следующей странице. */
+          var б = Number((о && о.bonus) || 0);
+          if (б > 0) { try { sessionStorage.setItem('cw_бонус_входа', String(б)); } catch (е) {} }
+          return д;
+        }, function () { return д; });
     });
   };
 
