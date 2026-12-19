@@ -792,8 +792,8 @@ CW.словарь('fr', {
     "Kvarc est un simulateur de bourse crypto dans « Gagner ». Ouvre-le et suis son tutoriel, ensuite il te guide lui-même.",
   "Что такое дух?":
     "C’est quoi l’esprit ?",
-  "Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
-    "Ton avatar dans une forme de verre. Il vole sur toutes les pages et au-dessus des fenêtres, un appui ouvre son menu. Un invité sans clé le voit sur la page d’accueil.",
+  "Это твой ангел-хранитель. Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
+    "C’est ton ange gardien. Ton avatar dans une forme de verre. Il vole sur toutes les pages et au-dessus des fenêtres, un appui ouvre son menu. Un invité sans clé le voit sur la page d’accueil.",
   "Как поменять форму духа?":
     "Comment changer la forme de l’esprit ?",
   "Меню духа → «Цвет и прозрачность». Там 20 форм в слайдере: от куба и шара до сердца и молнии. Внутри «Мой аватар внутри» или «Просто свет».":

@@ -792,8 +792,8 @@ CW.словарь('hu', {
     "A Kvarc egy kriptotőzsde-szimulátor a „Keresés” részben. Nyisd meg és végezd el a bemutatóját, onnan magától vezet.",
   "Что такое дух?":
     "Mi a szellem?",
-  "Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
-    "Az avatarod egy üvegformában. Minden oldalon és az ablakok felett repül, koppintásra megnyílik a menüje. A kulcs nélküli vendég a kezdőlapon látja.",
+  "Это твой ангел-хранитель. Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
+    "Ő a te őrangyalod. Az avatarod egy üvegformában. Minden oldalon és az ablakok felett repül, koppintásra megnyílik a menüje. A kulcs nélküli vendég a kezdőlapon látja.",
   "Как поменять форму духа?":
     "Hogyan változtatom meg a szellem formáját?",
   "Меню духа → «Цвет и прозрачность». Там 20 форм в слайдере: от куба и шара до сердца и молнии. Внутри «Мой аватар внутри» или «Просто свет».":

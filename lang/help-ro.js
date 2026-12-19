@@ -792,8 +792,8 @@ CW.словарь('ro', {
     "Kvarc e un simulator de bursă cripto în „Câștigă”. Deschide-l și parcurge tutorialul, apoi te ghidează singur.",
   "Что такое дух?":
     "Ce este spiritul?",
-  "Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
-    "Avatarul tău într-o formă de sticlă. Zboară pe toate paginile și deasupra ferestrelor, o atingere îi deschide meniul. Un oaspete fără cheie îl vede pe pagina de start.",
+  "Это твой ангел-хранитель. Твой аватар внутри стеклянной фигуры. Он летает по всем страницам и поверх окон, нажатие открывает меню. Гость без ключа видит его на титульной странице.":
+    "Este îngerul tău păzitor. Avatarul tău într-o formă de sticlă. Zboară pe toate paginile și deasupra ferestrelor, o atingere îi deschide meniul. Un oaspete fără cheie îl vede pe pagina de start.",
   "Как поменять форму духа?":
     "Cum schimb forma spiritului?",
   "Меню духа → «Цвет и прозрачность». Там 20 форм в слайдере: от куба и шара до сердца и молнии. Внутри «Мой аватар внутри» или «Просто свет».":
