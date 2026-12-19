@@ -4528,7 +4528,7 @@ CW.словарь('pl', {
   "Тебе ответили": "Ktoś odpowiedział",
   "Получи первый комментарий к своему посту.": "Otrzymaj pierwszy komentarz do swojego posta.",
   "Посмотри историю": "Obejrzyj relację",
-  "Истории это кружки вверху ленты. Открой любую.": "Relacje to kółka na górze aktualności. Otwórz dowolną.",
+  "Истории это кружки вверху «Чатов». Открой любую.": "Relacje to kółka na górze „Czatów”. Otwórz dowolną.",
   "Лайкни историю": "Polub relację",
   "Поставь сердце чужой истории.": "Daj serduszko cudzej relacji.",
   "Ответь на историю": "Odpowiedz na relację",

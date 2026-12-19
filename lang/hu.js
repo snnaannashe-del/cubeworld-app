@@ -4528,7 +4528,7 @@ CW.словарь('hu', {
   "Тебе ответили": "Válaszoltak neked",
   "Получи первый комментарий к своему посту.": "Kapd meg az első hozzászólást a bejegyzésedre.",
   "Посмотри историю": "Nézz meg egy történetet",
-  "Истории это кружки вверху ленты. Открой любую.": "A történetek a hírfolyam tetején lévő körök. Nyisd meg bármelyiket.",
+  "Истории это кружки вверху «Чатов». Открой любую.": "A történetek a Csevegések tetején lévő körök. Nyisd meg bármelyiket.",
   "Лайкни историю": "Kedvelj egy történetet",
   "Поставь сердце чужой истории.": "Adj szívet valaki történetének.",
   "Ответь на историю": "Válaszolj egy történetre",

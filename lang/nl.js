@@ -4528,7 +4528,7 @@ CW.словарь('nl', {
   "Тебе ответили": "Iemand reageerde",
   "Получи первый комментарий к своему посту.": "Krijg de eerste reactie op je bericht.",
   "Посмотри историю": "Bekijk een verhaal",
-  "Истории это кружки вверху ленты. Открой любую.": "Verhalen zijn de cirkels bovenaan de feed. Open er een.",
+  "Истории это кружки вверху «Чатов». Открой любую.": "Verhalen zijn de cirkels bovenaan Chats. Open er een.",
   "Лайкни историю": "Like een verhaal",
   "Поставь сердце чужой истории.": "Geef iemands verhaal een hartje.",
   "Ответь на историю": "Reageer op een verhaal",

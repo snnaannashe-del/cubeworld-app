@@ -4528,7 +4528,7 @@ CW.словарь('tr', {
   "Тебе ответили": "Sana cevap verdiler",
   "Получи первый комментарий к своему посту.": "Gönderine ilk yorumu al.",
   "Посмотри историю": "Bir hikâye izle",
-  "Истории это кружки вверху ленты. Открой любую.": "Hikâyeler akışın üstündeki dairelerdir. Herhangi birini aç.",
+  "Истории это кружки вверху «Чатов». Открой любую.": "Hikâyeler Sohbetler'in üstündeki dairelerdir. Herhangi birini aç.",
   "Лайкни историю": "Bir hikâyeyi beğen",
   "Поставь сердце чужой истории.": "Başkasının hikâyesine kalp bırak.",
   "Ответь на историю": "Bir hikâyeye cevap ver",

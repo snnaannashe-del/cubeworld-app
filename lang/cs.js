@@ -4528,7 +4528,7 @@ CW.словарь('cs', {
   "Тебе ответили": "Někdo odpověděl",
   "Получи первый комментарий к своему посту.": "Získej první komentář ke svému příspěvku.",
   "Посмотри историю": "Podívej se na příběh",
-  "Истории это кружки вверху ленты. Открой любую.": "Příběhy jsou kroužky nahoře v kanálu. Otevři kterýkoli.",
+  "Истории это кружки вверху «Чатов». Открой любую.": "Příběhy jsou kroužky nahoře v „Chatech“. Otevři kterýkoli.",
   "Лайкни историю": "Lajkni příběh",
   "Поставь сердце чужой истории.": "Dej srdce cizímu příběhu.",
   "Ответь на историю": "Odpověz na příběh",
