@@ -893,13 +893,13 @@ input.отметка{ width:18px; height:18px; margin:0; cursor:pointer; accent-
     п.appendChild(место);
     место.innerHTML = карта('<b>Жалобы на записи</b>'
       + '<div class="тихо" style="margin-top:8px">смотрю…</div>', 'жалобы', 'жалобы');
-    спрос('/admin/reports?limit=50').then(function (д) {
+    спрос('/admin/reports?limit=500').then(function (д) {
       /* v=1096 · запись уже убрана — и жалобе на неё здесь не место. */
       var ж = (д['items'] || []).filter(function (р) { return р['post_exists'] !== false && р['post_exists'] !== 0; });
       var у = document.getElementById('жалобы');
       if (!у) return;
       у.innerHTML = '<b>Жалобы на записи</b>'
-        + '<div class="тихо">Последние 50, свежие сверху.</div>'
+        + '<div class="тихо">Последние 500, свежие сверху.</div>'
         + (!ж.length ? '<div class="тихо" style="margin-top:8px">Жалоб нет.</div>'
           : '<table style="margin-top:8px"><tr><th>№</th><th>Запись</th><th>Кто</th>'
           + '<th>Почему</th><th>Когда</th></tr>'
@@ -951,7 +951,7 @@ input.отметка{ width:18px; height:18px; margin:0; cursor:pointer; accent-
       });
     };
 
-    спрос('/admin/recent?limit=15').then(function (д) {
+    спрос('/admin/recent?limit=100').then(function (д) {
       var с = д['свежее'] || {};
       var виды = document.getElementById('у-виды');
       if (виды) виды.textContent = 'Виды: ' + (д['виды'] || []).join(', ');
@@ -1054,6 +1054,7 @@ input.отметка{ width:18px; height:18px; margin:0; cursor:pointer; accent-
      человека, а его записи трогать незачем. Для них есть своя кнопка
      выше. */
   function люди(п) {
+    var ЛЮДИ = [], ЕЩЁ_ЛЮДИ = false, СЧЁТ_ЛЮДЕЙ = null, ЛЮДИ_ПО = 100;
     var место = document.createElement('div');
     п.appendChild(место);
     место.innerHTML = карта('<b>Человек</b>'
@@ -1074,53 +1075,92 @@ input.отметка{ width:18px; height:18px; margin:0; cursor:pointer; accent-
       + '<div id="л-список" style="margin-top:12px"></div>', 'люди', 'люди');
 
     var найти = document.getElementById('л-найти');
-    найти.onclick = искать;
-    document.getElementById('л-закрытые').onchange = искать;
+    найти.onclick = function () { искать(); };
+    document.getElementById('л-закрытые').onchange = function () { искать(); };
     document.getElementById('л-кто').addEventListener('keydown', function (е) {
       if (е.key === 'Enter') искать();
     });
     искать();
 
-    function искать() {
+    /* v=1272 · Анна: «нижняя часть как скрыта… чтобы всё показывалось
+       и листалось от первого и до последнего». Раньше приходило 50
+       человек, и на этом список кончался. Теперь берём по сотне, а
+       кнопка «Показать ещё» внизу докачивает следующую сотню, пока
+       люди не кончатся. Старый сервер про offset не знает и отдаёт ту
+       же сотню: повторы отсекаем по №, и тогда кнопка просто пропадает. */
+    /* (счётчики списка объявлены в начале люди(): искать() зовётся раньше этой строки) */
+    function искать(дальше) {
       var что = (document.getElementById('л-кто').value || '').trim();
       var где = document.getElementById('л-список');
-      где.innerHTML = '<div class="тихо">смотрю…</div>';
+      if (дальше !== true) {
+        ЛЮДИ = []; ЕЩЁ_ЛЮДИ = false;
+        где.innerHTML = '<div class="тихо">смотрю…</div>';
+      } else {
+        var кн = document.getElementById('л-ещё');
+        if (кн) { кн.disabled = true; кн.textContent = 'смотрю…'; }
+      }
       /* v=1098 · закрытых по умолчанию не показываем: закрыл — значит,
          этого человека на площадке нет, и в списке ему не место. */
       var закрытые = document.getElementById('л-закрытые').checked ? '&closed=1' : '';
-      спрос('/admin/users?limit=50&q=' + encodeURIComponent(что) + закрытые)
+      спрос('/admin/users?limit=' + ЛЮДИ_ПО + '&offset=' + ЛЮДИ.length
+            + '&q=' + encodeURIComponent(что) + закрытые)
         .then(function (д) {
           var ряды = д['люди'] || [];
-          if (!ряды.length) { где.innerHTML = '<div class="тихо">Никого не нашлось.</div>'; return; }
-          где.innerHTML = строкаСчёта(д['счёт']) + '<table><tr><th>№</th><th>UID</th><th>Имя</th><th>Тариф</th>'
-            + '<th>Состояние</th><th>Другие аккаунты</th><th>Пришёл</th><th>Был в сети</th><th>CUBE</th><th></th></tr>'
-            + ряды.map(function (ч) {
-                return '<tr><td>' + ч['id'] + '</td><td>' + безопасно(ч['uid'] || '?') + '</td>'
-                  + '<td>' + безопасно(ч['имя'] || '—')
-                  + (ч['ник'] ? '<br><span class="тихо">@' + безопасно(ч['ник']) + '</span>' : '') + '</td>'
-                  + '<td class="тихо">' + безопасно(ч['ключ'] || '') + '</td>'
-                  + '<td>' + (ч['живой']
-                      ? '<span class="добро">открыт</span>'
-                      : '<span class="беда">закрыт</span><br><span class="тихо">'
-                        + безопасно(ч['повод'] || '') + '</span>') + '</td>'
-                  + '<td>' + связиЧеловека(ч['связи']) + '</td>'
-                  + '<td class="тихо">' + когда(ч['пришёл']) + '</td>'
-                  + '<td class="тихо">' + когда(ч['виден']) + '</td>'
-                  + '<td>' + деньги(ч['cube']) + '</td>'
-                  + '<td>' + (ч['живой']
-                      ? '<button class="мелкая опасная" data-закрыть="' + ч['id'] + '">Закрыть</button>'
-                      : '<button class="мелкая" data-открыть="' + ч['id'] + '">Открыть</button>')
-                  + '</td></tr>';
-              }).join('') + '</table>';
-          кнопки(где, 'закрыть', function (ид, б) {
-            подтвердить(б, function () { дверь_человеку(ид, 'block', б); },
-                        'Точно закрыть?');
-          });
-          кнопки(где, 'открыть', function (ид, б) { дверь_человеку(ид, 'unblock', б); });
+          var были = {};
+          ЛЮДИ.forEach(function (ч) { были[ч['id']] = 1; });
+          var новые = ряды.filter(function (ч) { return !были[ч['id']]; });
+          ЛЮДИ = ЛЮДИ.concat(новые);
+          ЕЩЁ_ЛЮДИ = ряды.length >= ЛЮДИ_ПО && новые.length > 0;
+          СЧЁТ_ЛЮДЕЙ = д['счёт'] || СЧЁТ_ЛЮДЕЙ;
+          рисоватьЛюдей(где);
         })
         .catch(function (е) {
           где.innerHTML = '<div class="беда">' + безопасно((е && е.message) || 'не вышло') + '</div>';
         });
+    }
+
+    function рисоватьЛюдей(где) {
+      var ряды = ЛЮДИ;
+      if (!ряды.length) { где.innerHTML = '<div class="тихо">Никого не нашлось.</div>'; return; }
+      var лента = где.querySelector('.лента');
+      var был = лента ? лента.scrollTop : 0;
+      где.innerHTML = строкаСчёта(СЧЁТ_ЛЮДЕЙ)
+        + '<table><tr><th>№</th><th>UID</th><th>Имя</th><th>Тариф</th>'
+        + '<th>Состояние</th><th>Другие аккаунты</th><th>Пришёл</th><th>Был в сети</th><th>CUBE</th><th></th></tr>'
+        + ряды.map(function (ч) {
+            return '<tr><td>' + ч['id'] + '</td><td>' + безопасно(ч['uid'] || '?') + '</td>'
+              + '<td>' + безопасно(ч['имя'] || '—')
+              + (ч['ник'] ? '<br><span class="тихо">@' + безопасно(ч['ник']) + '</span>' : '') + '</td>'
+              + '<td class="тихо">' + безопасно(ч['ключ'] || '') + '</td>'
+              + '<td>' + (ч['живой']
+                  ? '<span class="добро">открыт</span>'
+                  : '<span class="беда">закрыт</span><br><span class="тихо">'
+                    + безопасно(ч['повод'] || '') + '</span>') + '</td>'
+              + '<td>' + связиЧеловека(ч['связи']) + '</td>'
+              + '<td class="тихо">' + когда(ч['пришёл']) + '</td>'
+              + '<td class="тихо">' + когда(ч['виден']) + '</td>'
+              + '<td>' + деньги(ч['cube']) + '</td>'
+              + '<td>' + (ч['живой']
+                  ? '<button class="мелкая опасная" data-закрыть="' + ч['id'] + '">Закрыть</button>'
+                  : '<button class="мелкая" data-открыть="' + ч['id'] + '">Открыть</button>')
+              + '</td></tr>';
+          }).join('') + '</table>'
+        + '<div class="ряд" style="margin-top:10px"><span class="тихо">Показано: ' + ряды.length
+        + (ЕЩЁ_ЛЮДИ ? ', есть ещё' : ', это все') + '</span>'
+        + (ЕЩЁ_ЛЮДИ ? '<button class="мелкая" id="л-ещё">Показать ещё ' + ЛЮДИ_ПО + '</button>' : '')
+        + '</div>';
+      /* Таблица уже в ленте к следующему кадру: возвращаем, где листали. */
+      setTimeout(function () {
+        var л = где.querySelector('.лента');
+        if (л && был) л.scrollTop = был;
+      }, 0);
+      var ещё = document.getElementById('л-ещё');
+      if (ещё) ещё.onclick = function () { искать(true); };
+      кнопки(где, 'закрыть', function (ид, б) {
+        подтвердить(б, function () { дверь_человеку(ид, 'block', б); },
+                    'Точно закрыть?');
+      });
+      кнопки(где, 'открыть', function (ид, б) { дверь_человеку(ид, 'unblock', б); });
     }
 
     function дверь_человеку(ид, что, б) {
@@ -1138,7 +1178,15 @@ input.отметка{ width:18px; height:18px; margin:0; cursor:pointer; accent-
           итог.textContent = (что === 'block'
             ? ('закрыт № ' + ид + (с['выброшен из сети'] ? ', выброшен из сети' : ''))
             : ('открыт № ' + ид));
-          искать();
+          /* Меняем строку на месте, а не ищем заново: иначе после
+             «Закрыть» на сто пятидесятой строке список прыгал бы наверх
+             и терял докачанные страницы. */
+          ЛЮДИ.forEach(function (ч) {
+            if (String(ч['id']) !== String(ид)) return;
+            ч['живой'] = что !== 'block';
+            ч['повод'] = что === 'block' ? повод : '';
+          });
+          рисоватьЛюдей(document.getElementById('л-список'));
         })
         .catch(function (е) {
           итог.className = 'беда';
@@ -1347,7 +1395,7 @@ input.отметка{ width:18px; height:18px; margin:0; cursor:pointer; accent-
      но когда нужно — очень срочно: под замком может оказаться свой.
      ══════════════════════════════════════════════════════════════ */
   function вкладкаСторож(п) {
-    спрос('/admin/guard?log=80').then(function (д) {
+    спрос('/admin/guard?log=400').then(function (д) {
       if (!д['ok']) {
         п.innerHTML = карта('<div class="беда">' + безопасно(d_повод(д['detail']) || 'Сторож не подключён') + '</div>');
         return;
@@ -1738,7 +1786,7 @@ input.отметка{ width:18px; height:18px; margin:0; cursor:pointer; accent-
      сумма резерва это всегда сумма книги.
      ══════════════════════════════════════════════════════════════ */
   function вкладкаРезерв(п) {
-    спрос('/admin/reserve').then(function (д) {
+    спрос('/admin/reserve?limit=300').then(function (д) {
       п.innerHTML = карта('', 'итог', 'итог') + карта('', 'вывод', 'вывод') + карта('', 'заявки', 'заявки')
                   + карта('', 'обложки', 'обложки') + карта('', 'книга', 'книга');
       показатьРезерв(д);
