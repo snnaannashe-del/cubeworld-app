@@ -5086,4 +5086,5 @@ CW.словарь('nl', {
   "сверх предела на день": "boven de daglimiet",
   "Приглашение засчитывается только тому, кто входит впервые. Бонус за вход даётся не больше чем за {н} друзей в сутки.": "Een uitnodiging telt alleen voor iemand die voor het eerst binnenkomt. De instapbonus geldt voor hoogstens {н} vrienden per dag.",
   "Ключи выдаются анонимно. Приглашения с того же устройства или из той же сети не засчитываются. Бонусные CUBE можно тратить внутри CubeWorld, но не выводить.": "Sleutels worden anoniem uitgegeven. Uitnodigingen vanaf hetzelfde apparaat of hetzelfde netwerk tellen niet. Bonus-CUBE kun je binnen CubeWorld uitgeven, maar niet opnemen.",
+  "А когда друг оплатит тариф, тебе придёт ещё {н}% от его оплаты.": "En als je vriend een abonnement betaalt, krijg je nog {н}% van zijn betaling.",
 });
