@@ -131,12 +131,16 @@ CW.модаль('create-story', function (данные) {
   кадр.appendChild(дела);
 
   /* Подпись внизу кадра. */
-  var подпись = document.createElement('input');
-  подпись.type = 'text';
+  /* v=1288 · Анна: «до 800 символов и не одной линией, а как у
+     комментариев и чата». Поле растёт вместе с текстом вверх от низа
+     кадра, дальше прокрутка. Enter ставит новую строку. */
+  var подпись = document.createElement('textarea');
+  подпись.rows = 1;
   подпись.className = 'рс-подпись';
-  подпись.maxLength = 120;
+  подпись.maxLength = 800;
   подпись.placeholder = Т('Добавьте подпись…');
   подпись.setAttribute('data-без-смайлов', '');
+  подпись.addEventListener('input', ростПодписи);
   кадр.appendChild(подпись);
 
   /* Урна: появляется, пока тянут слой. */
@@ -207,6 +211,19 @@ CW.модаль('create-story', function (данные) {
     холст.height = Math.round(высота * (window.devicePixelRatio || 1));
     нарисоватьМазки();
     СЛОИ.forEach(поставить);
+    ростПодписи();
+  }
+  /* Потолок: 40% видимого экрана, как в чате, но не больше 45% кадра,
+     чтобы снимок и кнопки справа не закрывало. */
+  function ростПодписи() {
+    var вид = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    var потолок = Math.max(60, Math.round(Math.min(вид * 0.4, (кадр.clientHeight || 600) * 0.45)));
+    подпись.style.height = 'auto';
+    if (!подпись.scrollHeight) return;            /* ещё спрятано */
+    var рамка = подпись.offsetHeight - подпись.clientHeight;
+    подпись.style.height = Math.min(потолок, подпись.scrollHeight + рамка) + 'px';
+    /* Счётчик времени ролика стоит над полем и поднимается с ним. */
+    кадр.style.setProperty('--рс-поле', подпись.offsetHeight + 'px');
   }
   function шир() { return кадр.clientWidth || 360; }
 
@@ -216,6 +233,7 @@ CW.модаль('create-story', function (данные) {
     дела.style.display = есть ? '' : 'none';
     подпись.style.display = есть ? '' : 'none';
     низ.classList.toggle('нельзя', !есть);
+    if (есть) ростПодписи();
   }
 
   /* ── ФАЙЛ ─────────────────────────────────────────────────────── */
@@ -1015,7 +1033,7 @@ CW.модаль('create-story', function (данные) {
       '.рс-песня{display:flex;align-items:center;gap:6px;min-width:0;cursor:pointer}',
       '.рс-песня .песня-плашка{max-width:100%;min-width:0}',
       '@media (max-width:380px){.рс-верх{right:60px}}',
-      '.рс-ход{position:absolute;left:14px;bottom:60px;z-index:5;color:rgba(255,255,255,.85);font-size:11px;text-shadow:0 1px 4px #000;white-space:nowrap;pointer-events:none}',
+      '.рс-ход{position:absolute;left:14px;bottom:calc(var(--рс-поле,40px) + 20px);z-index:5;color:rgba(255,255,255,.85);font-size:11px;text-shadow:0 1px 4px #000;white-space:nowrap;pointer-events:none}',
       '.рс-круг{width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:0;background:rgba(0,0,0,.4);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}',
       '.рс-круг.тут{background:#fff;color:#000}',
       '.рс-круг.рс-мал{width:30px;height:30px;flex-basis:30px;font-size:15px}',
@@ -1023,8 +1041,10 @@ CW.модаль('create-story', function (данные) {
       '.рс-дело{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:#fff;cursor:pointer}',
       '.рс-подпись-дела{font-size:13px;text-shadow:0 1px 4px rgba(0,0,0,.8);white-space:nowrap}',
       '@media (max-width:380px){.рс-подпись-дела{display:none}}',
-      '.рс-подпись{position:absolute;left:12px;right:12px;bottom:12px;z-index:5;background:rgba(0,0,0,.35);border:0;border-radius:12px;color:#fff;padding:10px 12px;font-size:14px;outline:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}',
-      '.рс-подпись::placeholder{color:rgba(255,255,255,.75)}',
+      '.рс-подпись{position:absolute;left:12px;right:12px;bottom:12px;z-index:5;box-sizing:border-box;display:block;background:rgba(0,0,0,.45);border:1px solid transparent;border-radius:14px;color:#fff;padding:10px 14px;font-size:14px;line-height:1.4;font-family:inherit;resize:none;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;user-select:text;-webkit-user-select:text;scrollbar-width:none;outline:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}',
+      '.рс-подпись::-webkit-scrollbar{display:none}',
+      '.рс-подпись:focus{background:rgba(0,0,0,.72);border-color:var(--синий,#4a6cf7)}',
+      '.рс-подпись::placeholder{color:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.рс-урна{position:absolute;left:50%;bottom:64px;transform:translateX(-50%) scale(.8);z-index:7;width:52px;height:52px;border-radius:50%;border:2px solid #fff;color:#fff;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:.15s;background:rgba(0,0,0,.35)}',
       '.рс-урна.видно{opacity:1}',
       '.рс-урна.над{transform:translateX(-50%) scale(1.15);background:#ef4444;border-color:#ef4444}',
