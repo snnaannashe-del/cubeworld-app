@@ -213,11 +213,13 @@ CW.модаль('create-story', function (данные) {
     СЛОИ.forEach(поставить);
     ростПодписи();
   }
-  /* Потолок: 40% видимого экрана, как в чате, но не больше 45% кадра,
-     чтобы снимок и кнопки справа не закрывало. */
+  /* Потолок - шесть строк (Анна: «6 рядков»), дальше прокрутка. На
+     низком экране - не больше 45% кадра, чтобы не закрыть кнопки. */
   function ростПодписи() {
-    var вид = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-    var потолок = Math.max(60, Math.round(Math.min(вид * 0.4, (кадр.clientHeight || 600) * 0.45)));
+    var мера = getComputedStyle(подпись);
+    var шесть = Math.ceil((parseFloat(мера.lineHeight) || 20) * 6
+      + parseFloat(мера.paddingTop) + parseFloat(мера.paddingBottom)) + 2;
+    var потолок = Math.max(60, Math.min(шесть, Math.round((кадр.clientHeight || 600) * 0.45)));
     подпись.style.height = 'auto';
     if (!подпись.scrollHeight) return;            /* ещё спрятано */
     var рамка = подпись.offsetHeight - подпись.clientHeight;

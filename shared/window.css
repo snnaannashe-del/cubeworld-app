@@ -6144,10 +6144,10 @@ canvas.фл-клетка{
   /* Короткая подпись нажатий не ловит: под ней листают кадры. */
   pointer-events:none;
 }
-/* v=1288 · Подпись до 800 символов: три строки, а нажатие раскрывает. */
+/* v=1288 · Подпись до 800 символов: шесть строк, а нажатие раскрывает. */
 .ст-слова{
   white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.4;
-  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3;
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:6;
   overflow:hidden;
 }
 .ст-ещё{
