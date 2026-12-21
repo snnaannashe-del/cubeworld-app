@@ -1488,6 +1488,10 @@ textarea.нп-строка{ resize:vertical; min-height:92px; line-height:1.5; }
 .нп-музыка-кн.есть{ color:var(--текст); }
 .нп-музыка-зн{ flex:0 0 auto; font-size:1.05rem; }
 .нп-музыка-кн.есть .нп-музыка-зн{ color:#ec4899; }
+.нп-музыка-дело{ display:none; flex:0 0 auto; align-items:center; justify-content:center; width:32px; height:32px; margin:-6px 0; border-radius:50%; font-size:.85rem; color:var(--текст2); }
+.нп-музыка-дело[data-дело="убрать"]{ font-size:1.25rem; }
+.нп-музыка-дело:hover{ background:rgba(255,255,255,.08); }
+.нп-музыка-кн.играется .нп-музыка-дело{ display:flex; }
 .нп-музыка-имя{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .нп-ряд + .нп-строка{ margin-top:12px; }
 
