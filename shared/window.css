@@ -5435,6 +5435,14 @@ select.кб-строка{ cursor:pointer; }
 .му-плеер .кн.главная svg{ width:21px; height:21px; }
 .му-плеер .кн.главная:hover{ background:var(--синий-светлее); color:#fff; }
 
+/* Песню зажимают и ведут. Без запрета выделения телефон на долгом
+   нажатии выделял бы её имя и отбирал у нас палец. */
+.му-строка{
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+}
+@media (hover: hover){
+  .му-строка, .му-строка .пп-знак, .му-строка .пп-про{ cursor:grab; }
+}
 .му-строка.играет{ border-color:rgba(74,158,255,.6); background:rgba(74,158,255,.1); }
 .му-строка.играет .пп-знак{ color:#fff; background:var(--синий); }
 
