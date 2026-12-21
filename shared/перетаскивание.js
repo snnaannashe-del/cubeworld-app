@@ -37,6 +37,9 @@
   'use strict';
 
   var ПОРОГ = 5;            /* точек, после которых это уже перенос */
+  var СДВИГ = 10;           /* палец ушёл дальше до срока - он листает */
+  var КРАЙ = 44;            /* точек от края, где список листается сам */
+  var ШАГ = 7;              /* точек за кадр */
   var ЖДАТЬ = 250;          /* мс удержания пальцем до начала переноса */
 
   CW.перетаскивание = function (где, что) {
@@ -49,6 +52,8 @@
     var пальцем = false;
     var ждём = null;
     var менялось = false;
+    var рукаX = 0, рукаY = 0;
+    var едем = 0;             /* список сейчас листается сам */
 
     /* Пока ведём пальцем, страницу листать нельзя: иначе список уедет
        вместе со строкой. Слушатель нарочно не пассивный — только такой
@@ -95,23 +100,74 @@
     document.addEventListener('pointermove', function (е) {
       if (!узел) return;
       if (!ведём) {
-        if (пальцем) return;                       /* ждём удержания */
+        if (пальцем) {                             /* ждём удержания */
+          /* Палец поехал раньше срока - это листание, а не «зажал». */
+          if (Math.abs(е.clientY - начало) > СДВИГ) {
+            clearTimeout(ждём); ждём = null; узел = null;
+          }
+          return;
+        }
         if (Math.abs(е.clientY - начало) < ПОРОГ) return;
         взяли();
       }
+      рукаX = е.clientX; рукаY = е.clientY;
+      поставить();
+      листать();
+    });
+
+    function поставить() {
       /* Над кем рука. Сама ведомая строка мыши не ловит, поэтому под
          рукой оказывается именно сосед. */
-      var под = document.elementFromPoint(е.clientX, е.clientY);
+      var под = document.elementFromPoint(рукаX, рукаY);
       var сосед = под && под.closest ? под.closest(ЧТО) : null;
-      if (!сосед || сосед === узел || !где.contains(сосед)) return;
+      if (сосед && !где.contains(сосед)) сосед = null;
+      /* Рука выше первой строки или ниже последней: значит, ставят на
+         самый край. Быстрая рука проскакивает крайнюю строку целиком. */
+      if (!сосед) сосед = крайний();
+      if (!сосед || сосед === узел) return;
 
       var р = сосед.getBoundingClientRect();
-      var ниже = е.clientY > р.top + р.height / 2;
+      var ниже = рукаY > р.top + р.height / 2;
       var было = узел.nextSibling;
       if (ниже) сосед.parentNode.insertBefore(узел, сосед.nextSibling);
       else сосед.parentNode.insertBefore(узел, сосед);
       if (узел.nextSibling !== было) менялось = true;
-    });
+    }
+
+    function крайний() {
+      var ряды = [].slice.call(узел.parentNode.children).filter(function (э) {
+        return э.matches(ЧТО);
+      });
+      var первый = ряды[0], последний = ряды[ряды.length - 1];
+      if (рукаY < первый.getBoundingClientRect().top) return первый;
+      if (рукаY > последний.getBoundingClientRect().bottom) return последний;
+      return null;
+    }
+
+    /* ── ДЛИННЫЙ СПИСОК ──
+       Подвели строку к краю видимой части - список едет сам, иначе
+       дальше экрана её не унести: листать пальцем в это время нельзя. */
+    function листать() {
+      if (едем) return;
+      var полотно = где;
+      while (полотно && !(полотно.scrollHeight > полотно.clientHeight + 1
+             && /auto|scroll/.test(getComputedStyle(полотно).overflowY))) {
+        полотно = полотно.parentElement;
+      }
+      if (!полотно) return;
+      едем = requestAnimationFrame(function шаг() {
+        едем = 0;
+        if (!ведём || !узел) return;
+        var р = полотно.getBoundingClientRect();
+        var куда = рукаY < р.top + КРАЙ ? -ШАГ : (рукаY > р.bottom - КРАЙ ? ШАГ : 0);
+        if (!куда) return;
+        var было = полотно.scrollTop;
+        полотно.scrollTop = было + куда;
+        if (полотно.scrollTop === было) return;
+        поставить();
+        едем = requestAnimationFrame(шаг);
+      });
+    }
 
     ['pointerup', 'pointercancel'].forEach(function (с) {
       document.addEventListener(с, function () {
