@@ -6149,6 +6149,29 @@ canvas.фл-клетка{
 .ст-подпись{
   position:absolute; left:14px; right:14px; bottom:76px; z-index:3;
   color:#fff; font-size:0.95rem; text-align:center; text-shadow:0 2px 12px #000;
+  /* Короткая подпись нажатий не ловит: под ней листают кадры. */
+  pointer-events:none;
+}
+/* v=1288 · Подпись до 800 символов: шесть строк, а нажатие раскрывает. */
+.ст-слова{
+  white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.4;
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:6;
+  overflow:hidden;
+}
+.ст-ещё{
+  display:none; margin-top:2px; padding:4px 0; background:none; border:none;
+  color:rgba(255,255,255,.8); font:inherit; font-size:0.8333rem;
+  font-weight:700; text-shadow:inherit; cursor:pointer;
+}
+.ст-подпись.длинная{
+  pointer-events:auto; cursor:pointer; text-align:start;
+  background:rgba(0,0,0,.45); border-radius:14px; padding:10px 14px 6px;
+}
+.ст-подпись.длинная .ст-ещё{ display:block; }
+.ст-подпись.раскрыта{ background:rgba(0,0,0,.78); }
+.ст-подпись.раскрыта .ст-слова{
+  display:block; -webkit-line-clamp:none; max-height:min(50vh, 380px);
+  overflow-y:auto; overscroll-behavior:contain;
 }
 
 .ст-низ{
