@@ -82,6 +82,9 @@
   font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
   font-size:clamp(15px,2vh,20px); letter-spacing:.08em;
   word-break:break-all; user-select:all;
+  /* v=1278 · ноль с чертой: в старых ключах есть и O, и 0, и без
+     черты их не отличить. */
+  font-variant-numeric:slashed-zero; font-feature-settings:"zero" 1;
 }
 
 .ключ-кнопки{ display:flex; flex-direction:column; gap:8px; }

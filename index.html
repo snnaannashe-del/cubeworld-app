@@ -293,6 +293,9 @@
   background:var(--фон); border:1px solid var(--край); color:var(--текст);
   border-radius:var(--радиус); outline:none;
   font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  /* v=1278 · ноль с чертой: в старых ключах есть и O, и 0, и без
+     черты их не отличить. */
+  font-variant-numeric:slashed-zero; font-feature-settings:"zero" 1;
 }
 .поле-ключа:focus{ border-color:var(--синий); }
 .поле-ключа::placeholder{ letter-spacing:.05em; text-transform:none;
