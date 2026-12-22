@@ -150,6 +150,7 @@
       б.title = п.имя;
       б.setAttribute('aria-label', п.имя);
       б.innerHTML = CW.значок(п.зн);
+      б.dataset.зн = п.зн;
       б.onclick = function (е) { е.stopPropagation(); закрыть(); п.делать(); };
       ряд.appendChild(б);
     });

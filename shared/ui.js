@@ -3163,6 +3163,24 @@
     return миссииОчередь;
   };
 
+  /* ── УКАЗКА КАРТЫ МИССИЙ (v=1293) ──
+     Карта кладёт сюда путь к нужной кнопке и уводит на страницу; там
+     shared/указка.js подсвечивает, куда жать. Файл едет, только когда
+     путь есть. */
+  CW.указкаПоставить = function (к, шаги, загляни) {
+    try {
+      окно.sessionStorage.setItem('cw_указка',
+        JSON.stringify({ к: к, шаги: шаги, загляни: !!загляни, когда: Date.now() }));
+      return true;
+    } catch (е) { return false; }
+  };
+  function указкаПоднять() {
+    try { if (!окно.sessionStorage.getItem('cw_указка')) return; } catch (е) { return; }
+    if (CW.нужен) CW.нужен('shared/указка.js').catch(function () {});
+  }
+  if (документ.readyState === 'loading') документ.addEventListener('DOMContentLoaded', указкаПоднять);
+  else указкаПоднять();
+
   /* Страницы и окна, которые сами по себе — уровень карты. */
   var МИССИИ_СТРАНИЦЫ = {
     'feed.html': 'feed', 'market.html': 'market', 'signals.html': 'signals_open',

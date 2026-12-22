@@ -246,6 +246,7 @@ CW.модаль('social', function (данные) {
 
     var кнопки = список.map(function (п, и) {
       var б = э('button', 'сс-сп-пункт');
+      б.dataset.площадка = п.к;
       б.type = 'button';
       б.style.setProperty('--цвет', п.цвет);
       б.style.transitionDelay = (и * 18) + 'ms';

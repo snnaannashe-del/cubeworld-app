@@ -8322,3 +8322,20 @@ textarea.сс-пост{ padding-right:118px !important; }
 .ав-уровень b{ font-size:0.8667rem; color:#fbbf24; font-weight:800; }
 .ав-уровень span{ font-size:0.7333rem; color:var(--текст2, #cbd5e1); }
 .ав-просмотр-итог{ margin-top:8px; text-align:center; font-size:0.7333rem; color:var(--текст2); }
+
+/* ── v=1293 · ОБВОДКА КАРТЫ МИССИЙ (shared/указка.js) ──
+   Мигает вокруг кнопки, к которой привела карта. Поверх всех окон,
+   нажатия пропускает насквозь. */
+.cw-указка-обводка{
+  position:fixed; z-index:2147483000; pointer-events:none; box-sizing:border-box;
+  border:2px solid rgb(251,191,36);
+  animation:cw-указка-обводка 1.4s ease-in-out infinite;
+}
+.cw-указка-обводка[hidden]{ display:none; }
+@keyframes cw-указка-обводка{
+  0%,100%{ box-shadow:0 0 0 0 rgba(251,191,36,.85); }
+  50%{ box-shadow:0 0 0 9px rgba(251,191,36,0); }
+}
+@media (prefers-reduced-motion: reduce){
+  .cw-указка-обводка{ animation:none; box-shadow:0 0 0 3px rgba(251,191,36,.6); }
+}
