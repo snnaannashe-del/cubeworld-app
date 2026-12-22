@@ -401,4 +401,6 @@ CW.словарь('nl', {
   "Это подтверди пальцем: деньги и удаление голосом не делаю": "Bevestig dit met je vinger: geld en verwijderen doe ik niet met stem",
   "Вернулось, как было": "Weer zoals het was",
   "Ищу: {что}": "Zoeken: {что}",
+  /* v=1304 */
+  "Такого в списке нет": "Dat staat niet in de lijst",
 });

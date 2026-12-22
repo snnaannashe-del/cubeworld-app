@@ -829,4 +829,25 @@ CW.словарь('da', {
   /* v=1264 · чаевые автору целиком, подарки 50/50 */
   "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
     "Sender CUBE til forfatteren. Drikkepenge er en personlig betaling: de går fuldt ud til forfatteren, platformen tager intet af dem. Beløb 1, 5, 10, 25 eller dit eget.",
+  /* v=1304 · голос: чаты, группы, формы, поиск */
+  "Как написать другу голосом?":
+    "Hvordan skriver jeg til en ven med stemmen?",
+  "Включи микрофон и скажи «открой чат с …» с именем друга, потом «напиши …» и текст. Текст встанет в поле, а уйдёт только по отдельному слову «отправь». Слово «отмена» стирает его. Имя понимается и русскими, и латинскими буквами.":
+    "Tænd mikrofonen og sig „åbn chatten med …“ med vennens navn, derefter „skriv til …“ og teksten. Teksten lander i feltet og sendes først med det særskilte ord „send“. Ordet „annuller“ sletter den. Navne forstås med både latinske og kyrilliske bogstaver.",
+  "Как писать в группу голосом?":
+    "Hvordan skriver jeg i en gruppe med stemmen?",
+  "Скажи «открой группу …» с названием своей группы или «напиши в группу …», название и текст. Отправляет отдельное слово «отправь».":
+    "Sig „åbn gruppen …“ med navnet på din gruppe eller „skriv i gruppen …“, navnet og teksten. Det særskilte ord „send“ sender.",
+  "Как создавать голосом арты, товары и посты?":
+    "Hvordan laver jeg kunst, varer og opslag med stemmen?",
+  "Открой окно создания и говори подпись поля и значение: «название …», «описание …», «цена 50». Кнопки нажимаются своим названием, на холсте понимаются и цвета. Публикует отдельное слово «готово». Деньги и удаление голосом не подтверждаются, только пальцем.":
+    "Åbn oprettelsesvinduet og sig feltets navn og værdien: „navn …“, „beskrivelse …“, „pris 50“. Knapper trykkes med deres navn, og lærredet forstår også farver. Det særskilte ord „færdig“ udgiver. Penge og sletning bekræftes aldrig med stemmen, kun med fingeren.",
+  "Как искать голосом?":
+    "Hvordan søger jeg med stemmen?",
+  "Скажи «найди» и что нужно найти. На странице маркетплейса так ищутся товары.":
+    "Sig „find“ og det, du mangler. På markedssiden søger du varer sådan.",
+  "Голосом работает почти всё: разделы, чаты, группы, формы, поиск, игра с кубами. Полный список на странице «Голосовые команды»: она открывается из «Оформления» или фразой «голосовые команды». Там же переключатель, отвечать вслух или молча.":
+    "Næsten alt virker med stemmen: sektioner, chats, grupper, formularer, søgning, spillet med terninger. Hele listen er på siden med talekommandoer, som åbnes fra Udseende eller med stemmen. Der vælger du også højt eller stille svar.",
+  "На всех 33 языках программы. Язык речи выбирается на странице команд и в «Оформлении», а пока не выбран, он тот же, что язык программы.":
+    "På alle appens 33 sprog. Talesproget vælges på kommandosiden og i Udseende; indtil da er det appens sprog.",
 });

@@ -7,6 +7,7 @@
 
        «название Закат»       вписывает в поле открытого окна
        «описание …», «цена 50», «теги …»
+       «срок сутки»           выбирает из выпадающего списка
        «кисть», «слои»        нажимает кнопку с таким названием
        «красный»              цвет на холсте
        «размер 40»            ползунок
@@ -179,7 +180,7 @@
     return вон;
   }
   function поля(о) {
-    return [].filter.call(о.querySelectorAll('input,textarea'), function (у) {
+    return [].filter.call(о.querySelectorAll('input,textarea,select'), function (у) {
       if (у.disabled || у.readOnly) return false;
       if (у.tagName === 'INPUT' && !/^(text|number|search|range|)$/.test(у.type)) return false;
       return видно(у) || видно(полка(у));
@@ -209,7 +210,7 @@
     return вон;
   }
   function полеРода(о, род) {
-    var все = поля(о).filter(function (у) { return у.type !== 'range'; });
+    var все = поля(о).filter(function (у) { return у.type !== 'range' && у.tagName !== 'SELECT'; });
     /* Сперва то, чьё первое слово совпало раньше: у «Названия» группы и
        «Описания» подписи свои. Не подписано — первое короткое поле это
        название, первое длинное — описание. */
@@ -221,7 +222,7 @@
 
   /* Значение после подписи: «название Закат», «タイトルは夕焼け». */
   function после(т, слово, слитно) {
-    var м = т.toLowerCase(), с = слово.toLowerCase();
+    var м = т.toLowerCase().replace(/ё/g, 'е'), с = слово.toLowerCase().replace(/ё/g, 'е');
     if (м.indexOf(с) !== 0) return null;
     var х = т.slice(слово.length);
     if (х && !слитно && !/^[\s:,.\-–—]/.test(х) && !/^[은는이가]\s/.test(х)) return null;
@@ -246,7 +247,27 @@
     return м ? м[0].replace(',', '.') : '';
   }
 
+  /* Выпадающий список: «направление лонг», «пара биткоин». */
+  function изСписка(у, что) {
+    var т = ровно(что), пункты = [].slice.call(у.options);
+    var имя = function (о) { return ровно(о.textContent); };
+    return пункты.filter(function (о) { return имя(о) === т; })[0]
+        || пункты.filter(function (о) { return т.length > 1 && (' ' + имя(о)).indexOf(' ' + т) >= 0; })[0]
+        /* «лонг» — а в списке «LONG ↑»: то же сличение, что у имён. */
+        || (/^\S{3,}$/.test(т) && CW.голос.письмо && пункты.filter(function (о) {
+          return имя(о).split(/[\s:\/.,()↑↓]+/).some(function (с) {
+            return с.length > 2 && CW.голос.письмо.проверка.сличить(т, с, []) >= 1.5;
+          });
+        })[0]);
+  }
   function положить(у, что) {
+    if (у.tagName === 'SELECT') {
+      var о = изСписка(у, что);
+      if (!о) { CW.голос.говорить('Такого в списке нет'); return; }
+      вписать(у, о.value);
+      CW.голос.говорить(Т.с('Вписано: {что}', { что: о.textContent.trim() }));
+      return;
+    }
     if (у.type === 'number' || у.type === 'range' || у.inputMode === 'decimal') {
       что = число(что);
       if (!что) { CW.голос.говорить('Число не расслышано'); return; }

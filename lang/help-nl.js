@@ -829,4 +829,25 @@ CW.словарь('nl', {
   /* v=1264 · чаевые автору целиком, подарки 50/50 */
   "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
     "Stuurt CUBE naar de maker. Een fooi is een persoonlijke betaling: die gaat volledig naar de maker, het platform houdt er niets van. Bedrag 1, 5, 10, 25 of eigen.",
+  /* v=1304 · голос: чаты, группы, формы, поиск */
+  "Как написать другу голосом?":
+    "Hoe schrijf ik een vriend met mijn stem?",
+  "Включи микрофон и скажи «открой чат с …» с именем друга, потом «напиши …» и текст. Текст встанет в поле, а уйдёт только по отдельному слову «отправь». Слово «отмена» стирает его. Имя понимается и русскими, и латинскими буквами.":
+    "Zet de microfoon aan en zeg ‘open de chat met …’ met de naam van je vriend, daarna ‘schrijf aan …’ en de tekst. De tekst komt in het veld en gaat pas weg met het losse woord ‘verstuur’. Het woord ‘annuleer’ wist hem. Namen worden in Latijnse en cyrillische letters begrepen.",
+  "Как писать в группу голосом?":
+    "Hoe schrijf ik met mijn stem in een groep?",
+  "Скажи «открой группу …» с названием своей группы или «напиши в группу …», название и текст. Отправляет отдельное слово «отправь».":
+    "Zeg ‘open groep …’ met de naam van je groep, of ‘schrijf in groep …’, de naam en de tekst. Het losse woord ‘verstuur’ verstuurt het.",
+  "Как создавать голосом арты, товары и посты?":
+    "Hoe maak ik kunst, producten en berichten met mijn stem?",
+  "Открой окно создания и говори подпись поля и значение: «название …», «описание …», «цена 50». Кнопки нажимаются своим названием, на холсте понимаются и цвета. Публикует отдельное слово «готово». Деньги и удаление голосом не подтверждаются, только пальцем.":
+    "Open het venster om iets te maken en zeg de naam van het veld en de waarde: ‘naam …’, ‘beschrijving …’, ‘prijs 50’. Knoppen druk je in met hun naam, en het canvas begrijpt ook kleuren. Het losse woord ‘klaar’ publiceert. Geld en verwijderen bevestig je nooit met je stem, alleen met je vinger.",
+  "Как искать голосом?":
+    "Hoe zoek ik met mijn stem?",
+  "Скажи «найди» и что нужно найти. На странице маркетплейса так ищутся товары.":
+    "Zeg ‘vind’ en wat je nodig hebt. Op de marktplaatspagina zoek je zo producten.",
+  "Голосом работает почти всё: разделы, чаты, группы, формы, поиск, игра с кубами. Полный список на странице «Голосовые команды»: она открывается из «Оформления» или фразой «голосовые команды». Там же переключатель, отвечать вслух или молча.":
+    "Bijna alles werkt met je stem: onderdelen, chats, groepen, formulieren, zoeken, het spel met kubussen. De volledige lijst staat op de pagina met spraakopdrachten, te openen via Uiterlijk of met je stem. Daar kies je ook hardop of stil antwoorden.",
+  "На всех 33 языках программы. Язык речи выбирается на странице команд и в «Оформлении», а пока не выбран, он тот же, что язык программы.":
+    "In alle 33 talen van de app. De spreektaal kies je op de opdrachtenpagina en in Uiterlijk; tot die tijd is het de taal van de app.",
 });

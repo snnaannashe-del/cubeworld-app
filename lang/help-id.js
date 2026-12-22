@@ -829,4 +829,25 @@ CW.словарь('id', {
   /* v=1264 · чаевые автору целиком, подарки 50/50 */
   "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
     "Mengirim CUBE ke pembuat. Tip adalah pembayaran pribadi: sampai utuh ke pembuat, platform tidak mengambil apa pun. Jumlah 1, 5, 10, 25 atau sendiri.",
+  /* v=1304 · голос: чаты, группы, формы, поиск */
+  "Как написать другу голосом?":
+    "Bagaimana menulis ke teman dengan suara?",
+  "Включи микрофон и скажи «открой чат с …» с именем друга, потом «напиши …» и текст. Текст встанет в поле, а уйдёт только по отдельному слову «отправь». Слово «отмена» стирает его. Имя понимается и русскими, и латинскими буквами.":
+    "Nyalakan mikrofon dan ucapkan “buka chat dengan …” dengan nama temanmu, lalu “tulis ke …” dan teksnya. Teks masuk ke kolom dan baru terkirim dengan kata terpisah “kirim”. Kata “batal” menghapusnya. Nama dipahami dalam huruf Latin maupun Sirilik.",
+  "Как писать в группу голосом?":
+    "Bagaimana menulis di grup dengan suara?",
+  "Скажи «открой группу …» с названием своей группы или «напиши в группу …», название и текст. Отправляет отдельное слово «отправь».":
+    "Ucapkan “buka grup …” dengan nama grupmu, atau “tulis di grup …”, nama dan teksnya. Kata terpisah “kirim” mengirimkannya.",
+  "Как создавать голосом арты, товары и посты?":
+    "Bagaimana membuat karya, produk, dan postingan dengan suara?",
+  "Открой окно создания и говори подпись поля и значение: «название …», «описание …», «цена 50». Кнопки нажимаются своим названием, на холсте понимаются и цвета. Публикует отдельное слово «готово». Деньги и удаление голосом не подтверждаются, только пальцем.":
+    "Buka jendela pembuatan, lalu ucapkan nama kolom dan nilainya: “nama …”, “deskripsi …”, “harga 50”. Tombol ditekan dengan namanya, dan kanvas juga memahami warna. Kata terpisah “selesai” menerbitkannya. Uang dan penghapusan tidak pernah dikonfirmasi dengan suara, hanya dengan jari.",
+  "Как искать голосом?":
+    "Bagaimana mencari dengan suara?",
+  "Скажи «найди» и что нужно найти. На странице маркетплейса так ищутся товары.":
+    "Ucapkan “temukan” dan apa yang kamu butuhkan. Di halaman pasar, ini mencari produk.",
+  "Голосом работает почти всё: разделы, чаты, группы, формы, поиск, игра с кубами. Полный список на странице «Голосовые команды»: она открывается из «Оформления» или фразой «голосовые команды». Там же переключатель, отвечать вслух или молча.":
+    "Hampir semuanya bisa dengan suara: bagian, obrolan, grup, formulir, pencarian, permainan kubus. Daftar lengkap ada di halaman perintah suara, dibuka dari Tampilan atau dengan suara. Di sana juga dipilih jawaban bersuara atau diam.",
+  "На всех 33 языках программы. Язык речи выбирается на странице команд и в «Оформлении», а пока не выбран, он тот же, что язык программы.":
+    "Dalam semua 33 bahasa aplikasi. Bahasa bicara dipilih di halaman perintah dan di Tampilan; sebelum dipilih, sama dengan bahasa aplikasi.",
 });

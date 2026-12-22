@@ -829,4 +829,25 @@ CW.словарь('de', {
   /* v=1264 · чаевые автору целиком, подарки 50/50 */
   "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
     "Sendet CUBE an den Autor. Trinkgeld ist eine persönliche Zahlung: Es kommt vollständig beim Autor an, die Plattform behält nichts davon. Betrag 1, 5, 10, 25 oder eigener.",
+  /* v=1304 · голос: чаты, группы, формы, поиск */
+  "Как написать другу голосом?":
+    "Wie schreibe ich einem Freund per Stimme?",
+  "Включи микрофон и скажи «открой чат с …» с именем друга, потом «напиши …» и текст. Текст встанет в поле, а уйдёт только по отдельному слову «отправь». Слово «отмена» стирает его. Имя понимается и русскими, и латинскими буквами.":
+    "Schalte das Mikrofon ein und sag „öffne den Chat mit …“ mit dem Namen deines Freundes, dann „schreib …“ und den Text. Der Text landet im Feld und wird erst durch das einzelne Wort „senden“ gesendet. Das Wort „abbrechen“ löscht ihn. Namen werden in lateinischer und kyrillischer Schrift erkannt.",
+  "Как писать в группу голосом?":
+    "Wie schreibe ich per Stimme in eine Gruppe?",
+  "Скажи «открой группу …» с названием своей группы или «напиши в группу …», название и текст. Отправляет отдельное слово «отправь».":
+    "Sag „öffne Gruppe …“ mit dem Namen deiner Gruppe oder „schreib in Gruppe …“, den Namen und den Text. Gesendet wird mit dem einzelnen Wort „senden“.",
+  "Как создавать голосом арты, товары и посты?":
+    "Wie erstelle ich Kunst, Waren und Beiträge per Stimme?",
+  "Открой окно создания и говори подпись поля и значение: «название …», «описание …», «цена 50». Кнопки нажимаются своим названием, на холсте понимаются и цвета. Публикует отдельное слово «готово». Деньги и удаление голосом не подтверждаются, только пальцем.":
+    "Öffne das Fenster zum Erstellen und sag die Feldbezeichnung und den Wert: „name …“, „beschreibung …“, „preis 50“. Tasten drückst du mit ihrem Namen, auf der Leinwand gehen auch Farben. Das einzelne Wort „fertig“ veröffentlicht. Geld und Löschen werden nie per Stimme bestätigt, nur mit dem Finger.",
+  "Как искать голосом?":
+    "Wie suche ich per Stimme?",
+  "Скажи «найди» и что нужно найти. На странице маркетплейса так ищутся товары.":
+    "Sag „finde“ und was du suchst. Auf der Marktplatz-Seite werden so Waren gesucht.",
+  "Голосом работает почти всё: разделы, чаты, группы, формы, поиск, игра с кубами. Полный список на странице «Голосовые команды»: она открывается из «Оформления» или фразой «голосовые команды». Там же переключатель, отвечать вслух или молча.":
+    "Fast alles geht per Stimme: Bereiche, Chats, Gruppen, Formulare, Suche, das Spiel mit den Würfeln. Die ganze Liste steht auf der Seite „Sprachbefehle“, erreichbar über das Aussehen oder per Stimme. Dort ist auch der Schalter für laute oder stille Antwort.",
+  "На всех 33 языках программы. Язык речи выбирается на странице команд и в «Оформлении», а пока не выбран, он тот же, что язык программы.":
+    "In allen 33 Sprachen der App. Die Sprechsprache wählst du auf der Befehlsseite und im Aussehen; bis dahin gilt die Sprache der App.",
 });

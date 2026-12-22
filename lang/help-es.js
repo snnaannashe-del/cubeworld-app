@@ -829,4 +829,25 @@ CW.словарь('es', {
   /* v=1264 · чаевые автору целиком, подарки 50/50 */
   "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
     "Envía CUBE al autor. La propina es un pago personal: llega completa al autor, la plataforma no se queda nada. Cantidad 1, 5, 10, 25 o la tuya.",
+  /* v=1304 · голос: чаты, группы, формы, поиск */
+  "Как написать другу голосом?":
+    "¿Cómo escribo a un amigo por voz?",
+  "Включи микрофон и скажи «открой чат с …» с именем друга, потом «напиши …» и текст. Текст встанет в поле, а уйдёт только по отдельному слову «отправь». Слово «отмена» стирает его. Имя понимается и русскими, и латинскими буквами.":
+    "Enciende el micrófono y di «abre el chat con …» con el nombre de tu amigo, luego «escribe a …» y el texto. El texto queda en el campo y solo sale con la palabra aparte «envía». La palabra «cancela» lo borra. Los nombres se entienden en letras latinas y cirílicas.",
+  "Как писать в группу голосом?":
+    "¿Cómo escribo en un grupo por voz?",
+  "Скажи «открой группу …» с названием своей группы или «напиши в группу …», название и текст. Отправляет отдельное слово «отправь».":
+    "Di «abre el grupo …» con el nombre de tu grupo, o «escribe en el grupo …», el nombre y el texto. Lo envía la palabra aparte «envía».",
+  "Как создавать голосом арты, товары и посты?":
+    "¿Cómo creo arte, productos y publicaciones por voz?",
+  "Открой окно создания и говори подпись поля и значение: «название …», «описание …», «цена 50». Кнопки нажимаются своим названием, на холсте понимаются и цвета. Публикует отдельное слово «готово». Деньги и удаление голосом не подтверждаются, только пальцем.":
+    "Abre la ventana de creación y di el nombre del campo y el valor: «nombre …», «descripción …», «precio 50». Los botones se pulsan por su nombre, y el lienzo entiende también los colores. La palabra aparte «listo» publica. El dinero y el borrado nunca se confirman por voz, solo con el dedo.",
+  "Как искать голосом?":
+    "¿Cómo busco por voz?",
+  "Скажи «найди» и что нужно найти. На странице маркетплейса так ищутся товары.":
+    "Di «encuentra» y lo que necesitas. En la página del mercado así se buscan productos.",
+  "Голосом работает почти всё: разделы, чаты, группы, формы, поиск, игра с кубами. Полный список на странице «Голосовые команды»: она открывается из «Оформления» или фразой «голосовые команды». Там же переключатель, отвечать вслух или молча.":
+    "Casi todo funciona por voz: secciones, chats, grupos, formularios, búsqueda, el juego con cubos. La lista completa está en la página de comandos de voz: se abre desde la Apariencia o por voz. Allí se elige también responder en voz alta o en silencio.",
+  "На всех 33 языках программы. Язык речи выбирается на странице команд и в «Оформлении», а пока не выбран, он тот же, что язык программы.":
+    "En los 33 idiomas de la aplicación. El idioma del habla se elige en la página de comandos y en la Apariencia; si no lo eliges, es el de la aplicación.",
 });

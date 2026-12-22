@@ -829,4 +829,25 @@ CW.словарь('hu', {
   /* v=1264 · чаевые автору целиком, подарки 50/50 */
   "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
     "CUBE-ot küld a szerzőnek. A borravaló személyes fizetés: teljes egészében a szerzőé, a platform semmit sem tart meg belőle. Összeg 1, 5, 10, 25 vagy saját.",
+  /* v=1304 · голос: чаты, группы, формы, поиск */
+  "Как написать другу голосом?":
+    "Hogyan írhatok hanggal egy barátnak?",
+  "Включи микрофон и скажи «открой чат с …» с именем друга, потом «напиши …» и текст. Текст встанет в поле, а уйдёт только по отдельному слову «отправь». Слово «отмена» стирает его. Имя понимается и русскими, и латинскими буквами.":
+    "Kapcsold be a mikrofont, és mondd: „nyisd meg a csevegést … nevűvel”, a barátod nevével, majd „írj …” és a szöveget. A szöveg a mezőbe kerül, és csak a külön kimondott „küldd el” küldi el. A „mégse” szó törli. A neveket latin és cirill betűkkel is érti.",
+  "Как писать в группу голосом?":
+    "Hogyan írhatok hanggal egy csoportba?",
+  "Скажи «открой группу …» с названием своей группы или «напиши в группу …», название и текст. Отправляет отдельное слово «отправь».":
+    "Mondd: „nyisd meg a csoportot …”, a csoportod nevével, vagy „írj a csoportba …”, a nevet és a szöveget. A külön kimondott „küldd el” küldi el.",
+  "Как создавать голосом арты, товары и посты?":
+    "Hogyan hozhatok létre hanggal műveket, termékeket és bejegyzéseket?",
+  "Открой окно создания и говори подпись поля и значение: «название …», «описание …», «цена 50». Кнопки нажимаются своим названием, на холсте понимаются и цвета. Публикует отдельное слово «готово». Деньги и удаление голосом не подтверждаются, только пальцем.":
+    "Nyisd meg a létrehozó ablakot, és mondd a mező nevét és az értéket: „név …”, „leírás …”, „ár 50”. A gombokat a nevükkel nyomod meg, a vászon a színeket is érti. A külön kimondott „kész” teszi közzé. Pénzt és törlést hanggal sosem lehet megerősíteni, csak ujjal.",
+  "Как искать голосом?":
+    "Hogyan kereshetek hanggal?",
+  "Скажи «найди» и что нужно найти. На странице маркетплейса так ищутся товары.":
+    "Mondd: „keresd meg”, és amire szükséged van. A piactér oldalán így termékeket keresel.",
+  "Голосом работает почти всё: разделы, чаты, группы, формы, поиск, игра с кубами. Полный список на странице «Голосовые команды»: она открывается из «Оформления» или фразой «голосовые команды». Там же переключатель, отвечать вслух или молча.":
+    "Szinte minden működik hanggal: részlegek, csevegések, csoportok, űrlapok, keresés, játék a kockákkal. A teljes lista a hangparancsok oldalán van, a Megjelenésből vagy hanggal nyílik. Ott választható a hangos vagy néma válasz is.",
+  "На всех 33 языках программы. Язык речи выбирается на странице команд и в «Оформлении», а пока не выбран, он тот же, что язык программы.":
+    "Az alkalmazás mind a 33 nyelvén. A beszéd nyelvét a parancsok oldalán és a Megjelenésben választod; addig az alkalmazás nyelve érvényes.",
 });
