@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-тема-замок="тёмная">
+<html lang="en" data-тема-замок="тёмная">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
@@ -17,7 +17,17 @@
      перезагрузке и на переходах. Для камеры прозрачность возвращает
      shared/theme.js, по теме, а не разметкой. -->
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<title>CubeWorld</title>
+<!-- v=1294 · ПОИСК (Google, Яндекс, Bing; Yahoo берёт у Bing).
+     Описание и текст ниже по странице стоят в самой разметке, а не только
+     в словаре: не каждый поисковый робот выполняет скрипты. Язык здесь
+     английский, как у первого захода; человеку shared/lang.js ставит его
+     язык поверх. Меняешь слова на титулке - проверь и эти строки. -->
+<title>CubeWorld: social network in a 3D world of cubes</title>
+<meta name="description" content="CubeWorld is a social network built as a 3D world of cubes: feed, stories, chats, groups, live streams, music, art and games. Free, no email or phone, just a key.">
+<link rel="canonical" href="https://cube-world.space/">
+<!-- Подтверждение владения в Google Search Console. Не убирать: без этой
+     строки доступ к данным поиска пропадёт. -->
+<meta name="google-site-verification" content="LmgUQorH7usuO6rU8bbNpKKga35rqGBqcfM7MPXoGVY" />
 <!-- v=613: заранее здороваемся с сервером. Первый запрос страницы
      идёт к нему же, и без этого браузер тратит на знакомство
      (адрес, рукопожатие) лишние полсекунды мобильной связи. -->
@@ -81,13 +91,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CubeWorld">
 <meta property="og:url" content="https://cube-world.space/">
-<meta property="og:title" content="CubeWorld">
+<meta property="og:title" content="CubeWorld: social network in a 3D world of cubes">
+<meta property="og:description" content="CubeWorld is a social network built as a 3D world of cubes: feed, stories, chats, groups, live streams, music, art and games. Free, no email or phone, just a key.">
 <meta property="og:image" content="https://cube-world.space/icons/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CubeWorld">
+<meta name="twitter:title" content="CubeWorld: social network in a 3D world of cubes">
+<meta name="twitter:description" content="CubeWorld is a social network built as a 3D world of cubes: feed, stories, chats, groups, live streams, music, art and games. Free, no email or phone, just a key.">
 <meta name="twitter:image" content="https://cube-world.space/icons/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://cube-world.space/#org", "name": "CubeWorld", "url": "https://cube-world.space/", "logo": "https://cube-world.space/icons/icon-512.png", "email": "info@cube-world.space"}, {"@type": "WebSite", "@id": "https://cube-world.space/#site", "name": "CubeWorld", "alternateName": "cube-world.space", "url": "https://cube-world.space/", "publisher": {"@id": "https://cube-world.space/#org"}}, {"@type": "WebApplication", "name": "CubeWorld", "url": "https://cube-world.space/", "description": "CubeWorld is a social network built as a 3D world of cubes: feed, stories, chats, groups, live streams, music, art and games. Free, no email or phone, just a key.", "applicationCategory": "SocialNetworkingApplication", "operatingSystem": "Web, Android, Windows, macOS", "image": "https://cube-world.space/icons/og.png", "publisher": {"@id": "https://cube-world.space/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
 <link rel="stylesheet" href="shared/style.css?v=20261217-1199">
 <link rel="stylesheet" href="shared/window.css?v=20261217-1199">
 <link rel="stylesheet" href="shared/lang.css?v=20261217-1199">
@@ -573,15 +586,15 @@ html.наливается .экран{ opacity:0; }
   <div class="экран открыт" id="экран-главный">
 
     <div class="заглавие">
-      <div class="надпись" data-сл="lbl"></div>
-      <h1 data-сл="h1" data-сл-как="html"></h1>
+      <div class="надпись" data-сл="lbl">CUBEWORLD · LAND PROTOCOL</div>
+      <h1 data-сл="h1" data-сл-как="html">Digital Universe<br>Social Network</h1>
       <!-- Две строки объединены в одну: «Временные зашифрованные
            пространства…» и «Без почты, без телефона, только ключ.» стояли
            друг под другом и съедали высоту, а читаются как одна мысль.
            Остались двумя кусками словаря: второй кусок переведён на все
            шестнадцать языков, и склеивать их в один в каждом языке
            значило бы переписать шестнадцать строк ради одной. -->
-      <p class="пояснение"><span data-сл="tag"></span> <span data-сл="s1"></span></p>
+      <p class="пояснение"><span data-сл="tag">Temporary encrypted spaces in a three-dimensional world. Each cube is a land, use it wisely.</span> <span data-сл="s1">No email. No phone. Just a key.</span></p>
 
       <!-- Замок — наша линия, а не смайл 🔒 из словаря: смайл рисовала
            система, и на маке он был цветной и объёмный, а в Windows
@@ -590,16 +603,16 @@ html.наливается .экран{ opacity:0; }
            что и так написано, а стрелка обещала переход на другую
            страницу, хотя форма открывается тут же. -->
       <button class="кн-вход" id="кн-открыть-вход">
-        <span data-сл="ab"></span>
+        <span data-сл="ab">Key Authorization</span>
       </button>
 
       <div class="вход" id="вход">
         <div class="вход-коробка">
-          <label data-сл="sl"></label>
+          <label data-сл="sl">CUBE Key</label>
           <input class="поле-ключа" id="ключ" type="text" inputmode="text"
                  autocomplete="off" autocapitalize="characters" spellcheck="false"
                  placeholder="CUBE-XXXX-XXXX-XXXX" maxlength="19">
-          <button class="кнопка главная широкая" id="кн-войти" data-сл="eb"></button>
+          <button class="кнопка главная широкая" id="кн-войти" data-сл="eb">Enter</button>
           <div class="весть" id="весть"></div>
         </div>
       </div>
@@ -623,34 +636,34 @@ html.наливается .экран{ opacity:0; }
              Само слово лежит в словах (t1b) и теперь читается «ВИП»;
              класс «бесплатный» остался прежним — он красит карточку
              зелёным и в глаза никому не попадает. -->
-        <div class="бирка" data-сл="t1b"></div>
+        <div class="бирка" data-сл="t1b">VIP</div>
         <div class="цена"><b id="цена-free">-</b><span id="срок-free"></span></div>
-        <p data-сл="t1d"></p>
+        <p data-сл="t1d">3 cubes · Feed · Games · Chats · Groups</p>
         <div class="низ">
-          <span class="взять" data-сл="gk"></span>
-          <span class="ещё" data-сл="tmore"></span>
+          <span class="взять" data-сл="gk">Get free key →</span>
+          <span class="ещё" data-сл="tmore">Details</span>
         </div>
       </div>
 
       <div class="тариф силвер" data-тариф="silver">
         <div class="значок" data-знак="алмаз" data-размер="22"></div>
-        <div class="бирка" data-сл="t2b"></div>
+        <div class="бирка" data-сл="t2b">SILVER</div>
         <div class="цена"><b id="цена-silver">-</b><span id="срок-silver"></span></div>
-        <p data-сл="t2d"></p>
+        <p data-сл="t2d">11 cubes · Signals · Market · Live · Monetization</p>
         <div class="низ">
-          <span class="взять" data-сл="tget"></span>
-          <span class="ещё" data-сл="tmore"></span>
+          <span class="взять" data-сл="tget">Get key →</span>
+          <span class="ещё" data-сл="tmore">Details</span>
         </div>
       </div>
 
       <div class="тариф голд" data-тариф="gold">
         <div class="значок" data-знак="медаль" data-размер="22"></div>
-        <div class="бирка" data-сл="t3b"></div>
+        <div class="бирка" data-сл="t3b">GOLD</div>
         <div class="цена"><b id="цена-gold">-</b><span id="срок-gold"></span></div>
-        <p data-сл="t3d"></p>
+        <p data-сл="t3d">33 cubes · Full access to everything</p>
         <div class="низ">
-          <span class="взять" data-сл="tget"></span>
-          <span class="ещё" data-сл="tmore"></span>
+          <span class="взять" data-сл="tget">Get key →</span>
+          <span class="ещё" data-сл="tmore">Details</span>
         </div>
       </div>
     </div>
@@ -662,8 +675,8 @@ html.наливается .экран{ opacity:0; }
            Вернуть: раскомментировать строку ниже и строку в показатьСчёт.
       <div><div class="число" id="ч-онлайн">-</div><div class="подпись" data-сл="so"></div></div>
       -->
-      <div><div class="число" id="ч-людей">-</div><div class="подпись" data-сл="sm"></div></div>
-      <div><div class="число" id="ч-кубов">-</div><div class="подпись" data-сл="sc"></div></div>
+      <div><div class="число" id="ч-людей">-</div><div class="подпись" data-сл="sm">users</div></div>
+      <div><div class="число" id="ч-кубов">-</div><div class="подпись" data-сл="sc">active cubes</div></div>
     </div>
     </div>
 
