@@ -390,4 +390,15 @@ CW.словарь('da', {
   "Какая группа?": "Hvilken gruppe?",
   "Своих групп пока нет": "Du har ingen grupper endnu",
   "Список групп не приехал": "Gruppelisten blev ikke indlæst",
+  /* v=1303 · формы, холст и поиск голосом */
+  "Подтвердить: выложить или создать": "Bekræft: udgiv eller opret",
+  "Цвет на холсте": "Farve på lærredet",
+  "Заполнить поле в открытом окне": "Udfyld et felt i det åbne vindue",
+  "Найти по словам": "Søg med ord",
+  "Число не расслышано": "Hørte ikke tallet",
+  "Вписано: {что}": "Udfyldt: {что}",
+  "Нажимаю: {что}": "Trykker: {что}",
+  "Это подтверди пальцем: деньги и удаление голосом не делаю": "Bekræft med fingeren: penge og sletning gør jeg ikke med stemmen",
+  "Вернулось, как было": "Tilbage som det var",
+  "Ищу: {что}": "Søger: {что}",
 });

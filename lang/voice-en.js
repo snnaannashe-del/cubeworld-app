@@ -274,4 +274,15 @@ CW.словарь('en', {
   "Какая группа?": "Which group?",
   "Своих групп пока нет": "You have no groups yet",
   "Список групп не приехал": "The groups list did not load",
+  /* v=1303 · формы, холст и поиск голосом */
+  "Подтвердить: выложить или создать": "Confirm: publish or create",
+  "Цвет на холсте": "Colour on the canvas",
+  "Заполнить поле в открытом окне": "Fill a field in the open window",
+  "Найти по словам": "Search by words",
+  "Число не расслышано": "Didn’t catch the number",
+  "Вписано: {что}": "Filled in: {что}",
+  "Нажимаю: {что}": "Pressing: {что}",
+  "Это подтверди пальцем: деньги и удаление голосом не делаю": "Confirm this with your finger: I don’t do money or deletion by voice",
+  "Вернулось, как было": "Put back as it was",
+  "Ищу: {что}": "Searching: {что}",
 });

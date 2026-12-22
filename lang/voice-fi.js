@@ -390,4 +390,15 @@ CW.словарь('fi', {
   "Какая группа?": "Mikä ryhmä?",
   "Своих групп пока нет": "Sinulla ei ole vielä ryhmiä",
   "Список групп не приехал": "Ryhmäluettelo ei latautunut",
+  /* v=1303 · формы, холст и поиск голосом */
+  "Подтвердить: выложить или создать": "Vahvista: julkaise tai luo",
+  "Цвет на холсте": "Väri kankaalla",
+  "Заполнить поле в открытом окне": "Täytä avoimen ikkunan kenttä",
+  "Найти по словам": "Hae sanoilla",
+  "Число не расслышано": "Numeroa ei kuultu",
+  "Вписано: {что}": "Täytetty: {что}",
+  "Нажимаю: {что}": "Painan: {что}",
+  "Это подтверди пальцем: деньги и удаление голосом не делаю": "Vahvista tämä sormella: rahaa ja poistoja en tee äänellä",
+  "Вернулось, как было": "Palautettu entiselleen",
+  "Ищу: {что}": "Haetaan: {что}",
 });

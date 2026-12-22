@@ -390,4 +390,15 @@ CW.словарь('ro', {
   "Какая группа?": "Care grup?",
   "Своих групп пока нет": "Nu ai încă grupuri",
   "Список групп не приехал": "Lista de grupuri nu s-a încărcat",
+  /* v=1303 · формы, холст и поиск голосом */
+  "Подтвердить: выложить или создать": "Confirmă: publică sau creează",
+  "Цвет на холсте": "Culoare pe pânză",
+  "Заполнить поле в открытом окне": "Completează un câmp din fereastra deschisă",
+  "Найти по словам": "Caută după cuvinte",
+  "Число не расслышано": "Numărul nu s-a înțeles",
+  "Вписано: {что}": "Completat: {что}",
+  "Нажимаю: {что}": "Apăs: {что}",
+  "Это подтверди пальцем: деньги и удаление голосом не делаю": "Confirmă cu degetul: bani și ștergere nu fac prin voce",
+  "Вернулось, как было": "A revenit cum era",
+  "Ищу: {что}": "Caut: {что}",
 });

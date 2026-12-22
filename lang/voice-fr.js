@@ -390,4 +390,15 @@ CW.словарь('fr', {
   "Какая группа?": "Quel groupe ?",
   "Своих групп пока нет": "Tu n’as pas encore de groupes",
   "Список групп не приехал": "La liste des groupes n’a pas chargé",
+  /* v=1303 · формы, холст и поиск голосом */
+  "Подтвердить: выложить или создать": "Confirmer : publier ou créer",
+  "Цвет на холсте": "Couleur sur la toile",
+  "Заполнить поле в открытом окне": "Remplir un champ de la fenêtre ouverte",
+  "Найти по словам": "Chercher par mots",
+  "Число не расслышано": "Nombre non compris",
+  "Вписано: {что}": "Saisi : {что}",
+  "Нажимаю: {что}": "J’appuie : {что}",
+  "Это подтверди пальцем: деньги и удаление голосом не делаю": "Confirme avec le doigt : je ne fais ni argent ni suppression à la voix",
+  "Вернулось, как было": "Remis comme avant",
+  "Ищу: {что}": "Recherche : {что}",
 });
