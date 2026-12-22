@@ -390,4 +390,15 @@ CW.словарь('tr', {
   "Какая группа?": "Hangi grup?",
   "Своих групп пока нет": "Henüz grubun yok",
   "Список групп не приехал": "Grup listesi yüklenmedi",
+  /* v=1303 · формы, холст и поиск голосом */
+  "Подтвердить: выложить или создать": "Onayla: yayınla veya oluştur",
+  "Цвет на холсте": "Tuvalde renk",
+  "Заполнить поле в открытом окне": "Açık penceredeki alanı doldur",
+  "Найти по словам": "Kelimeyle ara",
+  "Число не расслышано": "Sayı anlaşılmadı",
+  "Вписано: {что}": "Yazıldı: {что}",
+  "Нажимаю: {что}": "Basıyorum: {что}",
+  "Это подтверди пальцем: деньги и удаление голосом не делаю": "Bunu parmağınla onayla: para ve silme işini sesle yapmıyorum",
+  "Вернулось, как было": "Eski haline döndü",
+  "Ищу: {что}": "Aranıyor: {что}",
 });

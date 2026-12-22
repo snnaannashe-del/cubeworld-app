@@ -390,4 +390,15 @@ CW.словарь('id', {
   "Какая группа?": "Grup yang mana?",
   "Своих групп пока нет": "Kamu belum punya grup",
   "Список групп не приехал": "Daftar grup tidak termuat",
+  /* v=1303 · формы, холст и поиск голосом */
+  "Подтвердить: выложить или создать": "Konfirmasi: terbitkan atau buat",
+  "Цвет на холсте": "Warna di kanvas",
+  "Заполнить поле в открытом окне": "Isi kolom di jendela yang terbuka",
+  "Найти по словам": "Cari dengan kata",
+  "Число не расслышано": "Angka tidak terdengar jelas",
+  "Вписано: {что}": "Diisi: {что}",
+  "Нажимаю: {что}": "Menekan: {что}",
+  "Это подтверди пальцем: деньги и удаление голосом не делаю": "Konfirmasi dengan jari: uang dan penghapusan tidak lewat suara",
+  "Вернулось, как было": "Kembali seperti semula",
+  "Ищу: {что}": "Mencari: {что}",
 });

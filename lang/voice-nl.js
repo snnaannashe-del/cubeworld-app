@@ -390,4 +390,15 @@ CW.словарь('nl', {
   "Какая группа?": "Welke groep?",
   "Своих групп пока нет": "Je hebt nog geen groepen",
   "Список групп не приехал": "De groepenlijst is niet geladen",
+  /* v=1303 · формы, холст и поиск голосом */
+  "Подтвердить: выложить или создать": "Bevestigen: publiceren of maken",
+  "Цвет на холсте": "Kleur op het canvas",
+  "Заполнить поле в открытом окне": "Veld in het open venster invullen",
+  "Найти по словам": "Zoeken op woorden",
+  "Число не расслышано": "Getal niet verstaan",
+  "Вписано: {что}": "Ingevuld: {что}",
+  "Нажимаю: {что}": "Ik druk op: {что}",
+  "Это подтверди пальцем: деньги и удаление голосом не делаю": "Bevestig dit met je vinger: geld en verwijderen doe ik niet met stem",
+  "Вернулось, как было": "Weer zoals het was",
+  "Ищу: {что}": "Zoeken: {что}",
 });

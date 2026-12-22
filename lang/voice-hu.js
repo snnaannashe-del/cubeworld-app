@@ -390,4 +390,15 @@ CW.словарь('hu', {
   "Какая группа?": "Melyik csoport?",
   "Своих групп пока нет": "Még nincsenek csoportjaid",
   "Список групп не приехал": "A csoportok listája nem töltődött be",
+  /* v=1303 · формы, холст и поиск голосом */
+  "Подтвердить: выложить или создать": "Megerősítés: közzététel vagy létrehozás",
+  "Цвет на холсте": "Szín a vásznon",
+  "Заполнить поле в открытом окне": "Mező kitöltése a nyitott ablakban",
+  "Найти по словам": "Keresés szavakra",
+  "Число не расслышано": "A szám nem volt érthető",
+  "Вписано: {что}": "Beírva: {что}",
+  "Нажимаю: {что}": "Megnyomom: {что}",
+  "Это подтверди пальцем: деньги и удаление голосом не делаю": "Ezt ujjal erősítsd meg: pénzt és törlést hanggal nem intézek",
+  "Вернулось, как было": "Visszaállt, ahogy volt",
+  "Ищу: {что}": "Keresem: {что}",
 });
