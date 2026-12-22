@@ -834,6 +834,10 @@ CW.словарь('fr', {
     "Comment écrire à un ami à la voix ?",
   "Включи микрофон и скажи «открой чат с …» с именем друга, потом «напиши …» и текст. Текст встанет в поле, а уйдёт только по отдельному слову «отправь». Слово «отмена» стирает его. Имя понимается и русскими, и латинскими буквами.":
     "Active le micro et dis « ouvre la discussion avec … » avec le nom de ton ami, puis « écris à … » et le texte. Le texte se place dans le champ et ne part qu’avec le mot séparé « envoie ». Le mot « annule » l’efface. Les noms sont compris en lettres latines et cyrilliques.",
+  "Как стереть текст голосом?":
+    "Comment effacer du texte à la voix ?",
+  "Работает в чатах, группах и в «Избранном». «Очистить текст» делает поле пустым, «удали последнее слово» убирает одно слово, «верни текст» возвращает стёртое. Уже отправленные сообщения голосом не удаляются. Чтобы написать себе, скажи «напиши в избранное» и текст.":
+    "Cela marche dans les discussions, les groupes et « Enregistrés ». « efface le texte » vide le champ, « efface le dernier mot » enlève un mot, « rétablis le texte » fait revenir ce qui a été effacé. Les messages déjà envoyés ne sont jamais effacés à la voix. Pour t’écrire à toi-même, dis « écris dans les favoris » et le texte.",
   "Как писать в группу голосом?":
     "Comment écrire dans un groupe à la voix ?",
   "Скажи «открой группу …» с названием своей группы или «напиши в группу …», название и текст. Отправляет отдельное слово «отправь».":

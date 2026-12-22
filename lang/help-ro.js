@@ -834,6 +834,10 @@ CW.словарь('ro', {
     "Cum scriu unui prieten prin voce?",
   "Включи микрофон и скажи «открой чат с …» с именем друга, потом «напиши …» и текст. Текст встанет в поле, а уйдёт только по отдельному слову «отправь». Слово «отмена» стирает его. Имя понимается и русскими, и латинскими буквами.":
     "Pornește microfonul și spune „deschide conversația cu …” cu numele prietenului, apoi „scrie-i lui …” și textul. Textul ajunge în câmp și pleacă doar cu cuvântul separat „trimite”. Cuvântul „anulează” îl șterge. Numele sunt înțelese cu litere latine și chirilice.",
+  "Как стереть текст голосом?":
+    "Cum șterg textul cu vocea?",
+  "Работает в чатах, группах и в «Избранном». «Очистить текст» делает поле пустым, «удали последнее слово» убирает одно слово, «верни текст» возвращает стёртое. Уже отправленные сообщения голосом не удаляются. Чтобы написать себе, скажи «напиши в избранное» и текст.":
+    "Merge în conversații, în grupuri și în „Salvate”. „șterge textul” golește câmpul, „șterge ultimul cuvânt” scoate un cuvânt, „readu textul” aduce înapoi ce s-a șters. Mesajele deja trimise nu se șterg niciodată prin voce. Ca să-ți scrii ție, spune „scrie în favorite” și textul.",
   "Как писать в группу голосом?":
     "Cum scriu într-un grup prin voce?",
   "Скажи «открой группу …» с названием своей группы или «напиши в группу …», название и текст. Отправляет отдельное слово «отправь».":

@@ -837,6 +837,10 @@ CW.словарь('en', {
     "How do I write to a friend by voice?",
   "Включи микрофон и скажи «открой чат с …» с именем друга, потом «напиши …» и текст. Текст встанет в поле, а уйдёт только по отдельному слову «отправь». Слово «отмена» стирает его. Имя понимается и русскими, и латинскими буквами.":
     "Switch the microphone on and say “open chat with …” with your friend’s name, then “write to …” and the text. The text goes into the field and is sent only by the separate word “send”. The word “cancel” erases it. Names are understood in both Latin and Cyrillic letters.",
+  "Как стереть текст голосом?":
+    "How do I erase text by voice?",
+  "Работает в чатах, группах и в «Избранном». «Очистить текст» делает поле пустым, «удали последнее слово» убирает одно слово, «верни текст» возвращает стёртое. Уже отправленные сообщения голосом не удаляются. Чтобы написать себе, скажи «напиши в избранное» и текст.":
+    "This works in chats, groups and “Saved”. “clear text” empties the field, “delete last word” removes one word, “restore text” brings back what was erased. Messages already sent are never deleted by voice. To write to yourself, say “write to favorites” and the text.",
   "Как писать в группу голосом?":
     "How do I write to a group by voice?",
   "Скажи «открой группу …» с названием своей группы или «напиши в группу …», название и текст. Отправляет отдельное слово «отправь».":

@@ -834,6 +834,10 @@ CW.словарь('nl', {
     "Hoe schrijf ik een vriend met mijn stem?",
   "Включи микрофон и скажи «открой чат с …» с именем друга, потом «напиши …» и текст. Текст встанет в поле, а уйдёт только по отдельному слову «отправь». Слово «отмена» стирает его. Имя понимается и русскими, и латинскими буквами.":
     "Zet de microfoon aan en zeg ‘open de chat met …’ met de naam van je vriend, daarna ‘schrijf aan …’ en de tekst. De tekst komt in het veld en gaat pas weg met het losse woord ‘verstuur’. Het woord ‘annuleer’ wist hem. Namen worden in Latijnse en cyrillische letters begrepen.",
+  "Как стереть текст голосом?":
+    "Hoe wis ik tekst met mijn stem?",
+  "Работает в чатах, группах и в «Избранном». «Очистить текст» делает поле пустым, «удали последнее слово» убирает одно слово, «верни текст» возвращает стёртое. Уже отправленные сообщения голосом не удаляются. Чтобы написать себе, скажи «напиши в избранное» и текст.":
+    "Het werkt in chats, groepen en “Bewaard”. “wis de tekst” maakt het veld leeg, “verwijder het laatste woord” haalt één woord weg, “zet de tekst terug” brengt het gewiste terug. Al verzonden berichten worden nooit met de stem verwijderd. Wil je aan jezelf schrijven, zeg dan “schrijf in favorieten” en de tekst.",
   "Как писать в группу голосом?":
     "Hoe schrijf ik met mijn stem in een groep?",
   "Скажи «открой группу …» с названием своей группы или «напиши в группу …», название и текст. Отправляет отдельное слово «отправь».":

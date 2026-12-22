@@ -15,6 +15,14 @@
        «напиши в группу Художники привет»  открывает и вписывает текст
    Ищем среди своих групп: в чужую надо вступать, это делают рукой.
 
+   v=1307 · Анни: «в чате ещё добавить очистить текст, удалить текст…
+   в чате и группах, и в избранном тоже».
+       «очистить текст»              поле пустое, даже если писали пальцем
+       «удали последнее слово»       убирает одно слово с конца
+       «верни текст»                 возвращает стёртое: расслышать могли не то
+       «напиши в избранное …»        открывает «Избранное» и вписывает текст
+   Всё это только про поле. Отправленное голосом не удаляется.
+
    ── Само ничего не уходит ──────────────────────────────────────────
    Имя и текст распознаются с ошибками. Поэтому «напиши…» только кладёт
    текст в поле, а уходит он по отдельному слову «отправь», сказанному
@@ -525,6 +533,141 @@
     ЯЗЫК[я].шаблоны = г[2].map(function (ш) { return [ш[0], ш[1], 0, true]; }).concat(ЯЗЫК[я].шаблоны);
   });
 
+  /* v=1307 · Правка поля и «Избранное»: [очистить, последнее слово,
+     вернуть, что показать для «Избранного», шаблон].
+     «(а|б) (в|г)» — все сочетания; первые три идут в список команд. */
+  var ПРАВКА = {
+    ru: [['очистить текст', 'удалить текст', 'сотри всё', '(очисти|очистить|удали|удалить|сотри|стереть|стери|убери|убрать) (текст|весь текст|всё|поле|сообщение|написанное)', 'сотри', 'стереть', 'очисти', 'очистить'],
+      ['удали последнее слово', '(удали|удалить|сотри|стереть|убери|убрать) (последнее слово|слово)'],
+      ['верни текст', '(верни|вернуть) (текст|обратно|назад|всё)'],
+      'напиши в избранное …', /^(?:напиши|написать|запиши|записать|отправь|отправить|добавь|сохрани)\s+(?:сообщение\s+|заметку\s+)?в\s+(?:избранн\S*|заметки)(?:[\s:,]+(.*))?$/i],
+    en: [['clear text', 'delete text', 'erase all', '(clear|delete|erase|remove) (text|the text|all|all text|everything|it all|the message|message|the field)', 'erase', 'clear'],
+      ['delete last word', '(delete|erase|remove|clear) (the last word|last word|a word|the word)'],
+      ['restore text', '(restore|bring back) (text|the text|it)', 'undo', 'undo that'],
+      'write to favorites …', /^(?:write|send|add|save|note)\s+(?:an?\s+)?(?:message\s+|note\s+)?(?:in|to|into)\s+(?:my\s+)?(?:favou?rites|saved(?:\s+messages)?)(?:[\s:,]+(.*))?$/i],
+    uk: [['очистити текст', 'видалити текст', 'зітри все', '(очисти|очистити|видали|видалити|зітри|стерти|прибери) (текст|весь текст|все|усе|поле|повідомлення)', 'зітри', 'стерти', 'очисти', 'очистити'],
+      ['видали останнє слово', '(видали|видалити|зітри|стерти|прибери) (останнє слово|слово)'],
+      ['поверни текст', '(поверни|повернути|верни) (текст|назад|все)'],
+      'напиши в обране …', /^(?:напиши|написати|запиши|надішли|відправ|додай|збережи)\s+(?:повідомлення\s+)?(?:в|у|до)\s+(?:обран\S*|збережен\S*|нотатки)(?:[\s:,]+(.*))?$/i],
+    de: [['Text löschen', 'lösche den Text', 'alles löschen', '(lösche|lösch|entferne) (text|den text|alles|die nachricht)', '(den text|den ganzen text|nachricht|die nachricht|text) (löschen|entfernen|leeren)', 'alles entfernen', 'löschen'],
+      ['letztes Wort löschen', '(lösche|lösch|entferne) (das letzte wort|letztes wort)', 'das letzte wort (löschen|entfernen)', 'letztes wort entfernen'],
+      ['Text wiederherstellen', '(den text|text) (wiederherstellen|zurückholen)', 'stell den text wieder her', 'rückgängig', 'rückgängig machen'],
+      'schreib in Favoriten …', /^(?:schreibe?|sende|schicke?|speichere?)\s+(?:eine\s+)?(?:nachricht\s+|notiz\s+)?(?:in|an|zu)\s+(?:die\s+|den\s+|meine\s+)?(?:favoriten|gespeicherten?)(?:[\s:,]+(.*))?$/i],
+    fr: [['efface le texte', 'supprime le texte', 'efface tout', '(efface|effacer|supprime|supprimer|vide|vider) (le texte|texte|tout|tout le texte|le message|le champ)', 'efface', 'effacer'],
+      ['efface le dernier mot', '(efface|effacer|supprime|supprimer|enlève) (le dernier mot|dernier mot)'],
+      ['rétablis le texte', '(rétablis|rétablir|restaure|restaurer|remets|remettre) (le texte|texte)'],
+      'écris dans les favoris …', /^(?:écris|écrire|envoie|envoyer|ajoute|enregistre)\s+(?:un\s+message\s+|une\s+note\s+)?(?:dans|aux|en)\s+(?:les\s+|mes\s+)?(?:favoris|enregistrés)(?:[\s:,]+(.*))?$/i],
+    es: [['borra el texto', 'elimina el texto', 'borra todo', '(borra|borrar|elimina|eliminar|limpia|limpiar) (el texto|texto|todo|todo el texto|el mensaje|el campo)', 'borra', 'borrar'],
+      ['borra la última palabra', '(borra|borrar|elimina|eliminar|quita) (la última palabra|última palabra)'],
+      ['recupera el texto', '(recupera|recuperar|restaura|restaurar|devuelve) (el texto|texto)', 'deshacer', 'deshaz'],
+      'escribe en favoritos …', /^(?:escribe|escribir|envía|enviar|manda|añade|guarda)\s+(?:un\s+mensaje\s+|una\s+nota\s+)?(?:en|a)\s+(?:mis\s+|los\s+)?(?:favoritos|guardados)(?:[\s:,]+(.*))?$/i],
+    pt: [['apaga o texto', 'elimina o texto', 'apaga tudo', '(apaga|apagar|apague|elimina|eliminar|exclui|excluir|limpa|limpar|limpe) (o texto|texto|tudo|todo o texto|a mensagem|o campo)', 'apaga', 'apagar'],
+      ['apaga a última palavra', '(apaga|apagar|apague|elimina|eliminar|exclui|excluir|tira) (a última palavra|última palavra)'],
+      ['recupera o texto', '(recupera|recuperar|restaura|restaurar|devolve) (o texto|texto)', 'desfazer', 'desfaz'],
+      'escreve nos favoritos …', /^(?:escreve|escreva|escrever|envia|envie|manda|mande|adiciona|guarda|salva)\s+(?:uma\s+)?(?:mensagem\s+|nota\s+)?(?:nos|para\s+os|em|aos)\s+(?:meus\s+)?(?:favoritos|guardados|salvos)(?:[\s:,]+(.*))?$/i],
+    it: [['cancella il testo', 'elimina il testo', 'cancella tutto', '(cancella|cancellare|elimina|eliminare|svuota|pulisci) (il testo|testo|tutto|tutto il testo|il messaggio|il campo)', 'cancella', 'cancellare'],
+      ["cancella l'ultima parola", "(cancella|cancellare|elimina|eliminare|togli) (l'ultima parola|ultima parola)"],
+      ['ripristina il testo', '(ripristina|ripristinare|recupera|recuperare|rimetti) (il testo|testo)'],
+      'scrivi nei preferiti …', /^(?:scrivi|scrivere|invia|manda|aggiungi|salva)\s+(?:un\s+messaggio\s+|una\s+nota\s+)?(?:nei|ai|in|tra\s+i)\s+(?:miei\s+)?(?:preferiti|salvati)(?:[\s:,]+(.*))?$/i],
+    nl: [['wis de tekst', 'verwijder de tekst', 'wis alles', '(wis|verwijder) (tekst|de tekst|alles|het bericht|het veld)', '(tekst|de tekst|alles|het bericht) (wissen|verwijderen)', 'wis', 'wissen'],
+      ['verwijder het laatste woord', '(wis|verwijder) (het laatste woord|laatste woord)', '(het laatste woord|laatste woord) (wissen|verwijderen)'],
+      ['zet de tekst terug', '(tekst|de tekst) (terugzetten|herstellen)', 'herstel de tekst'],
+      'schrijf in favorieten …', /^(?:schrijf|stuur|zet|bewaar)\s+(?:een\s+)?(?:bericht\s+|notitie\s+)?(?:in|naar|bij)\s+(?:de\s+|mijn\s+)?(?:favorieten|bewaard(?:e\s+berichten)?)(?:[\s:,]+(.*))?$/i],
+    pl: [['wyczyść tekst', 'usuń tekst', 'usuń wszystko', '(wyczyść|wyczyścić|usuń|usunąć|skasuj|skasować|zmaż) (tekst|cały tekst|wszystko|wiadomość|pole)', 'skasuj', 'wyczyść'],
+      ['usuń ostatnie słowo', '(usuń|usunąć|skasuj|skasować|zmaż) (ostatnie słowo|słowo)'],
+      ['przywróć tekst', '(przywróć|przywrócić) (tekst|wszystko)', 'cofnij'],
+      'napisz w ulubionych …', /^(?:napisz|zapisz|wyślij|dodaj)\s+(?:wiadomość\s+|notatkę\s+)?(?:w|do)\s+(?:ulubion\S*|zapisan\S*)(?:[\s:,]+(.*))?$/i],
+    cs: [['vymaž text', 'smaž text', 'smaž všechno', '(vymaž|vymazat|smaž|smazat|odstraň) (text|celý text|všechno|vše|zprávu|pole)', 'smaž', 'smazat', 'vymaž', 'vymazat'],
+      ['smaž poslední slovo', '(vymaž|vymazat|smaž|smazat|odstraň) (poslední slovo|slovo)'],
+      ['vrať text', '(vrať|vrátit|obnov|obnovit) (text|zpět|všechno)'],
+      'napiš do oblíbených …', /^(?:napiš|napsat|pošli|odešli|přidej|ulož)\s+(?:zprávu\s+|poznámku\s+)?do\s+(?:oblíben\S*|uložen\S*)(?:[\s:,]+(.*))?$/i],
+    hu: [['töröld a szöveget', 'szöveg törlése', 'törölj mindent', '(töröld|törölje|töröld ki) (a szöveget|az egészet|az összeset|az üzenetet|a mezőt)', '(minden|az üzenet) törlése', 'töröld', 'törlés'],
+      ['töröld az utolsó szót', 'töröld ki az utolsó szót', 'utolsó szó törlése', 'az utolsó szó törlése'],
+      ['állítsd vissza a szöveget', 'szöveg visszaállítása', 'hozd vissza a szöveget', 'visszavonás'],
+      'írj a kedvencekbe …', /^(?:írj|írd|írd be|küldj|küldd|mentsd)\s+(?:egy\s+)?(?:üzenetet\s+|jegyzetet\s+)?a\s+(?:kedvencekbe|kedvencekhez|mentettekbe|mentettekhez)(?:[\s:,]+(.*))?$/i],
+    ro: [['șterge textul', 'elimină textul', 'șterge tot', '(șterge|sterge|elimină|curăță|golește) (textul|tot|totul|tot textul|mesajul|câmpul)', 'șterge', 'sterge'],
+      ['șterge ultimul cuvânt', '(șterge|sterge|elimină) ultimul cuvânt'],
+      ['readu textul', '(readu|restaurează|refă) textul'],
+      'scrie în favorite …', /^(?:scrie|trimite|adaugă|salvează)\s+(?:un\s+mesaj\s+|o\s+notă\s+)?(?:în|la)\s+(?:favorite|salvate)(?:[\s:,]+(.*))?$/i],
+    bg: [['изчисти текста', 'изтрий текста', 'изтрий всичко', '(изчисти|изтрий|премахни) (текста|текст|целия текст|всичко|съобщението|полето)', 'изтрий', 'изчисти'],
+      ['изтрий последната дума', '(изтрий|премахни|махни) (последната дума|последна дума|думата)'],
+      ['върни текста', 'върни (текст|обратно|всичко)', 'възстанови текста'],
+      'напиши в любими …', /^(?:напиши|пиши|запиши|изпрати|прати|добави|запази)\s+(?:съобщение\s+|бележка\s+)?в(?:ъв)?\s+(?:любими(?:те)?|запазени(?:те)?)(?:[\s:,]+(.*))?$/i],
+    el: [['σβήσε το κείμενο', 'διάγραψε το κείμενο', 'σβήσε τα όλα', '(σβήσε|διάγραψε|διέγραψε|καθάρισε) (το κείμενο|κείμενο|όλα|τα όλα|όλο το κείμενο|το μήνυμα|το πεδίο)', 'σβήσε', 'καθάρισε', '(διαγραφή|καθαρισμός) κειμένου'],
+      ['σβήσε την τελευταία λέξη', '(σβήσε|διάγραψε|διέγραψε|αφαίρεσε) (την τελευταία λέξη|τελευταία λέξη)'],
+      ['επανάφερε το κείμενο', '(επανάφερε|φέρε πίσω) (το κείμενο|κείμενο)', 'επαναφορά κειμένου'],
+      'γράψε στα αγαπημένα …', /^(?:γράψε|στείλε|πρόσθεσε|αποθήκευσε)\s+(?:ένα\s+μήνυμα\s+|μια\s+σημείωση\s+)?στα\s+(?:αγαπημένα|αποθηκευμένα)(?:[\s:,]+(.*))?$/i],
+    sv: [['rensa texten', 'radera texten', 'radera allt', '(rensa|radera|ta bort) (texten|text|allt|hela texten|meddelandet|fältet)', 'radera', 'rensa'],
+      ['radera sista ordet', '(radera|ta bort) (sista ordet|det sista ordet|senaste ordet)'],
+      ['återställ texten', '(återställ|hämta tillbaka) (texten|text)', 'ta tillbaka texten'],
+      'skriv i favoriter …', /^(?:skriv|skicka|spara|lägg)\s+(?:ett\s+meddelande\s+|en\s+anteckning\s+|meddelande\s+)?(?:i|till)\s+(?:mina\s+)?(?:favoriter(?:na)?|sparat|sparade)(?:[\s:,]+(.*))?$/i],
+    nb: [['tøm teksten', 'slett teksten', 'slett alt', '(tøm|slett|fjern|visk ut) (teksten|tekst|alt|hele teksten|meldingen|feltet)', 'slett', 'tøm'],
+      ['slett siste ord', '(slett|fjern) (siste ord|det siste ordet|siste ordet)'],
+      ['gjenopprett teksten', '(gjenopprett|hent tilbake) (teksten|tekst)'],
+      'skriv i favoritter …', /^(?:skriv|send|lagre|legg)\s+(?:en\s+)?(?:melding\s+|et\s+notat\s+)?(?:i|til)\s+(?:mine\s+)?(?:favoritter|favorittene|lagrede)(?:[\s:,]+(.*))?$/i],
+    da: [['ryd teksten', 'slet teksten', 'slet alt', '(ryd|slet|fjern) (teksten|tekst|alt|hele teksten|beskeden|feltet)', 'slet', 'ryd'],
+      ['slet det sidste ord', '(slet|fjern) (sidste ord|det sidste ord)'],
+      ['gendan teksten', '(gendan|hent) (teksten|tekst)', 'hent teksten tilbage'],
+      'skriv i favoritter …', /^(?:skriv|send|gem|læg)\s+(?:en\s+)?(?:besked\s+|note\s+)?(?:i|til)\s+(?:mine\s+)?(?:favoritter|favoritterne|gemte)(?:[\s:,]+(.*))?$/i],
+    fi: [['tyhjennä teksti', 'poista teksti', 'poista kaikki', '(tyhjennä|poista|pyyhi) (teksti|koko teksti|kaikki|viesti|kenttä)', 'tyhjennä', 'pyyhi'],
+      ['poista viimeinen sana', '(poista|pyyhi) viimeinen sana'],
+      ['palauta teksti', 'palauta (se|kaikki)', 'tuo teksti takaisin'],
+      'kirjoita suosikkeihin …', /^(?:kirjoita|lähetä|lisää|tallenna)\s+(?:viesti\s+|muistiinpano\s+)?(?:suosikkeihin|tallennettuihin)(?:[\s:,]+(.*))?$/i],
+    tr: [['metni temizle', 'metni sil', 'hepsini sil', '(metni|yazıyı|tüm metni|hepsini|her şeyi|mesajı) (temizle|sil)', 'temizle', 'sil'],
+      ['son kelimeyi sil', '(son kelimeyi|son sözcüğü) (sil|kaldır)'],
+      ['metni geri getir', '(metni|yazıyı) (geri getir|geri al|geri yükle)', 'geri al'],
+      'favorilere merhaba yaz', /^(?:favorilere|favorilerime|kaydedilenlere)\s+(.+?)\s+(?:diye\s+)?(?:yaz|gönder|ekle|kaydet)$/i],
+    ar: [['امسح النص', 'احذف النص', 'امسح الكل', '(امسح|احذف|أزل) (النص|نص|كل النص|الكل|كل شيء|الرسالة)', '(مسح|حذف) (النص|الكل)', 'امسح'],
+      ['احذف آخر كلمة', '(امسح|احذف|أزل) (آخر كلمة|اخر كلمة|الكلمة الأخيرة)'],
+      ['أعد النص', '(أعد|اعد|أرجع|ارجع|استعد) النص', 'استعادة النص'],
+      'اكتب في المفضلة …', /^(?:اكتب|أكتب|أرسل|ارسل|أضف|احفظ)\s+(?:رسالة\s+)?(?:في|إلى|الى)\s+(?:المفضل[ةه]|المحفوظات|المحفوظ)(?:[\s:،,]+(.*))?$/],
+    hi: [['टेक्स्ट साफ करो', 'टेक्स्ट मिटाओ', 'सब मिटाओ', '(टेक्स्ट|पाठ|सब|सब कुछ|सारा टेक्स्ट|मैसेज|संदेश) (साफ करो|साफ़ करो|मिटाओ|मिटाएं|मिटा दो|हटाओ|हटा दो|डिलीट करो)', 'मिटाओ', 'मिटा दो', 'साफ करो'],
+      ['आखिरी शब्द मिटाओ', '(आखिरी|आख़िरी|अंतिम) शब्द (मिटाओ|मिटा दो|हटाओ|हटा दो|डिलीट करो)'],
+      ['टेक्स्ट वापस लाओ', '(टेक्स्ट|पाठ) (वापस लाओ|वापस करो|वापस ला दो)'],
+      'पसंदीदा में नमस्ते लिखो', /^(?:पसंदीदा|सहेजे|सेव किए)\s+(?:में|को)\s+(.+?)\s+(?:लिखो|लिखें|लिख दो|भेजो|भेजें|जोड़ो)$/],
+    vi: [['xóa văn bản', 'xóa chữ', 'xóa hết', '(xóa|xoá) (văn bản|chữ|nội dung|hết|tất cả|tin nhắn|sạch)', 'xóa đi', 'xoá đi'],
+      ['xóa từ cuối', '(xóa|xoá) (từ cuối|từ cuối cùng|chữ cuối)'],
+      ['khôi phục văn bản', 'khôi phục (nội dung|chữ)', 'lấy lại văn bản', 'hoàn tác'],
+      'viết vào yêu thích …', /^(?:viết|ghi|gửi|thêm|lưu|nhắn)\s+(?:tin nhắn\s+)?(?:vào|cho|đến)\s+(?:mục\s+)?(?:yêu thích|đã lưu)(?:[\s:,]+(.*))?$/i],
+    id: [['hapus teks', 'bersihkan teks', 'hapus semua', '(hapus|bersihkan|kosongkan) (teks|teksnya|semua|semuanya|semua teks|pesan|kolom)', 'hapus', 'bersihkan'],
+      ['hapus kata terakhir', 'hapus (kata terakhir|satu kata)'],
+      ['kembalikan teks', '(kembalikan|pulihkan) (teks|teksnya)'],
+      'tulis di favorit …', /^(?:tulis|catat|kirim|tambahkan|simpan)\s+(?:pesan\s+|catatan\s+)?(?:di|ke)\s+(?:favorit|tersimpan)(?:[\s:,]+(.*))?$/i],
+    zh: [['清空文字', '删除文字', '全部删除', '(清空|清除|删除|删掉) ?(文字|文本|内容|全部|所有文字|消息|输入框)', '(全部|都)(删掉|清空|清除)', '清空', '删掉'],
+      ['删除最后一个词', '(删除|删掉|去掉)最后(一个词|一个字|的词)'],
+      ['恢复文字', '(恢复|还原)(文字|文本|内容)', '撤销'],
+      '在收藏里写你好', /^(?:请)?(?:在|给|往|向)\s*(?:我的)?收藏(?:夹)?\s*(?:里面|里|中)?\s*(?:写(?:上|下|入)?|发送?(?:消息|信息)?|添加|加上)\s*[：:，,]?\s*(.*)$/],
+    zht: [['清空文字', '刪除文字', '全部刪除', '(清空|清除|刪除|刪掉) ?(文字|文本|內容|全部|所有文字|訊息|輸入框)', '(全部|都)(刪掉|清空|清除)', '清空', '刪掉'],
+      ['刪除最後一個詞', '(刪除|刪掉|去掉)最後(一個詞|一個字|的詞)'],
+      ['恢復文字', '(恢復|還原|復原)(文字|文本|內容)', '復原'],
+      '在收藏裡寫你好', /^(?:請)?(?:在|給|往|向)\s*(?:我的)?收藏(?:夾)?\s*(?:裡面|裡|裏|中)?\s*(?:寫(?:上|下|入)?|[發傳]送?(?:訊息|消息)?|添加|加上)\s*[：:，,]?\s*(.*)$/],
+    ja: [['テキストを消して', '文字を消して', '全部消して', '(テキスト|文字|文章|全部|すべて|全て|メッセージ)(を|)(消して|消去|消去して|削除|削除して|クリア|クリアして)', '消して', '消去'],
+      ['最後の言葉を消して', '最後の(言葉|単語|文字)(を|)(消して|消去して|削除|削除して)'],
+      ['テキストを戻して', '(テキスト|文字|文章)を(戻して|元に戻して|復元して)', '元に戻して'],
+      'お気に入りにこんにちはと書いて', /^(?:お気に入り|保存済み)[にへ]\s*(.+?)\s*(?:と|って)\s*(?:書いて|送って|入れて|メモして)(?:ください)?$/],
+    ko: [['텍스트 지워줘', '글 지워줘', '전부 지워줘', '(텍스트|글|글자|내용|전부|모두|다|메시지) ?(지워|지워줘|지워 줘|삭제|삭제해|삭제해줘|삭제해 줘)', '(텍스트를|글을|내용을|메시지를) ?(지워|지워줘|지워 줘|삭제해|삭제해줘)', '지워', '지워줘', '지워 줘'],
+      ['마지막 단어 지워줘', '(마지막|끝) (단어|단어를) ?(지워|지워줘|지워 줘|삭제|삭제해줘|삭제해 줘)'],
+      ['텍스트 되돌려줘', '(텍스트|글|내용)(를|을|) ?(되돌려줘|되돌려 줘|되돌려|복구해줘|복구해 줘|복구)', '되돌리기', '되돌려줘'],
+      '즐겨찾기에 안녕이라고 써줘', /^(?:즐겨찾기|저장함|저장됨)에\s*(.+?)(?:이라고|라고)\s*(?:써\s?줘|써|적어\s?줘|적어|보내\s?줘|보내)$/]
+  };
+  function сочетания(ф) {
+    var м = /\(([^)]*)\)/.exec(ф);
+    if (!м) return [ф];
+    var вон = [];
+    м[1].split('|').forEach(function (в) {
+      вон = вон.concat(сочетания(ф.slice(0, м.index) + в + ф.slice(м.index + м[0].length)));
+    });
+    return вон;
+  }
+  Object.keys(ПРАВКА).forEach(function (я) {
+    var п = ПРАВКА[я], н = ЯЗЫК[я];
+    ['очисти', 'слово', 'верни'].forEach(function (что, и) {
+      н[что] = [].concat.apply([], п[и].map(сочетания));
+    });
+    н.изб = [п[3]];
+    н.шаблоны.unshift([п[4], 'т', 0, false, true]);
+  });
+
   /* ═════════════════════════════════════════════════════════════════════
      ИМЕНА: ЛАТИНИЦА, ОКОНЧАНИЯ, ПОХОЖЕСТЬ
      ═════════════════════════════════════════════════════════════════════ */
@@ -919,11 +1062,11 @@
         /* Точка в конце — от распознавания. Из имени её убираем, а в
            тексте письма знаки оставляем как есть. */
         var без = т.replace(/[\s.!?。！？…]+$/, '');
-        var м = ш[j][0].exec(род === 'о' ? т : без) || ш[j][0].exec(без);
+        var м = ш[j][0].exec(род === 'о' || ш[j][4] ? т : без) || ш[j][0].exec(без);
         if (!м) continue;
-        return { имя: род === 'т' ? '' : м[1], текст: род === 'т' ? м[1] : (м[2] || ''),
+        return { имя: род === 'т' ? '' : м[1], текст: род === 'т' ? (м[1] || '') : (м[2] || ''),
                  чат: род === 'к', слитно: род === 'о', толькоТекст: род === 'т',
-                 слабый: !!ш[j][2], группа: !!ш[j][3], набор: сп[i] };
+                 слабый: !!ш[j][2], группа: !!ш[j][3], избранное: !!ш[j][4], набор: сп[i] };
       }
     }
     return null;
@@ -934,7 +1077,7 @@
 
      Окно переписки (windows/dm.html) кладёт себя в CW.письмоЗдесь:
      { кто, e2e, поле, кнопка }, окно группы — { группа, поле, кнопка,
-     нельзя() }.
+     нельзя() }, «Избранное» — { избранное, поле, кнопка }.
      Нет его — значит переписка не открыта.
      ═════════════════════════════════════════════════════════════════════ */
   var НЕСЁМ = 'cw_письмо-голосом';
@@ -945,7 +1088,8 @@
     return з && з.поле && документ.body.contains(з.поле) ? з : null;
   }
   /* Чья переписка открыта: номер человека или «г12» у группы. */
-  function чья(з) { return з.группа ? 'г' + з.группа : String(з.кто); }
+  function чья(з) { return з.избранное ? 'и' : з.группа ? 'г' + з.группа : String(з.кто); }
+  var СЕБЕ = { ид: 'и', избранное: true, имя: 'Избранное' };
   function поставить(з, что) {
     з.поле.value = что;
     if (з.поле.oninput) з.поле.oninput();
@@ -964,6 +1108,7 @@
     if (нельзя(з)) return true;
     var было = з.поле.value;
     if (!ПИСАЛИ || !было.trim()) ПИСАЛИ = { было: было };
+    УБРАЛИ = null;
     ПИСАЛИ.когда = Date.now();
     if (!было.trim()) текст = текст.charAt(0).toUpperCase() + текст.slice(1);
     поставить(з, было.trim() ? было.replace(/\s+$/, '') + ' ' + текст : текст);
@@ -976,7 +1121,7 @@
     var з = здесь();
     if (з && чья(з) === String(ч.ид)) {
       if (!вписать(текст)) {
-        CW.голос.говорить(ч.группа ? Т.с('Группа уже открыта: {кто}', { кто: ч.имя })
+        CW.голос.говорить(ч.избранное ? 'Избранное уже открыто' : ч.группа ? Т.с('Группа уже открыта: {кто}', { кто: ч.имя })
                                    : Т.с('Чат уже открыт: {кто}', { кто: ч.имя }));
       }
       return;
@@ -986,6 +1131,10 @@
         окно.sessionStorage.setItem(НЕСЁМ, JSON.stringify({ кто: ч.ид, текст: текст, когда: Date.now() }));
       } else окно.sessionStorage.removeItem(НЕСЁМ);
     } catch (е) {}
+    if (ч.избранное) {
+      CW.голос.говорить('Открываю избранное', function () { CW.уйти(CW.окно('favorites')); });
+      return;
+    }
     if (ч.группа) {
       CW.голос.говорить(Т.с('Открываю группу: {кто}', { кто: ч.имя }), function () {
         CW.уйти(CW.окно('group') + '?id=' + ч.группа);
@@ -1014,7 +1163,7 @@
     if (!з || !з.поле.value.trim()) return false;
     if (нельзя(з)) return true;
     if (з.кнопка.disabled) return true;          /* уже уходит */
-    ПИСАЛИ = null;
+    ПИСАЛИ = УБРАЛИ = null;
     з.кнопка.click();
     CW.голос.говорить('Отправляю…');
     return true;
@@ -1022,9 +1171,64 @@
   function стереть() {
     var з = здесь();
     /* Поле уже пустое — отправили пальцем, стирать нечего. */
-    if (!з || !ПИСАЛИ || !з.поле.value.trim()) return false;
-    поставить(з, ПИСАЛИ.было);
+    if (!з || !з.поле.value.trim()) return false;
+    /* Набранное только пальцем тоже стираем: общая «отмена» закрыла бы
+       переписку вместе с текстом. Вернёт его «верни текст». */
+    убрать(з, ПИСАЛИ ? ПИСАЛИ.было : '');
     ПИСАЛИ = null;
+    CW.голос.говорить('Текст стёрт, ничего не отправлено');
+    return true;
+  }
+
+  /* v=1307 · Расслышать могли не то, а в поле бывает длинный текст,
+     набранный пальцем. Поэтому стёртое помним, пока поле не тронули. */
+  var УБРАЛИ = null;       /* { было, стало, когда } */
+  function убрать(з, стало) {
+    var т = з.поле.value;
+    /* Убирают слово за словом — «верни» отдаёт всё сразу. */
+    УБРАЛИ = { было: УБРАЛИ && УБРАЛИ.стало === т ? УБРАЛИ.было : т, стало: стало };
+    поставить(з, стало);
+  }
+  function безСлова(т) {
+    т = т.replace(/\s+$/, '');
+    var с = /^([\s\S]*\s)?(\S+)$/.exec(т), до = (с && с[1]) || '', сл = (с && с[2]) || '';
+    /* Китайский и японский пишут без пробелов: слово находит браузер, а
+       где он не умеет, убираем один знак. */
+    if (/[\u3040-\u30ff\u3400-\u9fff]/.test(сл)) {
+      сл = сл.replace(/[。！？、，.!?,\s]+$/, '');
+      var конец = 1;
+      try {
+        конец = Array.from(new Intl.Segmenter(яз() === 'ja' ? 'ja' : 'zh', { granularity: 'word' }).segment(сл))
+          .pop().segment.length;
+      } catch (е) {}
+      до += сл.slice(0, -конец);
+    }
+    return до.replace(/\s+$/, '');
+  }
+  function правка(т) {
+    var з = здесь(), слово;
+    if (!з) return false;
+    if (целиком(т, 'верни')) {
+      if (!УБРАЛИ || з.поле.value !== УБРАЛИ.стало) { CW.голос.говорить('Возвращать нечего'); return true; }
+      поставить(з, УБРАЛИ.было);
+      УБРАЛИ = null;
+      CW.голос.говорить('Текст вернулся');
+      return true;
+    }
+    слово = целиком(т, 'слово');
+    if (!слово && !целиком(т, 'очисти')) return false;
+    if (нельзя(з)) return true;
+    if (!з.поле.value.trim()) {
+      CW.голос.говорить('Поле пустое. Отправленные сообщения голосом не удаляю');
+      return true;
+    }
+    if (слово) {
+      убрать(з, безСлова(з.поле.value));
+      CW.голос.говорить('Последнее слово убрано');
+      return true;
+    }
+    ПИСАЛИ = null;
+    убрать(з, '');
     CW.голос.говорить('Текст стёрт, ничего не отправлено');
     return true;
   }
@@ -1144,6 +1348,7 @@
 
   function сделать(п, иначе) {
     var з = здесь(), хв = хвосты(п.набор);
+    if (п.избранное) { открыть(СЕБЕ, п.текст.trim()); return; }
     if (п.толькоТекст) {
       if (!з || !вписать(п.текст)) иначе();
       return;
@@ -1243,6 +1448,10 @@
         if (!CW.голос.разобрать(текст)) { CW.голос.говорить('Отправлять пока нечего'); return true; }
         return false;
       }
+      if (правка(т)) return true;
+      /* Вне переписки это не письмо: иначе «Text löschen» искало бы друга
+         по имени Löschen. */
+      if (!здесь() && (целиком(т, 'очисти') || целиком(т, 'слово') || целиком(т, 'верни'))) return false;
       if (целиком(т, 'отмена') && стереть()) return true;
 
       var п = разобрать(текст);
@@ -1271,6 +1480,7 @@
       var т = ровно(текст);
       if (!т) return 0;
       if (целиком(т, 'отправь') || целиком(т, 'отмена')) return 1200;
+      if (здесь() && (целиком(т, 'очисти') || целиком(т, 'слово') || целиком(т, 'верни'))) return 1200;
       var п = разобрать(текст);
       if (п) return п.чат ? 1500 : 2500;
       var к = CW.голос.разобрать(текст);
@@ -1282,11 +1492,18 @@
 
   /* В список команд — первыми: ради них голос и включают. Разбирает их
      этот файл, поэтому «особая»: общий разбор по словам их не видит. */
-  [['msgCancel', 'Стереть сообщение', 'отмена'], ['msgSend', 'Отправить сообщение', 'отправь'],
+  [['msgBack', 'Вернуть стёртый текст', 'верни'], ['msgWord', 'Удалить последнее слово', 'слово'],
+   ['msgClear', 'Очистить текст', 'очисти'], ['favWrite', 'Написать в избранное', 'изб'],
+   ['msgCancel', 'Стереть сообщение', 'отмена'], ['msgSend', 'Отправить сообщение', 'отправь'],
    ['grpWrite', 'Написать в группу', 'гпиши'], ['grpOpen', 'Открыть группу по имени', 'гчат'],
    ['msgWrite', 'Написать другу', 'пиши'], ['msgChat', 'Открыть чат с другом', 'чат']].forEach(function (к) {
     var сл = {};
-    Object.keys(ЯЗЫК).forEach(function (я) { сл[я] = ЯЗЫК[я][к[2]].slice(0, 3); });
+    Object.keys(ЯЗЫК).forEach(function (я) {
+      /* «Сотри» теперь чистит всё поле: в строке «отмена» его не пишем. */
+      сл[я] = ЯЗЫК[я][к[2]].filter(function (ф, и, все) {
+        return все.indexOf(ф) === и && (к[2] !== 'отмена' || ЯЗЫК[я].очисти.indexOf(ф) < 0);
+      }).slice(0, 3);
+    });
     CW.голос.добавить({ к: к[0], раздел: 'Сообщения', имя: к[1], слова: сл,
                         особая: true, первой: true, делать: function () { return ''; } });
   });

@@ -834,6 +834,10 @@ CW.словарь('fi', {
     "Miten kirjoitan ystävälle äänellä?",
   "Включи микрофон и скажи «открой чат с …» с именем друга, потом «напиши …» и текст. Текст встанет в поле, а уйдёт только по отдельному слову «отправь». Слово «отмена» стирает его. Имя понимается и русскими, и латинскими буквами.":
     "Laita mikrofoni päälle ja sano ”avaa keskustelu …” ja ystävän nimi, sitten ”kirjoita …” ja teksti. Teksti jää kenttään ja lähtee vasta erillisellä sanalla ”lähetä”. Sana ”peruuta” poistaa sen. Nimet ymmärretään latinalaisin ja kyrillisin kirjaimin.",
+  "Как стереть текст голосом?":
+    "Miten poistan tekstiä äänellä?",
+  "Работает в чатах, группах и в «Избранном». «Очистить текст» делает поле пустым, «удали последнее слово» убирает одно слово, «верни текст» возвращает стёртое. Уже отправленные сообщения голосом не удаляются. Чтобы написать себе, скажи «напиши в избранное» и текст.":
+    "Toimii keskusteluissa, ryhmissä ja kohdassa ”Tallennetut”. ”tyhjennä teksti” tyhjentää kentän, ”poista viimeinen sana” poistaa yhden sanan, ”palauta teksti” tuo poistetun takaisin. Jo lähetettyjä viestejä ei koskaan poisteta äänellä. Kun haluat kirjoittaa itsellesi, sano ”kirjoita suosikkeihin” ja teksti.",
   "Как писать в группу голосом?":
     "Miten kirjoitan ryhmään äänellä?",
   "Скажи «открой группу …» с названием своей группы или «напиши в группу …», название и текст. Отправляет отдельное слово «отправь».":

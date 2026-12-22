@@ -403,4 +403,14 @@ CW.словарь('ro', {
   "Ищу: {что}": "Caut: {что}",
   /* v=1304 */
   "Такого в списке нет": "Asta nu este în listă",
+  /* v=1307 · правка текста голосом и «Избранное» */
+  "Очистить текст": "Șterge textul",
+  "Удалить последнее слово": "Șterge ultimul cuvânt",
+  "Вернуть стёртый текст": "Readu textul șters",
+  "Написать в избранное": "Scrie în favorite",
+  "Избранное уже открыто": "Favoritele sunt deja deschise",
+  "Возвращать нечего": "Nu e nimic de readus",
+  "Текст вернулся": "Textul a revenit",
+  "Поле пустое. Отправленные сообщения голосом не удаляю": "Câmpul este gol. Mesajele trimise nu le șterg prin voce",
+  "Последнее слово убрано": "Ultimul cuvânt a fost șters",
 });

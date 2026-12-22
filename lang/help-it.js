@@ -834,6 +834,10 @@ CW.словарь('it', {
     "Come scrivo a un amico con la voce?",
   "Включи микрофон и скажи «открой чат с …» с именем друга, потом «напиши …» и текст. Текст встанет в поле, а уйдёт только по отдельному слову «отправь». Слово «отмена» стирает его. Имя понимается и русскими, и латинскими буквами.":
     "Accendi il microfono e di’ «apri la chat con …» con il nome dell’amico, poi «scrivi a …» e il testo. Il testo resta nel campo e parte solo con la parola separata «invia». La parola «annulla» lo cancella. I nomi si capiscono in lettere latine e cirilliche.",
+  "Как стереть текст голосом?":
+    "Come cancello il testo con la voce?",
+  "Работает в чатах, группах и в «Избранном». «Очистить текст» делает поле пустым, «удали последнее слово» убирает одно слово, «верни текст» возвращает стёртое. Уже отправленные сообщения голосом не удаляются. Чтобы написать себе, скажи «напиши в избранное» и текст.":
+    "Funziona nelle chat, nei gruppi e in «Salvati». «cancella il testo» svuota il campo, «cancella l'ultima parola» toglie una parola, «ripristina il testo» riporta ciò che è stato cancellato. I messaggi già inviati non si cancellano mai con la voce. Per scrivere a te stesso, di’ «scrivi nei preferiti» e il testo.",
   "Как писать в группу голосом?":
     "Come scrivo in un gruppo con la voce?",
   "Скажи «открой группу …» с названием своей группы или «напиши в группу …», название и текст. Отправляет отдельное слово «отправь».":

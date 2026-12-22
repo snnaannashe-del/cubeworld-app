@@ -834,6 +834,10 @@ CW.словарь('id', {
     "Bagaimana menulis ke teman dengan suara?",
   "Включи микрофон и скажи «открой чат с …» с именем друга, потом «напиши …» и текст. Текст встанет в поле, а уйдёт только по отдельному слову «отправь». Слово «отмена» стирает его. Имя понимается и русскими, и латинскими буквами.":
     "Nyalakan mikrofon dan ucapkan “buka chat dengan …” dengan nama temanmu, lalu “tulis ke …” dan teksnya. Teks masuk ke kolom dan baru terkirim dengan kata terpisah “kirim”. Kata “batal” menghapusnya. Nama dipahami dalam huruf Latin maupun Sirilik.",
+  "Как стереть текст голосом?":
+    "Bagaimana menghapus teks dengan suara?",
+  "Работает в чатах, группах и в «Избранном». «Очистить текст» делает поле пустым, «удали последнее слово» убирает одно слово, «верни текст» возвращает стёртое. Уже отправленные сообщения голосом не удаляются. Чтобы написать себе, скажи «напиши в избранное» и текст.":
+    "Ini berfungsi di chat, grup, dan “Tersimpan”. “hapus teks” mengosongkan kolom, “hapus kata terakhir” menghapus satu kata, “kembalikan teks” mengembalikan yang terhapus. Pesan yang sudah terkirim tidak pernah dihapus lewat suara. Untuk menulis kepada diri sendiri, ucapkan “tulis di favorit” dan teksnya.",
   "Как писать в группу голосом?":
     "Bagaimana menulis di grup dengan suara?",
   "Скажи «открой группу …» с названием своей группы или «напиши в группу …», название и текст. Отправляет отдельное слово «отправь».":

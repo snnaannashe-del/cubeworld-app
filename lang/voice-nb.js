@@ -403,4 +403,14 @@ CW.словарь('nb', {
   "Ищу: {что}": "Søker: {что}",
   /* v=1304 */
   "Такого в списке нет": "Det finnes ikke i listen",
+  /* v=1307 · правка текста голосом и «Избранное» */
+  "Очистить текст": "Tøm teksten",
+  "Удалить последнее слово": "Slett siste ord",
+  "Вернуть стёртый текст": "Gjenopprett slettet tekst",
+  "Написать в избранное": "Skriv i favoritter",
+  "Избранное уже открыто": "Favoritter er allerede åpne",
+  "Возвращать нечего": "Ingenting å gjenopprette",
+  "Текст вернулся": "Teksten er tilbake",
+  "Поле пустое. Отправленные сообщения голосом не удаляю": "Feltet er tomt. Jeg sletter ikke sendte meldinger med stemmen",
+  "Последнее слово убрано": "Siste ord fjernet",
 });
