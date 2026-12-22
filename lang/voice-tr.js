@@ -382,4 +382,12 @@ CW.словарь('tr', {
   "Список друзей не приехал": "Arkadaş listesi yüklenmedi",
   "Отправлять пока нечего": "Henüz gönderilecek bir şey yok",
   "Точного имени нет. Нажми или скажи номер": "Tam bu isim yok. Dokun veya numarayı söyle",
+  /* v=1302 · группы голосом */
+  "Открыть группу по имени": "Grubu adıyla aç",
+  "Написать в группу": "Gruba yaz",
+  "Открываю группу: {кто}": "Grup açılıyor: {кто}",
+  "Группа уже открыта: {кто}": "Grup zaten açık: {кто}",
+  "Какая группа?": "Hangi grup?",
+  "Своих групп пока нет": "Henüz grubun yok",
+  "Список групп не приехал": "Grup listesi yüklenmedi",
 });

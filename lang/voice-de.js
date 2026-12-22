@@ -382,4 +382,12 @@ CW.словарь('de', {
   "Список друзей не приехал": "Die Freundesliste wurde nicht geladen",
   "Отправлять пока нечего": "Noch nichts zu senden",
   "Точного имени нет. Нажми или скажи номер": "Kein genauer Name. Tippe oder sag die Nummer",
+  /* v=1302 · группы голосом */
+  "Открыть группу по имени": "Gruppe nach Namen öffnen",
+  "Написать в группу": "In eine Gruppe schreiben",
+  "Открываю группу: {кто}": "Öffne Gruppe: {кто}",
+  "Группа уже открыта: {кто}": "Die Gruppe ist schon offen: {кто}",
+  "Какая группа?": "Welche Gruppe?",
+  "Своих групп пока нет": "Du hast noch keine Gruppen",
+  "Список групп не приехал": "Die Gruppenliste wurde nicht geladen",
 });

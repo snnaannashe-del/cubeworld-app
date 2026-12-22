@@ -382,4 +382,12 @@ CW.словарь('hu', {
   "Список друзей не приехал": "A barátlista nem töltődött be",
   "Отправлять пока нечего": "Még nincs mit elküldeni",
   "Точного имени нет. Нажми или скажи номер": "Nincs pontos név. Koppints vagy mondd a számot",
+  /* v=1302 · группы голосом */
+  "Открыть группу по имени": "Csoport megnyitása név szerint",
+  "Написать в группу": "Írás a csoportba",
+  "Открываю группу: {кто}": "Csoport megnyitása: {кто}",
+  "Группа уже открыта: {кто}": "A csoport már nyitva van: {кто}",
+  "Какая группа?": "Melyik csoport?",
+  "Своих групп пока нет": "Még nincsenek csoportjaid",
+  "Список групп не приехал": "A csoportok listája nem töltődött be",
 });

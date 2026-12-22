@@ -382,4 +382,12 @@ CW.словарь('ro', {
   "Список друзей не приехал": "Lista de prieteni nu s-a încărcat",
   "Отправлять пока нечего": "Încă nu e nimic de trimis",
   "Точного имени нет. Нажми или скажи номер": "Nu există numele exact. Atinge sau spune numărul",
+  /* v=1302 · группы голосом */
+  "Открыть группу по имени": "Deschide un grup după nume",
+  "Написать в группу": "Scrie într-un grup",
+  "Открываю группу: {кто}": "Deschid grupul: {кто}",
+  "Группа уже открыта: {кто}": "Grupul este deja deschis: {кто}",
+  "Какая группа?": "Care grup?",
+  "Своих групп пока нет": "Nu ai încă grupuri",
+  "Список групп не приехал": "Lista de grupuri nu s-a încărcat",
 });
