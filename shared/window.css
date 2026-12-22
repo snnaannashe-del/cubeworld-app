@@ -4881,6 +4881,7 @@ select.кб-строка{ cursor:pointer; }
   opacity:0; transition:opacity .2s, transform .2s;
 }
 .гл-слышу.видно{ opacity:1; transform:translateX(-50%) translateY(0); }
+.гл-слышу.сверху{ bottom:auto; top:calc(env(safe-area-inset-top, 0px) + 74px); }
 .гл-слышу b{ color:var(--текст3); font-weight:600; }
 
 /* ── шаги установки (modals/download.js) ───────────────────────────
