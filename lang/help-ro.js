@@ -829,4 +829,25 @@ CW.словарь('ro', {
   /* v=1264 · чаевые автору целиком, подарки 50/50 */
   "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
     "Trimite CUBE autorului. Bacșișul e o plată personală: ajunge întreg la autor, platforma nu păstrează nimic din el. Suma 1, 5, 10, 25 sau proprie.",
+  /* v=1304 · голос: чаты, группы, формы, поиск */
+  "Как написать другу голосом?":
+    "Cum scriu unui prieten prin voce?",
+  "Включи микрофон и скажи «открой чат с …» с именем друга, потом «напиши …» и текст. Текст встанет в поле, а уйдёт только по отдельному слову «отправь». Слово «отмена» стирает его. Имя понимается и русскими, и латинскими буквами.":
+    "Pornește microfonul și spune „deschide conversația cu …” cu numele prietenului, apoi „scrie-i lui …” și textul. Textul ajunge în câmp și pleacă doar cu cuvântul separat „trimite”. Cuvântul „anulează” îl șterge. Numele sunt înțelese cu litere latine și chirilice.",
+  "Как писать в группу голосом?":
+    "Cum scriu într-un grup prin voce?",
+  "Скажи «открой группу …» с названием своей группы или «напиши в группу …», название и текст. Отправляет отдельное слово «отправь».":
+    "Spune „deschide grupul …” cu numele grupului tău sau „scrie în grupul …”, numele și textul. Îl trimite cuvântul separat „trimite”.",
+  "Как создавать голосом арты, товары и посты?":
+    "Cum creez lucrări, produse și postări prin voce?",
+  "Открой окно создания и говори подпись поля и значение: «название …», «описание …», «цена 50». Кнопки нажимаются своим названием, на холсте понимаются и цвета. Публикует отдельное слово «готово». Деньги и удаление голосом не подтверждаются, только пальцем.":
+    "Deschide fereastra de creare și spune numele câmpului și valoarea: „nume …”, „descriere …”, „preț 50”. Butoanele se apasă cu numele lor, iar pânza înțelege și culorile. Cuvântul separat „gata” publică. Banii și ștergerea nu se confirmă niciodată prin voce, doar cu degetul.",
+  "Как искать голосом?":
+    "Cum caut prin voce?",
+  "Скажи «найди» и что нужно найти. На странице маркетплейса так ищутся товары.":
+    "Spune „găsește” și ce îți trebuie. Pe pagina pieței așa se caută produse.",
+  "Голосом работает почти всё: разделы, чаты, группы, формы, поиск, игра с кубами. Полный список на странице «Голосовые команды»: она открывается из «Оформления» или фразой «голосовые команды». Там же переключатель, отвечать вслух или молча.":
+    "Aproape totul merge prin voce: secțiuni, conversații, grupuri, formulare, căutare, jocul cu cuburi. Lista completă este pe pagina comenzilor vocale, deschisă din Aspect sau prin voce. Tot acolo alegi răspunsul cu voce tare sau în tăcere.",
+  "На всех 33 языках программы. Язык речи выбирается на странице команд и в «Оформлении», а пока не выбран, он тот же, что язык программы.":
+    "În toate cele 33 de limbi ale aplicației. Limba vorbirii se alege pe pagina comenzilor și în Aspect; până atunci este limba aplicației.",
 });

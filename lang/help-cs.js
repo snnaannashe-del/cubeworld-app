@@ -829,4 +829,25 @@ CW.словарь('cs', {
   /* v=1264 · чаевые автору целиком, подарки 50/50 */
   "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
     "Pošle CUBE autorovi. Spropitné je osobní platba: dorazí autorovi celé, platforma si z něj nic nebere. Částka 1, 5, 10, 25 nebo vlastní.",
+  /* v=1304 · голос: чаты, группы, формы, поиск */
+  "Как написать другу голосом?":
+    "Jak napsat příteli hlasem?",
+  "Включи микрофон и скажи «открой чат с …» с именем друга, потом «напиши …» и текст. Текст встанет в поле, а уйдёт только по отдельному слову «отправь». Слово «отмена» стирает его. Имя понимается и русскими, и латинскими буквами.":
+    "Zapni mikrofon a řekni „otevři chat s …“ se jménem přítele, pak „napiš …“ a text. Text se vloží do pole a odejde až po samostatném slově „odešli“. Slovo „zruš“ ho smaže. Jména se poznají latinkou i azbukou.",
+  "Как писать в группу голосом?":
+    "Jak psát hlasem do skupiny?",
+  "Скажи «открой группу …» с названием своей группы или «напиши в группу …», название и текст. Отправляет отдельное слово «отправь».":
+    "Řekni „otevři skupinu …“ s názvem své skupiny, nebo „napiš do skupiny …“, název a text. Odešle to samostatné slovo „odešli“.",
+  "Как создавать голосом арты, товары и посты?":
+    "Jak hlasem vytvářet díla, zboží a příspěvky?",
+  "Открой окно создания и говори подпись поля и значение: «название …», «описание …», «цена 50». Кнопки нажимаются своим названием, на холсте понимаются и цвета. Публикует отдельное слово «готово». Деньги и удаление голосом не подтверждаются, только пальцем.":
+    "Otevři okno pro vytvoření a říkej název pole a hodnotu: „název …“, „popis …“, „cena 50“. Tlačítka se mačkají svým názvem a plátno rozumí i barvám. Zveřejní to samostatné slovo „hotovo“. Peníze a mazání se hlasem nikdy nepotvrzují, jen prstem.",
+  "Как искать голосом?":
+    "Jak hledat hlasem?",
+  "Скажи «найди» и что нужно найти. На странице маркетплейса так ищутся товары.":
+    "Řekni „najdi“ a co potřebuješ. Na stránce tržiště se tak hledá zboží.",
+  "Голосом работает почти всё: разделы, чаты, группы, формы, поиск, игра с кубами. Полный список на странице «Голосовые команды»: она открывается из «Оформления» или фразой «голосовые команды». Там же переключатель, отвечать вслух или молча.":
+    "Hlasem funguje skoro všechno: sekce, chaty, skupiny, formuláře, hledání, hra s kostkami. Celý seznam je na stránce hlasových příkazů, otevřeš ji ze Vzhledu nebo hlasem. Tam se volí i odpověď nahlas nebo potichu.",
+  "На всех 33 языках программы. Язык речи выбирается на странице команд и в «Оформлении», а пока не выбран, он тот же, что язык программы.":
+    "Ve všech 33 jazycích aplikace. Jazyk řeči se volí na stránce příkazů a ve Vzhledu; dokud ho nevybereš, je stejný jako jazyk aplikace.",
 });

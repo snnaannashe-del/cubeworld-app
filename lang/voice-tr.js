@@ -401,4 +401,6 @@ CW.словарь('tr', {
   "Это подтверди пальцем: деньги и удаление голосом не делаю": "Bunu parmağınla onayla: para ve silme işini sesle yapmıyorum",
   "Вернулось, как было": "Eski haline döndü",
   "Ищу: {что}": "Aranıyor: {что}",
+  /* v=1304 */
+  "Такого в списке нет": "Bu listede yok",
 });

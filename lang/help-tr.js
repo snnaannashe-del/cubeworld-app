@@ -829,4 +829,25 @@ CW.словарь('tr', {
   /* v=1264 · чаевые автору целиком, подарки 50/50 */
   "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
     "Yazara CUBE gönderir. Bahşiş kişisel bir ödemedir: tamamı yazara gider, platform ondan hiçbir şey almaz. Tutar 1, 5, 10, 25 veya kendi tutarın.",
+  /* v=1304 · голос: чаты, группы, формы, поиск */
+  "Как написать другу голосом?":
+    "Arkadaşıma sesle nasıl yazarım?",
+  "Включи микрофон и скажи «открой чат с …» с именем друга, потом «напиши …» и текст. Текст встанет в поле, а уйдёт только по отдельному слову «отправь». Слово «отмена» стирает его. Имя понимается и русскими, и латинскими буквами.":
+    "Mikrofonu aç ve arkadaşının adıyla “… ile sohbeti aç” de, sonra adını ve metni “… merhaba yaz” biçiminde söyle. Metin alana yazılır ve ancak ayrı söylenen “gönder” kelimesiyle gider. “iptal” onu siler. İsimler hem Latin hem Kiril harfleriyle anlaşılır.",
+  "Как писать в группу голосом?":
+    "Gruba sesle nasıl yazarım?",
+  "Скажи «открой группу …» с названием своей группы или «напиши в группу …», название и текст. Отправляет отдельное слово «отправь».":
+    "Grubunun adıyla “… grubunu aç” de ya da adı ve metni “… grubuna merhaba yaz” biçiminde söyle. Ayrı söylenen “gönder” kelimesi gönderir.",
+  "Как создавать голосом арты, товары и посты?":
+    "Sesle nasıl çizim, ürün ve gönderi oluştururum?",
+  "Открой окно создания и говори подпись поля и значение: «название …», «описание …», «цена 50». Кнопки нажимаются своим названием, на холсте понимаются и цвета. Публикует отдельное слово «готово». Деньги и удаление голосом не подтверждаются, только пальцем.":
+    "Oluşturma penceresini aç, alanın adını ve değerini söyle: “ad …”, “açıklama …”, “fiyat 50”. Düğmelere adlarıyla basılır, tuval renkleri de anlar. Ayrı söylenen “hazır” kelimesi yayınlar. Para ve silme sesle asla onaylanmaz, yalnızca parmakla.",
+  "Как искать голосом?":
+    "Sesle nasıl ararım?",
+  "Скажи «найди» и что нужно найти. На странице маркетплейса так ищутся товары.":
+    "Aradığını söyle: “… bul”. Pazar sayfasında bu, ürünleri arar.",
+  "Голосом работает почти всё: разделы, чаты, группы, формы, поиск, игра с кубами. Полный список на странице «Голосовые команды»: она открывается из «Оформления» или фразой «голосовые команды». Там же переключатель, отвечать вслух или молча.":
+    "Neredeyse her şey sesle çalışır: bölümler, sohbetler, gruplar, formlar, arama, küplerle oyun. Tam liste sesli komutlar sayfasında; Görünüm’den ya da sesle açılır. Sesli ya da sessiz yanıt da orada seçilir.",
+  "На всех 33 языках программы. Язык речи выбирается на странице команд и в «Оформлении», а пока не выбран, он тот же, что язык программы.":
+    "Uygulamanın 33 dilinin hepsinde. Konuşma dili komutlar sayfasında ve Görünüm’de seçilir; seçilene kadar uygulamanın diliyle aynıdır.",
 });

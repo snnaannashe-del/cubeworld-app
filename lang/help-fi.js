@@ -829,4 +829,25 @@ CW.словарь('fi', {
   /* v=1264 · чаевые автору целиком, подарки 50/50 */
   "Отправляет CUBE автору. Чаевые это личный платёж: они приходят автору целиком, площадка с них ничего не берёт. Сумма 1, 5, 10, 25 или своя.":
     "Lähettää CUBE-rahaa tekijälle. Juomaraha on henkilökohtainen maksu: se menee kokonaan tekijälle, alusta ei ota siitä mitään. Summa 1, 5, 10, 25 tai oma.",
+  /* v=1304 · голос: чаты, группы, формы, поиск */
+  "Как написать другу голосом?":
+    "Miten kirjoitan ystävälle äänellä?",
+  "Включи микрофон и скажи «открой чат с …» с именем друга, потом «напиши …» и текст. Текст встанет в поле, а уйдёт только по отдельному слову «отправь». Слово «отмена» стирает его. Имя понимается и русскими, и латинскими буквами.":
+    "Laita mikrofoni päälle ja sano ”avaa keskustelu …” ja ystävän nimi, sitten ”kirjoita …” ja teksti. Teksti jää kenttään ja lähtee vasta erillisellä sanalla ”lähetä”. Sana ”peruuta” poistaa sen. Nimet ymmärretään latinalaisin ja kyrillisin kirjaimin.",
+  "Как писать в группу голосом?":
+    "Miten kirjoitan ryhmään äänellä?",
+  "Скажи «открой группу …» с названием своей группы или «напиши в группу …», название и текст. Отправляет отдельное слово «отправь».":
+    "Sano ”avaa ryhmä …” ja oman ryhmäsi nimi tai ”kirjoita ryhmään …”, nimi ja teksti. Erillinen sana ”lähetä” lähettää.",
+  "Как создавать голосом арты, товары и посты?":
+    "Miten luon taidetta, tuotteita ja julkaisuja äänellä?",
+  "Открой окно создания и говори подпись поля и значение: «название …», «описание …», «цена 50». Кнопки нажимаются своим названием, на холсте понимаются и цвета. Публикует отдельное слово «готово». Деньги и удаление голосом не подтверждаются, только пальцем.":
+    "Avaa luomisikkuna ja sano kentän nimi ja arvo: ”nimi …”, ”kuvaus …”, ”hinta 50”. Painikkeita painetaan niiden nimellä, ja kangas ymmärtää myös värit. Erillinen sana ”valmis” julkaisee. Rahaa ja poistamista ei koskaan vahvisteta äänellä, vain sormella.",
+  "Как искать голосом?":
+    "Miten haen äänellä?",
+  "Скажи «найди» и что нужно найти. На странице маркетплейса так ищутся товары.":
+    "Sano ”etsi” ja mitä tarvitset. Markkinapaikan sivulla näin haetaan tuotteita.",
+  "Голосом работает почти всё: разделы, чаты, группы, формы, поиск, игра с кубами. Полный список на странице «Голосовые команды»: она открывается из «Оформления» или фразой «голосовые команды». Там же переключатель, отвечать вслух или молча.":
+    "Melkein kaikki toimii äänellä: osiot, keskustelut, ryhmät, lomakkeet, haku, peli kuutioilla. Koko luettelo on äänikomentojen sivulla, joka avautuu Ulkoasusta tai äänellä. Siellä valitaan myös ääneen vai hiljaa vastaaminen.",
+  "На всех 33 языках программы. Язык речи выбирается на странице команд и в «Оформлении», а пока не выбран, он тот же, что язык программы.":
+    "Kaikilla sovelluksen 33 kielellä. Puhekieli valitaan komentosivulla ja Ulkoasussa; siihen asti se on sovelluksen kieli.",
 });

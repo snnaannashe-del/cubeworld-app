@@ -401,4 +401,6 @@ CW.словарь('ro', {
   "Это подтверди пальцем: деньги и удаление голосом не делаю": "Confirmă cu degetul: bani și ștergere nu fac prin voce",
   "Вернулось, как было": "A revenit cum era",
   "Ищу: {что}": "Caut: {что}",
+  /* v=1304 */
+  "Такого в списке нет": "Asta nu este în listă",
 });

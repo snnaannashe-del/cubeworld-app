@@ -401,4 +401,6 @@ CW.словарь('hu', {
   "Это подтверди пальцем: деньги и удаление голосом не делаю": "Ezt ujjal erősítsd meg: pénzt és törlést hanggal nem intézek",
   "Вернулось, как было": "Visszaállt, ahogy volt",
   "Ищу: {что}": "Keresem: {что}",
+  /* v=1304 */
+  "Такого в списке нет": "Ez nincs a listában",
 });

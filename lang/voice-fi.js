@@ -401,4 +401,6 @@ CW.словарь('fi', {
   "Это подтверди пальцем: деньги и удаление голосом не делаю": "Vahvista tämä sormella: rahaa ja poistoja en tee äänellä",
   "Вернулось, как было": "Palautettu entiselleen",
   "Ищу: {что}": "Haetaan: {что}",
+  /* v=1304 */
+  "Такого в списке нет": "Sitä ei ole luettelossa",
 });

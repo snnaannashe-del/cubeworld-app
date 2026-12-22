@@ -285,4 +285,6 @@ CW.словарь('en', {
   "Это подтверди пальцем: деньги и удаление голосом не делаю": "Confirm this with your finger: I don’t do money or deletion by voice",
   "Вернулось, как было": "Put back as it was",
   "Ищу: {что}": "Searching: {что}",
+  /* v=1304 */
+  "Такого в списке нет": "That is not in the list",
 });
