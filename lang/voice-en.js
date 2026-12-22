@@ -266,4 +266,12 @@ CW.словарь('en', {
   "Список друзей не приехал": "The friends list did not load",
   "Отправлять пока нечего": "Nothing to send yet",
   "Точного имени нет. Нажми или скажи номер": "No exact name. Tap or say the number",
+  /* v=1302 · группы голосом */
+  "Открыть группу по имени": "Open a group by name",
+  "Написать в группу": "Write to a group",
+  "Открываю группу: {кто}": "Opening group: {кто}",
+  "Группа уже открыта: {кто}": "The group is already open: {кто}",
+  "Какая группа?": "Which group?",
+  "Своих групп пока нет": "You have no groups yet",
+  "Список групп не приехал": "The groups list did not load",
 });

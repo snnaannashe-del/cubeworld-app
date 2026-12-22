@@ -382,4 +382,12 @@ CW.словарь('id', {
   "Список друзей не приехал": "Daftar teman tidak termuat",
   "Отправлять пока нечего": "Belum ada yang bisa dikirim",
   "Точного имени нет. Нажми или скажи номер": "Tidak ada nama yang tepat. Ketuk atau sebutkan nomornya",
+  /* v=1302 · группы голосом */
+  "Открыть группу по имени": "Buka grup menurut nama",
+  "Написать в группу": "Tulis di grup",
+  "Открываю группу: {кто}": "Membuka grup: {кто}",
+  "Группа уже открыта: {кто}": "Grup sudah terbuka: {кто}",
+  "Какая группа?": "Grup yang mana?",
+  "Своих групп пока нет": "Kamu belum punya grup",
+  "Список групп не приехал": "Daftar grup tidak termuat",
 });
