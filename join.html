@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CubeWorld: a 3D social network with no email and no phone</title>
+<meta name="description" content="Join a 3D social network with one free key. No email, no phone number. Chats, groups, feed, games and your own cubes.">
+<!-- Страница только для рекламы: в поиске должна стоять главная. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#040514">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="shared/style.css?v=20261217-1199">
+<link rel="stylesheet" href="shared/window.css?v=20261217-1199">
+<link rel="stylesheet" href="shared/lang.css?v=20261217-1199">
+<link rel="stylesheet" href="shared/ключ-окно.css?v=20261217-1199">
+<script src="shared/theme.js?v=20261217-1199"></script>
+<!--
+  СТРАНИЦА ДЛЯ РЕКЛАМЫ В GOOGLE: join.html?ref=КОД
+
+  Отличие от титулки: одна крупная кнопка, и она сразу выдаёт бесплатный
+  ключ. На титулке крупная кнопка просит готовый ключ, а у человека из
+  рекламы его ещё нет.
+
+  Код из ?ref= запоминается так же, как на титулке, и уходит на сервер
+  при первом входе: новые люди из рекламы видны в рефералах.
+
+  Пока только по-английски: первая реклама идёт на США.
+-->
+<style>
+.рама{ position:fixed; background:#020211; }
+.рама-прокрутка{ position:relative; }
+#небо{ position:absolute; inset:0; z-index:0; pointer-events:none; }
+
+.лист{
+  position:relative; z-index:1; box-sizing:border-box;
+  max-width:1040px; min-height:100%; margin:0 auto;
+  padding:calc(14px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column;
+}
+.шапка{ display:flex; align-items:center; justify-content:space-between; }
+.знак{ display:flex; align-items:center; gap:10px; }
+.знак canvas{ width:32px; height:32px; display:block; }
+.знак .слово{ font-size:1.1333rem; font-weight:700; letter-spacing:-.3px; color:#fff; }
+.знак .слово span{ color:#0095f6; }
+.есть-ключ{ color:#97a3bd; font-size:.9333rem; text-decoration:none; padding:10px 0; }
+.есть-ключ:hover{ color:#fff; }
+
+.экран{ display:none; flex:1; }
+.экран.открыт{ display:flex; flex-direction:column; justify-content:center; }
+
+.герой{ display:grid; justify-items:center; text-align:center; gap:22px; padding:20px 0; }
+.дух-место{ height:170px; display:grid; place-items:center; pointer-events:none; }
+.герой h1{
+  margin:0; color:#fff; font-weight:800;
+  font-size:clamp(32px,8.6vw,54px); line-height:1.06; letter-spacing:-.03em;
+  text-wrap:balance;
+}
+.герой p{
+  margin:14px 0 0; color:#b4bed4; font-size:1.0667rem; line-height:1.5;
+  max-width:440px; text-wrap:pretty;
+}
+.кн-взять{
+  margin-top:24px; width:100%; max-width:340px; min-height:56px;
+  border:0; border-radius:28px; cursor:pointer;
+  background:#0a84ff; color:#fff; font:inherit; font-size:1.1333rem; font-weight:700;
+}
+.кн-взять:hover{ background:#2b95ff; }
+.кн-взять:focus-visible, a:focus-visible{ outline:3px solid #9fd0ff; outline-offset:3px; }
+
+.что{
+  list-style:none; margin:12px 0 0; padding:18px 0 0;
+  border-top:1px solid rgba(255,255,255,.09);
+  display:grid; grid-template-columns:1fr 1fr; gap:14px 18px;
+}
+.что li{ display:flex; gap:10px; align-items:center; color:#d5dcec; font-size:.9333rem; line-height:1.35; }
+.что .зн{ color:#4a9eff; flex:0 0 auto; display:inline-flex; }
+
+.низ{ display:flex; justify-content:center; gap:22px; padding-top:22px; }
+.низ a{ color:#97a3bd; font-size:.8667rem; text-decoration:none; padding:6px 0; }
+.низ a:hover{ color:#fff; }
+
+#экран-ключ{ align-items:center; gap:16px; padding:24px 0; }
+#место-ключа .ключ-окно{ width:min(360px,calc(100vw - 40px)); box-sizing:border-box; }
+.береги{ margin:0; max-width:340px; text-align:center; color:#b4bed4; font-size:.9333rem; line-height:1.5; }
+
+@media (min-width:820px){
+  .герой{ grid-template-columns:1.15fr .85fr; justify-items:start; text-align:left; align-items:center; gap:40px; }
+  .дух-место{ order:2; justify-self:center; height:340px; }
+  .что{ grid-template-columns:repeat(4,1fr); }
+}
+</style>
+<script src="shared/небо.js?v=20261217-1199"></script>
+</head>
+<body class="в-раме">
+<div class="рама">
+<canvas id="небо"></canvas>
+<div class="рама-прокрутка">
+<div class="лист">
+
+  <header class="шапка">
+    <div class="знак">
+      <canvas id="знак-куб" width="36" height="36"></canvas>
+      <div class="слово">Cube<span>World</span></div>
+    </div>
+    <a class="есть-ключ" id="есть-ключ" href="index.html">I have a key</a>
+  </header>
+
+  <main class="экран открыт" id="экран-главный">
+    <div class="герой">
+      <div class="дух-место" id="дух-место" aria-hidden="true"></div>
+      <div>
+        <h1>A social network without your phone number</h1>
+        <p>CubeWorld is a 3D world where you meet people, chat and build your own cubes. No email either. You sign in with one key.</p>
+        <button class="кн-взять" id="кн-взять">Get free key</button>
+      </div>
+    </div>
+    <ul class="что">
+      <li><span class="зн" data-знак="куб" data-размер="20"></span>3 cubes of your own</li>
+      <li><span class="зн" data-знак="переписка" data-размер="20"></span>Chats and groups</li>
+      <li><span class="зн" data-знак="картинка" data-размер="20"></span>Feed and stories</li>
+      <li><span class="зн" data-знак="джойстик" data-размер="20"></span>Games and a 3D avatar</li>
+    </ul>
+  </main>
+
+  <main class="экран" id="экран-ключ">
+    <div id="место-ключа"></div>
+    <p class="береги">Save this key before you go on. It is your account, and it cannot be recovered.</p>
+  </main>
+
+  <footer class="низ">
+    <a href="windows/docs.html?%D0%BD=0">Terms</a>
+    <a href="windows/docs.html?%D0%BD=1">Privacy</a>
+  </footer>
+
+</div>
+</div>
+</div>
+
+<script src="shared/api.js?v=20261217-1199"></script>
+<script src="shared/ui.js?v=20261217-1199"></script>
+<script src="shared/смайлы.js?v=20261217-1199"></script>
+<script src="shared/лица.js?v=20261217-1199"></script>
+<script src="shared/эфир.js?v=20261217-1199"></script>
+<script src="shared/icons.js?v=20261217-1199"></script>
+<script src="shared/window.js?v=20261217-1199"></script>
+<script src="shared/без-копий.js?v=20261217-1199"></script>
+<script src="shared/time.js?v=20261217-1199"></script>
+<script src="shared/auth.js?v=20261217-1199"></script>
+<script src="shared/words.js?v=20261217-1199"></script>
+<script src="shared/lang.js?v=20261217-1199"></script>
+<script src="shared/ключ-окно.js?v=20261217-1199"></script>
+<script>
+'use strict';
+var $ = function (и) { return document.getElementById(и); };
+
+CW.расставитьЗначки(document);
+CW.небо($('небо'));
+CW.кубНадписи($('знак-куб'));
+
+/* Код приглашения запоминаем тем же именем, что и титулка: дальше его
+   подхватывает CW.войти в shared/auth.js. */
+var реф = new URLSearchParams(location.search).get('ref');
+if (реф) CW.положить('cw_ref_code', реф);
+
+function экран(имя) {
+  ['главный', 'ключ'].forEach(function (и) {
+    $('экран-' + и).classList.toggle('открыт', и === имя);
+  });
+}
+
+CW.ключОкно.собрать($('место-ключа'), { назад: function () { экран('главный'); } });
+
+/* Уже вошёл: второй ключ не заводим, ведём в мир. */
+if (CW.вошли()) {
+  $('кн-взять').textContent = 'Open CubeWorld';
+  $('есть-ключ').style.display = 'none';
+}
+$('кн-взять').onclick = function () {
+  if (CW.вошли()) { CW.уйти('world.html'); return; }
+  экран('ключ');
+  /* Вернулся стрелкой и нажал снова: показываем тот же ключ. */
+  if (!CW.ключОкно.ключ()) CW.ключОкно.завести();
+};
+
+/* Дух с аватаром внутри: тот же, что летает на титулке. Не загрузился,
+   страница работает и без него. */
+CW.нужен('shared/миссии.js').then(function () {
+  $('дух-место').appendChild(CW.миссии.кубДуха(innerWidth >= 820 ? 230 : 124));
+}).catch(function () {});
+</script>
+</body>
+</html>
