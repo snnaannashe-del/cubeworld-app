@@ -286,8 +286,8 @@ CW.словарь('da', {
     'På siden Stemmekommandoer er der en omskifter mellem svar højt og svar stille. Stemmen lytter i begge tilfælde; kun svaret er forskelligt.',
   'Куда уходит мой голос?':
     'Hvor går min stemme hen?',
-  'Распознаёт сам браузер. Chrome и браузеры на его основе отправляют звук на серверы Google, так устроено их распознавание, и площадка на это не влияет. Не подходит, не включай микрофон, всё то же есть кнопками.':
-    'Genkendelsen laver browseren selv. Chrome og browsere bygget på den sender lyden til Googles servere; sådan er deres genkendelse bygget, og platformen bestemmer ingenting om det. Passer det dig ikke, så tænd ikke mikrofonen: alt findes med knapper også.',
+  'Голосовые команды обычно распознаёт сам браузер. Chrome и браузеры на его основе отправляют звук на серверы Google, так устроено их распознавание, и площадка на это не влияет. Если браузер не умеет распознавать речь или его распознавание отказало (так бывает на iPhone), звук короткими кусками идёт через наш сервер в OpenAI, и там его превращают в текст. Сам звук мы у себя не храним. Не подходит, не включай микрофон, всё то же есть кнопками.':
+    'Stemmekommandoer genkendes som regel af browseren selv. Chrome og browsere bygget på den sender lyden til Googles servere; sådan er deres genkendelse bygget, og platformen bestemmer ingenting om det. Hvis browseren ikke kan genkende tale, eller dens genkendelse svigter (det sker på iPhone), går lyden i korte stykker gennem vores server til OpenAI, hvor den bliver til tekst. Selve lyden gemmer vi ikke. Passer det dig ikke, så tænd ikke mikrofonen: alt findes med knapper også.',
   'Как поменять тему?':
     'Hvordan skifter jeg tema?',
   'Оформление → Тема: тёмная, светлая или «Камера», когда фоном идёт картинка с твоей камеры.':

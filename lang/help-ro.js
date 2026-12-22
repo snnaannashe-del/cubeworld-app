@@ -286,8 +286,8 @@ CW.словарь('ro', {
     'Pe pagina Comenzi vocale există un comutator între răspuns cu voce și răspuns în tăcere. Vocea ascultă oricum; diferă doar răspunsul.',
   'Куда уходит мой голос?':
     'Unde ajunge vocea mea?',
-  'Распознаёт сам браузер. Chrome и браузеры на его основе отправляют звук на серверы Google, так устроено их распознавание, и площадка на это не влияет. Не подходит, не включай микрофон, всё то же есть кнопками.':
-    'Recunoașterea o face însuși navigatorul. Chrome și navigatoarele clădite pe el trimit sunetul la serverele Google; așa este făcută recunoașterea lor, iar platforma nu hotărăște nimic acolo. Dacă asta nu-ți convine, nu porni microfonul: totul există și ca butoane.',
+  'Голосовые команды обычно распознаёт сам браузер. Chrome и браузеры на его основе отправляют звук на серверы Google, так устроено их распознавание, и площадка на это не влияет. Если браузер не умеет распознавать речь или его распознавание отказало (так бывает на iPhone), звук короткими кусками идёт через наш сервер в OpenAI, и там его превращают в текст. Сам звук мы у себя не храним. Не подходит, не включай микрофон, всё то же есть кнопками.':
+    'Comenzile vocale le recunoaște de obicei browserul însuși. Chrome și navigatoarele clădite pe el trimit sunetul la serverele Google; așa este făcută recunoașterea lor, iar platforma nu hotărăște nimic acolo. Dacă browserul nu știe să recunoască vorbirea sau recunoașterea lui nu merge (se întâmplă pe iPhone), sunetul trece în bucăți scurte prin serverul nostru către OpenAI, unde este transformat în text. Sunetul în sine nu îl păstrăm. Dacă asta nu-ți convine, nu porni microfonul: totul există și ca butoane.',
   'Как поменять тему?':
     'Cum schimb tema?',
   'Оформление → Тема: тёмная, светлая или «Камера», когда фоном идёт картинка с твоей камеры.':

@@ -286,8 +286,8 @@ CW.словарь('it', {
     'Nella pagina Comandi vocali c\'è un interruttore tra rispondere ad alta voce e rispondere in silenzio. La voce ascolta comunque; cambia solo la risposta.',
   'Куда уходит мой голос?':
     'Dove va la mia voce?',
-  'Распознаёт сам браузер. Chrome и браузеры на его основе отправляют звук на серверы Google, так устроено их распознавание, и площадка на это не влияет. Не подходит, не включай микрофон, всё то же есть кнопками.':
-    'Il riconoscimento lo fa il browser stesso. Chrome e i browser che ne derivano mandano il suono ai server di Google; il loro riconoscimento è fatto così e la piattaforma non decide nulla in merito. Se non ti va bene, non accendere il microfono: tutto c\'è anche come pulsanti.',
+  'Голосовые команды обычно распознаёт сам браузер. Chrome и браузеры на его основе отправляют звук на серверы Google, так устроено их распознавание, и площадка на это не влияет. Если браузер не умеет распознавать речь или его распознавание отказало (так бывает на iPhone), звук короткими кусками идёт через наш сервер в OpenAI, и там его превращают в текст. Сам звук мы у себя не храним. Не подходит, не включай микрофон, всё то же есть кнопками.':
+    'I comandi vocali di solito li riconosce il browser stesso. Chrome e i browser che ne derivano mandano il suono ai server di Google; il loro riconoscimento è fatto così e la piattaforma non decide nulla in merito. Se il browser non sa riconoscere il parlato o il suo riconoscimento non funziona (su iPhone succede), il suono passa a brevi pezzi dal nostro server a OpenAI, dove viene trasformato in testo. Il suono in sé non lo conserviamo. Se non ti va bene, non accendere il microfono: tutto c\'è anche come pulsanti.',
   'Как поменять тему?':
     'Come cambio il tema?',
   'Оформление → Тема: тёмная, светлая или «Камера», когда фоном идёт картинка с твоей камеры.':

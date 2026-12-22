@@ -286,8 +286,8 @@ CW.словарь('vi', {
     'Ở trang Lệnh thoại có công tắc giữa trả lời thành tiếng và trả lời im lặng. Dù thế nào giọng nói vẫn nghe; chỉ khác ở cách trả lời.',
   'Куда уходит мой голос?':
     'Giọng của tôi đi đâu?',
-  'Распознаёт сам браузер. Chrome и браузеры на его основе отправляют звук на серверы Google, так устроено их распознавание, и площадка на это не влияет. Не подходит, не включай микрофон, всё то же есть кнопками.':
-    'Việc nhận dạng do chính trình duyệt làm. Chrome và các trình duyệt dựa trên nó gửi âm thanh tới máy chủ của Google; bộ nhận dạng của họ được làm như vậy và nền tảng không quyết định gì ở đó. Nếu điều đó không hợp với bạn thì đừng bật micro: mọi thứ đều có nút bấm.',
+  'Голосовые команды обычно распознаёт сам браузер. Chrome и браузеры на его основе отправляют звук на серверы Google, так устроено их распознавание, и площадка на это не влияет. Если браузер не умеет распознавать речь или его распознавание отказало (так бывает на iPhone), звук короткими кусками идёт через наш сервер в OpenAI, и там его превращают в текст. Сам звук мы у себя не храним. Не подходит, не включай микрофон, всё то же есть кнопками.':
+    'Lệnh giọng nói thường do chính trình duyệt nhận dạng. Chrome và các trình duyệt dựa trên nó gửi âm thanh tới máy chủ của Google; bộ nhận dạng của họ được làm như vậy và nền tảng không quyết định gì ở đó. Nếu trình duyệt không nhận dạng được giọng nói hoặc bộ nhận dạng của nó không hoạt động (điều này xảy ra trên iPhone), âm thanh được gửi từng đoạn ngắn qua máy chủ của chúng tôi tới OpenAI và được chuyển thành văn bản ở đó. Chúng tôi không lưu lại âm thanh. Nếu điều đó không hợp với bạn thì đừng bật micro: mọi thứ đều có nút bấm.',
   'Как поменять тему?':
     'Đổi chủ đề thế nào?',
   'Оформление → Тема: тёмная, светлая или «Камера», когда фоном идёт картинка с твоей камеры.':

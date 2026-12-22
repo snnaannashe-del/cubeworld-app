@@ -286,8 +286,8 @@ CW.словарь('id', {
     'Di halaman Perintah suara ada sakelar antara menjawab bersuara dan menjawab diam. Suara tetap mendengar pada keduanya; yang berbeda hanya jawabannya.',
   'Куда уходит мой голос?':
     'Ke mana suaraku pergi?',
-  'Распознаёт сам браузер. Chrome и браузеры на его основе отправляют звук на серверы Google, так устроено их распознавание, и площадка на это не влияет. Не подходит, не включай микрофон, всё то же есть кнопками.':
-    'Pengenalannya dilakukan oleh peramban itu sendiri. Chrome dan peramban yang dibangun di atasnya mengirim bunyi ke server Google; begitulah pengenalan mereka dibuat dan platform tidak menentukan apa pun di situ. Kalau itu tak cocok untukmu, jangan nyalakan mikrofon: semuanya ada dalam bentuk tombol juga.',
+  'Голосовые команды обычно распознаёт сам браузер. Chrome и браузеры на его основе отправляют звук на серверы Google, так устроено их распознавание, и площадка на это не влияет. Если браузер не умеет распознавать речь или его распознавание отказало (так бывает на iPhone), звук короткими кусками идёт через наш сервер в OpenAI, и там его превращают в текст. Сам звук мы у себя не храним. Не подходит, не включай микрофон, всё то же есть кнопками.':
+    'Perintah suara biasanya dikenali oleh peramban itu sendiri. Chrome dan peramban yang dibangun di atasnya mengirim bunyi ke server Google; begitulah pengenalan mereka dibuat dan platform tidak menentukan apa pun di situ. Kalau peramban tidak bisa mengenali ucapan atau pengenalannya gagal (ini terjadi di iPhone), suara dikirim dalam potongan pendek melalui server kami ke OpenAI, dan di sana diubah menjadi teks. Suaranya sendiri tidak kami simpan. Kalau itu tak cocok untukmu, jangan nyalakan mikrofon: semuanya ada dalam bentuk tombol juga.',
   'Как поменять тему?':
     'Bagaimana mengubah tema?',
   'Оформление → Тема: тёмная, светлая или «Камера», когда фоном идёт картинка с твоей камеры.':
