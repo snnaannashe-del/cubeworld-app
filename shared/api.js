@@ -175,6 +175,14 @@
             if (!свежая || String(свежая) === String(CW.сборка)) return;
             var ключ = 'cw_смыто_' + свежая;
             try { if (окно.sessionStorage.getItem(ключ)) return; } catch (е) {}
+            /* v=1297 · Титульная сама не перечитывается: на глазах у
+               человека это выглядело рывком. Забываем только копии
+               страниц - следующий переход или открытие придут новыми. */
+            if (окно.document.documentElement.hasAttribute('data-не-перечитывать')) {
+              СМЫЛИ = true;
+              if (окно.caches) окно.caches.delete('cw-страницы').catch(function () {});
+              return;
+            }
             if (!тихоЛи()) return;
             try { окно.sessionStorage.setItem(ключ, '1'); } catch (е) {}
             смыть();
