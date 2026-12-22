@@ -381,4 +381,5 @@ CW.словарь('hu', {
   "Среди друзей такого имени нет": "Nincs ilyen név a barátaid között",
   "Список друзей не приехал": "A barátlista nem töltődött be",
   "Отправлять пока нечего": "Még nincs mit elküldeni",
+  "Точного имени нет. Нажми или скажи номер": "Nincs pontos név. Koppints vagy mondd a számot",
 });

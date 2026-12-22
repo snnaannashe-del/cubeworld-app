@@ -381,4 +381,5 @@ CW.словарь('nl', {
   "Среди друзей такого имени нет": "Geen vriend met die naam",
   "Список друзей не приехал": "De vriendenlijst is niet geladen",
   "Отправлять пока нечего": "Nog niets om te versturen",
+  "Точного имени нет. Нажми или скажи номер": "Geen exacte naam. Tik of zeg het nummer",
 });

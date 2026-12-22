@@ -381,4 +381,5 @@ CW.словарь('tr', {
   "Среди друзей такого имени нет": "Arkadaşların arasında bu isim yok",
   "Список друзей не приехал": "Arkadaş listesi yüklenmedi",
   "Отправлять пока нечего": "Henüz gönderilecek bir şey yok",
+  "Точного имени нет. Нажми или скажи номер": "Tam bu isim yok. Dokun veya numarayı söyle",
 });

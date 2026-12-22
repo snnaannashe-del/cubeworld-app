@@ -381,4 +381,5 @@ CW.словарь('pt', {
   "Среди друзей такого имени нет": "Não há esse nome entre os teus amigos",
   "Список друзей не приехал": "A lista de amigos não carregou",
   "Отправлять пока нечего": "Ainda não há nada para enviar",
+  "Точного имени нет. Нажми или скажи номер": "Não há nome exato. Toca ou diz o número",
 });

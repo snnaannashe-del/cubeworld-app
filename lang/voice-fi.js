@@ -381,4 +381,5 @@ CW.словарь('fi', {
   "Среди друзей такого имени нет": "Ystävissäsi ei ole tuon nimistä",
   "Список друзей не приехал": "Ystävälista ei latautunut",
   "Отправлять пока нечего": "Ei vielä mitään lähetettävää",
+  "Точного имени нет. Нажми или скажи номер": "Tarkkaa nimeä ei löytynyt. Napauta tai sano numero",
 });

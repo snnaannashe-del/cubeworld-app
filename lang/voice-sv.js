@@ -381,4 +381,5 @@ CW.словарь('sv', {
   "Среди друзей такого имени нет": "Inget sådant namn bland dina vänner",
   "Список друзей не приехал": "Vänlistan laddades inte",
   "Отправлять пока нечего": "Inget att skicka ännu",
+  "Точного имени нет. Нажми или скажи номер": "Inget exakt namn. Tryck eller säg numret",
 });
