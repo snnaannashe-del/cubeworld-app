@@ -403,4 +403,14 @@ CW.словарь('tr', {
   "Ищу: {что}": "Aranıyor: {что}",
   /* v=1304 */
   "Такого в списке нет": "Bu listede yok",
+  /* v=1307 · правка текста голосом и «Избранное» */
+  "Очистить текст": "Metni temizle",
+  "Удалить последнее слово": "Son kelimeyi sil",
+  "Вернуть стёртый текст": "Silinen metni geri getir",
+  "Написать в избранное": "Favorilere yaz",
+  "Избранное уже открыто": "Favoriler zaten açık",
+  "Возвращать нечего": "Geri getirilecek bir şey yok",
+  "Текст вернулся": "Metin geri geldi",
+  "Поле пустое. Отправленные сообщения голосом не удаляю": "Alan boş. Gönderilmiş mesajları sesle silmem",
+  "Последнее слово убрано": "Son kelime silindi",
 });

@@ -403,4 +403,14 @@ CW.словарь('fi', {
   "Ищу: {что}": "Haetaan: {что}",
   /* v=1304 */
   "Такого в списке нет": "Sitä ei ole luettelossa",
+  /* v=1307 · правка текста голосом и «Избранное» */
+  "Очистить текст": "Tyhjennä teksti",
+  "Удалить последнее слово": "Poista viimeinen sana",
+  "Вернуть стёртый текст": "Palauta poistettu teksti",
+  "Написать в избранное": "Kirjoita suosikkeihin",
+  "Избранное уже открыто": "Suosikit on jo auki",
+  "Возвращать нечего": "Ei mitään palautettavaa",
+  "Текст вернулся": "Teksti palautettiin",
+  "Поле пустое. Отправленные сообщения голосом не удаляю": "Kenttä on tyhjä. En poista lähetettyjä viestejä äänellä",
+  "Последнее слово убрано": "Viimeinen sana poistettu",
 });

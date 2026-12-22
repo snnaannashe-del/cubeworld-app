@@ -834,6 +834,10 @@ CW.словарь('cs', {
     "Jak napsat příteli hlasem?",
   "Включи микрофон и скажи «открой чат с …» с именем друга, потом «напиши …» и текст. Текст встанет в поле, а уйдёт только по отдельному слову «отправь». Слово «отмена» стирает его. Имя понимается и русскими, и латинскими буквами.":
     "Zapni mikrofon a řekni „otevři chat s …“ se jménem přítele, pak „napiš …“ a text. Text se vloží do pole a odejde až po samostatném slově „odešli“. Slovo „zruš“ ho smaže. Jména se poznají latinkou i azbukou.",
+  "Как стереть текст голосом?":
+    "Jak smazat text hlasem?",
+  "Работает в чатах, группах и в «Избранном». «Очистить текст» делает поле пустым, «удали последнее слово» убирает одно слово, «верни текст» возвращает стёртое. Уже отправленные сообщения голосом не удаляются. Чтобы написать себе, скажи «напиши в избранное» и текст.":
+    "Funguje to v chatech, skupinách a v okně „Uložené“. „vymaž text“ vyprázdní pole, „smaž poslední slovo“ odebere jedno slovo, „vrať text“ vrátí smazané. Už odeslané zprávy se hlasem nemažou. Když chceš psát sám sobě, řekni „napiš do oblíbených“ a text.",
   "Как писать в группу голосом?":
     "Jak psát hlasem do skupiny?",
   "Скажи «открой группу …» с названием своей группы или «напиши в группу …», название и текст. Отправляет отдельное слово «отправь».":

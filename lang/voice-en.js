@@ -287,4 +287,14 @@ CW.словарь('en', {
   "Ищу: {что}": "Searching: {что}",
   /* v=1304 */
   "Такого в списке нет": "That is not in the list",
+  /* v=1307 · правка текста голосом и «Избранное» */
+  "Очистить текст": "Clear the text",
+  "Удалить последнее слово": "Delete the last word",
+  "Вернуть стёртый текст": "Restore the erased text",
+  "Написать в избранное": "Write to favorites",
+  "Избранное уже открыто": "Favorites are already open",
+  "Возвращать нечего": "Nothing to restore",
+  "Текст вернулся": "The text is back",
+  "Поле пустое. Отправленные сообщения голосом не удаляю": "The field is empty. I don’t delete sent messages by voice",
+  "Последнее слово убрано": "Last word removed",
 });

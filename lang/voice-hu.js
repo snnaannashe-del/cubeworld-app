@@ -403,4 +403,14 @@ CW.словарь('hu', {
   "Ищу: {что}": "Keresem: {что}",
   /* v=1304 */
   "Такого в списке нет": "Ez nincs a listában",
+  /* v=1307 · правка текста голосом и «Избранное» */
+  "Очистить текст": "Szöveg törlése",
+  "Удалить последнее слово": "Utolsó szó törlése",
+  "Вернуть стёртый текст": "Törölt szöveg visszaállítása",
+  "Написать в избранное": "Írás a kedvencekbe",
+  "Избранное уже открыто": "A kedvencek már nyitva vannak",
+  "Возвращать нечего": "Nincs mit visszaállítani",
+  "Текст вернулся": "A szöveg visszakerült",
+  "Поле пустое. Отправленные сообщения голосом не удаляю": "A mező üres. Az elküldött üzeneteket hanggal nem törlöm",
+  "Последнее слово убрано": "Az utolsó szó törölve",
 });

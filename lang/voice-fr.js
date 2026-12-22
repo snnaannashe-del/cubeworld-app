@@ -403,4 +403,14 @@ CW.словарь('fr', {
   "Ищу: {что}": "Recherche : {что}",
   /* v=1304 */
   "Такого в списке нет": "Ce n’est pas dans la liste",
+  /* v=1307 · правка текста голосом и «Избранное» */
+  "Очистить текст": "Effacer le texte",
+  "Удалить последнее слово": "Effacer le dernier mot",
+  "Вернуть стёртый текст": "Rétablir le texte effacé",
+  "Написать в избранное": "Écrire dans les favoris",
+  "Избранное уже открыто": "Les favoris sont déjà ouverts",
+  "Возвращать нечего": "Rien à rétablir",
+  "Текст вернулся": "Le texte est revenu",
+  "Поле пустое. Отправленные сообщения голосом не удаляю": "Le champ est vide. Je n’efface pas les messages envoyés à la voix",
+  "Последнее слово убрано": "Dernier mot effacé",
 });
