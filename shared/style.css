@@ -709,10 +709,15 @@ html[data-движение="нет"] svg{ animation:none !important; }
 /* ── ОБОИ ЗА ПЕРЕПИСКОЙ ─────────────────────────────────────────────
    Обои лежат за перепиской и не едут вместе с ней. Цвет зоны «Тело
    окна» остаётся сверху подкраской — поэтому у него и есть
-   прозрачность. */
+   прозрачность.
+
+   v=1292. Анни: «чтобы обложка не разрывалась, если тянуть сверху или
+   снизу». Стояло background-attachment:local — картинка была приклеена
+   к сообщениям, и на айфоне при оттяжке за край уезжала вместе с ними,
+   открывая чёрную полосу. «scroll» держит её на самом окне. */
 html[data-обои="да"] .лента-сообщений{
   background-image:var(--обои);
-  background-size:cover; background-position:center; background-attachment:local;
+  background-size:cover; background-position:center; background-attachment:scroll;
 }
 /* В боевой обои лежат не под одной лентой, а под всем окном переписки:
    под Чатами, Группами, Избранным и Портфолио вместе с обложкой. Эти
@@ -721,7 +726,7 @@ html[data-обои="да"] .лента-сообщений{
    остаётся сверху, потому что у неё есть прозрачность. */
 html[data-обои="да"][data-под-обои="да"] .ок-тело{
   background-image:var(--обои);
-  background-size:cover; background-position:center; background-attachment:local;
+  background-size:cover; background-position:center; background-attachment:scroll;
 }
 
 /* ── ТЕКСТ В ПЕРЕПИСКЕ ──────────────────────────────────────────────
