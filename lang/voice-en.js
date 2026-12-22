@@ -265,4 +265,5 @@ CW.словарь('en', {
   "Среди друзей такого имени нет": "No such name among your friends",
   "Список друзей не приехал": "The friends list did not load",
   "Отправлять пока нечего": "Nothing to send yet",
+  "Точного имени нет. Нажми или скажи номер": "No exact name. Tap or say the number",
 });

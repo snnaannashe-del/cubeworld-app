@@ -381,4 +381,5 @@ CW.словарь('id', {
   "Среди друзей такого имени нет": "Tidak ada nama itu di antara temanmu",
   "Список друзей не приехал": "Daftar teman tidak termuat",
   "Отправлять пока нечего": "Belum ada yang bisa dikirim",
+  "Точного имени нет. Нажми или скажи номер": "Tidak ada nama yang tepat. Ketuk atau sebutkan nomornya",
 });

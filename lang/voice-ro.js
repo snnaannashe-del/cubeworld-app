@@ -381,4 +381,5 @@ CW.словарь('ro', {
   "Среди друзей такого имени нет": "Nu există acest nume printre prieteni",
   "Список друзей не приехал": "Lista de prieteni nu s-a încărcat",
   "Отправлять пока нечего": "Încă nu e nimic de trimis",
+  "Точного имени нет. Нажми или скажи номер": "Nu există numele exact. Atinge sau spune numărul",
 });
