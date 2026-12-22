@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-тема-замок="тёмная">
+<html lang="en" data-тема-замок="тёмная" data-не-перечитывать>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
@@ -110,7 +110,7 @@
 <script src="shared/theme.js?v=20261217-1199"></script>
 <script>
 /* Завеса. Ставится до первой отрисовки, снимается в самом низу
-   страницы, когда слова, цены и счётчики на местах.
+   страницы, когда слова на местах.
 
    Две страховки, обе обязательны: если сервер молчит — показываем
    страницу через 0,8 с после загрузки всех файлов (пусть с прочерками,
@@ -233,7 +233,9 @@
   background:#040514;
   position:relative; z-index:20;
 }
-.знак{ display:flex; align-items:center; gap:10px; }
+/* min-height - высота кнопок справа: шапка сразу своего роста и не
+   подрастает на глазах, пока страница доезжает. v=1297 */
+.знак{ display:flex; align-items:center; gap:10px; min-height:34px; }
 /* Размер тот же, что в работающей программе: 36 точек, на узком
    экране 28 — там это записано тем же правилом. */
 #знак-куб{ width:36px; height:36px; display:block; }
@@ -460,11 +462,18 @@
    Место под содержимое при этом занято (opacity, а не display), и
    ничего не прыгает, когда оно появляется. */
 html.наливается .экран{ opacity:0; }
+/* v=1297 · Анни: «главная подтягивается как со второго раза». Завеса
+   больше не ждёт сервера: слова и карточки видны сразу, а цены и
+   счётчики проявляются на своих местах, когда пришли. */
+.цена, .счётчики .число{ transition:opacity .18s ease; }
+.цена.ждёт, .счётчики .число.ждёт{ opacity:0; }
 /* v=926 · код языка больше не прячем: он с первой картинки верный
    (его вписывает строчка прямо в кнопке), и верх стоит неподвижно. */
 .язык{ transition:opacity .18s ease; }
 /* v=1202 · ракета карты миссий слева от языка */
-.шапка-право{ display:flex; align-items:center; gap:4px; }
+/* v=1297 · min-width - ширина ракеты с кодом языка: ракета не отъезжает
+   влево, когда следом доезжает стрелка языка. */
+.шапка-право{ display:flex; align-items:center; gap:4px; min-width:84px; }
 .миссии-кнопка{ display:flex; align-items:center; justify-content:center; width:34px; height:34px;
   border:none; background:none; border-radius:10px; color:#f59e0b; cursor:pointer; }
 .миссии-кнопка:hover{ background:rgba(255,255,255,.07); }
@@ -569,11 +578,11 @@ html.наливается .экран{ opacity:0; }
        это всё» — ракета «Карта миссий» слева от языка. До входа карта
        показывает путь целиком и первый урок — как войти по ключу. -->
   <div class="шапка-право">
-  <button class="миссии-кнопка" id="кн-миссии" type="button" title="Карта миссий" aria-label="Карта миссий"></button>
+  <button class="миссии-кнопка" id="кн-миссии" type="button" title="Карта миссий" aria-label="Карта миссий"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.3 2.4 5 6 5 10l-2.5 2.5h-5L7 13c0-4 1.7-7.6 5-10z"/><path d="M12 10.5a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6"/><path d="M9.5 15.5 7.5 20l3-1.5"/><path d="M14.5 15.5l2 4.5-3-1.5"/></svg></button>
   <div class="язык">
     <button class="язык-кнопка" id="язык-кнопка">
       <span id="язык-код"><script>/* v=926 · код языка сразу верный: прежде стояло RU и через миг менялось */(function(){var к='';try{к=localStorage.getItem('cw_ui_lang')||localStorage.getItem('cw_lang')||'';}catch(е){}document.write(((к||'en').split('-')[0]).toUpperCase().replace(/[^A-Z]/g,'').slice(0,3)||'EN');var с=document.currentScript;if(с)с.parentNode.removeChild(с);})();</script></span>
-      <span class="уголок зн" data-знак="стрелка" data-размер="12"></span>
+      <span class="уголок зн" data-знак="стрелка" data-размер="12"><svg class="зеркалить" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span>
     </button>
     <div class="язык-список" id="язык-список"></div>
   </div>
@@ -639,7 +648,7 @@ html.наливается .экран{ opacity:0; }
              класс «бесплатный» остался прежним — он красит карточку
              зелёным и в глаза никому не попадает. -->
         <div class="бирка" data-сл="t1b">VIP</div>
-        <div class="цена"><b id="цена-free">-</b><span id="срок-free"></span></div>
+        <div class="цена ждёт"><b id="цена-free">-</b><span id="срок-free"></span></div>
         <p data-сл="t1d">3 cubes · Feed · Games · Chats · Groups</p>
         <div class="низ">
           <span class="взять" data-сл="gk">Get free key →</span>
@@ -650,7 +659,7 @@ html.наливается .экран{ opacity:0; }
       <div class="тариф силвер" data-тариф="silver">
         <div class="значок" data-знак="алмаз" data-размер="22"></div>
         <div class="бирка" data-сл="t2b">SILVER</div>
-        <div class="цена"><b id="цена-silver">-</b><span id="срок-silver"></span></div>
+        <div class="цена ждёт"><b id="цена-silver">-</b><span id="срок-silver"></span></div>
         <p data-сл="t2d">11 cubes · Signals · Market · Live · Monetization</p>
         <div class="низ">
           <span class="взять" data-сл="tget">Get key →</span>
@@ -661,7 +670,7 @@ html.наливается .экран{ opacity:0; }
       <div class="тариф голд" data-тариф="gold">
         <div class="значок" data-знак="медаль" data-размер="22"></div>
         <div class="бирка" data-сл="t3b">GOLD</div>
-        <div class="цена"><b id="цена-gold">-</b><span id="срок-gold"></span></div>
+        <div class="цена ждёт"><b id="цена-gold">-</b><span id="срок-gold"></span></div>
         <p data-сл="t3d">33 cubes · Full access to everything</p>
         <div class="низ">
           <span class="взять" data-сл="tget">Get key →</span>
@@ -677,8 +686,8 @@ html.наливается .экран{ opacity:0; }
            Вернуть: раскомментировать строку ниже и строку в показатьСчёт.
       <div><div class="число" id="ч-онлайн">-</div><div class="подпись" data-сл="so"></div></div>
       -->
-      <div><div class="число" id="ч-людей">-</div><div class="подпись" data-сл="sm">users</div></div>
-      <div><div class="число" id="ч-кубов">-</div><div class="подпись" data-сл="sc">active cubes</div></div>
+      <div><div class="число ждёт" id="ч-людей">-</div><div class="подпись" data-сл="sm">users</div></div>
+      <div><div class="число ждёт" id="ч-кубов">-</div><div class="подпись" data-сл="sc">active cubes</div></div>
     </div>
     </div>
 
@@ -768,15 +777,17 @@ function применитьЯзык() {
 var ТАРИФЫ = null;
 
 /* ── КОГДА СНИМАТЬ ЗАВЕСУ ──
-   Страница готова, когда расставлены слова, пришли цены и пришли
-   счётчики. «Пришли» значит «ответ получен» — отказ сервера тоже
-   ответ: ждать дальше нечего, и держать человека перед пустотой
-   незачем. Завесу ставит короткий скрипт в голове страницы. */
-var ГОТОВО = { слова: false, цены: false, счёт: false };
+   Страница готова, когда расставлены слова (v=1297: сервера больше не
+   ждём). Цены и счётчики до ответа невидимы, но место держат. Отказ
+   сервера тоже ответ: тогда на их месте честный прочерк. Завесу
+   ставит короткий скрипт в голове страницы. */
 function готов(что) {
-  ГОТОВО[что] = true;
-  if (ГОТОВО.слова && ГОТОВО.цены && ГОТОВО.счёт)
+  if (что === 'слова') {
     document.documentElement.classList.remove('наливается');
+    return;
+  }
+  var где = что === 'цены' ? '.цена' : '.счётчики .число';
+  [].forEach.call(document.querySelectorAll(где), function (э) { э.classList.remove('ждёт'); });
 }
 
 function показатьЦены() {

@@ -31,23 +31,40 @@
   CW.небо = function (х) {
     if (!х || !х.getContext) return;
     var к = х.getContext('2d');
+    var былоШ = 0, былоВ = 0, былоП = 0;
+
+    /* v=1297 · Звёзды всегда на одних и тех же местах. Раньше место
+       каждой бралось наугад, и небо перескакивало при обновлении
+       страницы и на айфоне, когда прятались панели Safari. */
+    function случай(зерно) {
+      return function () {
+        зерно = (зерно * 16807) % 2147483647;
+        return (зерно - 1) / 2147483646;
+      };
+    }
 
     function нарисовать() {
       var п = окно.devicePixelRatio || 1;
       var родитель = х.parentElement || document.body;
       var ш = родитель.clientWidth || окно.innerWidth;
       var в = родитель.clientHeight || окно.innerHeight;
+      if (ш === былоШ && в === былоВ && п === былоП) return;
+      былоШ = ш; былоВ = в; былоП = п;
       х.width = ш * п; х.height = в * п;
       х.style.width = ш + 'px'; х.style.height = в + 'px';
       к.setTransform(п, 0, 0, п, 0, 0);
       к.clearRect(0, 0, ш, в);
 
-      var сколько = Math.round(ш * в / 6200);
+      /* Сеем на высоту всего экрана, лишнее уходит за край холста:
+         тогда смена высоты окна не двигает ни одной звезды. */
+      var р = случай(20261);
+      var поле = Math.max(в, (окно.screen && окно.screen.height) || 0);
+      var сколько = Math.round(ш * поле / 6200);
       for (var i = 0; i < сколько; i++) {
-        к.globalAlpha = 0.1 + Math.random() * 0.55;
-        к.fillStyle = Math.random() > 0.92 ? '#8ab4ff' : '#dfe7f7';
+        к.globalAlpha = 0.1 + р() * 0.55;
+        к.fillStyle = р() > 0.92 ? '#8ab4ff' : '#dfe7f7';
         к.beginPath();
-        к.arc(Math.random() * ш, Math.random() * в, Math.random() * 1.3 + 0.2, 0, 6.283);
+        к.arc(р() * ш, р() * поле, р() * 1.3 + 0.2, 0, 6.283);
         к.fill();
       }
       к.globalAlpha = 1;
