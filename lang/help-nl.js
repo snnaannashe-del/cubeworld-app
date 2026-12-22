@@ -286,8 +286,8 @@ CW.словарь('nl', {
     'Op de pagina Spraakopdrachten staat een schakelaar tussen hardop antwoorden en stil antwoorden. De stem luistert hoe dan ook; alleen het antwoord verschilt.',
   'Куда уходит мой голос?':
     'Waar gaat mijn stem heen?',
-  'Распознаёт сам браузер. Chrome и браузеры на его основе отправляют звук на серверы Google, так устроено их распознавание, и площадка на это не влияет. Не подходит, не включай микрофон, всё то же есть кнопками.':
-    'De herkenning doet de browser zelf. Chrome en de browsers die erop gebouwd zijn sturen het geluid naar de servers van Google; zo is hun herkenning gemaakt en het platform beslist daar niets over. Bevalt dat niet, zet de microfoon dan niet aan: alles zit ook op knoppen.',
+  'Голосовые команды обычно распознаёт сам браузер. Chrome и браузеры на его основе отправляют звук на серверы Google, так устроено их распознавание, и площадка на это не влияет. Если браузер не умеет распознавать речь или его распознавание отказало (так бывает на iPhone), звук короткими кусками идёт через наш сервер в OpenAI, и там его превращают в текст. Сам звук мы у себя не храним. Не подходит, не включай микрофон, всё то же есть кнопками.':
+    'Spraakopdrachten worden meestal door de browser zelf herkend. Chrome en de browsers die erop gebouwd zijn sturen het geluid naar de servers van Google; zo is hun herkenning gemaakt en het platform beslist daar niets over. Als de browser geen spraak kan herkennen of zijn herkenning het laat afweten (op de iPhone komt dat voor), gaat het geluid in korte stukjes via onze server naar OpenAI en wordt daar omgezet in tekst. Het geluid zelf bewaren we niet. Bevalt dat niet, zet de microfoon dan niet aan: alles zit ook op knoppen.',
   'Как поменять тему?':
     'Hoe verander ik het thema?',
   'Оформление → Тема: тёмная, светлая или «Камера», когда фоном идёт картинка с твоей камеры.':

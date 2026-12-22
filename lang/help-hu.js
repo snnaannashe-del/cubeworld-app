@@ -286,8 +286,8 @@ CW.словарь('hu', {
     'A Hangparancsok oldalán van egy kapcsoló a hangos és a néma válasz között. A hang mindkét esetben hallgat; csak a válasz más.',
   'Куда уходит мой голос?':
     'Hová megy a hangom?',
-  'Распознаёт сам браузер. Chrome и браузеры на его основе отправляют звук на серверы Google, так устроено их распознавание, и площадка на это не влияет. Не подходит, не включай микрофон, всё то же есть кнопками.':
-    'A felismerést maga a böngésző végzi. A Chrome és a rá épülő böngészők a hangot a Google kiszolgálóira küldik; így készült a felismerésük, és ebben a platform nem dönt semmit. Ha ez nem felel meg, ne kapcsold be a mikrofont: minden gombokkal is megvan.',
+  'Голосовые команды обычно распознаёт сам браузер. Chrome и браузеры на его основе отправляют звук на серверы Google, так устроено их распознавание, и площадка на это не влияет. Если браузер не умеет распознавать речь или его распознавание отказало (так бывает на iPhone), звук короткими кусками идёт через наш сервер в OpenAI, и там его превращают в текст. Сам звук мы у себя не храним. Не подходит, не включай микрофон, всё то же есть кнопками.':
+    'A hangparancsokat általában maga a böngésző ismeri fel. A Chrome és a rá épülő böngészők a hangot a Google kiszolgálóira küldik; így készült a felismerésük, és ebben a platform nem dönt semmit. Ha a böngésző nem tud beszédet felismerni, vagy a felismerése nem működik (iPhone-on előfordul), a hang rövid darabokban a kiszolgálónkon át az OpenAI-hoz kerül, ahol szöveggé alakítják. Magát a hangot nem tároljuk. Ha ez nem felel meg, ne kapcsold be a mikrofont: minden gombokkal is megvan.',
   'Как поменять тему?':
     'Hogyan váltok témát?',
   'Оформление → Тема: тёмная, светлая или «Камера», когда фоном идёт картинка с твоей камеры.':

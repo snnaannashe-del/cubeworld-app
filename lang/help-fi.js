@@ -286,8 +286,8 @@ CW.словарь('fi', {
     'Sivulla Äänikomennot on vaihtokytkin ääneen vastaamisen ja hiljaisen vastauksen välillä. Ääni kuuntelee kummassakin tapauksessa; vain vastaus on eri.',
   'Куда уходит мой голос?':
     'Minne ääneni menee?',
-  'Распознаёт сам браузер. Chrome и браузеры на его основе отправляют звук на серверы Google, так устроено их распознавание, и площадка на это не влияет. Не подходит, не включай микрофон, всё то же есть кнопками.':
-    'Tunnistuksen tekee selain itse. Chrome ja siihen perustuvat selaimet lähettävät äänen Googlen palvelimille; niin heidän tunnistuksensa on rakennettu, eikä alusta päätä siitä mitään. Jos se ei sovi sinulle, älä laita mikrofonia päälle: kaikki on olemassa napeillakin.',
+  'Голосовые команды обычно распознаёт сам браузер. Chrome и браузеры на его основе отправляют звук на серверы Google, так устроено их распознавание, и площадка на это не влияет. Если браузер не умеет распознавать речь или его распознавание отказало (так бывает на iPhone), звук короткими кусками идёт через наш сервер в OpenAI, и там его превращают в текст. Сам звук мы у себя не храним. Не подходит, не включай микрофон, всё то же есть кнопками.':
+    'Äänikomennot tunnistaa yleensä selain itse. Chrome ja siihen perustuvat selaimet lähettävät äänen Googlen palvelimille; niin heidän tunnistuksensa on rakennettu, eikä alusta päätä siitä mitään. Jos selain ei osaa tunnistaa puhetta tai sen tunnistus pettää (näin käy iPhonessa), ääni kulkee lyhyinä pätkinä palvelimemme kautta OpenAI:lle, jossa se muutetaan tekstiksi. Itse ääntä emme säilytä. Jos se ei sovi sinulle, älä laita mikrofonia päälle: kaikki on olemassa napeillakin.',
   'Как поменять тему?':
     'Miten vaihdan teeman?',
   'Оформление → Тема: тёмная, светлая или «Камера», когда фоном идёт картинка с твоей камеры.':

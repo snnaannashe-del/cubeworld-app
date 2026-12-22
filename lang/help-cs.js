@@ -286,8 +286,8 @@ CW.словарь('cs', {
     'Na stránce Hlasové příkazy je přepínač mezi odpovídáním nahlas a potichu. Hlas poslouchá tak i tak; liší se jen odpověď.',
   'Куда уходит мой голос?':
     'Kam jde můj hlas?',
-  'Распознаёт сам браузер. Chrome и браузеры на его основе отправляют звук на серверы Google, так устроено их распознавание, и площадка на это не влияет. Не подходит, не включай микрофон, всё то же есть кнопками.':
-    'Rozpoznávání dělá sám prohlížeč. Chrome a prohlížeče na něm postavené posílají zvuk na servery Googlu; tak je jejich rozpoznávání udělané a platforma o tom nerozhoduje. Pokud ti to nevyhovuje, mikrofon nezapínej: všechno je i na tlačítkách.',
+  'Голосовые команды обычно распознаёт сам браузер. Chrome и браузеры на его основе отправляют звук на серверы Google, так устроено их распознавание, и площадка на это не влияет. Если браузер не умеет распознавать речь или его распознавание отказало (так бывает на iPhone), звук короткими кусками идёт через наш сервер в OpenAI, и там его превращают в текст. Сам звук мы у себя не храним. Не подходит, не включай микрофон, всё то же есть кнопками.':
+    'Hlasové příkazy obvykle rozpoznává sám prohlížeč. Chrome a prohlížeče na něm postavené posílají zvuk na servery Googlu; tak je jejich rozpoznávání udělané a platforma o tom nerozhoduje. Když prohlížeč řeč rozpoznávat neumí nebo jeho rozpoznávání selže (na iPhonu se to stává), jde zvuk po krátkých částech přes náš server do OpenAI a tam se převede na text. Samotný zvuk u sebe neukládáme. Pokud ti to nevyhovuje, mikrofon nezapínej: všechno je i na tlačítkách.',
   'Как поменять тему?':
     'Jak změnit motiv?',
   'Оформление → Тема: тёмная, светлая или «Камера», когда фоном идёт картинка с твоей камеры.':

@@ -286,8 +286,8 @@ CW.словарь('tr', {
     'Sesli komutlar sayfasında, yüksek sesle yanıtlamakla sessiz yanıtlamak arasında bir düğme var. Ses her türlü dinler; yalnızca yanıt değişir.',
   'Куда уходит мой голос?':
     'Sesim nereye gidiyor?',
-  'Распознаёт сам браузер. Chrome и браузеры на его основе отправляют звук на серверы Google, так устроено их распознавание, и площадка на это не влияет. Не подходит, не включай микрофон, всё то же есть кнопками.':
-    'Tanımayı tarayıcının kendisi yapar. Chrome ve ona dayalı tarayıcılar sesi Google\'ın sunucularına gönderir; onların tanıması böyle kurulmuştur ve platformun burada bir kararı yoktur. Bu sana uymuyorsa mikrofonu açma: her şey düğme olarak da var.',
+  'Голосовые команды обычно распознаёт сам браузер. Chrome и браузеры на его основе отправляют звук на серверы Google, так устроено их распознавание, и площадка на это не влияет. Если браузер не умеет распознавать речь или его распознавание отказало (так бывает на iPhone), звук короткими кусками идёт через наш сервер в OpenAI, и там его превращают в текст. Сам звук мы у себя не храним. Не подходит, не включай микрофон, всё то же есть кнопками.':
+    'Sesli komutları genellikle tarayıcının kendisi tanır. Chrome ve ona dayalı tarayıcılar sesi Google\'ın sunucularına gönderir; onların tanıması böyle kurulmuştur ve platformun burada bir kararı yoktur. Tarayıcı konuşmayı tanıyamıyorsa ya da tanıması çalışmazsa (iPhone\'da olur), ses kısa parçalar halinde sunucumuz üzerinden OpenAI\'ye gider ve orada metne çevrilir. Sesin kendisini saklamayız. Bu sana uymuyorsa mikrofonu açma: her şey düğme olarak da var.',
   'Как поменять тему?':
     'Temayı nasıl değiştiririm?',
   'Оформление → Тема: тёмная, светлая или «Камера», когда фоном идёт картинка с твоей камеры.':
