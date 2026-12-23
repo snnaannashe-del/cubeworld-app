@@ -1247,19 +1247,22 @@ body{ background:var(--вне-рамы); }
 .поиск-строка{ position:relative; margin-bottom:18px; }
 .поиск-строка.спрятан{ display:none; }
 .поиск-строка input{
-  width:100%; padding:12px 15px 12px 42px; font-size:0.9667rem; font-family:inherit;
+  width:100%; padding:8px 14px 8px 38px; font-size:0.9rem; line-height:20px; font-family:inherit;
   background:var(--поле); border:none; color:var(--текст);
-  border-radius:12px; outline:none;
+  border-radius:10px; outline:none;
   transition:background .13s ease, box-shadow .13s ease;
 }
+.поиск-строка.есть-текст input{ padding-right:38px; }
 .поиск-строка input:hover{ background:var(--край); }
+/* v=1316 · Кольцо ВНУТРИ поля (inset). Снаружи его бока срезала колонка:
+   она листается и обрезает всё, что выходит за её края. */
 .поиск-строка input:focus{
   background:var(--поле);
-  box-shadow:0 0 0 2px rgba(var(--синий-ргб), .45);
+  box-shadow:inset 0 0 0 1.5px rgba(var(--синий-ргб), .45);
 }
 .поиск-строка input::placeholder{ color:var(--текст3); }
 .поиск-строка .лупа{
-  position:absolute; left:15px; top:50%; transform:translateY(-50%);
+  position:absolute; left:13px; top:50%; transform:translateY(-50%);
   display:flex; color:var(--текст3); pointer-events:none;
   transition:color .13s ease;
 }
