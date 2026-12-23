@@ -127,6 +127,19 @@
     'function fit(){var c=document.getElementById("screen");if(c){c.width=innerWidth;c.height=innerHeight}}',
     'addEventListener("resize",fit);document.addEventListener("DOMContentLoaded",fit);',
     'window.__cwFit=fit;',
+    /* v=1312 · Игра заводит звук сама, и после звонка или другого
+       приложения он молчал до перезапуска игры. Помним её звуковые узлы
+       и будим касанием и возвратом. Узел, который игра усыпила сама
+       (выключила звук), не трогаем. */
+    'var AK=window.AudioContext||window.webkitAudioContext,AC=[];',
+    'if(AK&&window.Reflect&&Reflect.construct){',
+    '  var NK=function AudioContext(){var c=Reflect.construct(AK,arguments,new.target||NK),s=false;AC.push(c);',
+    '    var u=c.suspend,r=c.resume;c.suspend=function(){s=true;return u.call(c)};c.resume=function(){s=false;return r.call(c)};',
+    '    c.__cwW=function(){if(s||c.state==="running"||c.state==="closed")return;try{var p=r.call(c);if(p&&p.catch)p.catch(function(){})}catch(x){}};return c};',
+    '  NK.prototype=AK.prototype;Object.setPrototypeOf(NK,AK);window.AudioContext=NK;if(window.webkitAudioContext)window.webkitAudioContext=NK;',
+    '  var WK=function(){if(!document.hidden)AC.forEach(function(c){c.__cwW()})};',
+    '  ["pointerup","touchend","click","keydown"].forEach(function(t){addEventListener(t,WK,true)});',
+    '  document.addEventListener("visibilitychange",WK)}',
     /* v=1157 · ПАУЗА (Анна: «кнопка пауза ещё»). Пока стоит пауза,
        кадры (requestAnimationFrame) и таймеры не идут, а копятся; звук
        молчит; касания ловит полупрозрачная заслонка. Снимаем — всё

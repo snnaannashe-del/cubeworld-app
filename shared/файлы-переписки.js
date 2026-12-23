@@ -300,6 +300,10 @@
       ЗВУЧИТ = узел;
       узел.classList.add('играет');
       ЗВУК.onended = function () { узел.classList.remove('играет'); };
+      /* v=1312 · Остановил телефон (звонок, другое приложение) - значок
+         не должен показывать, что запись ещё играет. */
+      ЗВУК.onpause = ЗВУК.onended;
+      ЗВУК.onplay = function () { узел.classList.add('играет'); };
       ЗВУК.play().catch(function () {
         узел.classList.remove('играет');
         окно.open(р.адрес, '_blank', 'noopener');
