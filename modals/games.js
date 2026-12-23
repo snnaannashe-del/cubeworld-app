@@ -303,7 +303,7 @@ CW.модаль('games', function (данные) {
     действия.className = 'арт-действия';
     [['кисть', '#f472b6', Т('Нарисовать'), Т('холст, кисти, слои'),
       function () { перейти('art-canvas'); }],
-     ['картинка', '#38bdf8', Т('Загрузить'), Т('картинка, GIF, анимация'), загрузитьАрт]
+     ['картинка', '#38bdf8', Т('Загрузить'), Т('картинка, GIF, видео до 15 секунд'), загрузитьАрт]
     ].forEach(function (д) {
       var б = document.createElement('button');
       б.type = 'button';
@@ -371,6 +371,13 @@ CW.модаль('games', function (данные) {
     function открыть() { перейти('art', { ид: р.id, работа: р }); }
     к.onclick = открыть;
     к.onkeydown = function (е) { if (е.key === 'Enter' || е.key === ' ') { е.preventDefault(); открыть(); } };
+    if (р.kind === 'video') {
+      var ролик = document.createElement('span');
+      ролик.className = 'арт-ролик';
+      ролик.title = Т('Видео');
+      ролик.innerHTML = CW.значок('камера', 13);
+      к.appendChild(ролик);
+    }
     к.appendChild(меткаЦены(р));
     к.appendChild(рядДенег({ ид: р.id, путь: '/art/' + р.id, имя: р.title, свой: !!р.mine }));
     return к;
@@ -399,12 +406,8 @@ CW.модаль('games', function (данные) {
   }
 
   function загрузитьАрт() {
-    var в = document.createElement('input');
-    в.type = 'file';
-    в.accept = 'image/png,image/jpeg,image/webp,image/gif';
-    в.onchange = function () {
-      var ф = в.files && в.files[0];
-      if (!ф) return;
+    CW.взятьФайл('image/png,image/jpeg,image/webp,image/gif,video/*', function (ф) {
+      if (/^video\//.test(ф.type) || /\.(mp4|mov|m4v|webm)$/i.test(ф.name || '')) { загрузитьВидео(ф); return; }
       if (!/^image\/(png|jpeg|webp|gif)$/.test(ф.type || '')) { CW.сказать(Т('Подходят PNG, JPG, WebP и GIF')); return; }
       if (ф.size > 25 * 1024 * 1024) { CW.сказать(Т('Файл больше 25 МБ')); return; }
       var адрес = URL.createObjectURL(ф);
@@ -419,8 +422,35 @@ CW.модаль('games', function (данные) {
       };
       и.onerror = function () { URL.revokeObjectURL(адрес); CW.сказать(Т('Картинка не открылась')); };
       и.src = адрес;
+    });
+  }
+
+  /* v=1319 · Анна: «там и видео можно до 15 сек». Короткое видео уходит
+     как есть, с обложкой из него же. Длинное открываем на холсте: он
+     возьмёт первые 15 секунд. */
+  function загрузитьВидео(ф) {
+    if (ф.size > 200 * 1024 * 1024) { CW.сказать(Т('Файл больше 200 МБ')); return; }
+    var имя = String(ф.name || '').replace(/\.[^.]+$/, '').slice(0, 60);
+    var адрес = URL.createObjectURL(ф);
+    var в = document.createElement('video');
+    в.preload = 'metadata';
+    в.muted = true;
+    function беда() { URL.revokeObjectURL(адрес); CW.сказать(Т('Видео не открылось'), 4000); }
+    в.onerror = беда;
+    в.onloadedmetadata = function () {
+      var сек = в.duration, ш = в.videoWidth, вс = в.videoHeight;
+      в.onerror = null;
+      в.removeAttribute('src');
+      if (!ш || !вс) { беда(); return; }
+      URL.revokeObjectURL(адрес);
+      if (!(сек <= 15.5)) { перейти('art-canvas', { видео: ф, имя: имя }); return; }
+      CW.нужен('shared/кадр-ролика.js').then(function () { return CW.кадрРолика.снять(ф); }).then(function (кадр) {
+        if (!кадр) { CW.сказать(Т('Видео не открылось'), 4000); return; }
+        перейти('art-publish', { файл: кадр, видео: ф, вид: 'video', w: ш, h: вс, имя: имя });
+      });
     };
-    в.click();
+    в.src = адрес;
+    в.load();
   }
 
   function состояние(г) {

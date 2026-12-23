@@ -11,6 +11,9 @@
    пипетка, палитра, слои и отмена. Рисуют пальцем, мышью и стилусом;
    стилус давит — линия толще, мышь и палец рисуют ровной толщиной.
 
+       CW.открыть('art-canvas', {видео: адрес или файл, имя: 'Кот'});
+                                                          видео на холсте (v=1319)
+
    ── СЛОИ ──────────────────────────────────────────────────────────
    Каждый слой — свой <canvas> полного размера, стопкой друг на друге.
    Нижний — «Фон», белый: рисунок потом смотрят на тёмном экране, и
@@ -20,6 +23,13 @@
    Пока ведёшь линию, она рисуется на отдельном холсте «штрих» прямо
    над выбранным слоем, а на слой ложится, когда палец поднят. Так
    полупрозрачная кисть не темнеет там, где линия сама себя пересекла.
+
+   ── ВИДЕО (v=1319) ────────────────────────────────────────────────
+   Анна: «там и видео можно до 15 сек». Видео — тоже слой: его холст
+   сам обновляется кадрами ролика, рисуют на слоях над ним и под ним.
+   На холсте одно видео, от длинного берём первые 15 секунд. Готовая
+   работа тогда не картинка, а ролик: слои пишутся вместе со звуком
+   (MediaRecorder), столько же времени, сколько идёт видео.
 
    ── ОТМЕНА ────────────────────────────────────────────────────────
    Перед каждым мазком снимаем слой целиком, а после мазка оставляем от
@@ -47,10 +57,10 @@ CW.модаль('art-canvas', function (данные) {
   var ПАЛИТРА = ['#000000', '#ffffff', '#6b7280', '#ef4444', '#f97316', '#fbbf24',
                  '#facc15', '#84cc16', '#22c55e', '#14b8a6', '#06b6d4', '#3b82f6',
                  '#6366f1', '#a855f7', '#ec4899', '#f43f5e', '#92400e', '#fcd5b5'];
-  var ОТМЕН = 40, СЛОЁВ = 12;
+  var ОТМЕН = 40, СЛОЁВ = 12, ВИДЕО_СЕК = 15;
 
   var W = 0, H = 0;
-  var слои = [];          /* [{холст, имя, видим, прозрачность}] снизу вверх */
+  var слои = [];          /* [{холст, имя, видим, прозрачность, видео}] снизу вверх */
   var выбран = 0;
   var инструмент = 'кисть';
   var размер = 12, непрозрачность = 1, цвет = '#000000';
@@ -60,6 +70,9 @@ CW.модаль('art-canvas', function (данные) {
   var ид = данные.черновик || null;
   var родитель = данные.родитель || null;
   var имяРаботы = данные.имя || '';
+  var ролики = [];        /* [{узел, файл, адрес}] — все открытые видео */
+  var кадрИд = 0, закрыто = false;
+  var бросаемСборку = null;   /* пока пишется ролик: как его прервать */
 
   var М = CW.стойка({
     имя: 'арт-холст',
@@ -75,6 +88,13 @@ CW.модаль('art-canvas', function (данные) {
     ],
     при_закрытии: function () {
       if (изменено && W) сохранить(false);
+      закрыто = true;
+      if (бросаемСборку) бросаемСборку();
+      окно.cancelAnimationFrame(кадрИд);
+      ролики.forEach(function (в) {
+        try { в.узел.pause(); в.узел.removeAttribute('src'); в.узел.load(); в.узел.remove(); } catch (е) {}
+        URL.revokeObjectURL(в.адрес);
+      });
       документ.removeEventListener('keydown', клавиши);
     }
   });
@@ -109,6 +129,23 @@ CW.модаль('art-canvas', function (данные) {
       }).catch(function () { выбратьФормат(); });
       return;
     }
+    if (данные.видео) {
+      (typeof данные.видео === 'string' ? взятьСвоё(данные.видео) : Promise.resolve(данные.видео))
+        .then(открытьВидео).then(function (в) {
+        var к = Math.min(1, 1920 / Math.max(в.узел.videoWidth, в.узел.videoHeight));
+        создать(Math.max(2, Math.round(в.узел.videoWidth * к)), Math.max(2, Math.round(в.узел.videoHeight * к)));
+        выбран = 0;
+        слойВидео(в, Т('Основа'));
+        выбран = слои.length - 1;
+        изменено = true;
+        перерисоватьСлои();
+        сказатьДлинное(в);
+      }).catch(function () {
+        CW.сказать(Т('Видео не открылось'), 4000);
+        выбратьФормат();
+      });
+      return;
+    }
     if (данные.основа) {
       свояКопия(данные.основа).then(function (и) {
         var к = Math.min(1, 1920 / Math.max(и.naturalWidth, и.naturalHeight));
@@ -128,7 +165,9 @@ CW.модаль('art-canvas', function (данные) {
 
   /* Картинку с сервера берём байтами, а не <img src>: иначе холст
      считает её чужой и не отдаст готовую работу (toBlob падает). */
-  function свояКопия(адрес) {
+  function свояКопия(адрес) { return взятьСвоё(адрес).then(картинкаИз); }
+
+  function взятьСвоё(адрес) {
     var полный = CW.файл(адрес);
     function взять(а) {
       return fetch(а, { mode: 'cors', credentials: 'omit' })
@@ -140,7 +179,7 @@ CW.модаль('art-canvas', function (данные) {
       var запас = CW.свойПуть ? CW.свойПуть(полный) : '';
       if (!запас) throw е;
       return взять(запас);
-    }).then(картинкаИз);
+    });
   }
 
   function картинкаИз(капля) {
@@ -212,7 +251,11 @@ CW.модаль('art-canvas', function (данные) {
       return картинкаИз(с.капля).then(function (и) {
         var х = новыйХолст();
         х.getContext('2d').drawImage(и, 0, 0);
-        return { холст: х, имя: с.имя, видим: с.видим !== false, прозрачность: с.прозрачность == null ? 1 : с.прозрачность };
+        var слой = { холст: х, имя: с.имя, видим: с.видим !== false, прозрачность: с.прозрачность == null ? 1 : с.прозрачность };
+        if (!с.видео) return слой;
+        /* Видео не открылось — остаётся его последний кадр картинкой. */
+        return открытьВидео(с.видео).then(function (в) { слой.видео = в; return слой; },
+                                          function () { return слой; });
       });
     })).then(function (готовые) {
       if (!готовые.length) { создать(W || 1080, H || 1350); return; }
@@ -285,7 +328,7 @@ CW.модаль('art-canvas', function (данные) {
     верн.disabled = !вперёд.length;
     верх.appendChild(верн);
     верх.appendChild(э('span', 'арт-раздел'));
-    верх.appendChild(кнопка('картинка', Т('Картинка в новый слой'), картинкаВСлой));
+    верх.appendChild(кнопка('картинка', Т('Картинка или видео в новый слой'), файлВСлой));
     верх.appendChild(кнопка('слои', Т('Слои'), function () {
       слоиОкно.classList.toggle('открыто');
       рисоватьСлоиОкно();
@@ -355,12 +398,13 @@ CW.модаль('art-canvas', function (данные) {
       if (и === выбран) лист.appendChild(штрих);
     });
     лист.appendChild(ловец);
+    вестиВидео();
     if (слоиОкно.classList.contains('открыто')) рисоватьСлоиОкно();
   }
 
   function снимокСписка() {
     return { тип: 'слои', слои: слои.map(function (с) {
-      return { холст: с.холст, имя: с.имя, видим: с.видим, прозрачность: с.прозрачность };
+      return { холст: с.холст, имя: с.имя, видим: с.видим, прозрачность: с.прозрачность, видео: с.видео };
     }), выбран: выбран };
   }
 
@@ -460,7 +504,7 @@ CW.модаль('art-canvas', function (данные) {
     if (!з) return;
     if (з.тип === 'слои') {
       куда.push(снимокСписка());
-      слои = з.слои.map(function (с) { return { холст: с.холст, имя: с.имя, видим: с.видим, прозрачность: с.прозрачность }; });
+      слои = з.слои.map(function (с) { return { холст: с.холст, имя: с.имя, видим: с.видим, прозрачность: с.прозрачность, видео: с.видео }; });
       выбран = Math.min(з.выбран, слои.length - 1);
     } else {
       var к = з.холст.getContext('2d');
@@ -515,6 +559,7 @@ CW.модаль('art-canvas', function (данные) {
     var с = слои[выбран];
     if (!с) return;
     if (!с.видим) { CW.сказать(Т('Слой спрятан: включи глаз в слоях')); return; }
+    if (с.видео && инструмент !== 'пипетка') { CW.сказать(Т('На самом видео рисовать нельзя: выбери слой над ним')); return; }
     е.preventDefault();
     try { ловец.setPointerCapture(е.pointerId); } catch (ж) {}
     var т = точка(е);
@@ -683,25 +728,117 @@ CW.модаль('art-canvas', function (данные) {
     запомнитьПиксели(с.холст, до, рамка);
   }
 
-  function картинкаВСлой() {
+  function файлВСлой() {
     if (!W) return;
-    var в = документ.createElement('input');
-    в.type = 'file';
-    в.accept = 'image/*';
-    в.onchange = function () {
-      var ф = в.files && в.files[0];
-      if (!ф) return;
-      картинкаИз(ф).then(function (и) {
-        var с = добавитьСлой();
-        if (!с) return;
-        с.имя = Т('Картинка');
-        var к = Math.min(W / и.naturalWidth, H / и.naturalHeight, 1);
-        var ш = и.naturalWidth * к, вс = и.naturalHeight * к;
-        с.холст.getContext('2d').drawImage(и, (W - ш) / 2, (H - вс) / 2, ш, вс);
-        перерисоватьСлои();
-      }).catch(function () { CW.сказать(Т('Картинка не открылась')); });
-    };
-    в.click();
+    CW.взятьФайл('image/*,video/*', function (ф) {
+      if (/^video\//.test(ф.type) || /\.(mp4|mov|m4v|webm)$/i.test(ф.name || '')) видеоВСлой(ф);
+      else картинкаВСлой(ф);
+    });
+  }
+
+  function картинкаВСлой(ф) {
+    картинкаИз(ф).then(function (и) {
+      if (закрыто) return;
+      var с = добавитьСлой();
+      if (!с) return;
+      с.имя = Т('Картинка');
+      var к = Math.min(W / и.naturalWidth, H / и.naturalHeight, 1);
+      var ш = и.naturalWidth * к, вс = и.naturalHeight * к;
+      с.холст.getContext('2d').drawImage(и, (W - ш) / 2, (H - вс) / 2, ш, вс);
+      перерисоватьСлои();
+    }).catch(function () { CW.сказать(Т('Картинка не открылась')); });
+  }
+
+  /* ── ВИДЕО ───────────────────────────────────────────────────────── */
+  function слойСВидео() {
+    return слои.filter(function (с) { return с.видео; })[0] || null;
+  }
+
+  function видеоВСлой(ф) {
+    if (слойСВидео()) { CW.сказать(Т('На холсте может быть только одно видео')); return; }
+    if (слои.length >= СЛОЁВ) { CW.сказать(Т.с('Слоёв не больше {н}', { н: СЛОЁВ })); return; }
+    открытьВидео(ф).then(function (в) {
+      if (закрыто || слойСВидео()) return;
+      запомнитьСписок();
+      слойВидео(в, Т('Видео'));
+      /* Сразу даём чистый слой над видео: на нём и рисуют. */
+      if (выбран === слои.length - 1 && слои.length < СЛОЁВ) добавитьСлой(true);
+      else if (выбран < слои.length - 1) выбран++;
+      перерисоватьСлои();
+      рисоватьПанель();
+      сказатьДлинное(в);
+    }).catch(function () { CW.сказать(Т('Видео не открылось'), 4000); });
+  }
+
+  function сказатьДлинное(в) {
+    if (в.узел.duration > ВИДЕО_СЕК + 0.5) {
+      CW.сказать(Т.с('Видео длинное: в работу войдут первые {н} секунд', { н: ВИДЕО_СЕК }), 5000);
+    }
+  }
+
+  function слойВидео(в, имя) {
+    var с = { холст: новыйХолст(), имя: имя, видим: true, прозрачность: 1, видео: в };
+    слои.splice(выбран + 1, 0, с);
+    выбран = выбран + 1;
+    кадрВидео(с);
+    return с;
+  }
+
+  /* Проигрыватель стоит в странице, хоть его и не видно: у айфона ролик
+     вне страницы кадров не отдаёт. */
+  function открытьВидео(файл) {
+    return new Promise(function (дать, беда) {
+      var узел = документ.createElement('video');
+      var в = { узел: узел, файл: файл, адрес: URL.createObjectURL(файл) };
+      ролики.push(в);
+      узел.muted = true; узел.setAttribute('muted', '');
+      узел.playsInline = true; узел.setAttribute('playsinline', '');
+      узел.loop = true;
+      узел.preload = 'auto';
+      узел.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:-1';
+      документ.body.appendChild(узел);
+      var срок = setTimeout(нет, 20000);
+      function нет() { clearTimeout(срок); беда(new Error('video')); }
+      узел.onerror = нет;
+      узел.onloadeddata = function () {
+        clearTimeout(срок);
+        if (узел.videoWidth && узел.videoHeight) дать(в); else нет();
+      };
+      узел.src = в.адрес;
+      играть(узел);
+    });
+  }
+
+  function играть(узел) {
+    var п = узел.play();
+    if (п && п.catch) п.catch(function () {});
+  }
+
+  function кадрВидео(с) {
+    var у = с.видео.узел;
+    if (у.readyState < 2) return;
+    var к = Math.min(W / у.videoWidth, H / у.videoHeight);
+    var ш = у.videoWidth * к, вс = у.videoHeight * к;
+    var х = с.холст.getContext('2d');
+    х.clearRect(0, 0, W, H);
+    х.drawImage(у, (W - ш) / 2, (H - вс) / 2, ш, вс);
+  }
+
+  /* Играет только видео, которое сейчас стоит на холсте и не спрятано. */
+  function вестиВидео() {
+    окно.cancelAnimationFrame(кадрИд);
+    if (закрыто || бросаемСборку) return;
+    var с = слойСВидео();
+    var идёт = с && с.видим ? с.видео : null;
+    ролики.forEach(function (в) {
+      if (в === идёт) { if (в.узел.paused) играть(в.узел); } else в.узел.pause();
+    });
+    if (!идёт) return;
+    (function шагВидео() {
+      if (идёт.узел.currentTime >= ВИДЕО_СЕК) идёт.узел.currentTime = 0;
+      кадрВидео(с);
+      кадрИд = окно.requestAnimationFrame(шагВидео);
+    })();
   }
 
   function клавиши(е) {
@@ -720,11 +857,11 @@ CW.модаль('art-canvas', function (данные) {
   }
 
   /* ── ГОТОВАЯ РАБОТА ──────────────────────────────────────────────── */
-  function плоская(ш, в) {
+  function плоская(ш, в, какие) {
     var х = документ.createElement('canvas');
     х.width = ш || W; х.height = в || H;
     var к = х.getContext('2d');
-    слои.forEach(function (с) {
+    (какие || слои).forEach(function (с) {
       if (!с.видим) return;
       к.globalAlpha = с.прозрачность;
       к.drawImage(с.холст, 0, 0, х.width, х.height);
@@ -746,7 +883,8 @@ CW.модаль('art-canvas', function (данные) {
       return CW.арт.черновики.сохранить({
         ид: ид, имя: имяРаботы, w: W, h: H, превью: превью, выбран: выбран, родитель: родитель,
         слои: слои.map(function (с, и) {
-          return { капля: капли[и], имя: с.имя, видим: с.видим, прозрачность: с.прозрачность };
+          return { капля: капли[и], имя: с.имя, видим: с.видим, прозрачность: с.прозрачность,
+                   видео: с.видео ? с.видео.файл : null };
         })
       });
     }).then(function (новый) {
@@ -759,20 +897,181 @@ CW.модаль('art-canvas', function (данные) {
     });
   }
 
-  function опубликовать() {
-    if (!W) return;
-    var черновик = ид;
-    вКаплю(плоская()).then(function (капля) {
-      CW.открыть('art-publish', {
-        файл: капля, вид: 'drawing', w: W, h: H, родитель: родитель, имя: имяРаботы,
-        готово: function () {
-          изменено = false;
-          if (черновик) CW.арт.черновики.убрать(черновик).catch(function () {});
-          ид = null;
-          М.закрыть();
-        }
+  /* ── РАБОТА С ВИДЕО ──────────────────────────────────────────────── */
+  function видЗаписи() {
+    var МР = окно.MediaRecorder;
+    if (!МР || !МР.isTypeSupported) return '';
+    /* mp4 первым: его играют все. */
+    return ['video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4;codecs=avc1', 'video/mp4',
+            'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm']
+      .filter(function (в) { return МР.isTypeSupported(в); })[0] || '';
+  }
+
+  /* Звук берём из файла целиком, а не с проигрывателя: айфон не даёт
+     играть вслух без нажатия. Узел заводим прямо в нажатии. Нет звука
+     в ролике — работа выйдет без звука. */
+  function звукВидео(файл) {
+    var АК = окно.AudioContext || окно.webkitAudioContext;
+    var узел = null;
+    try { узел = new АК(); узел.resume(); } catch (е) { return Promise.resolve(null); }
+    return файл.arrayBuffer().then(function (байты) {
+      return new Promise(function (дать) {
+        var п = узел.decodeAudioData(байты, дать, function () { дать(null); });
+        if (п && п.catch) п.catch(function () { дать(null); });
       });
+    }).catch(function () { return null; }).then(function (дорожка) {
+      if (дорожка && узел.state === 'running') return { узел: узел, дорожка: дорожка };
+      узел.close();
+      return null;
+    });
+  }
+
+  /* Слои под видео и над ним за время записи не меняются: сводим их в
+     два холста и на каждый кадр кладём три картинки, а не двенадцать. */
+  function собратьВидео(с, наХоде) {
+    var вид = видЗаписи();
+    if (!вид || !HTMLCanvasElement.prototype.captureStream) {
+      return Promise.reject(new Error(Т('Этот браузер не умеет записывать видео')));
+    }
+    var у = с.видео.узел, место = слои.indexOf(с);
+    var к = Math.min(1, 1920 / Math.max(W, H));
+    var ш = Math.max(2, Math.round(W * к / 2) * 2), в = Math.max(2, Math.round(H * к / 2) * 2);
+    var низ = плоская(ш, в, слои.slice(0, место)), верхние = плоская(ш, в, слои.slice(место + 1));
+    var холст = документ.createElement('canvas');
+    холст.width = ш; холст.height = в;
+    var х = холст.getContext('2d');
+    var всего = Math.min(ВИДЕО_СЕК, isFinite(у.duration) && у.duration > 0 ? у.duration : ВИДЕО_СЕК);
+    var звук = null, голос = null, писарь = null, срок = 0, ид = 0, обложка = null, конец = false;
+
+    function кадр() {
+      кадрВидео(с);
+      х.globalAlpha = 1;
+      х.fillStyle = '#ffffff';
+      х.fillRect(0, 0, ш, в);
+      х.drawImage(низ, 0, 0);
+      х.globalAlpha = с.прозрачность;
+      х.drawImage(с.холст, 0, 0, ш, в);
+      х.globalAlpha = 1;
+      х.drawImage(верхние, 0, 0);
+    }
+
+    function спрятали() { if (документ.hidden && бросаемСборку) бросаемСборку(); }
+
+    return new Promise(function (дать, беда) {
+      function сорвалось() { беда(new Error(Т('Видео не собралось. Не сворачивай CubeWorld и попробуй ещё раз.'))); }
+      бросаемСборку = сорвалось;
+      окно.cancelAnimationFrame(кадрИд);
+      документ.addEventListener('visibilitychange', спрятали);
+      срок = setTimeout(сорвалось, всего * 2000 + 20000);
+      звукВидео(с.видео.файл).then(function (з) {
+        звук = з;
+        if (конец) return;
+        у.pause();
+        у.loop = false;
+        return new Promise(function (готово) {
+          if (у.currentTime === 0) { готово(); return; }
+          у.onseeked = function () { у.onseeked = null; готово(); };
+          у.currentTime = 0;
+        });
+      }).then(function () {
+        if (конец) return;
+        кадр();
+        var поток = холст.captureStream(30);
+        if (звук) {
+          var куда = звук.узел.createMediaStreamDestination();
+          голос = звук.узел.createBufferSource();
+          голос.buffer = звук.дорожка;
+          голос.connect(куда);
+          куда.stream.getAudioTracks().forEach(function (д) { поток.addTrack(д); });
+        }
+        var куски = [];
+        писарь = new окно.MediaRecorder(поток, { mimeType: вид, videoBitsPerSecond: 6000000, audioBitsPerSecond: 128000 });
+        писарь.ondataavailable = function (е) { if (е.data && е.data.size) куски.push(е.data); };
+        писарь.onerror = сорвалось;
+        писарь.onstop = function () {
+          if (конец) return;
+          var тип = вид.split(';')[0];
+          var капля = new Blob(куски, { type: тип });
+          if (!капля.size || !обложка) { сорвалось(); return; }
+          /* Без длины в шапке webm не перематывается. */
+          (тип === 'video/webm'
+            ? CW.нужен('shared/видеостол.js').then(function () { return CW.видеостол.починитьДлину(капля, всего); })
+            : Promise.resolve(капля)
+          ).then(function (готовый) {
+            return обложка.then(function (о) {
+              дать({ ролик: new File([готовый], 'art.' + тип.slice(6), { type: тип }), обложка: о, w: ш, h: в });
+            });
+          }).catch(сорвалось);
+        };
+        return у.play().then(function () {
+          if (конец) return;
+          писарь.start(1000);
+          if (голос) голос.start(0, у.currentTime, всего);
+          (function шагЗаписи() {
+            if (конец) return;
+            кадр();
+            var т = у.currentTime;
+            /* Обложка — не самый первый кадр: он часто чёрный. */
+            if (!обложка && (т >= Math.min(0.5, всего / 2) || у.ended)) обложка = вКаплю(холст, 'image/jpeg', 0.92);
+            наХоде(Math.min(1, т / всего));
+            if (у.ended || т >= всего) {
+              у.pause();
+              setTimeout(function () { if (!конец) писарь.stop(); }, 150);
+              return;
+            }
+            ид = окно.requestAnimationFrame(шагЗаписи);
+          })();
+        });
+      }).catch(сорвалось);
+    }).finally(function () {
+      конец = true;
+      бросаемСборку = null;
+      clearTimeout(срок);
+      окно.cancelAnimationFrame(ид);
+      документ.removeEventListener('visibilitychange', спрятали);
+      try { if (писарь && писарь.state !== 'inactive') писарь.stop(); } catch (е) {}
+      if (звук) звук.узел.close();
+      у.loop = true;
+      вестиВидео();
+    });
+  }
+
+  function опубликовать() {
+    if (!W || бросаемСборку) return;
+    var видео = слойСВидео();
+    if (видео && видео.видим) { опубликоватьВидео(видео); return; }
+    вКаплю(плоская()).then(function (капля) {
+      выложить({ файл: капля, вид: 'drawing', w: W, h: H });
     }).catch(function () { CW.сказать(Т('Работа не собралась'), 4000); });
+  }
+
+  function опубликоватьВидео(с) {
+    бросить();
+    М.занят(true);
+    собратьВидео(с, function (доля) {
+      М.имя(null, Т('Собираю видео…') + ' ' + Math.round(доля * 100) + '%');
+    }).then(function (о) {
+      if (!закрыто) выложить({ файл: о.обложка, видео: о.ролик, вид: 'video', w: о.w, h: о.h });
+    }).catch(function (е) {
+      if (!закрыто) CW.сказать(е.message, 6000);
+    }).then(function () {
+      if (закрыто) return;
+      М.занят(false);
+      М.имя(null, '');
+    });
+  }
+
+  function выложить(что) {
+    var черновик = ид;
+    что.родитель = родитель;
+    что.имя = имяРаботы;
+    что.готово = function () {
+      изменено = false;
+      if (черновик) CW.арт.черновики.убрать(черновик).catch(function () {});
+      ид = null;
+      М.закрыть();
+    };
+    CW.открыть('art-publish', что);
   }
 
   return М;
