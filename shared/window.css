@@ -2428,6 +2428,28 @@ textarea.нп-строка{ resize:vertical; min-height:92px; line-height:1.5; }
 }
 .правка-поле:focus{ border-color:var(--синий); }
 
+/* v=1313 · Пометки над полем правки и просмотр под ним. На телефоне
+   кнопки одной строкой и листаются пальцем: клавиатура и так забирает
+   пол-экрана. */
+.правка-пометки{
+  display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;
+}
+.правка-намёк{ font-size:0.8rem; color:var(--текст3); margin-bottom:8px; }
+.правка-просмотр{
+  margin-top:10px; padding:10px 14px; border-radius:13px;
+  border:1px dashed var(--край2); color:var(--текст);
+  font-size:0.9333rem; line-height:1.5; word-break:break-word;
+  max-height:26vh; overflow-y:auto; -webkit-overflow-scrolling:touch;
+}
+.правка-просмотр a{ color:var(--синий); }
+@media (max-width:640px){
+  .правка-пометки{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none;
+                   -webkit-overflow-scrolling:touch; }
+  .правка-пометки::-webkit-scrollbar{ display:none; }
+  .правка-пометки .формат-кн{ flex:0 0 auto; padding:9px 13px; }
+  .правка-просмотр{ max-height:18vh; }
+}
+
 /* ── ГАЛОЧКИ ──
    Одна «доставлено», две «прочитано». Стоят в строке времени, сразу
    за ним, и у прочитанного синеют: так это читают без объяснений. */
@@ -2525,6 +2547,10 @@ textarea.нп-строка{ resize:vertical; min-height:92px; line-height:1.5; }
   padding:0 3px; cursor:pointer; transition:color .15s, background .15s;
   user-select:none;
 }
+/* Под плашкой прячется всё: ссылка, «моно», подчёркивание, смайл. */
+.скрытый{ -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+.скрытый:not(.открыт) *{ color:transparent !important; background:none !important; }
+.скрытый:not(.открыт) .смайл-зн{ opacity:0; }
 .скрытый.открыт{ background:none; color:inherit; user-select:text; }
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -2873,6 +2899,7 @@ textarea.со-смайлами{ padding-right:40px !important; }
 .формат-кн.жирный{ font-weight:800; }
 .формат-кн.курсив{ font-style:italic; }
 .формат-кн.зачёркнутый{ text-decoration:line-through; }
+.формат-кн.подчёркнутый{ text-decoration:underline; }
 .формат-кн.код{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
 
 /* ═══════════════════════════════════════════════════════════════════════
