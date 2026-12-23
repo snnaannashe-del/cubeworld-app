@@ -139,16 +139,9 @@
 
 /* ── поиск и кнопка ──────────────────────────────────────────────── */
 .поискряд{ display:flex; gap:10px; align-items:center; margin-bottom:18px; }
-.поискряд input{
-  flex:1; min-width:0; padding:12px 18px; font-size:0.9333rem; font-family:inherit;
-  background:var(--поле); border:none; color:var(--текст);
-  border-radius:var(--радиус-круг); outline:none;
-}
-.поискряд input:hover{ background:var(--край); }
-.поискряд input:focus{ box-shadow:0 0 0 2px rgba(var(--синий-ргб),.45); }
-.поискряд input::placeholder{ color:var(--текст3); }
+/* Само поле общее: CW.строкаПоиска, вид в shell.css (v=1317). */
 .кн-добавить{
-  flex:0 0 auto; cursor:pointer; padding:12px 22px; font-family:inherit;
+  flex:0 0 auto; cursor:pointer; padding:8px 18px; line-height:20px; font-family:inherit;
   border-radius:var(--радиус-круг); border:none; background:var(--синий);
   color:#fff; font-size:0.9333rem; font-weight:700;
 }
@@ -603,8 +596,10 @@ var подряд = ок('div', 'подряд');   место.appendChild(под�
 var виды   = ок('div', 'виды');     место.appendChild(виды);
 
 var поискряд = ок('div', 'поискряд',
-    '<input id="поиск-рынка" type="text" autocomplete="off" spellcheck="false">'
-  + '<button class="кн-добавить">' + CW.безопасно(Т('Добавить товар')) + '</button>');
+    '<button class="кн-добавить">' + CW.безопасно(Т('Добавить товар')) + '</button>');
+var строкаРынка = CW.строкаПоиска({ вРяду: true });
+строкаРынка.поле.id = 'поиск-рынка';
+поискряд.insertBefore(строкаРынка, поискряд.firstChild);
 место.appendChild(поискряд);
 
 var списком = ок('div', 'списком');

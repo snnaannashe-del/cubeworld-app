@@ -1634,15 +1634,15 @@ textarea.нп-строка{ resize:vertical; min-height:92px; line-height:1.5; }
 .уч-поиск{ position:relative; padding:12px 18px 0; }
 .уч-поиск input{
   width:100%; box-sizing:border-box;
-  background:var(--поле); border:none; border-radius:11px;
-  color:var(--текст); font:inherit; font-size:0.9333rem;
-  padding:10px 14px 10px 40px; outline:none;
+  background:var(--поле); border:none; border-radius:10px;
+  color:var(--текст); font:inherit; font-size:0.9rem; line-height:20px;
+  padding:8px 14px 8px 38px; outline:none;
   transition:background .13s ease, box-shadow .13s ease;
 }
 .уч-поиск input:hover{ background:var(--край); }
-.уч-поиск input:focus{ box-shadow:0 0 0 2px rgba(var(--синий-ргб), .45); }
+.уч-поиск input:focus{ box-shadow:inset 0 0 0 1.5px rgba(var(--синий-ргб), .45); }
 .уч-поиск .зн{
-  position:absolute; left:32px; top:calc(50% + 6px); transform:translateY(-50%);
+  position:absolute; left:31px; top:calc(50% + 6px); transform:translateY(-50%);
   color:var(--текст3); pointer-events:none; display:flex;
 }
 .уч-поиск .зн svg{ width:16px; height:16px; }
@@ -2033,15 +2033,15 @@ textarea.нп-строка{ resize:vertical; min-height:92px; line-height:1.5; }
 .юн-поиск{ position:relative; margin-bottom:9px; }
 .юн-поиск input{
   width:100%; box-sizing:border-box;
-  background:var(--поле); border:none; border-radius:11px;
-  color:var(--текст); font:inherit; font-size:0.9333rem;
-  padding:11px 15px 11px 42px; outline:none;
+  background:var(--поле); border:none; border-radius:10px;
+  color:var(--текст); font:inherit; font-size:0.9rem; line-height:20px;
+  padding:8px 14px 8px 38px; outline:none;
   transition:background .13s ease, box-shadow .13s ease;
 }
 .юн-поиск input:hover{ background:var(--край); }
-.юн-поиск input:focus{ box-shadow:0 0 0 2px rgba(var(--синий-ргб), .45); }
+.юн-поиск input:focus{ box-shadow:inset 0 0 0 1.5px rgba(var(--синий-ргб), .45); }
 .юн-поиск .зн{
-  position:absolute; left:15px; top:50%; transform:translateY(-50%);
+  position:absolute; left:13px; top:50%; transform:translateY(-50%);
   color:var(--текст3); pointer-events:none; display:flex;
 }
 .юн-поиск .зн svg{ width:16px; height:16px; }
@@ -2399,13 +2399,13 @@ textarea.нп-строка{ resize:vertical; min-height:92px; line-height:1.5; }
    Строка списка — кружок и два слова: кому и что это, переписка или
    группа. Тот же вид, что в списке чатов, только мельче. */
 .переслать-поиск{
-  width:100%; box-sizing:border-box; padding:11px 14px; border-radius:12px;
+  width:100%; box-sizing:border-box; padding:8px 14px; border-radius:10px;
   border:none; background:var(--поле); color:var(--текст);
-  font:inherit; font-size:0.9333rem; outline:none; margin-bottom:10px;
+  font:inherit; font-size:0.9rem; line-height:20px; outline:none; margin-bottom:10px;
   transition:background .13s ease, box-shadow .13s ease;
 }
 .переслать-поиск:hover{ background:var(--край); }
-.переслать-поиск:focus{ box-shadow:0 0 0 2px rgba(var(--синий-ргб), .45); }
+.переслать-поиск:focus{ box-shadow:inset 0 0 0 1.5px rgba(var(--синий-ргб), .45); }
 .переслать-поиск:focus{ border-color:var(--синий); }
 .переслать-список{ max-height:min(420px, 52vh); overflow-y:auto; }
 .переслать-строка{

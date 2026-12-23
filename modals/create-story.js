@@ -1073,7 +1073,7 @@ CW.модаль('create-story', function (данные) {
       '.рс-лист-шапка{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;font-size:15px}',
       '.рс-лист-тело{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 12px 12px;overflow:hidden}',
       '.рс-лист-тело.смайлы-панель{position:static!important;width:auto!important;height:auto!important;padding:0 6px 6px!important;border:0!important;box-shadow:none!important}',
-      '.рс-поиск{width:100%;box-sizing:border-box;background:#1d2130;border:1px solid #2a3042;border-radius:12px;color:inherit;padding:10px 12px;font-size:15px;outline:none;margin-bottom:8px}',
+      '.рс-поиск{width:100%;box-sizing:border-box;background:#1d2130;border:1px solid #2a3042;border-radius:10px;color:inherit;padding:7px 12px;font-size:15px;line-height:20px;outline:none;margin-bottom:8px}',
       '.рс-люди{flex:1;overflow-y:auto}',
       '.рс-человек{display:flex;align-items:center;gap:10px;padding:8px 4px;border-radius:10px;cursor:pointer}',
       '.рс-человек:hover{background:#1a1e2b}',
