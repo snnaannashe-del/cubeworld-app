@@ -569,7 +569,7 @@
     if (вид === 'file') {
       if (/\.(jpe?g|png|gif|webp|bmp|heic|avif)$/.test(имя)) return 'файл-фото';
       if (/\.(mp4|webm|mov|m4v|ogv|avi|mkv)$/.test(имя)) return 'файл-видео';
-      if (/\.(mp3|wav|ogg|m4a|flac|aac|opus)$/.test(имя)) return 'аудио';
+      if (/\.(mp3|wav|ogg|m4a|flac|aac|opus|aiff?)$/.test(имя)) return 'аудио';
       return 'файл';
     }
     /* v=651 · Сообщение из одних смайлов — свой род. Анна разделила их
