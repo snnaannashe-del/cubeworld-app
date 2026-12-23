@@ -799,11 +799,7 @@ CW.модаль('music-studio', function (данные) {
     return р;
   }
   function выбратьФайл(делать) {
-    var в = document.createElement('input');
-    в.type = 'file';
-    в.accept = 'audio/*,.mp3,.wav,.m4a,.aac,.ogg';
-    в.onchange = function () { if (в.files && в.files[0]) делать(в.files[0]); };
-    в.click();
+    CW.взятьФайл('audio/*,.mp3,.wav,.m4a,.aac,.ogg', делать);
   }
 
   /* ── запись голоса поверх минуса ── */
