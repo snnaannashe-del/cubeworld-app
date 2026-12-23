@@ -33,11 +33,29 @@
   /* ═════════════════════════════════════════════════════════════════════
      ЗВУК
      ═════════════════════════════════════════════════════════════════════ */
-  var ау = null;
+  var ау = null, сторожим = false;
+  function новыйУзел() { return new (окно.AudioContext || окно.webkitAudioContext)(); }
   function звукОК() {
     try {
-      if (!ау) ау = new (окно.AudioContext || окно.webkitAudioContext)();
-      if (ау.state === 'suspended') ау.resume();
+      if (!ау) {
+        ау = новыйУзел();
+        /* v=1312 · После другого приложения айфон узел усыпляет, и
+           персонаж немел до перезахода. Сторож общий, shared/ui.js. */
+        if (!сторожим && CW.беречьУзел) {
+          сторожим = true;
+          CW.беречьУзел(function () { return ау; }, function () {
+            var старый = ау;
+            ау = null;
+            CW.закрытьУзел(старый);
+            try { ау = новыйУзел(); } catch (е) {}
+            return ау;
+          });
+        }
+      }
+      if (ау.state !== 'running') {
+        var обещано = ау.resume();
+        if (обещано && обещано.catch) обещано.catch(function () {});
+      }
       return ау;
     } catch (е) { return null; }
   }

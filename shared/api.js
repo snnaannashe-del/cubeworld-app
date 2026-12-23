@@ -1013,12 +1013,24 @@
      узел будим ПЕРВЫМ ЖЕ касанием экрана, задолго до выбора ролика, а
      сам звук берём из файла целиком (decodeAudioData) и ведём рядом с
      беззвучным проигрывателем. */
-  var ЗВУК = null;
+  var ЗВУК = null, ЗВУКСТОРОЖИМ = false, ЗВУКЗАНЯТ = 0;
   function звук() {
     if (ЗВУК) return ЗВУК;
     var АК = окно.AudioContext || окно.webkitAudioContext;
     if (!АК) return null;
     try { ЗВУК = new АК(); } catch (е) { ЗВУК = null; }
+    /* v=1312 · После другого приложения узел засыпал насовсем, и ролики
+       уезжали несжатыми до перезахода. Сторож общий, shared/ui.js. */
+    if (ЗВУК && !ЗВУКСТОРОЖИМ && CW.беречьУзел) {
+      ЗВУКСТОРОЖИМ = true;
+      CW.беречьУзел(function () { return ЗВУК; }, function () {
+        if (ЗВУКЗАНЯТ) return ЗВУК;       /* идёт сжатие - узел не меняем */
+        var старый = ЗВУК;
+        ЗВУК = null;
+        CW.закрытьУзел(старый);
+        return звук();
+      });
+    }
     return ЗВУК;
   }
   (function () {
@@ -1072,10 +1084,19 @@
     var У = окно.URL || окно.webkitURL;
     return new Promise(function (готово) {
       var адрес, в, холст, кт, пис, голос = null, кусочки = [], всё = false, таймер = 0, шагИд = 0;
-      var начало = Date.now();
+      var начало = Date.now(), узел = ЗВУК;
+      /* v=1312 · Звук отобрали посреди сжатия (звонок, другое приложение) -
+         дальше ролик писался бы немым. Везём подлинник. */
+      function звукУснул() {
+        if (узел.state !== 'running') конец(файл, 'звук отобрали');
+      }
+      ЗВУКЗАНЯТ++;
+      узел.addEventListener('statechange', звукУснул);
       function конец(итог, почему) {
         if (всё) return;
         всё = true;
+        ЗВУКЗАНЯТ--;
+        узел.removeEventListener('statechange', звукУснул);
         try { окно.clearTimeout(таймер); } catch (е) {}
         try { if (шагИд) окно.cancelAnimationFrame(шагИд); } catch (е) {}
         try { в.pause(); в.removeAttribute('src'); в.load(); в.remove(); } catch (е) {}

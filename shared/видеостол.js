@@ -1607,10 +1607,18 @@
 
   /* Один AudioContext на страницу: их число браузер ограничивает, и
      второй редактор за сеанс остался бы без звука. */
-  var ЗВУК = null;
+  var ЗВУК = null, СТОРОЖИМ = false;
   function новыйAC(AC) {
     if (!ЗВУК || ЗВУК.state === 'closed') ЗВУК = new AC();
-    if (ЗВУК.state === 'suspended') { try { ЗВУК.resume(); } catch (е) {} }
+    /* v=1312 · Будим и после другого приложения ('interrupted'), и
+       каждым касанием. Менять узел нельзя: к нему привязаны ролики. */
+    if (!СТОРОЖИМ && CW.беречьУзел) {
+      СТОРОЖИМ = true;
+      CW.беречьУзел(function () { return ЗВУК; });
+    }
+    if (ЗВУК.state !== 'running') {
+      try { var о = ЗВУК.resume(); if (о && о.catch) о.catch(function () {}); } catch (е) {}
+    }
     return ЗВУК;
   }
 
