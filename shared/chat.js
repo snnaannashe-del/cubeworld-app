@@ -742,7 +742,7 @@
   var РОДЫ = {
     фото:  /\.(jpe?g|png|gif|webp|avif|bmp|heic|svg)$/i,
     видео: /\.(mp4|mov|webm|mkv|avi|m4v)$/i,
-    аудио: /\.(mp3|wav|ogg|oga|m4a|aac|flac|opus)$/i
+    аудио: /\.(mp3|wav|ogg|oga|m4a|aac|flac|opus|aiff?)$/i
   };
 
   CW.родФайла = function (имя, текст, вид) {
