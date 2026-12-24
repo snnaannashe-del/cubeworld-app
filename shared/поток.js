@@ -350,6 +350,15 @@
       audio: нуженЗвук ? запрос.звук : false
     };
 
+    /* v=1337 · Голос только что выключили, и странице на миг поставлен
+       обычный звук (shared/window.js): при нём айфон микрофон не даёт. */
+    if (нуженЗвук) {
+      try {
+        var сессия = окно.navigator.audioSession;
+        if (сессия && сессия.type === 'playback') сессия.type = 'auto';
+      } catch (е) {}
+    }
+
     return ж.getUserMedia(условия).then(function (поток) {
       return имя === 'жесты' ? мимоВиртуальной(поток, условия.video) : поток;
     }).then(function (поток) {
