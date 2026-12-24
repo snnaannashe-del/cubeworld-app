@@ -100,6 +100,7 @@ CW.словарь('es', {
     'La pestaña Publicaciones',
   'Вкладка «Рек»':
     'La pestaña Rec',
+  'Вкладка «Стримы»': 'La pestaña Directos',
   'Вкладка «Топ»':
     'La pestaña Top',
   'Следующая запись':

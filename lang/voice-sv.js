@@ -100,6 +100,7 @@ CW.словарь('sv', {
     'Fliken Inlägg',
   'Вкладка «Рек»':
     'Fliken Rec',
+  'Вкладка «Стримы»': 'Fliken Sändningar',
   'Вкладка «Топ»':
     'Fliken Topp',
   'Следующая запись':
