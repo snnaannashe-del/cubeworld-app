@@ -246,6 +246,37 @@
     setTimeout(function () { з.готово(п || null); }, 0);
   }
 
+  /* ── НА КОМПЬЮТЕРЕ - МИМО ВИРТУАЛЬНОЙ КАМЕРЫ. v=1334 ──
+     Анна: «на компе жесты не работают, камера не включается», а тема
+     «Камера» там работает. На просьбу «передняя» приложение в Windows
+     отдаёт виртуальную камеру («NZCAM Portrait»), а она без своей
+     программы шлёт чёрные кадры. Тема обходит её с v=1078
+     (shared/theme.js), а жесты - нет. На телефоне таких камер не бывает,
+     и там здесь ничего не меняется. */
+  var ВИРТУАЛЬНАЯ = /virtual|виртуальн|obs|nzcam|manycam|xsplit|snap camera|droidcam|iriun|epoccam|ndi|broadcast|vcam|camo\b/i;
+  function мимоВиртуальной(п, просьба) {
+    var ж = окно.navigator.mediaDevices, д = п.getVideoTracks()[0];
+    if (!д || !ВИРТУАЛЬНАЯ.test(д.label || '') || !ж.enumerateDevices) return п;
+    var своя = '', н = {};
+    try { своя = String((JSON.parse(окно.localStorage.getItem('cw_устройства') || '{}') || {}).камера || ''); } catch (е) {}
+    try { н = д.getSettings() || {}; } catch (е) {}
+    if (своя && н.deviceId === своя) return п;      /* её выбрали руками */
+    return ж.enumerateDevices().then(function (все) {
+      var живые = (все || []).filter(function (у) {
+        return у.kind === 'videoinput' && у.label && !ВИРТУАЛЬНАЯ.test(у.label);
+      });
+      var та = живые.filter(function (у) { return у.deviceId === своя; })[0]
+            || живые.filter(function (у) { return !/\bIR\b|infrared/i.test(у.label); })[0];
+      if (!та) return п;
+      /* Виртуальная может держать настоящую: сперва отпускаем. */
+      стопПотока(п);
+      var новая = {};
+      for (var к in просьба) if (просьба.hasOwnProperty(к) && к !== 'facingMode') новая[к] = просьба[к];
+      новая.deviceId = { exact: та.deviceId };
+      return ж.getUserMedia({ video: новая, audio: false });
+    });
+  }
+
   function занять(имя, запрос) {
     имя = String(имя || 'безымянный');
     запрос = запрос || {};
@@ -320,6 +351,8 @@
     };
 
     return ж.getUserMedia(условия).then(function (поток) {
+      return имя === 'жесты' ? мимоВиртуальной(поток, условия.video) : поток;
+    }).then(function (поток) {
       ДЕРЖАТЕЛИ[имя] = {
         поток: поток, видео: нуженВидео, звук: нуженЗвук,
         группа: группа, уступить: запрос.уступить
