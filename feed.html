@@ -446,7 +446,7 @@
    только мешала бы кадру. */
 .альбом{
   position:relative; display:flex; width:100%; height:100%;
-  overflow-x:auto; overflow-y:hidden;
+  overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none;
   scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
   scrollbar-width:none;
 }
@@ -1110,6 +1110,7 @@ var кнЛупа = сделать('button', 'вк-кнопка вк-лупа');
    нет, и своя ладонь нужна здесь; на компьютере она стоит в шапке. */
 var кнЛадонь = сделать('button', 'вк-кнопка вк-ладонь');
 кнЛадонь.innerHTML = CW.значок('ладонь');
+место.setAttribute('data-рукой', 'вниз');    /* вбок здесь не листаем: v=1322 */
 кнЛадонь.title = Т('Листать движением руки');
 кнЛадонь.setAttribute('data-листать', '');
 кнЛадонь.onclick = function () { CW.листатьРукой(); };
@@ -1425,9 +1426,12 @@ function шагнуть(куда) {
 /* v=1321 · Взмах рукой вверх или вниз (shared/листание.js) листает на
    один кадр. Событие приходит из середины экрана: открыто окно поверх
    ленты - оно достаётся окну, а не ей. */
+var рукойК = null;      /* кадр, к которому уже едем, и когда поехали */
 место.addEventListener('cw-листать', function (е) {
   var куда = е.detail && е.detail.вниз;
-  if (!куда) return;
+  if (!куда) { е.preventDefault(); return; }
+  /* Открыты комментарии или другая полка: листаем её, а не ленту под ней. */
+  if (полоса.classList.contains('ок-замерла')) return;
   е.preventDefault();
   if (полоса.querySelector('.эф-слайд')) { эфирСоседний(куда); return; }
   var кадры = [].slice.call(полоса.querySelectorAll('.кадр:not(.спрятан)'));
@@ -1437,7 +1441,13 @@ function шагнуть(куда) {
     var д = Math.abs(к.offsetTop - верх);
     if (д < лучше) { лучше = д; где = и; }
   });
+  /* Второй взмах вдогонку: считаем от кадра, к которому уже едем, а не
+     от того, что ещё на экране, иначе взмах пропал бы. */
+  if (рукойК && Date.now() - рукойК.когда < 700 && кадры.indexOf(рукойК.кадр) >= 0) {
+    где = кадры.indexOf(рукойК.кадр);
+  }
   var цель = кадры[Math.max(0, Math.min(кадры.length - 1, где + куда))];
+  рукойК = { кадр: цель, когда: Date.now() };
   try { полоса.scrollTo({ top: цель.offsetTop, behavior: 'smooth' }); }
   catch (о) { полоса.scrollTop = цель.offsetTop; }
 });

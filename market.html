@@ -86,7 +86,7 @@
   /* Вбок — да, вверх-вниз — нет. Браузер, увидев прокрутку по одной
      оси, разрешает её и по другой: ряд разделов можно было зажать и
      подтянуть вверх, и фишки уезжали под край. */
-  overflow-x:auto; overflow-y:hidden;
+  overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none;
 }
 .катряд::-webkit-scrollbar{ display:none; }
 .кат{
@@ -102,7 +102,7 @@
 .кат .зн svg{ width:15px; height:15px; }
 
 .подряд{ display:flex; gap:6px; scrollbar-width:none; padding-bottom:10px;
-  overflow-x:auto; overflow-y:hidden; }
+  overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none; }
 .подряд::-webkit-scrollbar{ display:none; }
 /* Имя «под» занято: так в оболочке зовётся подзаголовок окна. Фишка
    подраздела, названная так же, получала рамку от чужого правила —
@@ -123,7 +123,7 @@
    экрана. Теперь они едут вбок, а полосы прокрутки не видно. */
 .виды{
   display:flex; gap:16px; margin:4px 0 14px; flex-wrap:nowrap;
-  overflow-x:auto; overflow-y:hidden; scrollbar-width:none;
+  overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none; scrollbar-width:none;
 }
 .виды::-webkit-scrollbar{ display:none; }
 .вид{
@@ -281,7 +281,7 @@
 .большой .зн{ display:flex; opacity:.7; }
 .большой .зн svg{ width:64px; height:64px; }
 .лента-снимков{ display:flex; gap:8px; margin-top:10px;
-  overflow-x:auto; overflow-y:hidden;
+  overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none;
   scrollbar-width:none; }
 .лента-снимков::-webkit-scrollbar{ display:none; }
 .снимочек{
@@ -686,7 +686,12 @@ function нарисоватьВерх() {
                             : Т('Поиск по названию, описанию, тегам');
   кнДобавить.textContent = услуги ? Т('Добавить услугу') : Т('Добавить товар');
 
-  /* разделы */
+  /* разделы. Сменили витрину - ряд начинается сначала: разделы другие,
+     а прежнее место могло быть дальше, чем новый ряд заканчивается. */
+  if (катряд.dataset.режим !== С.режим) {
+    катряд.dataset.режим = С.режим;
+    катряд.scrollLeft = подряд.scrollLeft = виды.scrollLeft = 0;
+  }
   катряд.innerHTML = '';
   катряд.appendChild(кнКата('', Т('Все'), null));
   (С.коты[С.режим] || []).forEach(function (к) {
@@ -1398,9 +1403,18 @@ function нарисоватьСнимки(куда, т) {
         var путь = (с.changedTouches[0].clientX - откуда);
         if (Math.abs(путь) < 40 || Date.now() - когда > 800) return;
         var шаг = путь < 0 ? 1 : -1;
-        var куда2 = (С.снимок + шаг + медиа.length) % медиа.length;
-        поставить(куда2);
+        поставить((С.снимок + шаг + медиа.length) % медиа.length);
       }, { passive: true });
+    }
+    /* v=1322 · Взмах рукой влево-вправо (shared/листание.js) листает
+       снимки товара, как палец, а не строку разделов над ним. */
+    if (медиа.length > 1) {
+      куда.parentNode.addEventListener('cw-листать', function (с) {
+        var шаг = с.detail && с.detail.вбок;
+        if (!шаг) return;
+        с.preventDefault();
+        поставить((С.снимок + шаг + медиа.length) % медиа.length);
+      });
     }
 
     if (медиа.length) {

@@ -1418,7 +1418,7 @@ textarea.вщ-строка{ resize:vertical; min-height:88px; line-height:1.5; }
    ряду. Не помещаются — ряд листается вбок одной полосой: перенос
    строкой здесь не годится, он растил бы окно вниз. */
 .нп-ряд.листается{
-  overflow-x:auto; overflow-y:hidden; flex-wrap:nowrap;
+  overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none; flex-wrap:nowrap;
   padding-bottom:4px; scrollbar-width:thin;
 }
 .нп-ряд.листается::-webkit-scrollbar{ height:4px; }
@@ -2131,7 +2131,7 @@ textarea.нп-строка{ resize:vertical; min-height:92px; line-height:1.5; }
    заливка спорила бы с выбранной клеткой в сетке под ней. */
 .вз-полки{
   display:flex; gap:4px; margin:-2px 0 10px; padding-bottom:8px;
-  border-bottom:1px solid var(--край); overflow-x:auto; overflow-y:hidden;
+  border-bottom:1px solid var(--край); overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none;
 }
 .вз-полка{
   flex:1 1 0; min-width:38px; padding:7px 0 8px; cursor:pointer;
@@ -2708,7 +2708,7 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
    как эта кнопка обещает. */
 .смайлы-движения{
   display:flex; gap:8px; padding:10px 10px 12px; flex:0 0 auto;
-  align-items:center; overflow-x:auto; overflow-y:hidden;
+  align-items:center; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none;
   scrollbar-width:none; border-bottom:1px solid var(--край);
 }
 .смайлы-движения::-webkit-scrollbar{ display:none; }
@@ -2752,7 +2752,7 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
      сосед по колонке и обязана держать свой рост: без этого правила
      панель сжимала её, и кружки обрезались снизу. */
   flex:0 0 auto; align-items:center;
-  overflow-x:auto; overflow-y:hidden; scrollbar-width:none;
+  overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none; scrollbar-width:none;
   border-bottom:1px solid var(--край);
 }
 .смайлы-цвета::-webkit-scrollbar{ display:none; }
@@ -2776,7 +2776,7 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
 }
 
 .смайлы-разделы{
-  display:flex; gap:2px; padding:8px 10px; overflow-x:auto; overflow-y:hidden;
+  display:flex; gap:2px; padding:8px 10px; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none;
   scrollbar-width:none; border-bottom:1px solid var(--край); flex:0 0 auto;
 }
 .смайлы-разделы::-webkit-scrollbar{ display:none; }
@@ -2807,7 +2807,7 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
 .смайлы-панель:has(.мт-шапка){ max-height:min(380px, 55vh); }
 .мт-шапка{ flex:0 0 auto; padding:8px 10px 6px; border-bottom:1px solid var(--край); }
 .мт-вкладки{
-  display:flex; gap:6px; overflow-x:auto; overflow-y:hidden;
+  display:flex; gap:6px; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none;
   scrollbar-width:none; padding-bottom:6px;
 }
 .мт-вкладки::-webkit-scrollbar{ display:none; }
@@ -3198,7 +3198,7 @@ textarea.со-смайлами{ padding-right:40px !important; }
   position:absolute; left:0; right:0; bottom:8px; z-index:3;
   display:flex; gap:6px; padding:0 8px; overflow-x:auto;
   scrollbar-width:none; -webkit-overflow-scrolling:touch;
-  touch-action:pan-x; overscroll-behavior-x:contain;
+  touch-action:pan-x; overscroll-behavior-x:none;
 }
 .эф-гости::-webkit-scrollbar{ display:none; }
 /* v=618, просьба Анны: «убрать чёрную обводку у двух иконок». Под
@@ -3382,9 +3382,9 @@ textarea.со-смайлами{ padding-right:40px !important; }
    разговор; строка занимает сорок точек и всегда на одном месте. */
 .эф-реакции{
   display:flex; gap:6px; flex-wrap:nowrap;
-  overflow-x:auto; overflow-y:hidden; scrollbar-width:none;
+  overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none; scrollbar-width:none;
   -webkit-overflow-scrolling:touch;
-  touch-action:pan-x; overscroll-behavior-x:contain;
+  touch-action:pan-x; overscroll-behavior-x:none;
   padding:8px 12px; border-top:1px solid var(--край);
 }
 .эф-реакции::-webkit-scrollbar{ display:none; }
@@ -3990,10 +3990,10 @@ html[data-камера="да"] .эф-полка{
     display:flex; align-items:center; gap:5px;
     flex:0 1 auto; max-width:50%; min-width:0;
     margin-inline-start:auto;
-    overflow-x:auto; overflow-y:hidden;
+    overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none;
     scrollbar-width:none; -ms-overflow-style:none;
     -webkit-overflow-scrolling:touch;
-    overscroll-behavior-x:contain;
+    overscroll-behavior-x:none;
   }
   .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-лента-кнопок::-webkit-scrollbar{
     display:none; width:0; height:0;
@@ -4147,7 +4147,7 @@ html[data-камера="да"] .эф-полка{
   /* Реакции - одним рядом вдоль картинки, с прокруткой вбок: их
      двадцать четыре, и в два ряда они съедали бы кадр. */
   .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-реакции{
-    flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; max-height:none;
+    flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none; max-height:none;
     border-top:none; padding:4px 10px; gap:7px;
     scrollbar-width:none;
   }
@@ -4246,10 +4246,10 @@ html[data-камера="да"] .эф-полка{
     display:flex; align-items:center; gap:5px;
     flex:0 1 auto; max-width:50%; min-width:0;
     margin-inline-start:auto;
-    overflow-x:auto; overflow-y:hidden;
+    overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none;
     scrollbar-width:none; -ms-overflow-style:none;
     -webkit-overflow-scrolling:touch;
-    overscroll-behavior-x:contain;
+    overscroll-behavior-x:none;
   }
   .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-лента-кнопок::-webkit-scrollbar{
     display:none; width:0; height:0;
@@ -4359,7 +4359,7 @@ html[data-камера="да"] .эф-полка{
     color:rgba(255,255,255,.72);
   }
   .эф-слой .ок-подложка[data-окно="эфир"]:not(.свёрнут) .эф-реакции{
-    flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; max-height:none;
+    flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none; max-height:none;
     border-top:none; padding:4px 10px; gap:7px;
     scrollbar-width:none;
   }
@@ -5003,7 +5003,7 @@ select.кб-строка{ cursor:pointer; }
    (modals/ugame-editor.js). Игра идёт в рамке-песочнице. */
 .зи-вкладки{ margin-bottom:10px; }
 /* v=1197 · вкладки зала одним рядом-слайдером: листаются вбок */
-.зи-вкладки{ flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; scrollbar-width:none;
+.зи-вкладки{ flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none; scrollbar-width:none;
   -ms-overflow-style:none; -webkit-overflow-scrolling:touch; }
 .зи-вкладки::-webkit-scrollbar{ display:none; }
 .зи-вкладки .ок-фишка{ flex:0 0 auto; white-space:nowrap; }
@@ -5143,9 +5143,9 @@ select.кб-строка{ cursor:pointer; }
 /* v=1163 · Анна: «тут же я говорил слайдер» — одна строка, которая
    листается вбок пальцем; полосы прокрутки не видно. На компьютере
    все клетки и так помещаются. */
-.уи-пульт{ display:flex; flex-wrap:nowrap; gap:2px; overflow-x:auto; overflow-y:hidden;
+.уи-пульт{ display:flex; flex-wrap:nowrap; gap:2px; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none;
   -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; scrollbar-width:none;
-  overscroll-behavior-x:contain;
+  overscroll-behavior-x:none;
   margin-top:10px; padding:4px; border-radius:14px;
   background:var(--поле); border:1px solid var(--край); }
 .уи-пульт::-webkit-scrollbar{ display:none; }
@@ -6575,7 +6575,7 @@ canvas.фл-клетка{
    прилипает к границам полок: сколько ни листай, с краю всегда
    стоит целая полка, а не обрезанная. */
 .рд-полки{
-  display:flex; gap:0; overflow-x:auto; overflow-y:hidden;
+  display:flex; gap:0; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none;
   scrollbar-width:none; padding-bottom:1px;
   scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
 }
@@ -6674,7 +6674,7 @@ canvas.фл-клетка{
 [data-окно="редактор"] .рд-панель .рд-фильтры,
 [data-окно="редактор"] .рд-панель .рд-кнопки{
   display:flex; flex-wrap:nowrap; gap:6px;
-  overflow-x:auto; overflow-y:hidden; scrollbar-width:none;
+  overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none; scrollbar-width:none;
   padding-bottom:1px;
 }
 [data-окно="редактор"] .рд-панель .рд-ряд::-webkit-scrollbar,
@@ -6692,7 +6692,7 @@ canvas.фл-клетка{
 
    Лечится не чувствительностью, а правом на жест: ряд объявляет
    touch-action:pan-x — «горизонтальная протяжка здесь моя», — и
-   overscroll-behavior-x:contain, чтобы, докрутив до края, ряд не
+   overscroll-behavior-x:none, чтобы, докрутив до края, ряд не
    передавал движение странице. Вертикальная протяжка по ряду
    остаётся за панелью: pan-y у неё самой. */
 [data-окно="редактор"] .рд-полки,
@@ -6702,7 +6702,7 @@ canvas.фл-клетка{
 [data-окно="редактор"] .рд-панель .рд-краски,
 .нп-ряд.листается{
   touch-action:pan-x;
-  overscroll-behavior-x:contain;
+  overscroll-behavior-x:none;
   -webkit-overflow-scrolling:touch;
 }
 [data-окно="редактор"] .рд-панель,
@@ -7081,7 +7081,7 @@ canvas.фл-клетка{
 
 /* ── полка разделов в окне ── */
 .оц-полка{
-  display:flex; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain;
+  display:flex; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:none;
   -webkit-overflow-scrolling:touch; scrollbar-width:none; scroll-snap-type:x proximity;
   gap:6px; margin:0 0 14px;
   padding:4px; border-radius:12px; background:var(--поле);
@@ -7322,7 +7322,7 @@ canvas.фл-клетка{
 .фп{ display:block; }
 .фп-полки{
   display:flex; flex-wrap:nowrap; gap:7px;
-  overflow-x:auto; overflow-y:hidden;
+  overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none;
   scrollbar-width:none; -webkit-overflow-scrolling:touch;
   padding-bottom:2px; margin-bottom:10px;
 }
@@ -7416,9 +7416,9 @@ canvas.фл-клетка{
    листается вбок. Одна и та же в чатах, группах и избранном. */
 .фп-лента{
   display:flex; flex-wrap:nowrap; gap:6px;
-  overflow-x:auto; overflow-y:hidden;
+  overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none;
   scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch;
-  scrollbar-width:none; overscroll-behavior-x:contain;
+  scrollbar-width:none; overscroll-behavior-x:none;
   padding:2px 0;
 }
 .фп-лента::-webkit-scrollbar{ display:none; }
