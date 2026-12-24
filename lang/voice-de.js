@@ -100,7 +100,6 @@ CW.словарь('de', {
     'Der Tab Beiträge',
   'Вкладка «Рек»':
     'Der Tab Rec',
-  'Вкладка «Стримы»': 'Der Tab Streams',
   'Вкладка «Топ»':
     'Der Tab Top',
   'Следующая запись':

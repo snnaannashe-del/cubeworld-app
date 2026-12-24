@@ -100,7 +100,6 @@ CW.словарь('fr', {
     'L’onglet Publications',
   'Вкладка «Рек»':
     'L’onglet Rec',
-  'Вкладка «Стримы»': 'L’onglet Directs',
   'Вкладка «Топ»':
     'L’onglet Top',
   'Следующая запись':

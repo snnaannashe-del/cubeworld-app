@@ -100,7 +100,6 @@ CW.словарь('it', {
     'La scheda Post',
   'Вкладка «Рек»':
     'La scheda Rec',
-  'Вкладка «Стримы»': 'La scheda Dirette',
   'Вкладка «Топ»':
     'La scheda Top',
   'Следующая запись':
