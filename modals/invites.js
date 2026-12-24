@@ -42,36 +42,37 @@ CW.модаль('invites', function (данные) {
           код ? Т.с('твой код · {код}', { код: код }) : Т('кода пока нет'));
     М.тело.innerHTML = '';
 
+    /* v=1321 · Анна: на окне только заголовок, одна фраза и одна кнопка
+       «Поделиться» (на телефоне — меню системы, иначе копируем). */
+    var мне = Number(д.welcome_inviter || 0), ему = Number(д.welcome_friend || 0);
+    if (мне || ему) {
+      var про = document.createElement('div');
+      про.style.cssText = 'margin-bottom:12px;line-height:1.55';
+      про.innerHTML = '<b style="display:block;font-size:1.0667rem;margin-bottom:4px">'
+        + CW.безопасно(Т.с('Приведи друга, и получите по {н} CUBE', { н: число(Math.max(мне, ему)) })) + '</b>'
+        + '<span class="подсказ">' + CW.безопасно(Т.с('Друг впервые пополнил счёт, вы оба получаете CUBE на счёт: {мне} тебе и {ему} другу.', { мне: число(мне), ему: число(ему) })) + '</span>';
+      М.тело.appendChild(про);
+    }
+
     /* ── ссылка ── */
     var поле = document.createElement('div');
     поле.className = 'ок-поле';
     поле.innerHTML = '<label>' + CW.безопасно(Т('Твоя ссылка')) + '</label>';
-    var ряд = document.createElement('div');
-    ряд.style.cssText = 'display:flex;gap:8px';
     var вход = document.createElement('input');
     вход.type = 'text';
     вход.readOnly = true;
     вход.value = ссылка;
     вход.onclick = function () { this.select(); };
-    ряд.appendChild(вход);
-    var кн = document.createElement('button');
-    кн.className = 'кнопка главная';
-    кн.style.flex = '0 0 auto';
-    кн.textContent = Т('Копировать');
-    кн.onclick = function () { скопировать(ссылка); };
-    ряд.appendChild(кн);
-    поле.appendChild(ряд);
+    поле.appendChild(вход);
     М.тело.appendChild(поле);
 
-    /* v=1275 · «Поделиться»: на телефоне — меню системы (мессенджеры),
-       где его нет — просто копируем. */
-    var делись = document.createElement('button');
-    делись.className = 'кнопка главная';
-    делись.style.cssText = 'width:100%;margin-top:10px';
-    делись.textContent = Т('Поделиться');
-    делись.onclick = function () { поделиться(ссылка); };
-    if (!код) { кн.disabled = true; делись.disabled = true; }
-    М.тело.appendChild(делись);
+    var позвать = document.createElement('button');
+    позвать.className = 'кнопка главная';
+    позвать.style.cssText = 'width:100%;margin-top:10px';
+    позвать.textContent = Т('Поделиться');
+    позвать.onclick = function () { поделиться(ссылка); };
+    if (!код) позвать.disabled = true;
+    М.тело.appendChild(позвать);
 
     /* ── что вышло ── */
     var счёты = document.createElement('div');
@@ -86,31 +87,6 @@ CW.модаль('invites', function (данные) {
       счёты.appendChild(к);
     });
     М.тело.appendChild(счёты);
-
-    /* v=1275 · Бонус за вход по приглашению: по N CUBE обоим, сразу.
-       Числа и остаток на сегодня приходят от сервера. */
-    var мне = Number(д.welcome_inviter || 0), ему = Number(д.welcome_friend || 0);
-    var про = document.createElement('div');
-    про.className = 'подсказ';
-    про.style.cssText = 'margin-top:12px;line-height:1.65';
-    var строки = [];
-    if (мне || ему) {
-      строки.push(Т.с('Приведи друга, и получите по {н} CUBE', { н: число(Math.max(мне, ему)) }) + '.');
-      строки.push(Т.с('Когда друг впервые пополнит счёт, вы оба получите CUBE в подарок: тебе {мне}, другу {ему}.',
-                      { мне: число(мне), ему: число(ему) }));
-      if (д.inviter_ready === false) строки.push(Т('Ссылка заработает, когда ты сам хоть раз пополнишь счёт.'));
-    }
-    if (Number(д.paid_share || 0)) {
-      строки.push(Т.с('А когда друг оплатит тариф, тебе придёт ещё {н}% от его оплаты.', { н: Number(д.paid_share) }));
-    } else if (Number(д.paid_cube || 0)) {
-      строки.push(Т.с('А когда друг оплатит тариф, тебе придёт ещё {н} CUBE.', { н: число(д.paid_cube) }));
-    }
-    if (мне || ему) {
-      строки.push(Т.с('Подарков за друзей на сегодня осталось: {н} из {всего}.',
-                      { н: Number(д.welcome_left || 0), всего: Number(д.welcome_per_day || 0) }));
-    }
-    про.textContent = строки.join(' ');
-    if (строки.length) М.тело.appendChild(про);
 
     /* ── кто пришёл ── */
     var друзья = д.friends || [];
