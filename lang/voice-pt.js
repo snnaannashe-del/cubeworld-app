@@ -100,6 +100,7 @@ CW.словарь('pt', {
     'O separador Publicações',
   'Вкладка «Рек»':
     'O separador Rec',
+  'Вкладка «Стримы»': 'O separador Diretos',
   'Вкладка «Топ»':
     'O separador Top',
   'Следующая запись':
