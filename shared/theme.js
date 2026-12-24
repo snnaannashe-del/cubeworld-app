@@ -101,7 +101,10 @@
 
     /* v=1335 · Слушает голосовой помощник - песня ждёт, пока его не
        выключат. Место ей найдёт shared/музыка.js. */
-    if (окно.sessionStorage.getItem('cw_голос-слушал') === '1') return;
+    /* v=1336 · Пока только на айфоне, у остальных всё как в 1334. */
+    if ((/iPhone|iPod|iPad/.test(окно.navigator.userAgent || '')
+         || (окно.navigator.platform === 'MacIntel' && окно.navigator.maxTouchPoints > 1))
+        && окно.sessionStorage.getItem('cw_голос-слушал') === '1') return;
 
     var а = документ.createElement('audio');
     а.id = 'cw-плеер';
