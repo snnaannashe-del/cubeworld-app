@@ -5104,4 +5104,7 @@ CW.словарь('tr', {
   "Листать движением руки": "El hareketiyle kaydır",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Elini kameranın önünde salla: yukarı ve aşağı kaydırır, sola ve sağa sürgüleri oynatır. Kamera görüntüsü hiçbir yere gönderilmez.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Kamera olmadan elle kaydırılamaz. Kameraya izin ver ve tekrar dokun.",
+  "Пока видео звучит, микрофон ждёт. Останови видео и скажи команду.": "Videonun sesi açıkken mikrofon bekler. Videoyu durdur ve bir komut söyle.",
+  "Слушаю. Скажи команду": "Dinliyorum. Bir komut söyle",
+  "жду, пока видео звучит": "video sesliyken bekliyorum",
 });

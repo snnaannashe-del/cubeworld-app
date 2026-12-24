@@ -100,6 +100,7 @@ CW.словарь('da', {
     'Fanen Opslag',
   'Вкладка «Рек»':
     'Fanen Rec',
+  'Вкладка «Стримы»': 'Fanen Udsendelser',
   'Вкладка «Топ»':
     'Fanen Top',
   'Следующая запись':

@@ -5104,4 +5104,7 @@ CW.словарь('hu', {
   "Листать движением руки": "Lapozás kézmozdulattal",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Mozgasd a kezed a kamera előtt: fel és le görget, balra és jobbra a csúszkasorokat lapozza. A kamera képe nem kerül elküldésre sehová.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Kamera nélkül nem lehet kézzel lapozni. Engedélyezd a kamerát, és koppints újra.",
+  "Пока видео звучит, микрофон ждёт. Останови видео и скажи команду.": "Amíg szól a videó, a mikrofon vár. Állítsd meg a videót, és mondj egy parancsot.",
+  "Слушаю. Скажи команду": "Figyelek. Mondj egy parancsot",
+  "жду, пока видео звучит": "várok, amíg szól a videó",
 });

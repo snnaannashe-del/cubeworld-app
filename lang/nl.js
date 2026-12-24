@@ -5104,4 +5104,7 @@ CW.словарь('nl', {
   "Листать движением руки": "Scrollen met je hand",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Beweeg je hand voor de camera: omhoog en omlaag scrolt, links en rechts verschuift de sliders. De camerabeelden worden nergens heen gestuurd.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Zonder camera kun je niet met je hand scrollen. Sta de camera toe en tik nog een keer.",
+  "Пока видео звучит, микрофон ждёт. Останови видео и скажи команду.": "Zolang de video geluid heeft, wacht de microfoon. Pauzeer de video en zeg een opdracht.",
+  "Слушаю. Скажи команду": "Ik luister. Zeg een opdracht",
+  "жду, пока видео звучит": "wacht zolang de video geluid heeft",
 });

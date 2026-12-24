@@ -5104,4 +5104,7 @@ CW.словарь('nb', {
   "Листать движением руки": "Rull med hånden",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Beveg hånden foran kameraet: opp og ned ruller, venstre og høyre flytter karusellene. Videoen fra kameraet sendes ingen steder.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Uten kamera kan du ikke rulle med hånden. Tillat kameraet og trykk en gang til.",
+  "Пока видео звучит, микрофон ждёт. Останови видео и скажи команду.": "Så lenge videoen har lyd, venter mikrofonen. Stopp videoen og si en kommando.",
+  "Слушаю. Скажи команду": "Jeg lytter. Si en kommando",
+  "жду, пока видео звучит": "venter mens videoen har lyd",
 });

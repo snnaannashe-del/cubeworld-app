@@ -100,6 +100,7 @@ CW.словарь('tr', {
     'Gönderiler sekmesi',
   'Вкладка «Рек»':
     'Rec sekmesi',
+  'Вкладка «Стримы»': 'Yayınlar sekmesi',
   'Вкладка «Топ»':
     'En iyiler sekmesi',
   'Следующая запись':

@@ -100,6 +100,7 @@ CW.словарь('pl', {
     'Zakładka Posty',
   'Вкладка «Рек»':
     'Zakładka Rec',
+  'Вкладка «Стримы»': 'Zakładka Streamy',
   'Вкладка «Топ»':
     'Zakładka Top',
   'Следующая запись':

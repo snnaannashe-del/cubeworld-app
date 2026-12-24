@@ -5104,4 +5104,7 @@ CW.словарь('it', {
   "Листать движением руки": "Scorri con la mano",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Muovi la mano davanti alla fotocamera: su e giù scorrono, sinistra e destra spostano i caroselli. Il video della fotocamera non viene inviato da nessuna parte.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Senza fotocamera non si può scorrere con la mano. Consenti la fotocamera e tocca di nuovo.",
+  "Пока видео звучит, микрофон ждёт. Останови видео и скажи команду.": "Finché il video ha l’audio, il microfono aspetta. Metti in pausa il video e di’ un comando.",
+  "Слушаю. Скажи команду": "Ti ascolto. Di’ un comando",
+  "жду, пока видео звучит": "in attesa finché il video ha l’audio",
 });
