@@ -5104,4 +5104,7 @@ CW.словарь('fi', {
   "Листать движением руки": "Selaa käden liikkeellä",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Heilauta kättä kameran edessä: ylös ja alas selaa, vasemmalle ja oikealle siirtää karuselleja. Kameran kuvaa ei lähetetä minnekään.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Ilman kameraa kädellä ei voi selata. Salli kamera ja napauta uudelleen.",
+  "Пока видео звучит, микрофон ждёт. Останови видео и скажи команду.": "Kun videossa on ääni, mikrofoni odottaa. Pysäytä video ja sano komento.",
+  "Слушаю. Скажи команду": "Kuuntelen. Sano komento",
+  "жду, пока видео звучит": "odotan, kun videossa on ääni",
 });

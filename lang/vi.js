@@ -5104,4 +5104,7 @@ CW.словарь('vi', {
   "Листать движением руки": "Cuộn bằng tay",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Vẫy tay trước camera: lên và xuống để cuộn, trái và phải để lướt các dải trượt. Video từ camera không được gửi đi đâu cả.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Không có camera thì không cuộn bằng tay được. Hãy cho phép camera rồi chạm lại.",
+  "Пока видео звучит, микрофон ждёт. Останови видео и скажи команду.": "Khi video đang có tiếng, micrô sẽ chờ. Hãy dừng video và nói lệnh.",
+  "Слушаю. Скажи команду": "Đang nghe. Hãy nói lệnh",
+  "жду, пока видео звучит": "đang chờ khi video có tiếng",
 });

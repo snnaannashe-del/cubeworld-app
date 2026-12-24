@@ -5104,4 +5104,7 @@ CW.словарь('cs', {
   "Листать движением руки": "Posouvat pohybem ruky",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Mávni rukou před kamerou: nahoru a dolů posouvá obsah, doleva a doprava karusely. Video z kamery se nikam neodesílá.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Bez kamery nejde posouvat rukou. Povol kameru a klepni znovu.",
+  "Пока видео звучит, микрофон ждёт. Останови видео и скажи команду.": "Dokud má video zvuk, mikrofon čeká. Zastav video a řekni příkaz.",
+  "Слушаю. Скажи команду": "Poslouchám. Řekni příkaz",
+  "жду, пока видео звучит": "čekám, dokud má video zvuk",
 });

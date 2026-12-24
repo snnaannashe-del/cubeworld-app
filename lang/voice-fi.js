@@ -100,6 +100,7 @@ CW.словарь('fi', {
     'Julkaisut-välilehti',
   'Вкладка «Рек»':
     'Rec-välilehti',
+  'Вкладка «Стримы»': 'Lähetykset-välilehti',
   'Вкладка «Топ»':
     'Top-välilehti',
   'Следующая запись':

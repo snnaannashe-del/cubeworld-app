@@ -100,6 +100,7 @@ CW.словарь('nl', {
     'Het tabblad Berichten',
   'Вкладка «Рек»':
     'Het tabblad Rec',
+  'Вкладка «Стримы»': 'Het tabblad Streams',
   'Вкладка «Топ»':
     'Het tabblad Top',
   'Следующая запись':

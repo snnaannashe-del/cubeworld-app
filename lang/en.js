@@ -5220,4 +5220,7 @@ CW.словарь('en', {
   "Листать движением руки": "Scroll with hand gestures",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Wave your hand in front of the camera: up and down scroll, left and right move sliders. The camera video is never sent anywhere.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Hand scrolling needs the camera. Allow the camera and tap again.",
+  "Пока видео звучит, микрофон ждёт. Останови видео и скажи команду.": "While a video has sound, the microphone waits. Pause the video and say a command.",
+  "Слушаю. Скажи команду": "Listening. Say a command",
+  "жду, пока видео звучит": "waiting while the video has sound",
 });
