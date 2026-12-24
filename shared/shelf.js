@@ -267,7 +267,8 @@
       var шаг = карта.getBoundingClientRect().width + 8;
       var конец = п.окошко.scrollWidth - п.окошко.clientWidth - 2;
       п.окошко.scrollTo({
-        left: п.окошко.scrollLeft >= конец ? 0 : п.окошко.scrollLeft + шаг,
+        /* не дальше края: айфон увёл бы полку в пустоту. v=1325 */
+        left: п.окошко.scrollLeft >= конец ? 0 : Math.min(конец + 2, п.окошко.scrollLeft + шаг),
         behavior: 'smooth'
       });
     }, 4000);

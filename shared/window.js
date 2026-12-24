@@ -1640,9 +1640,12 @@
        ровно по видимому. */
     if (Math.abs(сдвиг) > 1) {
       var корень = документ.documentElement;
-      if (корень.scrollHeight - корень.clientHeight > 4) {
-        try { окно.scrollBy({ top: сдвиг, behavior: 'smooth' }); }
-        catch (о) { окно.scrollBy(0, сдвиг); }
+      var доНиза = корень.scrollHeight - корень.clientHeight;
+      if (доНиза > 4) {
+        /* Не дальше краёв: плавный scrollBy айфон ведёт и в пустоту. v=1325 */
+        var цель = Math.max(0, Math.min(доНиза, (окно.pageYOffset || 0) + сдвиг));
+        try { окно.scrollTo({ top: цель, behavior: 'smooth' }); }
+        catch (о) { окно.scrollTo(0, цель); }
       }
     }
   }

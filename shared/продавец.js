@@ -522,7 +522,8 @@
       var полка = М.тело.querySelector('.оц-полка');
       var тут = полка && полка.querySelector('.оц-вкладка.тут');
       if (!полка || !тут) return;
-      var л = тут.offsetLeft - (полка.clientWidth - тут.offsetWidth) / 2;
+      var л = Math.min(тут.offsetLeft - (полка.clientWidth - тут.offsetWidth) / 2,
+                       полка.scrollWidth - полка.clientWidth);
       полка.scrollTo ? полка.scrollTo({ left: Math.max(0, л), behavior: 'smooth' })
                     : (полка.scrollLeft = Math.max(0, л));
     }
