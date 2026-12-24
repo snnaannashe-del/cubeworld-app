@@ -1779,8 +1779,11 @@
          она не видит, и жестам такой поток не годится. */
       сзади: function () {
         var д = поток && поток.getVideoTracks()[0];
-        try { return !!д && (д.getSettings() || {}).facingMode === 'environment'; }
-        catch (е) { return false; }
+        /* v=1341 · Андроид сторону камеры называет не всегда: тогда верим
+           тому, какую просили сами. Иначе жесты смотрели в стену. */
+        var сторона = '';
+        try { сторона = (д && д.getSettings() || {}).facingMode || ''; } catch (е) {}
+        return !!д && (сторона || текущая) === 'environment';
       }
     });
     return true;
