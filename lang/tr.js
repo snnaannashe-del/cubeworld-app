@@ -4649,7 +4649,7 @@ CW.словарь('tr', {
   "Покажи свой QR-код или прочитай чужой.": "QR kodunu göster ya da başkasınınkini okut.",
   "Здесь всё, что случилось, пока тебя не было.": "Sen yokken olan her şey burada.",
   "Приведи друга": "Bir arkadaş getir",
-  "Пригласи друга: когда он войдёт по твоей ссылке, вы оба получите бонус CUBE.": "Bir arkadaşını davet et: bağlantınla girdiğinde ikiniz de CUBE bonusu alırsınız.",
+  "Пригласи друга: когда он пополнит счёт, вы оба получите CUBE в подарок.": "Bir arkadaşını davet et: bakiye yüklediğinde ikiniz de CUBE bonusu alırsınız.",
   "Второй аккаунт": "İkinci hesap",
   "Можно держать несколько аккаунтов и переключаться между ними без выхода. Загляни, как это делается.": "Birden çok hesabın olabilir ve çıkış yapmadan aralarında geçiş yapabilirsin. Nasıl yapıldığına bak.",
   "Установи Cube": "Cube’u yükle",
@@ -5070,7 +5070,7 @@ CW.словарь('tr', {
   "Открой «Рефералы»": "«Davetler»i aç",
   "Здесь твоя ссылка-приглашение и все, кто пришёл по ней.": "Davet bağlantın ve onunla gelen herkes burada.",
   "Как платят за друзей": "Arkadaşlar nasıl kazandırır",
-  "Ссылка у тебя одна и навсегда. Когда друг впервые войдёт по ней, вы оба сразу получите бонус CUBE, а когда он оплатит тариф, CUBE придут и тебе. Приглашения с того же устройства или из той же сети не засчитываются.": "Tek bir bağlantın var, sonsuza dek. Bir arkadaşın onunla ilk kez girdiğinde ikiniz de hemen CUBE bonusu alırsınız, bir paket ödediğinde de sana CUBE gelir. Aynı cihazdan ya da aynı ağdan gelen davetler sayılmaz.",
+  "Ссылка у тебя одна и навсегда. Когда друг впервые пополнит счёт, вы оба получите CUBE в подарок, а когда он оплатит тариф, CUBE придут и тебе. Подарок работает, если ты сам хоть раз пополнял счёт. Приглашения с того же устройства или из той же сети не засчитываются.": "Tek bir bağlantın var ve sonsuza dek senin. Bir arkadaşın ilk kez bakiye yüklediğinde ikiniz de CUBE bonusu alırsınız; bir plan için ödeme yaptığında sana da CUBE gelir. Bonus, sen de en az bir kez bakiye yüklediysen geçerlidir. Aynı cihazdan veya aynı ağdan gelen davetler sayılmaz.",
   "Первый реферал": "İlk ödeme yapan arkadaş",
   "Пусть приглашённый друг оплатит тариф: CUBE за него придут тебе в кошелёк.": "Davet ettiğin bir arkadaş bir tarife ödesin: onun için CUBE cüzdanına gelir.",
   "Мои покупки и продажи": "Alışlarım ve satışlarım",
@@ -5097,11 +5097,24 @@ CW.словарь('tr', {
   "тариф оплачен": "paket ödendi",
   "сверх предела на день": "günlük sınırın üstünde",
   "Приглашение засчитывается только тому, кто входит впервые. Бонус за вход даётся не больше чем за {н} друзей в сутки.": "Davet yalnızca ilk kez giren biri için sayılır. Giriş bonusu günde en fazla {н} arkadaş için verilir.",
-  "Ключи выдаются анонимно. Приглашения с того же устройства или из той же сети не засчитываются. Бонусные CUBE можно тратить внутри CubeWorld, но не выводить.": "Anahtarlar anonim verilir. Aynı cihazdan ya da aynı ağdan gelen davetler sayılmaz. Bonus CUBE'ler CubeWorld içinde harcanabilir ama çekilemez.",
+  "Ключи выдаются анонимно. Приглашения с того же устройства или из той же сети не засчитываются. Подаренные CUBE можно тратить внутри CubeWorld, но нельзя вывести деньгами.": "Anahtarlar anonim verilir. Aynı cihazdan ya da aynı ağdan gelen davetler sayılmaz. Bonus CUBE'ler CubeWorld içinde harcanabilir ama çekilemez.",
   "А когда друг оплатит тариф, тебе придёт ещё {н}% от его оплаты.": "Arkadaşın bir paket ödediğinde de ödemesinin %{н}'u sana gelir.",
 
   /* v=1321 · листать движением руки */
   "Листать движением руки": "El hareketiyle kaydır",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Elini kameranın önünde salla: yukarı ve aşağı kaydırır, sola ve sağa sürgüleri oynatır. Kamera görüntüsü hiçbir yere gönderilmez.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Kamera olmadan elle kaydırılamaz. Kameraya izin ver ve tekrar dokun.",
+
+  /* v=1320 · подарок за пополнение другом */
+  "Приведи друга, и получите по {н} CUBE": "Bir arkadaşını getir, ikiniz de {н}’er CUBE alın",
+  "Подарков за друзей на сегодня осталось: {н} из {всего}.": "Bugün kalan arkadaş hediyeleri: {н} / {всего}.",
+  "подарок получен": "hediye alındı",
+  "Когда друг впервые пополнит счёт, вы оба получите CUBE в подарок: тебе {мне}, другу {ему}.": "Bir arkadaşın ilk kez bakiye yüklediğinde ikiniz de CUBE alırsınız: sana {мне}, arkadaşına {ему}.",
+  "Ссылка заработает, когда ты сам хоть раз пополнишь счёт.": "Bağlantın, sen de en az bir kez bakiye yükledikten sonra çalışmaya başlar.",
+  "ждёт пополнения": "yükleme bekliyor",
+  "ждёт твоего пополнения": "senin yüklemeni bekliyor",
+  "Приглашение засчитывается только тому, кто входит впервые. Подарок за пополнение даётся не больше чем за {н} друзей в сутки.": "Davet yalnızca ilk kez giren kişi için sayılır. Yükleme bonusu günde en fazla {н} arkadaş için verilir.",
+  "Заходи в CubeWorld по моей ссылке: когда пополнишь счёт, мы оба получим CUBE в подарок.": "Bağlantımla CubeWorld’e gel: bakiye yüklediğinde ikimiz de CUBE bonusu alırız.",
+  "Подарок за пополнение по приглашению: +{н} CUBE": "Davetle yükleme bonusu: +{н} CUBE",
+  "{кто} пополнил счёт по твоему приглашению: +{н} CUBE": "{кто} davetinle bakiye yükledi: +{н} CUBE",
 });

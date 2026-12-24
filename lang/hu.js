@@ -4649,7 +4649,7 @@ CW.словарь('hu', {
   "Покажи свой QR-код или прочитай чужой.": "Mutasd meg a QR-kódodat, vagy olvass be másét.",
   "Здесь всё, что случилось, пока тебя не было.": "Itt van minden, ami a távollétedben történt.",
   "Приведи друга": "Hozz egy barátot",
-  "Пригласи друга: когда он войдёт по твоей ссылке, вы оба получите бонус CUBE.": "Hívj meg egy barátot: amikor belép a linkeddel, mindketten CUBE-bónuszt kaptok.",
+  "Пригласи друга: когда он пополнит счёт, вы оба получите CUBE в подарок.": "Hívj meg egy barátot: amikor feltölti a számláját, mindketten CUBE-bónuszt kaptok.",
   "Второй аккаунт": "Második fiók",
   "Можно держать несколько аккаунтов и переключаться между ними без выхода. Загляни, как это делается.": "Több fiókod is lehet, és kilépés nélkül válthatsz köztük. Nézd meg, hogyan.",
   "Установи Cube": "Telepítsd a Cube-ot",
@@ -5070,7 +5070,7 @@ CW.словарь('hu', {
   "Открой «Рефералы»": "Nyisd meg a „Meghívások” oldalt",
   "Здесь твоя ссылка-приглашение и все, кто пришёл по ней.": "Itt van a meghívó linked és mindenki, aki rajta keresztül érkezett.",
   "Как платят за друзей": "Mit hoznak a barátok",
-  "Ссылка у тебя одна и навсегда. Когда друг впервые войдёт по ней, вы оба сразу получите бонус CUBE, а когда он оплатит тариф, CUBE придут и тебе. Приглашения с того же устройства или из той же сети не засчитываются.": "Egy linked van, örökre. Amikor egy barátod először lép be vele, mindketten azonnal CUBE-bónuszt kaptok, és amikor kifizet egy csomagot, te is kapsz CUBE-ot. Az ugyanarról az eszközről vagy ugyanabból a hálózatból jövő meghívások nem számítanak.",
+  "Ссылка у тебя одна и навсегда. Когда друг впервые пополнит счёт, вы оба получите CUBE в подарок, а когда он оплатит тариф, CUBE придут и тебе. Подарок работает, если ты сам хоть раз пополнял счёт. Приглашения с того же устройства или из той же сети не засчитываются.": "Egy linked van, és örökre a tiéd. Amikor egy barátod először tölti fel a számláját, mindketten CUBE-bónuszt kaptok, és amikor csomagot fizet, te is kapsz CUBE-ot. A bónusz akkor jár, ha te magad legalább egyszer feltöltötted a számládat. Az ugyanarról az eszközről vagy ugyanabból a hálózatból jövő meghívások nem számítanak.",
   "Первый реферал": "Első fizető barát",
   "Пусть приглашённый друг оплатит тариф: CUBE за него придут тебе в кошелёк.": "Egy meghívott barátod fizessen ki egy csomagot: az érte járó CUBE a tárcádba érkezik.",
   "Мои покупки и продажи": "Vásárlásaim és eladásaim",
@@ -5097,11 +5097,24 @@ CW.словарь('hu', {
   "тариф оплачен": "csomag kifizetve",
   "сверх предела на день": "a napi korláton felül",
   "Приглашение засчитывается только тому, кто входит впервые. Бонус за вход даётся не больше чем за {н} друзей в сутки.": "A meghívás csak annak számít, aki először lép be. A belépési bónusz naponta legfeljebb {н} barát után jár.",
-  "Ключи выдаются анонимно. Приглашения с того же устройства или из той же сети не засчитываются. Бонусные CUBE можно тратить внутри CubeWorld, но не выводить.": "A kulcsokat névtelenül adjuk ki. Az ugyanarról az eszközről vagy ugyanabból a hálózatból jövő meghívások nem számítanak. A bónusz CUBE a CubeWorldön belül elkölthető, de nem vehető fel.",
+  "Ключи выдаются анонимно. Приглашения с того же устройства или из той же сети не засчитываются. Подаренные CUBE можно тратить внутри CubeWorld, но нельзя вывести деньгами.": "A kulcsokat névtelenül adjuk ki. Az ugyanarról az eszközről vagy ugyanabból a hálózatból jövő meghívások nem számítanak. A bónusz CUBE a CubeWorldön belül elkölthető, de nem vehető fel.",
   "А когда друг оплатит тариф, тебе придёт ещё {н}% от его оплаты.": "Amikor pedig a barátod kifizet egy csomagot, a fizetése {н}%-át is megkapod.",
 
   /* v=1321 · листать движением руки */
   "Листать движением руки": "Lapozás kézmozdulattal",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Mozgasd a kezed a kamera előtt: fel és le görget, balra és jobbra a csúszkasorokat lapozza. A kamera képe nem kerül elküldésre sehová.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Kamera nélkül nem lehet kézzel lapozni. Engedélyezd a kamerát, és koppints újra.",
+
+  /* v=1320 · подарок за пополнение другом */
+  "Приведи друга, и получите по {н} CUBE": "Hozz egy barátot, és fejenként {н} CUBE-ot kaptok",
+  "Подарков за друзей на сегодня осталось: {н} из {всего}.": "Ma még hátralévő ajándékok barátokért: {н} / {всего}.",
+  "подарок получен": "ajándék megérkezett",
+  "Когда друг впервые пополнит счёт, вы оба получите CUBE в подарок: тебе {мне}, другу {ему}.": "Amikor egy barátod először tölti fel a számláját, mindketten CUBE-ot kaptok: {мне} neked, {ему} a barátodnak.",
+  "Ссылка заработает, когда ты сам хоть раз пополнишь счёт.": "A linked akkor kezd működni, ha te magad legalább egyszer feltöltöd a számládat.",
+  "ждёт пополнения": "feltöltésre vár",
+  "ждёт твоего пополнения": "a te feltöltésedre vár",
+  "Приглашение засчитывается только тому, кто входит впервые. Подарок за пополнение даётся не больше чем за {н} друзей в сутки.": "A meghívás csak annál számít, aki először lép be. A feltöltési bónusz naponta legfeljebb {н} barát után jár.",
+  "Заходи в CubeWorld по моей ссылке: когда пополнишь счёт, мы оба получим CUBE в подарок.": "Gyere a CubeWorldbe a linkemmel: ha feltöltöd a számládat, mindketten CUBE-bónuszt kapunk.",
+  "Подарок за пополнение по приглашению: +{н} CUBE": "Feltöltési bónusz meghívásért: +{н} CUBE",
+  "{кто} пополнил счёт по твоему приглашению: +{н} CUBE": "{кто} feltöltötte a számláját a meghívásodra: +{н} CUBE",
 });

@@ -68,8 +68,8 @@ CW.словарь('da', {
     'Med stemmen virker næsten alt: afsnittene, spillet, formerne, figurerne, over halvfems kommandoer. Hele listen på alle tyve sprog er på siden Stemmekommandoer: den åbnes fra Udseende eller ved at sige «stemmekommandoer». Omskifteren mellem svar højt og svar stille er der også.',
   'Документы открываются из кабинета: меню аккаунта → «Документы». Их семь: пользовательское соглашение, политика конфиденциальности, правила сообщества, начисления и лимиты, свайп и платежи, подписка и ключи, камера и микрофон. Можно и голосом, скажи «документы».':
     'Dokumenterne åbnes fra kontomenuen → Dokumenter. De er syv: vilkårene, privatlivspolitikken, fællesskabets regler, belønninger og grænser, swap og betalinger, abonnement og nøgler, kamera og mikrofon. Det går med stemmen også, sig «dokumenter».',
-  "Пригласи друга по своей ссылке: когда он впервые войдёт, вы оба сразу получите бонус CUBE, а когда он оплатит подписку, CUBE придут и тебе. Ссылка в «Рефералах» и под кнопкой «Позвать друга».":
-    "Inviter en ven med dit link: når vennen kommer ind for første gang, får I begge en CUBE-bonus med det samme, og når vennen betaler et abonnement, får du også CUBE. Linket findes under »Invitationer« og bag knappen »Inviter en ven«.",
+  "Пригласи друга по своей ссылке: когда он впервые пополнит счёт, вы оба получите CUBE в подарок, а когда он оплатит подписку, CUBE придут и тебе. Подарок работает, если ты сам хоть раз пополнял счёт. Ссылка в «Рефералах» и под кнопкой «Позвать друга».":
+    "Inviter en ven med dit link: når vennen fylder op for første gang, får I begge en CUBE-bonus, og når vennen betaler for et abonnement, får du også CUBE. Bonussen gælder, hvis du selv har fyldt op mindst én gang. Linket findes under »Henvisninger« og under knappen »Inviter en ven«.",
   'Портфолио: витрина профиля: обложка, описание и работы. Оформление обложки и рамки меняется Цветом 3.':
     'Profilen er dit udstillingsvindue: forside, beskrivelse og arbejder. Udseendet af forsiden og rammen ændres med Farve 3.',
   'Аналитика показывает, что происходит с кубами и постами: просмотры, реакции, приток людей.':

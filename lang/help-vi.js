@@ -68,8 +68,8 @@ CW.словарь('vi', {
     'Bằng giọng nói hầu như làm được mọi thứ: các mục, trò chơi, hình dạng, nhân vật, hơn chín mươi lệnh. Danh sách đầy đủ bằng cả hai mươi thứ tiếng nằm ở trang Lệnh thoại: mở từ Giao diện hoặc nói «lệnh thoại». Công tắc trả lời thành tiếng hay im lặng cũng ở đó.',
   'Документы открываются из кабинета: меню аккаунта → «Документы». Их семь: пользовательское соглашение, политика конфиденциальности, правила сообщества, начисления и лимиты, свайп и платежи, подписка и ключи, камера и микрофон. Можно и голосом, скажи «документы».':
     'Tài liệu mở từ trình đơn tài khoản → Tài liệu. Có bảy bản: điều khoản sử dụng, chính sách riêng tư, quy tắc cộng đồng, phần thưởng và hạn mức, swap và thanh toán, đăng ký và chìa khóa, máy ảnh và micro. Bằng giọng nói cũng được, chỉ cần nói «tài liệu».',
-  "Пригласи друга по своей ссылке: когда он впервые войдёт, вы оба сразу получите бонус CUBE, а когда он оплатит подписку, CUBE придут и тебе. Ссылка в «Рефералах» и под кнопкой «Позвать друга».":
-    "Mời bạn bè bằng liên kết của bạn: khi người đó vào lần đầu, cả hai nhận ngay thưởng CUBE, và khi người đó trả tiền gói đăng ký, bạn cũng nhận CUBE. Liên kết nằm trong «Lời mời» và ở nút «Mời bạn bè».",
+  "Пригласи друга по своей ссылке: когда он впервые пополнит счёт, вы оба получите CUBE в подарок, а когда он оплатит подписку, CUBE придут и тебе. Подарок работает, если ты сам хоть раз пополнял счёт. Ссылка в «Рефералах» и под кнопкой «Позвать друга».":
+    "Mời bạn bè bằng liên kết của bạn: khi họ nạp tiền lần đầu, cả hai đều nhận thưởng CUBE, và khi họ trả tiền gói đăng ký, bạn cũng nhận CUBE. Thưởng chỉ áp dụng nếu chính bạn đã nạp tiền ít nhất một lần. Liên kết nằm trong «Giới thiệu» và dưới nút «Mời bạn bè».",
   'Портфолио: витрина профиля: обложка, описание и работы. Оформление обложки и рамки меняется Цветом 3.':
     'Trang cá nhân là tủ kính của bạn: ảnh bìa, mô tả và các tác phẩm. Dáng vẻ của bìa và khung đổi bằng Màu 3.',
   'Аналитика показывает, что происходит с кубами и постами: просмотры, реакции, приток людей.':

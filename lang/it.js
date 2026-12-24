@@ -4649,7 +4649,7 @@ CW.словарь('it', {
   "Покажи свой QR-код или прочитай чужой.": "Mostra il tuo codice QR o scansiona quello di un altro.",
   "Здесь всё, что случилось, пока тебя не было.": "Tutto quello che è successo mentre non c’eri.",
   "Приведи друга": "Porta un amico",
-  "Пригласи друга: когда он войдёт по твоей ссылке, вы оба получите бонус CUBE.": "Invita un amico: quando entra con il tuo link, ricevete entrambi un bonus in CUBE.",
+  "Пригласи друга: когда он пополнит счёт, вы оба получите CUBE в подарок.": "Invita un amico: quando ricarica, ricevete entrambi un bonus CUBE.",
   "Второй аккаунт": "Secondo account",
   "Можно держать несколько аккаунтов и переключаться между ними без выхода. Загляни, как это делается.": "Puoi avere più account e passare dall’uno all’altro senza uscire. Guarda come si fa.",
   "Установи Cube": "Installa Cube",
@@ -5070,7 +5070,7 @@ CW.словарь('it', {
   "Открой «Рефералы»": "Apri «Inviti»",
   "Здесь твоя ссылка-приглашение и все, кто пришёл по ней.": "Qui ci sono il tuo link d’invito e tutti quelli arrivati tramite esso.",
   "Как платят за друзей": "Come si guadagna con gli amici",
-  "Ссылка у тебя одна и навсегда. Когда друг впервые войдёт по ней, вы оба сразу получите бонус CUBE, а когда он оплатит тариф, CUBE придут и тебе. Приглашения с того же устройства или из той же сети не засчитываются.": "Hai un solo link, per sempre. Quando un amico entra per la prima volta con esso, ricevete subito entrambi un bonus in CUBE, e quando paga un piano, ricevi CUBE anche tu. Gli inviti dallo stesso dispositivo o dalla stessa rete non contano.",
+  "Ссылка у тебя одна и навсегда. Когда друг впервые пополнит счёт, вы оба получите CUBE в подарок, а когда он оплатит тариф, CUBE придут и тебе. Подарок работает, если ты сам хоть раз пополнял счёт. Приглашения с того же устройства или из той же сети не засчитываются.": "Hai un solo link ed è tuo per sempre. Quando un amico ricarica per la prima volta, ricevete entrambi un bonus CUBE, e quando paga un piano, ricevi CUBE anche tu. Il bonus funziona se hai ricaricato tu stesso almeno una volta. Gli inviti dallo stesso dispositivo o dalla stessa rete non contano.",
   "Первый реферал": "Primo invitato pagante",
   "Пусть приглашённый друг оплатит тариф: CUBE за него придут тебе в кошелёк.": "Fai pagare un piano a un amico invitato: i CUBE per lui arriveranno nel tuo portafoglio.",
   "Мои покупки и продажи": "I miei acquisti e vendite",
@@ -5097,11 +5097,24 @@ CW.словарь('it', {
   "тариф оплачен": "piano pagato",
   "сверх предела на день": "oltre il limite del giorno",
   "Приглашение засчитывается только тому, кто входит впервые. Бонус за вход даётся не больше чем за {н} друзей в сутки.": "Un invito conta solo per chi entra per la prima volta. Il bonus d'ingresso si riceve per non più di {н} amici al giorno.",
-  "Ключи выдаются анонимно. Приглашения с того же устройства или из той же сети не засчитываются. Бонусные CUBE можно тратить внутри CubeWorld, но не выводить.": "Le chiavi sono rilasciate in forma anonima. Gli inviti dallo stesso dispositivo o dalla stessa rete non contano. I CUBE bonus si possono spendere dentro CubeWorld, ma non prelevare.",
+  "Ключи выдаются анонимно. Приглашения с того же устройства или из той же сети не засчитываются. Подаренные CUBE можно тратить внутри CubeWorld, но нельзя вывести деньгами.": "Le chiavi sono rilasciate in forma anonima. Gli inviti dallo stesso dispositivo o dalla stessa rete non contano. I CUBE bonus si possono spendere dentro CubeWorld, ma non prelevare.",
   "А когда друг оплатит тариф, тебе придёт ещё {н}% от его оплаты.": "E quando il tuo amico paga un piano, ricevi anche il {н}% del suo pagamento.",
 
   /* v=1321 · листать движением руки */
   "Листать движением руки": "Scorri con la mano",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Muovi la mano davanti alla fotocamera: su e giù scorrono, sinistra e destra spostano i caroselli. Il video della fotocamera non viene inviato da nessuna parte.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Senza fotocamera non si può scorrere con la mano. Consenti la fotocamera e tocca di nuovo.",
+
+  /* v=1320 · подарок за пополнение другом */
+  "Приведи друга, и получите по {н} CUBE": "Porta un amico e riceverete {н} CUBE a testa",
+  "Подарков за друзей на сегодня осталось: {н} из {всего}.": "Regali per amici rimasti oggi: {н} su {всего}.",
+  "подарок получен": "regalo ricevuto",
+  "Когда друг впервые пополнит счёт, вы оба получите CUBE в подарок: тебе {мне}, другу {ему}.": "Quando un amico ricarica per la prima volta, ricevete entrambi CUBE: {мне} a te, {ему} al tuo amico.",
+  "Ссылка заработает, когда ты сам хоть раз пополнишь счёт.": "Il tuo link funzionerà quando avrai ricaricato tu stesso almeno una volta.",
+  "ждёт пополнения": "in attesa di ricarica",
+  "ждёт твоего пополнения": "in attesa della tua ricarica",
+  "Приглашение засчитывается только тому, кто входит впервые. Подарок за пополнение даётся не больше чем за {н} друзей в сутки.": "L’invito conta solo per chi entra per la prima volta. Il bonus di ricarica viene dato per non più di {н} amici al giorno.",
+  "Заходи в CubeWorld по моей ссылке: когда пополнишь счёт, мы оба получим CUBE в подарок.": "Entra in CubeWorld con il mio link: quando ricarichi, avremo entrambi un bonus CUBE.",
+  "Подарок за пополнение по приглашению: +{н} CUBE": "Bonus di ricarica per invito: +{н} CUBE",
+  "{кто} пополнил счёт по твоему приглашению: +{н} CUBE": "{кто} ha ricaricato con il tuo invito: +{н} CUBE",
 });
