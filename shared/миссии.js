@@ -1126,6 +1126,10 @@
         е.stopPropagation();
         /* Второе нажатие, пока включается, - передумали. */
         б.classList.add('ждёт');
+        /* Горит только одно: камера или микрофон. v=1332 */
+        [].forEach.call(слой.querySelectorAll('.дх-точка.пуск.горит'), function (д) {
+          if (д !== б) { д.classList.remove('горит'); д.setAttribute('aria-pressed', 'false'); }
+        });
         т.нажать().then(закрыть, закрыть);
       };
       слой.appendChild(б);
