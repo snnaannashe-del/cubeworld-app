@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   ЛИСТАТЬ ДВИЖЕНИЕМ РУКИ.  v=1325
+   ЛИСТАТЬ ДВИЖЕНИЕМ РУКИ.  v=1326
 
        CW.листатьРукой();          точка над духом (shared/миссии.js)
        CW.листание.идёт();         включено ли
@@ -590,6 +590,9 @@
       else окно.sessionStorage.removeItem(ПАМЯТЬ);
     } catch (е) {}
   }
+  function помним() {
+    try { return окно.sessionStorage.getItem(ПАМЯТЬ) === '1'; } catch (е) { return false; }
+  }
   function кнопки() {
     [].forEach.call(документ.querySelectorAll('[data-листать]'), function (б) {
       б.classList.toggle('горит', включено);
@@ -598,18 +601,29 @@
     });
   }
 
+  /* v=1326 · Нажали ещё раз, пока включается, - значит, передумали.
+     Прежде такое нажатие пропадало, и камера оставалась включённой. */
+  var заход = 0, уходим = false;
+  function отменить() {
+    заход++;
+    включаем = false;
+    кнопки();
+  }
   function включить(самоСобой) {
     if (включаем) return Promise.resolve(false);
+    var мой = ++заход;
     включаем = true;
     кнопки();
     return CW.нужен('shared/жесты.js').then(function () {
       return CW.жесты(true, true, смотреть);
     }).then(function (вышло) {
-      if (!вышло) return false;
+      if (!вышло || мой !== заход) return false;
       return завестиГлаз().then(function (г) { спросить = г; return true; });
     }).then(function (вышло) {
+      if (мой !== заход) return включено;
       включаем = false;
-      включено = !!вышло;
+      /* Камеру могли забрать, пока ехал глаз. */
+      включено = !!вышло && CW.жестыИдут() && CW.жестыЧьи() === смотреть;
       сброс(); тронутый = null;
       if (вышло) {
         помнить(true);
@@ -621,6 +635,7 @@
       кнопки();
       return включено;
     }).catch(function (е) {
+      if (мой !== заход) return включено;
       включаем = false;
       кнопки();
       if (CW.жесты) CW.жесты(false, true);      /* камеру впустую не держим */
@@ -635,32 +650,41 @@
      спрашиваем, пока не нажмут. */
   function продолжить() {
     if (включено || документ.hidden) return;
-    включить(true).then(function (да) { if (!да && !документ.hidden) помнить(false); }, function () {});
+    включить(true).then(function (да) { if (!да && !документ.hidden && !уходим) помнить(false); }, function () {});
   }
 
   CW.листание = {
     /* Без слов: гасит не человек, а программа. */
-    погасить: function () { помнить(false); return CW.жесты(false, true); },
+    погасить: function () { помнить(false); отменить(); return CW.жесты ? CW.жесты(false, true) : Promise.resolve(false); },
     идёт: function () { return включено; },
     продолжить: продолжить,
     нажать: function () {
-      if (!включено) return включить(false);
+      if (!включено && !включаем) return включить(false);
       помнить(false);
-      return CW.жесты(false);
+      отменить();
+      return CW.жесты ? CW.жесты(false) : Promise.resolve(false);
     }
   };
 
   /* Камеру погасили (свернули вкладку) или движение забрала игра. */
   документ.addEventListener('cw-жесты', function () {
+    var идут = !!(CW.жестыИдут && CW.жестыИдут());
+    /* Жесты выключили не здесь (в игре, в эфире) - на следующей странице
+       камера сама включаться не должна. А уход со страницы и свёрнутое
+       приложение - это не «выключили». v=1326 */
+    if (!идут && !уходим && !документ.hidden && !включаем) помнить(false);
     if (!включено) return;
-    включено = !!(CW.жестыИдут && CW.жестыИдут()) && CW.жестыЧьи() === смотреть;
+    включено = идут && CW.жестыЧьи() === смотреть;
     кнопки();
   });
+  окно.addEventListener('pagehide', function () { уходим = true; if (включаем) отменить(); }, true);
+  окно.addEventListener('pageshow', function (е) {
+    уходим = false;
+    if (е.persisted && помним()) продолжить();
+  });
   документ.addEventListener('visibilitychange', function () {
-    if (документ.hidden) return;
-    var было = null;
-    try { было = окно.sessionStorage.getItem(ПАМЯТЬ); } catch (е) {}
-    if (было === '1') продолжить();
+    if (документ.hidden) { if (включаем) отменить(); return; }
+    if (помним()) продолжить();
   });
   ['touchstart', 'touchmove', 'pointerdown'].forEach(function (с) {
     документ.addEventListener(с, тронули, { capture: true, passive: true });
