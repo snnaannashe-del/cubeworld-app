@@ -5106,6 +5106,7 @@ CW.словарь('hu', {
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Kamera nélkül nem lehet kézzel lapozni. Engedélyezd a kamerát, és koppints újra.",
 
   /* v=1320 · подарок за пополнение другом */
+  "Друг впервые пополнил счёт, вы оба получаете CUBE на счёт: {мне} тебе и {ему} другу.": "A barátod először töltötte fel a számláját, és mindketten CUBE-ot kaptok a számlátokra: {мне} neked és {ему} a barátodnak.",
   "Приведи друга, и получите по {н} CUBE": "Hozz egy barátot, és fejenként {н} CUBE-ot kaptok",
   "Подарков за друзей на сегодня осталось: {н} из {всего}.": "Ma még hátralévő ajándékok barátokért: {н} / {всего}.",
   "подарок получен": "ajándék megérkezett",

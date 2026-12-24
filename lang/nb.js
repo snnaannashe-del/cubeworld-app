@@ -5106,6 +5106,7 @@ CW.словарь('nb', {
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Uten kamera kan du ikke rulle med hånden. Tillat kameraet og trykk en gang til.",
 
   /* v=1320 · подарок за пополнение другом */
+  "Друг впервые пополнил счёт, вы оба получаете CUBE на счёт: {мне} тебе и {ему} другу.": "Vennen din fyller på for første gang, og dere får begge CUBE på kontoen: {мне} til deg og {ему} til vennen din.",
   "Приведи друга, и получите по {н} CUBE": "Ta med en venn, så får dere {н} CUBE hver",
   "Подарков за друзей на сегодня осталось: {н} из {всего}.": "Gaver for venner igjen i dag: {н} av {всего}.",
   "подарок получен": "gave mottatt",

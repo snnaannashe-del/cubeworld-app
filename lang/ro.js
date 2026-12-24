@@ -5106,6 +5106,7 @@ CW.словарь('ro', {
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Fără cameră nu poți derula cu mâna. Permite camera și apasă din nou.",
 
   /* v=1320 · подарок за пополнение другом */
+  "Друг впервые пополнил счёт, вы оба получаете CUBE на счёт: {мне} тебе и {ему} другу.": "Prietenul și-a alimentat contul prima dată și primiți amândoi CUBE în cont: {мне} pentru tine și {ему} pentru prieten.",
   "Приведи друга, и получите по {н} CUBE": "Adu un prieten și primiți fiecare câte {н} CUBE",
   "Подарков за друзей на сегодня осталось: {н} из {всего}.": "Cadouri pentru prieteni rămase azi: {н} din {всего}.",
   "подарок получен": "cadou primit",

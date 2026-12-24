@@ -5106,6 +5106,7 @@ CW.словарь('fi', {
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Ilman kameraa kädellä ei voi selata. Salli kamera ja napauta uudelleen.",
 
   /* v=1320 · подарок за пополнение другом */
+  "Друг впервые пополнил счёт, вы оба получаете CUBE на счёт: {мне} тебе и {ему} другу.": "Ystäväsi lataa saldoa ensimmäistä kertaa, ja saatte molemmat CUBEja tilille: {мне} sinulle ja {ему} ystävällesi.",
   "Приведи друга, и получите по {н} CUBE": "Tuo ystävä, niin saatte kumpikin {н} CUBEa",
   "Подарков за друзей на сегодня осталось: {н} из {всего}.": "Ystävälahjoja jäljellä tänään: {н} / {всего}.",
   "подарок получен": "lahja saatu",
