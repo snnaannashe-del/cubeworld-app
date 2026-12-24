@@ -5104,7 +5104,4 @@ CW.словарь('id', {
   "Листать движением руки": "Gulir dengan gerakan tangan",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Gerakkan tangan di depan kamera: atas dan bawah menggulir, kiri dan kanan menggeser slider. Video kamera tidak dikirim ke mana pun.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Tanpa kamera, menggulir dengan tangan tidak bisa. Izinkan kamera dan ketuk lagi.",
-  "Пока видео звучит, микрофон ждёт. Останови видео и скажи команду.": "Selama video bersuara, mikrofon menunggu. Jeda video dan ucapkan perintah.",
-  "Слушаю. Скажи команду": "Mendengarkan. Ucapkan perintah",
-  "жду, пока видео звучит": "menunggu selama video bersuara",
 });

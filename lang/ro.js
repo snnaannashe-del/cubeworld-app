@@ -5104,7 +5104,4 @@ CW.словарь('ro', {
   "Листать движением руки": "Derulează cu mâna",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Mișcă mâna în fața camerei: sus și jos derulează, stânga și dreapta mută caruselele. Imaginea camerei nu este trimisă nicăieri.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Fără cameră nu poți derula cu mâna. Permite camera și apasă din nou.",
-  "Пока видео звучит, микрофон ждёт. Останови видео и скажи команду.": "Cât timp videoul are sunet, microfonul așteaptă. Oprește videoul și spune o comandă.",
-  "Слушаю. Скажи команду": "Ascult. Spune o comandă",
-  "жду, пока видео звучит": "aștept cât timp videoul are sunet",
 });
