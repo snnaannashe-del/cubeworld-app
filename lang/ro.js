@@ -4649,7 +4649,7 @@ CW.словарь('ro', {
   "Покажи свой QR-код или прочитай чужой.": "Arată-ți codul QR sau scanează-l pe al altcuiva.",
   "Здесь всё, что случилось, пока тебя не было.": "Aici e tot ce s-a întâmplat cât ai lipsit.",
   "Приведи друга": "Adu un prieten",
-  "Пригласи друга: когда он войдёт по твоей ссылке, вы оба получите бонус CUBE.": "Invită un prieten: când intră prin linkul tău, primiți amândoi un bonus în CUBE.",
+  "Пригласи друга: когда он пополнит счёт, вы оба получите CUBE в подарок.": "Invită un prieten: când își alimentează contul, primiți amândoi un bonus CUBE.",
   "Второй аккаунт": "Al doilea cont",
   "Можно держать несколько аккаунтов и переключаться между ними без выхода. Загляни, как это делается.": "Poți avea mai multe conturi și să treci de la unul la altul fără să ieși. Vezi cum se face.",
   "Установи Cube": "Instalează Cube",
@@ -5070,7 +5070,7 @@ CW.словарь('ro', {
   "Открой «Рефералы»": "Deschide „Invitații”",
   "Здесь твоя ссылка-приглашение и все, кто пришёл по ней.": "Aici sunt linkul tău de invitație și toți cei care au venit prin el.",
   "Как платят за друзей": "Cum se plătește pentru prieteni",
-  "Ссылка у тебя одна и навсегда. Когда друг впервые войдёт по ней, вы оба сразу получите бонус CUBE, а когда он оплатит тариф, CUBE придут и тебе. Приглашения с того же устройства или из той же сети не засчитываются.": "Ai un singur link, pentru totdeauna. Când un prieten intră prima dată prin el, primiți amândoi pe loc un bonus în CUBE, iar când plătește un plan, primești și tu CUBE. Invitațiile de pe același dispozitiv sau din aceeași rețea nu se socotesc.",
+  "Ссылка у тебя одна и навсегда. Когда друг впервые пополнит счёт, вы оба получите CUBE в подарок, а когда он оплатит тариф, CUBE придут и тебе. Подарок работает, если ты сам хоть раз пополнял счёт. Приглашения с того же устройства или из той же сети не засчитываются.": "Ai un singur link și e al tău pentru totdeauna. Când un prieten își alimentează contul prima dată, primiți amândoi un bonus CUBE, iar când plătește un plan, primești și tu CUBE. Bonusul funcționează dacă ți-ai alimentat și tu contul măcar o dată. Invitațiile de pe același dispozitiv sau din aceeași rețea nu se pun.",
   "Первый реферал": "Primul invitat plătitor",
   "Пусть приглашённый друг оплатит тариф: CUBE за него придут тебе в кошелёк.": "Fă ca un prieten invitat să plătească un abonament: CUBE pentru el vin în portofelul tău.",
   "Мои покупки и продажи": "Cumpărăturile și vânzările mele",
@@ -5097,11 +5097,24 @@ CW.словарь('ro', {
   "тариф оплачен": "plan plătit",
   "сверх предела на день": "peste limita zilei",
   "Приглашение засчитывается только тому, кто входит впервые. Бонус за вход даётся не больше чем за {н} друзей в сутки.": "O invitație se socotește doar pentru cine intră prima dată. Bonusul de intrare se dă pentru cel mult {н} prieteni pe zi.",
-  "Ключи выдаются анонимно. Приглашения с того же устройства или из той же сети не засчитываются. Бонусные CUBE можно тратить внутри CubeWorld, но не выводить.": "Cheile se dau anonim. Invitațiile de pe același dispozitiv sau din aceeași rețea nu se socotesc. CUBE bonus se pot cheltui în CubeWorld, dar nu se pot retrage.",
+  "Ключи выдаются анонимно. Приглашения с того же устройства или из той же сети не засчитываются. Подаренные CUBE можно тратить внутри CubeWorld, но нельзя вывести деньгами.": "Cheile se dau anonim. Invitațiile de pe același dispozitiv sau din aceeași rețea nu se socotesc. CUBE bonus se pot cheltui în CubeWorld, dar nu se pot retrage.",
   "А когда друг оплатит тариф, тебе придёт ещё {н}% от его оплаты.": "Iar când prietenul plătește un plan, mai primești {н}% din plata lui.",
 
   /* v=1321 · листать движением руки */
   "Листать движением руки": "Derulează cu mâna",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Mișcă mâna în fața camerei: sus și jos derulează, stânga și dreapta mută caruselele. Imaginea camerei nu este trimisă nicăieri.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Fără cameră nu poți derula cu mâna. Permite camera și apasă din nou.",
+
+  /* v=1320 · подарок за пополнение другом */
+  "Приведи друга, и получите по {н} CUBE": "Adu un prieten și primiți fiecare câte {н} CUBE",
+  "Подарков за друзей на сегодня осталось: {н} из {всего}.": "Cadouri pentru prieteni rămase azi: {н} din {всего}.",
+  "подарок получен": "cadou primit",
+  "Когда друг впервые пополнит счёт, вы оба получите CUBE в подарок: тебе {мне}, другу {ему}.": "Când un prieten își alimentează contul prima dată, primiți amândoi CUBE: {мне} pentru tine, {ему} pentru prieten.",
+  "Ссылка заработает, когда ты сам хоть раз пополнишь счёт.": "Linkul tău va funcționa după ce îți alimentezi și tu contul măcar o dată.",
+  "ждёт пополнения": "așteaptă alimentarea",
+  "ждёт твоего пополнения": "așteaptă alimentarea ta",
+  "Приглашение засчитывается только тому, кто входит впервые. Подарок за пополнение даётся не больше чем за {н} друзей в сутки.": "Invitația contează doar pentru cine intră prima dată. Bonusul de alimentare se dă pentru cel mult {н} prieteni pe zi.",
+  "Заходи в CubeWorld по моей ссылке: когда пополнишь счёт, мы оба получим CUBE в подарок.": "Intră în CubeWorld cu linkul meu: când îți alimentezi contul, primim amândoi un bonus CUBE.",
+  "Подарок за пополнение по приглашению: +{н} CUBE": "Bonus de alimentare prin invitație: +{н} CUBE",
+  "{кто} пополнил счёт по твоему приглашению: +{н} CUBE": "{кто} și-a alimentat contul prin invitația ta: +{н} CUBE",
 });

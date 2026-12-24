@@ -4649,7 +4649,7 @@ CW.словарь('id', {
   "Покажи свой QR-код или прочитай чужой.": "Tunjukkan kode QR-mu atau pindai milik orang lain.",
   "Здесь всё, что случилось, пока тебя не было.": "Semua yang terjadi selama kamu pergi.",
   "Приведи друга": "Ajak teman",
-  "Пригласи друга: когда он войдёт по твоей ссылке, вы оба получите бонус CUBE.": "Ajak teman: saat ia masuk lewat tautanmu, kalian berdua dapat bonus CUBE.",
+  "Пригласи друга: когда он пополнит счёт, вы оба получите CUBE в подарок.": "Undang teman: saat dia mengisi saldo, kalian berdua mendapat bonus CUBE.",
   "Второй аккаунт": "Akun kedua",
   "Можно держать несколько аккаунтов и переключаться между ними без выхода. Загляни, как это делается.": "Kamu bisa punya beberapa akun dan berpindah tanpa keluar. Lihat caranya.",
   "Установи Cube": "Pasang Cube",
@@ -5070,7 +5070,7 @@ CW.словарь('id', {
   "Открой «Рефералы»": "Buka «Undangan»",
   "Здесь твоя ссылка-приглашение и все, кто пришёл по ней.": "Di sini ada tautan undanganmu dan semua orang yang datang lewat tautan itu.",
   "Как платят за друзей": "Bagaimana teman menguntungkan",
-  "Ссылка у тебя одна и навсегда. Когда друг впервые войдёт по ней, вы оба сразу получите бонус CUBE, а когда он оплатит тариф, CUBE придут и тебе. Приглашения с того же устройства или из той же сети не засчитываются.": "Tautanmu satu dan untuk selamanya. Saat teman masuk lewat tautan itu untuk pertama kali, kalian berdua langsung dapat bonus CUBE, dan saat ia membayar paket, kamu juga dapat CUBE. Undangan dari perangkat yang sama atau jaringan yang sama tidak dihitung.",
+  "Ссылка у тебя одна и навсегда. Когда друг впервые пополнит счёт, вы оба получите CUBE в подарок, а когда он оплатит тариф, CUBE придут и тебе. Подарок работает, если ты сам хоть раз пополнял счёт. Приглашения с того же устройства или из той же сети не засчитываются.": "Tautanmu hanya satu dan milikmu selamanya. Saat teman mengisi saldo untuk pertama kali, kalian berdua mendapat bonus CUBE, dan saat dia membayar paket, kamu juga mendapat CUBE. Bonus berlaku jika kamu sendiri pernah mengisi saldo setidaknya sekali. Undangan dari perangkat yang sama atau jaringan yang sama tidak dihitung.",
   "Первый реферал": "Teman pertama yang membayar",
   "Пусть приглашённый друг оплатит тариф: CUBE за него придут тебе в кошелёк.": "Ajak teman yang diundang membayar langganan: CUBE untuknya masuk ke dompetmu.",
   "Мои покупки и продажи": "Pembelian dan penjualanku",
@@ -5097,11 +5097,24 @@ CW.словарь('id', {
   "тариф оплачен": "paket dibayar",
   "сверх предела на день": "melebihi batas hari ini",
   "Приглашение засчитывается только тому, кто входит впервые. Бонус за вход даётся не больше чем за {н} друзей в сутки.": "Undangan hanya dihitung untuk orang yang masuk pertama kali. Bonus masuk diberikan untuk paling banyak {н} teman per hari.",
-  "Ключи выдаются анонимно. Приглашения с того же устройства или из той же сети не засчитываются. Бонусные CUBE можно тратить внутри CubeWorld, но не выводить.": "Kunci diberikan secara anonim. Undangan dari perangkat yang sama atau jaringan yang sama tidak dihitung. CUBE bonus bisa dibelanjakan di dalam CubeWorld, tetapi tidak bisa ditarik.",
+  "Ключи выдаются анонимно. Приглашения с того же устройства или из той же сети не засчитываются. Подаренные CUBE можно тратить внутри CubeWorld, но нельзя вывести деньгами.": "Kunci diberikan secara anonim. Undangan dari perangkat yang sama atau jaringan yang sama tidak dihitung. CUBE bonus bisa dibelanjakan di dalam CubeWorld, tetapi tidak bisa ditarik.",
   "А когда друг оплатит тариф, тебе придёт ещё {н}% от его оплаты.": "Dan saat temanmu membayar paket, kamu dapat lagi {н}% dari pembayarannya.",
 
   /* v=1321 · листать движением руки */
   "Листать движением руки": "Gulir dengan gerakan tangan",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Gerakkan tangan di depan kamera: atas dan bawah menggulir, kiri dan kanan menggeser slider. Video kamera tidak dikirim ke mana pun.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Tanpa kamera, menggulir dengan tangan tidak bisa. Izinkan kamera dan ketuk lagi.",
+
+  /* v=1320 · подарок за пополнение другом */
+  "Приведи друга, и получите по {н} CUBE": "Ajak teman, dan kalian masing-masing dapat {н} CUBE",
+  "Подарков за друзей на сегодня осталось: {н} из {всего}.": "Hadiah untuk teman yang tersisa hari ini: {н} dari {всего}.",
+  "подарок получен": "hadiah diterima",
+  "Когда друг впервые пополнит счёт, вы оба получите CUBE в подарок: тебе {мне}, другу {ему}.": "Saat teman mengisi saldo untuk pertama kali, kalian berdua mendapat CUBE: {мне} untukmu, {ему} untuk temanmu.",
+  "Ссылка заработает, когда ты сам хоть раз пополнишь счёт.": "Tautanmu mulai berfungsi setelah kamu sendiri mengisi saldo setidaknya sekali.",
+  "ждёт пополнения": "menunggu isi saldo",
+  "ждёт твоего пополнения": "menunggu isi saldomu",
+  "Приглашение засчитывается только тому, кто входит впервые. Подарок за пополнение даётся не больше чем за {н} друзей в сутки.": "Undangan hanya dihitung untuk orang yang masuk pertama kali. Bonus isi saldo diberikan untuk paling banyak {н} teman per hari.",
+  "Заходи в CubeWorld по моей ссылке: когда пополнишь счёт, мы оба получим CUBE в подарок.": "Masuk ke CubeWorld lewat tautanku: saat kamu mengisi saldo, kita berdua dapat bonus CUBE.",
+  "Подарок за пополнение по приглашению: +{н} CUBE": "Bonus isi saldo dari undangan: +{н} CUBE",
+  "{кто} пополнил счёт по твоему приглашению: +{н} CUBE": "{кто} mengisi saldo lewat undanganmu: +{н} CUBE",
 });

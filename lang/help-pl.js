@@ -68,8 +68,8 @@ CW.словарь('pl', {
     'Głosem działa prawie wszystko: działy, gra, kształty, postacie, ponad dziewięćdziesiąt komend. Pełna lista we wszystkich dwudziestu językach jest na stronie Komendy głosowe: otwiera się z Wyglądu albo słowami «komendy głosowe». Przełącznik odpowiadania na głos lub po cichu jest tam samo.',
   'Документы открываются из кабинета: меню аккаунта → «Документы». Их семь: пользовательское соглашение, политика конфиденциальности, правила сообщества, начисления и лимиты, свайп и платежи, подписка и ключи, камера и микрофон. Можно и голосом, скажи «документы».':
     'Dokumenty otwierają się z menu konta → Dokumenty. Jest ich siedem: warunki korzystania, polityka prywatności, zasady społeczności, naliczenia i limity, swap i płatności, subskrypcja i klucze, kamera i mikrofon. Można też głosem, powiedz «dokumenty».',
-  "Пригласи друга по своей ссылке: когда он впервые войдёт, вы оба сразу получите бонус CUBE, а когда он оплатит подписку, CUBE придут и тебе. Ссылка в «Рефералах» и под кнопкой «Позвать друга».":
-    "Zaproś znajomego przez swój link: gdy wejdzie po raz pierwszy, oboje od razu dostaniecie bonus CUBE, a gdy opłaci subskrypcję, CUBE trafią też do ciebie. Link jest w „Poleceniach” i pod przyciskiem „Zaproś znajomego”.",
+  "Пригласи друга по своей ссылке: когда он впервые пополнит счёт, вы оба получите CUBE в подарок, а когда он оплатит подписку, CUBE придут и тебе. Подарок работает, если ты сам хоть раз пополнял счёт. Ссылка в «Рефералах» и под кнопкой «Позвать друга».":
+    "Zaproś znajomego swoim linkiem: gdy pierwszy raz doładuje konto, oboje dostaniecie bonus CUBE, a gdy opłaci subskrypcję, ty też dostaniesz CUBE. Bonus działa, jeśli sam choć raz doładowałeś konto. Link jest w „Poleceniach” i pod przyciskiem „Zaproś znajomego”.",
   'Портфолио: витрина профиля: обложка, описание и работы. Оформление обложки и рамки меняется Цветом 3.':
     'Portfolio to witryna profilu: okładka, opis i prace. Wygląd okładki i ramki zmienia Kolor 3.',
   'Аналитика показывает, что происходит с кубами и постами: просмотры, реакции, приток людей.':

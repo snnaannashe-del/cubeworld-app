@@ -68,8 +68,8 @@ CW.словарь('tr', {
     'Sesle neredeyse her şey çalışır: bölümler, oyun, şekiller, karakterler, doksandan fazla komut. Yirmi dilin tamamındaki tam liste Sesli komutlar sayfasındadır: Görünüm\'den açılır ya da «sesli komutlar» denir. Sesli mi sessiz mi yanıt verileceği düğmesi de oradadır.',
   'Документы открываются из кабинета: меню аккаунта → «Документы». Их семь: пользовательское соглашение, политика конфиденциальности, правила сообщества, начисления и лимиты, свайп и платежи, подписка и ключи, камера и микрофон. Можно и голосом, скажи «документы».':
     'Belgeler hesap menüsünden açılır: Hesap menüsü → Belgeler. Yedi tane: kullanım koşulları, gizlilik politikası, topluluk kuralları, kazançlar ve sınırlar, swap ve ödemeler, abonelik ve anahtarlar, kamera ve mikrofon. Sesle de olur, «belgeler» de yeter.',
-  "Пригласи друга по своей ссылке: когда он впервые войдёт, вы оба сразу получите бонус CUBE, а когда он оплатит подписку, CUBE придут и тебе. Ссылка в «Рефералах» и под кнопкой «Позвать друга».":
-    "Bağlantınla bir arkadaşını davet et: ilk kez girdiğinde ikiniz de hemen CUBE bonusu alırsınız, abonelik ödediğinde de sana CUBE gelir. Bağlantı «Davetler» bölümünde ve «Arkadaşını davet et» düğmesinde.",
+  "Пригласи друга по своей ссылке: когда он впервые пополнит счёт, вы оба получите CUBE в подарок, а когда он оплатит подписку, CUBE придут и тебе. Подарок работает, если ты сам хоть раз пополнял счёт. Ссылка в «Рефералах» и под кнопкой «Позвать друга».":
+    "Bağlantınla bir arkadaşını davet et: ilk kez bakiye yüklediğinde ikiniz de CUBE bonusu alırsınız; abonelik için ödeme yaptığında sana da CUBE gelir. Bonus, sen de en az bir kez bakiye yüklediysen geçerlidir. Bağlantı «Davetler» bölümünde ve «Arkadaşını davet et» düğmesinin altında.",
   'Портфолио: витрина профиля: обложка, описание и работы. Оформление обложки и рамки меняется Цветом 3.':
     'Portföy, profilin vitrinidir: kapak, açıklama ve işler. Kapağın ve çerçevenin görünümü Renk 3 ile değişir.',
   'Аналитика показывает, что происходит с кубами и постами: просмотры, реакции, приток людей.':

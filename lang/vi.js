@@ -4649,7 +4649,7 @@ CW.словарь('vi', {
   "Покажи свой QR-код или прочитай чужой.": "Hiện mã QR của bạn hoặc quét mã của người khác.",
   "Здесь всё, что случилось, пока тебя не было.": "Mọi điều đã xảy ra khi bạn vắng mặt.",
   "Приведи друга": "Rủ bạn bè",
-  "Пригласи друга: когда он войдёт по твоей ссылке, вы оба получите бонус CUBE.": "Mời một người bạn: khi người đó vào bằng liên kết của bạn, cả hai nhận thưởng CUBE.",
+  "Пригласи друга: когда он пополнит счёт, вы оба получите CUBE в подарок.": "Mời một người bạn: khi họ nạp tiền, cả hai đều nhận thưởng CUBE.",
   "Второй аккаунт": "Tài khoản thứ hai",
   "Можно держать несколько аккаунтов и переключаться между ними без выхода. Загляни, как это делается.": "Bạn có thể có nhiều tài khoản và chuyển qua lại mà không cần đăng xuất. Xem cách làm.",
   "Установи Cube": "Cài Cube",
@@ -5070,7 +5070,7 @@ CW.словарь('vi', {
   "Открой «Рефералы»": "Mở «Lời mời»",
   "Здесь твоя ссылка-приглашение и все, кто пришёл по ней.": "Đây là liên kết mời của bạn và tất cả những ai đến qua nó.",
   "Как платят за друзей": "Bạn bè mang lại gì",
-  "Ссылка у тебя одна и навсегда. Когда друг впервые войдёт по ней, вы оба сразу получите бонус CUBE, а когда он оплатит тариф, CUBE придут и тебе. Приглашения с того же устройства или из той же сети не засчитываются.": "Bạn có một liên kết, mãi mãi. Khi một người bạn vào lần đầu bằng liên kết đó, cả hai nhận ngay thưởng CUBE, và khi người đó trả tiền một gói, bạn cũng nhận CUBE. Lời mời từ cùng thiết bị hoặc cùng mạng không được tính.",
+  "Ссылка у тебя одна и навсегда. Когда друг впервые пополнит счёт, вы оба получите CUBE в подарок, а когда он оплатит тариф, CUBE придут и тебе. Подарок работает, если ты сам хоть раз пополнял счёт. Приглашения с того же устройства или из той же сети не засчитываются.": "Bạn chỉ có một liên kết và nó là của bạn mãi mãi. Khi bạn bè nạp tiền lần đầu, cả hai đều nhận thưởng CUBE, và khi họ trả tiền gói, bạn cũng nhận CUBE. Thưởng chỉ áp dụng nếu chính bạn đã nạp tiền ít nhất một lần. Lời mời từ cùng thiết bị hoặc cùng mạng không được tính.",
   "Первый реферал": "Người bạn đầu tiên trả tiền",
   "Пусть приглашённый друг оплатит тариф: CUBE за него придут тебе в кошелёк.": "Để một người bạn được mời trả tiền gói cước: CUBE cho người đó sẽ về ví của bạn.",
   "Мои покупки и продажи": "Đơn mua và bán của tôi",
@@ -5097,11 +5097,24 @@ CW.словарь('vi', {
   "тариф оплачен": "đã trả gói",
   "сверх предела на день": "vượt giới hạn trong ngày",
   "Приглашение засчитывается только тому, кто входит впервые. Бонус за вход даётся не больше чем за {н} друзей в сутки.": "Lời mời chỉ được tính cho người vào lần đầu. Thưởng khi vào được trao cho tối đa {н} người bạn mỗi ngày.",
-  "Ключи выдаются анонимно. Приглашения с того же устройства или из той же сети не засчитываются. Бонусные CUBE можно тратить внутри CubeWorld, но не выводить.": "Khóa được cấp ẩn danh. Lời mời từ cùng thiết bị hoặc cùng mạng không được tính. CUBE thưởng có thể tiêu trong CubeWorld nhưng không thể rút.",
+  "Ключи выдаются анонимно. Приглашения с того же устройства или из той же сети не засчитываются. Подаренные CUBE можно тратить внутри CubeWorld, но нельзя вывести деньгами.": "Khóa được cấp ẩn danh. Lời mời từ cùng thiết bị hoặc cùng mạng không được tính. CUBE thưởng có thể tiêu trong CubeWorld nhưng không thể rút.",
   "А когда друг оплатит тариф, тебе придёт ещё {н}% от его оплаты.": "Và khi người bạn trả tiền một gói, bạn nhận thêm {н}% số tiền họ trả.",
 
   /* v=1321 · листать движением руки */
   "Листать движением руки": "Cuộn bằng tay",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Vẫy tay trước camera: lên và xuống để cuộn, trái và phải để lướt các dải trượt. Video từ camera không được gửi đi đâu cả.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Không có camera thì không cuộn bằng tay được. Hãy cho phép camera rồi chạm lại.",
+
+  /* v=1320 · подарок за пополнение другом */
+  "Приведи друга, и получите по {н} CUBE": "Rủ một người bạn, mỗi người nhận {н} CUBE",
+  "Подарков за друзей на сегодня осталось: {н} из {всего}.": "Quà cho bạn bè còn lại hôm nay: {н} trên {всего}.",
+  "подарок получен": "đã nhận quà",
+  "Когда друг впервые пополнит счёт, вы оба получите CUBE в подарок: тебе {мне}, другу {ему}.": "Khi bạn bè nạp tiền lần đầu, cả hai đều nhận CUBE: bạn {мне}, bạn bè {ему}.",
+  "Ссылка заработает, когда ты сам хоть раз пополнишь счёт.": "Liên kết của bạn sẽ hoạt động sau khi chính bạn nạp tiền ít nhất một lần.",
+  "ждёт пополнения": "đang chờ nạp tiền",
+  "ждёт твоего пополнения": "đang chờ bạn nạp tiền",
+  "Приглашение засчитывается только тому, кто входит впервые. Подарок за пополнение даётся не больше чем за {н} друзей в сутки.": "Lời mời chỉ được tính cho người vào lần đầu. Thưởng nạp tiền chỉ được trao cho tối đa {н} người bạn mỗi ngày.",
+  "Заходи в CubeWorld по моей ссылке: когда пополнишь счёт, мы оба получим CUBE в подарок.": "Vào CubeWorld qua liên kết của mình nhé: khi bạn nạp tiền, cả hai chúng ta đều nhận thưởng CUBE.",
+  "Подарок за пополнение по приглашению: +{н} CUBE": "Thưởng nạp tiền qua lời mời: +{н} CUBE",
+  "{кто} пополнил счёт по твоему приглашению: +{н} CUBE": "{кто} đã nạp tiền qua lời mời của bạn: +{н} CUBE",
 });

@@ -4649,7 +4649,7 @@ CW.словарь('cs', {
   "Покажи свой QR-код или прочитай чужой.": "Ukaž svůj QR kód nebo načti cizí.",
   "Здесь всё, что случилось, пока тебя не было.": "Tady je všechno, co se stalo, když jsi tu nebyl.",
   "Приведи друга": "Přiveď přítele",
-  "Пригласи друга: когда он войдёт по твоей ссылке, вы оба получите бонус CUBE.": "Pozvi přítele: až vstoupí přes tvůj odkaz, oba dostanete bonus CUBE.",
+  "Пригласи друга: когда он пополнит счёт, вы оба получите CUBE в подарок.": "Pozvi přítele: až si dobije účet, oba dostanete bonus CUBE.",
   "Второй аккаунт": "Druhý účet",
   "Можно держать несколько аккаунтов и переключаться между ними без выхода. Загляни, как это делается.": "Můžeš mít více účtů a přepínat mezi nimi bez odhlášení. Podívej se, jak na to.",
   "Установи Cube": "Nainstaluj Cube",
@@ -5070,7 +5070,7 @@ CW.словарь('cs', {
   "Открой «Рефералы»": "Otevři „Pozvánky“",
   "Здесь твоя ссылка-приглашение и все, кто пришёл по ней.": "Tady je tvůj odkaz s pozvánkou a všichni, kdo přes něj přišli.",
   "Как платят за друзей": "Co vynesou přátelé",
-  "Ссылка у тебя одна и навсегда. Когда друг впервые войдёт по ней, вы оба сразу получите бонус CUBE, а когда он оплатит тариф, CUBE придут и тебе. Приглашения с того же устройства или из той же сети не засчитываются.": "Odkaz máš jeden a navždy. Když přes něj přítel poprvé vstoupí, oba hned dostanete bonus CUBE, a až zaplatí tarif, CUBE přijdou i tobě. Pozvánky ze stejného zařízení nebo ze stejné sítě se nepočítají.",
+  "Ссылка у тебя одна и навсегда. Когда друг впервые пополнит счёт, вы оба получите CUBE в подарок, а когда он оплатит тариф, CUBE придут и тебе. Подарок работает, если ты сам хоть раз пополнял счёт. Приглашения с того же устройства или из той же сети не засчитываются.": "Odkaz máš jeden a navždy. Když si přítel poprvé dobije účet, oba dostanete bonus CUBE, a když zaplatí tarif, CUBE přijdou i tobě. Bonus platí, pokud sis sám aspoň jednou dobil účet. Pozvánky ze stejného zařízení nebo ze stejné sítě se nepočítají.",
   "Первый реферал": "První platící přítel",
   "Пусть приглашённый друг оплатит тариф: CUBE за него придут тебе в кошелёк.": "Ať pozvaný přítel zaplatí tarif: CUBE za něj přijdou do tvé peněženky.",
   "Мои покупки и продажи": "Mé nákupy a prodeje",
@@ -5097,11 +5097,24 @@ CW.словарь('cs', {
   "тариф оплачен": "tarif zaplacen",
   "сверх предела на день": "nad denní limit",
   "Приглашение засчитывается только тому, кто входит впервые. Бонус за вход даётся не больше чем за {н} друзей в сутки.": "Pozvánka se počítá jen tomu, kdo vstupuje poprvé. Bonus za vstup se dává nejvýš za {н} přátel denně.",
-  "Ключи выдаются анонимно. Приглашения с того же устройства или из той же сети не засчитываются. Бонусные CUBE можно тратить внутри CubeWorld, но не выводить.": "Klíče se vydávají anonymně. Pozvánky ze stejného zařízení nebo ze stejné sítě se nepočítají. Bonusové CUBE lze utratit uvnitř CubeWorld, ale ne vybrat.",
+  "Ключи выдаются анонимно. Приглашения с того же устройства или из той же сети не засчитываются. Подаренные CUBE можно тратить внутри CubeWorld, но нельзя вывести деньгами.": "Klíče se vydávají anonymně. Pozvánky ze stejného zařízení nebo ze stejné sítě se nepočítají. Bonusové CUBE lze utratit uvnitř CubeWorld, ale ne vybrat.",
   "А когда друг оплатит тариф, тебе придёт ещё {н}% от его оплаты.": "A až přítel zaplatí tarif, dostaneš ještě {н} % z jeho platby.",
 
   /* v=1321 · листать движением руки */
   "Листать движением руки": "Posouvat pohybem ruky",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Mávni rukou před kamerou: nahoru a dolů posouvá obsah, doleva a doprava karusely. Video z kamery se nikam neodesílá.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Bez kamery nejde posouvat rukou. Povol kameru a klepni znovu.",
+
+  /* v=1320 · подарок за пополнение другом */
+  "Приведи друга, и получите по {н} CUBE": "Přiveď přítele a každý dostanete {н} CUBE",
+  "Подарков за друзей на сегодня осталось: {н} из {всего}.": "Dárků za přátele na dnešek zbývá: {н} z {всего}.",
+  "подарок получен": "dárek přijat",
+  "Когда друг впервые пополнит счёт, вы оба получите CUBE в подарок: тебе {мне}, другу {ему}.": "Když si přítel poprvé dobije účet, oba dostanete CUBE: {мне} ty, {ему} tvůj přítel.",
+  "Ссылка заработает, когда ты сам хоть раз пополнишь счёт.": "Tvůj odkaz začne fungovat, až si sám aspoň jednou dobiješ účet.",
+  "ждёт пополнения": "čeká na dobití",
+  "ждёт твоего пополнения": "čeká na tvé dobití",
+  "Приглашение засчитывается только тому, кто входит впервые. Подарок за пополнение даётся не больше чем за {н} друзей в сутки.": "Pozvánka se počítá jen tomu, kdo přichází poprvé. Bonus za dobití se dává nejvýš za {н} přátel denně.",
+  "Заходи в CubeWorld по моей ссылке: когда пополнишь счёт, мы оба получим CUBE в подарок.": "Přijď do CubeWorld přes můj odkaz: až si dobiješ účet, oba dostaneme bonus CUBE.",
+  "Подарок за пополнение по приглашению: +{н} CUBE": "Bonus za dobití z pozvánky: +{н} CUBE",
+  "{кто} пополнил счёт по твоему приглашению: +{н} CUBE": "{кто} si dobil účet přes tvou pozvánku: +{н} CUBE",
 });
