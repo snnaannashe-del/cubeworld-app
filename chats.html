@@ -187,7 +187,7 @@
   /* Вбок — да, вверх-вниз — нет. Если не сказать «hidden», браузер
      делает прокрутку по ОБЕИМ осям: достаточно лишней точки высоты,
      и полосу можно потянуть вверх, а строки уедут под край. */
-  overflow-x:auto; overflow-y:hidden; scrollbar-width:none;
+  overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none; scrollbar-width:none;
 }
 .сторис-лента::-webkit-scrollbar{ display:none; }
 /* Ширина столбика ровно по кружку, 42. Было 54 ради подписи, и
@@ -286,6 +286,7 @@ var две = document.createElement('div');
 место.appendChild(две);
 
 var левая = document.createElement('div');
+левая.setAttribute('data-рукой', 'вниз');   /* v=1322 · взмах вбок в списке не нужен */
 /* Содержимое раздела стоит в скруглённой рамке — той же, что у
    колонки ленты. Разница одна и нарочная: у ленты внутри чёрное, там
    ждут ролик, а здесь фон тот же, что у окна: это список, а не экран

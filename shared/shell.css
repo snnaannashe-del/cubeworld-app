@@ -255,7 +255,7 @@ body{ background:var(--вне-рамы); }
 .об-кубы{
   flex:1 1 auto; min-width:0;
   display:flex; align-items:center; gap:10px;
-  overflow-x:auto; overflow-y:hidden; scrollbar-width:none;
+  overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none; scrollbar-width:none;
 }
 .об-кубы::-webkit-scrollbar{ display:none; }
 /* Класс ставит shell.js, когда вправо есть что прокручивать. */
@@ -1074,7 +1074,7 @@ body{ background:var(--вне-рамы); }
    наведении — ещё и подъём на две точки. Теперь и рамка, и подъём внутри. */
 .сов-окошко{
   height:var(--сов-рост, 150px); padding:3px 0;
-  overflow-x:auto; overflow-y:hidden; scrollbar-width:none;
+  overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none; scrollbar-width:none;
   -ms-overflow-style:none; scroll-snap-type:x mandatory;
 }
 .сов-окошко::-webkit-scrollbar{ width:0; height:0; display:none; }
@@ -1516,7 +1516,7 @@ html[data-тема="светлая"] .пузырь.чужое:not(.медиа){
    переписки. Та же повадка, что у полки файлов в окне сведений. */
 .пер-вкладки{
   display:flex; flex-wrap:nowrap; gap:7px; padding:12px 16px;
-  overflow-x:auto; overflow-y:hidden;
+  overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none;
   scrollbar-width:none; -webkit-overflow-scrolling:touch; flex:0 0 auto;
 }
 .пер-вкладки::-webkit-scrollbar{ display:none; }
@@ -2156,9 +2156,9 @@ html[data-движение="нет"] .кн-стрим .точка{ animation:non
 .кучка.слайдером{ width:76%; max-width:300px; }
 .кучка-слайдер{ position:relative; flex:1 1 100%; width:100%; min-width:0; }
 .кучка-ряд{
-  display:flex; flex-wrap:nowrap; gap:4px; overflow-x:auto; overflow-y:hidden;
+  display:flex; flex-wrap:nowrap; gap:4px; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:none;
   scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
-  scrollbar-width:none; overscroll-behavior-x:contain; border-radius:12px;
+  scrollbar-width:none; overscroll-behavior-x:none; border-radius:12px;
 }
 .кучка-ряд::-webkit-scrollbar{ display:none; }
 .кучка-ряд > .пузырь{ flex:0 0 auto; scroll-snap-align:start; }
