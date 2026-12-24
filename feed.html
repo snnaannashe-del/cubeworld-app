@@ -1446,6 +1446,7 @@ var рукойК = null;      /* кадр, к которому уже едем, 
     где = кадры.indexOf(рукойК.кадр);
   }
   var цель = кадры[Math.max(0, Math.min(кадры.length - 1, где + куда))];
+  if (цель === кадры[где]) е.detail.стоим = true;     /* край: ехать некуда */
   рукойК = { кадр: цель, когда: Date.now() };
   try { полоса.scrollTo({ top: цель.offsetTop, behavior: 'smooth' }); }
   catch (о) { полоса.scrollTop = цель.offsetTop; }
