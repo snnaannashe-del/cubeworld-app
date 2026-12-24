@@ -124,6 +124,13 @@ async function сжатьHTML(текст, имя) {
   }
 }
 
+/* v=1340 · Пока выкладка расходится по сети Cloudflare, часть узлов ещё
+   отдаёт прежний файл, и он запоминается там на неделю под НОВЫМ адресом.
+   Так вышло с 1338. Этим файлам даём другой адрес при том же содержимом:
+   запомнить под ним неверное уже нечего. Случится снова - смени слово. */
+const ДРУГОЙ_АДРЕС = '1340';
+const КОМУ_ДРУГОЙ = new Set(['shared/window.css', 'shared/window.js', 'shared/style.css',
+  'shared/theme.js', 'shared/поток.js', 'shared/жесты.js']);
 const метка = (буфер) => createHash('sha256').update(буфер).digest('hex').slice(0, 10);
 
 /* Адрес «…?v=20261213-1114» внутри файла: путь до «?v=». */
@@ -184,14 +191,15 @@ const метки = new Map();
 for (const о of файлы) {
   if (!/\.(js|css|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|webmanifest)$/i.test(о)) continue;
   if (о === 'shared/api.js' || о === 'sw.js') continue;
-  метки.set(о, метка(await fs.readFile(path.join(КОРЕНЬ, о))));
+  const соль = КОМУ_ДРУГОЙ.has(о) ? Buffer.from(ДРУГОЙ_АДРЕС) : Buffer.alloc(0);
+  метки.set(о, метка(Buffer.concat([await fs.readFile(path.join(КОРЕНЬ, о)), соль])));
 }
 /* В CSS могут быть адреса со штампом (картинки): перешиваем и пересчитываем. */
 for (const о of файлы) {
   if (!/\.css$/i.test(о)) continue;
   const т = await читать(о);
   const н = перешить(т, о, метки);
-  if (н !== т) { await писать(о, н); метки.set(о, метка(Buffer.from(н))); }
+  if (н !== т) { await писать(о, н); метки.set(о, метка(Buffer.from(КОМУ_ДРУГОЙ.has(о) ? н + ДРУГОЙ_АДРЕС : н))); }
 }
 
 /* 3. Список «путь → метка» для того, что грузится на ходу (.js, .css). */
