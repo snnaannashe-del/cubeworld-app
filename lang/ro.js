@@ -5099,4 +5099,9 @@ CW.словарь('ro', {
   "Приглашение засчитывается только тому, кто входит впервые. Бонус за вход даётся не больше чем за {н} друзей в сутки.": "O invitație se socotește doar pentru cine intră prima dată. Bonusul de intrare se dă pentru cel mult {н} prieteni pe zi.",
   "Ключи выдаются анонимно. Приглашения с того же устройства или из той же сети не засчитываются. Бонусные CUBE можно тратить внутри CubeWorld, но не выводить.": "Cheile se dau anonim. Invitațiile de pe același dispozitiv sau din aceeași rețea nu se socotesc. CUBE bonus se pot cheltui în CubeWorld, dar nu se pot retrage.",
   "А когда друг оплатит тариф, тебе придёт ещё {н}% от его оплаты.": "Iar când prietenul plătește un plan, mai primești {н}% din plata lui.",
+
+  /* v=1321 · листать движением руки */
+  "Листать движением руки": "Derulează cu mâna",
+  "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Mișcă mâna în fața camerei: sus și jos derulează, stânga și dreapta mută caruselele. Imaginea camerei nu este trimisă nicăieri.",
+  "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Fără cameră nu poți derula cu mâna. Permite camera și apasă din nou.",
 });
