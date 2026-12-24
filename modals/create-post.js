@@ -200,7 +200,7 @@ CW.модаль('create-post', function (данные) {
      процентов дают 660. Прокрутка остаётся на самый тесный экран,
      но в обычной жизни полосы не видно. */
   М.тело.style.cssText =
-    'max-height:min(86vh, 900px);overflow-y:auto;overscroll-behavior:contain;'
+    'max-height:min(86vh, 900px);overflow-y:auto;overscroll-behavior:none;'
     + 'padding:4px 22px 14px';
 
   var Р = CW.разделы.завести(М.тело);

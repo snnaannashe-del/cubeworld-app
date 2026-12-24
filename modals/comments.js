@@ -167,8 +167,8 @@ CW.модаль('comments', function (данные) {
      пустоты под строкой ввода. */
   М.тело.style.cssText = данные.вКадре
     ? 'flex:0 1 auto;min-height:0;padding:18px 14px 8px;'
-      + 'overflow-y:auto;overscroll-behavior:contain'
-    : 'max-height:52vh;padding:24px 14px 8px;overflow-y:auto;overscroll-behavior:contain';
+      + 'overflow-y:auto;overscroll-behavior:none'
+    : 'max-height:52vh;padding:24px 14px 8px;overflow-y:auto;overscroll-behavior:none';
 
   /* Счёт — цифрой в правом верхнем углу полки. Он там же, где был в
      шапке, только без самой шапки: число никуда не делось, а строка

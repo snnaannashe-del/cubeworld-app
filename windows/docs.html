@@ -69,14 +69,14 @@
 .дк-полка{
   flex:0 0 260px; min-width:0; padding:12px 10px 16px;
   border-inline-end:1px solid var(--край);
-  overflow-y:auto; overscroll-behavior:contain;
+  overflow-y:auto; overscroll-behavior:none;
   display:flex; flex-direction:column; gap:4px;
 }
 .дк-полка .дк-шапочка{
   padding:4px 10px 8px; font-size:0.6667rem; letter-spacing:.14em;
   text-transform:uppercase; color:var(--текст3);
 }
-.дк-бумага{ flex:1 1 auto; min-width:0; overflow-y:auto; overscroll-behavior:contain; }
+.дк-бумага{ flex:1 1 auto; min-width:0; overflow-y:auto; overscroll-behavior:none; }
 
 @media (max-width:760px){
   .дк-два{ flex-direction:column; height:auto; }

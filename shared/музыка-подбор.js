@@ -583,7 +583,7 @@
     '.песни-шапка{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:16px}',
     '.песни-крест{background:none;border:0;color:inherit;cursor:pointer;padding:6px;display:flex}',
     '.песни-поиск{width:100%;box-sizing:border-box;background:#1d2130;border:1px solid #2a3042;border-radius:10px;color:inherit;padding:7px 12px;font-size:15px;line-height:20px;outline:none}',
-    '.песни-ряд{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none;flex:0 0 auto}',
+    '.песни-ряд{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:none;padding:10px 0;scrollbar-width:none;flex:0 0 auto}',
     '.песни-ряд::-webkit-scrollbar{display:none}',
     '.песни-чип{flex:0 0 auto;background:#1d2130;border:1px solid #2a3042;color:inherit;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}',
     '.песни-чип.тут{background:#e9edf6;color:#12141c;border-color:#e9edf6}',

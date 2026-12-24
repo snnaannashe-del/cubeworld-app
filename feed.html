@@ -331,7 +331,7 @@
    видео, и обратно надо было искать дорогу. */
 .вк-находки{
   display:none; flex-direction:column; max-height:46%; overflow-y:auto;
-  overscroll-behavior:contain;
+  overscroll-behavior:none;
   background:rgba(0,0,0,.72); backdrop-filter:blur(16px);
   -webkit-backdrop-filter:blur(16px);
   border-bottom:1px solid rgba(255,255,255,.12);
@@ -370,7 +370,7 @@
 /* ── полоса кадров ───────────────────────────────────────────────── */
 .полоса{
   flex:1; min-height:0; overflow-y:auto; overflow-x:hidden;
-  scroll-snap-type:y mandatory; overscroll-behavior:contain;
+  scroll-snap-type:y mandatory; overscroll-behavior:none;
   -webkit-overflow-scrolling:touch; scrollbar-width:none;
 }
 .полоса::-webkit-scrollbar{ display:none; }
@@ -574,7 +574,7 @@
 .эф-слой .эф-лента{
   pointer-events:auto !important;
   max-height:24vh !important; overflow-y:auto !important;
-  overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+  overscroll-behavior:none; -webkit-overflow-scrolling:touch;
   touch-action:pan-y;
   -webkit-mask-image:linear-gradient(transparent, #000 18px);
           mask-image:linear-gradient(transparent, #000 18px);
