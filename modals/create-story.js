@@ -1043,7 +1043,7 @@ CW.модаль('create-story', function (данные) {
       '.рс-дело{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:#fff;cursor:pointer}',
       '.рс-подпись-дела{font-size:13px;text-shadow:0 1px 4px rgba(0,0,0,.8);white-space:nowrap}',
       '@media (max-width:380px){.рс-подпись-дела{display:none}}',
-      '.рс-подпись{position:absolute;left:12px;right:12px;bottom:12px;z-index:5;box-sizing:border-box;display:block;background:rgba(0,0,0,.45);border:1px solid transparent;border-radius:14px;color:#fff;padding:10px 14px;font-size:14px;line-height:1.4;font-family:inherit;resize:none;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;user-select:text;-webkit-user-select:text;scrollbar-width:none;outline:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}',
+      '.рс-подпись{position:absolute;left:12px;right:12px;bottom:12px;z-index:5;box-sizing:border-box;display:block;background:rgba(0,0,0,.45);border:1px solid transparent;border-radius:14px;color:#fff;padding:10px 14px;font-size:14px;line-height:1.4;font-family:inherit;resize:none;overflow-y:auto;overscroll-behavior:none;touch-action:pan-y;user-select:text;-webkit-user-select:text;scrollbar-width:none;outline:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}',
       '.рс-подпись::-webkit-scrollbar{display:none}',
       '.рс-подпись:focus{background:rgba(0,0,0,.72);border-color:var(--синий,#4a6cf7)}',
       '.рс-подпись::placeholder{color:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',

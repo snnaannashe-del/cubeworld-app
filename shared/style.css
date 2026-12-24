@@ -537,7 +537,7 @@ body.в-раме{
 /* Единственное, что двигается. */
 .рама-прокрутка{
   flex:1; min-height:0; overflow-y:auto; overflow-x:hidden;
-  overscroll-behavior:contain;       /* прокрутка не перетекает на страницу */
+  overscroll-behavior:none;       /* прокрутка не перетекает на страницу */
 }
 
 /* Полоска прокрутки внутри рамы — тонкая и неяркая. */

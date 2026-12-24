@@ -80,7 +80,7 @@
 .муз-пэд.пишет{ background:rgba(239,68,68,.45); border-color:#ef4444; animation:муз-мигать .8s infinite; }
 
 /* ── сетка шагов ── */
-.муз-сетка{ display:flex; flex-direction:column; gap:3px; overflow-x:auto; padding-bottom:2px; }
+.муз-сетка{ display:flex; flex-direction:column; gap:3px; overflow-x:auto; overscroll-behavior-x:none; padding-bottom:2px; }
 .муз-строка{ display:grid; grid-template-columns:minmax(58px, 76px) repeat(16, minmax(16px, 1fr)); gap:3px;
   align-items:stretch; min-width:360px; }
 .муз-имя{ font-size:0.6333rem; color:var(--текст2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;

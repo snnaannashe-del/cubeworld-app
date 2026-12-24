@@ -284,7 +284,6 @@
 @media (prefers-reduced-motion:reduce){ .вк-обновить.крутится svg{ animation:none; } }
 .вк-свернуть svg{ width:16px; height:16px; }
 .вк-ладонь svg{ width:17px; height:17px; }
-@media (min-width:981px){ .вк-ладонь{ display:none; } }
 @media (max-width:349px){ .вкладка{ padding-inline-start:7px; padding-inline-end:7px; } .вк-кнопка{ padding:5px; } }
 
 /* Обводки у этой птички нет нарочно: кружок с рамкой поверх кадра
@@ -332,7 +331,7 @@
    видео, и обратно надо было искать дорогу. */
 .вк-находки{
   display:none; flex-direction:column; max-height:46%; overflow-y:auto;
-  overscroll-behavior:contain;
+  overscroll-behavior:none;
   background:rgba(0,0,0,.72); backdrop-filter:blur(16px);
   -webkit-backdrop-filter:blur(16px);
   border-bottom:1px solid rgba(255,255,255,.12);
@@ -371,7 +370,7 @@
 /* ── полоса кадров ───────────────────────────────────────────────── */
 .полоса{
   flex:1; min-height:0; overflow-y:auto; overflow-x:hidden;
-  scroll-snap-type:y mandatory; overscroll-behavior:contain;
+  scroll-snap-type:y mandatory; overscroll-behavior:none;
   -webkit-overflow-scrolling:touch; scrollbar-width:none;
 }
 .полоса::-webkit-scrollbar{ display:none; }
@@ -575,7 +574,7 @@
 .эф-слой .эф-лента{
   pointer-events:auto !important;
   max-height:24vh !important; overflow-y:auto !important;
-  overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+  overscroll-behavior:none; -webkit-overflow-scrolling:touch;
   touch-action:pan-y;
   -webkit-mask-image:linear-gradient(transparent, #000 18px);
           mask-image:linear-gradient(transparent, #000 18px);
@@ -1106,8 +1105,8 @@ var кнЛупа = сделать('button', 'вк-кнопка вк-лупа');
 кнЛупа.title = Т('Поиск по ленте');
 рядВкладок.appendChild(кнЛупа);
 
-/* v=1321 · Листать движением руки. На телефоне верхней шапки в ленте
-   нет, и своя ладонь нужна здесь; на компьютере она стоит в шапке. */
+/* v=1324 · Листать движением руки. Анна: «оставь у духа и в ленте».
+   Это то же самое включение, что точка над духом (shared/миссии.js). */
 var кнЛадонь = сделать('button', 'вк-кнопка вк-ладонь');
 кнЛадонь.innerHTML = CW.значок('ладонь');
 место.setAttribute('data-рукой', 'вниз');    /* вбок здесь не листаем: v=1322 */

@@ -101,7 +101,7 @@
 .ок-подложка.сквозь .ок-окно{
   pointer-events:auto;
   max-height:min(var(--окно-14-5см), calc(100vh - 40px));
-  overflow-y:auto; overscroll-behavior:contain;
+  overflow-y:auto; overscroll-behavior:none;
 }
 @media (max-width:760px){
   /* На узком экране «сбоку» не бывает: окно прижимается к низу и
@@ -128,7 +128,7 @@
 .ок-подложка.стоячее{ align-items:stretch; padding:18px; }
 .ок-подложка.лежачее{
   align-items:flex-start; padding:20px;
-  overflow-y:auto; overscroll-behavior:contain;
+  overflow-y:auto; overscroll-behavior:none;
 }
 
 /* ── ОКНО ВНУТРИ КАДРА ──────────────────────────────────────────────
@@ -339,7 +339,7 @@
    Теперь предел есть (14,5 см), и без прокрутки внутри низ длинной
    формы было бы нечем достать. Короткому окну это ничего не меняет:
    прокручивать в нём по-прежнему нечего. */
-.ок-окно.лежачее .ок-тело{ overflow-y:auto; overscroll-behavior:contain; }
+.ок-окно.лежачее .ок-тело{ overflow-y:auto; overscroll-behavior:none; }
 
 /* ── шапка: стрелка, лицо или значок, название, кругляши ──────────
    Порядок слева направо всегда один: выход, лицо, название, кнопки.
@@ -483,7 +483,7 @@
    у лежачего — сколько нужно содержимому, но не выше экрана. */
 .ок-тело{
   flex:1; min-height:0;
-  overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain;
+  overflow-y:auto; overflow-x:hidden; overscroll-behavior:none;
   padding:14px;
 }
 /* Лицо и имя в шапке, когда за ними что-то открывается (портфолио
@@ -2443,7 +2443,7 @@ textarea.нп-строка{ resize:vertical; min-height:92px; line-height:1.5; }
 }
 .правка-просмотр a{ color:var(--синий); }
 @media (max-width:640px){
-  .правка-пометки{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none;
+  .правка-пометки{ flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:none; scrollbar-width:none;
                    -webkit-overflow-scrolling:touch; }
   .правка-пометки::-webkit-scrollbar{ display:none; }
   .правка-пометки .формат-кн{ flex:0 0 auto; padding:9px 13px; }
@@ -2789,7 +2789,7 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
 .смайлы-раздел.тут{ border-color:rgba(74,158,255,.6);
   background:rgba(0,153,255,.14); }
 .смайлы-сетка{
-  flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain;
+  flex:1; min-height:0; overflow-y:auto; overscroll-behavior:none;
   padding:8px 10px 12px; display:grid; gap:2px;
   grid-template-columns:repeat(auto-fill,minmax(36px,1fr));
 }
@@ -2825,7 +2825,7 @@ html[data-смайл-движение="кувырок"] .смайл-зн.кру�
 }
 .мт-поиск:focus{ border-color:rgba(74,158,255,.6); }
 .мт-тело{ flex:1; min-height:0; display:flex; flex-direction:column; }
-.мт-найдено, .мт-медиа{ overflow-y:auto; overscroll-behavior:contain; }
+.мт-найдено, .мт-медиа{ overflow-y:auto; overscroll-behavior:none; }
 .мт-найдено .смайлы-сетка{ overflow:visible; }
 /* GIF и мемы — плиткой по три-четыре в ряд; картинка вписана в клетку. */
 .мт-сетка{
@@ -3357,7 +3357,7 @@ textarea.со-смайлами{ padding-right:40px !important; }
   border-inline-start:1px solid var(--край); min-height:0;
 }
 .эф-лента{
-  flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain;
+  flex:1; min-height:0; overflow-y:auto; overscroll-behavior:none;
   padding:12px 12px 6px; display:flex; flex-direction:column; gap:7px;
 }
 .эф-строка{ font-size:0.8667rem; line-height:1.45; color:var(--текст); }
@@ -3667,7 +3667,7 @@ textarea.со-смайлами{ padding-right:40px !important; }
 .эф-полка-крест:hover{ background:var(--поле); color:var(--текст); }
 .эф-полка-крест:active{ background:var(--край); transform:scale(.9); }
 .эф-полка-тело{
-  overflow-y:auto; overscroll-behavior:contain; padding:4px 14px 14px;
+  overflow-y:auto; overscroll-behavior:none; padding:4px 14px 14px;
 }
 /* Полка во всю ширину окна, и четыре плитки на ней выглядели бы
    огромными. Кладём столько, сколько влезет: плитка не уже 96 точек —
@@ -6203,7 +6203,7 @@ canvas.фл-клетка{
 .ст-подпись.раскрыта{ background:rgba(0,0,0,.78); }
 .ст-подпись.раскрыта .ст-слова{
   display:block; -webkit-line-clamp:none; max-height:min(50vh, 380px);
-  overflow-y:auto; overscroll-behavior:contain;
+  overflow-y:auto; overscroll-behavior:none;
 }
 
 .ст-низ{
@@ -6708,7 +6708,7 @@ canvas.фл-клетка{
 [data-окно="редактор"] .рд-панель,
 [data-окно="редактор"] .рд-панель .рд-слои{
   touch-action:pan-y;
-  overscroll-behavior:contain;
+  overscroll-behavior:none;
 }
 /* Сам кадр ловит перетаскивание слоёв: там жест наш целиком. */
 [data-окно="редактор"] .рд-холст{ touch-action:none; }
@@ -7940,7 +7940,7 @@ html[data-движение="нет"] .кр-квадрат .кр-куб{ animatio
   border-radius:8px; padding:0 4px; font-size:0.6667rem; line-height:16px;
   background:var(--синий); color:#fff;
 }
-.сс-каналы{ display:flex; gap:6px; overflow-x:auto; padding-bottom:8px; margin-bottom:4px; scrollbar-width:none; }
+.сс-каналы{ display:flex; gap:6px; overflow-x:auto; overscroll-behavior-x:none; padding-bottom:8px; margin-bottom:4px; scrollbar-width:none; }
 .сс-каналы::-webkit-scrollbar{ display:none; }
 .сс-канал{
   flex:0 0 auto; max-width:180px; height:30px; padding:0 12px; border-radius:15px;

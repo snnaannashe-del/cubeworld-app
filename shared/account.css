@@ -170,7 +170,7 @@
 .вести-всё:hover:not(:disabled){ color:var(--текст); border-color:var(--синий); }
 .вести-всё:disabled{ opacity:.4; cursor:default; }
 
-.вести-тело{ max-height:52vh; overflow-y:auto; overscroll-behavior:contain;
+.вести-тело{ max-height:52vh; overflow-y:auto; overscroll-behavior:none;
   display:flex; flex-direction:column; gap:2px; }
 
 .вести-строка{

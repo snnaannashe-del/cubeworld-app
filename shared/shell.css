@@ -330,7 +330,7 @@ body{ background:var(--вне-рамы); }
    ниже нашего. */
 .об-меню{
   width:var(--меню-ширина); flex:0 0 var(--меню-ширина);
-  overflow-y:auto; overscroll-behavior:contain; padding:14px 12px 26px;
+  overflow-y:auto; overscroll-behavior:none; padding:14px 12px 26px;
   border-inline-end:1px solid var(--край); background:var(--фон);
   scrollbar-width:none;            /* Firefox */
   -ms-overflow-style:none;         /* старая Edge */
@@ -440,7 +440,7 @@ body{ background:var(--вне-рамы); }
 /* ── содержимое ──────────────────────────────────────────────────── */
 .об-место{
   flex:1; min-width:0; overflow-y:auto; overflow-x:hidden;
-  overscroll-behavior:contain;
+  overscroll-behavior:none;
 }
 .об-место::-webkit-scrollbar{ width:9px; }
 .об-место::-webkit-scrollbar-thumb{
@@ -842,15 +842,6 @@ body{ background:var(--вне-рамы); }
   .об-верх{ gap:8px; padding-inline-start:10px; padding-inline-end:10px; }
   .об-cube{ padding:6px 9px; gap:5px; }
   .об-круг, .об-ключ, .об-плюс{ width:31px; height:31px; flex:0 0 31px; }
-}
-/* v=1321 · Кнопок в ряду стало семь (ладонь). На узких телефонах ряд
-   держится в одну строку: кружки чуть уже, высота нажатия прежняя. */
-@media (max-width:374px){
-  .об-круг, .об-ключ, .об-плюс{ width:28px; flex:0 0 28px; }
-}
-@media (max-width:349px){
-  .об-верх{ gap:5px; padding-inline-start:7px; padding-inline-end:7px; }
-  .об-круг, .об-ключ, .об-плюс{ width:26px; flex:0 0 26px; }
 }
 
 /* ── ПРАВЫЙ РЯД СТОИТ ПЛОТНО ──────────────────────────────────────
@@ -1317,7 +1308,7 @@ body{ background:var(--вне-рамы); }
 
 /* ── лента сообщений ─────────────────────────────────────────────── */
 .лента-сообщений{
-  flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain;
+  flex:1; min-height:0; overflow-y:auto; overscroll-behavior:none;
   padding:16px; display:flex; flex-direction:column; gap:10px;
   /* Полоса прокрутки не отнимает ширину у ленты и не появляется
      рывком: место под неё держится всегда. Без этого первое же
@@ -1769,7 +1760,7 @@ html[data-тема="светлая"] .пузырь.своё .вл-место{
 .левая{
   flex:0 0 var(--окно-8-5см); min-width:0; min-height:0;
   margin-inline-end:22px; display:flex; flex-direction:column;
-  padding:18px 0; overflow-y:auto;
+  padding:18px 0; overflow-y:auto; overscroll-behavior:none;
 }
 /* Правая колонка держится ровно в тех же границах, что окно слева:
    сверху и снизу ничего не вылезает. Раньше тут стояло
@@ -1870,7 +1861,7 @@ html[data-полка="нет"] .правая > .полка{ justify-content:cent
   .об-лист:has(.левая.в-рамке):not(:has(.сов-полоса)){ height:100%; }
   .две-колонки:has(> .левая.в-рамке):not(:has(.сов-полоса)){ height:100%; }
   .две-колонки:not(:has(.сов-полоса)) > .левая.в-рамке{
-    min-height:0; overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain;
+    min-height:0; overflow-x:hidden; overflow-y:auto; overscroll-behavior:none;
   }
   .две-колонки:not(:has(.сов-полоса)) > .левая.в-рамке > *{ flex-shrink:0; }
   .две-колонки:not(:has(.сов-полоса)) > .левая.в-рамке > :is(.переписки, .список-групп){
@@ -2037,7 +2028,7 @@ html[data-движение="нет"] .кн-стрим .точка{ animation:non
    Снимок 1170 на 2532 при таком правиле вставал во весь свой рост и
    уезжал за экран. */
 .см-рама{
-  flex:1; min-height:0; display:grid; overflow:auto;
+  flex:1; min-height:0; display:grid; overflow:auto; overscroll-behavior:none;
   grid-template-rows:minmax(0, 1fr); grid-template-columns:minmax(0, 1fr);
   place-items:center; padding:0 14px 16px;
 }
