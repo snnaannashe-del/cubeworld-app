@@ -5099,4 +5099,9 @@ CW.словарь('hu', {
   "Приглашение засчитывается только тому, кто входит впервые. Бонус за вход даётся не больше чем за {н} друзей в сутки.": "A meghívás csak annak számít, aki először lép be. A belépési bónusz naponta legfeljebb {н} barát után jár.",
   "Ключи выдаются анонимно. Приглашения с того же устройства или из той же сети не засчитываются. Бонусные CUBE можно тратить внутри CubeWorld, но не выводить.": "A kulcsokat névtelenül adjuk ki. Az ugyanarról az eszközről vagy ugyanabból a hálózatból jövő meghívások nem számítanak. A bónusz CUBE a CubeWorldön belül elkölthető, de nem vehető fel.",
   "А когда друг оплатит тариф, тебе придёт ещё {н}% от его оплаты.": "Amikor pedig a barátod kifizet egy csomagot, a fizetése {н}%-át is megkapod.",
+
+  /* v=1321 · листать движением руки */
+  "Листать движением руки": "Lapozás kézmozdulattal",
+  "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Mozgasd a kezed a kamera előtt: fel és le görget, balra és jobbra a csúszkasorokat lapozza. A kamera képe nem kerül elküldésre sehová.",
+  "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Kamera nélkül nem lehet kézzel lapozni. Engedélyezd a kamerát, és koppints újra.",
 });

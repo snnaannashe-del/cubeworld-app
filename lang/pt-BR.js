@@ -409,4 +409,9 @@ CW.словарь('pt-BR', {
   "не принят": "não aceito",
   /* v=1236 · проверка безопасности: имена */
   "выдаёт себя за поддержку или известную компанию": "se passa pelo suporte ou por uma empresa conhecida",
+
+  /* v=1321 · листать движением руки */
+  "Листать движением руки": "Rolar com a mão",
+  "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Mova a mão na frente da câmera: para cima e para baixo rola, para a esquerda e para a direita move os carrosséis. O vídeo da câmera não é enviado para lugar nenhum.",
+  "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Sem a câmera não dá para rolar com a mão. Permita a câmera e toque de novo.",
 });

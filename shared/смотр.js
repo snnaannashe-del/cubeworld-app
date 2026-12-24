@@ -352,6 +352,12 @@
           || (е.target.classList && е.target.classList.contains('см-рама'))) CW.закрытьСмотр();
     });
 
+    /* v=1321 · взмах рукой влево-вправо (shared/листание.js) */
+    подложка.addEventListener('cw-листать', function (е) {
+      е.preventDefault();
+      if (МНОГО && е.detail && е.detail.вбок) листать(е.detail.вбок);
+    });
+
     показать();
     документ.body.appendChild(подложка);
     ОТКРЫТО = подложка;

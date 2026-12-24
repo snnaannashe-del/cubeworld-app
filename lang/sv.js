@@ -5099,4 +5099,9 @@ CW.словарь('sv', {
   "Приглашение засчитывается только тому, кто входит впервые. Бонус за вход даётся не больше чем за {н} друзей в сутки.": "En inbjudan räknas bara för den som kommer in för första gången. Startbonusen ges för högst {н} vänner per dygn.",
   "Ключи выдаются анонимно. Приглашения с того же устройства или из той же сети не засчитываются. Бонусные CUBE можно тратить внутри CubeWorld, но не выводить.": "Nycklar delas ut anonymt. Inbjudningar från samma enhet eller samma nätverk räknas inte. Bonus-CUBE kan användas inne i CubeWorld men inte tas ut.",
   "А когда друг оплатит тариф, тебе придёт ещё {н}% от его оплаты.": "Och när din vän betalar ett abonnemang får du dessutom {н} % av betalningen.",
+
+  /* v=1321 · листать движением руки */
+  "Листать движением руки": "Bläddra med handen",
+  "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Rör handen framför kameran: upp och ner bläddrar, vänster och höger flyttar karusellerna. Videon från kameran skickas ingenstans.",
+  "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Utan kamera går det inte att bläddra med handen. Tillåt kameran och tryck igen.",
 });
