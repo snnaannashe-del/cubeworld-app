@@ -184,7 +184,8 @@
   CW.вниз = function (лента, плавно) {
     if (!лента) return;
     if (плавно && лента.scrollTo) {
-      лента.scrollTo({ top: лента.scrollHeight, behavior: 'smooth' });
+      /* Ровно до края: плавную прокрутку айфон ведёт и за него, в пустоту. v=1325 */
+      лента.scrollTo({ top: лента.scrollHeight - лента.clientHeight, behavior: 'smooth' });
     } else {
       лента.scrollTop = лента.scrollHeight;
     }
@@ -264,7 +265,7 @@
          Издалека прыгаем сразу: так же делают все переписки. */
       var далеко = лента.scrollHeight - лента.scrollTop - лента.clientHeight;
       if (далеко <= 2000 && лента.scrollTo) {
-        лента.scrollTo({ top: лента.scrollHeight, behavior: 'smooth' });
+        лента.scrollTo({ top: лента.scrollHeight - лента.clientHeight, behavior: 'smooth' });
         окно.setTimeout(function () { if (прилип) кНизу(); показать(); }, 450);
       } else {
         кНизу();
