@@ -84,7 +84,6 @@ CW.словарь('en', {
   'Вкладка «Шортс»': 'The Shorts tab',
   'Вкладка «Посты»': 'The Posts tab',
   'Вкладка «Рек»': 'The Rec tab',
-  'Вкладка «Стримы»': 'The Streams tab',
   'Вкладка «Топ»': 'The Top tab',
   'Следующая запись': 'Next post',
   'Предыдущая запись': 'Previous post',

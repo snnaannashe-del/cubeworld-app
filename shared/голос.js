@@ -149,11 +149,7 @@
 
   CW.голос.слушалРаньше = function () {
     if (ПЕРЕЗАГРУЗКА) { пометить(false); return false; }
-    try {
-      /* Обе пометки разом остались от прежних сборок: верим камере. v=1332 */
-      if (окно.sessionStorage.getItem('cw_листание') === '1') { пометить(false); return false; }
-      return окно.sessionStorage.getItem(СЛУШАЛ) === '1';
-    } catch (е) { return false; }
+    try { return окно.sessionStorage.getItem(СЛУШАЛ) === '1'; } catch (е) { return false; }
   };
 
   /* ── КАКОЙ ЯЗЫК СЛУШАТЬ, ПОКА ЧЕЛОВЕК НЕ ВЫБРАЛ ──
@@ -505,13 +501,6 @@
       слова: { ru: ['посты', 'публикац'], en: ['posts'] },
       делать: function () { return вЛенте('вкладка', 'post', 'Посты'); } },
 
-    /* v=1330 · Анна: «шортс, постс, стрим, топ на этой странице». В ленте
-       «стрим» открывает вкладку, в других местах, как и было, начинает
-       эфир (см. ВЛЕНТЕ ниже). */
-    { к: 'tabLive', раздел: 'Лента', имя: 'Вкладка «Стримы»',
-      слова: { ru: ['стримы', 'вкладка стрим', 'кто в эфире'], en: ['streams', 'live streams', 'who is live'] },
-      делать: function () { return вЛенте('вкладка', 'live', 'Стримы'); } },
-
     /* Вкладку переименовали в «Рек», но прежние слова оставлены: человек,
        который привык говорить «для тебя», должен попадать туда же. */
     { к: 'tabRec', раздел: 'Лента', имя: 'Вкладка «Рек»',
@@ -710,7 +699,6 @@
     swap: 'uk:свайп,обмін,обміняти монет|de:tauschen,umtausch,swap|fr:échanger,échange,swap|es:intercambiar,cambio,swap|it:scambiare,scambio,swap|pt:trocar,troca,swap|pl:wymień,wymiana,swap|tr:takas,değiştir,swap|ar:تبديل,مبادلة,صرف العملة|vi:hoán đổi,đổi tiền,swap|zh:兑换,交换,换币|ja:スワップ,両替,交換|ko:스왑,환전,교환|hi:स्वैप,अदला बदली,सिक्के बदलो|nl:ruilen,omwisselen,swap|cs:směna,vyměnit,swap|hu:csere,váltás,swap|ro:schimb,schimbă monede,swap|bg:размяна,обмен,суап|el:ανταλλαγή,σουάπ,swap|sv:byt,växla,swap|nb:bytt,veksle,swap|da:byt,veksl,swap|fi:vaihda,vaihto,swap|id:tukar,penukaran,swap|zht:兌換,交換,換幣',
     tabShorts: 'uk:шортс,короткі,ролики|de:shorts,kurzvideos|fr:shorts,vidéos courtes|es:shorts,videos cortos|it:shorts,video brevi|pt:shorts,vídeos curtos|pl:shorts,krótkie filmy|tr:shorts,kısa videolar|ar:شورتس,فيديوهات قصيرة,مقاطع قصيرة|vi:shorts,video ngắn|zh:短视频,shorts|ja:ショート,ショート動画|ko:쇼츠,짧은 영상|hi:शॉर्ट्स,छोटे वीडियो|nl:shorts,korte video|cs:shorts,krátká videa|hu:shorts,rövid videók|ro:shorts,clipuri scurte|bg:шортс,кратки видеа|el:shorts,σύντομα βίντεο|sv:shorts,korta videor|nb:shorts,korte videoer|da:shorts,korte videoer|fi:shorts,lyhyet videot|id:shorts,video pendek|zht:短影片,shorts',
     tabPosts: 'uk:пости,публікац|de:beiträge,posts|fr:publications,posts|es:publicaciones,posts|it:post,pubblicazioni|pt:publicações,posts|pl:posty,publikacje|tr:gönderiler,paylaşımlar|ar:منشورات,المنشورات|vi:bài viết,bài đăng|zh:帖子,动态帖子|ja:投稿|ko:게시물,포스트|hi:पोस्ट्स,पोस्ट|nl:berichten,posts|cs:příspěvky|hu:bejegyzések,posztok|ro:postări|bg:публикации,постове|el:αναρτήσεις|sv:inlägg|nb:innlegg|da:opslag|fi:julkaisut,postaukset|id:postingan,kiriman|zht:貼文',
-    tabLive: 'uk:стріми,хто в ефірі|de:streams,wer ist live|fr:directs,les directs,qui est en direct|es:directos,transmisiones,quién está en vivo|it:dirette,chi è in diretta|pt:diretos,transmissões,lives|pl:streamy,transmisje,kto na żywo|tr:yayınlar,canlı yayınlar|ar:البث,البثوث|vi:trực tiếp,ai đang phát|zh:直播列表,谁在直播|ja:ライブ一覧,配信一覧|ko:라이브 목록,방송 목록|hi:लाइव वीडियो,स्ट्रीम्स|nl:streams,wie is live|cs:streamy,kdo je živě|hu:adások,élő adások|ro:transmisiuni,cine e live|bg:стриймове,кой е на живо|el:μεταδόσεις|sv:sändningar,vem sänder|nb:sendinger,hvem er direkte|da:udsendelser,hvem er live|fi:lähetykset,striimit|id:siaran langsung,siapa yang live|zht:直播列表,誰在直播',
     tabRec: 'uk:рекомендац,для тебе|de:empfehlungen,für dich|fr:recommandations,pour toi|es:recomendaciones,para ti|it:consigliati,per te|pt:recomendações,para você,para ti|pl:polecane,dla ciebie|tr:öneriler,senin için|ar:مقترحات,توصيات,لك|vi:đề xuất,dành cho bạn|zh:为你推荐,推荐内容|ja:おすすめ|ko:추천,맞춤|hi:सुझाव,आपके लिए,तुम्हारे लिए|nl:aanbevolen,voor jou|cs:doporučené,pro tebe|hu:ajánlott,neked|ro:recomandări,pentru tine|bg:препоръки,за теб|el:προτάσεις,για σένα|sv:rekommenderat,för dig|nb:anbefalt,for deg|da:anbefalet,til dig|fi:suositellut,sinulle|id:rekomendasi,untukmu,untuk kamu|zht:為你推薦,推薦內容',
     tabTop: 'uk:топ,найкраще|de:top,das beste,beste|fr:top,meilleur|es:top,lo mejor|it:top,il meglio|pt:top,o melhor|pl:top,najlepsze|tr:en iyiler,popüler|ar:الأفضل,الأكثر شعبية,توب|vi:top,hay nhất|zh:热门,最佳|ja:トップ,人気|ko:탑,인기,베스트|hi:टॉप,सबसे अच्छा|nl:top,het beste|cs:top,nejlepší|hu:top,legjobb|ro:top,cele mai bune|bg:топ,най-добро|el:κορυφαία,τοπ|sv:topp,bästa|nb:topp,beste|da:top,bedste|fi:parhaat,top|id:teratas,terbaik|zht:熱門,最佳',
     next: 'uk:далі,наступн,гортай|de:weiter,nächste|fr:suivant,suivante|es:siguiente,próximo|it:successivo,prossimo,avanti|pt:próximo,seguinte|pl:dalej,następn|tr:sonraki,ileri|ar:التالي,بعده|vi:tiếp theo,kế tiếp|zh:下一个,下一条|ja:次,つぎ|ko:다음|hi:अगला,आगे|nl:volgende,verder|cs:další,dál|hu:következő,tovább|ro:următor,înainte|bg:следващ,напред|el:επόμεν|sv:nästa|nb:neste|da:næste|fi:seuraava|id:berikutnya,selanjutnya|zht:下一個,下一則',
@@ -933,44 +921,9 @@
     return [];
   };
 
-  /* ── В ЛЕНТЕ ВКЛАДКУ НАЗЫВАЮТ ОДНИМ СЛОВОМ. v=1330 ──
-     Узнаём по порядку: подпись вкладки, какая на экране (на любом языке),
-     и общие для всех языков «shorts, posts, stream, top» в том виде, в
-     каком их пишет распознавание. Сравниваем фразу целиком: «пост» в
-     начале «поставь лайк» вкладкой не считается. Поэтому же по догадке,
-     пока человек не договорил, короткие слова не берём. */
-  var ВЛЕНТЕ = {
-    tabShorts: ['shorts', 'short', 'шортс', 'шорт', 'шорты', 'шортсы', 'шорц'],
-    tabPosts:  ['posts', 'post', 'постс', 'пост', 'посты', 'поста'],
-    tabLive:   ['stream', 'streams', 'live', 'стрим', 'стримс', 'стримы', 'стримз', 'эфир', 'эфиры'],
-    tabTop:    ['top', 'топ', 'топы']
-  };
-  var ИМЯВКЛАДКИ = { shorts: 'tabShorts', post: 'tabPosts', live: 'tabLive', top: 'tabTop', rec: 'tabRec' };
-  /* «Начать эфир» и в ленте начинает эфир: начало слышно по глаголу. */
-  var НАЧИНАЮТ = new RegExp('(^| )(нач|запуст|выйти|вийти|поч|розпоч|start|begin|go live|live gehen|live gaan'
-    + '|commenc|lanc|demarr|démarr|empez|empiez|inici|comenz|comienz|iniz|avvia|come[cç]|rozpocz|zaczn|başla|ابدأ|بدء|bắt đầu'
-    + '|zač|zah[aá]j|spust|indít|kezd|încep|porn|започ|пусни|ξεκίν|sänd|börja|aloita|mulai)|开始|開始|开播|開播|始め|시작|शुरू', 'i');
-  function команда(имя) {
-    for (var i = 0; i < КОМАНДЫ.length; i++) if (КОМАНДЫ[i].к === имя) return КОМАНДЫ[i];
-    return null;
-  }
-  function вкладкаСловом(т) {
-    т = т.replace(/,/g, '').trim();
-    var подписи = CW.лента.подписи ? CW.лента.подписи() : [];
-    for (var i = 0; i < подписи.length; i++) {
-      if (ровно(подписи[i].подпись) === т && ИМЯВКЛАДКИ[подписи[i].имя]) return команда(ИМЯВКЛАДКИ[подписи[i].имя]);
-    }
-    for (var к in ВЛЕНТЕ) if (ВЛЕНТЕ[к].indexOf(т) >= 0) return команда(к);
-    return null;
-  }
-
-  CW.голос.разобрать = function (текст, догадка) {
+  CW.голос.разобрать = function (текст) {
     var т = ровно(текст);
     if (!т) return null;
-    if (CW.лента && !догадка) {
-      var вкладка = вкладкаСловом(т);
-      if (вкладка) return вкладка;
-    }
     var я = короткий(CW.голос.язык());
     var лучший = null, длина = 0;
 
@@ -989,7 +942,6 @@
         });
       });
     });
-    if (CW.лента && лучший && лучший.к === 'stream' && !НАЧИНАЮТ.test(т)) return команда('tabLive');
     return лучший;
   };
 
@@ -1218,31 +1170,6 @@
     }
   }
 
-  /* v=1331 · Этот телефон уже слушали через сервер - на следующей
-     странице идём туда с первого же отказа, не тратя секунды на пробы. */
-  function слушалСервер(да) {
-    try {
-      if (да) окно.sessionStorage.setItem('cw_голос-сервером', '1');
-      return окно.sessionStorage.getItem('cw_голос-сервером') === '1';
-    } catch (е) { return false; }
-  }
-  var ОТКАЗОВ = 0, ТИХО_ПОСЛЕ_ОТКАЗА = 0;      /* сколько отказов; до какой минуты не поднимаем */
-  /* ── ИЛИ КАМЕРА, ИЛИ ГОЛОС. v=1332 ──
-     Анна: «чтобы включались или камера, или голосовой помощник, чтобы они
-     не мешали друг другу». Вместе на айфоне они срывались, как их ни
-     расставляй (v=1329). Включили голос - жесты гаснут, включили жесты
-     (shared/листание.js) - гаснет голос. */
-  function камеруУбрать() {
-    if (CW.листание && CW.листание.уступить) CW.листание.уступить();
-    try { окно.sessionStorage.removeItem('cw_листание'); } catch (е) {}
-  }
-  CW.голос.уступить = function () { if (хотим) CW.голос.выключить(true); else пометить(false); };
-
-  /* v=1331 · В сборке 1330 микрофон на айфоне ждал, пока видео звучит:
-     открытый микрофон переводит весь звук страницы в режим звонка (WebKit,
-     заявка 236219), и видео звучит хуже. Анна: «голосовые команды
-     перестали работать». Говорят, не останавливая видео, и слух важнее,
-     поэтому сам он больше не уступает. */
   CW.голос.идёт = function () { return хотим; };
   CW.голос.слышит = function () { return слушает; };
 
@@ -1313,9 +1240,7 @@
     var беда = CW.голос.беда();
     if (беда) { говорить(беда); return false; }
     if (хотим) return true;
-    камеруУбрать();
     хотим = true;
-    ОТКАЗОВ = 0; ТИХО_ПОСЛЕ_ОТКАЗА = 0;
     пометить(true);
     сделано = {};
     запустить();
@@ -1355,7 +1280,7 @@
       if (!т) continue;
       if (!первый) первый = т;
       все.push(т);
-      if (!узнанный && CW.голос.разобрать(т, !рез.isFinal)) узнанный = т;
+      if (!узнанный && CW.голос.разобрать(т)) узнанный = т;
     }
     return { текст: узнанный || первый, узнали: !!узнанный, все: все };
   }
@@ -1481,10 +1406,6 @@
         }, ПИШЕМКУСОК);
         return true;
       }
-      if (!хотим) {      /* выключили, пока ждали микрофон */
-        try { if (CW.медиаОтдать) CW.медиаОтдать('голос'); } catch (е) {}
-        return false;
-      }
       СЕРВЕРОМ = true;
       if (!кусокЗаписи()) {
         СЕРВЕРОМ = false;
@@ -1492,7 +1413,6 @@
         return false;
       }
       слушает = true; поднимаем = false;
-      слушалСервер(true);
       музыке(true);
       слышалиКогда = Date.now();
       сказатьВсем();
@@ -1509,7 +1429,6 @@
     if (СЕРВЕРОМ) {
       СЕРВЕРОМ = false;
       слушает = false;
-      ТИХО_ПОСЛЕ_ОТКАЗА = 0;      /* оборвался слух сервера - поднимаем сразу */
       try { if (CW.медиаОтдать) CW.медиаОтдать('голос'); } catch (е) {}
       сказатьВсем();
     }
@@ -1535,8 +1454,7 @@
     var Р = Распознавание();
     /* Нет браузерного распознавания вовсе - сразу на сервер. */
     if (!Р && хотим) { серверомПопробовать(); return; }
-    if (!Р || !хотим || слушает || поднимаем || СЕРВЕРОМ) return;
-    if (Date.now() < ТИХО_ПОСЛЕ_ОТКАЗА) return;
+    if (!Р || !хотим || слушает || поднимаем) return;
     /* Один поток на страницу, и ни одним больше: прежний снимаем до
        того, как завести новый. */
     снятьПоток();
@@ -1555,7 +1473,6 @@
 
     рек.onstart = function () {
       слушает = true; поднимаем = false;
-      ОТКАЗОВ = 0;
       музыке(true);
       слышалиКогда = Date.now();
       сказатьВсем();
@@ -1594,21 +1511,10 @@
         /* Это и есть айфон после перехода: распознавание без нажатия
            не поднять. Микрофон при этом нам доступен, поэтому уходим
            на серверный слух, а не гасим всё насовсем. v=760. */
-        /* v=1329 · Первый отказ - ещё не запрет: в этот миг железо могла
-           брать камера. Пробуем ещё дважды, и только потом сдаёмся. А
-           сервер спрашиваем и ждём ответа: прежде гасли раньше, чем он
-           успевал сказать «могу». */
-        if (++ОТКАЗОВ < 3 && !слушалСервер()) {
-          ТИХО_ПОСЛЕ_ОТКАЗА = Date.now() + 700 * ОТКАЗОВ;
-        } else {
-          ТИХО_ПОСЛЕ_ОТКАЗА = Date.now() + 15000;
-          серверМожет().then(function (может) {
-            if (!хотим || слушает) return;
-            if (может) { серверомПопробовать(); return; }
-            хотим = false;
-            говорить('Браузер не дал микрофон. Разреши его в настройках сайта');
-            сказатьВсем();
-          });
+        серверомПопробовать();
+        if (!СЕРВЕРМОЖЕТ) {
+          хотим = false;
+          говорить('Браузер не дал микрофон. Разреши его в настройках сайта');
         }
       } else if (код === 'network') {
         сСловарём(function () { показать('Сеть не отвечает: распознавание идёт через неё', true); });
@@ -1627,10 +1533,7 @@
       сказатьВсем();
       /* Поднимаем почти сразу: за те доли секунды, что раньше выжидались,
          человек успевал начать говорить — и начало фразы пропадало. */
-      if (хотим) {
-        setTimeout(function () { if (хотим && !ГОВОРИМ) запустить(); },
-          Math.max(60, ТИХО_ПОСЛЕ_ОТКАЗА - Date.now()));
-      }
+      if (хотим) setTimeout(function () { if (хотим && !ГОВОРИМ) запустить(); }, 60);
     };
 
     try { рек.start(); } catch (е) { поднимаем = false; }
@@ -1706,17 +1609,6 @@
     if (хотим) CW.голос.выключить(true, true);
   });
 
-  /* Вернулись кнопкой «назад» на страницу, которую браузер придержал
-     целиком: файл заново не читается, поэтому поднимаем отсюда. v=1329 */
-  окно.addEventListener('pageshow', function (е) {
-    if (!е.persisted) return;
-    if (!хотим && CW.голос.слушалРаньше() && !CW.голос.беда()) {
-      хотим = true; сделано = {};
-      сказатьВсем();
-      запустить();
-    }
-  });
-
   /* Вернулись во вкладку, а микрофон был включён — поднимаем. */
   документ.addEventListener('visibilitychange', function () {
     if (!документ.hidden && !хотим && CW.голос.слушалРаньше() && !CW.голос.беда()) {
@@ -1729,10 +1621,7 @@
      его не выключал, и ждать от него второго нажатия неправильно. */
   if (CW.голос.слушалРаньше() && !CW.голос.беда()) {
     setTimeout(function () {
-      if (хотим) return;
-      хотим = true; сделано = {};
-      сказатьВсем();
-      запустить();
+      if (!хотим) { хотим = true; сделано = {}; запустить(); сказатьВсем(); }
     }, 300);
   }
 
