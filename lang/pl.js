@@ -5102,6 +5102,8 @@ CW.словарь('pl', {
 
   /* v=1321 · листать движением руки */
   "Листать движением руки": "Przewijaj ruchem ręki",
+  "Бить духа ногой или рукой": "Kop ducha nogą lub ręką",
+  "Выключить удары": "Wyłącz kopnięcia",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Machnij ręką przed kamerą: góra i dół przewijają, lewo i prawo przesuwają karuzele. Obraz z kamery nie jest nigdzie wysyłany.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Bez kamery nie da się przewijać ręką. Zezwól na kamerę i naciśnij jeszcze raz.",
 

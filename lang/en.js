@@ -5218,6 +5218,8 @@ CW.словарь('en', {
 
   /* v=1321 · листать движением руки */
   "Листать движением руки": "Scroll with hand gestures",
+  "Бить духа ногой или рукой": "Kick the spirit with foot or hand",
+  "Выключить удары": "Turn kicks off",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Wave your hand in front of the camera: up and down scroll, left and right move sliders. The camera video is never sent anywhere.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Hand scrolling needs the camera. Allow the camera and tap again.",
 

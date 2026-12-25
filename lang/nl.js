@@ -5102,6 +5102,8 @@ CW.словарь('nl', {
 
   /* v=1321 · листать движением руки */
   "Листать движением руки": "Scrollen met je hand",
+  "Бить духа ногой или рукой": "Trap de geest met voet of hand",
+  "Выключить удары": "Trappen uitzetten",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Beweeg je hand voor de camera: omhoog en omlaag scrolt, links en rechts verschuift de sliders. De camerabeelden worden nergens heen gestuurd.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Zonder camera kun je niet met je hand scrollen. Sta de camera toe en tik nog een keer.",
 

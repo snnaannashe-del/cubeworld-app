@@ -5102,6 +5102,8 @@ CW.словарь('fi', {
 
   /* v=1321 · листать движением руки */
   "Листать движением руки": "Selaa käden liikkeellä",
+  "Бить духа ногой или рукой": "Potki henkeä jalalla tai kädellä",
+  "Выключить удары": "Sammuta potkut",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Heilauta kättä kameran edessä: ylös ja alas selaa, vasemmalle ja oikealle siirtää karuselleja. Kameran kuvaa ei lähetetä minnekään.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Ilman kameraa kädellä ei voi selata. Salli kamera ja napauta uudelleen.",
 

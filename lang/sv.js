@@ -5102,6 +5102,8 @@ CW.словарь('sv', {
 
   /* v=1321 · листать движением руки */
   "Листать движением руки": "Bläddra med handen",
+  "Бить духа ногой или рукой": "Sparka anden med fot eller hand",
+  "Выключить удары": "Stäng av sparkar",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Rör handen framför kameran: upp och ner bläddrar, vänster och höger flyttar karusellerna. Videon från kameran skickas ingenstans.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Utan kamera går det inte att bläddra med handen. Tillåt kameran och tryck igen.",
 

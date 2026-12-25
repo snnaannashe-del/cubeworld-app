@@ -5111,6 +5111,8 @@ CW.словарь('de', {
 
   /* v=1321 · листать движением руки */
   "Листать движением руки": "Mit Handbewegungen blättern",
+  "Бить духа ногой или рукой": "Geist mit Fuß oder Hand kicken",
+  "Выключить удары": "Kicks ausschalten",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Bewege die Hand vor der Kamera: hoch und runter blättert, links und rechts bewegt die Slider. Das Kamerabild wird nirgendwohin gesendet.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Ohne Kamera klappt das Blättern per Hand nicht. Erlaube die Kamera und tippe noch einmal.",
 
