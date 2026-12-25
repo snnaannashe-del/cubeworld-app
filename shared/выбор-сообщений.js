@@ -67,7 +67,9 @@
       var ид = п.getAttribute('data-ид');
       ТЕК.узлы[ид] = п;
       п.classList.add('выбираемый');
-      п.addEventListener('click', поНажатию);
+      /* v=1353 · Ловим нажатие ДО содержимого пузыря (третье слово true):
+         иначе снимок успевал и отметиться, и открыться на весь экран. */
+      п.addEventListener('click', поНажатию, true);
     });
   }
 
@@ -209,7 +211,7 @@
     Object.keys(ТЕК.узлы).forEach(function (ид) {
       var п = ТЕК.узлы[ид];
       п.classList.remove('выбираемый', 'отмечен');
-      п.removeEventListener('click', поНажатию);
+      п.removeEventListener('click', поНажатию, true);
     });
     ТЕК.н.лента.classList.remove('выбираем');
     if (ТЕК.полоса && ТЕК.полоса.parentNode) {
