@@ -146,14 +146,24 @@ CW.модаль('music-studio', function (данные) {
   }
 
   /* ══ МИКРОФОН ════════════════════════════════════════════════════ */
+  var ждёмМикрофон = null;
   function микрофон() {
     if (поток) return Promise.resolve(поток);
+    if (ждёмМикрофон) return ждёмМикрофон;
     var уНас = { echoCancellation: false, noiseSuppression: false, autoGainControl: false };
     var запрос = CW.медиа ? CW.медиа('студия', { звук: уНас })
                : navigator.mediaDevices.getUserMedia({ audio: уНас });
-    return запрос.then(function (п2) { поток = п2; return п2; }).catch(function (е) {
+    ждёмМикрофон = запрос.then(function (п2) {
+      ждёмМикрофон = null;
+      поток = п2;
+      /* v=1363 · Студию закрыли раньше, чем дали микрофон: гасим сразу. */
+      if (закрыто) отпуститьМикрофон();
+      return п2;
+    }, function () {
+      ждёмМикрофон = null;
       throw new Error(Т('Нет доступа к микрофону. Разреши его в настройках браузера.'));
     });
+    return ждёмМикрофон;
   }
   function отпуститьМикрофон() {
     if (!поток) return;
@@ -334,6 +344,7 @@ CW.модаль('music-studio', function (данные) {
       зап.onclick = function () {
         if (пэдЗапись) { пэдЗапись = null; собрать(); return; }
         микрофон().then(function () {
+          if (закрыто) return;
           пэдЗапись = 'ждёт';
           собрать();
           CW.сказать(Т('Зажми пэд и говори или пой. Отпустишь, и запись ляжет в пэд.'), 4000);
@@ -808,7 +819,7 @@ CW.модаль('music-studio', function (данные) {
     if (п.голос.length >= С.ДОРОЖЕК_ГОЛОСА) return;
     var к = С.контекст();
     микрофон().then(function (поток2) {
-      if (закрыто) return;
+      if (закрыто || пишем) return;
       var З = С.Запись(поток2, к);
       if (П.идёт) П.стоп();
       П.режим = 'песня';
