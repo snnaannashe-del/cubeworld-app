@@ -1521,6 +1521,14 @@
     ударыСтавить(false);
     try { окно.localStorage.removeItem(ПАМЯТЬ_ТЕМЫ); } catch (е) {}
   });
+  /* v=1348 · Человек сам выбрал другую тему в «Оформлении» - удары гаснут, и
+     прежнюю тему забываем: иначе они молча включались вместе со следующим
+     режимом камеры, а, выключаясь, ставили тему, от которой он уже ушёл. */
+  if (окно.MutationObserver) new MutationObserver(function () {
+    if (!ударыВключены() || камераЗаОкнами()) return;
+    ударыСтавить(false);
+    try { окно.localStorage.removeItem(ПАМЯТЬ_ТЕМЫ); } catch (е) {}
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-камера'] });
   function ждатьУдара() {
     if (!ударыВключены()) return;
     if (камераЗаОкнами()) { CW.нужен('shared/удар.js').catch(function () {}); return; }
