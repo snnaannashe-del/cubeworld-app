@@ -5102,6 +5102,8 @@ CW.словарь('nb', {
 
   /* v=1321 · листать движением руки */
   "Листать движением руки": "Rull med hånden",
+  "Бить духа ногой или рукой": "Spark ånden med fot eller hånd",
+  "Выключить удары": "Slå av spark",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Beveg hånden foran kameraet: opp og ned ruller, venstre og høyre flytter karusellene. Videoen fra kameraet sendes ingen steder.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Uten kamera kan du ikke rulle med hånden. Tillat kameraet og trykk en gang til.",
 

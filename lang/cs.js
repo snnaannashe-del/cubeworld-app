@@ -5102,6 +5102,8 @@ CW.словарь('cs', {
 
   /* v=1321 · листать движением руки */
   "Листать движением руки": "Posouvat pohybem ruky",
+  "Бить духа ногой или рукой": "Kopat do ducha nohou nebo rukou",
+  "Выключить удары": "Vypnout údery",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Mávni rukou před kamerou: nahoru a dolů posouvá obsah, doleva a doprava karusely. Video z kamery se nikam neodesílá.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Bez kamery nejde posouvat rukou. Povol kameru a klepni znovu.",
 

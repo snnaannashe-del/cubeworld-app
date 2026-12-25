@@ -5102,6 +5102,8 @@ CW.словарь('tr', {
 
   /* v=1321 · листать движением руки */
   "Листать движением руки": "El hareketiyle kaydır",
+  "Бить духа ногой или рукой": "Ruha ayakla veya elle vur",
+  "Выключить удары": "Vuruşları kapat",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Elini kameranın önünde salla: yukarı ve aşağı kaydırır, sola ve sağa sürgüleri oynatır. Kamera görüntüsü hiçbir yere gönderilmez.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Kamera olmadan elle kaydırılamaz. Kameraya izin ver ve tekrar dokun.",
 

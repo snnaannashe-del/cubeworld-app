@@ -5102,6 +5102,8 @@ CW.словарь('hu', {
 
   /* v=1321 · листать движением руки */
   "Листать движением руки": "Lapozás kézmozdulattal",
+  "Бить духа ногой или рукой": "Rúgd a szellemet lábbal vagy kézzel",
+  "Выключить удары": "Rúgások kikapcsolása",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Mozgasd a kezed a kamera előtt: fel és le görget, balra és jobbra a csúszkasorokat lapozza. A kamera képe nem kerül elküldésre sehová.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Kamera nélkül nem lehet kézzel lapozni. Engedélyezd a kamerát, és koppints újra.",
 

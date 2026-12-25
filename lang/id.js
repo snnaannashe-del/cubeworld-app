@@ -5102,6 +5102,8 @@ CW.словарь('id', {
 
   /* v=1321 · листать движением руки */
   "Листать движением руки": "Gulir dengan gerakan tangan",
+  "Бить духа ногой или рукой": "Tendang roh dengan kaki atau tangan",
+  "Выключить удары": "Matikan tendangan",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Gerakkan tangan di depan kamera: atas dan bawah menggulir, kiri dan kanan menggeser slider. Video kamera tidak dikirim ke mana pun.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Tanpa kamera, menggulir dengan tangan tidak bisa. Izinkan kamera dan ketuk lagi.",
 

@@ -7795,12 +7795,13 @@ html[data-движение="нет"] .кр-квадрат .кр-куб{ animatio
 
 /* ── СЧЁТ ИГРЫ ──
    Анна: за каждый задетый куб очко, три секунды без касаний — с нуля.
-   Цифра крупно сверху по центру, под шапкой; полоска под ней тает за
-   три секунды. Нажатия сквозь табло проходят к кубам. */
+   Цифра крупно внизу по центру, на той же высоте, что в мире над знаком
+   (world.html, .над-знаком): сверху она закрывала заголовок раздела.
+   v=1347. Полоска под ней тает за три секунды. Нажатия сквозь табло проходят к кубам. */
 .иг-счёт{
   position:fixed; left:50%;
-  top:calc(env(safe-area-inset-top) + var(--полоса-верх, 56px) + 14px);
-  transform:translateX(-50%) translateY(-8px) scale(.9);
+  bottom:calc(104px + var(--низ-край, 0px));
+  transform:translateX(-50%) translateY(8px) scale(.9);
   z-index:8800; pointer-events:none; text-align:center;
   min-width:78px; padding:6px 16px 7px; border-radius:var(--радиус-круг, 999px);
   background:rgba(10,14,30,.55); border:1px solid rgba(255,255,255,.14);

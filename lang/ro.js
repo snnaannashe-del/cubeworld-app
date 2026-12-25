@@ -5102,6 +5102,8 @@ CW.словарь('ro', {
 
   /* v=1321 · листать движением руки */
   "Листать движением руки": "Derulează cu mâna",
+  "Бить духа ногой или рукой": "Lovește spiritul cu piciorul sau mâna",
+  "Выключить удары": "Oprește loviturile",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Mișcă mâna în fața camerei: sus și jos derulează, stânga și dreapta mută caruselele. Imaginea camerei nu este trimisă nicăieri.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Fără cameră nu poți derula cu mâna. Permite camera și apasă din nou.",
 

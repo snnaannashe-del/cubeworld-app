@@ -5105,6 +5105,8 @@ CW.словарь('pt', {
 
   /* v=1321 · листать движением руки */
   "Листать движением руки": "Deslizar com a mão",
+  "Бить духа ногой или рукой": "Chutar o espírito com o pé ou a mão",
+  "Выключить удары": "Desligar os chutes",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Move a mão em frente à câmara: para cima e para baixo desliza, para a esquerda e para a direita move os carrosséis. O vídeo da câmara não é enviado para lado nenhum.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Sem a câmara não dá para deslizar com a mão. Permite a câmara e toca outra vez.",
 

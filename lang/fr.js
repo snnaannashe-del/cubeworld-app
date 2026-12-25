@@ -5105,6 +5105,8 @@ CW.словарь('fr', {
 
   /* v=1321 · листать движением руки */
   "Листать движением руки": "Faire défiler avec la main",
+  "Бить духа ногой или рукой": "Frapper l’esprit du pied ou de la main",
+  "Выключить удары": "Couper les frappes",
   "Махни рукой перед камерой: вверх и вниз листают, влево и вправо двигают слайдеры. Видео с камеры никуда не отправляется.": "Bouge la main devant la caméra : haut et bas font défiler, gauche et droite déplacent les carrousels. La vidéo de la caméra n’est envoyée nulle part.",
   "Без камеры листать рукой не получится. Разреши камеру и нажми ещё раз.": "Sans caméra, impossible de faire défiler avec la main. Autorise la caméra et appuie encore une fois.",
 
