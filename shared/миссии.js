@@ -1456,6 +1456,16 @@
       });
     }
     где.appendChild(л);
+    ждатьУдара();
+  }
+  /* v=1346 · В режиме камеры духа бьют ногой или рукой. Файл везём, только
+     когда камера за окнами правда включена. */
+  function ждатьУдара() {
+    if (ждатьУдара.было) return;
+    ждатьУдара.было = true;
+    function везти() { CW.нужен('shared/удар.js').catch(function () {}); }
+    if (document.documentElement.getAttribute('data-камера') === 'да') везти();
+    else окно.addEventListener('cw-камера-темы', везти, { once: true });
   }
   var ПАМЯТЬ_МЕСТО = 'cw_дух_место';
   function местоЛетуна() {
