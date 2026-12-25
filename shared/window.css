@@ -2535,6 +2535,20 @@ textarea.нп-строка{ resize:vertical; min-height:92px; line-height:1.5; }
 }
 .пузырь.отмечен::before{ border-color:var(--синий); background:var(--синий); }
 .пузырь.отмечен{ outline:2px solid rgba(74,158,255,.45); outline-offset:2px; }
+/* v=1352. Анна: «на последней карточке нет кружка для выбора».
+   В пачке снимки стоят вплотную, и кружок слева от своего снимка
+   ложился на СОСЕДНИЙ: казалось, что он принадлежит ему, а последний
+   остался без кружка; у первого его срезал край ряда. В пачке кружок
+   стоит внутри своей клетки, в левом верхнем углу. Именно «left», а не
+   «начальная сторона»: справа вверху всегда счётчик «5/5». Рамка тоже
+   внутрь: снаружи её срезает ряд. */
+.кучка .пузырь.выбираемый::before{
+  inset-inline-start:auto; left:7px; top:7px; margin-top:0; z-index:4;
+  width:18px; height:18px; border-color:#fff; background:rgba(0,0,0,.45);
+  box-shadow:0 0 3px rgba(0,0,0,.5); pointer-events:none;
+}
+.кучка .пузырь.отмечен::before{ background:var(--синий); }
+.кучка .пузырь.отмечен{ outline-color:var(--синий); outline-offset:-2px; border-radius:10px; }
 
 .выбор-полоса{
   display:flex; align-items:center; gap:8px; padding:10px 14px;
