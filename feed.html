@@ -3511,12 +3511,20 @@ function медиа(п) {
 }
 
 /* 1080p там, где экран это покажет и связь не медленная; иначе 720p. */
+/* v=1355 · Ширину окна запоминаем до поворота или растяжения. Спросить
+   её у браузера, пока лента собирается, значит заставить его каждый раз
+   пересчитать всю страницу: на слабом телефоне это стоило полсекунды. */
+var ШИРИНА_ОКНА = 0;
+window.addEventListener('resize', function () { ШИРИНА_ОКНА = 0; });
+function ширинаОкна() {
+  return ШИРИНА_ОКНА || (ШИРИНА_ОКНА = window.innerWidth || 400);
+}
 function качествоРолика() {
   try {
     var с = navigator.connection && navigator.connection.effectiveType;
     if (с && /(^|-)(2g|3g)$/.test(с)) return '720p';
     if (navigator.connection && navigator.connection.saveData) return '720p';
-    var точек = (window.innerWidth || 400) * Math.min(3, window.devicePixelRatio || 1);
+    var точек = ширинаОкна() * Math.min(3, window.devicePixelRatio || 1);
     return точек >= 900 ? '1080p' : '720p';
   } catch (е) { return '720p'; }
 }

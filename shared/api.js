@@ -734,6 +734,85 @@
   };
 
   var ЛЕТЯТ = {};   /* v=1245 · GET-запросы, которые сейчас в пути */
+
+  /* ── ПАЧКА: МНОГО КОРОТКИХ ВОПРОСОВ ОДНИМ ЗАПРОСОМ. v=1355 ──
+     Анни: «подумай, как ещё быстрей сделать программу в целом».
+     Открывая раздел, страница спрашивала сервер до 24 раз, а перед
+     каждым новым адресом браузер ещё и отдельно просит разрешения
+     (OPTIONS): с компьютера Анни это 0,30 с вместо 0,18 с. Теперь
+     короткие вопросы, заданные почти разом, едут одним POST /batch.
+
+     Спрашивающий об этом не знает: изПачки отвечает тем же, чем fetch
+     (status, ok, headers, json). Не вышло с пачкой - каждый вопрос
+     уходит сам, как раньше. Список адресов тот же, что на сервере
+     (_В_ПАЧКУ в main.py): чего там нет, сюда не вписывать. */
+  var В_ПАЧКУ = new RegExp('^/(me|me/referral|me/cubes|me/cubes/all|me/universe'
+    + '|me/cube-memberships|me/limits|me/missions|me/prefs|cubes|groups|groups/my'
+    + '|dm/inbox|notify/new|rewards/history|cube/transactions'
+    + '|follow/[0-9]+/followers)([?].*)?$');
+  var ПАЧКА_МНОГО = 24, ПАЧКА_ЖДЁТ = 10, ПАЧКА_СРОК = 8000;
+  var ПАЧКА = [], ПАЧКА_ЧАСЫ = 0, ПАЧКИ_НЕТ = false;
+
+  function вПачкуЛи(способ, путь, токен, настройки) {
+    return способ === 'GET' && !!токен && !ПАЧКИ_НЕТ && !настройки.заголовки
+        && путь.length < 1500 && В_ПАЧКУ.test(путь);
+  }
+
+  function изПачки(адрес, как) {
+    return new Promise(function (да, нет) {
+      ПАЧКА.push({ адрес: адрес, как: как, да: да, нет: нет });
+      if (ПАЧКА.length >= ПАЧКА_МНОГО) отправитьПачку();
+      else if (!ПАЧКА_ЧАСЫ) ПАЧКА_ЧАСЫ = setTimeout(отправитьПачку, ПАЧКА_ЖДЁТ);
+    });
+  }
+
+  function отправитьПачку() {
+    clearTimeout(ПАЧКА_ЧАСЫ); ПАЧКА_ЧАСЫ = 0;
+    var ряд = ПАЧКА; ПАЧКА = [];
+    function сам(в) { fetch(в.адрес, в.как).then(в.да, в.нет); }
+    if (!ряд.length) return;
+    /* Токен у всех должен быть один: между вопросами ключ мог смениться. */
+    var ключ = ряд[0].как.headers['Authorization'];
+    var чужие = ряд.filter(function (в) { return в.как.headers['Authorization'] !== ключ; });
+    ряд = ряд.filter(function (в) { return в.как.headers['Authorization'] === ключ; });
+    чужие.forEach(сам);
+    if (ряд.length === 1) return сам(ряд[0]);
+
+    var заг = {};
+    for (var к in ряд[0].как.headers) заг[к] = ряд[0].как.headers[к];
+    заг['Content-Type'] = 'application/json';
+    var стоп = окно.AbortController ? new окно.AbortController() : null;
+    var часы = стоп ? setTimeout(function () { стоп.abort(); }, ПАЧКА_СРОК) : 0;
+    function ответ(код, д) {
+      return { status: код, ok: код >= 200 && код < 300,
+               headers: { get: function () { return 'application/json'; } },
+               json: function () { return Promise.resolve(д); },
+               text: function () { return Promise.resolve(JSON.stringify(д)); } };
+    }
+    fetch(CW.адрес + '/batch', {
+      method: 'POST', headers: заг, signal: стоп ? стоп.signal : undefined,
+      body: JSON.stringify({ paths: ряд.map(function (в) {
+        return в.адрес.slice(CW.адрес.length); }) })
+    }).then(function (о) {
+      /* Ключ протух: пусть каждый узнает об этом сам, дальше всё идёт
+         обычной дорогой - обновить ключ и спросить ещё раз. */
+      if (о.status === 401) return { answers: ряд.map(function () { return { s: 401, d: null }; }) };
+      if (о.status === 404 || о.status === 405) ПАЧКИ_НЕТ = true;   /* сервер постарше */
+      if (!о.ok) throw new Error('пачка ' + о.status);
+      return о.json();
+    }).then(function (д) {
+      clearTimeout(часы);
+      var а = (д && д.answers) || [];
+      ряд.forEach(function (в, и) {
+        var р = а[и];
+        /* 0 - не успел, 404 - адреса нет в списке сервера, 500 - упал:
+           такой вопрос задаём ещё раз сам по себе. */
+        if (р && р.s && р.s !== 404 && р.s < 500) в.да(ответ(р.s, р.d));
+        else сам(в);
+      });
+    }).catch(function () { clearTimeout(часы); ряд.forEach(сам); });
+  }
+
   CW.спросить = function (путь, настройки) {
     настройки = настройки || {};
     var способ = (настройки.способ || 'GET').toUpperCase();
@@ -852,7 +931,7 @@
     var стоп = окно.AbortController ? new окно.AbortController() : null;
     var часы = стоп ? setTimeout(function () { стоп.abort(); }, срок) : 0;
 
-    return fetch(CW.адрес + путь, {
+    return (вПачкуЛи(способ, путь, токен, настройки) ? изПачки : fetch)(CW.адрес + путь, {
       method: способ,
       headers: заголовки,
       body: тело,
