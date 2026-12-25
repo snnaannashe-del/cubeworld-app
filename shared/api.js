@@ -148,7 +148,7 @@
           дела.push(окно.caches.keys().then(function (имена) {
             /* v=1110 · Склад файлов с метками (cw-файлы) не трогаем: метка
                меняется вместе с содержимым, старым он быть не может. */
-            return Promise.all(имена.map(function (имя) { return имя === 'cw-файлы' ? null : окно.caches.delete(имя); }));
+            return Promise.all(имена.map(function (имя) { return (имя === 'cw-файлы' || имя === 'cw-обложки') ? null : окно.caches.delete(имя); }));
           }));
         }
       } catch (е) {}
@@ -793,11 +793,11 @@
 
            Так и делаем, но только там, где страница умеет принять
            свежее (позвала с «свежее»), и только для копии не старше
-           трёх суток. Деньги и баланс «свежее» не передают - для них
+           двух недель (v=1354, было трое суток). Деньги и баланс «свежее» не передают - для них
            всё по-прежнему: ждём сеть. */
         var возраст = Date.now() - Number(было.к || 0);
         if (!годна && typeof настройки.свежее === 'function'
-            && возраст < 3 * 24 * 3600 * 1000) {
+            && возраст < 14 * 24 * 3600 * 1000) {
           сам().then(function (о) {
             if (о === null || о === undefined) return;
             if (словами(о) !== словами(было.д)) {
@@ -2001,6 +2001,7 @@
       if (и.classList) { и.classList.remove('cw-нет'); и.classList.add('cw-есть'); }
       var адрес = и.currentSrc || и.src || '';
       помнимГотовую(и.src); помнимГотовую(адрес);
+      приехала(и);
       if (и.naturalWidth && (нашФайл(адрес) || /\/(media|cdn-cgi\/image)\//.test(адрес))) {
         CW.пропорции.запомнить(адрес, и.naturalWidth, и.naturalHeight);
       }
@@ -2213,12 +2214,150 @@
     function помнимГотовую(а) {
       if (!а || ГОТОВЫЕ[а] || /^(data|blob):/i.test(а)) return;
       ГОТОВЫЕ[а] = 1; ГОТОВЫХ.push(а);
-      if (ГОТОВЫХ.length > 400) delete ГОТОВЫЕ[ГОТОВЫХ.shift()];
-      if (!пишемГотовые) пишемГотовые = окно.setTimeout(function () {
-        пишемГотовые = 0;
-        try { окно.localStorage.setItem(ГОТОВЫЕ_КЛЮЧ, JSON.stringify(ГОТОВЫХ)); } catch (е) {}
-      }, 1500);
+      if (ГОТОВЫХ.length > 900) delete ГОТОВЫЕ[ГОТОВЫХ.shift()];
+      if (!пишемГотовые) пишемГотовые = окно.setTimeout(записатьГотовые, 1500);
     }
+    function записатьГотовые() {
+      if (!пишемГотовые) return;
+      окно.clearTimeout(пишемГотовые);
+      пишемГотовые = 0;
+      try { окно.localStorage.setItem(ГОТОВЫЕ_КЛЮЧ, JSON.stringify(ГОТОВЫХ)); } catch (е) {}
+    }
+    CW.готовая = function (адрес) { return !!ГОТОВЫЕ[адрес]; };
+
+    /* ── 7: ОБЛОЖКА СТОИТ С ПЕРВОГО КАДРА. v=1354 ──
+       Анни: «если раз открыл и видел, второй раз обложка сразу стоит по
+       любому» - чаты, группы, избранное, маркетплейс, арты.
+
+       Байты со второго раза лежат на складе (sw.js, «cw-обложки»), но и
+       оттуда картинка едет несколько кадров, и всё это время на её месте
+       пусто. Поэтому от каждой увиденной картинки держим у себя крошечный
+       отпечаток, 32 точки, меньше килобайта. Он уже в памяти страницы и
+       встаёт подложкой в тот же миг, что и сама плитка, а чёткая картинка
+       ложится поверх. Приехала и раскрылась - подложку снимаем.
+
+       Отпечаток один на снимок, какой бы ширины его ни просили. Не берём:
+       лица (у них свой склад, shared/лица.js), прозрачные картинки
+       (отпечаток дал бы чёрный фон) и blob: - среди них расшифрованные
+       фото из чатов E2E, их следов на устройстве быть не должно.
+
+       Обложке, у которой адрес каждый раз новый, ключ дают руками:
+       <img data-мини="…">. */
+    var МИНИ_КЛЮЧ = 'cw_мини', МИНИ_ПРЕДЕЛ = 300, миниП = null;
+    var пишемМини = 0, ждутМини = [], мнём = false;
+
+    function мини() {
+      if (миниП) return миниП;
+      try { миниП = JSON.parse(окно.localStorage.getItem(МИНИ_КЛЮЧ) || '{}') || {}; }
+      catch (е) { миниП = {}; }
+      return миниП;
+    }
+    function ключМини(и) {
+      var свой = и.getAttribute('data-мини');
+      if (свой) return свой;
+      var а = и.getAttribute('src') || '';
+      if (!а || /^(data|blob):/i.test(а)) return '';
+      var м = а.match(/\/cdn-cgi\/(?:image|media)\/[^/]*\/(https?:\/\/.+)$/);
+      if (м) а = м[1];
+      а = а.split('#')[0];
+      if (!нашФайл(а) && !(CW.адрес && а.indexOf(CW.адрес + '/') === 0
+                           && /^\/(media|shop|groups|stories|art)\//.test(а.slice(CW.адрес.length)))) return '';
+      if (/\/users\/|\/avatar(\/|\?|$)/.test(а)) return '';
+      return а.replace(/^https?:\/\/[^/]+/, '');
+    }
+    function записатьМини() {
+      if (!пишемМини) return;
+      окно.clearTimeout(пишемМини);
+      пишемМини = 0;
+      var п = мини();
+      function урезать(сколько) {
+        var все = Object.keys(п);
+        все.slice(0, Math.max(0, все.length - сколько)).forEach(function (к) { delete п[к]; });
+      }
+      урезать(МИНИ_ПРЕДЕЛ);
+      try { окно.localStorage.setItem(МИНИ_КЛЮЧ, JSON.stringify(п)); }
+      catch (е) {
+        /* Места нет: отпечатки - удобство, ужимаемся сами. */
+        урезать(80);
+        try { окно.localStorage.setItem(МИНИ_КЛЮЧ, JSON.stringify(п)); } catch (ж) {}
+      }
+    }
+    function снятьМини(и) {
+      if (!и.__cwМини) return;
+      и.__cwМини = '';
+      и.classList.remove('cw-мини');
+      ['backgroundImage', 'backgroundSize', 'backgroundPosition', 'backgroundRepeat']
+        .forEach(function (с) { и.style[с] = ''; });
+    }
+    function поставитьМини(и) {
+      if (и.complete && и.naturalWidth) return;
+      var к = ключМини(и);
+      if (и.__cwМини && и.__cwМини !== к) снятьМини(и);
+      var д = к && мини()[к];
+      if (!д || и.__cwМини) return;
+      и.__cwМини = к;
+      var как = '';
+      try { как = окно.getComputedStyle(и).objectFit; } catch (е) {}
+      и.style.backgroundImage = 'url("' + д + '")';
+      и.style.backgroundSize = как === 'cover' ? 'cover'
+        : (как === 'contain' || как === 'scale-down') ? 'contain' : '100% 100%';
+      и.style.backgroundPosition = 'center';
+      и.style.backgroundRepeat = 'no-repeat';
+      и.classList.add('cw-мини', 'cw-есть');
+    }
+    /* Картинка приехала: подложку снимаем, когда она правда раскрыта
+       (load бывает раньше), и делаем отпечаток, если его ещё нет. */
+    function приехала(и) {
+      if (и.__cwМини) {
+        var чья = и.__cwМини;
+        var снять = function () { if (и.__cwМини === чья) снятьМини(и); };
+        if (и.decode) и.decode().then(снять, снять); else снять();
+      }
+      var к = ключМини(и);
+      if (!к || мини()[к] || и.naturalWidth < 48) return;
+      ждутМини.push([к, и, и.src]);
+      if (!мнём) { мнём = true; послеДел(снятьОтпечаток); }
+    }
+    function послеДел(ф) {
+      if (окно.requestIdleCallback) окно.requestIdleCallback(ф, { timeout: 2000 });
+      else окно.setTimeout(ф, 120);
+    }
+    /* По одной за раз и только на досуге: листать это не мешает. */
+    function снятьОтпечаток() {
+      var з = ждутМини.shift();
+      if (!з) { мнём = false; return; }
+      try {
+        var и = з[1], п = мини();
+        if (!п[з[0]] && и.src === з[2] && и.naturalWidth) {
+          var б = Math.max(и.naturalWidth, и.naturalHeight);
+          var х = документ.createElement('canvas');
+          х.width = Math.max(1, Math.round(и.naturalWidth * 32 / б));
+          х.height = Math.max(1, Math.round(и.naturalHeight * 32 / б));
+          var к = х.getContext('2d');
+          к.drawImage(и, 0, 0, х.width, х.height);
+          var т = к.getImageData(0, 0, х.width, х.height).data, глухая = true;
+          for (var i = 3; i < т.length; i += 4) if (т[i] < 250) { глухая = false; break; }
+          var д = глухая ? х.toDataURL('image/jpeg', 0.6) : '';
+          if (д && д.length < 3000) {
+            п[з[0]] = д;
+            if (!пишемМини) пишемМини = окно.setTimeout(записатьМини, 1200);
+          }
+        }
+      } catch (е) { /* чужая картинка холсту не даётся - обойдёмся */ }
+      if (ждутМини.length) послеДел(снятьОтпечаток); else мнём = false;
+    }
+    /* Ушли со страницы раньше, чем записали, - пишем на уходе. */
+    окно.addEventListener('pagehide', function () { записатьГотовые(); записатьМини(); });
+    /* Выход из аккаунта: следов чужих фото на устройстве не остаётся. */
+    CW.забытьОбложки = function () {
+      ГОТОВЫЕ = {}; ГОТОВЫХ = []; миниП = {}; кадрыП = {}; ждутМини = [];
+      окно.clearTimeout(пишемГотовые); пишемГотовые = 0;
+      окно.clearTimeout(пишемМини); пишемМини = 0;
+      [ГОТОВЫЕ_КЛЮЧ, МИНИ_КЛЮЧ, КАДРЫ_КЛЮЧ].forEach(function (к) {
+        try { окно.localStorage.removeItem(к); } catch (е) {}
+      });
+      try { if (окно.caches) окно.caches.delete('cw-обложки').catch(function () {}); } catch (е) {}
+    };
     /* v=971 · Картинку, которая понадобится через миг (соседняя вкладка
        маркета), можно скачать заранее: тогда она встанет сразу. */
     CW.заранее = function (адрес) {
@@ -2233,6 +2372,7 @@
                  : (узел.getElementsByTagName ? узел.getElementsByTagName('img') : []);
       for (var i = 0; i < список.length; i++) {
         var и = список[i];
+        поставитьМини(и);
         if (и.classList.contains('cw-есть')) continue;
         if ((и.complete && и.naturalWidth) || ГОТОВЫЕ[и.src]
             || /^(blob|data):/i.test(и.getAttribute('src') || '')) и.classList.add('cw-есть');
@@ -2241,11 +2381,19 @@
     if (окно.MutationObserver) {
       new окно.MutationObserver(function (записи) {
         for (var i = 0; i < записи.length; i++) {
+          /* v=1354 · у картинки сменили адрес (листалка снимков, полки) */
+          if (записи[i].type === 'attributes') {
+            if (записи[i].target.tagName === 'IMG') отметитьГотовые(записи[i].target);
+            continue;
+          }
           var д = записи[i].addedNodes;
           for (var j = 0; j < д.length; j++) отметитьГотовые(д[j]);
         }
-      }).observe(документ.documentElement, { childList: true, subtree: true });
+      }).observe(документ.documentElement, { childList: true, subtree: true,
+                                            attributes: true, attributeFilter: ['src'] });
     }
+    /* Снимок окна (cw_окно-снимок) встаёт раньше этого файла. */
+    отметитьГотовые(документ.documentElement);
 
     /* ── 1: лёгкий снимок ──
        Отдаёт обещание файла: ужатого или того же самого. Любая заминка —

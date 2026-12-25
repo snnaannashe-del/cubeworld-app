@@ -318,14 +318,21 @@ CW.модаль('games', function (данные) {
     var ждём = document.createElement('div');
     ждём.className = 'зи-ждём';
     ждём.textContent = Т('Загружаю работы…');
-    сетка.appendChild(ждём);
     var была = подборка;
+    /* v=1354 · Прошлый список работ встаёт сразу, свежий едет следом и
+       перерисовывает плитки, только если что-то поменялось. */
+    var путьАрт = '/art?tab=' + подборка;
+    if (подборка === 'drafts' || !CW.взапасе || !CW.взапасе(путьАрт)) сетка.appendChild(ждём);
+    var стоят = [];
     var списокЕдет = CW.нужен('shared/арт.js').then(function () {
       if (подборка === 'drafts') return CW.арт.черновики.список();
-      return CW.спросить('/art?tab=' + подборка).then(function (о) { return (о && о.items) || []; });
+      return CW.спросить(путьАрт, { запас: 300, свежее: function (о) { разложить((о && о.items) || []); } })
+        .then(function (о) { return (о && о.items) || []; });
     });
-    списокЕдет.then(function (все) {
-      if (была !== подборка || вкладка !== 'art') return;
+    function разложить(все) {
+      if (была !== подборка || вкладка !== 'art' || ряд.parentNode !== сетка) return;
+      стоят.forEach(function (у) { if (у.parentNode) у.parentNode.removeChild(у); });
+      стоят = [];
       РАБОТЫ = подборка === 'drafts' ? [] : все;
       if (ждём.parentNode) ждём.parentNode.removeChild(ждём);
       if (!все.length) {
@@ -334,12 +341,17 @@ CW.модаль('games', function (данные) {
         пусто.textContent = подборка === 'drafts' ? Т('Черновиков пока нет')
                           : (подборка === 'mine' ? Т('Своих работ пока нет') : Т('Работ пока нет'));
         сетка.appendChild(пусто);
+        стоят.push(пусто);
       }
       все.forEach(function (р) {
-        сетка.appendChild(подборка === 'drafts' ? плиткаЧерновика(р) : плиткаРаботы(р));
+        var п = подборка === 'drafts' ? плиткаЧерновика(р) : плиткаРаботы(р);
+        сетка.appendChild(п);
+        стоят.push(п);
       });
-    }).catch(function () {
+    }
+    списокЕдет.then(разложить).catch(function () {
       if (была !== подборка) return;
+      if (!ждём.parentNode) сетка.appendChild(ждём);
       ждём.textContent = подборка === 'drafts' ? Т('Черновики не открылись') : Т('Работы не загрузились');
     });
   }
