@@ -1768,7 +1768,7 @@ function сбросить() {
 function уйти() {
   var откуда = '';
   try { откуда = sessionStorage.getItem('cw_откуда') || ''; } catch (е) {}
-  var ладно = /^(feed|chats|groups|signals|market|earn|wallet|stats|refs)$/;
+  var ладно = /^(feed|chats|groups|signals|market|earn|wallet|stats|refs|world)$/;
   CW.уйти(CW.раздел(ладно.test(откуда) ? откуда : 'feed', CW.какойКуб()));
 }
 
