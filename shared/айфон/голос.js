@@ -217,9 +217,207 @@
   /* ═════════════════════════════════════════════════════════════════════
      ЕСТЬ ЛИ ЧЕМ СЛУШАТЬ
      ═════════════════════════════════════════════════════════════════════ */
-  function Распознавание() {
-    return окно.SpeechRecognition || окно.webkitSpeechRecognition || null;
+  /* ── СЛУХ НЕ ОБРЫВАЕТСЯ НА ПЕРЕХОДАХ. v=1360 ──
+     Журнал с айфона Анны: в «Ленте» слова приходят, команда уводит в
+     «Чаты», там айфон говорит «начал» и «микрофон есть» - и ни одного
+     слова. Это ошибка самого Safari (bugs.webkit.org/321436): оборвали
+     распознавание рядом с роликом - следующее числится живым, но глухо.
+
+     Обрывала его смена страницы. Поэтому, пока включён голос, страница, где
+     его включили, не уходит: разделы открываются в рамке поверх неё, как во
+     время звонка (shared/звонки.js, «РАЗДЕЛЫ ВО ВРЕМЯ ЗВОНКА»), а
+     распознавание живёт снаружи одно на все переходы. Страница в рамке берёт
+     его «в долг» через Клиента и о подмене не знает. Голос выключили -
+     следующий переход снова обычный, рамка исчезает. */
+  var ВРАМКЕ = false;
+  try {
+    ВРАМКЕ = !!(окно.frameElement && окно.frameElement.hasAttribute('data-cw-golos')
+                && окно.parent.CW.слухХозяин);
+  } catch (е) {}
+
+  function завестиХозяина(Родное) {
+    var рек = null, звук = false, клиент = null, часы = null;
+    var номер = -1, текст = '';            /* последняя услышанная фраза */
+    var мимоНомер = -1, мимоСлов = 0;      /* её начало уже исполнила прежняя страница */
+
+    function снять() {
+      clearTimeout(часы);
+      var п = рек;
+      рек = null; звук = false;
+      if (!п) return;
+      п.onstart = п.onaudiostart = п.onspeechstart = п.onresult = п.onerror = п.onend = null;
+      try { п.abort(); } catch (е) {}
+    }
+    function передать(что, е) {
+      if (клиент && typeof клиент[что] === 'function') клиент[что](е);
+    }
+    function слов(т) { т = String(т || '').trim(); return т ? т.split(/\s+/).length : 0; }
+
+    function завести(кто) {
+      var р = new Родное();
+      рек = р; звук = false;
+      номер = мимоНомер = -1; текст = ''; мимоСлов = 0;
+      р.lang = кто.lang;
+      р.continuous = кто.continuous;
+      р.interimResults = кто.interimResults;
+      р.maxAlternatives = кто.maxAlternatives;
+      р.onstart = function (е) { передать('onstart', е); };
+      р.onaudiostart = function (е) { звук = true; передать('onaudiostart', е); };
+      р.onspeechstart = function (е) { передать('onspeechstart', е); };
+      р.onerror = function (е) { передать('onerror', е); };
+      р.onend = function (е) {
+        if (рек === р) { рек = null; звук = false; }
+        передать('onend', е);
+      };
+      р.onresult = услышали;
+      /* Временный журнал, v=1359. При первом включении он приезжает чуть позже. */
+      if (CW.нужен) CW.нужен('shared/айфон/журнал.js').then(function () {
+        if (рек === р) CW.журнал.слух(р);
+      }).catch(function () {});
+      try { р.start(); } catch (е) { рек = null; throw е; }
+    }
+
+    /* Новой странице не отдаём то, что уже исполнила прежняя: «лента»
+       открыла «Ленту», а окончательный разбор той же фразы пришёл позже. */
+    function услышали(е) {
+      var ряд = { length: е.results.length }, с = -1;
+      for (var i = е.resultIndex; i < е.results.length; i++) {
+        var рез = е.results[i], свой = [];
+        if (i >= номер) { номер = i; текст = (рез[0] && рез[0].transcript) || ''; }
+        if (i < мимоНомер) continue;
+        for (var j = 0; j < рез.length; j++) {
+          var т = рез[j].transcript;
+          if (i === мимоНомер) т = String(т || '').trim().split(/\s+/).slice(мимоСлов).join(' ');
+          if (т) свой.push({ transcript: т, confidence: рез[j].confidence });
+        }
+        if (!свой.length) continue;
+        свой.isFinal = рез.isFinal;
+        ряд[i] = свой;
+        if (с < 0) с = i;
+      }
+      if (с >= 0) передать('onresult', { resultIndex: с, results: ряд });
+    }
+
+    function Клиент() {}
+    Клиент.prototype = {
+      lang: '', continuous: true, interimResults: true, maxAlternatives: 5,
+      start: function () {
+        var я = this;
+        clearTimeout(часы);
+        клиент = я;
+        if (рек && рек.lang !== я.lang) снять();
+        if (!рек) { завести(я); return; }
+        try { if (CW.журнал) CW.журнал.пиши('слух тот же'); } catch (е) {}
+        setTimeout(function () {
+          if (клиент !== я || !рек) return;
+          передать('onstart', {});
+          if (звук) передать('onaudiostart', {});
+        }, 0);
+      },
+      abort: function () { if (клиент === this) { клиент = null; снять(); } },
+      stop: function () { this.abort(); },
+      /* Страница уходит, слух остаётся ждать следующую. Не дождался -
+         микрофон отпускаем: сам по себе он гореть не должен. */
+      отцепить: function () {
+        if (клиент !== this) return;
+        клиент = null;
+        мимоНомер = номер; мимоСлов = слов(текст);
+        clearTimeout(часы);
+        часы = setTimeout(function () { if (!клиент) снять(); }, 12000);
+      }
+    };
+    /* Программу свернули или закрыли - микрофон свободен сразу. */
+    документ.addEventListener('visibilitychange', function () { if (документ.hidden) снять(); });
+    окно.addEventListener('pagehide', снять);
+    return { Клиент: Клиент, уступить: null };
   }
+
+  (function () {
+    var Родное = окно.SpeechRecognition || окно.webkitSpeechRecognition;
+    if (ВРАМКЕ) CW.слухХозяин = окно.parent.CW.слухХозяин;
+    else if (Родное) CW.слухХозяин = завестиХозяина(Родное);
+  })();
+
+  function Распознавание() {
+    return CW.слухХозяин ? CW.слухХозяин.Клиент : null;
+  }
+
+  /* ── ПЕРЕХОДЫ, ПОКА ВКЛЮЧЁН ГОЛОС. v=1360 ── */
+  var РАМКА = null;
+  /* Звонки, эфиры, вход, оплата и игры открываются как всегда. */
+  var МОЖНО_В_РАМКЕ = /(^|\/)(world|feed|chats|groups|market|earn|wallet|signals|stats|refs|(windows\/)(dm|group|docs|favorites|map|notifications|profile|search|theme|voice))(\.html)?$/;
+  function годится(адрес) {
+    return адрес.origin === окно.location.origin && МОЖНО_В_РАМКЕ.test(адрес.pathname);
+  }
+  function отступы(где) {
+    var д = где.document, п = д.createElement('div');
+    п.style.cssText = 'position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';
+    д.body.appendChild(п);
+    var с = где.getComputedStyle(п), о = [parseFloat(с.paddingTop) || 0, parseFloat(с.paddingBottom) || 0];
+    д.body.removeChild(п);
+    return о;
+  }
+  function открытьРамку(адрес) {
+    CW.голос.выключить(true, true);      /* слух передаём, а не гасим */
+    var р = РАМКА = документ.createElement('iframe');
+    р.className = 'зв-рамка';
+    р.setAttribute('data-cw-golos', '');
+    р.setAttribute('data-cw-zvonok', '1');      /* звонки и песня общие с этой страницей */
+    р.setAttribute('allow', 'autoplay; fullscreen; camera; microphone; clipboard-read; clipboard-write; display-capture');
+    р.setAttribute('allowfullscreen', '');
+    р.addEventListener('load', function () {
+      спрятатьСтраницу();
+      подогнать();
+    });
+    р.src = адрес.href;
+    документ.body.appendChild(р);
+    документ.documentElement.classList.add('зв-есть-рамка');
+    [].forEach.call(документ.querySelectorAll('video'), function (в) { try { в.pause(); } catch (е) {} });
+  }
+  /* Под рамкой страницу не видно: пусть и не рисуется. Окна звонка
+     появляются позже и сюда не попадают. */
+  var СПРЯТАНА = false;
+  function спрятатьСтраницу() {
+    if (СПРЯТАНА) return;
+    СПРЯТАНА = true;
+    [].forEach.call(документ.body.children, function (у) {
+      if (у !== РАМКА && !/^(SCRIPT|STYLE|AUDIO)$/.test(у.tagName)) у.style.setProperty('display', 'none', 'important');
+    });
+  }
+  /* Клавиатуру и вырез айфон считает только для внешней страницы. */
+  function подогнать() {
+    if (!РАМКА) return;
+    var вид = окно.visualViewport, верх = 0, низ = 0;
+    try {
+      var снаружи = отступы(окно), внутри = отступы(РАМКА.contentWindow);
+      if (снаружи[0] && !внутри[0]) верх = снаружи[0];
+      if (снаружи[1] && !внутри[1]) низ = снаружи[1];
+    } catch (е) {}
+    var клавиатура = вид && окно.innerHeight - вид.height > 80;
+    РАМКА.style.top = (клавиатура ? вид.offsetTop : 0) + верх + 'px';
+    РАМКА.style.bottom = 'auto';
+    РАМКА.style.height = (клавиатура ? вид.height : окно.innerHeight) - верх - (клавиатура ? 0 : низ) + 'px';
+  }
+  if (!ВРАМКЕ) {
+    окно.addEventListener('resize', подогнать);
+    if (окно.visualViewport) {
+      окно.visualViewport.addEventListener('resize', подогнать);
+      окно.visualViewport.addEventListener('scroll', подогнать);
+    }
+  }
+  var прежнийУход = CW.уйти;
+  CW.уйти = function (куда) {
+    var адрес;
+    try { адрес = new окно.URL(String(куда || 'index.html'), окно.location.href); } catch (е) { прежнийУход(куда); return; }
+    var слушаем = CW.голос.идёт() && !(CW.звонки && CW.звонки.идёт && CW.звонки.идёт());
+    if (ВРАМКЕ) {
+      if (годится(адрес) && (слушаем || (CW.звонки && CW.звонки.идёт && CW.звонки.идёт()))) { прежнийУход(адрес.href); return; }
+      окно.parent.location.replace(адрес.href);
+      return;
+    }
+    if (слушаем && !РАМКА && CW.слухХозяин && годится(адрес)) { открытьРамку(адрес); return; }
+    прежнийУход(куда);
+  };
   CW.голос.есть = function () { return !!Распознавание(); };
 
   /* Микрофон требует защищённого соединения. По http его не будет —
@@ -1194,7 +1392,9 @@
      что 1335-1357 добавили вокруг распознавания, убрано. Поверх 1328 только:
      команды вкладок ленты, песня не вступает на переходе, отказ телефона не
      уводит на сервер. */
-  var ЖИВЫМ_НЕ_ДОЛЬШЕ = 45000;   /* сколько поток может молчать */
+  /* v=1360 · Было 45 секунд. Но оборванное нами распознавание айфон потом
+     заводит глухим, а долгая тишина - это человек смотрит «Ленту». */
+  var ЖИВЫМ_НЕ_ДОЛЬШЕ = 600000;  /* сколько поток может молчать */
   var ПОДЪЁМ_НЕ_ДОЛЬШЕ = 6000;   /* сколько ждём ответа на start() */
 
   /* Снять поток ПОЛНОСТЬЮ и наверняка.
@@ -1234,8 +1434,10 @@
 
   function записатьсяСлухом() {
     if (!CW.поток) return false;
-    CW.поток.слух({
+    var наши = {
       пауза: function () {
+        /* Микрофон берёт звонок с этой страницы, а слушает та, что в рамке. */
+        if (РАМКА && CW.слухХозяин && CW.слухХозяин.уступить) { CW.слухХозяин.уступить.пауза(); return; }
         УСТУПИЛИ = хотим;
         if (!хотим) return;
         поднимаем = false;
@@ -1246,6 +1448,7 @@
         сказатьВсем();
       },
       продолжить: function () {
+        if (РАМКА && CW.слухХозяин && CW.слухХозяин.уступить) { CW.слухХозяин.уступить.продолжить(); return; }
         if (!УСТУПИЛИ) return;
         УСТУПИЛИ = false;
         if (!хотим) return;
@@ -1253,7 +1456,9 @@
         запустить();
         сказатьВсем();
       }
-    });
+    };
+    CW.поток.слух(наши);
+    if (ВРАМКЕ) CW.слухХозяин.уступить = наши;
     return true;
   }
   if (!записатьсяСлухом()) {
@@ -1306,6 +1511,7 @@
     /* Уход со страницы — не «выключил»: на новой странице микрофон
        должен подняться сам. Флаг снимаем только когда выключили сами. */
     if (!напереход) пометить(false);
+    if (напереход && рек && рек.отцепить) { рек.отцепить(); рек = null; }
     снятьПоток();
     слушает = false; сделано = {};
     if (!молча) сСловарём(function () { показать('Микрофон выключен', true); });
@@ -1581,7 +1787,6 @@
       if (хотим) setTimeout(function () { if (хотим && !ГОВОРИМ) запустить(); }, 60);
     };
 
-    try { if (CW.журнал) CW.журнал.слух(рек); } catch (е) {}      /* временный, v=1359 */
     try { рек.start(); } catch (е) { поднимаем = false; }
   }
 
@@ -1657,7 +1862,7 @@
 
   /* Вернулись во вкладку, а микрофон был включён — поднимаем. */
   документ.addEventListener('visibilitychange', function () {
-    if (!документ.hidden && !хотим && CW.голос.слушалРаньше() && !CW.голос.беда()) {
+    if (!документ.hidden && !хотим && !РАМКА && CW.голос.слушалРаньше() && !CW.голос.беда()) {
       CW.голос.включить();
     }
   });

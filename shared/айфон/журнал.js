@@ -20,7 +20,6 @@
   if (!CW || CW.журнал) return;
   var ГДЕ = 'cw_журнал-голоса', ПРЕДЕЛ = 220;
   var ряд = [];
-  try { ряд = JSON.parse(окно.sessionStorage.getItem(ГДЕ) || '[]'); } catch (е) {}
 
   function сессия() {
     var с = окно.navigator.audioSession;
@@ -35,7 +34,11 @@
     return ' · ' + с;
   }
   /* Строка: [когда, что, сколько раз подряд]. */
+  function прочесть() {
+    try { ряд = JSON.parse(окно.sessionStorage.getItem(ГДЕ) || '[]'); } catch (е) {}
+  }
   function пиши(что) {
+    прочесть();      /* пишут двое: страница в рамке и та, что под ней */
     var был = ряд[ряд.length - 1];
     if (был && был[1] === что) { был[2]++; }
     else ряд.push([Date.now(), что, 1]);
@@ -69,7 +72,7 @@
   };
 
   var раздел = (окно.location.pathname.split('/').pop() || 'index').replace('.html', '');
-  если('== ' + раздел);
+  если('== ' + раздел + (окно.parent !== окно ? ' (рамка)' : ''));
   окно.addEventListener('pagehide', function () { если('ушли'); });
   окно.addEventListener('pageshow', function (е) { if (е.persisted) если('вернулись'); });
   документ.addEventListener('visibilitychange', function () { если(документ.hidden ? 'спрятана' : 'видна'); });
