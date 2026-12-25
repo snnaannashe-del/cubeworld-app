@@ -874,8 +874,10 @@ function картинкуВКруг(круг, шт) {
   if ((шт.kind === 'video') || /video/.test(шт.mime || '')) return;
   var и = document.createElement('img');
   и.alt = '';
-  и.onload = function () { круг.innerHTML = ''; круг.appendChild(и); };
+  function поставить() { if (и.parentNode !== круг) { круг.innerHTML = ''; круг.appendChild(и); } }
+  и.onload = поставить;
   и.src = CW.адрес + шт.url;
+  if (CW.готовая && CW.готовая(и.src)) поставить();   /* v=1354 · уже видели: сразу */
 }
 
 /* Поле выбора для сторис держим в разметке заранее: созданное по

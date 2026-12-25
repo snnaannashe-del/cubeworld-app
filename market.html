@@ -1199,7 +1199,8 @@ function покрышка(т, кот) {
            + CW.безопасно(CW.миниатюра ? CW.миниатюра(первый.url, 260) : CW.адрес + первый.url) + '">';
     }
   } else if (т.cover && обложка(т.cover, 260)) {
-    return '<img alt="" src="' + CW.безопасно(обложка(т.cover, 260)) + '">';
+    return '<img alt="" data-мини="' + CW.безопасно(т.cover.indexOf('обложка:') ? '' : т.cover)
+         + '" src="' + CW.безопасно(обложка(т.cover, 260)) + '">';
   }
   return '<span class="зн" style="color:' + (ЦВЕТА[т.category] || 'currentColor')
        + '">' + значокРаздела(кот, 38) + '</span>';
@@ -1456,7 +1457,8 @@ function нарисоватьСнимки(куда, т) {
   }
 
   большой.innerHTML = т.cover
-    ? '<img alt="" src="' + CW.безопасно(обложка(т.cover, 560)) + '">'
+    ? '<img alt="" data-мини="' + CW.безопасно(т.cover.indexOf('обложка:') ? '' : т.cover)
+      + '" src="' + CW.безопасно(обложка(т.cover, 560)) + '">'
     : '<span class="зн" style="color:' + (ЦВЕТА[т.category] || 'currentColor')
       + '">' + значокРаздела(кот, 64) + '</span>';
   куда.appendChild(большой);
