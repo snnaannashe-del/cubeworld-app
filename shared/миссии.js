@@ -1122,8 +1122,22 @@
       б.setAttribute('aria-label', б.title);
       б.setAttribute('aria-pressed', идёт ? 'true' : 'false');
       б.innerHTML = '<span class="капля"></span>';
+      /* Временно, v=1359: подержали кнопку голоса на айфоне - журнал микрофона. */
+      var держат = null, показали = false;
+      if (т.класс === 'голос' && CW.журналГолоса) {
+        б.style.webkitTouchCallout = 'none';
+        б.addEventListener('pointerdown', function () {
+          показали = false;
+          держат = setTimeout(function () { показали = true; CW.журналГолоса(); }, 1000);
+        });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (к) {
+          б.addEventListener(к, function () { clearTimeout(держат); });
+        });
+        б.addEventListener('contextmenu', function (е) { е.preventDefault(); });
+      }
       б.onclick = function (е) {
         е.stopPropagation();
+        if (показали) { показали = false; закрыть(); return; }
         /* Второе нажатие, пока включается, - передумали. */
         б.classList.add('ждёт');
         /* Горит только одно: камера или микрофон. v=1332 */
