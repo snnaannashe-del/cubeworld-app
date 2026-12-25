@@ -128,9 +128,11 @@ async function сжатьHTML(текст, имя) {
    отдаёт прежний файл, и он запоминается там на неделю под НОВЫМ адресом.
    Так вышло с 1338. Этим файлам даём другой адрес при том же содержимом:
    запомнить под ним неверное уже нечего. Случится снова - смени слово. */
-const ДРУГОЙ_АДРЕС = '1340';
+const ДРУГОЙ_АДРЕС = '1351';
 const КОМУ_ДРУГОЙ = new Set(['shared/window.css', 'shared/window.js', 'shared/style.css',
-  'shared/theme.js', 'shared/поток.js', 'shared/жесты.js']);
+  'shared/theme.js', 'shared/поток.js', 'shared/жесты.js',
+  /* v=1351 · то же случилось с api.js из 1350: под новым адресом старый список */
+  'shared/api.js', 'shared/миссии.js', 'shared/айфон/голос.js']);
 const метка = (буфер) => createHash('sha256').update(буфер).digest('hex').slice(0, 10);
 
 /* Адрес «…?v=20261213-1114» внутри файла: путь до «?v=». */
@@ -225,7 +227,7 @@ const списокJSON = JSON.stringify(список);
   const сж = await сжатьJS(н, 'shared/api.js');
   учесть(т, сж);
   await писать('shared/api.js', сж);
-  метки.set('shared/api.js', метка(Buffer.from(сж)));
+  метки.set('shared/api.js', метка(Buffer.from(сж + ДРУГОЙ_АДРЕС)));
 }
 
 /* В sw.js - всё, что слой может положить на склад: файлы и картинки. */
