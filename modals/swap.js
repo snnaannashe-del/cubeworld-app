@@ -22,13 +22,15 @@
    потерять это.
 
        CW.открыть('swap');
+       CW.открыть('swap', { сторона: 'out' });   — сразу вывод, v=1366
    ═══════════════════════════════════════════════════════════════════════ */
 CW.модаль('swap', function (данные) {
   'use strict';
   данные = данные || {};
 
   var СПР = null;              /* справочник с сервера */
-  var сторона = 'in';          /* in — крипта в CUBE, out — обратно */
+  /* in — крипта в CUBE, out — обратно */
+  var сторона = данные.сторона === 'out' ? 'out' : 'in';
   var монета = 'USDT';
   var сеть = 'TRON';
   var расчёт = null;
@@ -66,8 +68,8 @@ CW.модаль('swap', function (данные) {
 
     М.тело.innerHTML =
         '<div class="св-пара">'
-      +   '<button type="button" data-с="in" class="тут">' + CW.безопасно(Т('Крипта → CUBE')) + '</button>'
-      +   '<button type="button" data-с="out">' + CW.безопасно(Т('CUBE → крипта')) + '</button>'
+      +   '<button type="button" data-с="in"' + (сторона === 'in' ? ' class="тут"' : '') + '>' + CW.безопасно(Т('Крипта → CUBE')) + '</button>'
+      +   '<button type="button" data-с="out"' + (сторона === 'out' ? ' class="тут"' : '') + '>' + CW.безопасно(Т('CUBE → крипта')) + '</button>'
       + '</div>'
 
       + '<div class="св-метка">' + CW.безопасно(Т('Монета')) + '</div>'
