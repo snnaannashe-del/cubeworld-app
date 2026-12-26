@@ -67,20 +67,21 @@
 }
 .ссылка-коробка .сама{
   font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-  font-size:1rem; color:var(--синий); word-break:break-all;
-  margin-bottom:16px; user-select:all;
+  font-size:1rem; color:var(--синий); overflow-wrap:anywhere;
+  flex:1; min-width:0; user-select:all;
 }
+/* Ссылка и иконка «копировать» в одной строке. */
+.ссылка-коробка .строка{ display:flex; align-items:center; gap:12px; }
 .кн-копировать{
-  display:inline-flex; align-items:center; gap:10px;
-  padding:11px 22px; font-size:0.9667rem; font-weight:700; cursor:pointer;
-  color:var(--текст); border-radius:var(--радиус-круг);
-  border:1px solid transparent;
+  flex:none; display:grid; place-items:center;
+  width:44px; height:44px; padding:0; cursor:pointer;
+  color:var(--синий); border-radius:12px; border:1px solid transparent;
   background:rgba(var(--синий-ргб), .2);
-  transition:background .13s ease, color .13s ease, transform .1s ease;
+  transition:background .13s ease, transform .1s ease;
 }
-.кн-копировать:hover{ background:rgba(var(--синий-ргб), .3); color:#fff; }
-.кн-копировать:active{ transform:scale(.97); }
-.кн-копировать svg{ width:16px; height:16px; }
+.кн-копировать:hover{ background:rgba(var(--синий-ргб), .3); }
+.кн-копировать:active{ transform:scale(.94); }
+.кн-копировать svg{ width:20px; height:20px; }
 .кн-копировать:disabled{ opacity:.5; cursor:default; }
 
 /* ── три числа ───────────────────────────────────────────────────── */
@@ -271,7 +272,12 @@ function показать(д) {
   /* ── ссылка ── */
   var коробка = кусок('ссылка-коробка',
       '<div class="над">' + CW.безопасно(Т('Твоя ссылка')) + '</div>'
-    + '<div class="сама">' + CW.безопасно(ССЫЛКА || '-') + '</div>');
+    + '<div class="строка"><div class="сама">' + CW.безопасно(ССЫЛКА || '-').replace('/?ref=', '/<wbr>?ref=') + '</div>'
+    + '<button type="button" class="кн-копировать">' + CW.значок('копия') + '</button></div>');
+  var кн = коробка.querySelector('.кн-копировать');
+  кн.title = Т('Скопировать');
+  кн.setAttribute('aria-label', Т('Скопировать'));
+  if (ССЫЛКА) кн.onclick = скопировать; else кн.disabled = true;
   тело.appendChild(коробка);
 
   /* ── три числа ──
