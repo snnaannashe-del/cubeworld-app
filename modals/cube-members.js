@@ -125,7 +125,7 @@ CW.модаль('cube-members', function (данные) {
       т.innerHTML = '<b>' + CW.безопасно(CW.имяЧеловека(ч)) + '</b>'
                   + '<span>'
                   + CW.безопасно(Т(ч.is_online ? 'сейчас в кубе' : 'заходил'))
-                  + ' · UID ' + CW.безопасно('#' + ч.id) + '</span>';
+                  + (ч.uid ? ' · UID ' + CW.безопасно(ч.uid) : '') + '</span>';
       if (CW.лица) CW.лица.подписать(т.querySelector('b'), ч.id, CW.имяЧеловека(ч));
       с.appendChild(т);
 
