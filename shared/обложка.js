@@ -1,7 +1,8 @@
 /* ══════════════════════════════════════════════════════════════════════
    ОБЛОЖКА ТИТУЛКИ: ЖИВОЙ 3D-МИР И 15-МЕРНЫЙ КУБ ВНУТРИ НЕГО
 
-       shared/обложка.js, стоит только на index.html
+       shared/обложка.js: титулка index.html; сам мир без куба ещё
+       и фоном в world.html, см. shared/мир-поля.js
 
    Анни: «сделать такую обложку на странице индекс, чтобы работало и для
    моб, и для комп», потом: «добавить на сайт эту иконку, ничего не ломая».
@@ -101,7 +102,10 @@ vec3 a=abs(q),e=abs(mod(q+s,s*.6667)-s*.3333);float m=s*.17;return max(bx(q,vec3
 return bx(q,vec3(s*.9))-s*.1;
 #endif
 }
-float map(vec3 p){float tube=length(p.xy-path(p.z)),c=3.,k=1.;
+float map(vec3 p){float pz=p.z,tube=length(p.xy-path(pz)),c=3.,k=1.;
+#ifdef GAL
+p.z*=GST;
+#endif
 #if Q==0
 p.xy*=r(p.z*.09);
 #elif Q==1
@@ -109,17 +113,17 @@ c=2.;
 #elif Q==2
 c=5.5;
 #elif Q==3
-p.y=abs(p.y-path(p.z).y)-1.3;
+p.y=abs(p.y-path(pz).y)-1.3;
 #elif Q==4
 p.y+=sin(p.x*.5+p.z*.35)*1.1;k=.75;
 #elif Q==6
-vec2 w=p.xy-path(p.z);float an=atan(w.y,w.x);p.xy=vec2(an*2.865,length(w)-4.);k=.7;
+vec2 w=p.xy-path(pz);float an=atan(w.y,w.x);p.xy=vec2(an*2.865,length(w)-4.);k=.7;
 #elif Q==8
 p.xy*=r(sin(p.z*.12)*.9);k=.85;
 #elif Q==9
-p.xy-=path(p.z);p.xy*=r(floor(p.z/3.)*.52);
+p.xy-=path(pz);p.xy*=r(floor(p.z/3.)*.52);
 #elif Q==10
-vec2 w=p.xy-path(p.z);float an=abs(mod(atan(w.y,w.x),1.0472)-.5236);p.xy=length(w)*vec2(cos(an),sin(an));p.x+=t*.4;k=.85;
+vec2 w=p.xy-path(pz);float an=abs(mod(atan(w.y,w.x),1.0472)-.5236);p.xy=length(w)*vec2(cos(an),sin(an));p.x+=t*.4;k=.85;
 #elif Q==11
 p.x+=p.y*.6;p.y+=p.z*.35;k=.75;
 #elif Q==12
@@ -193,6 +197,9 @@ float z=t*1.5;
 #if A==14
 u*=r(sin(t*.25)*.6);
 #endif
+#ifdef GAL
+z=-z*GSP;float gr=length(u);u*=r(GSW*exp(-gr*1.4)*(1.+.25*sin(t*.31))+t*.04*sign(GSW));u*=1.-.3*exp(-gr*gr*2.);
+#endif
 vec3 o=vec3(path(z),z),f=normalize(vec3(path(z+2.),z+2.)-o);
 vec3 a=normalize(cross(vec3(0,1,0),f)),v=cross(f,a);vec3 d=normalize(f*1.3+a*u.x+v*u.y);d.xz*=r(M.x);d.yz*=r(M.y);
 float k=0.,hit=0.;vec3 gl=vec3(0);
@@ -211,6 +218,9 @@ float sk=.07,fog=.05,gw=.08;
 float sk=.16,fog=.055,gw=.12;
 #endif
 vec3 sky=mix(C1,C3,clamp(.5+.5*u.y,0.,1.))*sk,c=sky;
+#ifdef GAL
+sky+=mix(C2,C3,.6)*exp(-gr*gr*6.)*.22;c=sky;
+#endif
 #if A==12
 float au=sin(d.x*5.+sin(d.y*3.+t*.5)*2.+t*.3);sky+=pal(.5+.5*sin(d.x*2.+t*.2))*pow(.5+.5*au,4.)*smoothstep(-.5,.7,d.y)*.7;c=sky;
 #elif A==15
@@ -303,6 +313,9 @@ function edges(maxTurns) {
 }
 
 win.CW = win.CW || {};
+/* Тот же мир для фона в «Мире кубов»: рисует shared/мир-поля.js. Метка GAL
+   в шейдере включает полёт вдаль, растяжение и закрутку галактикой. */
+win.CW.обложкаМир = {имя: parse, краски: PAL, шейдер: WORLD, вершины: VS};
 win.CW.обложка = function (cv, opt) {
   opt = opt || {};
   const box = cv.parentElement;
