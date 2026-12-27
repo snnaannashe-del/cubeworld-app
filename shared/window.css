@@ -4843,6 +4843,36 @@ select.кб-строка{ cursor:pointer; }
   .кс-сетка{ grid-template-columns:repeat(3, 1fr); }
 }
 
+/* ── v=1372 · мир по имени: кнопка под плитками космоса и её окошко ── */
+.мп-кнопка{
+  display:flex; align-items:center; gap:10px; width:100%; min-height:46px; margin-top:8px;
+  padding:0 14px; box-sizing:border-box; cursor:pointer; text-align:start;
+  border:1px solid var(--край); border-radius:12px; background:var(--поле); color:var(--текст);
+  font:inherit; font-size:.86rem; transition:border-color .13s, background .13s;
+}
+.мп-кнопка:hover{ border-color:var(--край2); }
+.мп-кнопка.тут{ border-color:rgba(74,158,255,.85); background:rgba(74,158,255,.18); }
+.мп-кнопка svg{ flex:none; width:20px; height:20px; color:#40c4ff; }
+.мп-кнопка b{ margin-inline-start:auto; min-width:0; overflow:hidden; text-overflow:ellipsis;
+  white-space:nowrap; font-weight:600; }
+.мп-подложка{ position:fixed; inset:0; z-index:2147482500; }
+.мп-окно{ position:absolute; box-sizing:border-box; padding:8px 10px 10px; border-radius:18px;
+  background:rgba(8,10,30,.5); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.16); animation:мп-всплыть .2s ease-out; }
+@keyframes мп-всплыть{ from{ opacity:0; transform:translateY(-8px) scale(.96); } }
+@media (prefers-reduced-motion:reduce){ .мп-окно{ animation:none; } }
+.мп-верх{ display:flex; align-items:center; gap:4px; }
+.мп-имя{ flex:1; min-width:0; box-sizing:border-box; height:44px; padding:0 13px; font:inherit; font-size:16px;
+  color:#fff; background:rgba(2,2,17,.4); border:1px solid rgba(255,255,255,.2); border-radius:12px; outline:0; }
+.мп-имя:focus{ border-color:var(--синий); }
+.мп-крестик{ flex:none; width:44px; height:44px; margin-inline-end:-8px; border:0; background:0 0;
+  color:#fff; border-radius:12px; cursor:pointer; font-size:26px; line-height:1; }
+.мп-крестик:hover{ background:rgba(255,255,255,.08); }
+.мп-ряд{ display:flex; gap:8px; margin-top:9px; }
+.мп-ряд button{ flex:1 1 0; min-width:0; min-height:44px; font:inherit; font-size:.9333rem; color:#fff;
+  background:0 0; border:1px solid rgba(255,255,255,.2); border-radius:12px; cursor:pointer; }
+.мп-ряд button:hover{ border-color:var(--синий); }
+
 /* ── персонаж и свои действия ─────────────────────────────────────
    На плитке сам персонаж, нарисованный тем же кодом, что рисует его в
    мире: смайл на каждой системе свой, а этот везде один. */
