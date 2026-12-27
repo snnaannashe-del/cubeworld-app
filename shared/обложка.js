@@ -343,7 +343,7 @@ win.CW.обложка = function (cv, opt) {
     const d = Math.min(win.devicePixelRatio || 1, 2), a = Math.max(1, Math.round(box.clientWidth * d)), b = Math.max(1, Math.round(box.clientHeight * d));
     if (a !== W || b !== H) { W = cv.width = a; H = cv.height = b; }
     /* мир: не больше заданного числа точек, как бы ни был велик экран */
-    const cap = phone ? 260e3 : 640e3, css = box.clientWidth * box.clientHeight;
+    const cap = phone ? 260e3 : 630e3, css = box.clientWidth * box.clientHeight;
     const k = scale * Math.min(1, Math.sqrt(cap / css)), x = Math.max(80, box.clientWidth * k | 0), y = Math.max(80, box.clientHeight * k | 0);
     if (x !== w || y !== h) {
       w = x; h = y; drawn = false; gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);

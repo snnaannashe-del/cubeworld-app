@@ -1187,7 +1187,18 @@ CW.выборЯзыка.подключить({
     window.dispatchEvent(new Event('resize')); /* дух встаёт на прежнее место */
   }
   function завести() {
-    CW.нужен('shared/обложка.js').then(function () {
+    CW.нужен('shared/обложка.js').catch(function () {}).then(function () {
+      if (CW.обложка) return;
+      /* v=1370 · В минуту выкладки Cloudflare отдал вместо нового файла
+         страницу и запомнил её по этому адресу на неделю. Просим файл ещё
+         раз по другому адресу. */
+      return new Promise(function (готово, беда) {
+        var с = document.createElement('script');
+        с.src = 'shared/обложка.js?ещё=' + Date.now();
+        с.onload = готово; с.onerror = беда;
+        document.head.appendChild(с);
+      });
+    }).then(function () {
       мир = CW.обложка($('мир'), { имя: имя, место: место });
       if (!мир) return безМира();
       тениМира();
