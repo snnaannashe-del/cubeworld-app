@@ -1570,7 +1570,8 @@
     /* v=1369 · Титулка с 3D-миром на телефоне: тарифы ниже экрана, и дух
        закрывал бы слова. Ставим его в середину 15-мерного куба над ними. */
     var м = окно.местоКуба && document.documentElement.classList.contains('с-миром') && окно.местоКуба();
-    if (м && м.сверху) y = document.querySelector('.рама').getBoundingClientRect().top + м.y - в / 2;
+    var рама = document.querySelector('.рама');
+    if (рама && м && м.сверху) y = рама.getBoundingClientRect().top + м.y - в / 2;
     поставить(л, (окно.innerWidth - ш) / 2, y);
   }
   function поставить(л, x, y) {
