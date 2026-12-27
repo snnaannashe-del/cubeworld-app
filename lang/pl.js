@@ -5120,4 +5120,7 @@ CW.словарь('pl', {
   "Заходи в CubeWorld по моей ссылке: когда пополнишь счёт, мы оба получим CUBE в подарок.": "Wejdź do CubeWorld przez mój link: gdy doładujesz konto, oboje dostaniemy bonus CUBE.",
   "Подарок за пополнение по приглашению: +{н} CUBE": "Bonus za doładowanie z zaproszenia: +{н} CUBE",
   "{кто} пополнил счёт по твоему приглашению: +{н} CUBE": "{кто} doładował konto z twojego zaproszenia: +{н} CUBE",
+  "Выбрать мир": "Wybierz świat",
+  "Имя мира": "Nazwa świata",
+  "Случайный мир": "Losowy świat",
 });

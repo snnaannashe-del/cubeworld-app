@@ -5120,4 +5120,7 @@ CW.словарь('ro', {
   "Заходи в CubeWorld по моей ссылке: когда пополнишь счёт, мы оба получим CUBE в подарок.": "Intră în CubeWorld cu linkul meu: când îți alimentezi contul, primim amândoi un bonus CUBE.",
   "Подарок за пополнение по приглашению: +{н} CUBE": "Bonus de alimentare prin invitație: +{н} CUBE",
   "{кто} пополнил счёт по твоему приглашению: +{н} CUBE": "{кто} și-a alimentat contul prin invitația ta: +{н} CUBE",
+  "Выбрать мир": "Alege lumea",
+  "Имя мира": "Numele lumii",
+  "Случайный мир": "Lume aleatorie",
 });

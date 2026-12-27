@@ -5120,4 +5120,7 @@ CW.словарь('hu', {
   "Заходи в CubeWorld по моей ссылке: когда пополнишь счёт, мы оба получим CUBE в подарок.": "Gyere a CubeWorldbe a linkemmel: ha feltöltöd a számládat, mindketten CUBE-bónuszt kapunk.",
   "Подарок за пополнение по приглашению: +{н} CUBE": "Feltöltési bónusz meghívásért: +{н} CUBE",
   "{кто} пополнил счёт по твоему приглашению: +{н} CUBE": "{кто} feltöltötte a számláját a meghívásodra: +{н} CUBE",
+  "Выбрать мир": "Világ választása",
+  "Имя мира": "A világ neve",
+  "Случайный мир": "Véletlen világ",
 });

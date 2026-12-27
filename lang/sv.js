@@ -5120,4 +5120,7 @@ CW.словарь('sv', {
   "Заходи в CubeWorld по моей ссылке: когда пополнишь счёт, мы оба получим CUBE в подарок.": "Kom till CubeWorld via min länk: när du fyller på får vi båda en CUBE-bonus.",
   "Подарок за пополнение по приглашению: +{н} CUBE": "Påfyllningsbonus via inbjudan: +{н} CUBE",
   "{кто} пополнил счёт по твоему приглашению: +{н} CUBE": "{кто} fyllde på via din inbjudan: +{н} CUBE",
+  "Выбрать мир": "Välj värld",
+  "Имя мира": "Världens namn",
+  "Случайный мир": "Slumpad värld",
 });

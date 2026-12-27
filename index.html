@@ -554,12 +554,84 @@ html.наливается .экран{ opacity:0; }
   .тариф .взять{ font-size:0.7333rem; white-space:normal; }
   .тариф .ещё{ font-size:0.9333rem; padding:6px 0 2px; }
 }
+
+/* ── ОБЛОЖКА: 3D-МИР ВМЕСТО ЗВЁЗДНОГО НЕБА (v=1369) ──
+   Анни: «сделать такую обложку на странице индекс» и «ничего не ломая».
+   Сам мир рисует shared/обложка.js. Раскладку включает метка «с-миром»
+   на <html>: нет её (нет 3D) - титулка прежняя, со звёздами.
+   Широкий экран: слова слева, куб справа, тарифы ниже на том же экране.
+   Телефон: куб сверху, слова под ним, тарифы видны краешком снизу. */
+#мир{ position:absolute; inset:0; width:100%; height:100%; z-index:0;
+  opacity:0; transition:opacity .9s; pointer-events:none; }
+.мир-готов #мир{ opacity:1; }
+.мир-кнопка{ display:none; align-items:center; justify-content:center;
+  width:34px; height:34px; border:none; background:0 0; border-radius:10px;
+  color:#40c4ff; cursor:pointer; }
+.с-миром .мир-кнопка{ display:flex; }
+.мир-кнопка:hover{ background:rgba(255,255,255,.07); }
+.мир-кнопка svg{ width:20px; height:20px; }
+
+.с-миром .тариф{ background:rgba(7,8,26,.86); }
+.с-миром .пояснение{ color:#d5dcee; }
+.с-миром .счётчики .подпись{ color:var(--текст2); }
+.с-миром #экран-главный.открыт{ justify-content:flex-start; }
+.с-миром #экран-главный.открыт>.заглавие{
+  margin:0; justify-content:flex-end; padding-top:200px;
+  min-height:calc(100vh - 170px);
+  min-height:calc(var(--видимая-высота, 100dvh) - 170px); }
+/* тень под словами; --мир-тень растёт, когда страницу листают вниз */
+.мир-готов .свечение{ background:
+  linear-gradient(rgba(2,2,17,var(--мир-тень,0)),rgba(2,2,17,var(--мир-тень,0))),
+  linear-gradient(0deg,rgba(2,2,17,.94) 0,rgba(2,2,17,.86) 38%,rgba(2,2,17,0) 62%); }
+@media (min-width:640px) and (min-aspect-ratio:11/10){
+  .с-миром #экран-главный.открыт{ justify-content:safe center; }
+  .с-миром #экран-главный.открыт>.заглавие{
+    align-self:stretch; align-items:flex-start; text-align:start; justify-content:center;
+    padding:0 4%; min-height:clamp(230px,47vh,520px); }
+  .с-миром .заглавие>*{ max-width:50%; }
+  .с-миром .заглавие h1{ max-width:60%; font-size:clamp(24px,3.9vw,46px); }
+  .с-миром .пояснение, .с-миром .вход{ margin-inline:0; }
+  .с-миром .вход{ width:290px; }
+  .мир-готов .свечение{ background:
+    linear-gradient(rgba(2,2,17,var(--мир-тень,0)),rgba(2,2,17,var(--мир-тень,0))),
+    linear-gradient(0deg,rgba(2,2,17,.8) 0,rgba(2,2,17,0) 34%),
+    linear-gradient(90deg,rgba(2,2,17,.86) 0,rgba(2,2,17,.62) 42%,rgba(2,2,17,0) 64%); }
+  .мир-готов[dir="rtl"] .свечение{ background:
+    linear-gradient(0deg,rgba(2,2,17,.8) 0,rgba(2,2,17,0) 34%),
+    linear-gradient(-90deg,rgba(2,2,17,.86) 0,rgba(2,2,17,.62) 42%,rgba(2,2,17,0) 64%); }
+}
+
+/* Окошко выбора мира: без затемнения, чтобы мир было видно. Закрывается
+   крестиком, нажатием мимо и клавишей Esc. */
+.мир-подложка{ position:fixed; inset:0; z-index:2147482500; display:none; }
+.мир-подложка.видно{ display:block; }
+.мир-окно{ position:absolute; box-sizing:border-box; width:min(340px,calc(100% - 24px));
+  top:calc(60px + env(safe-area-inset-top));
+  inset-inline-end:calc(var(--мир-край,0px) + 12px); /* край рамы, считает открыть() */
+  background:#0a0b1c; border:1px solid rgba(255,255,255,.18); border-radius:18px; padding:12px 14px 14px; }
+.мир-верх{ display:flex; align-items:center; gap:4px; }
+#мир-имя{ flex:1; min-width:0; box-sizing:border-box; height:44px; padding:0 13px; font:inherit; font-size:16px;
+  color:#fff; background:#020211; border:1px solid rgba(255,255,255,.22); border-radius:12px; outline:0; }
+#мир-имя:focus{ border-color:var(--синий); }
+.мир-крестик{ flex:none; width:44px; height:44px; margin-inline-end:-8px; border:0; background:0 0;
+  color:#fff; border-radius:12px; cursor:pointer; font-size:26px; line-height:1; }
+.мир-крестик:hover{ background:rgba(255,255,255,.08); }
+.мир-ряд{ display:flex; gap:8px; margin-top:9px; }
+.мир-ряд button{ flex:1 1 0; min-width:0; min-height:44px; font:inherit; font-size:.9333rem; color:#fff;
+  background:0 0; border:1px solid rgba(255,255,255,.2); border-radius:12px; cursor:pointer; }
+.мир-ряд button:hover{ border-color:var(--синий); }
+@media (max-width:640px){
+  .мир-окно:not(.печатают){ top:auto; bottom:calc(14px + env(safe-area-inset-bottom)); }
+}
 </style>
+<script>/* v=1369 · раскладка под обложку ставится сразу, чтобы слова не прыгали */
+if (window.WebGLRenderingContext) document.documentElement.classList.add('с-миром');</script>
 <script src="shared/небо.js?v=20261217-1199"></script>
 </head>
 <body class="в-раме">
 <div class="рама">
 <canvas id="небо"></canvas>
+<canvas id="мир" aria-hidden="true"></canvas>
 <div class="свечение"></div>
 
 <!-- Шапка стоит ВНЕ прокрутки — она сестра полосы прокрутки, а не её
@@ -578,6 +650,8 @@ html.наливается .экран{ opacity:0; }
        это всё» — ракета «Карта миссий» слева от языка. До входа карта
        показывает путь целиком и первый урок — как войти по ключу. -->
   <div class="шапка-право">
+  <!-- v=1369 · Анни стрелкой: иконка выбора мира слева от ракеты. -->
+  <button class="мир-кнопка" id="кн-мир" type="button" aria-haspopup="dialog" title="Выбрать мир" aria-label="Выбрать мир"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.3a3.3 3.3 0 1 0 0-6.6 3.3 3.3 0 0 0 0 6.6zM5.1 15.2a8.5 3.6 -28 1 1 13.8-6.4a8.5 3.6 -28 1 1 -13.8 6.4z"/></svg></button>
   <button class="миссии-кнопка" id="кн-миссии" type="button" title="Карта миссий" aria-label="Карта миссий"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.3 2.4 5 6 5 10l-2.5 2.5h-5L7 13c0-4 1.7-7.6 5-10z"/><path d="M12 10.5a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6"/><path d="M9.5 15.5 7.5 20l3-1.5"/><path d="M14.5 15.5l2 4.5-3-1.5"/></svg></button>
   <div class="язык">
     <button class="язык-кнопка" id="язык-кнопка">
@@ -768,6 +842,7 @@ function применитьЯзык() {
   показатьЦены();
   показатьЧтоВошли();
   $('ключ').placeholder = 'CUBE-XXXX-XXXX-XXXX';
+  if (window.словаМира) словаМира();
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -857,6 +932,7 @@ $('кн-открыть-вход').onclick = function () {
      счётчики за нижний край. Иначе «одна страница» держится ровно до
      первого нажатия «Авторизация ключом». */
   $('экран-главный').classList.toggle('вход-открыт', в.classList.contains('раскрыт'));
+  if (window.тениМира) тениМира();
   if (в.classList.contains('раскрыт')) setTimeout(function () { $('ключ').focus(); }, 320);
 };
 
@@ -949,6 +1025,7 @@ $('ключ').onkeydown = function (е) { if (е.key === 'Enter') войти(); 
 function показатьЭкран(какой) {
   $('экран-главный').classList.toggle('открыт', какой === 'главный');
   $('экран-ключ').classList.toggle('открыт', какой === 'ключ');
+  if (window.тениМира) тениМира();
   window.scrollTo(0, 0);
 }
 
@@ -1066,6 +1143,126 @@ CW.выборЯзыка.подключить({
 });
 применитьЯзык();
 готов('слова');
+
+/* ── ОБЛОЖКА: 3D-МИР (v=1369) ──
+   Файл мира просим последним, когда страница уже работает. Не приехал,
+   не завёлся или 3D нет - снимаем метку, и титулка остаётся прежней. */
+(function () {
+  var дом = document.documentElement, мир = null;
+  if (!дом.classList.contains('с-миром')) return;
+  var прокрутка = document.querySelector('.рама-прокрутка'), рама = document.querySelector('.рама');
+  var ШИРОКО = window.matchMedia('(min-width:640px) and (min-aspect-ratio:11/10)');
+  var имя = '';
+  try { имя = localStorage.getItem('cw_мир_титулки') || ''; } catch (e) {}
+
+  /* Свободное место под куб: справа от слов или над ними. */
+  function место() {
+    var р = рама.getBoundingClientRect(), г = document.querySelector('.заглавие').getBoundingClientRect();
+    if (ШИРОКО.matches) {
+      var доля = document.dir === 'rtl' ? .24 : .76;
+      return { x: г.left - р.left + г.width * доля, y: г.top - р.top + г.height / 2,
+               r: Math.min(г.width * .23, г.height * .47), плавно: !прокрутка.scrollTop };
+    }
+    var верх = г.top - р.top + 10, низ = document.querySelector('.надпись').getBoundingClientRect().top - р.top - 22;
+    return { x: р.width / 2, y: (верх + низ) / 2, плавно: !прокрутка.scrollTop, сверху: true,
+             r: Math.max(60, Math.min(р.width * .44, (низ - верх) / 2)) };
+  }
+
+  /* дух у гостя на телефоне встаёт внутрь куба: shared/миссии.js */
+  window.местоКуба = место;
+
+  /* Листают вниз или открыт экран ключа - мир темнеет, слова читаются. */
+  window.тениМира = function () {
+    var ключ = $('экран-ключ').classList.contains('открыт');
+    /* поле ключа на телефоне поднимает слова на яркую часть мира */
+    var вход = $('вход').classList.contains('раскрыт');
+    var т = ключ ? .9 : ШИРОКО.matches ? 0 : Math.min(.78, (вход ? .5 : 0) + прокрутка.scrollTop / 380);
+    рама.style.setProperty('--мир-тень', т.toFixed(3));
+    if (мир) мир.пауза(ключ);
+  };
+  прокрутка.addEventListener('scroll', тениМира, { passive: true });
+
+  function безМира() {
+    дом.classList.remove('с-миром', 'мир-готов'); закрыть();
+    window.dispatchEvent(new Event('resize')); /* дух встаёт на прежнее место */
+  }
+  function завести() {
+    CW.нужен('shared/обложка.js').then(function () {
+      мир = CW.обложка($('мир'), { имя: имя, место: место });
+      if (!мир) return безМира();
+      тениМира();
+    }).catch(безМира);
+  }
+  if (document.readyState === 'complete') setTimeout(завести, 60);
+  else window.addEventListener('load', function () { setTimeout(завести, 60); });
+
+  /* ── Окошко ── */
+  var подложка = document.createElement('div'), раньше = null;
+  подложка.className = 'мир-подложка';
+  подложка.innerHTML = '<div class="мир-окно" role="dialog"><div class="мир-верх">'
+    + '<input id="мир-имя" type="text" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false">'
+    + '<button class="мир-крестик" type="button">×</button></div>'
+    + '<div class="мир-ряд"><button type="button" id="мир-свой">CubeWorld</button><button type="button" id="мир-наугад"></button></div></div>';
+  document.body.appendChild(подложка);
+  var окно = подложка.firstChild, поле = $('мир-имя'), крестик = подложка.querySelector('.мир-крестик');
+
+  window.словаМира = function () {
+    $('кн-мир').title = Т('Выбрать мир');
+    $('кн-мир').setAttribute('aria-label', Т('Выбрать мир'));
+    окно.setAttribute('aria-label', Т('Выбрать мир'));
+    поле.setAttribute('aria-label', Т('Имя мира'));
+    крестик.setAttribute('aria-label', Т('Закрыть'));
+    $('мир-наугад').textContent = Т('Случайный мир');
+  };
+  словаМира();
+
+  function выбрать(н) {
+    имя = н;
+    try { localStorage.setItem('cw_мир_титулки', н); } catch (e) {}
+    if (мир) мир.мир(н);
+  }
+  function открыть() {
+    поле.value = имя || 'CubeWorld';
+    подложка.style.setProperty('--мир-край', Math.max(0, рама.getBoundingClientRect().left) + 'px');
+    окно.classList.remove('печатают');
+    подложка.classList.add('видно');
+    крестик.focus({ preventScroll: true });
+  }
+  function закрыть() {
+    if (!подложка || !подложка.classList.contains('видно')) return;
+    подложка.classList.remove('видно'); поле.blur(); $('кн-мир').focus({ preventScroll: true });
+  }
+  $('кн-мир').onclick = открыть;
+  крестик.onclick = закрыть;
+  подложка.addEventListener('click', function (e) { if (e.target === подложка) закрыть(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') закрыть(); });
+  /* клавиатура телефона закрыла бы окошко внизу - уводим его под шапку */
+  поле.onfocus = function () { окно.classList.add('печатают'); };
+  поле.oninput = function () { выбрать(поле.value.trim()); };
+  $('мир-свой').onclick = function () { поле.value = 'CubeWorld'; выбрать(''); };
+  /* случайное имя английскими буквами, которое можно прочитать */
+  var СОГЛ = 'b c d f g h j k l m n p r s t v w x z br cr dr gl kr st tr sh th'.split(' '),
+      ГЛАС = 'a e i o u ae io ou ia'.split(' '), КОНЕЦ = 'n r s x l th m nd'.split(' ');
+  function из(а) { return а[Math.random() * а.length | 0]; }
+  $('мир-наугад').onclick = function () {
+    var н = '', к = 2 + (Math.random() * 2 | 0);
+    while (к--) н += из(СОГЛ) + из(ГЛАС);
+    н += из(КОНЕЦ); н = н.charAt(0).toUpperCase() + н.slice(1);
+    поле.value = н; выбрать(н);
+  };
+
+  /* ── Мышь поворачивает взгляд, протягивание крутит куб ── */
+  var тянут = null;
+  прокрутка.addEventListener('pointerdown', function (e) {
+    if (!e.target.closest('button,input,.тариф,.вход')) тянут = [e.clientX, e.clientY];
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!мир) return;
+    if (e.pointerType === 'mouse') мир.взгляд(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1);
+    if (тянут) { мир.крутить(e.clientX - тянут[0], e.clientY - тянут[1]); тянут = [e.clientX, e.clientY]; }
+  });
+  ['pointerup', 'pointercancel'].forEach(function (с) { window.addEventListener(с, function () { тянут = null; }); });
+})();
 </script>
 </body>
 </html>
