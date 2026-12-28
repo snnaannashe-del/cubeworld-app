@@ -251,14 +251,32 @@
     document.body.appendChild(п);
     ОКНО = п;
 
-    /* Под кнопкой, а не влезло - над ней. */
-    var к = кнопка.getBoundingClientRect(), край = 12;
-    var ш = Math.min(340, окно.innerWidth - край * 2);
-    о.style.width = ш + 'px';
-    о.style.left = Math.max(край, Math.min(к.left + (к.width - ш) / 2, окно.innerWidth - ш - край)) + 'px';
-    var в = о.offsetHeight, y = к.bottom + 8;
-    if (y + в > окно.innerHeight - край) y = к.top - в - 8;
-    о.style.top = Math.max(край, y) + 'px';
+    /* v=1373 · Анни с айфона: клавиатура закрывала окошко вместе с полем.
+       На телефоне и планшете оно стоит вверху, как на титулке: туда
+       клавиатура не достаёт. На компьютере - под кнопкой, а не влезло,
+       над ней. */
+    var вид = окно.visualViewport;
+    var пальцем = окно.innerWidth < 640
+      || !!(окно.matchMedia && окно.matchMedia('(pointer:coarse)').matches);
+    function поставить() {
+      var край = 12, к = кнопка.getBoundingClientRect();
+      var ш = Math.min(пальцем ? 420 : 340, окно.innerWidth - край * 2);
+      о.style.width = ш + 'px';
+      о.style.left = Math.max(край, Math.min(к.left + (к.width - ш) / 2, окно.innerWidth - ш - край)) + 'px';
+      var в = о.offsetHeight;
+      if (пальцем) {
+        п.style.setProperty('--мп-сдвиг', (вид ? Math.max(0, вид.offsetTop) : 0) + 'px');
+        п.style.setProperty('--мп-предел', ((вид ? вид.height : окно.innerHeight) - в - 8) + 'px');
+        return;
+      }
+      var y = к.bottom + 8;
+      if (y + в > окно.innerHeight - край) y = к.top - в - 8;
+      о.style.top = Math.max(край, y) + 'px';
+    }
+    п.classList.toggle('вверху', пальцем);
+    поставить();
+    окно.addEventListener('resize', поставить);
+    if (вид) { вид.addEventListener('resize', поставить); вид.addEventListener('scroll', поставить); }
 
     var пауза = 0;
     function выбрать(н, сразу) {
@@ -267,6 +285,9 @@
       пауза = setTimeout(function () { CW.мирПоля.поставить(н); if (после) после(); }, сразу ? 0 : 250);
     }
     function закрыть() {
+      окно.removeEventListener('resize', поставить);
+      if (вид) { вид.removeEventListener('resize', поставить); вид.removeEventListener('scroll', поставить); }
+      поле.blur();
       окно.removeEventListener('pointerup', неДальше, true);
       окно.removeEventListener('keydown', клавиша, true);
       п.remove(); ОКНО = null;

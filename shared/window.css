@@ -4857,8 +4857,12 @@ select.кб-строка{ cursor:pointer; }
   white-space:nowrap; font-weight:600; }
 .мп-подложка{ position:fixed; inset:0; z-index:2147482500; }
 .мп-окно{ position:absolute; box-sizing:border-box; padding:8px 10px 10px; border-radius:18px;
-  background:rgba(8,10,30,.5); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
-  border:1px solid rgba(255,255,255,.16); animation:мп-всплыть .2s ease-out; }
+  background:rgba(12,15,38,.94); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.2); box-shadow:0 12px 36px rgba(0,0,0,.5); animation:мп-всплыть .2s ease-out; }
+/* v=1373 · телефон: вверху и всегда над клавиатурой (см. мир-поля.js) */
+.мп-подложка.вверху{ background:rgba(2,2,17,.45); }
+.мп-подложка.вверху .мп-окно{ top:calc(var(--мп-сдвиг,0px) + max(8px,
+  min(60px + env(safe-area-inset-top,0px), var(--мп-предел,60px)))); }
 @keyframes мп-всплыть{ from{ opacity:0; transform:translateY(-8px) scale(.96); } }
 @media (prefers-reduced-motion:reduce){ .мп-окно{ animation:none; } }
 .мп-верх{ display:flex; align-items:center; gap:4px; }
